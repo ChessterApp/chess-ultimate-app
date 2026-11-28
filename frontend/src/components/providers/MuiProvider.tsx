@@ -8,15 +8,17 @@ import { chessterLightTheme, chessterDarkTheme } from "@/theme/theme"
 
 /**
  * MUI ThemeProvider wrapper that dynamically applies theme based on dark mode state.
- * Only load this provider on pages that actually use MUI components.
+ * Mounted on every route so the app shell's tree never changes shape. The global
+ * CssBaseline reset is a leaf toggled per route: it only applies on pages built
+ * for it and never changes non-MUI pages.
  */
-export default function MuiProvider({ children }: { children: ReactNode }) {
+export default function MuiProvider({ children, cssBaseline = true }: { children: ReactNode; cssBaseline?: boolean }) {
   const { isDark } = useDarkMode()
   const muiTheme = isDark ? chessterDarkTheme : chessterLightTheme
 
   return (
     <ThemeProvider theme={muiTheme}>
-      <CssBaseline enableColorScheme />
+      {cssBaseline && <CssBaseline enableColorScheme />}
       {children}
     </ThemeProvider>
   )

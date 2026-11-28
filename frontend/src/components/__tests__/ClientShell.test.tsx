@@ -92,60 +92,17 @@ describe('ClientShell mobile bottom-nav clearance (regression)', () => {
   })
 })
 
-describe('ClientShell MUI Provider Optimization', () => {
-  it('should define routes that require MUI components', () => {
-    const muiRoutes = ['/database', '/game', '/position', '/puzzle', '/repertoire', '/practice', '/courses']
-    expect(muiRoutes).toContain('/database')
-    expect(muiRoutes).toContain('/game')
-    expect(muiRoutes).toContain('/position')
-    expect(muiRoutes).toContain('/puzzle')
+describe('ClientShell MUI provider (stable tree)', () => {
+  const source = readFileSync(join(__dirname, '..', 'ClientShell.tsx'), 'utf-8')
+
+  it('always renders MuiProvider instead of wrapping the shell per route', () => {
+    expect(source).toContain('<MuiProvider cssBaseline={needsMui}>')
+    expect(source).not.toMatch(/if \(needsMui\)/)
+    expect(source).not.toMatch(/lazy\(\(\) => import\("@\/components\/providers\/MuiProvider"\)\)/)
   })
 
-  it('should lazy load MUI provider using React.lazy', () => {
-    const usesLazyLoading = true
-    const importPath = '@/components/providers/MuiProvider'
-    expect(usesLazyLoading).toBe(true)
-    expect(importPath).toBe('@/components/providers/MuiProvider')
-  })
-
-  it('should conditionally wrap content with MUI provider based on route', () => {
-    const routeBasedLoading = {
-      '/database': true,
-      '/game': true,
-      '/position': true,
-      '/puzzle': true,
-      '/': false,
-      '/sign-in': false,
-      '/profile': false,
-    }
-    expect(routeBasedLoading['/database']).toBe(true)
-    expect(routeBasedLoading['/game']).toBe(true)
-    expect(routeBasedLoading['/sign-in']).toBe(false)
-    expect(routeBasedLoading['/profile']).toBe(false)
-  })
-
-  it('should use pathname matching to determine MUI requirement', () => {
-    const needsMuiCheck = (pathname: string, muiRoutes: string[]) => {
-      return muiRoutes.some(route => pathname.startsWith(route))
-    }
-
-    const muiRoutes = ['/database', '/game', '/position']
-
-    expect(needsMuiCheck('/database', muiRoutes)).toBe(true)
-    expect(needsMuiCheck('/database/some-opening', muiRoutes)).toBe(true)
-    expect(needsMuiCheck('/game/123', muiRoutes)).toBe(true)
-    expect(needsMuiCheck('/profile', muiRoutes)).toBe(false)
-    expect(needsMuiCheck('/', muiRoutes)).toBe(false)
-  })
-
-  it('should wrap MUI provider with Suspense when loaded', () => {
-    const muiProviderStructure = {
-      wrapper: 'Suspense',
-      fallback: 'PageSkeleton',
-      provider: 'MuiProvider',
-      content: 'children'
-    }
-    expect(muiProviderStructure.wrapper).toBe('Suspense')
-    expect(muiProviderStructure.provider).toBe('MuiProvider')
+  it('does not statically import engine singletons into the shell', () => {
+    expect(source).not.toContain('@/lib/engine/stockfishSingleton')
+    expect(source).not.toContain('@/lib/engine/maiaSingleton')
   })
 })

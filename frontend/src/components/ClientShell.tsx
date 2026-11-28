@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { Suspense, useEffect, useState, type ReactNode, lazy } from "react"
+import { Suspense, useEffect, useState, type ReactNode } from "react"
 import { prewarmEngines } from "@/lib/engine/warmup"
 import PageTransition from "@/components/PageTransition"
 import OfflineBanner from "@/components/OfflineBanner"
@@ -20,14 +20,14 @@ import SyncIndicator from "@/components/SyncIndicator"
 import { ChromeVisibilityProvider } from "@/components/ChromeVisibilityContext"
 import LockedRedirectListener from "@/components/access/LockedRedirectListener"
 import PremiumCelebrationGate from "@/components/premium/PremiumCelebrationGate"
-
-// Lazy load MUI provider only when needed
-const MuiProvider = lazy(() => import("@/components/providers/MuiProvider"))
+import MuiProvider from "@/components/providers/MuiProvider"
 
 // Pages where the navigation should be hidden
 const HIDE_NAV_PATHS = ['/sign-in', '/sign-up', '/', '/onboarding', '/admin', '/for-schools/start', '/landing-test', '/games/tug-of-war']
 
-// Routes that use MUI components and need ThemeProvider
+// Routes whose pages were built against MUI's CssBaseline reset. The MUI theme
+// itself is provided on every route (so the shell tree never changes shape);
+// only the global CssBaseline is limited to these.
 const MUI_ROUTES = ['/database', '/game', '/position', '/puzzle', '/practice', '/courses']
 
 export default function ClientShell({ children }: { children: ReactNode }) {
@@ -47,7 +47,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
   // Keyboard shortcuts
   const { showHelp, setShowHelp } = useKeyboardShortcuts()
 
-  // Check if current route needs MUI components
+  // Check if current route needs MUI's global CssBaseline reset
   const needsMui = MUI_ROUTES.some(route => pathname?.startsWith(route))
 
   // Pre-warm engines once the browser is idle so the first visit to /play feels
@@ -65,7 +65,10 @@ export default function ClientShell({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(id)
   }, [])
 
-  const content = (
+  // Always the same tree shape: crossing MUI ↔ non-MUI routes must never
+  // remount the sidebar/nav/SubscriptionProvider.
+  return (
+    <MuiProvider cssBaseline={needsMui}>
     <ChromeVisibilityProvider value={{ setChromeHidden }}>
     <ToastProvider>
       <SubscriptionProvider>
@@ -117,16 +120,6 @@ export default function ClientShell({ children }: { children: ReactNode }) {
       </SubscriptionProvider>
     </ToastProvider>
     </ChromeVisibilityProvider>
+    </MuiProvider>
   )
-
-  // Conditionally wrap with MUI provider only on routes that need it
-  if (needsMui) {
-    return (
-      <Suspense fallback={<PageSkeleton />}>
-        <MuiProvider>{content}</MuiProvider>
-      </Suspense>
-    )
-  }
-
-  return content
 }
