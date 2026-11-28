@@ -14,6 +14,16 @@ const nextConfig = {
     // PostHog API paths end in a trailing slash (/ingest/e/); don't redirect them.
     skipTrailingSlashRedirect: true,
     productionBrowserSourceMaps: process.env.ENABLE_SOURCE_MAPS === 'true',
+    experimental: {
+        // Client router cache: revisiting a section within 30 s (dynamic) / 3 min
+        // (static or fully prefetched, e.g. PrefetchLink) reuses its RSC payload
+        // instead of a server round trip. Mutations that change server-rendered
+        // data still call router.refresh().
+        staleTimes: {
+            dynamic: 30,
+            static: 180,
+        },
+    },
     env: {
         // Expose build hash to client-side code for cache-busting query params
         NEXT_PUBLIC_ASSET_VERSION: ASSET_VERSION,
