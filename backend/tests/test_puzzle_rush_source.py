@@ -127,3 +127,23 @@ def test_db_path_from_env(tmp_path, monkeypatch):
     db = make_puzzles_db(tmp_path / 'p.db', [m1('x', 500)])
     monkeypatch.setenv('PUZZLE_RUSH_DB_PATH', db)
     assert PuzzleSource().db_path == db
+
+
+def test_first_puzzle_varies_when_band_overhangs_db_floor(tmp_path):
+    # Mirrors prod: nothing rated below 399, so half the 370-430 opening band is
+    # empty. A seek that lands in the gap must not always fall to the same row.
+    puzzles = [m1(f'f{i:03d}', 399 + i % 32) for i in range(320)]
+    source = PuzzleSource(make_puzzles_db(tmp_path / 'p.db', puzzles))
+    runs = 200
+    firsts = [source.pick(0, rng=random.Random(seed))['id'] for seed in range(runs)]
+    most_common = max(firsts.count(pid) for pid in set(firsts))
+    assert most_common <= runs * 0.05
+    assert all(370 <= source.get(pid)['rating'] <= 430 for pid in firsts)
+
+
+def test_empty_rating_falls_back_to_random_puzzle_at_nearest_rating(tmp_path):
+    # Only rating 500 exists in the band: every pick lands in an empty rating
+    # and must still spread across all of 500's puzzles.
+    source = PuzzleSource(make_puzzles_db(tmp_path / 'p.db', [m1(f'r{i}', 500) for i in range(20)]))
+    seen = {source.pick_in_band(450, 600, [], random.Random(seed))['id'] for seed in range(200)}
+    assert len(seen) >= 15

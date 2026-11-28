@@ -13,8 +13,10 @@ strict filter applies; otherwise the band falls back to popularity >= 80 only.
 
 Selection never uses `ORDER BY random()` over a band (that scans the whole band).
 Instead it seeks into `idx_puzzles_rating` at a random (rating, rowid) point and
-takes the first qualifying row, falling back to scanning outward through the
-band. Each pick is a handful of index seeks regardless of band size.
+takes the first qualifying row. If that rating has none, it moves to the nearest
+rating in the band that does and seeks there at a fresh random point, so an empty
+stretch (e.g. below the DB's lowest rating, 399) never funnels picks onto one
+row. Each pick is a handful of index seeks regardless of band size.
 """
 
 import os
@@ -58,6 +60,7 @@ class PuzzleSource:
         self._local = threading.local()
         self._max_rowid = None
         self._max_rating = None
+        self._min_rating = None
         self._band_quality = {}
 
     def _conn(self) -> sqlite3.Connection:
@@ -76,6 +79,11 @@ class PuzzleSource:
         if self._max_rating is None:
             self._max_rating = self._conn().execute('SELECT max(rating) FROM puzzles').fetchone()[0] or 0
         return self._max_rating
+
+    def _rating_floor(self) -> int:
+        if self._min_rating is None:
+            self._min_rating = self._conn().execute('SELECT min(rating) FROM puzzles').fetchone()[0] or 0
+        return self._min_rating
 
     def _quality_sql(self, lo: int, hi: int) -> str:
         key = (lo, hi)
@@ -110,28 +118,14 @@ class PuzzleSource:
         raise NoPuzzleAvailable(f'no puzzle near rating {target}')
 
     def _pick_in_band(self, lo: int, hi: int, exclude: list, rng: random.Random):
-        conn = self._conn()
         not_in = ''
         if exclude:
             not_in = f" AND id NOT IN ({','.join('?' * len(exclude))})"
         quality = self._quality_sql(lo, hi)
-        base = f'SELECT {COLUMNS} FROM puzzles WHERE {quality}{not_in} AND '
-
-        rating = rng.randint(lo, hi)
-        rowid = rng.randint(1, self._rowid_ceiling())
-        # (rating, rowid) seek, then wrap within that rating, then walk outward
-        # through the band in index order. Every query is an index range scan.
-        queries = (
-            ('rating = ? AND rowid >= ? ORDER BY rowid LIMIT 1', (rating, rowid)),
-            ('rating = ? AND rowid < ? ORDER BY rowid LIMIT 1', (rating, rowid)),
-            ('rating > ? AND rating <= ? ORDER BY rating, rowid LIMIT 1', (rating, hi)),
-            ('rating >= ? AND rating < ? ORDER BY rating DESC, rowid DESC LIMIT 1', (lo, rating)),
-        )
-        for clause, params in queries:
-            row = conn.execute(base + clause, (*exclude, *params)).fetchone()
-            if row:
-                return row
-        return None
+        where = f'FROM puzzles WHERE {quality}{not_in} AND '
+        ceiling = self._rowid_ceiling()
+        return self._seek_walk(COLUMNS, where, exclude, 'rating', 'rowid',
+                               lambda: rng.randint(1, ceiling), lo, hi, rng)
 
     def pick_in_band(self, lo: int, hi: int, exclude: list, rng: random.Random,
                      theme: str | None = None) -> dict | None:
@@ -150,22 +144,44 @@ class PuzzleSource:
         if exclude:
             not_in = f" AND p.id NOT IN ({','.join('?' * len(exclude))})"
         quality = self._quality_sql(lo, hi)
-        base = (f'SELECT {THEMED_COLUMNS} FROM puzzle_themes t JOIN puzzles p ON p.id = t.puzzle_id '
-                f'WHERE t.theme = ? AND {quality}{not_in} AND ')
+        where = ('FROM puzzle_themes t JOIN puzzles p ON p.id = t.puzzle_id '
+                 f'WHERE t.theme = ? AND {quality}{not_in} AND ')
+        return self._seek_walk(THEMED_COLUMNS, where, [theme, *exclude], 't.rating', 't.puzzle_id',
+                               lambda: ''.join(rng.choice(ID_ALPHABET) for _ in range(5)), lo, hi, rng)
+
+    def _seek_walk(self, columns: str, where: str, params: list, rating_col: str, key_col: str,
+                   random_key, lo: int, hi: int, rng: random.Random):
+        """Random (rating, key) seek within lo..hi; if that rating is empty, the
+        nearest populated rating (ties broken at random) at a fresh random key.
+        Every query is an index range scan."""
+        conn = self._conn()
+        lo, hi = max(lo, self._rating_floor()), min(hi, self._rating_ceiling())
+        if lo > hi:
+            return None
+
+        def at(rating):
+            key = random_key()
+            for op, order in (('>=', ''), ('<', ' DESC')):
+                row = conn.execute(
+                    f'SELECT {columns} {where}{rating_col} = ? AND {key_col} {op} ? '
+                    f'ORDER BY {key_col}{order} LIMIT 1', (*params, rating, key)).fetchone()
+                if row:
+                    return row
+            return None
 
         rating = rng.randint(lo, hi)
-        puzzle_id = ''.join(rng.choice(ID_ALPHABET) for _ in range(5))
-        queries = (
-            ('t.rating = ? AND t.puzzle_id >= ? ORDER BY t.puzzle_id LIMIT 1', (rating, puzzle_id)),
-            ('t.rating = ? AND t.puzzle_id < ? ORDER BY t.puzzle_id LIMIT 1', (rating, puzzle_id)),
-            ('t.rating > ? AND t.rating <= ? ORDER BY t.rating, t.puzzle_id LIMIT 1', (rating, hi)),
-            ('t.rating >= ? AND t.rating < ? ORDER BY t.rating DESC, t.puzzle_id DESC LIMIT 1', (lo, rating)),
-        )
-        for clause, params in queries:
-            row = self._conn().execute(base + clause, (theme, *exclude, *params)).fetchone()
-            if row:
-                return row
-        return None
+        row = at(rating)
+        if row:
+            return row
+        up = conn.execute(f'SELECT {rating_col} {where}{rating_col} > ? AND {rating_col} <= ? '
+                          f'ORDER BY {rating_col} LIMIT 1', (*params, rating, hi)).fetchone()
+        down = conn.execute(f'SELECT {rating_col} {where}{rating_col} >= ? AND {rating_col} < ? '
+                            f'ORDER BY {rating_col} DESC LIMIT 1', (*params, lo, rating)).fetchone()
+        nearest = [r[0] for r in (up, down) if r]
+        if not nearest:
+            return None
+        rng.shuffle(nearest)
+        return at(min(nearest, key=lambda r: abs(r - rating)))
 
 
 _source: PuzzleSource | None = None
