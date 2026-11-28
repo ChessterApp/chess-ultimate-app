@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatDate } from "@/lib/formatDate";
 import { useBranding } from "@/contexts/OrganizationContext";
 import { Send, MenuBook, Close, ContentCopy, History, Stop, Settings as SettingsIcon, VolumeUp, VolumeOff, Visibility, DeleteOutline, Mic, Stop as StopIcon } from "@mui/icons-material";
 import OpenInFullIcon from '@mui/icons-material/OpenInFull';
@@ -133,6 +134,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
   onCoachModeToggle,
 }) => {
   const t = useTranslations('chat');
+  const locale = useLocale();
   const theme = useTheme();
   const branding = useBranding();
   // Coach avatars render at ≤50px, so prefer the simplified mark when set.
@@ -696,7 +698,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                     color: "text.secondary",
                     ml: 2
                   }}>
-                    {new Date(position.timestamp).toLocaleDateString()}
+                    {formatDate(position.timestamp, locale)}
                   </Typography>
                 </Box>
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatDate } from '@/lib/formatDate';
 import { ChatSession } from '@/hooks/useChatSessions';
 import ConfirmDialog from './ui/ConfirmDialog';
 
@@ -28,6 +29,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
   isCollapsed = false,
 }) => {
   const t = useTranslations();
+  const locale = useLocale();
   const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState('');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -126,7 +128,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
                       </div>
                       <div className="flex items-center space-x-2 mt-1">
                         <div className="text-xs text-gray-500 dark:text-slate-400">
-                          {new Date(session.updatedAt).toLocaleDateString()}
+                          {formatDate(session.updatedAt, locale)}
                         </div>
                         {session.messages.length > 0 && (
                           <div className="text-xs text-purple-500 dark:text-purple-400/60">

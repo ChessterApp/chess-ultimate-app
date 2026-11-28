@@ -1,6 +1,7 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { formatDate } from '@/lib/formatDate'
 
 interface DatabaseStatusData {
   ready?: boolean
@@ -17,6 +18,7 @@ interface DatabaseStatusProps {
 
 export default function DatabaseStatus({ status }: DatabaseStatusProps) {
   const t = useTranslations('opponent')
+  const locale = useLocale()
 
   // API returns 'indexed' field, support both for compatibility
   const isReady = status.ready || status.indexed
@@ -37,7 +39,7 @@ export default function DatabaseStatus({ status }: DatabaseStatusProps) {
         </div>
         {status.indexed_at && (
           <span className="text-xs text-green-600 dark:text-green-400">
-            {t('database.lastUpdated')}: {new Date(status.indexed_at).toLocaleDateString()}
+            {t('database.lastUpdated')}: {formatDate(status.indexed_at, locale)}
           </span>
         )}
       </div>

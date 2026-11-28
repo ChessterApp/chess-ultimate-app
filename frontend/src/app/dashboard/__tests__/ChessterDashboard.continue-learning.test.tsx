@@ -121,7 +121,7 @@ describe('ChessterDashboard — Continue Learning fetch states', () => {
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
-  it('renders overall progress (matching XP) once loaded successfully', async () => {
+  it('renders the current course progress once loaded successfully', async () => {
     totalCompletions = 5; // 5 lessons completed
     progressReturn = {
       courseProgress: {
@@ -145,20 +145,20 @@ describe('ChessterDashboard — Continue Learning fetch states', () => {
     expect(queryByTestId('continue-learning-error')).toBeNull();
   });
 
-  // Regression for the reported bug: a user who finished whole courses but has not
-  // started the NEXT course must not see that next course's "0 / 37" fraction next
-  // to a large XP total. The card must show OVERALL progress that matches XP.
-  it('shows aggregate progress matching XP, not the next unstarted course fraction', async () => {
+  // Regression (tester, 2026-11-28): the card titled "Основы шахмат" showed
+  // "5 / 228" — a count summed over EVERY course. The count must be the named
+  // course's own lessons.
+  it('counts only the course named on the card, not every course', async () => {
     vi.mocked(apiFetch).mockResolvedValue([
       { id: 'basics', slug: 'basics', title: 'Chess Basics', level: 'beginner', order_index: 0 },
       { id: 'tactics', slug: 'tactics', title: 'Chess Tactics', level: 'beginner', order_index: 1 },
       { id: 'mate3', slug: 'mate3', title: 'Mate in 3 Moves', level: 'intermediate', order_index: 2 },
     ] as never);
-    totalCompletions = 77; // 40 + 37 completed lessons
+    totalCompletions = 5;
     progressReturn = {
       courseProgress: {
-        basics: { courseId: 'basics', completedLessons: 40, totalLessons: 40, progress: 100 },
-        tactics: { courseId: 'tactics', completedLessons: 37, totalLessons: 37, progress: 100 },
+        basics: { courseId: 'basics', completedLessons: 5, totalLessons: 40, progress: 13 },
+        tactics: { courseId: 'tactics', completedLessons: 0, totalLessons: 151, progress: 0 },
         mate3: { courseId: 'mate3', completedLessons: 0, totalLessons: 37, progress: 0 },
       },
       loading: false,
@@ -168,10 +168,36 @@ describe('ChessterDashboard — Continue Learning fetch states', () => {
     const { findByTestId } = render(<ChessterDashboard />);
 
     const card = await findByTestId('continue-learning');
-    // Aggregate: 77 completed of 114 total → matches XP (77 lessons), 68%.
-    expect(card.textContent).toContain('77 / 114');
-    expect(card.textContent).toContain('68%');
-    // The misleading next-course fraction must NOT appear.
+    expect(card.textContent).toContain('Chess Basics');
+    expect(card.textContent).toContain('5 / 40');
+    expect(card.textContent).toContain('13%');
+    expect(card.textContent).not.toContain('5 / 228');
+  });
+
+  // The September "0 / 37 next to 1090 XP" bug came from picking the next
+  // unstarted course; the course the user is mid-way through must be shown.
+  it('shows the in-progress course, not the next unstarted one', async () => {
+    vi.mocked(apiFetch).mockResolvedValue([
+      { id: 'basics', slug: 'basics', title: 'Chess Basics', level: 'beginner', order_index: 0 },
+      { id: 'tactics', slug: 'tactics', title: 'Chess Tactics', level: 'beginner', order_index: 1 },
+      { id: 'mate3', slug: 'mate3', title: 'Mate in 3 Moves', level: 'intermediate', order_index: 2 },
+    ] as never);
+    totalCompletions = 52;
+    progressReturn = {
+      courseProgress: {
+        basics: { courseId: 'basics', completedLessons: 40, totalLessons: 40, progress: 100 },
+        tactics: { courseId: 'tactics', completedLessons: 12, totalLessons: 37, progress: 32 },
+        mate3: { courseId: 'mate3', completedLessons: 0, totalLessons: 37, progress: 0 },
+      },
+      loading: false,
+      error: null,
+      refetch,
+    };
+    const { findByTestId } = render(<ChessterDashboard />);
+
+    const card = await findByTestId('continue-learning');
+    expect(card.textContent).toContain('Chess Tactics');
+    expect(card.textContent).toContain('12 / 37');
     expect(card.textContent).not.toContain('0 / 37');
   });
 });

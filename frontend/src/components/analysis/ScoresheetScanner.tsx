@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatDate } from '@/lib/formatDate';
 import {
   Box,
   Button,
@@ -63,6 +64,7 @@ const STORAGE_KEY = 'chess-scanned-games';
 
 export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerProps) {
   const t = useTranslations('scoresheet');
+  const locale = useLocale();
 
   // UI state
   const [images, setImages] = useState<string[]>([]);
@@ -261,7 +263,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
                     <ListItem>
                       <ListItemText
                         primary={game.label}
-                        secondary={`${t('confidence')}: ${Math.round(game.confidence * 100)}% • ${new Date(game.date).toLocaleDateString()}`}
+                        secondary={`${t('confidence')}: ${Math.round(game.confidence * 100)}% • ${formatDate(game.date, locale)}`}
                       />
                       <ListItemSecondaryAction>
                         <Tooltip title={t('loadGame')}>

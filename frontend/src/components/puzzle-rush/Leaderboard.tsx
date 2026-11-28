@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { rushApi, RushApiError, type RushAuth } from '@/lib/puzzle-rush/api';
+import { formatDate } from '@/lib/formatDate';
 import type {
   LeaderboardResponse,
   RushMode,
@@ -80,6 +81,7 @@ export default function Leaderboard({
   mode, auth, isGuest, userId, signInHref, refreshKey = '', initialScope = 'global', students,
 }: Props) {
   const t = useTranslations('puzzleRush.leaderboard');
+  const locale = useLocale();
   const scopes = mode === 'survival' && !isGuest ? ALL_SCOPES : SCOPES;
   const [pickedScope, setPickedScope] = useState<BoardScope>(initialScope);
   const scope = scopes.includes(pickedScope) ? pickedScope : 'global';
@@ -214,7 +216,7 @@ export default function Leaderboard({
               <Rank n={e.rank} />
               <span className={styles.lbName}>
                 {scope === 'personal'
-                  ? new Date(e.ended_at).toLocaleDateString()
+                  ? formatDate(e.ended_at, locale)
                   : e.display_name || t('player')}
               </span>
               <span className={styles.lbScore}>{e.score}</span>

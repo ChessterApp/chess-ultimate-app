@@ -6,6 +6,7 @@ import React from 'react';
 // Echo translation keys so we can assert on rendered labels.
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string) => key,
+  useLocale: () => 'ru',
 }));
 
 import ChatSidebar from '../ChatSidebar';

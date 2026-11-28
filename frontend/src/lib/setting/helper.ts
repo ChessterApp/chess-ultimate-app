@@ -115,7 +115,7 @@ export const PIECE_STYLE_TYPES = {
   Halloween: { name: "Halloween" },
   Hera: { name: "Hera" },
   Juno: { name: "Juno" },
-  Junpiter: { name: "Junpiter" },
+  Junpiter: { name: "Jupiter" }, // key matches the asset folder + saved settings
   Mars: { name: "Mars" },
   Minerva: { name: "Minerva" },
   Cyborg: {name: "Cyborg"},

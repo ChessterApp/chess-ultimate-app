@@ -17,6 +17,7 @@
 
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import { formatDate } from '@/lib/formatDate';
 import type {
   CEAchievement,
   CEBestBot,
@@ -87,11 +88,11 @@ function initialFrom(name: string | null): string {
   return trimmed ? trimmed.slice(0, 1).toUpperCase() : '?';
 }
 
-function formatJoined(iso?: string | null): string | null {
+function formatJoined(iso: string | null | undefined, locale: string): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return formatDate(d, locale, { month: 'short', year: 'numeric' });
 }
 
 interface SparklinePoint {
@@ -274,7 +275,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
   const razryad = profile.razryad ?? null;
   const branchName = profile.branch_name ?? null;
   const coachName = profile.coach_name ?? null;
-  const joined = formatJoined(profile.joined_at);
+  const joined = formatJoined(profile.joined_at, locale);
 
   const deltaLabel =
     delta === null
