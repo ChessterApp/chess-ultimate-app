@@ -2,47 +2,30 @@
 
 import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
-import { useState, useEffect } from "react"
+import { useEffect, useRef } from "react"
 
-const variants = {
-  hidden: { opacity: 0, y: 8 },
-  enter: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -8 },
-}
+export const ENTER_FADE_MS = 120
 
+/**
+ * Enter-only fade on route change. The new page renders in the same frame as
+ * the navigation — the fade runs on the already-visible content, it never
+ * holds the page back (no exit animation, no remount, no framer-motion).
+ */
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname()
-  const [FramerComponents, setFramerComponents] = useState<any>(null)
+  const ref = useRef<HTMLDivElement>(null)
+  const isFirst = useRef(true)
 
   useEffect(() => {
-    // Dynamically import framer-motion only when component mounts
-    import("framer-motion").then((mod) => {
-      setFramerComponents({
-        motion: mod.motion,
-        AnimatePresence: mod.AnimatePresence,
-      })
-    })
-  }, [])
+    if (isFirst.current) {
+      isFirst.current = false
+      return
+    }
+    const el = ref.current
+    if (!el?.animate) return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: ENTER_FADE_MS, easing: "ease-out" })
+  }, [pathname])
 
-  // Render children without animation while loading framer-motion
-  if (!FramerComponents) {
-    return <div>{children}</div>
-  }
-
-  const { motion, AnimatePresence } = FramerComponents
-
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={pathname}
-        variants={variants}
-        initial="hidden"
-        animate="enter"
-        exit="exit"
-        transition={{ duration: 0.2, ease: "easeInOut" }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  )
+  return <div ref={ref}>{children}</div>
 }
