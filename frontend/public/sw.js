@@ -1,4 +1,4 @@
-const CACHE_VERSION = '17';
+const CACHE_VERSION = '18';
 const CACHE_NAME = 'chesster-v' + CACHE_VERSION;
 const STALE_CACHE = 'chesster-stale-v' + CACHE_VERSION;
 
@@ -169,12 +169,17 @@ function isFlaskApi(url) {
   return url.pathname.startsWith('/api/');
 }
 
-// Next.js RSC payload fetches for client-side navigations. These are plain
-// GET fetches (mode !== 'navigate') that carry an `RSC` header or a `_rsc`
-// search param. Serving them Cache-First permanently pins returning users to
-// a pre-update page, so they must always go Network-First.
+// Next.js RSC payload / prefetch fetches for client-side navigations. These
+// carry an `RSC` header (or `_rsc` param) plus router headers. They are never
+// intercepted: the Next router has its own client cache, and routing them
+// through the SW added a hop plus an unbounded per-URL cache entry.
 function isRscRequest(request, url) {
-  return request.headers.get('RSC') === '1' || url.searchParams.has('_rsc');
+  return (
+    request.headers.get('RSC') === '1' ||
+    request.headers.has('Next-Router-Prefetch') ||
+    request.headers.has('Next-Router-State-Tree') ||
+    url.searchParams.has('_rsc')
+  );
 }
 
 // --- Main fetch handler ---
@@ -188,6 +193,9 @@ self.addEventListener('fetch', (event) => {
   // Never intercept worker scripts, WASM, or ORT runtime —
   // these need exact headers (CORP) for cross-origin isolation.
   if (isExcludedFile(url)) return;
+
+  // RSC payload / prefetch fetches → straight to the network (not intercepted).
+  if (isRscRequest(event.request, url)) return;
 
   // 0. Maia model (.onnx) → Cache-First. The cached Response keeps its CORP
   //    header, so cross-origin isolation still holds. Immutable, version-keyed.
@@ -231,13 +239,6 @@ self.addEventListener('fetch', (event) => {
 
   // 6. Navigation → Network-First
   if (event.request.mode === 'navigate') {
-    networkFirst(event);
-    return;
-  }
-
-  // 6b. RSC payload fetches (client-side navigations) → Network-First. Cache-First
-  //     here served returning students a permanently stale homepage.
-  if (isRscRequest(event.request, url)) {
     networkFirst(event);
     return;
   }

@@ -36,7 +36,14 @@ function loadSw(opts: { cached?: Response; responses: Response[] }) {
     await new Promise((r) => setTimeout(r, 0)); // let the async cache.put settle
     return res;
   }
-  return { request, cache, fetch };
+  /** Whether the SW takes over the request (calls respondWith) at all. */
+  function intercepts(url: string, headers: Record<string, string>) {
+    let intercepted = false;
+    const req = { url, method: 'GET', mode: 'cors', headers: new Headers(headers) };
+    listeners.fetch({ request: req, respondWith: () => { intercepted = true; } });
+    return intercepted;
+  }
+  return { request, intercepts, cache, fetch };
 }
 
 describe('sw.js cacheFirst (static assets)', () => {
@@ -81,6 +88,34 @@ describe('sw.js cacheFirst (static assets)', () => {
     const res = await sw.request(CSS_URL);
     expect(res.status).toBe(200);
     expect(sw.fetch).toHaveBeenCalledTimes(1);
+    expect(sw.cache.put).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('sw.js RSC / prefetch requests', () => {
+  const PAGE = 'https://chesster.io/learn';
+
+  it.each([
+    ['RSC header', PAGE, { RSC: '1' }],
+    ['Next-Router-Prefetch header', PAGE, { RSC: '1', 'Next-Router-Prefetch': '1' }],
+    ['Next-Router-State-Tree header', PAGE, { 'Next-Router-State-Tree': '%5B%5D' }],
+    ['_rsc param', `${PAGE}?_rsc=abc12`, {}],
+  ])('lets %s go straight to the network (no respondWith, no cache)', (_label, url, headers) => {
+    const sw = loadSw({ responses: [] });
+    expect(sw.intercepts(url, headers as Record<string, string>)).toBe(false);
+    expect(sw.fetch).not.toHaveBeenCalled();
+    expect(sw.cache.put).not.toHaveBeenCalled();
+  });
+
+  it('still handles plain page navigations', () => {
+    const sw = loadSw({ responses: [] });
+    expect(sw.intercepts(PAGE, {})).toBe(true);
+  });
+
+  it('still caches static assets', async () => {
+    const sw = loadSw({ responses: [new Response('css', { status: 200 })] });
+    const res = await sw.request(CSS_URL);
+    expect(res.status).toBe(200);
     expect(sw.cache.put).toHaveBeenCalledTimes(1);
   });
 });
