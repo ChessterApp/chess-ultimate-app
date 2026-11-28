@@ -1,6 +1,7 @@
 'use client'
 
 import { useUser, useClerk } from '@clerk/nextjs'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -217,26 +218,26 @@ export default function ProfilePage() {
 
             {/* Cosmetics: customize avatar + shop */}
             <div className="grid grid-cols-2 gap-4">
-              <button
-                onClick={() => router.push('/avatar')}
+              <Link
+                href="/avatar"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <div className="text-3xl mb-1">🎨</div>
                 <div className="font-semibold text-gray-900">{t('gamification.shop.customize')}</div>
-              </button>
-              <button
-                onClick={() => router.push('/shop')}
+              </Link>
+              <Link
+                href="/shop"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <div className="text-3xl mb-1">🛍️</div>
                 <div className="font-semibold text-gray-900">{t('gamification.shop.title')}</div>
-              </button>
+              </Link>
             </div>
 
             {/* Legion & Cup */}
             <div className="grid grid-cols-2 gap-4">
-              <button
-                onClick={() => router.push('/legion')}
+              <Link
+                href="/legion"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <div className="text-3xl mb-1">
@@ -250,14 +251,14 @@ export default function ProfilePage() {
                 <div className="font-semibold text-gray-900">
                   {profile.legion?.name || t('gamification.legion.title')}
                 </div>
-              </button>
-              <button
-                onClick={() => router.push('/cup')}
+              </Link>
+              <Link
+                href="/cup"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <div className="text-3xl mb-1">🏆</div>
                 <div className="font-semibold text-gray-900">{t('gamification.cup.title')}</div>
-              </button>
+              </Link>
             </div>
 
             {/* Trophy case — «Зал славы» (§7.4) */}
@@ -337,8 +338,8 @@ export default function ProfilePage() {
         <div className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('profile.account')}</h2>
           <div className="space-y-3">
-            <button
-              onClick={() => router.push('/settings')}
+            <Link
+              href="/settings"
               className="w-full flex items-center justify-between p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
             >
               <div className="flex items-center gap-3">
@@ -346,10 +347,10 @@ export default function ProfilePage() {
                 <span className="font-medium text-gray-900">Board & App Settings</span>
               </div>
               <span className="text-gray-400">→</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => router.push('/user-profile')}
+            <Link
+              href="/user-profile"
               className="w-full flex items-center justify-between p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
             >
               <div className="flex items-center gap-3">
@@ -357,7 +358,7 @@ export default function ProfilePage() {
                 <span className="font-medium text-gray-900">{t('profile.accountSettings')}</span>
               </div>
               <span className="text-gray-400">→</span>
-            </button>
+            </Link>
 
             <button
               onClick={handleSignOut}

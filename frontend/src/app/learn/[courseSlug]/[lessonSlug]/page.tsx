@@ -530,12 +530,12 @@ export default function LessonPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <Breadcrumbs />
-      <button
-        onClick={() => router.push(`/learn/${courseSlug}`)}
-        className="text-blue-600 hover:underline mb-4"
+      <Link
+        href={`/learn/${courseSlug}`}
+        className="inline-block text-blue-600 hover:underline mb-4"
       >
         ← {t('lesson.backTo', { course: lesson.course_title || t('lesson.course') })}
-      </button>
+      </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Lesson Content */}

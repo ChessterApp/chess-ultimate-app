@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { useAuth, UserButton } from "@clerk/nextjs"
 import Image from "next/image"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
@@ -11,7 +11,6 @@ import AddFamilyIcon from "@/components/AddFamilyIcon"
 
 export default function NavBar() {
   const { isSignedIn } = useAuth()
-  const router = useRouter()
   const branding = useBranding()
   const { org } = useOrganization()
 
@@ -28,8 +27,8 @@ export default function NavBar() {
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
           {/* Logo - always clickable */}
-          <button
-            onClick={() => router.push(isSignedIn ? "/dashboard" : "/")}
+          <Link
+            href={mounted && isSignedIn ? "/dashboard" : "/"}
             className="text-xl font-bold text-gray-900 dark:text-gray-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-1"
           >
             {branding.logoMarkUrl || branding.logoUrl ? (
@@ -39,7 +38,7 @@ export default function NavBar() {
               <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={28} height={28} className="w-7 h-7" unoptimized />
             )}{' '}
             {branding.name}
-          </button>
+          </Link>
 
           {/* Right side: Language Switcher + User Avatar (if signed in) */}
           <div className="flex items-center gap-3">

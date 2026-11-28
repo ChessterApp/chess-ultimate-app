@@ -4,9 +4,7 @@ import { render, screen, cleanup } from '@testing-library/react';
 import React from 'react';
 import type { Organization } from '@/contexts/organization-types';
 
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: vi.fn() }),
-}));
+const auth = vi.hoisted(() => ({ isSignedIn: false }));
 
 vi.mock('next-intl', () => ({
   useLocale: () => 'en',
@@ -22,7 +20,7 @@ vi.mock('@clerk/nextjs', () => {
     },
   );
   return {
-    useAuth: () => ({ isSignedIn: false }),
+    useAuth: () => ({ isSignedIn: auth.isSignedIn }),
     UserButton,
   };
 });
@@ -65,9 +63,28 @@ vi.mock('@/contexts/OrganizationContext', () => ({
 
 import NavBar from '@/components/Navbar';
 
+describe('NavBar logo link', () => {
+  beforeEach(() => {
+    cleanup();
+    auth.isSignedIn = false;
+  });
+
+  it('is a prefetchable link to /dashboard when signed in', () => {
+    auth.isSignedIn = true;
+    render(<NavBar />);
+    expect(screen.getAllByRole('link')[0].getAttribute('href')).toBe('/dashboard');
+  });
+
+  it('links to / when signed out', () => {
+    render(<NavBar />);
+    expect(screen.getAllByRole('link')[0].getAttribute('href')).toBe('/');
+  });
+});
+
 describe('NavBar tenant branding', () => {
   beforeEach(() => {
     cleanup();
+    auth.isSignedIn = false;
   });
 
   it('renders the default Chesster brand when no org is provided (apex non-regression)', () => {
@@ -78,7 +95,7 @@ describe('NavBar tenant branding', () => {
     };
     render(<NavBar />);
     // Default brand name is in the click target.
-    expect(screen.getByRole('button', { name: /Chesster/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Chesster/ })).toBeTruthy();
     const logo = screen.getByAltText('Chesster') as HTMLImageElement;
     expect(logo.src).toContain('chesster-logo-v3.png');
   });
@@ -90,7 +107,7 @@ describe('NavBar tenant branding', () => {
       logoUrl: 'https://cdn.example.com/chess-empire/logo.png',
     };
     render(<NavBar />);
-    expect(screen.getByRole('button', { name: /Chess Empire/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Chess Empire/ })).toBeTruthy();
     const logo = screen.getByAltText('Chess Empire') as HTMLImageElement;
     expect(logo.src).toContain('cdn.example.com/chess-empire/logo.png');
   });
@@ -102,7 +119,7 @@ describe('NavBar tenant branding', () => {
       logoUrl: null,
     };
     render(<NavBar />);
-    expect(screen.getByRole('button', { name: /Chess Empire/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Chess Empire/ })).toBeTruthy();
     const logo = screen.getByAltText('Chess Empire') as HTMLImageElement;
     expect(logo.src).toContain('chesster-logo-v3.png');
   });
