@@ -1,5 +1,3 @@
-import { Tensor } from 'onnxruntime-web'
-
 import {
   mirrorMove,
   preprocessMaia3,
@@ -214,10 +212,7 @@ class Maia {
       1,
     )
 
-    const policyTensor = new Tensor('float32', logitsMove, [logitsMove.length])
-    const valueTensor = new Tensor('float32', logitsValue, [logitsValue.length])
-
-    return processOutputsMaia3(board, policyTensor, valueTensor, legalMoves)
+    return processOutputsMaia3(board, logitsMove, logitsValue, legalMoves)
   }
 
   /**
@@ -262,23 +257,17 @@ class Maia {
         moveStart,
         moveStart + moveLogitsPerItem,
       )
-      const policyTensor = new Tensor('float32', policyLogits, [
-        moveLogitsPerItem,
-      ])
 
       const valueStart = i * valueLogitsPerItem
       const valueLogitsSlice = logitsValue.slice(
         valueStart,
         valueStart + valueLogitsPerItem,
       )
-      const valueTensor = new Tensor('float32', valueLogitsSlice, [
-        valueLogitsPerItem,
-      ])
 
       const { policy, value } = processOutputsMaia3(
         boards[i],
-        policyTensor,
-        valueTensor,
+        policyLogits,
+        valueLogitsSlice,
         legalMovesArr[i],
       )
 
@@ -291,17 +280,15 @@ class Maia {
 
 /**
  * Processes maia3 ONNX outputs. Maia3 outputs LDW (loss/draw/win) logits
- * and uses a 4352-dimensional move space.
+ * and uses a 4352-dimensional move space. Inference runs in the worker, so the
+ * main thread only sees plain arrays — no onnxruntime import here.
  */
 function processOutputsMaia3(
   fen: string,
-  logits_move: Tensor,
-  logits_value: Tensor,
+  logits: Float32Array,
+  wdl: Float32Array,
   legalMoves: Float32Array,
 ) {
-  const logits = logits_move.data as Float32Array
-  const wdl = logits_value.data as Float32Array
-
   // Model output channels: index 0 = Loss, 1 = Draw, 2 = Win (for side-to-move)
   const maxWdl = Math.max(wdl[0], wdl[1], wdl[2])
   const expL = Math.exp(wdl[0] - maxWdl)

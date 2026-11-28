@@ -3,7 +3,7 @@
 import { type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import PrefetchLink from '@/components/PrefetchLink';
-import { warmMaia } from '@/lib/engine/maiaSingleton';
+import { warmMaiaLazy } from '@/lib/engine/warmup';
 import { useLocalStorage } from 'usehooks-ts';
 import { useTranslations } from 'next-intl';
 import { UserButton, useAuth } from '@clerk/nextjs';
@@ -172,8 +172,8 @@ export default function DesktopSidebar() {
       <PrefetchLink
         key={item.href}
         href={item.href}
-        onWarmup={item.href === '/play' ? warmMaia : undefined}
-        onTouchStart={item.href === '/play' ? warmMaia : undefined}
+        onWarmup={item.href === '/play' ? warmMaiaLazy : undefined}
+        onTouchStart={item.href === '/play' ? warmMaiaLazy : undefined}
         title={collapsed ? `${t(item.labelKey)} (${item.shortcut || ''})` : undefined}
         className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 group relative ${
           active
