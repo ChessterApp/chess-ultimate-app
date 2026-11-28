@@ -63,7 +63,7 @@ export default function LearnClient({
 
       try {
         const token = await getToken()
-        const data = await apiFetch<Course[]>(`${process.env.NEXT_PUBLIC_API_URL}/api/courses?locale=${locale}&_v=${Date.now()}`, {
+        const data = await apiFetch<Course[]>(`${process.env.NEXT_PUBLIC_API_URL}/api/courses?locale=${locale}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
