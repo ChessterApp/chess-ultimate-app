@@ -1,10 +1,15 @@
 import { requireAccess } from '@/lib/require-access';
+import SuspendedGuard from '@/components/access/SuspendedGuard';
+import Loading from './loading';
 
-export default async function EditorLayout({
+export default function EditorLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireAccess('/editor');
-  return <>{children}</>;
+  return (
+    <SuspendedGuard guard={requireAccess('/editor')} fallback={<Loading />}>
+      {children}
+    </SuspendedGuard>
+  );
 }

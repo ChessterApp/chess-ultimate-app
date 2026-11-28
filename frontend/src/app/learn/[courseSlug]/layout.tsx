@@ -10,14 +10,10 @@
  */
 import { redirect } from 'next/navigation';
 import { resolveLearnCeiling } from '@/lib/learn-ceiling-server';
+import SuspendedGuard from '@/components/access/SuspendedGuard';
+import Loading from './loading';
 
-export default async function CourseCeilingGuardLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ courseSlug: string }>;
-}) {
+async function guardCourse(params: Promise<{ courseSlug: string }>): Promise<void> {
   const { courseSlug } = await params;
   const { policy, ceiling, courses } = await resolveLearnCeiling();
 
@@ -29,6 +25,18 @@ export default async function CourseCeilingGuardLayout({
       redirect('/learn?locked=level');
     }
   }
+}
 
-  return <>{children}</>;
+export default function CourseCeilingGuardLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ courseSlug: string }>;
+}) {
+  return (
+    <SuspendedGuard guard={guardCourse(params)} fallback={<Loading />}>
+      {children}
+    </SuspendedGuard>
+  );
 }

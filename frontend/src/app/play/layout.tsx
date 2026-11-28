@@ -1,10 +1,15 @@
 import { requireAccess } from '@/lib/require-access';
+import SuspendedGuard from '@/components/access/SuspendedGuard';
+import Loading from './loading';
 
-export default async function PlayLayout({
+export default function PlayLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireAccess('/play');
-  return <>{children}</>;
+  return (
+    <SuspendedGuard guard={requireAccess('/play')} fallback={<Loading />}>
+      {children}
+    </SuspendedGuard>
+  );
 }

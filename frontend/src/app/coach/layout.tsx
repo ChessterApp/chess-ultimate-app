@@ -1,5 +1,7 @@
 import type { Viewport } from 'next';
 import { requireAccess } from '@/lib/require-access';
+import SuspendedGuard from '@/components/access/SuspendedGuard';
+import Loading from './loading';
 
 // The root layout's viewport (segments do not merge it) plus
 // interactive-widget: the on-screen keyboard shrinks 100dvh where supported,
@@ -11,18 +13,19 @@ export const viewport: Viewport = {
   interactiveWidget: 'resizes-content',
 };
 
-export default async function CoachLayout({
+export default function CoachLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireAccess('/coach');
   return (
     // Phones: the page is a fixed full-screen shell (CoachShell); desktops get
     // the split layout at full height.
     // coach-theme: the page's colour variables (--coach-*, app/globals.css).
     <div className="coach-theme md:min-h-screen bg-(--coach-bg)">
-      {children}
+      <SuspendedGuard guard={requireAccess('/coach')} fallback={<Loading />}>
+        {children}
+      </SuspendedGuard>
     </div>
   );
 }
