@@ -100,4 +100,20 @@ describe('usePuzzleStep on a multi-move puzzle', () => {
     act(() => { vi.advanceTimersByTime(2000); });
     expect(hook.result.current.board.fens).toHaveLength(2);
   });
+
+  it('the same task sent again starts the panel over (tester, 28.11: the board at the start under «Задача решена»)', async () => {
+    const fen = '7k/8/6K1/8/8/8/B6B/8 w - - 0 1';
+    const hook = setup(fen, ['Be5#']);
+    await play(hook, 'h2', 'e5');
+    expect(hook.result.current.step.flow.state.phase).toBe('correct');
+    expect(hook.result.current.step.boardLocked).toBe(true);
+    // The coach's server puts the very same task up once more (a second «Дальше», a puzzle brought back).
+    act(() => {
+      hook.result.current.board.applyBoardAction({ type: 'set_puzzle', fen, solution: ['Be5#'] });
+    });
+    expect(hook.result.current.board.puzzleState).toMatchObject({ solved: false, currentMoveIndex: 0 });
+    expect(hook.result.current.step.flow.state).toMatchObject({ phase: 'idle', index: 0 });
+    expect(hook.result.current.step.boardLocked).toBe(false);
+    expect(hook.result.current.step.feedback).toBeNull();
+  });
 });

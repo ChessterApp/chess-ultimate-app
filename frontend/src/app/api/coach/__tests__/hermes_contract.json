@@ -42,7 +42,8 @@
    "speech_audio",
    "view_ply",
    "view_line",
-   "board_pgn"
+   "board_pgn",
+   "screen"
   ]
  },
  "POST /api/coach/create-checkout-session": {

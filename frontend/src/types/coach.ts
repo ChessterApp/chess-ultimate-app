@@ -157,6 +157,12 @@ export interface PuzzleState {
   solved: boolean;
   /** A warm-up puzzle's place in its set: «Задача 2 из 5» on the panel (tester, 18.11). */
   place?: { n: number; of: number };
+  /**
+   * Which `set_puzzle` put it up — a count of them. The same position sent again is a puzzle put up again: the
+   * panel starts over with it (tester 28.11: the board went back to the start while the panel still said «Задача
+   * решена»).
+   */
+  epoch?: number;
 }
 
 // ─── Coach Board State ───────────────────────────────────────────────────

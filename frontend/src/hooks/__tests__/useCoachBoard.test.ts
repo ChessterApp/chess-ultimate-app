@@ -75,7 +75,18 @@ describe('useCoachBoard', () => {
       solution: ['e4e5', 'f3d4'],
       currentMoveIndex: 0,
       solved: false,
+      epoch: 1,
     });
+  });
+
+  it('counts every set_puzzle: the same task sent again is a puzzle put up again (tester, 28.11)', () => {
+    const { result } = renderHook(() => useCoachBoard());
+    const task = { type: 'set_puzzle' as const, fen: '7k/8/6K1/8/8/8/B6B/8 w - - 0 1', solution: ['Be5#'] };
+    act(() => result.current.applyBoardAction(task));
+    const first = result.current.puzzleState?.epoch;
+    act(() => result.current.applyBoardAction(task));
+    expect(result.current.puzzleState?.epoch).toBe((first ?? 0) + 1);
+    expect(result.current.puzzleState?.solved).toBe(false);
   });
 
   it('keeps a warm-up puzzle\'s place in its set (tester, 18.11)', () => {

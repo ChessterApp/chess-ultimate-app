@@ -35,6 +35,7 @@ import ViewerMoveList from '@/components/coach/ViewerMoveList';
 import { coachApi, CoachApiError, SESSION_NOT_FOUND, type BoardRecord, type GameStateView } from '@/lib/coach/boards-api';
 import { clearSessionId, loadSessionId, saveSessionId } from '@/lib/coach/session-storage';
 import { coachMode, currentMode, initialCoachMode } from '@/lib/coach/coach-mode';
+import { screenEcho } from '@/lib/coach/screen-echo';
 import { coachRemark, movesWentBack, moveVerdict, rematchOptions, type GameStartOptions, type MoveVerdict } from '@/lib/coach/play';
 import {
   applyTabActions,
@@ -1191,7 +1192,9 @@ export default function CoachPage() {
         chatRef.current?.send(message);
       }}
       onNextPuzzle={() => chatRef.current?.send(t('promptPuzzle'))}
-      onExit={() => board.applyBoardAction({ type: 'set_fen', fen: board.fen })}
+      // ✕ leaves the puzzle on the page AND on the server (the position saved as the student's own): it was the
+      // page's alone, so the server went on thinking the puzzle was being solved (tester 28.11).
+      onExit={() => handleBoardActions([{ type: 'set_fen', fen: board.fen }])}
     />
   );
 
@@ -1221,6 +1224,7 @@ export default function CoachPage() {
       currentFen={chatFen}
       currentPgn={board.pgn}
       studyPgn={!activeGameId && !gameLive && !board.puzzleMode ? board.pgn : null}
+      screen={screenEcho(mode, board.puzzleMode ? board.puzzleState : null)}
       sessionId={sessionId}
       boardId={activeBoardId && !activeBoardId.startsWith('local-') ? activeBoardId : null}
       restoreHistory

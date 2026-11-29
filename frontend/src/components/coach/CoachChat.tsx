@@ -33,6 +33,7 @@ import type { CoachMode } from '@/lib/coach/coach-mode';
 import type { ReviewMomentsSummary } from '@/lib/coach/tool-summary';
 import { countDirectMessage, directPost } from '@/lib/coach/direct-client';
 import { urlFailure } from '@/lib/coach/url-failure';
+import type { ScreenEcho } from '@/lib/coach/screen-echo';
 
 /** «ход чёрных», "black to move", «қаралардың жүрісі» → 'b' (and White likewise); else null. */
 export function sideToMoveCommand(text: string): 'w' | 'b' | null {
@@ -73,6 +74,8 @@ interface CoachChatProps {
    * so the coach has its moves even in a session that did not exist when it was put up (prod 24.11).
    */
   studyPgn?: string | null;
+  /** What the page shows as the question is sent — its mode, the puzzle on the panel (lib/coach/screen-echo). */
+  screen?: ScreenEcho | null;
   sessionId: string | null;
   /** The board (tab) the student is looking at; sent as board_id on every turn. */
   boardId?: string | null;
@@ -210,6 +213,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     currentFen,
     currentPgn,
     studyPgn,
+    screen = null,
     sessionId,
     boardId,
     restoreHistory = false,
@@ -302,6 +306,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
   const getPgn = useCallback(() => currentPgnRef.current, []);
   const studyPgnRef = useRef(studyPgn);
   studyPgnRef.current = studyPgn;
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
 
   // Shared conversation memory: text and voice must use the SAME Hermes session
   // id. Track the active id in a ref so voice callbacks read it synchronously,
@@ -880,6 +886,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
         view_line: viewLineRef.current ?? undefined,
         // The study board's game: Hermes loads it when the session has not got it (24.11).
         board_pgn: studyPgnRef.current?.trim() ? studyPgnRef.current : undefined,
+        // What the page shows now: the server's record of the student's tasks is checked against it (29.11).
+        screen: screenRef.current ?? undefined,
       };
       const request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal };
       // A spoken turn goes straight to the coach server when the direct path is on (23.11): the language the site's

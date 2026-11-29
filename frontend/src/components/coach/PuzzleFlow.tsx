@@ -62,8 +62,10 @@ export function usePuzzleStep(
   const flow = useStepFlow(total, onStepComplete);
   const replyDue = puzzleReplyDue(puzzle);
 
-  // A new puzzle (the coach sent one, or a session was restored): start over.
-  const puzzleKey = puzzle ? `${puzzle.fen}|${puzzle.solution.join(' ')}` : '';
+  // A puzzle put up (the coach sent one — the same one again too — or a session was restored): start over. The key
+  // was the position and the solution alone, so a task the server sent a second time reset the board and left the
+  // panel on «Задача решена», the board locked under it (tester 28.11).
+  const puzzleKey = puzzle ? `${puzzle.fen}|${puzzle.solution.join(' ')}|${puzzle.epoch ?? 0}` : '';
   const { restart } = flow;
   useEffect(() => {
     // A puzzle restored part-way starts at the student's next move, its last move shown (19.11).
