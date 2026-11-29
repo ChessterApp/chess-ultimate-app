@@ -25,6 +25,7 @@ vi.mock('../pollSubscription', () => ({
 }));
 
 import UpgradeSuccessContent, { SUCCESS_REDIRECT_MS } from '../UpgradeSuccessContent';
+import { fetchQuery, fullKey, isFresh, setCacheUser } from '@/lib/cache/queryCache';
 
 describe('UpgradeSuccessContent', () => {
   beforeEach(() => {
@@ -84,5 +85,17 @@ describe('UpgradeSuccessContent', () => {
     expect(screen.getByRole('link', { name: 'support@chesster.io' }).getAttribute('href')).toBe(
       'mailto:support@chesster.io',
     );
+  });
+
+  it('invalidates the cached subscription status once activation succeeds', async () => {
+    vi.useRealTimers();
+    setCacheUser('u1');
+    const key = fullKey('u1', 'subscription/status');
+    await fetchQuery(key, async () => ({ active: false }));
+    const { rerender } = render(<UpgradeSuccessContent />);
+    expect(isFresh(key, 60_000)).toBe(true);
+    hookState.current = { phase: 'success', plan: 'yearly' };
+    rerender(<UpgradeSuccessContent />);
+    expect(isFresh(key, 60_000)).toBe(false);
   });
 });

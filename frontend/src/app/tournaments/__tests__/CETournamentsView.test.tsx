@@ -25,6 +25,7 @@ import {
   within,
 } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import { fetchQuery, fullKey, isFresh, setCacheUser } from '@/lib/cache/queryCache';
 
 import en from '../../../../messages/en.json';
 import ru from '../../../../messages/ru.json';
@@ -554,5 +555,39 @@ describe('CETournamentsView — cancel', () => {
     // The roster panel no longer lists the cancelled member.
     const roster = document.querySelector('.roster');
     expect(within(roster as HTMLElement).queryByText('Aidos')).toBeNull();
+  });
+});
+
+describe('CETournamentsView — client data cache', () => {
+  const TOURNAMENTS_KEY = fullKey('u1', 'tournaments/list/all');
+  beforeEach(async () => {
+    setCacheUser('u1');
+    await fetchQuery(TOURNAMENTS_KEY, async () => []);
+  });
+
+  it('a successful register invalidates the cached tournament lists', async () => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ registration_id: 'reg-9' }) });
+    renderView({ state: 'verified', studentName: 'Nurlan Sat' }, [makeCard()]);
+    expandBranch();
+    fireEvent.click(screen.getByRole('button', { name: en.ceTournaments.register }));
+    await waitFor(() => expect(isFresh(TOURNAMENTS_KEY, 60_000)).toBe(false));
+  });
+
+  it('a successful cancel invalidates them too, a rejected register does not', async () => {
+    fetchMock.mockResolvedValue({ ok: false, json: async () => ({ error: 'full' }) });
+    renderView({ state: 'verified', studentName: 'Nurlan Sat' }, [makeCard()]);
+    expandBranch();
+    fireEvent.click(screen.getByRole('button', { name: en.ceTournaments.register }));
+    await waitFor(() => expect(screen.getByText(en.ceTournaments.errors.full)).toBeTruthy());
+    expect(isFresh(TOURNAMENTS_KEY, 60_000)).toBe(true);
+    cleanup();
+
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    renderView({ state: 'verified', studentName: 'Aidos' }, [
+      makeCard({ registration_id: 'reg-1', roster: ['Aidos'] }),
+    ]);
+    expandBranch();
+    fireEvent.click(screen.getByRole('button', { name: en.ceTournaments.cancelRegistration }));
+    await waitFor(() => expect(isFresh(TOURNAMENTS_KEY, 60_000)).toBe(false));
   });
 });

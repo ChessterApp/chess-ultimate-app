@@ -11,7 +11,7 @@ import { AnimatedChessBoard, PuzzleSequence } from '@/components/chess'
 import type { BoardStateReport, TutorPuzzleContext } from '@/components/chess'
 import LessonLoading from './loading'
 import { courseDetailQuery, lessonQuery } from '@/lib/cache/queries'
-import { fetchQuery, fullKey, getData, isFresh, prefetch, readEntry } from '@/lib/cache/queryCache'
+import { fetchQuery, fullKey, getData, isFresh, readEntry } from '@/lib/cache/queryCache'
 import { useCacheUser } from '@/lib/cache/useCachedQuery'
 import { invalidateAfter } from '@/lib/cache/invalidation'
 import Link from 'next/link'
@@ -375,7 +375,10 @@ export default function LessonPage() {
       // Progress, course checkmarks, XP/coins/standings all moved.
       void invalidateAfter('lessonCompleted')
       // Warm the course page the celebration redirects to.
-      void prefetch(courseDetailQuery(courseSlug, locale).key, courseDetailQuery(courseSlug, locale).fetcher)
+      if (cacheUser) {
+        const course = courseDetailQuery(courseSlug, locale)
+        fetchQuery(fullKey(cacheUser, course.key), course.fetcher, { getToken }).catch(() => {})
+      }
       return true
     } catch (err) {
       console.error('Failed to mark lesson complete:', err)
