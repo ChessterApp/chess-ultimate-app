@@ -66,7 +66,9 @@ describe('useCachedQuery', () => {
     const fetcher = vi.fn(async () => ++n)
     const { result } = renderHook(() => useCachedQuery('progress', fetcher))
     await waitFor(() => expect(result.current.data).toBe(1))
-    act(() => invalidate('progress'))
+    act(() => {
+      void invalidate('progress')
+    })
     await waitFor(() => expect(result.current.data).toBe(2))
   })
 

@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import { useSubscriptionActivation } from './pollSubscription';
 
 export const SUCCESS_REDIRECT_MS = 5000;
@@ -33,6 +34,8 @@ export default function UpgradeSuccessContent() {
     if (!activatedRef.current) {
       activatedRef.current = true;
       track(ANALYTICS_EVENTS.SUBSCRIPTION_ACTIVATED_CLIENT, { tier: state.plan });
+      // The shell's subscription status was read before checkout; refresh it.
+      void invalidateAfter('subscriptionChanged');
     }
     const timer = setTimeout(() => router.push('/learn'), SUCCESS_REDIRECT_MS);
     return () => clearTimeout(timer);

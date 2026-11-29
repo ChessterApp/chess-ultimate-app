@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 
 // Fallback banner text when the server does not supply a message (server stays
 // the source of truth for the League C level gate).
@@ -77,6 +78,7 @@ export default function TournamentRegisterPage() {
       });
 
       if (res.ok) {
+        void invalidateAfter('tournamentRegistration');
         router.push(`/tournaments/${tournamentId}`);
       } else {
         const data = await res.json();

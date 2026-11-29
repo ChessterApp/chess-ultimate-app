@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { tournamentsCalendarQuery, tournamentsListQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
 
 interface Tournament {
   id: string;
@@ -99,10 +101,8 @@ export default function TournamentsCalendar() {
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth());
-  const [tournaments, setTournaments] = useState<Tournament[]>([]);
   const [view, setView] = useState<'calendar' | 'list'>('calendar');
   const [statusFilter, setStatusFilter] = useState('');
-  const [loading, setLoading] = useState(true);
   // The calendar grid is unusable at phone widths, so force the list view on
   // small screens. Desktop keeps the calendar/list toggle unchanged.
   const [isMobile, setIsMobile] = useState(
@@ -117,39 +117,13 @@ export default function TournamentsCalendar() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  useEffect(() => {
-    fetchTournaments();
-  }, [year, month, statusFilter, effectiveView]);
-
-  async function fetchTournaments() {
-    setLoading(true);
-    try {
-      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || '';
-      const params = new URLSearchParams();
-      if (effectiveView === 'calendar') {
-        // Fetch calendar data
-        params.set('year', year.toString());
-        params.set('month', (month + 1).toString());
-        const res = await fetch(`${backendUrl}/api/tournaments/calendar?${params}`);
-        if (res.ok) {
-          const data = await res.json();
-          setTournaments(data.tournaments || []);
-        }
-      } else {
-        // Fetch list data
-        if (statusFilter) params.set('status', statusFilter);
-        const res = await fetch(`${backendUrl}/api/tournaments?${params}`);
-        if (res.ok) {
-          const data = await res.json();
-          setTournaments(data.tournaments || []);
-        }
-      }
-    } catch {
-      setTournaments([]);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const { data, isLoading: loading } = useQueryDef(
+    effectiveView === 'calendar'
+      ? tournamentsCalendarQuery<Tournament>(year, month + 1)
+      : tournamentsListQuery<Tournament>(statusFilter),
+    { public: true },
+  );
+  const tournaments = data ?? [];
 
   function prevMonth() {
     if (month === 0) { setMonth(11); setYear(year - 1); }

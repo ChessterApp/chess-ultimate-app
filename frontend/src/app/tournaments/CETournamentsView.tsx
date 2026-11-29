@@ -24,6 +24,7 @@ import {
   useState,
 } from 'react';
 import Link from 'next/link';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import { useTranslations, useLocale } from 'next-intl';
 
 export type { CETournamentCard, CEBranchRef } from '@/lib/ce-tournaments-data';
@@ -791,6 +792,7 @@ export default function CETournamentsView({
               : it,
           ),
         );
+        void invalidateAfter('tournamentRegistration');
       } catch {
         setItems((prev) =>
           prev.map((it) => (it.id === card.id ? original : it)),
@@ -863,6 +865,8 @@ export default function CETournamentsView({
           setFeedback(card.id, {
             error: resolveError(data, 'errors.cancelFailed'),
           });
+        } else {
+          void invalidateAfter('tournamentRegistration');
         }
       } catch {
         setItems((prev) =>

@@ -211,9 +211,13 @@ export function fetchQuery<T>(
   const gen = generation
   const isCurrent = () => gen === generation && store.get(full) === e && e.seq === seq
 
-  const p = Promise.resolve()
-    .then(() => fetcher(opts.getToken ?? tokenGetter))
-    .then(
+  let started: Promise<T>
+  try {
+    started = Promise.resolve(fetcher(opts.getToken ?? tokenGetter))
+  } catch (error) {
+    started = Promise.reject(error)
+  }
+  const p = started.then(
       (data) => {
         if (!isCurrent()) return data
         const t = Date.now()

@@ -155,7 +155,8 @@ export const companionQuery = <T>(): QueryDef<Linked<T> | { gone: true }> => ({
  */
 export const subscriptionStatusQuery = <T>(): QueryDef<T> => ({
   key: 'subscription/status',
-  fetcher: () => sameOriginGet<T>('/api/subscription/status'),
+  // Read the body whatever the status (error bodies carry `active: false`).
+  fetcher: async () => (await fetch('/api/subscription/status')).json() as Promise<T>,
   staleTime: 0,
 })
 

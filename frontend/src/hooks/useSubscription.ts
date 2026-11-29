@@ -1,10 +1,19 @@
 'use client';
 
-import { useState, useEffect, createContext, useContext } from 'react';
+import { createContext, useContext } from 'react';
 import { useAuth } from '@clerk/nextjs';
 import { LOCAL_FIRST_SUBSCRIPTION } from '@/lib/feature-flags';
 import { useQuery } from '@powersync/react';
 import { isSubscriptionActive } from '@/lib/subscription-status';
+import { subscriptionStatusQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
+
+interface SubscriptionStatusResponse {
+  active?: boolean;
+  plan?: string | null;
+  status?: string | null;
+  trialEnd?: string | null;
+}
 
 export interface SubscriptionState {
   loading: boolean;
@@ -76,51 +85,36 @@ const LOADING: SubscriptionState = { loading: true, active: false, plan: null, s
 const INACTIVE: SubscriptionState = { loading: false, active: false, plan: null, status: null, trialEnd: null };
 
 /**
- * Legacy fetch-based subscription fetch.
+ * Legacy fetch-based subscription fetch, through the client data cache
+ * (`subscription/status`, invalidated on checkout return).
  *
- * The state is derived per render: until Clerk has loaded, and until
- * /api/subscription/status has answered for the current user, it is
- * `loading`. Before, the effect stored "not loading, inactive" while Clerk was
- * still loading, so the first signed-in render showed the paywall to premium
- * users until the status call returned (2026-10-14).
+ * Until Clerk has loaded, and until /api/subscription/status has answered for
+ * the current user, it is `loading` — never "inactive", which would flash the
+ * paywall at premium users (2026-10-14). Display only: access is enforced
+ * server-side.
  */
 function useSubscriptionLegacy(
   isLoaded: boolean | undefined,
   isSignedIn: boolean | undefined,
   userId: string | null | undefined,
 ): SubscriptionState {
-  const [result, setResult] = useState<{ userId: string; state: SubscriptionState } | null>(null);
-
-  useEffect(() => {
-    if (!isLoaded || !isSignedIn || !userId) return;
-    let cancelled = false;
-    fetch('/api/subscription/status')
-      .then(res => res.json())
-      .then(data => {
-        if (cancelled) return;
-        setResult({
-          userId,
-          state: {
-            loading: false,
-            active: data.active || false,
-            plan: data.plan || null,
-            status: data.status || null,
-            trialEnd: data.trialEnd || null,
-          },
-        });
-      })
-      .catch(() => {
-        if (!cancelled) setResult({ userId, state: INACTIVE });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [isLoaded, isSignedIn, userId]);
+  const signedIn = !!(isLoaded && isSignedIn && userId);
+  const { data, error } = useQueryDef(
+    signedIn ? subscriptionStatusQuery<SubscriptionStatusResponse>() : null,
+  );
 
   if (!isLoaded) return LOADING;
-  if (!isSignedIn || !userId) return INACTIVE;
-  if (!result || result.userId !== userId) return LOADING;
-  return result.state;
+  if (!signedIn) return INACTIVE;
+  if (data) {
+    return {
+      loading: false,
+      active: data.active || false,
+      plan: data.plan || null,
+      status: data.status || null,
+      trialEnd: data.trialEnd || null,
+    };
+  }
+  return error ? INACTIVE : LOADING;
 }
 
 export function useSubscriptionFetch(): SubscriptionState {

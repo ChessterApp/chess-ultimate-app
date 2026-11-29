@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Leaderboard from '@/components/ratings/Leaderboard';
+import { leaderboardQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
 
 interface LeaderboardEntry {
   user_id: string;
@@ -14,35 +16,13 @@ interface LeaderboardEntry {
 }
 
 export default function LeaderboardPage() {
-  const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
-  const [loading, setLoading] = useState(true);
   const [league, setLeague] = useState('');
   const [includeProvisional, setIncludeProvisional] = useState(false);
-
-  useEffect(() => {
-    fetchLeaderboard();
-  }, [league, includeProvisional]);
-
-  async function fetchLeaderboard() {
-    setLoading(true);
-    try {
-      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || '';
-      const params = new URLSearchParams();
-      if (league) params.set('league', league);
-      if (includeProvisional) params.set('include_provisional', 'true');
-      params.set('limit', '50');
-
-      const res = await fetch(`${backendUrl}/api/ratings/leaderboard?${params}`);
-      if (res.ok) {
-        const data = await res.json();
-        setEntries(data.leaderboard || []);
-      }
-    } catch {
-      setEntries([]);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const { data, isLoading: loading } = useQueryDef(
+    leaderboardQuery<LeaderboardEntry>(league, includeProvisional),
+    { public: true },
+  );
+  const entries = data ?? [];
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">

@@ -121,7 +121,9 @@ export function useCachedQuery<T>(
   return {
     data: entry.data,
     error: entry.error,
-    isLoading: !!full && entry.data === undefined && entry.error === undefined,
+    // Also loading while Clerk resolves the user (keyUser undefined).
+    isLoading:
+      enabled && !!key && keyUser !== null && entry.data === undefined && entry.error === undefined,
     isValidating: entry.isValidating,
     refetch,
     mutate,
