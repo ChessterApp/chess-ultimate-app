@@ -211,16 +211,17 @@ def _sync_session_board(session, board_actions: list[dict]) -> None:
         if not fen:
             continue
         try:
+            if atype == ActionType.SET_PUZZLE.value:
+                # A puzzle put up in voice — the page's get_puzzle call or the model's own board_control — goes on
+                # the board as in the text turn: a puzzle with its solution, in the session's record of tasks, a
+                # warm-up at it (Session.apply_board_actions, src/tasks.py). Until 29.11 only its position was kept
+                # here, so in voice the board was never a puzzle's: no solution to guard, no task to count.
+                session.apply_board_actions([action])
+                continue
             session.set_board_state(fen)
             board = session.get_board(session.active_board_id)
             if board is not None:
                 board.mark_coach(str(atype))  # a tool's position, not the student's own (2026-10-20)
-            if atype == ActionType.SET_PUZZLE.value and session.warmup is not None:
-                # A puzzle of the warm-up put up in voice — the page's get_puzzle call or the model's own
-                # board_control: the warm-up is at it now, as in the text turn (src/warmup.put_up, 18.11).
-                from src import warmup
-
-                warmup.put_up(session, action.get("puzzle_id"), fen)
         except (ValueError, TypeError):
             logger.debug("Skipping board sync for invalid FEN: %s", fen)
 

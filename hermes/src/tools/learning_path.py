@@ -868,8 +868,11 @@ def get_lesson(
                                "action_type=set_puzzle, fen=<fen> and solution=<solution>.")
     if show:
         diagram = (out.get("diagrams") or [None])[0]
+        # The lesson's own task carries the id every other door knows it by (src/tools/puzzles.lesson_task_id):
+        # it is the same task for the request for the next one, not a stranger to it (tester 28.11).
         shown = out.get("board_puzzle") or next(
-            ({"fen": p["fen"], "solution": p["solution"]} for p in out.get("puzzles") or [] if p.get("fen")),
+            ({"fen": p["fen"], "solution": p["solution"], "puzzle_id": f"site:{row['id']}:{p['n']}"}
+             for p in out.get("puzzles") or [] if p.get("fen")),
             None,
         )
         if diagram and not out.get("board_puzzle"):
@@ -883,7 +886,7 @@ def get_lesson(
                 "set_puzzle from `puzzles` when the student is ready."
             )
         elif shown:
-            out["board_actions"] = [{"type": "set_puzzle", "fen": shown["fen"], "solution": shown["solution"]}]
+            out["board_actions"] = [{"type": "set_puzzle", **shown}]
             out["board_hint"] = "The lesson's exercise is ALREADY on the board as a puzzle; guide the student through it."
         if shown:
             # The site's listed solution, checked by the engine: 21 of its 1896 tasks list one that loses, is
@@ -996,6 +999,18 @@ def _handle_get_lesson(args: dict, **kwargs) -> str:
 
         warmup.left_for(_tool_session(kwargs), result)
     except Exception:  # noqa: BLE001 — the warm-up's bookkeeping never breaks a tool
+        pass
+    try:  # the lesson is on the board: «Дальше» goes on with ITS tasks (src/tools/puzzles.line_up_lesson, 29.11)
+        from src.sessions import _tool_session
+        from src.tools.puzzles import line_up_lesson
+
+        lined = line_up_lesson(_tool_session(kwargs), result)
+        if lined and isinstance(result, dict):
+            result["tasks_lined_up"] = lined
+            result["tasks_hint"] = (f"The system has lined up the lesson's other {lined} task{'s' if lined != 1 else ''}: "
+                                    "when the student solves the one on the board, gives up, or asks for a task, they "
+                                    "say «дальше» and the system puts the next one up — do not set one up yourself.")
+    except Exception:  # noqa: BLE001 — the lesson is told as it was
         pass
     return json.dumps(result, ensure_ascii=False)
 

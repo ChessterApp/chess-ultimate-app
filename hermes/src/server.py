@@ -1966,6 +1966,12 @@ class CoachChatRequest(CoachRequest):
     # sees, moves and all. A game put up before the session existed reached the server as its last position only — the
     # coach reviewed the Opera Game's final position and asked for its moves (prod 24.11, a .pgn file in a new session).
     board_pgn: Optional[str] = Field(default=None, max_length=60000)
+    # What the student's screen shows as the question is sent (the clients of 29.11): {"mode": "explore" | "puzzle" |
+    # "play" | "moments" | "viewer", "puzzle": {"fen": its start, "solved": bool, "step": n}, "moment": n}. The mode
+    # was the page's own and never told: a puzzle panel closed with ✕ left the position where it was, so for the
+    # server the puzzle was still being solved and «дальше» skipped it (tester 28.11). Read by src/tasks.reconcile;
+    # a client that sends none is read as before, from its board alone.
+    screen: Optional[dict] = None
 
 
 class CoachSessionCreateRequest(CoachRequest):
@@ -2458,6 +2464,16 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         except ValueError:
             pass  # ignore invalid FEN, use existing board state
     active_board = session.ensure_board()
+    # The screen's own account of what it shows, against the session's record of tasks (src/tasks.reconcile): a
+    # puzzle panel closed, a puzzle solved before its last position was saved, a puzzle the page re-opened by itself.
+    try:
+        from src import tasks as _tasks
+
+        screen_change = _tasks.reconcile(session, active_board, body.screen)
+        if screen_change:
+            logger.info("screen reconcile: %s (session %s)", screen_change, session_id)
+    except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
+        logger.debug("screen reconcile failed", exc_info=True)
     # «Разобрать» after a game with the coach comes with the page's study board: the review is of that game — its
     # record, its facts, its scan (src/server._our_game_board, 18.11).
     try:
@@ -4651,6 +4667,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         try:  # a warm-up left in this turn: the server's closing line (src/warmup.tail_line, 26.11)
             from src import warmup as _warmup_tail
 
+            _warmup_tail.left_in_turn(session)   # whatever replaced its puzzle in this turn: said now
             tail = _warmup_tail.tail_line(session, answer_text, turn_language)
         except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
             tail = ""

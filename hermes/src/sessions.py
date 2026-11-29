@@ -117,6 +117,9 @@ class Session(BaseModel):
     # The warm-up the queue belongs to, when it is one (src/warmup.py, 18.11): its puzzles in their order, the one
     # put up last, which were solved on the board and which had their solution shown. Not serialized, as the queue.
     _warmup: Optional[dict] = PrivateAttr(default=None)
+    # Every task that went on a board of this session, by its position, with its state — up, solved, shown, left
+    # (src/tasks.py, 29.11): the one record every door writes to and reads. Not serialized, as the queue.
+    _tasks: dict = PrivateAttr(default_factory=dict)
     # The number of the student's messages when a database tool (search_master_games, get_game_pgn,
     # find_games_by_position) last ran: the next turns keep those tools — «загрузи вторую» after a search
     # (src/tool_selector.game_context_tools, review 03.11). Not serialized: after a restart the messages and the
@@ -233,12 +236,28 @@ class Session(BaseModel):
 
     @property
     def puzzles_shown(self) -> set:
-        """Every puzzle id put up in this session, and the ones on its boards now."""
+        """Every puzzle id put up or lined up in this session, and the ones on its boards now. A task that came with
+        no id (a lesson's, the model's own set_puzzle) is known by its position — ``puzzle_keys_shown``."""
         ids = set(self._puzzles_shown)
+        try:
+            from src import tasks
+
+            ids |= tasks.seen_ids(self)
+        except Exception:  # noqa: BLE001
+            pass
         for b in self.boards:
             if b.puzzle and b.puzzle.get("puzzle_id"):
                 ids.add(str(b.puzzle["puzzle_id"]))
         return ids
+
+    @property
+    def puzzle_keys_shown(self) -> dict:
+        """The positions (pieces and side to move) of every task that went on a board of this session, whoever put it
+        there, each with the id it came with (None when its door named none): the next task asked for is never one
+        of them (src/tasks.py, src/tools/puzzles._seen)."""
+        from src import tasks
+
+        return tasks.seen_keys(self)
 
     def lock_board(self, fen: Optional[str], strict: bool = False, reason: str = "asked") -> None:
         self._board_lock = fen
@@ -316,11 +335,14 @@ class Session(BaseModel):
                 self._persistence.update_board_state(self.id, board.fen)
         if self._persistence is not None:
             self._persistence.persist_board(board.to_public())
-        if self._warmup is not None:
-            # The final position of a warm-up puzzle on a board: solved (src/warmup.note_board, 18.11).
-            from src import warmup
+        try:
+            # What the save tells of the task on this board: solved at the end of its solution, left when the board
+            # holds something else now (src/tasks.saved — for every task, a warm-up's or not).
+            from src import tasks
 
-            warmup.note_board(self, board)
+            tasks.saved(self, board)
+        except Exception:  # noqa: BLE001 — bookkeeping never keeps a board from being saved
+            pass
         _board_changed(self, board)
 
     def remove_board(self, board_id: str) -> bool:
@@ -358,15 +380,33 @@ class Session(BaseModel):
                     if action.get("type") == "load_pgn" and isinstance(action.get("game_id"), int):
                         source["twic_game_id"] = action["game_id"]
                     target.source = source or None
-                if action.get("type") == "set_puzzle" and self._warmup is not None:
-                    # A puzzle of the warm-up put up by anyone — the server's step, the model's own board_control:
-                    # the warm-up is at it now (src/warmup.put_up).
-                    from src import warmup
-
-                    warmup.put_up(self, action.get("puzzle_id"), action.get("fen"))
+                if action.get("type") == "set_puzzle":
+                    self.note_puzzle_up(target, action)
                 self.save_board(target)
                 changed = target
         return changed
+
+    def note_puzzle_up(self, board: Board, action: dict) -> None:
+        """A puzzle went on *board* — by the server's step, a lesson, the model's own board_control, the voice
+        tools: it is in the session's record of tasks (src/tasks.went_up), and a warm-up it belongs to is at it now
+        (src/warmup.put_up). The one place every door passes."""
+        try:
+            from src import tasks
+
+            tasks.went_up(self, board, action)
+            # …and it is not waiting in the queue any more, whoever put it up (the model's own set_puzzle of a
+            # lined-up task of the lesson: «дальше» after it is the next one, not that one again)
+            # A door that names the task takes that task off the queue; one that names none, the task on that position.
+            up, pid = tasks.key_of(action.get("fen")), action.get("puzzle_id")
+            self._puzzle_queue = [p for p in self._puzzle_queue
+                                  if not (str(p.get("puzzle_id")) == str(pid) if pid not in (None, "")
+                                          else tasks.key_of(p.get("fen")) == up)]
+        except Exception:  # noqa: BLE001 — bookkeeping never keeps a puzzle off the board
+            pass
+        if self._warmup is not None:
+            from src import warmup
+
+            warmup.put_up(self, action.get("puzzle_id"), action.get("fen"))
 
     def set_title(self, title: str) -> None:
         self.title = (title or "").strip()[:120]

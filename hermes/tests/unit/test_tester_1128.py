@@ -29,8 +29,9 @@ def _warm(at: int = 0):
     for i in range(at + 1):
         if i:
             s.warmup["at"] = i
-        s.set_board_state(puzzles[i]["fen"])
-        warmup.put_up(s, puzzles[i]["puzzle_id"], puzzles[i]["fen"])
+        # as every door puts a puzzle up: a ``set_puzzle`` applied to the session's board
+        s.apply_board_actions([{"type": "set_puzzle", "fen": puzzles[i]["fen"], "solution": puzzles[i]["solution"],
+                                "puzzle_id": puzzles[i]["puzzle_id"]}])
     return s
 
 

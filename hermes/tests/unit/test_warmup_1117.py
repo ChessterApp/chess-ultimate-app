@@ -261,11 +261,17 @@ def test_the_text_turn_puts_the_warm_up_on_the_board_itself():
         agent.chat.side_effect = _chat
         mock_agent.return_value = agent
 
+        shown = {"fen": chess.STARTING_FEN}
+
         def turn(text):
+            # the page sends the position its board shows: the puzzle's, once one is up (a starting position sent
+            # over a puzzle is the student having left it — src/tasks.py, 29.11)
             resp = client.post("/api/coach/chat", headers=user,
-                               json={"message": text, "session_id": sid, "fen": chess.STARTING_FEN, "locale": "ru"})
+                               json={"message": text, "session_id": sid, "fen": shown["fen"], "locale": "ru"})
             frames = [json.loads(line[6:]) for line in resp.text.splitlines() if line.startswith("data: ")]
             puzzles = [a for f in frames for a in f.get("board_actions", []) if a.get("type") == "set_puzzle"]
+            if puzzles:
+                shown["fen"] = puzzles[-1]["fen"]
             cards = [f["tool_result"]["summary"] for f in frames
                      if isinstance(f.get("tool_result"), dict) and f["tool_result"].get("tool") == "get_puzzle"]
             return puzzles, cards

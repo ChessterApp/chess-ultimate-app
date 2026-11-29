@@ -581,9 +581,15 @@ class TestPaused:
         assert "[Warm-up paused]" in t.message and "adds its own closing line" in t.message
         again = t.turn("А какой план у белых?", fen="r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6")
         assert "Разминка" not in again["text"]
-        # The student is back on the puzzle's own board and says «дальше»: theirs to skip — the next one.
+        # «Дальше» — what the break promised («…чтобы вернуться к ней»): the puzzle left unsolved, again. The page's
+        # board showing its position is not the puzzle being solved (the board was the game's meanwhile, and no
+        # puzzle has gone up since): until 29.11 the position alone was read as «back at the puzzle — theirs to
+        # skip», and the second one came (src/tasks.py: where the student is, is asked of the puzzle board).
         back = t.turn("дальше", fen=shown["fen"])
-        assert back["text"].startswith("Задача 2 из 5.")
+        assert back["text"].startswith("Задача 1 из 5.")
+        # Up again and still unsolved: now «дальше» is theirs to skip it.
+        skip = t.turn("дальше", fen=shown["fen"])
+        assert skip["text"].startswith("Задача 2 из 5.")
 
     def test_дальше_brings_back_the_puzzle_left_unsolved(self):
         """«…напиши «дальше», чтобы вернуться к ней» — and the fourth came, the third left unsolved (tester 26.11)."""

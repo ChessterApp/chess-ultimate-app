@@ -280,7 +280,9 @@ class _WarmSession(NS):
 def _warm(board_fen, messages=()):
     start = "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1"
     state = {"ids": ["p1", "p2", "p3", "p4", "p5"], "lines": {"p4": [warmup._key(start)]}, "at": 3, "over": False}
-    return _WarmSession(warmup=state, boards=[NS(kind="study", fen=board_fen or start)], messages=list(messages)), start
+    # the board in front of the student is a puzzle board holding the warm-up's fourth puzzle (src/warmup._on_its_own)
+    board = NS(kind="puzzle", fen=board_fen or start, puzzle={"fen": start, "puzzle_id": "p4"})
+    return _WarmSession(warmup=state, boards=[board], messages=list(messages)), start
 
 
 def test_an_example_put_over_the_warm_up_is_said_in_that_answer():
@@ -288,7 +290,7 @@ def test_an_example_put_over_the_warm_up_is_said_in_that_answer():
     result = {"board_actions": [{"type": "set_fen", "fen": rule_examples.EXAMPLES[1]["fen"]}]}
     warmup.left_for(session, result)
     assert "puzzle 4 of 5" in result["warmup_note"] and session.warmup["paused_said"]
-    session.boards[0].fen = rule_examples.EXAMPLES[1]["fen"]
+    session.boards[0] = NS(kind="study", fen=rule_examples.EXAMPLES[1]["fen"], puzzle=None)   # the example replaced it
     session.messages.append(_coach("Рокировка — это… Разминка на паузе: задача 4 из 5, «дальше» вернёт её."))
     assert warmup.paused(session) is None  # said by the coach: not again
 
@@ -296,7 +298,7 @@ def test_an_example_put_over_the_warm_up_is_said_in_that_answer():
 def test_the_server_says_the_break_when_the_coach_did_not():
     session, _ = _warm(None, [_user("что такое рокировка, покажи")])
     warmup.left_for(session, {"board_actions": [{"type": "set_fen", "fen": rule_examples.EXAMPLES[1]["fen"]}]})
-    session.boards[0].fen = rule_examples.EXAMPLES[1]["fen"]
+    session.boards[0] = NS(kind="study", fen=rule_examples.EXAMPLES[1]["fen"], puzzle=None)   # the example replaced it
     session.messages.append(_coach("Рокировка — это ход короля и ладьи."))
     assert warmup.paused(session) == {"n": 4, "of": 5}
 

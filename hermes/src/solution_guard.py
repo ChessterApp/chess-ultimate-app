@@ -45,10 +45,10 @@ def reveal(session, board_rec) -> None:
         return
     board_rec.puzzle = {**pz, REVEALED: True}
     try:
-        # A puzzle of the warm-up whose solution was shown is not one the student solved (src/warmup.py, 18.11).
-        from src import warmup
+        # A task whose solution was shown is not one the student solved (src/tasks.py; a warm-up counts by it).
+        from src import tasks
 
-        warmup.note_shown(session, pz.get("puzzle_id"))
+        tasks.revealed(session, board_rec)
     except Exception:  # noqa: BLE001 — bookkeeping never keeps the solution from the student
         pass
     try:
