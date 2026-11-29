@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import LoadingScreen from '@/components/LoadingScreen';
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
+import { cupQuery, seasonsQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
 
 interface LegionRow {
   legion: { id: string; name: string; crest_url?: string | null; color_primary?: string | null };
@@ -38,30 +39,14 @@ function daysLeft(endsAt: string): number {
 
 export default function CupPage() {
   const t = useTranslations('gamification');
-  const [data, setData] = useState<CupData | null>(null);
-  const [archive, setArchive] = useState<ArchiveSeason[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [linked, setLinked] = useState(true);
+  const { data: view, isLoading } = useQueryDef(cupQuery<CupData>());
+  const linked = view?.linked !== false;
+  const data = view?.linked ? view.data : null;
+  // The archive was fetched after the cup view; it never blocked the page body.
+  const { data: seasons } = useQueryDef(linked ? seasonsQuery<{ seasons?: ArchiveSeason[] }>() : null);
+  const archive = (seasons?.seasons ?? []).filter((s) => s.status === 'closed');
 
-  useEffect(() => {
-    (async () => {
-      const res = await fetch('/api/gamification/cup');
-      if (res.status === 403) {
-        setLinked(false);
-        setLoading(false);
-        return;
-      }
-      if (res.ok) setData(await res.json());
-      const arc = await fetch('/api/gamification/seasons');
-      if (arc.ok) {
-        const d = await arc.json();
-        setArchive((d.seasons ?? []).filter((s: ArchiveSeason) => s.status === 'closed'));
-      }
-      setLoading(false);
-    })();
-  }, []);
-
-  if (loading) return <LoadingScreen isVisible={true} />;
+  if (isLoading) return <SectionSkeleton variant="list" />;
 
   if (!linked) {
     return (

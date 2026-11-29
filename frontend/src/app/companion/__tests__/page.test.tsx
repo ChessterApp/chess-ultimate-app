@@ -15,6 +15,7 @@ import kz from '../../../../messages/kz.json';
 
 const flags = vi.hoisted(() => ({ on: true }));
 vi.mock('@/lib/feature-flags', () => ({
+  INSTANT_LOADING: false,
   get COMPANION_ENABLED() {
     return flags.on;
   },
@@ -24,6 +25,9 @@ const notFound = vi.hoisted(() => vi.fn(() => {
   throw new Error('NEXT_NOT_FOUND');
 }));
 vi.mock('next/navigation', () => ({ notFound }));
+vi.mock('@clerk/nextjs', () => ({
+  useAuth: () => ({ isLoaded: true, isSignedIn: true, userId: 'u1', getToken: async () => 'tok' }),
+}));
 
 import CompanionPage from '../page';
 

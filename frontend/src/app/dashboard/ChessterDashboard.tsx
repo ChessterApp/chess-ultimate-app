@@ -5,8 +5,10 @@ import { useAuth, useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
-import LoadingScreen from '@/components/LoadingScreen'
-import { apiFetch, ApiError } from '@/lib/api'
+import DashboardLoading from './loading'
+import { ApiError } from '@/lib/api'
+import { coursesQuery, gamificationProfileQuery } from '@/lib/cache/queries'
+import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import { useToast } from '@/components/ToastProvider'
 import { useBackendHealth } from '@/hooks/useBackendHealth'
 import { StreakBanner, StreakMini } from '@/components/gamification/StreakBanner'
@@ -39,6 +41,8 @@ function generateSlug(title: string): string {
     .replace(/^-|-$/g, '')
 }
 
+const NO_COURSES: Course[] = []
+
 export default function ChessterDashboard({
   showTournamentCta = false,
 }: {
@@ -49,16 +53,22 @@ export default function ChessterDashboard({
    */
   showTournamentCta?: boolean
 } = {}) {
-  const { getToken, isSignedIn, isLoaded } = useAuth()
+  const { isSignedIn, isLoaded } = useAuth()
   const { user } = useUser()
   const router = useRouter()
   const t = useTranslations()
   const locale = useLocale()
   const { showToast } = useToast()
   const backendHealthy = useBackendHealth()
-  const [courses, setCourses] = useState<Course[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  // /dashboard is a public route, so the (public) course list is cached for
+  // signed-out visitors too.
+  const {
+    data: coursesData,
+    error: coursesError,
+    isLoading: loading,
+  } = useQueryDef(coursesQuery<Course>(locale), { public: true })
+  const courses = coursesData ?? NO_COURSES
+  const error = coursesError ? (coursesError instanceof Error ? coursesError.message : 'Unknown error') : null
 
   // Gate time-of-day / date-dependent output so the SSR render and the FIRST
   // client render are byte-identical (React #418). `new Date()` differs between
@@ -68,9 +78,6 @@ export default function ChessterDashboard({
   useEffect(() => {
     setMounted(true)
   }, [])
-
-  // Real gamification profile (XP + tournament-week streak), fed like EmpireHomePage.
-  const [profile, setProfile] = useState<GamificationProfile | null>(null)
 
   // Real per-user course progress (derived from user_progress on the backend).
   const {
@@ -84,51 +91,22 @@ export default function ChessterDashboard({
   const { completions } = useLessonCompletions()
 
   useEffect(() => {
-    async function fetchCourses() {
-      try {
-        const token = await getToken()
-        const data = await apiFetch<Course[]>(`${process.env.NEXT_PUBLIC_API_URL}/api/courses?locale=${locale}`, {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        })
-        setCourses(data)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unknown error')
-        if (err instanceof ApiError) {
-          if (err.status === 429) {
-            showToast('Too many requests — please slow down', 'error')
-          } else if (err.status === 408) {
-            showToast('Request timed out — try again', 'error')
-          } else if (err.status === 0) {
-            showToast('Network error — check your connection', 'error')
-          }
-        }
-      } finally {
-        setLoading(false)
-      }
+    if (!(coursesError instanceof ApiError)) return
+    if (coursesError.status === 429) {
+      showToast('Too many requests — please slow down', 'error')
+    } else if (coursesError.status === 408) {
+      showToast('Request timed out — try again', 'error')
+    } else if (coursesError.status === 0) {
+      showToast('Network error — check your connection', 'error')
     }
-
-    fetchCourses()
-  }, [getToken, showToast, locale])
+  }, [coursesError, showToast])
 
   // Real XP + streak from the gamification profile (§9). Unlinked/non-CE users
   // resolve to a hidden profile — we simply show zeros rather than mock values.
-  useEffect(() => {
-    if (!isSignedIn) return
-    let cancelled = false
-    fetch('/api/gamification/profile')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: GamificationProfile | null) => {
-        if (!cancelled) setProfile(data)
-      })
-      .catch(() => {
-        if (!cancelled) setProfile(null)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [isSignedIn])
+  const { data: profileData } = useQueryDef(
+    isSignedIn ? gamificationProfileQuery<GamificationProfile | null>() : null,
+  )
+  const profile = profileData ?? null
 
   // Non-linked users derive XP + rank + a DAILY streak from lesson completions;
   // linked users keep their tournament-driven weekly economy (unchanged).
@@ -266,7 +244,7 @@ export default function ChessterDashboard({
   }, [streakCount, currentCourse?.progress, t])
 
   if (loading || !isLoaded) {
-    return <LoadingScreen isVisible={true} />
+    return <DashboardLoading />
   }
 
   return (

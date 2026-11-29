@@ -1,8 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '@clerk/nextjs'
-import { apiFetch } from '@/lib/api'
+import { courseProgressQuery } from '@/lib/cache/queries'
+import { useQueryDef } from '@/lib/cache/useCachedQuery'
 
 export interface CourseProgress {
   courseId: string
@@ -14,66 +14,26 @@ export interface CourseProgress {
 const EMPTY: Record<string, CourseProgress> = {}
 
 /**
- * Fetches real per-authenticated-user course progress from
- * `GET /api/courses/progress`. Progress is derived per Clerk user on every
- * request, so this works for all current and future users with no migration.
+ * Real per-authenticated-user course progress from `GET /api/courses/progress`,
+ * through the client data cache: a revisit shows the last-seen progress at
+ * once and refreshes it in the background. Lesson/puzzle completion
+ * invalidates it (lib/cache/invalidation.ts).
  *
- * Returns an empty map when the user is not signed in.
+ * Returns an empty map when the user is not signed in. Unlike most cached
+ * views, a failed (re)fetch empties the map until the next success: the
+ * Continue Learning card must never show numbers the server just failed to
+ * confirm (mirrors useLessonCompletions).
  */
 export function useCourseProgress() {
-  const { getToken, isLoaded, isSignedIn } = useAuth()
-  const [courseProgress, setCourseProgress] = useState<Record<string, CourseProgress>>(EMPTY)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [reloadKey, setReloadKey] = useState(0)
+  const { isLoaded, isSignedIn } = useAuth()
+  const { data, error, isLoading, refetch } = useQueryDef(
+    isLoaded && isSignedIn ? courseProgressQuery<Record<string, CourseProgress>>() : null,
+  )
 
-  const refetch = useCallback(() => setReloadKey((k) => k + 1), [])
-
-  useEffect(() => {
-    if (!isLoaded) return
-
-    if (!isSignedIn) {
-      setCourseProgress(EMPTY)
-      setLoading(false)
-      return
-    }
-
-    let cancelled = false
-
-    async function fetchProgress() {
-      setLoading(true)
-      try {
-        const token = await getToken()
-        const data = await apiFetch<Record<string, CourseProgress>>(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/courses/progress`,
-          {
-            headers: {
-              'Authorization': `Bearer ${token}`,
-            },
-          }
-        )
-        if (!cancelled) {
-          setCourseProgress(data)
-          setError(null)
-        }
-      } catch (err) {
-        // Reset to empty on any failure so the UI never renders stale numbers
-        // from a previous successful fetch (mirrors useLessonCompletions).
-        if (!cancelled) {
-          setCourseProgress(EMPTY)
-          setError(err instanceof Error ? err.message : 'Unknown error')
-        }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-
-    fetchProgress()
-
-    return () => {
-      cancelled = true
-    }
-  }, [getToken, isLoaded, isSignedIn, reloadKey])
-
-  return { courseProgress, loading, error, refetch }
+  return {
+    courseProgress: (!error && data) || EMPTY,
+    loading: !isLoaded || isLoading,
+    error: error ? (error instanceof Error ? error.message : 'Unknown error') : null,
+    refetch,
+  }
 }

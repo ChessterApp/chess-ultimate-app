@@ -14,6 +14,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     execArgv: nodeWebStorageOff,
+    setupFiles: ['./test/setup-query-cache.ts'],
   },
   // Bypass the app's PostCSS/Tailwind config for CSS imports pulled in by
   // components under test (e.g. chessground stylesheets); the Tailwind v4

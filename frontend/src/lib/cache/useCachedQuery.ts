@@ -25,6 +25,8 @@ export interface CachedQueryOptions {
   persist?: boolean
   /** When false the query neither reads nor fetches. Default true. */
   enabled?: boolean
+  /** Public data: also cached for signed-out visitors (under the `anon` user). */
+  public?: boolean
 }
 
 export interface CachedQueryResult<T> {
@@ -65,8 +67,9 @@ export function useCachedQuery<T>(
   const { staleTime = DEFAULT_STALE_TIME, persist = false, enabled = true } = options
   const { getToken } = useAuth()
   const user = useCacheUser()
+  const keyUser = user === null && options.public ? 'anon' : user
 
-  const full = enabled && key && user ? fullKey(user, key) : null
+  const full = enabled && key && keyUser ? fullKey(keyUser, key) : null
 
   const fetcherRef = useRef(fetcher)
   const getTokenRef = useRef(getToken)

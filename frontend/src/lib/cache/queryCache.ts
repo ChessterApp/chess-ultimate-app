@@ -290,19 +290,22 @@ export function prefetch<T>(
 /**
  * Mark every entry whose logical key equals `keyOrPrefix` or starts with
  * `keyOrPrefix/` stale. In-flight responses for them are dropped (they may
- * predate the mutation) and watched keys refetch right away.
+ * predate the mutation) and watched keys refetch right away; the returned
+ * promise settles when those refetches do.
  */
-export function invalidate(keyOrPrefix: string) {
+export function invalidate(keyOrPrefix: string): Promise<void> {
+  const refetches: Promise<unknown>[] = []
   for (const [full, e] of store) {
     if (!matches(full, keyOrPrefix)) continue
     e.seq++
     e.inflight = undefined
     update(e, { updatedAt: 0, isValidating: false })
     if (e.listeners.size > 0 && e.fetcher) {
-      fetchQuery(full, e.fetcher).catch(() => {})
+      refetches.push(fetchQuery(full, e.fetcher).catch(() => {}))
     }
   }
   removePersisted((full) => matches(full, keyOrPrefix))
+  return Promise.all(refetches).then(() => {})
 }
 
 /**

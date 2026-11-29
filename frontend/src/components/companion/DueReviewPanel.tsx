@@ -12,6 +12,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { Submission } from '@/lib/companion/assessment';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
 import WatchtowerBoard from './WatchtowerBoard';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 
 interface DueItem {
   competency: string;
@@ -106,6 +107,7 @@ export default function DueReviewPanel() {
             cohort: 'chess-empire',
           });
         }
+        void invalidateAfter('companionChanged');
         await load();
         setActive(null);
       } else {

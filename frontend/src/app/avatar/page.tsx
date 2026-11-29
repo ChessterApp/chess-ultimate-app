@@ -1,12 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
 import { useTranslations, useLocale } from 'next-intl';
 import { SLOTS, itemName, type ItemRow } from '@/lib/gamification/items';
 import { Avatar } from '@/components/gamification/Avatar';
-import LoadingScreen from '@/components/LoadingScreen';
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
+import { inventoryQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 
 interface InventoryData {
   items: ItemRow[];
@@ -17,25 +20,10 @@ export default function AvatarPage() {
   const t = useTranslations('gamification');
   const locale = useLocale();
   const { user } = useUser();
-  const [data, setData] = useState<InventoryData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [linked, setLinked] = useState(true);
+  const { data: view, isLoading } = useQueryDef(inventoryQuery<InventoryData>());
+  const linked = view?.linked !== false;
+  const data = view?.linked ? view.data : null;
   const [busy, setBusy] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    const res = await fetch('/api/gamification/inventory');
-    if (res.status === 403) {
-      setLinked(false);
-      setLoading(false);
-      return;
-    }
-    if (res.ok) setData(await res.json());
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const setSlot = async (slot: string, itemId: string | null) => {
     setBusy(slot);
@@ -45,13 +33,13 @@ export default function AvatarPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ slot, item_id: itemId }),
       });
-      if (res.ok) await load();
+      if (res.ok) await invalidateAfter('loadoutChanged');
     } finally {
       setBusy(null);
     }
   };
 
-  if (loading) return <LoadingScreen isVisible={true} />;
+  if (isLoading) return <SectionSkeleton variant="grid" />;
 
   if (!linked) {
     return (

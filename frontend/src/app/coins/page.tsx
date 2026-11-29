@@ -1,9 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import LoadingScreen from '@/components/LoadingScreen';
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
+import { coinsQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 
 type ProviderId = 'kaspi' | 'bank_transfer';
 
@@ -69,9 +72,9 @@ function Qr({ value }: { value: string }) {
 
 export default function CoinsPage() {
   const t = useTranslations('gamification');
-  const [data, setData] = useState<CoinsData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [linked, setLinked] = useState(true);
+  const { data: view, isLoading } = useQueryDef(coinsQuery<CoinsData>());
+  const linked = view?.linked !== false;
+  const data = view?.linked ? view.data : null;
 
   const [selected, setSelected] = useState<CoinPackage | null>(null);
   const [provider, setProvider] = useState<ProviderId | null>(null);
@@ -79,21 +82,6 @@ export default function CoinsPage() {
   const [instrError, setInstrError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [claimed, setClaimed] = useState(false);
-
-  const load = useCallback(async () => {
-    const res = await fetch('/api/gamification/coins');
-    if (res.status === 403) {
-      setLinked(false);
-      setLoading(false);
-      return;
-    }
-    if (res.ok) setData(await res.json());
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const reset = () => {
     setSelected(null);
@@ -149,7 +137,7 @@ export default function CoinsPage() {
         return;
       }
       setClaimed(true);
-      await load();
+      await invalidateAfter('coinsClaimed');
     } catch {
       setInstrError(t('purchase.claimError'));
     } finally {
@@ -157,7 +145,7 @@ export default function CoinsPage() {
     }
   };
 
-  if (loading) return <LoadingScreen isVisible={true} />;
+  if (isLoading) return <SectionSkeleton variant="list" />;
 
   if (!linked) {
     return (

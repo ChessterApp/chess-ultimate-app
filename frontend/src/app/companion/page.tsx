@@ -5,7 +5,10 @@ import { notFound } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { COMPANION_ENABLED } from '@/lib/feature-flags';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
-import LoadingScreen from '@/components/LoadingScreen';
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
+import { companionQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import EggAnimation from '@/components/companion/EggAnimation';
 import EggChooser from '@/components/companion/EggChooser';
 import CompetencyRing, { type RingCompetency } from '@/components/companion/CompetencyRing';
@@ -31,43 +34,22 @@ export default function CompanionPage() {
 
 function CompanionInner() {
   const t = useTranslations('companion');
-  const [data, setData] = useState<CompanionView | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [linked, setLinked] = useState(true);
+  const { data: result, isLoading } = useQueryDef(companionQuery<CompanionView>());
+  // 404 = server flag off → render calls notFound().
+  const gone = !!result && 'gone' in result;
+  const linked = !(result && 'linked' in result && !result.linked);
+  const data = result && 'linked' in result && result.linked ? result.data : null;
   const [busy, setBusy] = useState<string | null>(null);
-  const [gone, setGone] = useState(false);
   const [reveal, setReveal] = useState<'hatch' | 'replay' | null>(null);
   // Fire hatch_eligible at most once per mount (spec §13).
   const eligibleFired = useRef(false);
 
-  const load = useCallback(async () => {
-    const res = await fetch('/api/gamification/companion');
-    if (res.status === 404) {
-      // Server flag off — flag it and let render call notFound() (throwing from
-      // an async callback would not hit the not-found boundary).
-      setGone(true);
-      setLoading(false);
-      return;
-    }
-    if (res.status === 403) {
-      setLinked(false);
-      setLoading(false);
-      return;
-    }
-    if (res.ok) {
-      const view = (await res.json()) as CompanionView;
-      setData(view);
-      if (view.hatch_ready && view.companion?.stage !== 'hatched' && !eligibleFired.current) {
-        eligibleFired.current = true;
-        track(ANALYTICS_EVENTS.COMPANION_HATCH_ELIGIBLE, { cohort: 'chess-empire' });
-      }
-    }
-    setLoading(false);
-  }, []);
-
   useEffect(() => {
-    load();
-  }, [load]);
+    if (data?.hatch_ready && data.companion?.stage !== 'hatched' && !eligibleFired.current) {
+      eligibleFired.current = true;
+      track(ANALYTICS_EVENTS.COMPANION_HATCH_ELIGIBLE, { cohort: 'chess-empire' });
+    }
+  }, [data]);
 
   const chooseEgg = async (species: string) => {
     setBusy(species);
@@ -79,7 +61,7 @@ function CompanionInner() {
       });
       if (res.ok) {
         track(ANALYTICS_EVENTS.COMPANION_EGG_RECEIVED, { species, cohort: 'chess-empire' });
-        await load();
+        await invalidateAfter('companionChanged');
       }
     } finally {
       setBusy(null);
@@ -98,7 +80,7 @@ function CompanionInner() {
     if (!res.ok) {
       return { ok: false, error: res.status === 409 ? 'not_ready' : 'error' };
     }
-    await load();
+    await invalidateAfter('companionChanged');
     return {
       ok: true,
       name: body?.companion?.name ?? name,
@@ -107,10 +89,10 @@ function CompanionInner() {
       coins: Number(body?.coins ?? 0),
       starter_granted: !!body?.starter_granted,
     };
-  }, [load]);
+  }, []);
 
   if (gone) notFound();
-  if (loading) return <LoadingScreen isVisible={true} />;
+  if (isLoading) return <SectionSkeleton variant="list" />;
 
   if (!linked) {
     return (

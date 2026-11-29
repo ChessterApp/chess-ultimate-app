@@ -4,12 +4,14 @@ import { useUser, useClerk } from '@clerk/nextjs'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useMemo } from 'react'
 import { Avatar } from '@/components/gamification/Avatar'
 import { CelebrationController } from '@/components/gamification/CelebrationController'
 import { StreakBanner } from '@/components/gamification/StreakBanner'
 import { XPDisplay } from '@/components/gamification/XPDisplay'
-import LoadingScreen from '@/components/LoadingScreen'
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton'
+import { achievementsQuery, gamificationProfileQuery, inventoryQuery } from '@/lib/cache/queries'
+import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
 import type { CEAchievement } from '@/lib/chess-empire-client'
 import type { GamificationProfile } from '@/lib/gamification/profile'
@@ -32,53 +34,32 @@ export default function ProfilePage() {
   const t = useTranslations()
   const locale = useLocale()
 
-  const [profile, setProfile] = useState<GamificationProfile | null>(null)
-  const [loadingProfile, setLoadingProfile] = useState(true)
-  const [equipped, setEquipped] = useState<Partial<Record<string, ItemRow>>>({})
-  const [achievements, setAchievements] = useState<CEAchievement[]>([])
+  const signedIn = isLoaded && !!user
+  const { data: profileData, isLoading: loadingProfile } = useQueryDef(
+    signedIn ? gamificationProfileQuery<GamificationProfile | null>() : null,
+  )
+  const profile = profileData ?? null
 
-  useEffect(() => {
-    if (!isLoaded || !user) return
-    let cancelled = false
-    fetch('/api/gamification/profile')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!cancelled) setProfile(data)
-      })
-      .catch(() => {
-        if (!cancelled) setProfile(null)
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingProfile(false)
-      })
-
-    // Composited avatar loadout (§9.1) — resolve the equipped item per slot.
-    fetch('/api/gamification/inventory')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { items: ItemRow[]; loadout: Record<string, string> } | null) => {
-        if (cancelled || !data) return
-        const byId = new Map(data.items.map((it) => [it.id, it]))
-        const eq: Partial<Record<string, ItemRow>> = {}
-        for (const [slot, itemId] of Object.entries(data.loadout ?? {})) {
-          const it = byId.get(itemId)
-          if (it) eq[slot] = it
-        }
-        setEquipped(eq)
-      })
-      .catch(() => {})
-
-    // Achievements strip (§9.1, repaired §3).
-    fetch('/api/gamification/achievements')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { achievements: CEAchievement[] } | null) => {
-        if (!cancelled && data) setAchievements(data.achievements ?? [])
-      })
-      .catch(() => {})
-
-    return () => {
-      cancelled = true
+  // Composited avatar loadout (§9.1) — resolve the equipped item per slot.
+  const { data: inventory } = useQueryDef(
+    signedIn ? inventoryQuery<{ items: ItemRow[]; loadout: Record<string, string> }>() : null,
+  )
+  const equipped = useMemo(() => {
+    const eq: Partial<Record<string, ItemRow>> = {}
+    if (!inventory?.linked) return eq
+    const byId = new Map(inventory.data.items.map((it) => [it.id, it]))
+    for (const [slot, itemId] of Object.entries(inventory.data.loadout ?? {})) {
+      const it = byId.get(itemId)
+      if (it) eq[slot] = it
     }
-  }, [isLoaded, user])
+    return eq
+  }, [inventory])
+
+  // Achievements strip (§9.1, repaired §3).
+  const { data: achievementsData } = useQueryDef(
+    signedIn ? achievementsQuery<{ achievements: CEAchievement[] }>() : null,
+  )
+  const achievements = achievementsData?.achievements ?? []
 
   const handleSignOut = async () => {
     await signOut()
@@ -86,7 +67,7 @@ export default function ProfilePage() {
   }
 
   if (!isLoaded) {
-    return <LoadingScreen isVisible={true} />
+    return <SectionSkeleton variant="list" />
   }
 
   if (!user) {

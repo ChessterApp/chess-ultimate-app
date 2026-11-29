@@ -13,6 +13,7 @@ import type { Submission } from '@/lib/companion/assessment';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
 import { CelebrationOverlay } from '@/components/gamification/CelebrationOverlay';
 import WatchtowerBoard from './WatchtowerBoard';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 
 interface Node {
   node: string;
@@ -89,6 +90,7 @@ export default function WatchtowerPanel() {
           });
           setCelebrate({ xp: Number(body.xp ?? 0), coins: Number(body.coins ?? 0) });
         }
+        void invalidateAfter('companionChanged');
         await load();
         setActive(null);
       } else {

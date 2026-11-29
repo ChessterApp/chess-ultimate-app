@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import LoadingScreen from '@/components/LoadingScreen';
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
+import { legionQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
 
 interface Member {
   student_id: string;
@@ -41,24 +42,11 @@ interface LegionData {
 
 export default function LegionPage() {
   const t = useTranslations('gamification');
-  const [data, setData] = useState<LegionData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [linked, setLinked] = useState(true);
+  const { data: view, isLoading } = useQueryDef(legionQuery<LegionData>());
+  const linked = view?.linked !== false;
+  const data = view?.linked ? view.data : null;
 
-  useEffect(() => {
-    (async () => {
-      const res = await fetch('/api/gamification/legion');
-      if (res.status === 403) {
-        setLinked(false);
-        setLoading(false);
-        return;
-      }
-      if (res.ok) setData(await res.json());
-      setLoading(false);
-    })();
-  }, []);
-
-  if (loading) return <LoadingScreen isVisible={true} />;
+  if (isLoading) return <SectionSkeleton variant="list" />;
 
   if (!linked) {
     return (

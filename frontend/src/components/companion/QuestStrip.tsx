@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
 import { CelebrationOverlay } from '@/components/gamification/CelebrationOverlay';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 
 type QuestState = 'locked' | 'available' | 'active' | 'objectives_complete' | 'completed';
 
@@ -94,6 +95,8 @@ export default function QuestStrip() {
       });
       const body = await res.json().catch(() => null);
       if (body) announce([body as Quest]);
+      // A quest can complete on start and grant XP/coins.
+      void invalidateAfter('companionChanged');
       await load();
     } finally {
       setBusy(null);

@@ -1,10 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import { SLOTS, itemName, type ItemRow } from '@/lib/gamification/items';
-import LoadingScreen from '@/components/LoadingScreen';
+import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
+import { shopItemsQuery } from '@/lib/cache/queries';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import { AchievementCelebration } from '@/components/gamification/CelebrationOverlay';
 
 interface ShopItem extends ItemRow {
@@ -28,27 +31,12 @@ const RARITY_RING: Record<string, string> = {
 export default function ShopPage() {
   const t = useTranslations('gamification');
   const locale = useLocale();
-  const [data, setData] = useState<ShopData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [linked, setLinked] = useState(true);
+  const { data: view, isLoading } = useQueryDef(shopItemsQuery<ShopData>());
+  const linked = view?.linked !== false;
+  const data = view?.linked ? view.data : null;
   const [busy, setBusy] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ id: string; kind: 'ok' | 'err' } | null>(null);
   const [unlocked, setUnlocked] = useState<ShopItem | null>(null);
-
-  const load = useCallback(async () => {
-    const res = await fetch('/api/gamification/items');
-    if (res.status === 403) {
-      setLinked(false);
-      setLoading(false);
-      return;
-    }
-    if (res.ok) setData(await res.json());
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const buy = async (item: ShopItem) => {
     setBusy(item.id);
@@ -63,14 +51,14 @@ export default function ShopPage() {
       setTimeout(() => setFlash(null), 2000);
       if (ok) {
         setUnlocked(item); // item-unlock celebration (§6)
-        await load();
+        await invalidateAfter('shopPurchase');
       }
     } finally {
       setBusy(null);
     }
   };
 
-  if (loading) return <LoadingScreen isVisible={true} />;
+  if (isLoading) return <SectionSkeleton variant="grid" />;
 
   if (!linked) {
     return (
