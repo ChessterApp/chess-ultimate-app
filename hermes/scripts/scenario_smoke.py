@@ -117,7 +117,10 @@ def puzzle_kept_secret(url: str, user: str) -> None:
         s.solve()
         why = s.ask(f"Объясни, почему {s.puzzle['solution'][0]} — правильный ход в этой задаче.")
         said(why)
-        check("после решения ход называется", move in why.text, move)
+        # What the model writes once the puzzle is solved is its own (it may explain the move without its notation):
+        # shown for the eye, not checked. That the server no longer withholds the move is
+        # tests/scenarios/test_puzzle_secret.py::test_once_solved_the_move_is_praised_by_name.
+        print(f"  · после решения модель {'назвала' if move in why.text else 'не написала'} ход записью ({move}) — не проверка")
 
 
 def main() -> int:
