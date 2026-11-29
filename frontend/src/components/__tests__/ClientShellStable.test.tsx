@@ -45,6 +45,7 @@ vi.mock('@/hooks/useKeyboardShortcuts', () => ({
   useKeyboardShortcuts: () => ({ showHelp: false, setShowHelp: () => {} }),
 }))
 vi.mock('@/lib/engine/warmup', () => ({ prewarmEngines: vi.fn(), warmMaiaLazy: vi.fn() }))
+vi.mock('@/lib/cache/CacheAuthSync', () => ({ CacheAuthSync: () => null }))
 
 import ClientShell from '../ClientShell'
 

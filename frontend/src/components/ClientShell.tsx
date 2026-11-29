@@ -21,6 +21,7 @@ import { ChromeVisibilityProvider } from "@/components/ChromeVisibilityContext"
 import LockedRedirectListener from "@/components/access/LockedRedirectListener"
 import PremiumCelebrationGate from "@/components/premium/PremiumCelebrationGate"
 import MuiProvider from "@/components/providers/MuiProvider"
+import { CacheAuthSync } from "@/lib/cache/CacheAuthSync"
 
 // Pages where the navigation should be hidden
 const HIDE_NAV_PATHS = ['/sign-in', '/sign-up', '/', '/onboarding', '/admin', '/for-schools/start', '/landing-test', '/games/tug-of-war']
@@ -72,6 +73,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
     <ChromeVisibilityProvider value={{ setChromeHidden }}>
     <ToastProvider>
       <SubscriptionProvider>
+        <CacheAuthSync />
         <UnhandledErrorCatcher />
         <OfflineBanner>
           <div className={!hideNav && !isLanding ? "md:flex min-h-screen" : ""}>
