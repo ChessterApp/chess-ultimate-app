@@ -355,6 +355,7 @@ def start_game(session, color: str = "white", elo: int = 1500,
 
         tasks.left_all(session)
         paused = warmup.left_for_game(session, in_turn=in_turn)
+        session.persist_state()
     except Exception:  # noqa: BLE001 — bookkeeping never stops a game
         logger.debug("warm-up pause at the game's start failed", exc_info=True)
         paused = None

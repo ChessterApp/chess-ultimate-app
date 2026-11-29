@@ -3288,6 +3288,14 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                 check_ctx.puzzle_solution = sol_line["sans"] if sol_line else None
             except Exception:  # noqa: BLE001
                 check_ctx.puzzle_solution = None
+            # …and the moves of it the student has still to find: an answer that names one gives the puzzle away
+            # (src/answer_check_more._solution_told_issues, 29.11). None once the solution was shown or asked for.
+            try:
+                from src.solution_guard import solution_split
+
+                check_ctx.puzzle_played, check_ctx.puzzle_secret = solution_split(active_board, body.message)
+            except Exception:  # noqa: BLE001 — the check is a net, never a reason to lose the turn
+                check_ctx.puzzle_played, check_ctx.puzzle_secret = [], []
         # The lines that solve the task on the board, from the position the answer is about: a puzzle answer
         # describes the board after its unnamed solution move («ферзь e5 атакован» after 1.f4) — the relation checker
         # judges such a claim on the boards after their first moves too (src/answer_check_relations.py, plan 30.10).
@@ -4674,6 +4682,10 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if tail:
             yield _sse({"delta": f"\n\n{tail}"})
             answer_text = f"{answer_text.rstrip()}\n\n{tail}"
+        try:  # what the turn changed in the session's record (a break said, a task left) survives a restart
+            session.persist_state()
+        except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
+            pass
         response_text = f"{quick_text}\n\n{answer_text}" if quick_text else answer_text
 
         # Record real token usage for this turn (fire-and-forget; never blocks)

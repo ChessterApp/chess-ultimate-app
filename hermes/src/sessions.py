@@ -7,6 +7,7 @@ Supabase and cache misses lazy-load from it so conversations survive a Hermes
 restart. With no backend configured everything runs pure in-memory as before.
 """
 
+import json
 import logging
 import time
 import uuid
@@ -120,6 +121,8 @@ class Session(BaseModel):
     # Every task that went on a board of this session, by its position, with its state — up, solved, shown, left
     # (src/tasks.py, 29.11): the one record every door writes to and reads. Not serialized, as the queue.
     _tasks: dict = PrivateAttr(default_factory=dict)
+    # The state last written to the database (``persist_state``), as JSON: written again only when it changed.
+    _state_saved: Optional[str] = PrivateAttr(default=None)
     # The number of the student's messages when a database tool (search_master_games, get_game_pgn,
     # find_games_by_position) last ran: the next turns keep those tools — «загрузи вторую» after a search
     # (src/tool_selector.game_context_tools, review 03.11). Not serialized: after a restart the messages and the
@@ -343,6 +346,7 @@ class Session(BaseModel):
             tasks.saved(self, board)
         except Exception:  # noqa: BLE001 — bookkeeping never keeps a board from being saved
             pass
+        self.persist_state()
         _board_changed(self, board)
 
     def remove_board(self, board_id: str) -> bool:
@@ -385,6 +389,49 @@ class Session(BaseModel):
                 self.save_board(target)
                 changed = target
         return changed
+
+    def state_snapshot(self) -> dict:
+        """What the student is doing in this session, as JSON: the record of tasks, the tasks lined up, a warm-up in
+        progress. A warm-up's memory of its last answer is left out (it is good for thirty seconds)."""
+        warm = None
+        if self._warmup is not None:
+            warm = {k: v for k, v in self._warmup.items() if k != "last"}
+        return {"v": 1, "tasks": self._tasks, "queue": self._puzzle_queue, "theme": self._last_puzzle_theme,
+                "warmup": warm}
+
+    def restore_state(self, state) -> None:
+        """The state a restart interrupted (``state_snapshot``, read back with the session). Anything unreadable
+        leaves the session as a fresh one — it is bookkeeping, never a reason not to load a session."""
+        if not isinstance(state, dict) or state.get("v") != 1:
+            return
+        try:
+            tasks = state.get("tasks")
+            queue = state.get("queue")
+            warm = state.get("warmup")
+            if isinstance(tasks, dict) and all(isinstance(v, dict) and v.get("key") and v.get("status") for v in tasks.values()):
+                self._tasks = tasks
+            if isinstance(queue, list):
+                self._puzzle_queue = [p for p in queue if isinstance(p, dict) and p.get("fen")]
+            self._last_puzzle_theme = state.get("theme") or None
+            if isinstance(warm, dict) and isinstance(warm.get("ids"), list) and isinstance(warm.get("lines"), dict):
+                self._warmup = {**warm, "last": None}
+            self._state_saved = json.dumps(self.state_snapshot(), sort_keys=True, ensure_ascii=False)
+        except Exception:  # noqa: BLE001
+            logger.debug("the state of session %s was not restored", self.id, exc_info=True)
+
+    def persist_state(self) -> None:
+        """Write the state when it changed since the last write (coach_sessions.coach_state, migration 020)."""
+        write = getattr(self._persistence, "persist_state", None)
+        if write is None:
+            return
+        try:
+            now = json.dumps(self.state_snapshot(), sort_keys=True, ensure_ascii=False)
+            if now == self._state_saved:
+                return
+            self._state_saved = now
+            write(self.id, json.loads(now))
+        except Exception:  # noqa: BLE001 — bookkeeping never keeps a board from being saved or a turn from ending
+            logger.debug("the state of session %s was not written", self.id, exc_info=True)
 
     def note_puzzle_up(self, board: Board, action: dict) -> None:
         """A puzzle went on *board* — by the server's step, a lesson, the model's own board_control, the voice
@@ -576,6 +623,7 @@ class SessionStore:
         active = session.active_board()
         if active is not None:
             session.board_state = active.fen
+        session.restore_state(row.get("coach_state"))
         for m in message_rows:
             # Append directly to avoid re-persisting loaded messages.
             message = SessionMessage(

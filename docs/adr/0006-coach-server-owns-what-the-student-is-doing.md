@@ -74,9 +74,13 @@ Option 3.
   must be kept in step with `useCoachBoard.ts` / `coach-board.ts` by hand.
 - **Old clients:** an app build before 29.11 cannot say its panel is closed — that one run (✕, a question, «дальше»)
   stays as it was until the build is updated; everything decided by the record alone works for it too.
+- **Found by the first live run of the scenarios (29.11) and closed with the same record:** the coach's words named a
+  move of the puzzle the student was still solving («ищи жертву ладьи: Rf1+») — the board's arrows had a guard, the
+  words had the prompt. `solution_guard.solution_split` gives the answer check the moves still to be found, and a
+  sentence that names one (in notation or in words) is not shown (`answer_check_more._solution_told_issues`).
 - **Follow-ups (not done here):**
-  - the record, the queue and the warm-up live in the process and are lost when Hermes restarts (every update): a
-    `jsonb` column on `coach_sessions` would keep them;
+  - ~~the record, the queue and the warm-up live in the process and are lost when Hermes restarts~~ — done the same
+    day: `coach_sessions.coach_state` (migration `020`, optional: without the column the state stays in memory);
   - the step-by-step review («moments») is still the screen's alone — the server does not know a review is being
     walked, which moment is shown, or its score;
   - the board's save echoes positions the server itself has just set (700 ms later); two position actions in one
