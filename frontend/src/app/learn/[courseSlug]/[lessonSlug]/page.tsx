@@ -249,7 +249,7 @@ export default function LessonPage() {
     if (courseSlug && lessonSlug && isLoaded) {
       fetchLesson()
     }
-  }, [courseSlug, lessonSlug, getToken, isLoaded, isSignedIn, cacheUser])
+  }, [courseSlug, lessonSlug, getToken, isLoaded, isSignedIn, cacheUser, cachedLesson])
 
   // A language switch refreshes the lesson's text in place: the board, the
   // solved/hint state, the chat and the progress stay as they are.
