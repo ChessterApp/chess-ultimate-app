@@ -74,7 +74,7 @@ export const courseDetailQuery = <T>(courseSlug: string, locale: string): QueryD
   key: `learn/course/${courseSlug}/${locale}`,
   fetcher: async (gt) => {
     const token = await gt()
-    if (!token) throw new HttpError(401)
+    if (!token) throw new Error('No auth token')
     return apiFetch<T>(`${API()}/api/learn/${courseSlug}?locale=${locale}`, {
       headers: { Authorization: `Bearer ${token}` },
     })

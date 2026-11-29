@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Check, Trophy, RotateCcw } from 'lucide-reac
 import { useTranslations } from 'next-intl'
 import { apiFetch, ApiError } from '@/lib/api'
 import { useToast } from '@/components/ToastProvider'
+import { invalidateAfter } from '@/lib/cache/invalidation'
 
 interface Puzzle {
   id: string
@@ -194,6 +195,8 @@ export default function PuzzleSequence({
         return
       }
 
+      void invalidateAfter('lessonPuzzleCompleted')
+
       // Update local state
       setPuzzles(prev => prev.map(p =>
         p.order_index === currentIndex ? { ...p, completed: true } : p
@@ -258,6 +261,8 @@ export default function PuzzleSequence({
           }
         }
       )
+
+      void invalidateAfter('lessonPuzzlesReset')
 
       // Reset local state
       setPuzzles(prev => prev.map(p => ({ ...p, completed: false, attempts: 0 })))

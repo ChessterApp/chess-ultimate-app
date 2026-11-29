@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useAuth, SignInButton } from '@clerk/nextjs'
 import { useTranslations, useLocale } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import LoadingScreen from '@/components/LoadingScreen'
-import { apiFetch, ApiError } from '@/lib/api'
+import LearnLoading from './loading'
+import { ApiError } from '@/lib/api'
+import { useLocalCourses } from '@/lib/cache/localCourses'
 import { useToast } from '@/components/ToastProvider'
 import { LessonPath } from '@/components/gamification/LessonPath'
 import { SpeechBubble } from '@/components/mascot/SpeechBubble'
@@ -33,6 +34,8 @@ function generateSlug(title: string): string {
     .replace(/^-|-$/g, '')
 }
 
+const NO_COURSES: Course[] = []
+
 export default function LearnClient({
   ceLevelFloor,
   policy = getAccessPolicy(null),
@@ -40,53 +43,31 @@ export default function LearnClient({
   ceLevelFloor?: number
   policy?: AccessPolicy
 }) {
-  const { getToken, isSignedIn, isLoaded } = useAuth()
+  const { isSignedIn, isLoaded } = useAuth()
   const t = useTranslations()
   const locale = useLocale()
   const router = useRouter()
   const { showToast } = useToast()
-  const [courses, setCourses] = useState<Course[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
 
   // Real per-user course progress (derived from user_progress on the backend).
   const { courseProgress } = useCourseProgress()
 
+  // Cached course list (local PowerSync DB first, API fallback): a revisit
+  // renders at once and refreshes in the background.
+  const { data, error: coursesError, isLoading } = useLocalCourses<Course>(locale, isSignedIn === true)
+  const courses = data ?? NO_COURSES
+  const error = coursesError ? (coursesError instanceof Error ? coursesError.message : 'Unknown error') : null
+
   useEffect(() => {
-    async function fetchCourses() {
-      if (!isLoaded) return
-
-      if (!isSignedIn) {
-        setLoading(false)
-        return
-      }
-
-      try {
-        const token = await getToken()
-        const data = await apiFetch<Course[]>(`${process.env.NEXT_PUBLIC_API_URL}/api/courses?locale=${locale}`, {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        })
-        setCourses(data)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unknown error')
-        if (err instanceof ApiError) {
-          if (err.status === 429) {
-            showToast(t('learn.errors.tooManyRequests'), 'error')
-          } else if (err.status === 408) {
-            showToast(t('learn.errors.requestTimeout'), 'error')
-          } else if (err.status === 0) {
-            showToast(t('learn.errors.networkError'), 'error')
-          }
-        }
-      } finally {
-        setLoading(false)
-      }
+    if (!(coursesError instanceof ApiError)) return
+    if (coursesError.status === 429) {
+      showToast(t('learn.errors.tooManyRequests'), 'error')
+    } else if (coursesError.status === 408) {
+      showToast(t('learn.errors.requestTimeout'), 'error')
+    } else if (coursesError.status === 0) {
+      showToast(t('learn.errors.networkError'), 'error')
     }
-
-    fetchCourses()
-  }, [getToken, isLoaded, isSignedIn, showToast, locale])
+  }, [coursesError, showToast, t])
 
   // Transform courses for LessonPath component
   const lessonPathCourses = useMemo(() => {
@@ -120,8 +101,8 @@ export default function LearnClient({
       })
   }, [courses, courseProgress, ceLevelFloor, policy])
 
-  if (loading || !isLoaded) {
-    return <LoadingScreen isVisible={true} />
+  if (isLoading || !isLoaded) {
+    return <LearnLoading />
   }
 
   if (!isSignedIn) {

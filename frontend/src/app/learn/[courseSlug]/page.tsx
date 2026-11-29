@@ -1,12 +1,14 @@
 'use client'
 
-import { useEffect, useState, useCallback, useRef } from 'react'
+import { useEffect } from 'react'
 import { useAuth, SignInButton } from '@clerk/nextjs'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
-import LoadingScreen from '@/components/LoadingScreen'
-import { apiFetch, ApiError } from '@/lib/api'
+import CourseLoading from './loading'
+import { ApiError } from '@/lib/api'
+import { courseDetailQuery } from '@/lib/cache/queries'
+import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import { useToast } from '@/components/ToastProvider'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
@@ -60,66 +62,34 @@ function generateSlug(title: string): string {
 export default function CoursePage() {
   const params = useParams()
   const courseSlug = params?.courseSlug as string
-  const { getToken, isLoaded, isSignedIn } = useAuth()
+  const { isLoaded, isSignedIn } = useAuth()
   const t = useTranslations()
   const locale = useLocale()
   const { showToast } = useToast()
 
-  const [data, setData] = useState<CourseData | null>(null)
-  const [error, setError] = useState<Error | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
-  const fetchedRef = useRef<string | null>(null)
-
-  const mutate = useCallback(async () => {
-    fetchedRef.current = null
-    setError(null)
-  }, [])
+  // Cached per course + locale: a revisit renders the last-seen module list
+  // at once and refreshes in the background. Lesson progress mutations
+  // invalidate it (lib/cache/invalidation.ts).
+  const { data, error: fetchError, isLoading, refetch } = useQueryDef(
+    courseSlug && isLoaded && isSignedIn ? courseDetailQuery<CourseData>(courseSlug, locale) : null,
+  )
+  // A failed background refresh keeps showing the cached course.
+  const error = data
+    ? null
+    : fetchError instanceof ApiError && fetchError.status === 401
+      ? new Error('Session expired')
+      : fetchError
+        ? new Error('Failed to fetch course data')
+        : null
 
   useEffect(() => {
-    if (!courseSlug || !isLoaded || !isSignedIn) return
-
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/learn/${courseSlug}?locale=${locale}`
-    if (fetchedRef.current === url && data) return
-    fetchedRef.current = url
-
-    let cancelled = false
-    setIsLoading(true)
-
-    async function fetchCourse() {
-      try {
-        const token = await getToken()
-        if (!token) throw new Error('No auth token')
-
-        const result = await apiFetch<CourseData>(url, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        })
-
-        if (!cancelled) {
-          setData(result)
-          setError(null)
-        }
-      } catch (e) {
-        if (cancelled) return
-        if (e instanceof ApiError) {
-          if (e.status === 401) {
-            setError(new Error('Session expired'))
-            return
-          }
-          if (e.status === 408) {
-            showToast(t('learn.errors.requestTimeout'), 'error')
-          } else if (e.status === 0) {
-            showToast(t('learn.errors.networkError'), 'error')
-          }
-        }
-        setError(new Error('Failed to fetch course data'))
-      } finally {
-        if (!cancelled) setIsLoading(false)
-      }
+    if (!(fetchError instanceof ApiError)) return
+    if (fetchError.status === 408) {
+      showToast(t('learn.errors.requestTimeout'), 'error')
+    } else if (fetchError.status === 0) {
+      showToast(t('learn.errors.networkError'), 'error')
     }
-
-    fetchCourse()
-    return () => { cancelled = true }
-  }, [courseSlug, isLoaded, isSignedIn, locale, getToken, showToast, data, mutate])
+  }, [fetchError, showToast, t])
 
   const isLessonUnlocked = (lesson: Lesson): boolean => {
     if (!lesson.requires_lesson_id) return true
@@ -127,9 +97,9 @@ export default function CoursePage() {
     return requiredProgress?.status === 'completed'
   }
 
-  // Show loading only on initial load (SWR shows stale data while revalidating)
-  if (!isLoaded || (isLoading && !data)) {
-    return <LoadingScreen isVisible={true} />
+  // In-place skeleton only on a first visit (cached data renders at once).
+  if (!isLoaded || isLoading) {
+    return <CourseLoading />
   }
 
   if (!isSignedIn) {
@@ -164,7 +134,7 @@ export default function CoursePage() {
               : t('course.loadError')}
           </div>
           <button
-            onClick={() => mutate()}
+            onClick={() => refetch()}
             className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors mr-4"
           >
             {t('course.retry')}

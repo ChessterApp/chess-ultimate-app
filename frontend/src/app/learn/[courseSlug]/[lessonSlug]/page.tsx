@@ -9,7 +9,11 @@ import ReactMarkdown from 'react-markdown'
 import { useTranslations, useLocale } from 'next-intl'
 import { AnimatedChessBoard, PuzzleSequence } from '@/components/chess'
 import type { BoardStateReport, TutorPuzzleContext } from '@/components/chess'
-import LoadingScreen from '@/components/LoadingScreen'
+import LessonLoading from './loading'
+import { courseDetailQuery, lessonQuery } from '@/lib/cache/queries'
+import { fetchQuery, fullKey, getData, isFresh, prefetch, readEntry } from '@/lib/cache/queryCache'
+import { useCacheUser } from '@/lib/cache/useCachedQuery'
+import { invalidateAfter } from '@/lib/cache/invalidation'
 import Link from 'next/link'
 import { ChevronDown, ChevronUp, MessageCircle } from 'lucide-react'
 import MiniBoard from '@/components/coach/cards/MiniBoard'
@@ -127,14 +131,18 @@ export default function LessonPage() {
   const t = useTranslations()
   const locale = useLocale()
   const { showToast } = useToast()
-  const [lesson, setLesson] = useState<Lesson | null>(null)
+  const cacheUser = useCacheUser()
+  // A revisit renders the last-seen lesson at once (client data cache) and
+  // refreshes it in the background; the chat history always comes fresh.
+  const [cachedLesson] = useState(() => getData<Lesson>(lessonQuery(courseSlug, lessonSlug, locale).key))
+  const [lesson, setLesson] = useState<Lesson | null>(cachedLesson ?? null)
   // The locale the lesson's text on screen was fetched in.
-  const [lessonLocale, setLessonLocale] = useState<string | null>(null)
+  const [lessonLocale, setLessonLocale] = useState<string | null>(cachedLesson ? locale : null)
   const [messages, setMessages] = useState<Message[]>([])
   const [inputMessage, setInputMessage] = useState('')
   const [sendingMessage, setSendingMessage] = useState(false)
   const [completingLesson, setCompletingLesson] = useState(false)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(!cachedLesson)
   // A message key, translated at render so it follows a language switch.
   const [error, setError] = useState<string | null>(null)
   const [isChatExpanded, setIsChatExpanded] = useState(true)
@@ -183,8 +191,16 @@ export default function LessonPage() {
         // Fetch lesson and chat history in parallel for faster loading
         let progressStatus: string | undefined
         try {
+          const def = lessonQuery<Lesson>(courseSlug, lessonSlug, locale)
+          const key = cacheUser ? fullKey(cacheUser, def.key) : null
           const [lessonData, chatData] = await Promise.all([
-            apiFetch<Lesson>(`${apiUrl}/api/learn/${courseSlug}/${lessonSlug}?locale=${locale}`, { headers }),
+            // Joins a hover warm-up already in flight; skips the request when
+            // the cached copy is fresh.
+            key && isFresh(key, 15_000)
+              ? Promise.resolve(readEntry<Lesson>(key).data!)
+              : key
+                ? fetchQuery(key, def.fetcher, { getToken })
+                : def.fetcher(getToken),
             apiFetch<any>(`${apiUrl}/api/learn/${courseSlug}/${lessonSlug}/chat?locale=${locale}`, { headers }).catch(() => ({ messages: [] }))
           ])
 
@@ -209,12 +225,15 @@ export default function LessonPage() {
             method: 'POST',
             headers: { ...headers, 'Content-Type': 'application/json' },
             body: JSON.stringify({ status: 'in_progress' })
-          }).catch(err => console.warn('Failed to update progress:', err))
+          })
+            .then(() => invalidateAfter('lessonStarted'))
+            .catch(err => console.warn('Failed to update progress:', err))
         }
 
       } catch (err) {
         console.error('Failed to fetch lesson:', err)
-        setError('lesson.loadError')
+        // A failed background refresh keeps the cached lesson on screen.
+        if (!cachedLesson) setError('lesson.loadError')
         if (err instanceof ApiError) {
           if (err.status === 408) {
             showToast(t('learn.errors.requestTimeout'), 'error')
@@ -230,7 +249,7 @@ export default function LessonPage() {
     if (courseSlug && lessonSlug && isLoaded) {
       fetchLesson()
     }
-  }, [courseSlug, lessonSlug, getToken, isLoaded, isSignedIn])
+  }, [courseSlug, lessonSlug, getToken, isLoaded, isSignedIn, cacheUser])
 
   // A language switch refreshes the lesson's text in place: the board, the
   // solved/hint state, the chat and the progress stay as they are.
@@ -353,6 +372,10 @@ export default function LessonPage() {
           body: JSON.stringify({ status: 'completed' })
         }
       )
+      // Progress, course checkmarks, XP/coins/standings all moved.
+      void invalidateAfter('lessonCompleted')
+      // Warm the course page the celebration redirects to.
+      void prefetch(courseDetailQuery(courseSlug, locale).key, courseDetailQuery(courseSlug, locale).fetcher)
       return true
     } catch (err) {
       console.error('Failed to mark lesson complete:', err)
@@ -489,7 +512,7 @@ export default function LessonPage() {
   const canComplete = canCompleteLesson({ ...gate, videoDone })
 
   if (loading || !isLoaded) {
-    return <LoadingScreen isVisible={true} />
+    return <LessonLoading />
   }
 
   if (error || !isSignedIn) {

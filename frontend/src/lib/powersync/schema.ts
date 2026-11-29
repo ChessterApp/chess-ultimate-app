@@ -99,6 +99,13 @@ const courses = new Table({
   level: column.text,
   category: column.text,
   order_num: column.integer,
+  // Real Supabase columns read by the Learn course list (lib/cache/localCourses.ts).
+  order_index: column.integer,
+  slug: column.text,
+  title_ru: column.text,
+  description_ru: column.text,
+  title_kk: column.text,
+  description_kk: column.text,
   is_published: column.integer,
   created_at: column.text,
   updated_at: column.text,
