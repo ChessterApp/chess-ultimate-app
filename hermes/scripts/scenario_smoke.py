@@ -1,6 +1,6 @@
 """The seams played against a RUNNING coach server with its real model — the run before a release (29.11).
 
-tests/scenarios plays them with the model stubbed, in five seconds, on every test run. This plays three of them
+tests/scenarios plays them with the model stubbed, in a few seconds, on every test run. This plays four of them
 with nothing stubbed — the server at the address given, its model, its puzzle set, its programme — and prints what
 the student would see. What the SERVER decides is checked (the place lines, which puzzle is up, the break said once);
 what the model says is printed for the eye.
@@ -18,7 +18,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from tests.support.screen import NEXT, WARMUP, Screen  # noqa: E402
+from tests.support.screen import HINT, NEXT, WARMUP, Screen  # noqa: E402
 
 FAILED: list = []
 
@@ -96,11 +96,35 @@ def game_then_review(url: str, user: str) -> None:
     check("«дальше» после партии вернуло задачу разминки", bool(s.puzzle) and s.puzzle["fen"] == start)
 
 
+def puzzle_kept_secret(url: str, user: str) -> None:
+    print("\n4. Задача решается: ход решения не называется, номер сказан один раз и переживает повторное открытие")
+    s = Screen(user, echo=True, live=url)
+    first = s.ask(WARMUP)
+    said(first)
+    if not s.puzzle:
+        return check("задача на доске", False)
+    move = s.puzzle["solution"][0].rstrip("+#")
+    check("номер задачи сказан один раз", first.text.count("1 из 5") == 1, first.lines[:2])
+    check("слова о задаче не называют её ход", move not in first.text, move)
+    for n, words in enumerate((HINT, "я не вижу решения, подскажи ещё", "какой фигурой ходить?"), start=1):
+        hint = s.ask(words)
+        said(hint)
+        check(f"подсказка {n} не называет ход решения", move not in hint.text, move)
+    s.reload()
+    check("после повторного открытия задача и её номер на месте",
+          bool(s.puzzle) and s.puzzle.get("place") == {"n": 1, "of": 5}, s.puzzle and s.puzzle.get("place"))
+    if s.puzzle:
+        s.solve()
+        why = s.ask(f"Объясни, почему {s.puzzle['solution'][0]} — правильный ход в этой задаче.")
+        said(why)
+        check("после решения ход называется", move in why.text, move)
+
+
 def main() -> int:
     url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8642"
     user = sys.argv[2] if len(sys.argv) > 2 else f"smoke-{int(time.time())}"
     print(f"Сервер: {url}; ученик: {user}")
-    for n, run in enumerate((warmup_closed_panel, tasks_never_twice, game_then_review), start=1):
+    for n, run in enumerate((warmup_closed_panel, tasks_never_twice, game_then_review, puzzle_kept_secret), start=1):
         try:
             run(url, f"{user}-{n}")
         except Exception as exc:  # noqa: BLE001 — a run that broke is a failed run, the others still go
