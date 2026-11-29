@@ -105,6 +105,7 @@ class Screen:
         self.said = said
         self.tools: list = []           # (name, args) the model calls in the next turn
         self.prompt = None              # what the model was given last
+        self.results: list = []         # what its tools answered in the last turn: (name, result)
         self.sid: Optional[str] = None
         self.study: Optional[str] = None    # the id of the study board (the first of kind study / puzzle)
         self.fen = chess.STARTING_FEN
@@ -133,6 +134,14 @@ class Screen:
     @property
     def board_id(self) -> Optional[str]:
         return (self.game or {}).get("board_id") if self.live else self.study
+
+    def name(self) -> str:
+        """The session as its row in the list of sessions is named (the header shows the same): the title the student
+        gave it, else what the server calls it."""
+        rows = self.http.get("/api/coach/sessions", headers=self.headers).json()
+        rows = rows.get("sessions", rows) if isinstance(rows, dict) else rows
+        row = next(r for r in rows if r["id"] == self.sid)
+        return row.get("title") or row.get("preview") or ""
 
     def server(self):
         """The server's session (for what a scenario asserts about the record, never for driving it)."""
@@ -163,6 +172,7 @@ class Screen:
         if self.echo:
             body["screen"] = self._echo()
         calls, self.tools = list(self.tools), []
+        self.results = []
         if self.is_live:
             resp = self.http.post("/api/coach/chat", headers=self.headers, json=body)
             return self._answer(resp)
@@ -180,6 +190,10 @@ class Screen:
                     agent.tool_start_callback(f"call-{n}", name, args)
                     raw = registry.dispatch(name, dict(args), session_id=session_id, user_id=self.user,
                                             student_message=text)
+                    try:
+                        self.results.append((name, json.loads(raw)))
+                    except (TypeError, ValueError):
+                        self.results.append((name, raw))
                     agent.tool_complete_callback(f"call-{n}", name, args, raw)
                 if stream_callback:
                     stream_callback(self.said)

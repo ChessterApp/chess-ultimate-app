@@ -74,3 +74,30 @@ def test_a_puzzle_left_open_when_a_game_starts_is_not_what_the_game_is_about(scr
     s.resign()
     s.close_game()
     assert s.ask(NEXT).puzzles == ["site:l-rook:2"]             # the first is not handed out a second time
+
+
+@pytest.mark.unit
+def test_the_game_starts_at_the_first_press(screen):
+    """R2-6: «окно закрылось, но партия не началась … со второго раза запустилось»."""
+    s = screen()
+    view = s.start_game(color="black")
+    assert s.live and view["status"] == "playing" and len(view["moves"]) == 1   # the coach has made its first move
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("echo", [True, False])
+def test_after_a_rematch_the_game_before_it_is_still_the_coachs_to_answer_about(screen, echo):
+    """R5-4 / R8-4: «чтобы сказать… можешь прислать запись партии?» about the game of this very session, reviewed a
+    message above. The turn carries the previous game's record."""
+    s = screen(echo=echo)
+    s.start_game()
+    for uci in ("e2e4", "d2d4", "g1f3"):
+        s.play(uci)
+    s.resign()
+    s.review_game()
+    s.start_game()                                              # «Реванш»
+    s.ask("какую фигуру я зевнул в прошлой партии")
+    assert "## The previous game of this session" in s.prompt
+    before = s.prompt.split("## The previous game of this session", 1)[1]
+    assert "e4" in before and "Nf3" in before
+

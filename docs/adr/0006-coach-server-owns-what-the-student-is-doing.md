@@ -58,8 +58,9 @@ Option 3.
 - **The warm-up's break is said at the end of the turn that replaced its puzzle**, whatever replaced it — one rule
   where every door ends, instead of a note at each door.
 - **The scenarios are code** (`hermes/tests/scenarios`, `tests/support/screen.py`): the student's side of every seam,
-  request for request as the two clients make them, against the real server with the model stubbed. Every flow item of
-  the eleven reports that the server decides is a scenario, run for the client of today and for one before it.
+  request for request as the two clients make them, against the real server with the model stubbed, for the client of
+  today and for one before it. Of the 28 flow items of the eleven reports that the server decides, 22 are played
+  there; the rest are named with what holds them instead (`hermes/tests/scenarios/COVERAGE.md`).
 
 ## Consequences
 
