@@ -3,6 +3,7 @@
  * board_id), or to the game against the coach. Pure, so the page stays a thin
  * host and the routing is testable.
  */
+import { Chess } from 'chess.js';
 import type { BoardAction } from '@/types/coach';
 import type { GameStateView } from './boards-api';
 
@@ -73,4 +74,37 @@ export function applyTabActions(state: ViewerState, actions: BoardAction[], last
     }
   }
   return { index, annotations };
+}
+
+const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+/**
+ * The position the study board shows after *actions* — the one the coach's server already holds: an action of the
+ * coach's it has applied to its own board, a pasted game or position the page saves there itself. Null when they set
+ * no position, or one that cannot be told here (a step through the loaded game, a record that does not parse).
+ *
+ * The page saved every change of the board's position 700 ms later, its own moves and the server's alike — an echo of
+ * what the server had just set. Two positions in one answer, the second applied on the server before the echo of the
+ * first arrived, and the echo put the first back over it: a puzzle became a plain position (found 29.11, docs/adr/0006).
+ * The page now takes this position as saved (useCoachBoard's own start and replay, so the strings are the same).
+ */
+export function positionAfter(actions: BoardAction[]): string | null {
+  let fen: string | null = null;
+  for (const action of actions) {
+    if (action.type === 'set_fen' || action.type === 'set_puzzle') fen = action.fen;
+    else if (action.type === 'clear_board') fen = START_FEN;
+    else if (action.type === 'navigate') fen = null;
+    else if (action.type === 'load_pgn') {
+      try {
+        const game = new Chess();
+        game.loadPgn(action.pgn);
+        const replay = new Chess();
+        for (const san of game.history()) replay.move(san);
+        fen = replay.fen();
+      } catch {
+        fen = null;
+      }
+    }
+  }
+  return fen;
 }

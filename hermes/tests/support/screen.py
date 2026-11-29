@@ -21,7 +21,8 @@ The words the buttons send are read from the site's own messages (frontend/messa
 is renamed here.
 
 ``echo=True`` is the client of 29.11 (docs/adr/0006): it tells the server what the student sees with every question
-(``screen``) and saves the board when the puzzle panel is closed. ``echo=False`` is every client before it — the APK
+(``screen``), saves the board when the puzzle panel is closed, and does not save back a position the server itself has
+just set (the clients before it echoed those too, 700 ms later). ``echo=False`` is every client before it — the APK
 on a phone is not updated with the server, so the scenarios hold for both.
 
 The model is a stub that says ``said``; ``tools`` are the calls it makes this turn — dispatched through the registry
@@ -115,6 +116,7 @@ class Screen:
         self.review: Optional[dict] = None  # the step-by-step review being walked ({"summary", "at"})
         self.cards: list = []           # the summaries of the last answer
         self.local: list = []           # the lines the screen wrote itself (never sent to the server)
+        self.saves: list = []           # every save of the study board this screen made (the PATCH bodies)
 
     # ── what the student sees ────────────────────────────────────────────────────────────────────────────────────
 
@@ -231,8 +233,8 @@ class Screen:
         before = self.fen
         for action in actions or []:
             self._apply(action)
-        if self.fen != before:
-            self.sync()
+        if self.fen != before and not self.echo:
+            self.sync()                 # a client before 29.11: the server's own position, saved back to it
 
     def _apply(self, action: dict) -> None:
         kind = action.get("type")
@@ -265,8 +267,12 @@ class Screen:
         """The board-sync effect: the position the student is looking at, saved 700 ms after it changed."""
         if not (self.sid and self.study) or self.live:
             return
-        resp = self.http.patch(f"/api/coach/sessions/{self.sid}/boards/{self.study}", headers=self.headers,
-                               json={"position": self.fen})
+        self.save({"position": self.fen})
+
+    def save(self, body: dict) -> None:
+        """One save of the study board (PATCH …/boards/{id}); a scenario may send one out of turn — a late one."""
+        self.saves.append(body)
+        resp = self.http.patch(f"/api/coach/sessions/{self.sid}/boards/{self.study}", headers=self.headers, json=body)
         assert resp.status_code == 200, resp.text
 
     # ── the puzzle panel ─────────────────────────────────────────────────────────────────────────────────────────

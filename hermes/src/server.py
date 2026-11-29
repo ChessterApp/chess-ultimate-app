@@ -6194,7 +6194,12 @@ async def coach_update_board(session_id: str, board_id: str, body: CoachBoardUpd
         elif body.fen is not None:
             board.set_fen(body.fen)
         elif body.position is not None:
-            board.set_position(body.position)
+            from src import tasks as _tasks
+
+            # a save of the previous puzzle's position that arrives after the next puzzle went up is late, not a
+            # new position (src/tasks.late_save)
+            if not _tasks.late_save(session, board, body.position):
+                board.set_position(body.position)
         elif body.ply is not None:
             fens_ply = body.ply
             board.navigate("first")

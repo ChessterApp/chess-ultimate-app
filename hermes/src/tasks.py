@@ -141,6 +141,30 @@ def saved(session, board) -> None:
             entry["status"] = LEFT
 
 
+def late_save(session, board, fen: Optional[str]) -> bool:
+    """*fen* — a position the page saves to *board* — belongs to a task the board no longer holds: a save sent while
+    that task was up and arriving after the next one went up, not a position the student has set.
+
+    The page saves the board 700 ms after every change, and a client before 29.11 saves the server's own positions
+    back as well. Such a save of the previous puzzle's position, landing after «Дальше» had put the next puzzle up,
+    turned the board into a plain position (the new puzzle gone for the server, its panel still on the screen).
+    Only while the board holds a puzzle that went up later than the task the position is of."""
+    held = _record(session).get(_held(board) or "")
+    if held is None or not fen:
+        return False
+    from src.boards import puzzle_line_keys
+
+    key = key_of(fen)
+    if key in puzzle_line_keys(held["fen"], held.get("solution") or []):
+        return False
+    for entry in _record(session).values():
+        if entry is held or entry.get("board") != board.id or int(entry.get("turn") or 0) > int(held.get("turn") or 0):
+            continue
+        if key in puzzle_line_keys(entry["fen"], entry.get("solution") or []):
+            return True
+    return False
+
+
 def revealed(session, board) -> None:
     """The system showed the solution of the puzzle on *board*: not one the student solved."""
     entry = _record(session).get(_held(board) or "")

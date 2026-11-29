@@ -40,6 +40,7 @@ import { coachRemark, movesWentBack, moveVerdict, rematchOptions, type GameStart
 import {
   applyTabActions,
   EMPTY_ANNOTATIONS,
+  positionAfter,
   routeBoardActions,
   type ViewerAnnotations,
 } from '@/lib/coach/route-board-actions';
@@ -309,6 +310,8 @@ export default function CoachPage() {
   // Handle board actions from chat. Actions addressed to a master-game tab
   // (board_id) navigate it or draw on it; everything else goes to the study
   // board, which the server keeps in step (see Session.apply_board_actions).
+  // The position last saved to the server's study board (the sync effect below) — or one the server already holds.
+  const lastSyncedFenRef = useRef<string | null>(null);
   const handleBoardActions = useCallback(
     (incoming: BoardAction[]) => {
       // The board shows another position of the game against the coach (game_view, 26.10): browsed, not played.
@@ -345,6 +348,9 @@ export default function CoachPage() {
           : forStudy;
         if (!allowed.length) return;
         board.applyBoardActions(allowed);
+        // A position the server already holds is not saved back to it (lib/coach/route-board-actions.positionAfter).
+        const held = positionAfter(allowed);
+        if (held && lastSyncedFenRef.current !== null) lastSyncedFenRef.current = held;
         setActiveGameId(null);
         if (live) return;
         // Another game on the board, or a position the student put there themselves (a photo, a pasted FEN — no
@@ -539,7 +545,6 @@ export default function CoachPage() {
 
   // Keep the study board's position on the server (debounced) so a reload
   // shows what the student was looking at even without a chat turn.
-  const lastSyncedFenRef = useRef<string | null>(null);
   useEffect(() => {
     if (!sessionId || !studyBoardId) return;
     if (gameLive) return; // the game endpoint persists every move itself
