@@ -5389,6 +5389,8 @@ class VoiceIntentRequest(CoachRequest):
     session_id: Optional[str] = None
     fen: Optional[str] = None      # the board at the time
     pgn: Optional[str] = None      # the game on the board (a review needs one)
+    # What the page shows as the words are heard — its mode, the puzzle on the panel (CoachChatRequest.screen, 29.11).
+    screen: Optional[dict] = None
 
 
 class VoiceHeartbeatRequest(BaseModel):
@@ -5976,6 +5978,12 @@ async def coach_voice_intent(body: VoiceIntentRequest, request: Request):
         session = session_store.get(body.session_id, user_id) if body.session_id else None
         if session is not None:
             board = session.get_board(session.active_board_id) if session.active_board_id else None
+            try:  # the screen's own word on what it shows, as in a typed turn (src/tasks.reconcile)
+                from src import tasks as _tasks
+
+                _tasks.reconcile(session, board, body.screen)
+            except Exception:  # noqa: BLE001 — bookkeeping never breaks the reading of the words
+                logger.debug("screen reconcile failed (voice intent)", exc_info=True)
             game = live_game_board(session)
             live = game is not None
             if live:

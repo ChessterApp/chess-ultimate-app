@@ -5,6 +5,7 @@ import { requireCoachAccess } from '@/lib/coach-access';
 import { resolveUserTier } from '@/lib/subscription-tier';
 import { coachLearnFloor, learnFloorHeader } from '@/lib/coach/learn-floor';
 import { requestLocale } from '@/i18n/detect';
+import { readScreenEcho } from '@/lib/coach/screen-echo';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -25,7 +26,7 @@ export async function POST(request: NextRequest) {
   const denied = await requireCoachAccess(userId);
   if (denied) return denied;
 
-  let body: { name?: string; args?: Record<string, unknown>; session_id?: string; utterance?: string; caller?: string; shown_fen?: string };
+  let body: { name?: string; args?: Record<string, unknown>; session_id?: string; utterance?: string; caller?: string; shown_fen?: string; screen?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -63,6 +64,8 @@ export async function POST(request: NextRequest) {
           caller: body.caller === 'site' ? 'site' : undefined,
           // The position the student's board shows: Hermes judges the voice coach's arrows on it (06.11).
           shown_fen: typeof body.shown_fen === 'string' ? body.shown_fen.slice(0, 100) : undefined,
+          // What the page shows (lib/coach/screen-echo, 29.11): the known fields only.
+          screen: readScreenEcho(body.screen),
         }),
         signal: AbortSignal.timeout(TOOL_TIMEOUT_MS),
       },

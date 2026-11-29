@@ -148,7 +148,8 @@
    "utterance",
    "locale",
    "caller",
-   "shown_fen"
+   "shown_fen",
+   "screen"
   ]
  },
  "POST /api/coach/voice/check": {
@@ -185,7 +186,8 @@
    "text",
    "session_id",
    "fen",
-   "pgn"
+   "pgn",
+   "screen"
   ]
  },
  "POST /api/coach/voice/prompt": {

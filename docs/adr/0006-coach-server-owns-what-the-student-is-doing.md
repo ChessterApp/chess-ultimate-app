@@ -84,9 +84,10 @@ Option 3.
     day: `coach_sessions.coach_state` (migration `020`, optional: without the column the state stays in memory);
   - the step-by-step review («moments») is still the screen's alone — the server does not know a review is being
     walked, which moment is shown, or its score;
-  - the board's save echoes positions the server itself has just set (700 ms later); two position actions in one
-    answer more than 700 ms apart can be undone by the stale echo;
-  - the Live voice page sends no `screen` with its tool calls;
+  - ~~the board's save echoes positions the server itself has just set, and a stale echo can undo the server's next
+    position~~ — done the same day: the clients take such a position as saved (`positionAfter`), and the server
+    passes over a save that belongs to a task the board no longer holds (`tasks.late_save`);
+  - ~~the Live voice page sends no `screen`~~ — done the same day: its intent and tool requests carry it;
   - a lesson's task solved at the coach is not credited in the lesson (`/learn` keeps its own progress).
 
 ## Notes

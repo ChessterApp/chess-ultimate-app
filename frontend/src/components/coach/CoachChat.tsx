@@ -496,6 +496,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     getPgn,
     getSessionId,
     getViewPly: () => viewPlyRef.current ?? null,
+    getScreen: () => screenRef.current ?? null,
     getViewLine: () => viewLineRef.current ?? null,
     getBoardIsGame: () => boardIsGameRef.current,
     onTranscript: handleTranscript,
