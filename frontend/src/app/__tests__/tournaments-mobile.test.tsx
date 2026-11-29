@@ -10,6 +10,11 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+// The calendar reads through the client data cache, which keys on the Clerk user.
+vi.mock('@clerk/nextjs', () => ({
+  useAuth: () => ({ isLoaded: true, isSignedIn: false, userId: null, getToken: async () => null }),
+}));
+
 // The apex calendar (with the responsive calendar/list toggle) now lives in
 // the extracted client component; `page.tsx` is a server component that routes
 // to it on non-CE hosts. Render the calendar directly.
