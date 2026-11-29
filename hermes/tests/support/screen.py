@@ -26,6 +26,9 @@ on a phone is not updated with the server, so the scenarios hold for both.
 
 The model is a stub that says ``said``; ``tools`` are the calls it makes this turn — dispatched through the registry
 like the framework's, so what a tool puts on the board goes the real way.
+
+``live="http://127.0.0.1:8642"`` plays the same screen against a running server with its real model
+(scripts/scenario_smoke.py — the run before a release): nothing is stubbed, and ``server()`` is not there to ask.
 """
 
 from __future__ import annotations
@@ -88,8 +91,14 @@ class Answer(dict):
 
 
 class Screen:
-    def __init__(self, user: str, echo: bool = False, said: str = "Хорошо."):
-        self.http = TestClient(app)
+    def __init__(self, user: str, echo: bool = False, said: str = "Хорошо.", live: Optional[str] = None):
+        if live:
+            import httpx
+
+            self.http = httpx.Client(base_url=live, timeout=180)
+        else:
+            self.http = TestClient(app)
+        self.is_live = bool(live)
         self.user = user
         self.headers = {"X-User-Id": user}
         self.echo = echo
@@ -154,6 +163,9 @@ class Screen:
         if self.echo:
             body["screen"] = self._echo()
         calls, self.tools = list(self.tools), []
+        if self.is_live:
+            resp = self.http.post("/api/coach/chat", headers=self.headers, json=body)
+            return self._answer(resp)
         with patch("src.server._create_agent") as make, patch("src.server.load_user_profile") as profile:
             profile.return_value = UserProfile(user_id=self.user)
             agent = MagicMock()
@@ -176,6 +188,9 @@ class Screen:
             agent.chat.side_effect = _chat
             make.return_value = agent
             resp = self.http.post("/api/coach/chat", headers=self.headers, json=body)
+        return self._answer(resp)
+
+    def _answer(self, resp) -> Answer:
         assert resp.status_code == 200, resp.text
         frames = [json.loads(line[6:]) for line in resp.text.splitlines() if line.startswith("data: ")]
         if not self.sid:
