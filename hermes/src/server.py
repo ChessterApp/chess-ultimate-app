@@ -3403,7 +3403,13 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             answer_has_text = True
             return text
 
+        # The model's repetition of the place the server writes at the head of the answer (src/warmup.PlaceEcho): set
+        # where that line is written, read by the stream.
+        place_echo: dict = {"filter": None}
+
         def _on_delta(text):
+            if text and place_echo["filter"] is not None:
+                text = place_echo["filter"].feed(text)
             if text:
                 loop.call_soon_threadsafe(queue.put_nowait, ("delta", text))
 
@@ -3572,6 +3578,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     from src import warmup
 
                     _lead(warmup.lead_line(puzzle_step["result"], turn_language))
+                    step_place = puzzle_step["result"].get("place")
+                    if isinstance(step_place, dict) and step_place.get("n") and not puzzle_step["result"].get("warmup_over"):
+                        place_echo["filter"] = warmup.PlaceEcho(step_place)   # «…1 из 5.» said again by the model
                     if puzzle_step.get("summary"):
                         # The puzzle card: the choosing ran here, not as a tool, so its frame is sent from here.
                         loop.call_soon_threadsafe(queue.put_nowait, ("tool_result", {
@@ -3742,6 +3751,12 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                 result = _chat_in_session(agent, message, session.id, stream_callback=_on_delta,
                                           student_message=body.message,
                                           game_step=bool(game_step and game_step.get("view")))
+                if place_echo["filter"] is not None:
+                    held = place_echo["filter"].flush()          # an answer shorter than the filter holds
+                    if held:
+                        loop.call_soon_threadsafe(queue.put_nowait, ("delta", held))
+                    if isinstance(result, str):
+                        result = place_echo["filter"].strip(result)
                 loop.call_soon_threadsafe(queue.put_nowait, ("result", result))
             except Exception as exc:  # noqa: BLE001 — surfaced as an SSE error frame
                 loop.call_soon_threadsafe(queue.put_nowait, ("error", exc))

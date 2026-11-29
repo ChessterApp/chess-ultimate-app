@@ -486,7 +486,13 @@ export default function CoachPage() {
         setStudyBoardId(study.id);
         board.resetBoard();
         if (study.puzzle?.solution && study.puzzle.fen) {
-          board.applyBoardAction({ type: 'set_puzzle', fen: study.puzzle.fen, solution: study.puzzle.solution });
+          // …with its place in the set, kept by the server's board («Задача 2 из 5» after a reload, 29.11)
+          board.applyBoardAction({
+            type: 'set_puzzle',
+            fen: study.puzzle.fen,
+            solution: study.puzzle.solution,
+            ...(study.puzzle.place ? { place: study.puzzle.place } : {}),
+          });
           // …and goes on where it was: the moves made are played again up to the position the session kept.
           board.restorePuzzleTo(study.fen);
         } else if (study.pgn) {

@@ -161,5 +161,18 @@ def test_the_page_opened_again_in_the_middle(screen):
     s.next()
     s.reload()
     assert s.puzzle is not None and not s.puzzle["solved"]
+    assert s.puzzle["place"] == {"n": 2, "of": 5}               # R1-6 «нет номера задачи», after a reload too
     s.solve()
     assert s.next().lines[0] == "Задача 3 из 5."
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("said", ["1 из 5. Это разминка: пять разных задач. Ход белых.",
+                                  "Разминка: 1 из 5 Это разминка: пять разных задач. Ход белых."])
+def test_the_place_is_said_once_whatever_the_model_repeats(screen, said):
+    """Live runs 28–29.11: «Задача 1 из 5. 1 из 5. Это разминка…» — the server's line, then the model's double."""
+    s = screen(said=said)
+    first = s.ask(WARMUP)
+    assert first.lines[0] == "Задача 1 из 5."
+    assert first.text.count("1 из 5") == 1
+    assert first.lines[1].startswith("Это разминка")

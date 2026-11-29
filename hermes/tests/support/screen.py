@@ -405,7 +405,7 @@ class Screen:
                     board.push_san(san)
                     at += 1
                 self.puzzle = {"fen": pz["fen"], "solution": list(pz.get("solution") or []), "at": at,
-                               "solved": at >= len(pz.get("solution") or []), "place": None}
+                               "solved": at >= len(pz.get("solution") or []), "place": pz.get("place")}
         live = next((b for b in reversed(boards) if b["kind"] == "game"
                      and (b.get("game_state") or {}).get("status") == "playing"), None)
         if live:

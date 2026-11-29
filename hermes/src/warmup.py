@@ -331,6 +331,51 @@ def lead_line(result: Optional[dict], language: Optional[str]) -> str:
     return over_line(result, language) or place_line(result.get("place"), language)
 
 
+class PlaceEcho:
+    """The model's own repetition of the place the server has just written at the head of the answer — «Задача 1 из
+    5.» and then «1 из 5.», «Разминка: 1 из 5», "Puzzle 1 of 5." — taken off the head of what the model says.
+
+    The turn's block tells the model the line is there and not to write it again; it did all the same (live runs
+    28–29.11: «Задача 1 из 5. 1 из 5. Это разминка…», «Задача 1 из 5. Разминка: 1 из 5 Ход белых…»). The server wrote
+    the line, so the server takes its double off — the first ``HOLD`` characters of the answer are held until it is
+    clear whether they are one."""
+
+    HOLD = 48
+
+    def __init__(self, place: dict):
+        n, of = int(place["n"]), int(place["of"])
+        label = r"(?:задача|задание|разминка|puzzle|warm-?up|есеп|жаттығу)"
+        self._head = re.compile(
+            rf"^\s*(?:\*\*)?\s*(?:{label}\s*[:—–-]?\s*)*(?:№\s*)?"
+            rf"(?:{n}\s*(?:из|of|/)\s*{of}(?!\d)|{n}\s*-\s*есеп(?:\s*,\s*барлығы\s*{of}(?!\d))?)"
+            rf"\s*[.:!—–-]*\s*(?:\*\*)?\s*[.:!—–-]*\s*", re.IGNORECASE)
+        self._held = ""
+        self._done = False
+
+    def strip(self, text: Optional[str]) -> str:
+        """*text* — an answer in one piece — without the place at its head."""
+        text = text or ""
+        m = self._head.match(text)
+        return text[m.end():] if m else text
+
+    def feed(self, text: str) -> str:
+        """The next piece of the streamed answer: what of it may go out now."""
+        if self._done:
+            return text
+        self._held += text or ""
+        if len(self._held.lstrip()) < self.HOLD:
+            return ""
+        return self.flush()
+
+    def flush(self) -> str:
+        """The answer ended (or enough of it came): what was held, without the place at its head."""
+        if self._done:
+            return ""
+        self._done = True
+        held, self._held = self._held, ""
+        return self.strip(held)
+
+
 def place_note(place: dict) -> str:
     """What the model is told about the place (English, for the tool result)."""
     n, of = int(place["n"]), int(place["of"])
