@@ -408,6 +408,14 @@ class CheckContext:
     # that gives «the solution» or «the mate» with another move is not shown (prod 23.10: «Qf3+ Kg1 и Qh1#» for
     # a puzzle solved by Nh3#).
     puzzle_solution: Optional[list] = None
+    # The moves of that solution the student has still to find, each with the position it is played from —
+    # [(fen, uci), …] — while the puzzle is unsolved and its solution was neither shown nor asked for
+    # (src/solution_guard.secret_line): a sentence that names one of them gives the puzzle away
+    # (src/answer_check_more._solution_told_issues, 29.11).
+    puzzle_secret: list = field(default_factory=list)
+    # …and the moves of it already on the board, the same way: a sentence about one of those («первый ход Rd8+ был
+    # точным») is not a sentence about the one still to find on the same square (Rxd8#).
+    puzzle_played: list = field(default_factory=list)
     # The outcomes a sentence promises at the end of a line it writes («…Qxd5+, и ты забираешь ферзя»), under the
     # sentence, for the engine stage (src/line_verdict.py; prod 29.10), and the end of the last line written.
     line_claims: dict = field(default_factory=dict)

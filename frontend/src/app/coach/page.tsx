@@ -35,10 +35,13 @@ import ViewerMoveList from '@/components/coach/ViewerMoveList';
 import { coachApi, CoachApiError, SESSION_NOT_FOUND, type BoardRecord, type GameStateView } from '@/lib/coach/boards-api';
 import { clearSessionId, loadSessionId, saveSessionId } from '@/lib/coach/session-storage';
 import { coachMode, currentMode, initialCoachMode } from '@/lib/coach/coach-mode';
+import { screenEcho } from '@/lib/coach/screen-echo';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import { coachRemark, movesWentBack, moveVerdict, rematchOptions, type GameStartOptions, type MoveVerdict } from '@/lib/coach/play';
 import {
   applyTabActions,
   EMPTY_ANNOTATIONS,
+  positionAfter,
   routeBoardActions,
   type ViewerAnnotations,
 } from '@/lib/coach/route-board-actions';
@@ -308,6 +311,8 @@ export default function CoachPage() {
   // Handle board actions from chat. Actions addressed to a master-game tab
   // (board_id) navigate it or draw on it; everything else goes to the study
   // board, which the server keeps in step (see Session.apply_board_actions).
+  // The position last saved to the server's study board (the sync effect below) — or one the server already holds.
+  const lastSyncedFenRef = useRef<string | null>(null);
   const handleBoardActions = useCallback(
     (incoming: BoardAction[]) => {
       // The board shows another position of the game against the coach (game_view, 26.10): browsed, not played.
@@ -344,6 +349,9 @@ export default function CoachPage() {
           : forStudy;
         if (!allowed.length) return;
         board.applyBoardActions(allowed);
+        // A position the server already holds is not saved back to it (lib/coach/route-board-actions.positionAfter).
+        const held = positionAfter(allowed);
+        if (held && lastSyncedFenRef.current !== null) lastSyncedFenRef.current = held;
         setActiveGameId(null);
         if (live) return;
         // Another game on the board, or a position the student put there themselves (a photo, a pasted FEN — no
@@ -485,7 +493,13 @@ export default function CoachPage() {
         setStudyBoardId(study.id);
         board.resetBoard();
         if (study.puzzle?.solution && study.puzzle.fen) {
-          board.applyBoardAction({ type: 'set_puzzle', fen: study.puzzle.fen, solution: study.puzzle.solution });
+          // …with its place in the set, kept by the server's board («Задача 2 из 5» after a reload, 29.11)
+          board.applyBoardAction({
+            type: 'set_puzzle',
+            fen: study.puzzle.fen,
+            solution: study.puzzle.solution,
+            ...(study.puzzle.place ? { place: study.puzzle.place } : {}),
+          });
           // …and goes on where it was: the moves made are played again up to the position the session kept.
           board.restorePuzzleTo(study.fen);
         } else if (study.pgn) {
@@ -530,9 +544,20 @@ export default function CoachPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
 
+  // A lesson's task solved here is solved in the lesson too — the coach server writes it (hermes/src/lesson_credit.py,
+  // 30.11). The Learn pages keep their progress in the client cache (lib/cache), and this write is not one of their
+  // own: they are told to refetch, once the board's save has reached the server.
+  const solvedPuzzle = board.puzzleMode && board.puzzleState?.solved
+    ? `${board.puzzleState.fen}|${board.puzzleState.epoch ?? 0}`
+    : null;
+  useEffect(() => {
+    if (!solvedPuzzle) return;
+    const timer = setTimeout(() => void invalidateAfter('lessonPuzzleCompleted'), 2500);
+    return () => clearTimeout(timer);
+  }, [solvedPuzzle]);
+
   // Keep the study board's position on the server (debounced) so a reload
   // shows what the student was looking at even without a chat turn.
-  const lastSyncedFenRef = useRef<string | null>(null);
   useEffect(() => {
     if (!sessionId || !studyBoardId) return;
     if (gameLive) return; // the game endpoint persists every move itself
@@ -1191,7 +1216,9 @@ export default function CoachPage() {
         chatRef.current?.send(message);
       }}
       onNextPuzzle={() => chatRef.current?.send(t('promptPuzzle'))}
-      onExit={() => board.applyBoardAction({ type: 'set_fen', fen: board.fen })}
+      // ✕ leaves the puzzle on the page AND on the server (the position saved as the student's own): it was the
+      // page's alone, so the server went on thinking the puzzle was being solved (tester 28.11).
+      onExit={() => handleBoardActions([{ type: 'set_fen', fen: board.fen }])}
     />
   );
 
@@ -1221,6 +1248,7 @@ export default function CoachPage() {
       currentFen={chatFen}
       currentPgn={board.pgn}
       studyPgn={!activeGameId && !gameLive && !board.puzzleMode ? board.pgn : null}
+      screen={screenEcho(mode, board.puzzleMode ? board.puzzleState : null)}
       sessionId={sessionId}
       boardId={activeBoardId && !activeBoardId.startsWith('local-') ? activeBoardId : null}
       restoreHistory

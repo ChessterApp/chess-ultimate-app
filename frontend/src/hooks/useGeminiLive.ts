@@ -22,6 +22,7 @@ import {
   mentionsAGame, factsNote, unclearMoveNote, browsingNote, ownGamePosition, askedMeanwhileLine } from '@/lib/coach/voice-game';
 import { leakNote, noteLeak, unshownNote } from '@/lib/coach/voice-notes';
 import { getMicrophone } from '@/lib/audio-session';
+import type { ScreenEcho } from '@/lib/coach/screen-echo';
 
 /**
  * useGeminiLive — browser-side Gemini Live voice client for the AI Chess Coach (Phase 2).
@@ -449,6 +450,8 @@ export interface UseGeminiLiveOptions {
   getSessionId?: () => string | null | undefined;
   /** The ply of the game's earlier position on the board (the move panel), null at the live one (26.10). */
   getViewPly?: () => number | null | undefined;
+  /** What the page shows as a voice request goes out — its mode, the puzzle on the panel (lib/coach/screen-echo). */
+  getScreen?: () => ScreenEcho | null | undefined;
   /** A side line of the game on the board (taken back, kept in the notation): its moves from the start (26.10). */
   getViewLine?: () => string[] | null | undefined;
   /** False while a master-game tab or a moment is on the board instead of the study board with the game (28.10). */
@@ -1240,6 +1243,9 @@ export default function useGeminiLive(
               // The position the board shows: arrows are judged on it — a live game's browsed position is not synced to
               // the server, so without it a move of the game drawn there was dropped as another position's (06.11).
               shown_fen: optionsRef.current.getFen?.() || undefined,
+              // What the page shows now — its mode, the puzzle on the panel: the coach's server checks its record of the
+              // student's tasks against it, as with a typed question (lib/coach/screen-echo, 29.11).
+              screen: optionsRef.current.getScreen?.() ?? undefined,
             }),
             signal: controller.signal,
           });
@@ -1612,6 +1618,9 @@ export default function useGeminiLive(
             session_id: await sessionIdForCall(),
             utterance: userUtteranceRef.current || undefined,
             caller: 'site',  // the page's call for the student's words, not the model's (29.10)
+            // What the page shows now — its mode, the puzzle on the panel: the coach's server checks its record of the
+            // student's tasks against it, as with a typed question (lib/coach/screen-echo, 29.11).
+            screen: optionsRef.current.getScreen?.() ?? undefined,
           }),
         });
         if (!res.ok) return failed(`http_${res.status}`, `HTTP ${res.status}`);
@@ -1723,6 +1732,9 @@ export default function useGeminiLive(
           session_id: await sessionIdForCall(),
           fen: optionsRef.current.getFen?.() ?? undefined,
           pgn: optionsRef.current.getPgn?.() || undefined,
+          // What the page shows now — its mode, the puzzle on the panel: the coach's server checks its record of the
+          // student's tasks against it, as with a typed question (lib/coach/screen-echo, 29.11).
+          screen: optionsRef.current.getScreen?.() ?? undefined,
         }),
       });
       if (!res.ok) {
@@ -1753,6 +1765,9 @@ export default function useGeminiLive(
             args: { topic: text },
             session_id: optionsRef.current.getSessionId?.() ?? undefined,
             utterance: text,
+            // What the page shows now — its mode, the puzzle on the panel: the coach's server checks its record of the
+            // student's tasks against it, as with a typed question (lib/coach/screen-echo, 29.11).
+            screen: optionsRef.current.getScreen?.() ?? undefined,
           }),
         });
         if (!res.ok) return;

@@ -211,16 +211,17 @@ def _sync_session_board(session, board_actions: list[dict]) -> None:
         if not fen:
             continue
         try:
+            if atype == ActionType.SET_PUZZLE.value:
+                # A puzzle put up in voice — the page's get_puzzle call or the model's own board_control — goes on
+                # the board as in the text turn: a puzzle with its solution, in the session's record of tasks, a
+                # warm-up at it (Session.apply_board_actions, src/tasks.py). Until 29.11 only its position was kept
+                # here, so in voice the board was never a puzzle's: no solution to guard, no task to count.
+                session.apply_board_actions([action])
+                continue
             session.set_board_state(fen)
             board = session.get_board(session.active_board_id)
             if board is not None:
                 board.mark_coach(str(atype))  # a tool's position, not the student's own (2026-10-20)
-            if atype == ActionType.SET_PUZZLE.value and session.warmup is not None:
-                # A puzzle of the warm-up put up in voice — the page's get_puzzle call or the model's own
-                # board_control: the warm-up is at it now, as in the text turn (src/warmup.put_up, 18.11).
-                from src import warmup
-
-                warmup.put_up(session, action.get("puzzle_id"), fen)
         except (ValueError, TypeError):
             logger.debug("Skipping board sync for invalid FEN: %s", fen)
 
@@ -312,6 +313,9 @@ class ToolDispatchRequest(CoachRequest):
     # The position the student's board shows (the page's FEN, as the text turn sends it): arrows are judged on it. While
     # a game against the coach is live the page does not sync a browsed position to the server (review 06.11).
     shown_fen: Optional[str] = None
+    # What the page shows as the call is made — its mode, the puzzle on the panel (CoachChatRequest.screen, 29.11):
+    # in Live voice too a puzzle panel closed on the screen is a puzzle left, not one being solved.
+    screen: Optional[dict] = None
 
 
 # Tools whose handler reads args["locale"] (src/tools: puzzles, knowledge_topics, learning_path,
@@ -437,6 +441,13 @@ async def coach_tool_dispatch(name: str, body: ToolDispatchRequest, request: Req
             raise  # the game is unknown, not absent: 503, never the tool in "no game" mode (28.10)
         except Exception:  # noqa: BLE001 — the tool still runs, without the session
             session = None
+    if session is not None and body.screen:
+        try:  # the screen's own word on what it shows, as in a typed turn (src/tasks.reconcile)
+            from src import tasks
+
+            tasks.reconcile(session, session.active_board(), body.screen)
+        except Exception:  # noqa: BLE001 — bookkeeping never keeps a tool from running
+            logger.debug("screen reconcile failed (voice tool)", exc_info=True)
     started = time.monotonic()
     raw = await run_in_threadpool(_dispatch_voice, name, args, session, body.utterance, body.caller)
     duration_ms = int((time.monotonic() - started) * 1000)

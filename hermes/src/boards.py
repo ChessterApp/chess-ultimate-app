@@ -207,7 +207,9 @@ class Board(BaseModel):
             elif kind == "set_puzzle":
                 self.set_fen(action["fen"])
                 self.kind = "puzzle"
-                self.puzzle = {k: v for k, v in action.items() if k in ("puzzle_id", "solution", "fen")}
+                # …with its place in the set («Задача 2 из 5»), so the page opened again shows it (29.11: the place
+                # was the action's alone, and a reload left the panel titled «Задача»).
+                self.puzzle = {k: v for k, v in action.items() if k in ("puzzle_id", "solution", "fen", "place")}
                 self.title = self.title or DEFAULT_TITLE["puzzle"]
             elif kind == "navigate":
                 self.navigate(action.get("direction", ""))

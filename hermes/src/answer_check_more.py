@@ -55,6 +55,7 @@ def more_issues(text: str, lowered: str, ctx: CheckContext, issues: list) -> lis
     out += _fail_open(_structure_issues, text, ctx)
     out += _fail_open(_material_word_issues, text, ctx)
     out += _fail_open(_won_back_issues, text, ctx)
+    out += _fail_open(_solution_told_issues, text, ctx)
     return [i for i in out if i not in issues]
 
 
@@ -828,6 +829,71 @@ _WON_BACK_STILL = re.compile(
 _WON_BACK_NOT = re.compile(
     r"(?<![а-яёa-z])(?:не|нет|ни|если|когда|чтобы|чтоб|бы|можешь|сможешь|мог\w*|надо|нужно|стоит|попробуй|постарайся|"
     r"хочешь|собираешься|как|if|when|to|could|would|can|should|try|not|never|how)(?![а-яёa-z])", re.IGNORECASE)
+
+
+# A square a piece is sent to — «…на f1», «…в f1», "…to f1": with a piece named in the few words before it
+# («ладья врывается на f1», «поставь ладью на f1», "the rook goes to f1") it is a move told in words.
+_TO_SQUARE = re.compile(
+    r"(?<![а-яёa-z])(?:на|в|to|onto)\s+(?:поле\s+|клетку\s+|the\s+square\s+)?(?P<sq>[a-h][1-8])(?![0-9a-z])", re.IGNORECASE)
+_WORD = re.compile(r"[а-яёa-z]+", re.IGNORECASE)
+
+
+def _solution_told_issues(text: str, ctx: CheckContext) -> list[str]:
+    """A sentence that names a move the student has still to find in the puzzle on the board — as notation («Rf1+»,
+    «Лf1») or in words («ладья врывается на f1») — gives the puzzle away (``CheckContext.puzzle_secret``).
+
+    «Ищи жертву ладьи: Rf1+» for a puzzle put up a moment before (live run 29.11). The hint, the first words about a
+    puzzle and every answer while it is being solved were kept from the move by the prompt alone — «Подсказка в
+    задаче сразу показывает ответ» (tester 16.11) and its neighbours in four more reports; the board's arrows had a
+    guard (src/solution_guard.withhold_solution), the words had none.
+
+    A move already on the board is not a secret: a sentence that names one of those exactly («первый ход Rd8+ был
+    точным») is about it, not about the move still to find on the same square."""
+    secret = getattr(ctx, "puzzle_secret", None) or []
+    if not secret:
+        return []
+    from src.answer_check import _MOVE, _piece_type, _to_san
+
+    def plain(san: str) -> str:
+        return san.rstrip("+#!?")
+
+    def moves(line: list) -> list:
+        out = []
+        for fen, uci in line:
+            board = chess.Board(fen)
+            move = chess.Move.from_uci(uci)
+            piece = board.piece_at(move.from_square)
+            out.append((board.san(move), piece.piece_type if piece else None, chess.square_name(move.to_square)))
+        return out
+
+    hidden, done = moves(secret), moves(getattr(ctx, "puzzle_played", None) or [])
+    found = None
+    def fit(token: str, san: str) -> int:
+        """2 — the very move, check sign and all; 1 — the move without its sign; 0 — another move."""
+        return 2 if token == san else 1 if plain(token) == plain(san) else 0
+
+    for m in _MOVE.finditer(_to_san(text)[0]):
+        token = m.group("san") + (m.group("check") or "")
+        best = max(((fit(token, san), san) for san, _, _ in hidden), default=(0, None))
+        # the same notation can be a move already made (…Rxd8 by Black, then Rxd8# by White): the closer one is meant
+        if best[0] and best[0] > max((fit(token, san) for san, _, _ in done), default=0):
+            found = best[1]
+            break
+    if not found:
+        for m in _TO_SQUARE.finditer(text):
+            square = m.group("sq").lower()
+            clause = re.split(r"[.!?;:,—–()]", text[:m.start()])[-1]
+            pieces = {p for p in (_piece_type(w) for w in _WORD.findall(clause)[-4:]) if p}
+            if any(ptype in pieces and sq == square for _, ptype, sq in done):
+                continue
+            found = next((san for san, ptype, sq in hidden if ptype in pieces and sq == square), None)
+            if found:
+                break
+    if not found:
+        return []
+    return [f"{found} is a move of the solution of the puzzle the student is still solving — it must not be named, in "
+            "notation or in words (nor the square the piece goes to): say the idea instead — the motif, the piece or "
+            "the weakness to look at — and let them find the move"]
 
 
 def _won_back_issues(text: str, ctx: CheckContext) -> list[str]:

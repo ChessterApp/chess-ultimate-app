@@ -10,7 +10,7 @@
 import chess
 import pytest
 
-from src import game_mode, puzzle_facts, rule_examples, warmup
+from src import game_mode, puzzle_facts, rule_examples, solution_guard, warmup
 from src.answer_check import CheckContext, SentenceGate
 from src.hypothetical import moved_piece_facts
 from src.sessions import Session
@@ -162,11 +162,16 @@ P3 = {"puzzle_id": "p3", "fen": "7k/6pp/8/8/8/8/6PP/R5K1 w - - 0 1", "solution":
 EXAMPLE = "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2"
 
 
+def _up(s, puzzle):
+    """The puzzle goes on the board as every door puts it (a ``set_puzzle`` applied to the session's board)."""
+    s.apply_board_actions([{"type": "set_puzzle", "fen": puzzle["fen"], "solution": puzzle["solution"],
+                            "puzzle_id": puzzle["puzzle_id"]}])
+
+
 def _warm():
     s = Session(id="s", user_id="u")
     warmup.start(s, [P1, P2, P3])
-    s.set_board_state(P1["fen"])
-    warmup.put_up(s, "p1", P1["fen"])
+    _up(s, P1)
     return s
 
 
@@ -177,8 +182,7 @@ def test_a_puzzle_left_unsolved_for_an_example_comes_back():
     assert "paused" in result["warmup_note"]
     s.set_board_state(EXAMPLE)
     assert warmup.resume(s) == P1
-    warmup.put_up(s, "p1", P1["fen"])          # «дальше»: it is up again
-    s.set_board_state(P1["fen"])
+    _up(s, P1)                                 # «дальше»: it is up again
     assert warmup.resume(s) is None            # on the board: «дальше» is the student's to skip it
 
 
@@ -186,16 +190,21 @@ def test_a_puzzle_solved_shown_or_never_seen_left_does_not_come_back():
     s = _warm()
     assert warmup.resume(s) is None                                   # on the board
     s.set_board_state(EXAMPLE)
-    assert warmup.resume(s) is None                                   # the server did not see it left
-    assert warmup.paused(s) == {"n": 1, "of": 3}
+    # Off its board unsolved: the session's record of tasks knows it the moment the board is saved (src/tasks.py,
+    # 29.11) — until then only the next turn's ``paused`` did, and «дальше» in that very turn skipped the puzzle.
     assert warmup.resume(s) == P1
+    assert warmup.paused(s) == {"n": 1, "of": 3}
+    never = Session(id="n", user_id="u")
+    warmup.start(never, [P1, P2, P3])                                 # lined up; the first never reached a board
+    never.set_board_state(EXAMPLE)
+    assert warmup.resume(never) is None
     solved = _warm()
     solved.set_board_state("3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1")   # the final position: solved on the board
     solved.set_board_state(EXAMPLE)
     warmup.paused(solved)
     assert warmup.resume(solved) is None
     shown = _warm()
-    warmup.note_shown(shown, "p1")
+    solution_guard.reveal(shown, shown.active_board())
     shown.set_board_state(EXAMPLE)
     warmup.paused(shown)
     assert warmup.resume(shown) is None

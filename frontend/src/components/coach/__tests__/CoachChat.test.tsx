@@ -761,6 +761,27 @@ describe('CoachChat — pasted games go straight to the board', () => {
     expect(onBoardActions).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
+
+  it('a Chess.com link the site did not give goes to the coach, who finds the game by a player’s name (30.11)', async () => {
+    const link = 'https://www.chess.com/game/live/97872578329';
+    const sent: Array<{ url: string; body: Record<string, unknown> }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: { body?: string }) => {
+      sent.push({ url, body: init?.body ? JSON.parse(init.body) : {} });
+      if (url === '/api/coach/import-url') {
+        return { ok: false, status: 502, json: async () => ({ error: 'unreachable:Chess.com' }) };
+      }
+      return { ok: false, status: 500, json: async () => ({}), body: null };   // the chat turn itself is not this test's
+    }));
+    render(
+      <NextIntlClientProvider locale="en" messages={en as Record<string, unknown>}>
+        <CoachChat currentFen="fen" sessionId="s1" onBoardActions={vi.fn()} />
+      </NextIntlClientProvider>,
+    );
+    fireEvent.paste(screen.getByPlaceholderText(coach.inputPlaceholder), { clipboardData: { getData: () => link } });
+    await vi.waitFor(() => expect(screen.getByText(coach.urlToCoach)).toBeTruthy());
+    await vi.waitFor(() => expect(sent.some((r) => r.url === '/api/coach/chat' && r.body.message === link)).toBe(true));
+    vi.unstubAllGlobals();
+  });
 });
 
 describe('CoachChat — a photo of the board or a scoresheet', () => {

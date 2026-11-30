@@ -32,7 +32,8 @@ import { contextChips } from '@/lib/coach/context-chips';
 import type { CoachMode } from '@/lib/coach/coach-mode';
 import type { ReviewMomentsSummary } from '@/lib/coach/tool-summary';
 import { countDirectMessage, directPost } from '@/lib/coach/direct-client';
-import { urlFailure } from '@/lib/coach/url-failure';
+import { goesToCoach, urlFailure } from '@/lib/coach/url-failure';
+import type { ScreenEcho } from '@/lib/coach/screen-echo';
 
 /** «ход чёрных», "black to move", «қаралардың жүрісі» → 'b' (and White likewise); else null. */
 export function sideToMoveCommand(text: string): 'w' | 'b' | null {
@@ -73,6 +74,8 @@ interface CoachChatProps {
    * so the coach has its moves even in a session that did not exist when it was put up (prod 24.11).
    */
   studyPgn?: string | null;
+  /** What the page shows as the question is sent — its mode, the puzzle on the panel (lib/coach/screen-echo). */
+  screen?: ScreenEcho | null;
   sessionId: string | null;
   /** The board (tab) the student is looking at; sent as board_id on every turn. */
   boardId?: string | null;
@@ -210,6 +213,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     currentFen,
     currentPgn,
     studyPgn,
+    screen = null,
     sessionId,
     boardId,
     restoreHistory = false,
@@ -302,6 +306,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
   const getPgn = useCallback(() => currentPgnRef.current, []);
   const studyPgnRef = useRef(studyPgn);
   studyPgnRef.current = studyPgn;
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
 
   // Shared conversation memory: text and voice must use the SAME Hermes session
   // id. Track the active id in a ref so voice callbacks read it synchronously,
@@ -490,6 +496,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     getPgn,
     getSessionId,
     getViewPly: () => viewPlyRef.current ?? null,
+    getScreen: () => screenRef.current ?? null,
     getViewLine: () => viewLineRef.current ?? null,
     getBoardIsGame: () => boardIsGameRef.current,
     onTranscript: handleTranscript,
@@ -688,6 +695,13 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
           // The coach server's code in the student's language (lib/coach/url-failure, tester 28.11); «variant:Chess960»
           // — another game than chess (tester 20.11) — said plainly.
           const failure = urlFailure(data.error, res.status, url);
+          if (goesToCoach(failure)) {
+            // Chess.com did not give the game by its link alone: the coach takes the link in the chat and asks for
+            // the name of one of the players — the game is found by it (30.11).
+            replaceLocalLine(lineId, t('urlToCoach'));
+            sendMessageRef.current(url);
+            return;
+          }
           replaceLocalLine(lineId, failure.key === 'urlVariant'
             ? t('urlVariant', { variant: failure.variant === 'Chess960' ? t('chess960') : failure.variant })
             : 'site' in failure ? t(failure.key, { site: failure.site }) : t(failure.key));
@@ -880,6 +894,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
         view_line: viewLineRef.current ?? undefined,
         // The study board's game: Hermes loads it when the session has not got it (24.11).
         board_pgn: studyPgnRef.current?.trim() ? studyPgnRef.current : undefined,
+        // What the page shows now: the server's record of the student's tasks is checked against it (29.11).
+        screen: screenRef.current ?? undefined,
       };
       const request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal };
       // A spoken turn goes straight to the coach server when the direct path is on (23.11): the language the site's

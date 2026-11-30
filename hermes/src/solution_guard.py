@@ -36,6 +36,56 @@ def secret_moves(board_rec) -> list[tuple[str, str]]:
     return [(u[:2], u[2:4]) for u in sol["ucis"][sol["reached"]:]]
 
 
+def _plain(san: str) -> str:
+    return (san or "").rstrip("+#!?")
+
+
+def solution_split(board_rec, student_words: Optional[str] = None) -> tuple:
+    """(the moves of the puzzle on *board_rec* already on the board, the moves still to be found) — each a list of
+    (fen the move is played from, uci), in the solution's order. ([], []) when there is nothing to keep: no puzzle,
+    solved, its solution shown.
+
+    A move the student has named themself (*student_words*: «а если Rf1?») is theirs to talk about: it is left out of
+    the second list. What ``secret_moves`` is for the board's arrows, this is for the answer's words
+    (src/answer_check_more._solution_told_issues): the solution's arrow was withheld since 16.11 while «ищи жертву
+    ладьи: Rf1+» went out in the text (live run 29.11; the theme of the tester's reports of 16, 20, 24, 25, 26.11)."""
+    import chess
+
+    if not secret_moves(board_rec):
+        return [], []
+    try:
+        from src.tools.puzzles import solution_line
+
+        sol = solution_line(board_rec)
+        board = chess.Board((getattr(board_rec, "puzzle", None) or {}).get("fen"))
+    except Exception:  # noqa: BLE001 — a puzzle that cannot be read hides nothing
+        return [], []
+    if not sol:
+        return [], []
+    named: set = set()
+    if student_words:
+        try:
+            from src.answer_check import _MOVE, _to_san
+
+            named = {_plain(m.group("san")) for m in _MOVE.finditer(_to_san(student_words)[0])}
+        except Exception:  # noqa: BLE001
+            named = set()
+    played, secret = [], []
+    for i, uci in enumerate(sol["ucis"]):
+        move = chess.Move.from_uci(uci)
+        if i < sol["reached"]:
+            played.append((board.fen(), uci))
+        elif _plain(board.san(move)) not in named:
+            secret.append((board.fen(), uci))
+        board.push(move)
+    return played, secret
+
+
+def secret_line(board_rec, student_words: Optional[str] = None) -> list:
+    """The moves of the puzzle on *board_rec* still to be found (``solution_split``)."""
+    return solution_split(board_rec, student_words)[1]
+
+
 def reveal(session, board_rec) -> None:
     """The system has shown the solution of the puzzle on *board_rec* (the student asked for it): from now on its
     moves may be drawn — «а почему не сразу Nh3?» on the next turn is answered with arrows. A new puzzle on the board
@@ -45,10 +95,10 @@ def reveal(session, board_rec) -> None:
         return
     board_rec.puzzle = {**pz, REVEALED: True}
     try:
-        # A puzzle of the warm-up whose solution was shown is not one the student solved (src/warmup.py, 18.11).
-        from src import warmup
+        # A task whose solution was shown is not one the student solved (src/tasks.py; a warm-up counts by it).
+        from src import tasks
 
-        warmup.note_shown(session, pz.get("puzzle_id"))
+        tasks.revealed(session, board_rec)
     except Exception:  # noqa: BLE001 — bookkeeping never keeps the solution from the student
         pass
     try:

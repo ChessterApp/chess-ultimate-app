@@ -156,6 +156,8 @@ export function useCoachBoard(): UseCoachBoardReturn {
   // 20.11: after a puzzle for Black every following position stayed upside down).
   const orientationRef = useRef<'white' | 'black'>('white');
   const outsidePuzzleRef = useRef<'white' | 'black' | null>(null);
+  // Every `set_puzzle` applied is a puzzle put up — the same one sent again too (PuzzleState.epoch).
+  const puzzleEpochRef = useRef(0);
   const setOrientation = useCallback((next: 'white' | 'black') => {
     orientationRef.current = next;
     setOrientationState(next);
@@ -248,12 +250,14 @@ export function useCoachBoard(): UseCoachBoardReturn {
         commitHistory([action.fen], 0);
         setPuzzleMode(true);
         const place = puzzlePlace(action.place);
+        puzzleEpochRef.current += 1;
         commitPuzzle({
           fen: action.fen,
           solution: action.solution,
           currentMoveIndex: 0,
           solved: false,
           ...(place ? { place } : {}),
+          epoch: puzzleEpochRef.current,
         });
         setArrows([]);
         setHighlights([]);

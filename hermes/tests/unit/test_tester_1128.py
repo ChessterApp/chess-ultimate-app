@@ -29,8 +29,9 @@ def _warm(at: int = 0):
     for i in range(at + 1):
         if i:
             s.warmup["at"] = i
-        s.set_board_state(puzzles[i]["fen"])
-        warmup.put_up(s, puzzles[i]["puzzle_id"], puzzles[i]["fen"])
+        # as every door puts a puzzle up: a ``set_puzzle`` applied to the session's board
+        s.apply_board_actions([{"type": "set_puzzle", "fen": puzzles[i]["fen"], "solution": puzzles[i]["solution"],
+                                "puzzle_id": puzzles[i]["puzzle_id"]}])
     return s
 
 
@@ -208,7 +209,7 @@ def test_a_link_that_is_no_game(url, code):
 
 @pytest.mark.unit
 def test_the_tool_tells_the_model_how_the_student_brings_the_game_anyway(monkeypatch):
-    def refused(url, client=None):
+    def refused(url, client=None, username=None):
         raise game_url.GameUrlError("Chess.com did not give the game (HTTP 403).", "unreachable:Chess.com")
 
     monkeypatch.setattr(game_url, "fetch_game_by_url", refused)
@@ -223,10 +224,10 @@ def test_the_endpoint_answers_the_code_502_for_a_site_that_did_not_give_the_game
 
     from src import server
 
-    def refused(url, client=None):
+    def refused(url, client=None, username=None):
         raise game_url.GameUrlError("Chess.com did not give the game (HTTP 403).", "unreachable:Chess.com")
 
-    def unknown(url, client=None):
+    def unknown(url, client=None, username=None):
         raise game_url.GameUrlError("Chess.com does not know this game.", "not_found:Chess.com")
 
     monkeypatch.setattr(game_url, "fetch_game_by_url", refused)

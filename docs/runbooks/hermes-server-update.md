@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 28.11 (десятый отчёт тестировщика: пауза разминки — при старте партии, а не в конце её разбора; название сессии из вставленной позиции или ссылки словами; отказ загрузки партии по ссылке — кодом для страницы и с записью в журнал; прямой путь голоса — подшаг 5в, по-прежнему по согласию) — включает всё из версий 06.10 … 26.11
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 30.11 (одиннадцатый отчёт тестировщика и причина повторов за ним: один учёт задач сессии — задание урока не выдаётся второй раз, «дальше» возвращает задачу, из которой ученик вышел; страница сообщает серверу, что показывает; тренер не называет ход решения, пока задача решается; учёт переживает перезапуск — с миграцией 020; задание урока, решённое у тренера, засчитывается в уроке — Hermes пишет в `user_puzzle_progress`; партия Chess.com по ссылке находится по нику игрока; прямой путь голоса — подшаг 5в, по-прежнему по согласию) — включает всё из версий 06.10 … 28.11
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -7,14 +7,21 @@
 > обновление: всё, что уже сделано в прошлый раз (миграции, база задач, переменные), Claude
 > проверит и пропустит, так что займёт 10–15 минут. В конце Claude пришлёт отчёт.
 >
-> **Это обновление поверх версии 26.11**, которая уже стоит: только код Hermes, без новых переменных, ключей и
+> **Это обновление поверх версии 28.11**, которая уже стоит: только код Hermes, без новых переменных, ключей и
 > миграций; `.env` не трогается. Подшаг 5в (прямой путь голоса) — как в 23.11: только с согласия человека и когда
 > готова DNS-запись `coach-api.chesster.io`; без него всё работает как раньше.
 >
-> **Одна просьба сверх обновления — строка 101d в отчёте.** Тестировщик 28.11 не смог загрузить в тренера ни одной
-> партии по ссылке Chess.com («Could not reach the site the link points to»), а ссылки Lichess работали. С других
-> серверов та же партия Chess.com загружается; похоже, Chess.com (Cloudflare) не отдаёт её адресу сервера Hermes.
-> Проверка 101d показывает, что именно Chess.com отвечает этому серверу; её вывод нужен в отчёте как есть.
+> **Новое по существу — Hermes начинает ПИСАТЬ в таблицу сайта `user_puzzle_progress`** (до сих пор он программу и
+> прогресс только читал). Одна строка на решённое у тренера задание урока — та же, что пишет страница урока
+> (`backend/api/puzzles.py`, `complete_puzzle`): `user_id`, `puzzle_id`, `completed_at`, `updated_at`, `attempts`, с
+> `on_conflict=user_id,puzzle_id`. Урок целиком Hermes не закрывает и XP не начисляет — «Завершить урок» остаётся за
+> страницей урока. Выключается одной переменной: `COACH_LESSON_CREDIT=0` в `.env` и перезапуск (тогда Hermes эту
+> таблицу не читает и не пишет, как до обновления). Подробности — в разделе «Новое в версии 30.11».
+>
+> **Просьба сверх обновления — строка 101d в отчёте, если её ещё не присылали.** Партии по ссылке Chess.com на
+> боевом сервере так и не загружаются (тестировщик 28.11, дважды), а с других серверов та же партия загружается;
+> похоже, Chess.com (Cloudflare) не отдаёт её адресу сервера Hermes. Проверка 101d (раздел версии 28.11 ниже)
+> показывает, что именно Chess.com отвечает этому серверу; её вывод нужен в отчёте как есть.
 
 ---
 
@@ -38,6 +45,218 @@
   работают без него.
 
 ### Что изменится после обновления
+
+Новое в версии 30.11 (код — `hermes/src/`, тесты и одна необязательная миграция `020`. Пакетов и переменных нет; подшаги
+5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на 28.11 — шаги 0, 1, 2, 3, 4, 6 (только `020`), 8 и
+проверки 1, 3, 102 (и 5в с проверкой 93, если человек согласился и DNS готов); если раньше — все шаги и проверки 94–102). Источник — одиннадцатый отчёт тестировщика
+(28.11 вечер) и разбор, почему одни и те же стыки возвращались из отчёта в отчёт (`docs/adr/0006`):
+- **Один учёт задач сессии** (`src/tasks.py`, новый; `src/sessions.py`, `src/warmup.py`, `src/tools/puzzles.py`,
+  `src/tools/learning_path.py`, `src/tool_bridge.py`, `src/solution_guard.py`, `src/game_mode.py`). Задача попадала на доску
+  шестью путями (запрос словами, открытый урок, команда модели доске, разминка, очередь, голос), и каждый вёл свой
+  учёт. Было: тренер открыл урок «Слон» и поставил первое задание, ученик решил, нажал «Дальше» — и получил то же
+  задание («Это первое задание из набора»). Теперь запись одна: задача узнаётся по позиции, у неё одно состояние (на
+  доске / решена / решение показано / оставлена), и следующая задача никогда не та, что уже была на доске этой сессии.
+  Урок, открытый на доске, — то, что продолжает «Дальше»: задание 2, 3 … этого урока.
+- **«Дальше» возвращает задачу, из которой ученик вышел** (`src/tasks.py`, `src/server.py`). Было: ученик закрыл панель
+  задачи разминки (✕), задал вопрос, написал «дальше» — пришла следующая задача, а первая осталась нерешённой: сервер
+  судил по позиции на доске, а она не менялась. Теперь страница и приложение сообщают с каждым вопросом, что они
+  показывают (новое поле `screen` в `/api/coach/chat`), и сохраняют доску при закрытии панели. Ответ на вопрос
+  заканчивается строкой «Разминка приостановлена на задаче 1 из 5 — напиши «дальше», чтобы вернуться к ней.», и «дальше»
+  ставит ту же задачу. Клиент, который поля не шлёт (приложение до сборки 30.11), читается как раньше.
+- **«Дай мне задачу <номер> ещё раз»** (кнопка «Решить» на карточке задачи в приложении) ставит ту самую задачу; раньше
+  приходила новая.
+- **Пауза разминки говорится в ответе, который сменил её задачу**, чем бы он её ни сменил (раньше — только когда пример
+  ставили `get_topic` и `get_lesson`; позиция, поставленная тренером напрямую, объявлялась ходом позже).
+- В голосовом режиме Live задача на доске теперь задача и для сервера (с решением, которое нельзя подсказывать стрелкой).
+- **Тренер не называет ход решения, пока ученик решает задачу** (`src/solution_guard.py`, `src/answer_check_more.py`).
+  Было: стрелку решения сервер не пускал на доску с 16.11, а слова держались только на указании модели — «Ищи жертву
+  ладьи: Rf1+» про задачу, которую только что поставили. Теперь предложение, в котором назван ход, ещё не найденный
+  учеником (записью «Rf1+», «Лf1» или словами «ладья врывается на f1»), ученику не уходит; остальная подсказка
+  остаётся. Ход, который ученик назвал сам, уже сыгранный ход, решённая задача и «сдаюсь, покажи решение» — как раньше.
+- **Задание урока, решённое у тренера, засчитывается в уроке — и наоборот** (`src/lesson_credit.py`, новый;
+  `src/tasks.py`, `src/tools/puzzles.py`, `src/tools/learning_path.py`). Было: ученик решил у тренера первое задание
+  урока «Слон», а в «Обучении» у урока по-прежнему 0/12 — задание решать заново (тестировщик 28.11). Теперь, когда
+  задание урока решено на доске тренера, Hermes пишет в `user_puzzle_progress` ту же строку, что и страница урока
+  (сервисным ключом Supabase, который у него уже есть): страница урока показывает 1/12. Задание, решение которого
+  ученик попросил показать, не засчитывается. В обратную сторону: задания, уже решённые на странице урока, тренер не
+  выдаёт — следующая задача, открытый у тренера урок и его очередь начинаются с первого нерешённого. Урок целиком
+  (`user_progress`) и XP Hermes не трогает. Без Supabase, при сбое записи или с `COACH_LESSON_CREDIT=0` ничего не
+  пишется и не скрывается — тренер работает как раньше. В журнале pm2 запись видна строкой `lesson credit: task N of
+  lesson <id> solved at the coach (<user>)`. Страницы «Обучения» держат прогресс в клиентском кэше (`lib/cache`,
+  ваши коммиты 28–30.11): запись тренера не входит в их собственные пути обновления, поэтому страница тренера после
+  решённой задачи сама помечает эти данные устаревшими (`invalidateAfter('lessonPuzzleCompleted')`); в приложении
+  экран урока перечитывает прогресс при открытии.
+- **Партия Chess.com по ссылке находится по нику игрока** (`src/tools/game_url.py`, `src/server.py`). Chess.com не
+  отдаёт партию по одной ссылке этому серверу (проверка 101d), а его открытый интерфейс (`api.chess.com/pub`) даёт
+  партии только через игрока. Теперь тренер, не получив партию по ссылке, спрашивает ник одного из двух игроков и
+  находит партию среди его партий по номеру из ссылки (месяц — двоичным поиском по архивам игрока, 6–8 запросов даже
+  для партии трёхлетней давности), ставит её на доску. Неверный ник и ник не того игрока говорятся словами; ссылка
+  ждёт ник три сообщения. Запросы идут только к открытому интерфейсу Chess.com, с обычным заголовком Hermes.
+- **Запоздавшее сохранение доски не затирает новую задачу** (`src/tasks.py`, `/api/coach/sessions/{id}/boards/{id}`).
+  Страница сохраняет позицию через 0,7 с после каждой перемены; сохранение последней позиции прошлой задачи могло
+  прийти уже после «Дальше» и превращало новую задачу в обычную позицию (панель задачи на экране оставалась). Теперь
+  такое сохранение сервер пропускает; новые страница и приложение позицию, поставленную самим сервером, обратно не шлют.
+- **Номер задачи переживает повторное открытие сессии** (`src/boards.py`: «Задача 2 из 5» хранится с доской) и
+  **говорится один раз** (`src/warmup.py`: сервер пишет «Задача 1 из 5.» в начале ответа и снимает повтор «1 из 5.»,
+  которым модель начинала свой текст).
+- **Голосовой режим Live сообщает, что показывает экран** (`src/tool_bridge.py`, `/api/coach/voice/intent`): то же поле
+  `screen`, что у текстового вопроса, — закрытая панель задачи и в голосе значит «задача оставлена».
+- **Учёт задач, очередь и разминка переживают перезапуск Hermes** (`src/sessions.py`, `src/session_persistence.py`,
+  миграция `020_coach_session_state.sql` — одна колонка `coach_sessions.coach_state`). Было: всё это жило в памяти
+  процесса, и каждое обновление обрывало разминку, которая шла в тот момент. Миграция **необязательна**: без колонки
+  сервер после первого отказа базы перестаёт её писать и держит учёт в памяти, как раньше.
+- Проверка 102 (без модели, без сети и без базы; ничего не пишет):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+from src import tasks, warmup
+from src.sessions import Session
+from src.tools.puzzles import _seen
+
+A = {"puzzle_id": "a1", "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "solution": ["Rd8#"]}
+B = {"puzzle_id": "b2", "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1", "solution": ["Re8#"]}
+
+
+def up(session, puzzle, named=True):
+    action = {"type": "set_puzzle", "fen": puzzle["fen"], "solution": puzzle["solution"]}
+    if named:
+        action["puzzle_id"] = puzzle["puzzle_id"]
+    session.apply_board_actions([action])
+    return session.active_board()
+
+
+# --- 102: the tester's report of 28.11 (evening) and the cause behind it
+
+# 102a  the screen says the puzzle panel is closed: the warm-up's puzzle is left, and «дальше» brings it back
+s = Session(id="check-102a", user_id="check")
+warmup.start(s, [A, B])
+board = up(s, A)
+closed = tasks.reconcile(s, board, {"mode": "explore"}) == "closed" and board.kind == "study" and warmup.resume(s) == A
+# 102b  a task that came with no id (a lesson's own) is not handed out again; another task is
+n = Session(id="check-102b", user_id="check")
+up(n, A, named=False)
+once = _seen("site:l:1", A["fen"], set(), n.puzzle_keys_shown) and not _seen("site:l:2", B["fen"], set(), n.puzzle_keys_shown)
+# 102c  a task named in the student's words is that very task
+again = (tasks.named(s, "Дай мне задачу a1 ещё раз") or {}).get("fen") == A["fen"]
+# 102d  solved is read off the board for any task, not a warm-up's only
+d = Session(id="check-102d", user_id="check")
+up(d, A)
+d.set_board_state("3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1")
+solved = tasks.status_of(d, "a1") == "solved"
+
+# 102e  a sentence that names a move the student has still to find is caught; a hint that names none is not
+import json
+
+from src import solution_guard
+from src.answer_check import CheckContext
+from src.answer_check_more import _solution_told_issues
+
+e = Session(id="check-102e", user_id="check")
+task = up(e, {"puzzle_id": "e5", "fen": "r5k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1", "solution": ["Rd8+", "Rxd8", "Rxd8#"]})
+ctx = CheckContext.from_fens([task.fen])
+ctx.puzzle_played, ctx.puzzle_secret = solution_guard.solution_split(task)
+secret = (bool(_solution_told_issues("Ищи жертву ладьи: Rd8+.", ctx))
+          and bool(_solution_told_issues("Ладья врывается на d8 с шахом.", ctx))
+          and not _solution_told_issues("Посмотри на последнюю горизонталь: король заперт.", ctx))
+# 102f  the state of a session is read back as it was written (what migration 020 keeps)
+f = Session(id="check-102f", user_id="check")
+warmup.start(f, [A, B])
+up(f, A)
+f.set_board_state("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2")
+g = Session(id="check-102f", user_id="check", boards=[b.model_copy(deep=True) for b in f.boards],
+            active_board_id=f.active_board_id)
+g.restore_state(json.loads(json.dumps(f.state_snapshot())))
+kept = warmup.resume(g) == A and tasks.status_of(g, "a1") == "left"
+# 102g  a save of the puzzle before that arrives after the next one went up is late, not a new position;
+#       the place is kept with the board and said once
+h = Session(id="check-102g", user_id="check")
+up(h, A)
+h.set_board_state("3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1")
+second = h.apply_board_actions([{"type": "set_puzzle", "fen": B["fen"], "solution": B["solution"], "puzzle_id": "b2",
+                                 "place": {"n": 2, "of": 5}}])
+late = (tasks.late_save(h, second, "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1")
+        and not tasks.late_save(h, second, "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2")
+        and second.puzzle.get("place") == {"n": 2, "of": 5}
+        and warmup.PlaceEcho({"n": 1, "of": 5}).strip("1 из 5. Ход белых.") == "Ход белых.")
+
+# 102h  a lesson's task solved at the coach: the row the lesson page writes (no database is touched here — a stand-in)
+import httpx
+
+from src import config, lesson_credit
+from src.tools import game_url
+
+
+class _Table:
+    posts = []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        rows = [{"id": "row-1", "order_index": 1}, {"id": "row-2", "order_index": 2}] if url.endswith("/lesson_puzzles") \
+            else [{"puzzle_id": "row-2"}]
+        return httpx.Response(200, json=rows, request=httpx.Request("GET", url))
+
+    def post(self, url, params=None, json=None, headers=None, timeout=None):
+        _Table.posts.append((params, json))
+        return httpx.Response(201, request=httpx.Request("POST", url))
+
+
+lesson_credit._sb = lambda: _Table()
+lesson_credit.enabled = lambda: bool(config.COACH_LESSON_CREDIT)
+wrote = lesson_credit.solved("user_x", "lesson-x", 1)
+credit = (wrote and _Table.posts[0][0] == {"on_conflict": "user_id,puzzle_id"}
+          and _Table.posts[0][1]["puzzle_id"] == "row-1" and _Table.posts[0][1]["user_id"] == "user_x"
+          and lesson_credit.done("user_x", "lesson-x") == {2}
+          and lesson_credit.task_of("site:lesson-x:3") == ("lesson-x", 3) and lesson_credit.task_of("00sHx") is None)
+# 102i  a Chess.com game found among a player's games by its number (a stand-in for the public API: 30 months)
+LINK = "https://www.chess.com/game/live/97872578329"
+months = {}
+for m in range(30):
+    base = 97872578329 + (m - 21) * 1_000_000
+    games = [{"url": f"https://www.chess.com/game/live/{base + i * 7 + 1}", "pgn": "1. e4 e5 1-0"} for i in range(50)]
+    if m == 21:
+        games[10] = {"url": LINK, "pgn": '[White "Hikaru"]\n[Black "Gravity_Chess"]\n\n1. d4 d5 1-0'}
+    months[f"https://api.chess.com/pub/player/hikaru/games/20{21 + m // 12}/{m % 12 + 1:02d}"] = games
+reads = []
+
+
+def _api(request):
+    url = str(request.url)
+    if url.endswith("/games/archives"):
+        return httpx.Response(200 if "/hikaru/" in url else 404, json={"archives": list(months)})
+    reads.append(url)
+    return httpx.Response(200, json={"games": months.get(url, [])})
+
+
+by_name = ("1. d4 d5" in game_url.chesscom_game_of_player(LINK, "Hikaru", httpx.Client(transport=httpx.MockTransport(_api)))
+           and len(reads) <= 8)
+try:
+    game_url.chesscom_game_of_player(LINK, "nobody_here", httpx.Client(transport=httpx.MockTransport(_api)))
+    unknown = False
+except game_url.GameUrlError as exc:
+    unknown = exc.code == "player_not_found:Chess.com"
+
+ok = closed and once and again and solved and secret and kept and late and credit and by_name and unknown
+print("ОК" if ok else "ПРОВЕРЬ", "| 102a закрытая панель:", closed, "| 102b задача не повторяется:", once,
+      "| 102c та же задача по номеру:", again, "| 102d решена по доске:", solved,
+      "| 102e ход решения не назван:", secret, "| 102f учёт читается обратно:", kept,
+      "| 102g позднее сохранение и номер:", late, "| 102h зачёт задания урока:", credit,
+      "| 102i Chess.com по нику:", by_name and unknown)
+
+# 102j  what Chess.com's PUBLIC API answers this server (one real request) — the report quotes this line as it is
+try:
+    r = httpx.get("https://api.chess.com/pub/player/hikaru/games/archives", timeout=20,
+                  headers={"User-Agent": game_url.USER_AGENT, "Accept": "application/json"})
+    print("102j api.chess.com:", r.status_code, r.headers.get("content-type"), "| архивов:",
+          len(r.json().get("archives", [])) if r.status_code == 200 else "—")
+except Exception as exc:
+    print("102j api.chess.com: нет ответа —", type(exc).__name__, exc)
+EOF
+```
+
+  → `ОК | 102a закрытая панель: True | 102b задача не повторяется: True | 102c та же задача по номеру: True | 102d решена по доске: True | 102e ход решения не назван: True | 102f учёт читается обратно: True | 102g позднее сохранение и номер: True | 102h зачёт задания урока: True | 102i Chess.com по нику: True` и строка `102j api.chess.com: 200 application/json … | архивов: <число>`. Если 102j не 200 — поиск по нику с этого сервера работать не будет: перепиши строку в отчёт как есть.
+  До обновления — `ImportError: cannot import name 'tasks'`. Любое `ПРОВЕРЬ` — пришли вывод человеку. Команда ничего
+  не пишет в базу и `.env` не меняет.
+- Без миграции `020` перезапуск Hermes (шаг 8) обрывает разминку, которая шла в этот момент, — как и раньше; с ней —
+  нет. В отчёте напиши, применена ли она.
 
 Новое в версии 28.11 (код — `hermes/src/` и тесты. Миграций, пакетов и переменных нет; подшаги 5а и 5б не выполняются,
 5в — как в версии 23.11 ниже. Если сервер на 26.11 — шаги 0, 1, 2, 3, 4, 8 и проверки 1, 3, 101 (и 5в с проверкой 93, если
@@ -3752,6 +3971,16 @@ grep -q "def left_for_game" chess-ultimate-app/hermes/src/warmup.py \
 
 Если «НЕТ версии 28.11»: **СТОП** — версия 28.11 ещё не влита в `main`; напиши Александру, ничего не обновляй.
 
+Версия 30.11 в main:
+
+```bash
+test -f chess-ultimate-app/hermes/src/tasks.py \
+  && test -f chess-ultimate-app/hermes/src/lesson_credit.py \
+  && echo "версия 30.11 в main есть" || echo "НЕТ версии 30.11"
+```
+
+Если «НЕТ версии 30.11»: **СТОП** — версия 30.11 ещё не влита в `main`; напиши Александру, ничего не обновляй.
+
 ## Шаг 2. Резервная копия
 
 ```bash
@@ -4135,18 +4364,25 @@ cd /root/hermes-chess && cp .env /root/hermes-update/env-before-5b && chmod 600 
 1. `016_token_usage_turn_cache.sql` — поля учёта расходов;
 2. `017_usage_views.sql` — представления для отчётов по расходам;
 3. `018_coach_boards.sql` — сохранение досок и сессий тренера;
-4. `019_kb_topics.sql` — зеркало базы тем для сайта (необязательно, но безвредно).
+4. `019_kb_topics.sql` — зеркало базы тем для сайта (необязательно, но безвредно);
+5. `020_coach_session_state.sql` — одна колонка `coach_sessions.coach_state`: учёт задач, очередь и разминка
+   переживают перезапуск Hermes (версия 30.11; необязательно — без неё всё работает, как раньше, в памяти).
 
-Все четыре идемпотентны (`IF NOT EXISTS` / `CREATE OR REPLACE`), повторный запуск ничего не ломает.
+Все пять идемпотентны (`IF NOT EXISTS` / `CREATE OR REPLACE`), повторный запуск ничего не ломает. Если сервер уже на
+28.11, нужна только пятая:
+
+```bash
+psql "$DB_URL" -v ON_ERROR_STOP=1 -f /root/hermes-update/chess-ultimate-app/hermes/migrations/020_coach_session_state.sql
+```
 
 - Если на сервере есть `psql` и строка подключения к Postgres этого проекта Supabase:
   ```bash
-  for f in 016_token_usage_turn_cache 017_usage_views 018_coach_boards 019_kb_topics; do
+  for f in 016_token_usage_turn_cache 017_usage_views 018_coach_boards 019_kb_topics 020_coach_session_state; do
     psql "$DB_URL" -v ON_ERROR_STOP=1 -f /root/hermes-update/chess-ultimate-app/hermes/migrations/$f.sql || break; done
   ```
 - Если доступа к базе нет, это **не** СТОП. Hermes работает и без миграций, только доски не
-  переживают перезапуск сервиса. В отчёте попроси человека вставить эти четыре файла по порядку
-  в Supabase → SQL Editor.
+  переживают перезапуск сервиса. В отчёте попроси человека вставить эти файлы по порядку
+  в Supabase → SQL Editor (для сервера на 28.11 — одну строку из `020_coach_session_state.sql`).
 
 ## Шаг 7. База задач Lichess
 
@@ -4595,6 +4831,7 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   99 25.11 — 99a комментарий <True/False>; 99b преимущество <…>; 99c прошлая партия <…>; 99d имя сессии <…>; 99e следующий урок <…>; 99f пример правила <…>
   100 26.11 — 100a решение задачи <True/False>; 100b размен <…>; 100c материал <…>; 100d разминка <…>; 100e пример правила <…>
   101 28.11 — 101a пауза разминки <True/False>; 101b имя сессии <…>; 101c код отказа <…>; 101d Chess.com: <строка как есть>
+  102 30.11 — 102a закрытая панель <True/False>; 102b задача не повторяется <…>; 102c та же задача по номеру <…>; 102d решена по доске <…>; 102e ход решения не назван <…>; 102f учёт читается обратно <…>; 102g позднее сохранение и номер <…>; 102h зачёт задания урока <…>; 102i Chess.com по нику <…>; 102j api.chess.com: <строка как есть>; миграция 020: <применена / нет доступа к базе>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>
 Что нужно от людей: <список или «ничего»>

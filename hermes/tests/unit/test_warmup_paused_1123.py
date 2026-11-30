@@ -12,11 +12,16 @@ P3 = {"puzzle_id": "p3", "fen": "7k/6pp/8/8/8/8/6PP/R5K1 w - - 0 1", "solution":
 GAME = "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
 
 
+def _up(s, puzzle):
+    """The puzzle goes on the board as every door puts it (a ``set_puzzle`` applied to the session's board)."""
+    s.apply_board_actions([{"type": "set_puzzle", "fen": puzzle["fen"], "solution": puzzle["solution"],
+                            "puzzle_id": puzzle["puzzle_id"]}])
+
+
 def _warm():
     s = Session(id="s", user_id="u")
     assert warmup.start(s, [P1, P2, P3]) == {"n": 1, "of": 3}
-    s.set_board_state(P1["fen"])
-    warmup.put_up(s, "p1", P1["fen"])
+    _up(s, P1)
     return s
 
 
@@ -35,8 +40,7 @@ def test_another_position_pauses_it_said_once_until_the_student_is_back():
     assert warmup.paused(s) == {"n": 1, "of": 3}
     warmup.note_paused_said(s)
     assert warmup.paused(s) is None  # not every turn
-    s.set_board_state(P2["fen"])
-    warmup.put_up(s, "p2", P2["fen"])  # «дальше»: back at the warm-up
+    _up(s, P2)  # «дальше»: back at the warm-up
     s.set_board_state(GAME)
     assert warmup.paused(s) == {"n": 2, "of": 3}
 

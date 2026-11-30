@@ -25,7 +25,7 @@ export interface BoardRecord {
     highlights?: string[];
     highlight_color?: string | null;
   };
-  puzzle?: { puzzle_id?: string; solution?: string[]; fen?: string } | null;
+  puzzle?: { puzzle_id?: string; solution?: string[]; fen?: string; place?: { n: number; of: number } } | null;
   game_state?: Record<string, unknown> | null;
   source?: Record<string, unknown> | null;
   created_at: number;

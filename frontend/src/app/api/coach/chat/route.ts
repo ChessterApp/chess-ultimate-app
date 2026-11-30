@@ -8,6 +8,7 @@ import { resolveUserTier } from '@/lib/subscription-tier';
 import { coachLearnFloor, learnFloorHeader } from '@/lib/coach/learn-floor';
 import { requestLocale } from '@/i18n/detect';
 import { hermesErrorFrame, unreachableFrame } from '@/lib/coach/coach-errors';
+import { readScreenEcho } from '@/lib/coach/screen-echo';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -45,6 +46,7 @@ export async function POST(request: NextRequest) {
     view_ply?: number;
     view_line?: string[];
     board_pgn?: string;
+    screen?: unknown;
   };
   try {
     body = await request.json();
@@ -117,6 +119,8 @@ export async function POST(request: NextRequest) {
             // The game on the study board (24.11): Hermes loads it when the session has not got it.
             board_pgn: typeof body.board_pgn === 'string' && body.board_pgn.trim() && body.board_pgn.length <= 60000
               ? body.board_pgn : undefined,
+            // What the page shows (29.11, lib/coach/screen-echo): the known fields only.
+            screen: readScreenEcho(body.screen),
           }),
           signal: AbortSignal.timeout(HERMES_TIMEOUT_MS),
         });

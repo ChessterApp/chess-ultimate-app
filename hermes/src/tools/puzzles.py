@@ -161,6 +161,88 @@ def queued_puzzle_result(puzzle: dict, left: int, place: Optional[dict] = None) 
     }
 
 
+def _seen(pid: str, fen: Optional[str], excluded: set, keys) -> bool:
+    """The task has been on a board of the session: by its id, or — put up by a door that names no id (the model's
+    own set_puzzle from a lesson's list) — by its position (src/tasks.py, 29.11). *keys*: position → the id the task
+    there came with, or None. A task that came WITH an id is that task only: another task of the set on the very
+    same position (a second solution asked for) is not it."""
+    if pid in excluded:
+        return True
+    if not keys or not fen:
+        return False
+    from src.boards import line_key
+
+    key = line_key(fen)
+    return key in keys and keys[key] in (None, pid)
+
+
+def lesson_task_id(lesson_id, n) -> str:
+    """The id of task *n* of a site's lesson — the same whichever door puts the task up."""
+    return f"site:{lesson_id}:{n}"
+
+
+def lesson_tasks(full: dict, themes: Optional[list] = None, **extra) -> list:
+    """The tasks of a lesson read in full (``learning_path.get_lesson``), shaped like puzzles of the set — id, side to
+    move, solution, the lesson's title and address, the task's place in it. Tasks with no position or no solution,
+    or a position that cannot be read, are left out."""
+    import chess
+
+    tasks = [p for p in full.get("puzzles") or [] if p.get("fen") and p.get("solution")]
+    course = full.get("course") or {}
+    out = []
+    for p in tasks:
+        try:
+            side = "white" if chess.Board(p["fen"]).turn else "black"
+        except Exception:  # noqa: BLE001
+            continue
+        out.append({
+            "puzzle_id": lesson_task_id(full.get("lesson_id"), p.get("n")), "fen": p["fen"], "side_to_move": side,
+            "solution": list(p["solution"]), "rating": None, "themes": list(themes or []), "hint": p.get("hint") or "",
+            "source": "site_lesson", **extra, "lesson": full.get("title"),
+            "course": course.get("title") if isinstance(course, dict) else course,
+            "url": full.get("url"), "n": p.get("n"), "of": len(tasks),
+        })
+    return out
+
+
+def line_up_lesson(session, lesson: dict) -> int:
+    """A lesson went on the student's board (its diagram, or its first task): the rest of ITS tasks are what «Дальше»
+    brings — the lesson is what the student is doing now. Until 29.11 the lesson's task was a stranger to the
+    request for the next one: it came from the programme's next set, which was this lesson's first task again when
+    the lesson was the student's next (tester 28.11), and another lesson's when it was not.
+
+    Not over a warm-up that is on: its «дальше» is kept (src/warmup.left_for has said the break). Returns how many
+    tasks were lined up."""
+    if session is None or not isinstance(lesson, dict) or lesson.get("error") or lesson.get("locked"):
+        return 0
+    actions = [a for a in lesson.get("board_actions") or [] if isinstance(a, dict)]
+    if not any(a.get("type") in ("set_puzzle", "set_fen") for a in actions):
+        return 0
+    state = session.warmup
+    if state and not state.get("over"):
+        return 0
+    up = {a.get("puzzle_id") for a in actions if a.get("type") == "set_puzzle"}
+    keys = session.puzzle_keys_shown
+    solved = _solved_in_lesson(getattr(session, "user_id", None), lesson)
+    rest = [t for t in lesson_tasks(lesson) if t["puzzle_id"] not in up and t["n"] not in solved
+            and not _seen(t["puzzle_id"], t["fen"], session.puzzles_shown, keys)]
+    if not rest and not session.puzzle_queue:
+        return 0
+    session.set_puzzle_queue(rest, theme="")
+    return len(rest)
+
+
+def _solved_in_lesson(user_id: Optional[str], full: dict) -> set:
+    """The numbers of the lesson's tasks the student has completed — on the lesson page or at the coach
+    (src/lesson_credit.done): they are not handed out again."""
+    try:
+        from src import lesson_credit
+
+        return lesson_credit.done(user_id, str(full.get("lesson_id") or ""))
+    except Exception:  # noqa: BLE001 — nothing known: nothing hidden
+        return set()
+
+
 def site_puzzle(theme: Optional[str], resolved: Optional[str], user_id: Optional[str] = None,
                 locale: Optional[str] = "ru", exclude_ids: Optional[list] = None) -> Optional[dict]:
     """A task from the site's own sets on the theme — the student's programme —
@@ -172,7 +254,8 @@ def site_puzzle(theme: Optional[str], resolved: Optional[str], user_id: Optional
 
 
 def site_puzzles(theme: Optional[str], resolved: Optional[str], user_id: Optional[str] = None,
-                 locale: Optional[str] = "ru", exclude_ids: Optional[list] = None, count: int = 1) -> list:
+                 locale: Optional[str] = "ru", exclude_ids: Optional[list] = None, count: int = 1,
+                 exclude_keys=None) -> list:
     """Up to *count* tasks from the site's sets on the theme, in the programme's order — the rest of the
     set the student is on, then the next matching set («дай три задачи на связку», 20.10)."""
     out: list = []
@@ -198,27 +281,11 @@ def site_puzzles(theme: Optional[str], resolved: Optional[str], user_id: Optiona
             full = get_lesson(l.get("id") or "", user_id=user_id, locale=locale, show=False)
             if "error" in full or full.get("ambiguous"):
                 continue
-            tasks = [p for p in full.get("puzzles") or [] if p.get("fen") and p.get("solution")]
-            if not tasks:
-                continue
-            for p in tasks:
-                pid = f"site:{full.get('lesson_id')}:{p.get('n')}"
-                if pid in excluded:
+            solved = _solved_in_lesson(user_id, full)
+            for task in lesson_tasks(full, themes=[resolved or theme]):
+                if task["n"] in solved or _seen(task["puzzle_id"], task["fen"], excluded, exclude_keys):
                     continue
-                try:
-                    import chess
-
-                    side = "white" if chess.Board(p["fen"]).turn else "black"
-                except Exception:  # noqa: BLE001
-                    continue
-                course = full.get("course") or {}
-                out.append({
-                    "puzzle_id": pid, "fen": p["fen"], "side_to_move": side, "solution": list(p["solution"]),
-                    "rating": None, "themes": [resolved or theme], "hint": p.get("hint") or "",
-                    "source": "site_lesson", "lesson": full.get("title"),
-                    "course": course.get("title") if isinstance(course, dict) else course,
-                    "url": full.get("url"), "n": p.get("n"), "of": len(tasks),
-                })
+                out.append(task)
                 if len(out) >= count:
                     break
         return out
@@ -238,7 +305,7 @@ def site_next_puzzle(user_id: Optional[str], locale: Optional[str] = "ru",
 
 
 def site_next_puzzles(user_id: Optional[str], locale: Optional[str] = "ru",
-                      exclude_ids: Optional[list] = None, count: int = 1) -> list:
+                      exclude_ids: Optional[list] = None, count: int = 1, exclude_keys=None) -> list:
     """Up to *count* next tasks of the student's programme, in order (the rest of the set, then the next sets)."""
     out: list = []
     try:
@@ -260,25 +327,11 @@ def site_next_puzzles(user_id: Optional[str], locale: Optional[str] = "ru",
             full = get_lesson(l.get("id") or "", user_id=user_id, locale=locale, show=False)
             if "error" in full or full.get("ambiguous"):
                 continue
-            tasks = [p for p in full.get("puzzles") or [] if p.get("fen") and p.get("solution")]
-            for p in tasks:
-                pid = f"site:{full.get('lesson_id')}:{p.get('n')}"
-                if pid in excluded:
+            solved = _solved_in_lesson(user_id, full)
+            for task in lesson_tasks(full, next_in_programme=True):
+                if task["n"] in solved or _seen(task["puzzle_id"], task["fen"], excluded, exclude_keys):
                     continue
-                try:
-                    import chess
-
-                    side = "white" if chess.Board(p["fen"]).turn else "black"
-                except Exception:  # noqa: BLE001
-                    continue
-                course = full.get("course") or {}
-                out.append({
-                    "puzzle_id": pid, "fen": p["fen"], "side_to_move": side, "solution": list(p["solution"]),
-                    "rating": None, "themes": [], "hint": p.get("hint") or "",
-                    "source": "site_lesson", "next_in_programme": True, "lesson": full.get("title"),
-                    "course": course.get("title") if isinstance(course, dict) else course,
-                    "url": full.get("url"), "n": p.get("n"), "of": len(tasks),
-                })
+                out.append(task)
                 if len(out) >= count:
                     break
         return out
@@ -332,6 +385,7 @@ def get_puzzle(
     locale: str = "ru",
     any: bool = False,  # noqa: A002 — the tool argument's name
     piece: Optional[int] = None,
+    exclude_keys=None,
 ) -> dict:
     """*piece*: the motif made by that piece only («задачу на вилку конём»): tasks whose solution does not make it
     with that piece are passed over; when none is found, the result says so (``piece_note``)."""
@@ -345,11 +399,12 @@ def get_puzzle(
     sites: list = []
     if config.COACH_PUZZLES_FROM_SITE and theme and not opening:
         sites = site_puzzles(theme, resolved_early, user_id=user_id, locale=locale, exclude_ids=exclude_ids,
-                             count=count if not piece else max(count, 10))
+                             count=count if not piece else max(count, 10), exclude_keys=exclude_keys)
         if piece:
             sites = [s for s in sites if made_by(s, resolved_early, piece)][:count]
     elif config.COACH_PUZZLES_FROM_SITE and not theme and not opening and not rating and not any and user_id:
-        sites = site_next_puzzles(user_id, locale=locale, exclude_ids=exclude_ids, count=count)
+        sites = site_next_puzzles(user_id, locale=locale, exclude_ids=exclude_ids, count=count,
+                                  exclude_keys=exclude_keys)
     if sites:
         site = sites[0]
         shown = SetPuzzle(fen=site["fen"], solution=site["solution"], puzzle_id=site["puzzle_id"])
@@ -590,12 +645,16 @@ def _handle_get_puzzle(args: dict, **kwargs) -> str:
     # the model forgets exclude_ids (production, 20.10: task 1 of the same set again and again).
     session = None
     exclude = {str(x) for x in (args.get("exclude_ids") or []) if x}
+    exclude_keys: dict = {}
     try:
         from src.sessions import session_for
 
         session = session_for(kwargs)
         if session is not None:
             exclude |= session.puzzles_shown
+            # …and every task that came with no id — a lesson's own, the model's set_puzzle — by its position
+            # (tester 28.11: the lesson «Слон» put its first task up, and «Дальше» after it was that task again).
+            exclude_keys = session.puzzle_keys_shown
     except SessionLoadError:
         raise
     except Exception:  # noqa: BLE001 — without a session the model's own list is all there is
@@ -612,6 +671,21 @@ def _handle_get_puzzle(args: dict, **kwargs) -> str:
     theme = args.get("theme")
     from src import warmup
 
+    if session is not None:
+        # «Дай мне задачу 00sHx ещё раз» — the puzzle card's «Решить»: that very task, from the session's record
+        # (src/tasks.named). It was read as a request for a new puzzle and another one went up (found 29.11 by the
+        # scenarios; the app's card asks in these words, the site's re-applies the card's own action).
+        from src import tasks
+
+        again = tasks.named(session, words)
+        if again:
+            result = queued_puzzle_result(
+                {"puzzle_id": again["puzzle_id"], "fen": again["fen"], "solution": list(again.get("solution") or [])},
+                len(session.puzzle_queue), place=warmup.place_of(session, again["puzzle_id"]))
+            result["again"] = True
+            result["how_to_show"] = ("This is the puzzle the student asked to see AGAIN — the very same one, back on "
+                                     "the board from its start. " + result["how_to_show"])
+            return json.dumps(result, indent=2, ensure_ascii=False)
     plain = not theme and not args.get("any") and not args.get("opening")
     if session is not None and plain:
         # The same request again — the model's own call for words the server's step has just answered: the same
@@ -695,6 +769,7 @@ def _handle_get_puzzle(args: dict, **kwargs) -> str:
         user_id=user_id,
         locale=args.get("locale") or "ru",
         piece=piece,
+        exclude_keys=exclude_keys,
     )
     if session is not None and isinstance(result, dict):
         puzzles = result.get("puzzles") or []

@@ -42,7 +42,8 @@
    "speech_audio",
    "view_ply",
    "view_line",
-   "board_pgn"
+   "board_pgn",
+   "screen"
   ]
  },
  "POST /api/coach/create-checkout-session": {
@@ -66,7 +67,8 @@
  "POST /api/coach/import-url": {
   "model": "CoachImportUrlRequest",
   "fields": [
-   "url"
+   "url",
+   "username"
   ]
  },
  "POST /api/coach/metrics": {
@@ -147,7 +149,8 @@
    "utterance",
    "locale",
    "caller",
-   "shown_fen"
+   "shown_fen",
+   "screen"
   ]
  },
  "POST /api/coach/voice/check": {
@@ -184,7 +187,8 @@
    "text",
    "session_id",
    "fen",
-   "pgn"
+   "pgn",
+   "screen"
   ]
  },
  "POST /api/coach/voice/prompt": {

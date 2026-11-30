@@ -12,7 +12,11 @@ The session now keeps the warm-up itself (``Session.warmup``, not serialized —
   server at the head of the answer (``place_line``), whoever put the puzzle up;
 * which of them the board showed solved — the final position of the puzzle's solution reached on a board of the
   session (the page reports the board after every move; a move of the puzzle is checked by the page before it
-  counts) — and which the system showed the solution of at the student's request (src/solution_guard.reveal);
+  counts) — and which the system showed the solution of at the student's request (src/solution_guard.reveal). Since
+  29.11 that is not the warm-up's own count: it is the session's record of tasks (src/tasks.py — up, solved, shown,
+  left), the same one every other door of a task reads, and «where the student is» is asked of it and of the
+  puzzle board, not of the position alone (a puzzle panel closed on the screen left the position where it was, so
+  the warm-up thought the puzzle still being solved and «дальше» skipped it — tester 28.11);
 * its end: the next request for a puzzle after the last one of the set — «дальше», the panel's button — sets no
   puzzle; the answer is the ending (``over_result``), with the count of solved ones when every puzzle of the set is
   accounted for (solved on the board, or its solution shown). A puzzle answered only in words, or skipped, leaves
@@ -111,8 +115,6 @@ def start(session, puzzles: list) -> Optional[dict]:
         "puzzles": {str(p["puzzle_id"]): p for p in puzzles},
         "at": 0,
         "up_turn": session.user_turns(),
-        "solved": set(),
-        "shown": set(),
         "over": False,
         "last": None,
     })
@@ -142,7 +144,6 @@ def put_up(session, puzzle_id=None, fen: Optional[str] = None) -> None:
     at = state["ids"].index(pid)
     state["paused_said"] = False  # back at the warm-up: a later break is said again
     state["pause_told_at"] = None
-    state["left"] = None
     if at != state["at"]:
         state["at"] = at
         state["up_turn"] = session.user_turns()
@@ -150,48 +151,40 @@ def put_up(session, puzzle_id=None, fen: Optional[str] = None) -> None:
     session.trim_puzzle_queue(gone)
 
 
-def note_board(session, board) -> None:
-    """*board* was saved: when it shows the final position of a puzzle of the warm-up, that puzzle was solved on the
-    board — unless the system had shown its solution."""
-    state = getattr(session, "warmup", None)
-    if not state or state.get("over") or board is None:
-        return
-    key = _key(getattr(board, "fen", None))
-    for pid, keys in state["lines"].items():
-        if len(keys) > 1 and keys[-1] == key and pid not in state["shown"]:
-            state["solved"].add(pid)
+def _status(session, state, pid) -> Optional[str]:
+    """The state of the warm-up's puzzle *pid* in the session's record of tasks — up, solved, shown, left — or None
+    for one that has not been on a board yet."""
+    from src import tasks
 
-
-def note_shown(session, puzzle_id) -> None:
-    """The system showed the solution of *puzzle_id* at the student's request: not one they solved."""
-    state = getattr(session, "warmup", None)
-    if state and str(puzzle_id) in state["ids"] and str(puzzle_id) not in state["solved"]:
-        state["shown"].add(str(puzzle_id))
+    return tasks.status_of(session, pid, (state.get("puzzles") or {}).get(pid, {}).get("fen"))
 
 
 def resume(session) -> Optional[dict]:
-    """The puzzle of the warm-up the student left unsolved — the board went to something else while it was up (an
-    example of a rule, a pasted game) and it was neither solved on the board nor shown — or None.
+    """The puzzle of the warm-up the student left unsolved — it went off its board while it was up: an example of a
+    rule or a pasted game over it, a game against the coach, the puzzle panel closed — or None.
 
     «Разминка приостановлена на задаче 3 из 5: напиши «дальше», чтобы вернуться к ней» — and «дальше» brought puzzle 4
     of 5, the third left unsolved (tester 26.11): the next request took the next puzzle off the queue whatever had
-    become of the one before. A puzzle still on the board (anywhere along its solution) is the student's to skip:
-    «дальше» there goes on, as before."""
+    become of the one before. A puzzle still up is the student's to skip: «дальше» there goes on, as before. One that
+    never reached a board — a locked board, a tool called with nothing applied — is not in the record and does not
+    come back on every «дальше»."""
+    from src import tasks
+
     state = getattr(session, "warmup", None)
     if not state or state.get("over"):
         return None
     pid = state["ids"][state["at"]]
-    # Only a puzzle the server SAW left (``paused``, ``left_for``): one that never reached the board — a locked
-    # board, a tool called with nothing applied — must not come back on every «дальше».
-    if state.get("left") != pid or pid in state["solved"] or pid in state["shown"] or _on_the_board(session, state):
+    if _status(session, state, pid) != tasks.LEFT:
         return None
     return (state.get("puzzles") or {}).get(pid)
 
 
 def _on_the_board(session, state) -> bool:
-    board = session.active_board() if getattr(session, "boards", None) else None
-    keys = state["lines"].get(state["ids"][state["at"]]) or []
-    return board is not None and _key(board.fen) in keys
+    """The puzzle the warm-up is at is on a puzzle board (solved or not): the student is at the warm-up."""
+    from src import tasks
+
+    pid = state["ids"][state["at"]]
+    return tasks.on_board(session, pid, (state.get("puzzles") or {}).get(pid, {}).get("fen"))
 
 
 def _alive(session, state) -> bool:
@@ -248,8 +241,10 @@ def over_result(session, words: Optional[str], caller: Optional[str] = None) -> 
     if not ending_due(session):
         return None
     board = session.active_board() if getattr(session, "boards", None) else None
-    note_board(session, board)
-    result = _result(state, _close_actions(state, board))
+    from src import tasks
+
+    tasks.saved(session, board)   # the last puzzle's final position, if the board's save has not said it yet
+    result = _result(session, state, _close_actions(state, board))
     state["over"] = True
     return remember(session, words, result, caller)
 
@@ -273,10 +268,13 @@ def _close_actions(state: dict, board) -> list:
     return [{"type": "set_fen", "fen": board.fen}]
 
 
-def _result(state: dict, actions: Optional[list] = None) -> dict:
+def _result(session, state: dict, actions: Optional[list] = None) -> dict:
+    from src import tasks
+
     total = len(state["ids"])
-    shown = len(state["shown"])
-    solved = len(state["solved"] - state["shown"])
+    states = [_status(session, state, pid) for pid in state["ids"]]
+    shown = states.count(tasks.SHOWN)
+    solved = states.count(tasks.SOLVED)
     known = solved + shown == total
     if known:
         facts = (f"{solved} of {total} solved"
@@ -333,6 +331,51 @@ def lead_line(result: Optional[dict], language: Optional[str]) -> str:
     return over_line(result, language) or place_line(result.get("place"), language)
 
 
+class PlaceEcho:
+    """The model's own repetition of the place the server has just written at the head of the answer — «Задача 1 из
+    5.» and then «1 из 5.», «Разминка: 1 из 5», "Puzzle 1 of 5." — taken off the head of what the model says.
+
+    The turn's block tells the model the line is there and not to write it again; it did all the same (live runs
+    28–29.11: «Задача 1 из 5. 1 из 5. Это разминка…», «Задача 1 из 5. Разминка: 1 из 5 Ход белых…»). The server wrote
+    the line, so the server takes its double off — the first ``HOLD`` characters of the answer are held until it is
+    clear whether they are one."""
+
+    HOLD = 48
+
+    def __init__(self, place: dict):
+        n, of = int(place["n"]), int(place["of"])
+        label = r"(?:задача|задание|разминка|puzzle|warm-?up|есеп|жаттығу)"
+        self._head = re.compile(
+            rf"^\s*(?:\*\*)?\s*(?:{label}\s*[:—–-]?\s*)*(?:№\s*)?"
+            rf"(?:{n}\s*(?:из|of|/)\s*{of}(?!\d)|{n}\s*-\s*есеп(?:\s*,\s*барлығы\s*{of}(?!\d))?)"
+            rf"\s*[.:!—–-]*\s*(?:\*\*)?\s*[.:!—–-]*\s*", re.IGNORECASE)
+        self._held = ""
+        self._done = False
+
+    def strip(self, text: Optional[str]) -> str:
+        """*text* — an answer in one piece — without the place at its head."""
+        text = text or ""
+        m = self._head.match(text)
+        return text[m.end():] if m else text
+
+    def feed(self, text: str) -> str:
+        """The next piece of the streamed answer: what of it may go out now."""
+        if self._done:
+            return text
+        self._held += text or ""
+        if len(self._held.lstrip()) < self.HOLD:
+            return ""
+        return self.flush()
+
+    def flush(self) -> str:
+        """The answer ended (or enough of it came): what was held, without the place at its head."""
+        if self._done:
+            return ""
+        self._done = True
+        held, self._held = self._held, ""
+        return self.strip(held)
+
+
 def place_note(place: dict) -> str:
     """What the model is told about the place (English, for the tool result)."""
     n, of = int(place["n"]), int(place["of"])
@@ -366,16 +409,19 @@ def paused(session, game_in_message: bool = False) -> Optional[dict]:
         return None
     if _on_its_own(session, state) and not game_in_message:
         return None
-    state["left"] = state["ids"][state["at"]]
     return {"n": state["at"] + 1, "of": len(state["ids"])}
 
 
 def _on_its_own(session, state: dict) -> bool:
-    """The board shows one of the warm-up's own positions (anywhere along a puzzle's solution)."""
+    """The board in front of the student is a puzzle board holding one of the warm-up's puzzles (anywhere along its
+    solution, solved or not). A board that merely shows such a position is not one: the student closed the puzzle
+    panel, or the ending set the position as their own (``_close_actions``)."""
     board = session.active_board() if getattr(session, "boards", None) else None
-    key = _key(getattr(board, "fen", None)) if board is not None else ""
-    return (board is not None and getattr(board, "kind", None) != "game"
-            and any(key in keys for keys in state["lines"].values()))
+    pz = getattr(board, "puzzle", None) or {}
+    if board is None or getattr(board, "kind", None) != "puzzle" or not pz.get("fen"):
+        return False
+    start = _key(pz["fen"])
+    return any(keys and keys[0] == start for keys in state["lines"].values())
 
 
 _WARMUP_WORD = re.compile(r"разминк|warm[\s-]?up|жаттығу|бой\s+жаз", re.IGNORECASE)
@@ -407,7 +453,6 @@ def left_for(session, result) -> None:
     place = {"n": state["at"] + 1, "of": len(state["ids"])}
     state["paused_said"] = True
     state["pause_told_at"] = session.user_turns()
-    state["left"] = state["ids"][state["at"]]
     set_tail(session, place, unless_said=True)  # the text turn's net: the server says it if the coach does not
     result["warmup_note"] = (
         f"[Warm-up paused] This position replaces puzzle {place['n']} of {place['of']} of the student's warm-up on "
@@ -426,6 +471,23 @@ def set_tail(session, place: Optional[dict], unless_said: bool = False, game: bo
                          "turn": session.user_turns(), "game": bool(game)}
         # the promise «дальше brings it back» is made now: the warm-up lives END_TURNS messages from here
         state["up_turn"] = session.user_turns()
+
+
+def left_in_turn(session) -> None:
+    """The turn is ending and the board in front of the student is not the warm-up's puzzle any more, with the break
+    not said yet: whatever replaced the puzzle in this turn — the coach's own board_control, a tool with no note of
+    its own, anything to come — the server ends this answer with the break (``tail_line``).
+
+    The break of a tool that puts an example up was that tool's own to note (``left_for``, in get_topic and
+    get_lesson only): a position the coach set with board_control went unsaid until the next turn, and a «дальше»
+    in between found a warm-up that did not know it had been left. One rule at the place every door ends — the end
+    of the turn — instead of a note at each door."""
+    state = getattr(session, "warmup", None)
+    if not state or state.get("over") or state.get("paused_said") or state.get("tail"):
+        return
+    if _on_its_own(session, state):
+        return
+    set_tail(session, {"n": state["at"] + 1, "of": len(state["ids"])}, unless_said=True)
 
 
 def tail_line(session, answer: Optional[str], language: Optional[str]) -> str:
@@ -464,7 +526,6 @@ def left_for_game(session, in_turn: bool = True) -> Optional[dict]:
     place = {"n": state["at"] + 1, "of": len(state["ids"])}
     state["paused_said"] = True
     state["pause_told_at"] = None
-    state["left"] = state["ids"][state["at"]]
     state["up_turn"] = session.user_turns()
     if in_turn:
         set_tail(session, place, game=True)

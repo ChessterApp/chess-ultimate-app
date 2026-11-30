@@ -955,6 +955,78 @@ def _puzzle_prestep(session, active_board, message: str, user_id: Optional[str],
     return {"result": result, "block": block, "summary": summary, "actions": actions}
 
 
+# For how many of the student's messages a link Chess.com did not give waits for a player's name.
+LINK_TURNS = 3
+
+
+def _link_prestep(session, active_board, message: str) -> Optional[dict]:
+    """A Chess.com game by its link — done here, before the model answers (src/tools/game_url.py, 30.11).
+
+    Chess.com does not give a game by its link to the production coach (tester 28.11, twice: «Не удалось получить
+    партию с Chess.com»), and its public API reaches a game only through one of its players. So:
+
+    * a Chess.com game link in the message — the game is fetched; when Chess.com does not give it, the session keeps
+      the link and the turn's block has the coach ask for the username of one of the players;
+    * the student's next words that are a username (within ``LINK_TURNS`` messages) — the game is found among that
+      player's games and put on the board; a name Chess.com does not know, or a player who has no such game, is
+      said so, and the link goes on waiting.
+
+    {"block", "actions"?} or None (no link and none waiting, a live game, anything this step does not decide — the
+    model's own import_game_from_url then, as before)."""
+    from src.tools import game_url
+    from src.tools.game_play import live_game_board
+
+    if live_game_board(session) is not None:
+        return None
+    link = game_url.chesscom_link_in(message)
+    username = None
+    if link is None:
+        pending = getattr(session, "_pending_link", None)
+        if not pending or session.user_turns() - int(pending.get("turn") or 0) > LINK_TURNS:
+            return None
+        username = game_url.player_named(message)
+        if username is None:
+            return None                  # not a name on its own: an ordinary message
+        link = pending["url"]
+    try:
+        game = game_url.fetch_game_by_url(link, username=username)
+    except game_url.GameUrlError as exc:
+        if exc.code == "unreachable:Chess.com" and username is None:
+            game_url.remember_link(session, link)
+            return {"block": ("## A Chess.com game link — Chess.com did not give the game by the link alone\n"
+                              f"{game_url.ASK_PLAYER_HINT} Do not call import_game_from_url for this link now.")}
+        if username and exc.code in ("player_not_found:Chess.com", "not_players_game:Chess.com"):
+            game_url.remember_link(session, link)     # the link goes on waiting for the right name
+            what = (f"Chess.com has no player «{username}»" if exc.code.startswith("player_not_found")
+                    else f"the player «{username}» has no game with this link on Chess.com")
+            return {"block": ("## The student named a Chess.com player for the game they linked — it was NOT found\n"
+                              f"The system looked: {what}. Tell them so in a sentence and ask to check the spelling "
+                              "or to give the other player's username; or, on the game's page on Chess.com, «Поделиться» "
+                              "(Share) → «PGN» → copy and paste it here. Do not call import_game_from_url now.")}
+        if username and exc.code == "unreachable:Chess.com":
+            # the name is there, Chess.com's public API is not (a timeout, the network): said as it is, the link waits
+            game_url.remember_link(session, link)
+            return {"block": ("## The student named a Chess.com player for the game they linked — Chess.com did not answer\n"
+                              "The system asked Chess.com's public service for that player's games and got no answer "
+                              "just now. Tell them so in a sentence: they can write the name again in a minute, or, on "
+                              "the game's page on Chess.com, «Поделиться» (Share) → «PGN» → copy and paste it here. Do "
+                              "not call import_game_from_url now and do not say the player or the game does not exist.")}
+        return None
+    except Exception:  # noqa: BLE001 — a network failure: the model's own tool may still say what happened
+        logger.warning("link pre-step failed for %s", link[:120], exc_info=True)
+        return None
+    session._pending_link = None
+    actions = [{"type": "load_pgn", "pgn": game["pgn"]}]
+    session.apply_board_actions(actions, board_id=active_board.id)
+    how = f" (found among the games of «{username}» on Chess.com)" if username else ""
+    return {"actions": actions, "game": game, "block": (
+        f"## The game the student linked is ALREADY on the board (the system loaded it{how})\n"
+        f"{game.get('white')} – {game.get('black')}, result {game.get('result')}"
+        + (f", {game.get('date')}" if game.get("date") else "") + ". "
+        "Do not call import_game_from_url or board_control load_pgn for it. Say in a sentence that the game is on "
+        "the board, and go on with what they asked — a review of it if they asked for one, else offer one.")}
+
+
 def _puzzle_block(board) -> str:
     """The puzzle on *board* — its solution and how far the student got — while the board still shows
     it or a position along its solution; "" otherwise (a board set to something else since)."""
@@ -1966,6 +2038,12 @@ class CoachChatRequest(CoachRequest):
     # sees, moves and all. A game put up before the session existed reached the server as its last position only — the
     # coach reviewed the Opera Game's final position and asked for its moves (prod 24.11, a .pgn file in a new session).
     board_pgn: Optional[str] = Field(default=None, max_length=60000)
+    # What the student's screen shows as the question is sent (the clients of 29.11): {"mode": "explore" | "puzzle" |
+    # "play" | "moments" | "viewer", "puzzle": {"fen": its start, "solved": bool, "step": n}, "moment": n}. The mode
+    # was the page's own and never told: a puzzle panel closed with ✕ left the position where it was, so for the
+    # server the puzzle was still being solved and «дальше» skipped it (tester 28.11). Read by src/tasks.reconcile;
+    # a client that sends none is read as before, from its board alone.
+    screen: Optional[dict] = None
 
 
 class CoachSessionCreateRequest(CoachRequest):
@@ -2015,6 +2093,9 @@ class CoachMessageRequest(CoachRequest):
 
 class CoachImportUrlRequest(CoachRequest):
     url: str
+    # Chess.com only: the username of one of the game's players — the game is then found among that player's games
+    # on Chess.com's public API (src/tools/game_url.chesscom_game_of_player, 30.11).
+    username: Optional[str] = None
 
 
 class CoachGameStartRequest(CoachRequest):
@@ -2458,6 +2539,16 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         except ValueError:
             pass  # ignore invalid FEN, use existing board state
     active_board = session.ensure_board()
+    # The screen's own account of what it shows, against the session's record of tasks (src/tasks.reconcile): a
+    # puzzle panel closed, a puzzle solved before its last position was saved, a puzzle the page re-opened by itself.
+    try:
+        from src import tasks as _tasks
+
+        screen_change = _tasks.reconcile(session, active_board, body.screen)
+        if screen_change:
+            logger.info("screen reconcile: %s (session %s)", screen_change, session_id)
+    except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
+        logger.debug("screen reconcile failed", exc_info=True)
     # «Разобрать» after a game with the coach comes with the page's study board: the review is of that game — its
     # record, its facts, its scan (src/server._our_game_board, 18.11).
     try:
@@ -2487,6 +2578,16 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             logger.warning("puzzle pre-step failed", exc_info=True)
             puzzle_step = None
         if puzzle_step:
+            active_board = session.ensure_board()
+    # A Chess.com game by its link, or by the name of one of its players for a link that is waiting (30.11).
+    link_step = None
+    if not game_step and not puzzle_step:
+        try:
+            link_step = await asyncio.to_thread(_link_prestep, session, active_board, body.message)
+        except Exception:  # noqa: BLE001 — the model can still call import_game_from_url
+            logger.warning("link pre-step failed", exc_info=True)
+            link_step = None
+        if link_step and link_step.get("actions"):
             active_board = session.ensure_board()
     # The student turned away from a warm-up (a pasted game, another position): said once, by the server (20.11).
     warmup_paused = None
@@ -3272,6 +3373,14 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                 check_ctx.puzzle_solution = sol_line["sans"] if sol_line else None
             except Exception:  # noqa: BLE001
                 check_ctx.puzzle_solution = None
+            # …and the moves of it the student has still to find: an answer that names one gives the puzzle away
+            # (src/answer_check_more._solution_told_issues, 29.11). None once the solution was shown or asked for.
+            try:
+                from src.solution_guard import solution_split
+
+                check_ctx.puzzle_played, check_ctx.puzzle_secret = solution_split(active_board, body.message)
+            except Exception:  # noqa: BLE001 — the check is a net, never a reason to lose the turn
+                check_ctx.puzzle_played, check_ctx.puzzle_secret = [], []
         # The lines that solve the task on the board, from the position the answer is about: a puzzle answer
         # describes the board after its unnamed solution move («ферзь e5 атакован» after 1.f4) — the relation checker
         # judges such a claim on the boards after their first moves too (src/answer_check_relations.py, plan 30.10).
@@ -3379,7 +3488,13 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             answer_has_text = True
             return text
 
+        # The model's repetition of the place the server writes at the head of the answer (src/warmup.PlaceEcho): set
+        # where that line is written, read by the stream.
+        place_echo: dict = {"filter": None}
+
         def _on_delta(text):
+            if text and place_echo["filter"] is not None:
+                text = place_echo["filter"].feed(text)
             if text:
                 loop.call_soon_threadsafe(queue.put_nowait, ("delta", text))
 
@@ -3541,6 +3656,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     message = f"{message}\n\n{famous['block']}"
                 if game_step:
                     message = f"{message}\n\n{game_step['block']}"
+                if link_step:
+                    message = f"{message}\n\n{link_step['block']}"
                 if puzzle_step:
                     message = f"{message}\n\n{puzzle_step['block']}"
                     # A puzzle of a warm-up, or the warm-up's ending: its place / its count is the server's to say —
@@ -3548,6 +3665,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     from src import warmup
 
                     _lead(warmup.lead_line(puzzle_step["result"], turn_language))
+                    step_place = puzzle_step["result"].get("place")
+                    if isinstance(step_place, dict) and step_place.get("n") and not puzzle_step["result"].get("warmup_over"):
+                        place_echo["filter"] = warmup.PlaceEcho(step_place)   # «…1 из 5.» said again by the model
                     if puzzle_step.get("summary"):
                         # The puzzle card: the choosing ran here, not as a tool, so its frame is sent from here.
                         loop.call_soon_threadsafe(queue.put_nowait, ("tool_result", {
@@ -3718,6 +3838,12 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                 result = _chat_in_session(agent, message, session.id, stream_callback=_on_delta,
                                           student_message=body.message,
                                           game_step=bool(game_step and game_step.get("view")))
+                if place_echo["filter"] is not None:
+                    held = place_echo["filter"].flush()          # an answer shorter than the filter holds
+                    if held:
+                        loop.call_soon_threadsafe(queue.put_nowait, ("delta", held))
+                    if isinstance(result, str):
+                        result = place_echo["filter"].strip(result)
                 loop.call_soon_threadsafe(queue.put_nowait, ("result", result))
             except Exception as exc:  # noqa: BLE001 — surfaced as an SSE error frame
                 loop.call_soon_threadsafe(queue.put_nowait, ("error", exc))
@@ -4218,6 +4344,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if puzzle_step and puzzle_step.get("actions"):
             # The puzzle asked for, put up by the pre-step: on the page before the first word.
             yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in puzzle_step["actions"]]})
+        if link_step and link_step.get("actions"):
+            # The game behind the link the student gave: on the page before the first word.
+            yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in link_step["actions"]]})
         if solution_step and solution_step.get("actions"):
             # The puzzle's solution asked for: its arrows on the page before the first word.
             yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in solution_step["actions"]]})
@@ -4230,7 +4359,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if (review_pgn and review_future is not None and not review_from_board) or (famous and not famous.get("hidden")) \
                 or (endgame and endgame["shown"]) or (game_step and (game_step.get("view") or game_step.get("actions"))) \
                 or (puzzle_step and puzzle_step.get("actions")) or (solution_step and solution_step.get("actions")) \
-                or (opening_plan and opening_plan.load):
+                or (link_step and link_step.get("actions")) or (opening_plan and opening_plan.load):
             # The pre-step put a position up: «Покажу на доске» is about it — in the draft and in a rewrite of it alike
             # (review 30.10: only the draft's gate knew, the rewrite's dropped a kept promise).
             gate.board_changed()
@@ -4651,12 +4780,17 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         try:  # a warm-up left in this turn: the server's closing line (src/warmup.tail_line, 26.11)
             from src import warmup as _warmup_tail
 
+            _warmup_tail.left_in_turn(session)   # whatever replaced its puzzle in this turn: said now
             tail = _warmup_tail.tail_line(session, answer_text, turn_language)
         except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
             tail = ""
         if tail:
             yield _sse({"delta": f"\n\n{tail}"})
             answer_text = f"{answer_text.rstrip()}\n\n{tail}"
+        try:  # what the turn changed in the session's record (a break said, a task left) survives a restart
+            session.persist_state()
+        except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
+            pass
         response_text = f"{quick_text}\n\n{answer_text}" if quick_text else answer_text
 
         # Record real token usage for this turn (fire-and-forget; never blocks)
@@ -5345,6 +5479,8 @@ class VoiceIntentRequest(CoachRequest):
     session_id: Optional[str] = None
     fen: Optional[str] = None      # the board at the time
     pgn: Optional[str] = None      # the game on the board (a review needs one)
+    # What the page shows as the words are heard — its mode, the puzzle on the panel (CoachChatRequest.screen, 29.11).
+    screen: Optional[dict] = None
 
 
 class VoiceHeartbeatRequest(BaseModel):
@@ -5932,6 +6068,12 @@ async def coach_voice_intent(body: VoiceIntentRequest, request: Request):
         session = session_store.get(body.session_id, user_id) if body.session_id else None
         if session is not None:
             board = session.get_board(session.active_board_id) if session.active_board_id else None
+            try:  # the screen's own word on what it shows, as in a typed turn (src/tasks.reconcile)
+                from src import tasks as _tasks
+
+                _tasks.reconcile(session, board, body.screen)
+            except Exception:  # noqa: BLE001 — bookkeeping never breaks the reading of the words
+                logger.debug("screen reconcile failed (voice intent)", exc_info=True)
             game = live_game_board(session)
             live = game is not None
             if live:
@@ -6150,7 +6292,12 @@ async def coach_update_board(session_id: str, board_id: str, body: CoachBoardUpd
         elif body.fen is not None:
             board.set_fen(body.fen)
         elif body.position is not None:
-            board.set_position(body.position)
+            from src import tasks as _tasks
+
+            # a save of the previous puzzle's position that arrives after the next puzzle went up is late, not a
+            # new position (src/tasks.late_save)
+            if not _tasks.late_save(session, board, body.position):
+                board.set_position(body.position)
         elif body.ply is not None:
             fens_ply = body.ply
             board.navigate("first")
@@ -6519,7 +6666,10 @@ async def coach_import_url(body: CoachImportUrlRequest, request: Request):
     url = (body.url or "").strip()
     loop = asyncio.get_event_loop()
     try:
-        return await loop.run_in_executor(None, fetch_game_by_url, url)
+        import functools
+
+        username = (body.username or "").strip() or None
+        return await loop.run_in_executor(None, functools.partial(fetch_game_by_url, url, username=username))
     except GameUrlError as exc:
         # The detail is the code the page says in the student's language (src/tools/game_url.GameUrlError, 28.11).
         raise HTTPException(status_code=502 if exc.code.startswith("unreachable:") else 400, detail=exc.code)

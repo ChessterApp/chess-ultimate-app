@@ -372,6 +372,31 @@ class SessionPersistence:
         except Exception:
             logger.debug("Failed to update session %s fields", session_id, exc_info=True)
 
+    def persist_state(self, session_id: str, state: dict) -> None:
+        """Write coach_sessions.coach_state (migration 020; fire-and-forget). Without the column — the migration not
+        applied yet — the first refusal switches the writes off: the state stays in the process, as before 29.11."""
+        if not self.enabled or getattr(self, "_no_state_column", False):
+            return
+        self._run_bg(self._persist_state, session_id, state)
+
+    def _persist_state(self, session_id: str, state: dict) -> None:
+        try:
+            self._await_session_ready(session_id)
+            _sb().patch(
+                f"{self.url}/rest/v1/coach_sessions",
+                params={"id": f"eq.{session_id}"},
+                json={"coach_state": state},
+                headers=self._headers(),
+                timeout=TIMEOUT,
+            ).raise_for_status()
+        except Exception as exc:
+            if _is_missing_column_error(exc):
+                self._no_state_column = True
+                logger.info("coach_sessions.coach_state is not there (migration 020 not applied): the state of a "
+                            "session stays in memory")
+            else:
+                logger.debug("Failed to persist the state of session %s", session_id, exc_info=True)
+
     def load_boards(self, session_id: str) -> list[dict]:
         """Fetch coach_boards rows for a session, oldest first. Raises SessionLoadError on failure."""
         if not self.enabled:

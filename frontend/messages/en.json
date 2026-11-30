@@ -2169,6 +2169,7 @@
     "urlNotGame": "This link does not lead to a Lichess or Chess.com game.",
     "urlNoMoves": "The game behind this link has no moves.",
     "urlFailedPlain": "Could not load the game from the link.",
+    "urlToCoach": "Chess.com does not give a game by its link alone — the link went to the coach, who will find the game by a player's username.",
     "loadingUrl": "Loading the game from the link…",
     "attachPhoto": "Photo of a board or a scoresheet",
     "photoToPosition": "Board photo → position",

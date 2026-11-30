@@ -349,9 +349,13 @@ def start_game(session, color: str = "white", elo: int = 1500,
     session.save_board(board_rec)
     payload = _payload(board_rec, state, board, student=None, engine=engine_move)
     try:
-        from src import warmup
+        # The screen is the game's now: a task that was up is left unsolved (src/tasks.py) — «дальше» after the game
+        # brings it back.
+        from src import tasks, warmup
 
+        tasks.left_all(session)
         paused = warmup.left_for_game(session, in_turn=in_turn)
+        session.persist_state()
     except Exception:  # noqa: BLE001 — bookkeeping never stops a game
         logger.debug("warm-up pause at the game's start failed", exc_info=True)
         paused = None
