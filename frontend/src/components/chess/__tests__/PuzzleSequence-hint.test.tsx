@@ -1,17 +1,21 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 import React, { useEffect } from 'react';
 
 // Stand-in board: reports a fresh (unrevealed) state on mount and exposes a
 // button that reports the hint as revealed, like pressing Hint does.
 const boardProps: any[] = [];
+let mountReports = 0;
 vi.mock('@/components/chess', () => ({
   AnimatedChessBoard: (props: any) => {
     boardProps.push(props);
     const report = (hintRevealed: boolean) =>
       props.onBoardStateChange({ currentFen: props.fen, attempts: 0, solved: false, hintRevealed });
-    useEffect(() => report(false), []); // eslint-disable-line react-hooks/exhaustive-deps
+    useEffect(() => {
+      mountReports++;
+      report(false);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
     return <button onClick={() => report(true)}>reveal</button>;
   },
 }));
@@ -32,12 +36,17 @@ import PuzzleSequence from '../PuzzleSequence';
 afterEach(() => {
   cleanup();
   boardProps.length = 0;
+  mountReports = 0;
 });
 
 describe('PuzzleSequence hint text', () => {
   it('hides hint_text until the board reports the hint revealed, per puzzle', async () => {
     render(<PuzzleSequence courseSlug="c" lessonSlug="l" getToken={async () => 'tok'} />);
     await screen.findByText('reveal');
+    // The board mounts after the async puzzle fetch, outside act(), so its
+    // mount report can still be pending here. Wait for it, or it lands after
+    // the click below and hides the hint again.
+    await waitFor(() => expect(mountReports).toBe(1));
     expect(screen.queryByText('Use the rook')).toBeNull();
     expect(boardProps.at(-1)).toMatchObject({ revealHintsOnRequest: true, showLegalDests: true });
 
