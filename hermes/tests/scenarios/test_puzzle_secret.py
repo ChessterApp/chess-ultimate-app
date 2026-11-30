@@ -125,3 +125,41 @@ def test_an_arrow_of_the_solution_cut_from_a_sentence_leaves_no_comma(screen):
     hint = s.ask(HINT)
     assert "решает всё сразу." in hint.text and ",." not in hint.text
     assert not [a for a in hint.get("board_actions") or [] if a.get("type") == "draw_arrows"]
+
+
+# ── 30.11: the hole a cut sentence leaves is filled by the server's own hint (src/hint_line.py) ──────────────────
+
+@pytest.mark.unit
+def test_where_the_hint_was_cut_the_server_says_which_piece(screen):
+    """The stubbed model names the move in its draft and in its rewrite: the rewrite is thrown away, and the server
+    says what it knows may be said — the piece and the kind of move, never the square."""
+    s = screen()
+    s.ask(WARMUP)
+    first = s.puzzle["solution"][0]
+    s.said = _spoiler(first)
+    hint = s.ask(HINT)
+    assert "Ищи шах ладьёй." in hint.text
+    assert hint.text.index(BEFORE) < hint.text.index("Ищи шах ладьёй.") < hint.text.index(AFTER)
+    assert hint.text.count("Ищи шах ладьёй.") == 1 and first.rstrip("+#")[-2:] not in hint.text
+
+
+@pytest.mark.unit
+def test_the_words_that_put_a_puzzle_up_get_no_hint(screen):
+    """A puzzle's first words say nothing of its solution, hole or not."""
+    s = screen(said="Ход белых.")
+    s.ask(WARMUP)
+    first = s.puzzle["solution"][0]
+    s.solve()
+    s.said = "Ход белых. Ищи жертву ладьи: Rb8+. Rc8+. Rd8+. Re8+. Король заперт своими пешками."
+    nxt = s.next()
+    assert "ладьёй" not in nxt.text and "Король заперт" in nxt.text and first
+
+
+@pytest.mark.unit
+def test_in_english_the_hint_is_english(screen):
+    s = screen(said="White to move.")
+    s.ask("Warm-up: give me 5 different tactical puzzles at my level.", locale="en")
+    first = s.puzzle["solution"][0]
+    s.said = f"Look at the back rank. The move is {first}. The king is boxed in by its own pawns."
+    hint = s.ask("Give me a hint, which move is it?", locale="en")
+    assert "Look for a check with your rook." in hint.text and first.rstrip("+#") not in hint.text

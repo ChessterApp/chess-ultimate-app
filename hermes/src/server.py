@@ -4032,6 +4032,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                         break
                     else:
                         fix["dropped"].append({"sentence": sentence.strip()[:300], "issues": issues})
+                        if source == "draft":
+                            frames.extend(_hint_for_hole(issues))  # the draft named the move again: the server's hint
                         fix["after_drop"] = True
                     continue
                 if source == "agent" and fix["superseded"]:
@@ -4086,6 +4088,24 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                 frames.extend(_answer_frames(text))
             return frames
 
+        def _hint_for_hole(issues) -> list:
+            """A sentence that named the puzzle's move was cut and nothing stands in for it — its rewrite was thrown
+            away, or it was a sentence of the draft resumed after that: the server's own hint goes there, once in an
+            answer (src/hint_line.py, 30.11 — «I'll check the position for a hint. Which square lets it do both?»)."""
+            if fix.get("hint_said"):
+                return []
+            try:
+                from src import hint_line
+
+                text = hint_line.line(session, active_board, turn_language, _shown()) if hint_line.told(issues) else None
+            except Exception:  # noqa: BLE001 — the hole stays, as before
+                logger.debug("the server's hint was not written", exc_info=True)
+                text = None
+            if not text:
+                return []
+            fix["hint_said"] = True
+            return _answer_frames(text)
+
         def _db_only(issues) -> bool:
             try:
                 from src.answer_check_db import only_db_issues
@@ -4122,6 +4142,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             fix["after_drop"] = True
             restore(check_ctx, fix.pop("ctx", None))  # the rewrite's sentences were never shown
             frames = []
+            frames.extend(_hint_for_hole(fix["issues"]))  # the cut sentence named the puzzle's move: the server's hint
             pairs, fix["draft_pairs"] = fix["draft_pairs"], []
             frames.extend(_sentence_frames(pairs, "draft"))  # checked and verified when they came
             raw, fix["draft_raw"] = fix["draft_raw"], []
@@ -4668,6 +4689,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             "unproven": fix["unproven"][:6],
             "unproven_shadow": fix["unproven_shadow"][:6],  # COACH_REWRITE_PROOF=shadow: what the proof would drop
             "unjudged": fix["unjudged"][:6],
+            "server_hint": bool(fix.get("hint_said")),  # src/hint_line.py stood in for a cut sentence (30.11)
         }
         if answer_check["fixed"] or answer_check["dropped"] or answer_check["unjudged"]:
             log_event(

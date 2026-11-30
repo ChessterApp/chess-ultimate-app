@@ -39,6 +39,44 @@ _PGN_TOKEN = re.compile(
     r"|1-0|0-1|1/2-1/2|½-½|\*|\{[^}]*\}|\$\d+")
 
 
+# A page's own request, not the student's words: the game review writes «<game_recap> … </game_recap>» and
+# «<review_move_explain> … </review_move_explain>» (frontend/src/hooks/useReviewCoach.ts) to the analysis endpoint,
+# whose sessions stand in the coach's list with the others. One tagged block and nothing else. The list showed it raw —
+# «<game_recap> <locale>Write the entire recap in Russian (ru).</locale> <openi» (the owner's list, 30.11).
+_BLOCK = re.compile(r"^\s*<(?P<tag>[a-z][a-z_]{2,40})>\s.*</(?P=tag)>\s*$", re.DOTALL)
+_BLOCK_LOCALE = re.compile(r"<locale>[^<]*\((?P<code>[a-z]{2})\)[^<]*</locale>")
+_BLOCK_OPENING = re.compile(r"<opening>\s*(?P<name>[^<]+?)\s*</opening>")
+_BLOCK_MOVE = re.compile(r"^Move:\s*(?P<move>[^()\n]+?)\s*(?:\(|$)", re.MULTILINE)
+_BLOCK_NAMES = {
+    "game_recap": {"ru": "Разбор партии", "en": "Game review", "kk": "Партияны талдау"},
+    "review_move_explain": {"ru": "Разбор хода", "en": "Move review", "kk": "Жүрісті талдау"},
+}
+_BLOCK_OTHER = {"ru": "Разбор", "en": "Review", "kk": "Талдау"}
+
+
+def page_request_label(text: Optional[str], lang: Optional[str] = None) -> str:
+    """The name of a session a page's own request began — «Разбор партии: Sicilian Defense (B20)», «Разбор хода
+    12. Nf3» — in the language the request asks its answer in (else *lang*); "" when *text* is no such request."""
+    found = _BLOCK.match(text or "")
+    if not found:
+        return ""
+    code = _BLOCK_LOCALE.search(text)
+    code = (code.group("code") if code else (lang or "ru")).lower()
+    code = "kk" if code in ("kk", "kz") else code if code in ("ru", "en") else "en"
+    tag = found.group("tag")
+    name = _BLOCK_NAMES.get(tag, _BLOCK_OTHER)[code]
+    if tag == "game_recap":
+        opening = _BLOCK_OPENING.search(text)
+        opening = opening.group("name") if opening else ""
+        if opening and not opening.lower().startswith("unknown"):
+            name = f"{name}: {opening}"
+    elif tag == "review_move_explain":
+        move = _BLOCK_MOVE.search(text)
+        if move:
+            name = f"{name} {' '.join(move.group('move').split())}"
+    return name[:LABEL_CHARS]
+
+
 def own_words(text: Optional[str]) -> str:
     """*text* without the service text a screen put in front of it."""
     return _SERVICE.sub("", text or "", count=1).strip()
@@ -76,6 +114,10 @@ def label(session) -> str:
     messages = list(getattr(session, "messages", None) or [])
     users = [m for m in messages if getattr(m, "role", "") == "user" and (getattr(m, "content", "") or "").strip()]
     said = [(m, own_words(m.content)) for m in users]
+    requested = next((page_request_label(text) for _, text in said if text), "") if said else ""
+    if requested and all(page_request_label(text) for _, text in said if text):
+        return requested  # nothing but a page's own requests: the session is named by the first, not shown raw
+    said = [(m, "" if page_request_label(text) else text) for m, text in said]
     worded = next(((m, text) for i, (m, text) in enumerate(said)
                    if text and not is_board_paste(text) and not _names_the_player(said, i)), None)
     game = game_label(session)
