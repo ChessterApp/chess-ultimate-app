@@ -24,30 +24,27 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ path: string[] }> }
 ) {
+  // Extract path segments (e.g., ['masters'] or ['lichess'])
+  const pathSegments = (await params).path;
+  const path = pathSegments?.join('/') ?? '';
+  const queryString = request.nextUrl.searchParams.toString();
+  // Build cache key from full URL path + query string
+  const cacheKey = `${path}?${queryString}`;
+  // In-memory lookup first: a hit costs no upstream call, so it is served
+  // after the per-user cached access check; anything else checks fresh.
+  const cached = pathSegments?.length ? explorerCache.get(cacheKey) : undefined;
+
   // Gate the database/opening-explorer feature for restricted members (Phase 3).
-  const denied = await requireApiAccess();
+  const denied = await requireApiAccess({ fresh: !cached });
   if (denied) return denied;
 
   try {
-    // Extract path segments (e.g., ['masters'] or ['lichess'])
-    const resolvedParams = await params;
-    const pathSegments = resolvedParams.path;
-
     if (!pathSegments || pathSegments.length === 0) {
       return NextResponse.json(
         { error: 'Invalid path' },
         { status: 400 }
       );
     }
-
-    // Build cache key from full URL path + query string
-    const path = pathSegments.join('/');
-    const searchParams = request.nextUrl.searchParams;
-    const queryString = searchParams.toString();
-    const cacheKey = `${path}?${queryString}`;
-
-    // Check cache first
-    const cached = explorerCache.get(cacheKey);
 
     if (cached && !cached.isStale) {
       // Fresh cache hit - return immediately

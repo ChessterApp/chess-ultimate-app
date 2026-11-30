@@ -22,8 +22,13 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { resolveAccessPolicy } from '@/lib/access-membership';
 
-export async function requireApiAccess(): Promise<NextResponse | null> {
-  const policy = await resolveAccessPolicy({ fresh: true });
+export async function requireApiAccess(
+  opts: { fresh?: boolean } = {},
+): Promise<NextResponse | null> {
+  // Fresh unless the caller opts out for a response that costs nothing to
+  // serve (e.g. an explorer cache hit): then the per-user access cache applies
+  // (≤60 s, the page guards' bound) — access is still enforced either way.
+  const policy = await resolveAccessPolicy({ fresh: opts.fresh ?? true });
   if (policy.mode !== 'restricted') return null;
   return NextResponse.json(
     {

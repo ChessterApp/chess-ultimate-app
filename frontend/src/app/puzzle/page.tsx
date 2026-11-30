@@ -64,6 +64,14 @@ import { PuzzleData, PuzzleQuery, PUZZLE_THEMES, DIFFICULTY_THEMES } from "@/lib
 import Loader from "@/components/loading/Loader";
 import Warning from "@/components/loading/SignUpWarning";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import {
+  clearCurrentPuzzle,
+  getCurrentPuzzle,
+  puzzleFilterKey,
+  refillPuzzleQueue,
+  setCurrentPuzzle,
+  takeQueuedPuzzle,
+} from "@/lib/puzzle-queue";
 
 export default function PuzzlePage() {
   const session = useSession();
@@ -181,81 +189,107 @@ export default function PuzzlePage() {
     []
   );
 
+  // Fetch one puzzle for a filter (throws on failure).
+  const loadPuzzle = useCallback(
+  async (themes: string[], ratingFrom?: number, ratingTo?: number): Promise<PuzzleData> => {
+    // Use your Next.js API endpoint instead
+    let url = "/api/puzzle";
+    const params = new URLSearchParams();
+    
+    // Add themes parameter if provided
+    if (themes.length > 0) {
+      params.append("themes", themes.join(","));
+    }
+    
+    // Add rating parameters if provided
+    if (ratingFrom !== undefined && ratingTo !== undefined) {
+      params.append("ratingFrom", ratingFrom.toString());
+      params.append("ratingTo", ratingTo.toString());
+    }
+    
+    // Append parameters to URL if any exist
+    if (params.toString()) {
+      url += `?${params.toString()}`;
+    }
+    
+    const result = await apiFetch<any>(url);
+    
+    if (!result.success) {
+      throw new Error(result.error || "Failed to fetch puzzle");
+    }
+
+    const data: PuzzleData = result.data;
+
+    if (!data || !data.FEN) {
+      throw new Error("Invalid puzzle data received");
+    }
+    return data;
+  },
+  []
+);
+
+  // Put a puzzle on the board (fresh state) and remember it until solved.
+  const applyPuzzle = useCallback(
+  async (data: PuzzleData, key: string) => {
+    if (!ChessRef.current) ChessRef.current = (await import('chess.js')).Chess;
+    setCurrentPuzzle(key, data);
+    setPuzzleData(data);
+
+    // Set up game
+    const newGame = new ChessRef.current!(data.FEN);
+    setGame(newGame);
+    setFen(data.FEN);
+    
+    // Parse solution moves
+    const moves = data.moves.split(" ");
+    setSolutionMoves(moves);
+    setCurrentSolutionIndex(0);
+    
+    // Convert moves to SAN format for puzzle query
+    const sanMoves = convertMovesToSAN(moves, data.FEN);
+    
+    // Create puzzle query object
+    const newPuzzleQuery: PuzzleQuery = {
+      themes: data.themes,
+      solution: sanMoves,
+    };
+    setPuzzleQuery(newPuzzleQuery);
+    
+    // Create puzzle query string for ChatTab
+    const queryString = createPuzzlePrompt(newPuzzleQuery);
+    setPuzzleQueryString(queryString);
+    
+    // Reset puzzle state
+    setPuzzleComplete(false);
+    setPuzzleFailed(false);
+    setHintUsed(false);
+    setShowHint(false);
+    setShowingSolution(false);
+    setSolutionViewIndex(0);
+    setSolutionGameState(null);
+    setMoveSquares({});
+    setSelectedSquare(null);
+    setLegalMoves([]);
+  },
+  [convertMovesToSAN, createPuzzlePrompt]
+);
+
   const fetchPuzzle = useCallback(
   async (themes: string[] = [], ratingFrom?: number, ratingTo?: number) => {
-    setLoading(true);
+    const key = puzzleFilterKey(themes, ratingFrom, ratingTo);
+    const refill = () => refillPuzzleQueue(key, () => loadPuzzle(themes, ratingFrom, ratingTo));
     setError(null);
+    // A prefetched puzzle renders at once; the queue refills behind it.
+    const queued = takeQueuedPuzzle<PuzzleData>(key);
+    if (queued) {
+      await applyPuzzle(queued, key);
+      void refill();
+      return;
+    }
+    setLoading(true);
     try {
-      // Use your Next.js API endpoint instead
-      let url = "/api/puzzle";
-      const params = new URLSearchParams();
-      
-      // Add themes parameter if provided
-      if (themes.length > 0) {
-        params.append("themes", themes.join(","));
-      }
-      
-      // Add rating parameters if provided
-      if (ratingFrom !== undefined && ratingTo !== undefined) {
-        params.append("ratingFrom", ratingFrom.toString());
-        params.append("ratingTo", ratingTo.toString());
-      }
-      
-      // Append parameters to URL if any exist
-      if (params.toString()) {
-        url += `?${params.toString()}`;
-      }
-      
-      const result = await apiFetch<any>(url);
-      
-      if (!result.success) {
-        throw new Error(result.error || "Failed to fetch puzzle");
-      }
-
-      const data: PuzzleData = result.data;
-
-      if (!data || !data.FEN) {
-        throw new Error("Invalid puzzle data received");
-      }
-
-      setPuzzleData(data);
-
-      // Set up game
-      const newGame = new ChessRef.current!(data.FEN);
-      setGame(newGame);
-      setFen(data.FEN);
-      
-      // Parse solution moves
-      const moves = data.moves.split(" ");
-      setSolutionMoves(moves);
-      setCurrentSolutionIndex(0);
-      
-      // Convert moves to SAN format for puzzle query
-      const sanMoves = convertMovesToSAN(moves, data.FEN);
-      
-      // Create puzzle query object
-      const newPuzzleQuery: PuzzleQuery = {
-        themes: data.themes,
-        solution: sanMoves,
-      };
-      setPuzzleQuery(newPuzzleQuery);
-      
-      // Create puzzle query string for ChatTab
-      const queryString = createPuzzlePrompt(newPuzzleQuery);
-      setPuzzleQueryString(queryString);
-      
-      // Reset puzzle state
-      setPuzzleComplete(false);
-      setPuzzleFailed(false);
-      setHintUsed(false);
-      setShowHint(false);
-      setShowingSolution(false);
-      setSolutionViewIndex(0);
-      setSolutionGameState(null);
-      setMoveSquares({});
-      setSelectedSquare(null);
-      setLegalMoves([]);
-      
+      await applyPuzzle(await loadPuzzle(themes, ratingFrom, ratingTo), key);
+      void refill();
     } catch (err) {
       console.error("Error fetching puzzle:", err);
       if (err instanceof ApiError) {
@@ -273,10 +307,18 @@ export default function PuzzlePage() {
       setLoading(false);
     }
   },
-  [convertMovesToSAN, createPuzzlePrompt, showToast]
+  [applyPuzzle, loadPuzzle, showToast]
 );
   // Initialize with first puzzle
   useEffect(() => {
+    // Revisit: the puzzle left unsolved is back at once (no fetch, no spinner).
+    const key = puzzleFilterKey([], puzzleLevel, puzzleLevel + 500);
+    const unsolved = getCurrentPuzzle<PuzzleData>(key);
+    if (unsolved) {
+      void applyPuzzle(unsolved, key);
+      void refillPuzzleQueue(key, () => loadPuzzle([], puzzleLevel, puzzleLevel + 500));
+      return;
+    }
     fetchPuzzle([], puzzleLevel, puzzleLevel + 500); // Use puzzleLevel as base with 500 point range
   }, []);
 
@@ -444,6 +486,7 @@ export default function PuzzlePage() {
             // Puzzle complete!
             setTimeout(() => playSound('success'), 300);
             setPuzzleComplete(true);
+            clearCurrentPuzzle();
           } else {
             // Make opponent's move
             setTimeout(() => {
