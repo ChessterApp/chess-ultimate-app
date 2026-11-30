@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import IdlePrefetch from '@/components/IdlePrefetch';
+import { LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_PHONE, SUPPORT_PHONE_HREF } from '@/lib/legal';
 
 // TODO legal: review under KZ Law 94-V on personal data before scaling
 
-const LAST_UPDATED = '2026-10-12';
-const SUPPORT_EMAIL = 'support@chesster.io';
+const LAST_UPDATED = '2026-11-30';
 
-const COLLECT_ITEMS = ['account', 'progress', 'coach', 'payment'] as const;
-const PROCESSOR_ITEMS = ['clerk', 'supabase', 'whop', 'posthog', 'vercel', 'ai'] as const;
+const COLLECT_ITEMS = ['account', 'phone', 'progress', 'coach', 'payment'] as const;
+const PROCESSOR_ITEMS = ['clerk', 'supabase', 'whop', 'posthog', 'vercel', 'ai', 'messaging'] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('privacy');
@@ -27,7 +27,7 @@ export default async function PrivacyPage() {
       <p className="mt-6">{t('intro')}</p>
 
       <Section title={t('whoWeAre.title')}>
-        <p>{t('whoWeAre.body')}</p>
+        <p>{t('whoWeAre.body', { legalName: LEGAL_NAME })}</p>
       </Section>
 
       <Section title={t('collect.title')}>
@@ -56,6 +56,10 @@ export default async function PrivacyPage() {
         </ul>
       </Section>
 
+      <Section title={t('messages.title')} id="messages">
+        <p>{t('messages.body')}</p>
+      </Section>
+
       <Section title={t('retention.title')}>
         <p>
           {t.rich('retention.body', {
@@ -75,14 +79,21 @@ export default async function PrivacyPage() {
             {SUPPORT_EMAIL}
           </a>
         </p>
+        <p className="mt-1">
+          {t('contact.phone')}{' '}
+          <a href={SUPPORT_PHONE_HREF} className="font-semibold text-purple-600 underline">
+            {SUPPORT_PHONE}
+          </a>
+        </p>
+        <p className="mt-1">{LEGAL_NAME}</p>
       </Section>
     </main>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8">
+    <section id={id} className="mt-8">
       <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
       <div className="mt-2 leading-relaxed">{children}</div>
     </section>

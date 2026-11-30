@@ -21,13 +21,14 @@ describe('/privacy', () => {
     render(await PrivacyPage());
 
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeTruthy();
-    expect(screen.getByText('Last updated: 2026-10-12')).toBeTruthy();
+    expect(screen.getByText('Last updated: 2026-11-30')).toBeTruthy();
     for (const heading of [
       'Who we are',
       'What we collect',
       'Children',
       'Analytics',
       'Who processes your data',
+      'Messages we send',
       'Retention and deletion',
       'Contact',
     ]) {
@@ -38,6 +39,10 @@ describe('/privacy', () => {
       'mailto:support@chesster.io',
     );
     expect(screen.getByText(/never see or store card numbers/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: '+7 747 588 3457' }).getAttribute('href')).toBe('tel:+77475883457');
+    expect(screen.getByText(/operated by Chess Empire Online TOO/)).toBeTruthy();
+    expect(screen.getByText(/Meta \(WhatsApp\) and Telegram/)).toBeTruthy();
+    expect(screen.getByText(/opt out of non-essential messages/)).toBeTruthy();
     expect(screen.queryByText(/TODO legal/)).toBeNull();
   });
 

@@ -1,5 +1,6 @@
 /**
- * Locale-parity guard for the T0b namespaces (`privacy`, `upgradeSuccess`):
+ * Locale-parity guard for the legal namespaces (`privacy`, `upgradeSuccess`,
+ * `terms`, `contactPage`):
  * every locale must carry the identical, non-empty key set.
  */
 import { describe, it, expect } from 'vitest';
@@ -17,7 +18,7 @@ function leaves(obj: Record<string, unknown>, prefix = ''): [string, unknown][] 
   });
 }
 
-describe.each(['privacy', 'upgradeSuccess'] as const)('%s message parity', (ns) => {
+describe.each(['privacy', 'upgradeSuccess', 'terms', 'contactPage'] as const)('%s message parity', (ns) => {
   const enKeys = leaves(en[ns]).map(([k]) => k).sort();
 
   it('en has a non-empty namespace', () => {

@@ -103,16 +103,13 @@
       "analysis": "Analysis",
       "gameReview": "Game Review",
       "company": "Company",
-      "about": "About",
-      "careers": "Careers",
-      "blog": "Blog",
-      "press": "Press",
       "connect": "Connect",
-      "copyright": "© 2026 {appName}. All rights reserved.",
+      "copyright": "© 2026 {appName} — a product of {legalName}. All rights reserved.",
       "privacy": "Privacy",
       "terms": "Terms",
-      "cookies": "Cookies",
-      "googlePlay": "Get it on Google Play"
+      "googlePlay": "Get it on Google Play",
+      "contact": "Contact",
+      "deleteAccount": "Delete account"
     }
   },
   "auth": {
@@ -3469,7 +3466,7 @@
     "intro": "This policy explains what data Chesster collects, why, who processes it, and how you can delete it.",
     "whoWeAre": {
       "title": "Who we are",
-      "body": "Chesster is a chess learning app available at chesster.io. In this policy, “we” means the Chesster team."
+      "body": "Chesster is a chess learning app available at chesster.io, operated by {legalName}. In this policy, “we” means {legalName}."
     },
     "collect": {
       "title": "What we collect",
@@ -3477,7 +3474,8 @@
       "account": "Your account email and sign-in details, handled by Clerk.",
       "progress": "Learning progress: games, lessons, puzzles, ratings and achievements.",
       "coach": "Use of the AI coach: chat messages and voice session usage.",
-      "payment": "Subscription and payment status from Whop. We never see or store card numbers."
+      "payment": "Subscription and payment status from Whop. We never see or store card numbers.",
+      "phone": "Your phone number, if you choose to sign in with it, and the one-time codes we send to confirm it."
     },
     "children": {
       "title": "Children",
@@ -3495,7 +3493,12 @@
       "whop": "Whop — payments and subscriptions.",
       "posthog": "PostHog — product analytics.",
       "vercel": "Vercel — website hosting.",
-      "ai": "AI providers — generating the coach’s replies and voice."
+      "ai": "AI providers — generating the coach’s replies and voice.",
+      "messaging": "Meta (WhatsApp) and Telegram — delivering sign-in codes to your phone."
+    },
+    "messages": {
+      "title": "Messages we send",
+      "body": "We send a sign-in code by WhatsApp or Telegram only when you request one. We may also send service messages about your account and, only if you agree, news and offers by email, WhatsApp or Telegram. You can opt out of non-essential messages at any time: reply STOP in WhatsApp or Telegram, use the unsubscribe link in an email, or contact us. Opting out does not stop codes you request yourself."
     },
     "retention": {
       "title": "Retention and deletion",
@@ -3503,12 +3506,77 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "Questions about privacy? Email us at"
+      "body": "Questions about privacy? Email us at",
+      "phone": "Phone:"
     }
   },
   "engine": {
     "settings": "Engine settings",
     "depth": "Depth",
     "lines": "Lines"
+  },
+  "terms": {
+    "metaTitle": "Terms of Service — Chesster",
+    "metaDescription": "The rules for using Chesster, the chess learning app at chesster.io.",
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: {date}",
+    "intro": "These terms apply when you use Chesster at chesster.io or in our apps. By creating an account or using Chesster you agree to them.",
+    "sections": {
+      "provider": {
+        "title": "Who provides Chesster",
+        "body": "Chesster is provided by {legalName}, a company registered in the Republic of Kazakhstan."
+      },
+      "account": {
+        "title": "Your account",
+        "body": "Keep your sign-in details safe and tell us if you think someone else is using your account. Children may use Chesster through an account managed by an adult. You are responsible for activity on your account."
+      },
+      "subscriptions": {
+        "title": "Subscriptions and payments",
+        "body": "Some features need a paid subscription. Payments are processed by Whop. A subscription renews until you cancel it; cancelling stops future charges, and paid features stay on until the end of the period you paid for."
+      },
+      "use": {
+        "title": "Acceptable use",
+        "body": "Do not cheat in rated games or tournaments, harass other players, try to break or overload the service, or copy our content in bulk. We may suspend accounts that break these rules."
+      },
+      "messages": {
+        "title": "Messages and codes",
+        "body": "If you sign in with a phone number, we send one-time codes by WhatsApp or Telegram. Other messages are covered by our Privacy Policy, and you can opt out of non-essential messages at any time by replying STOP or contacting us."
+      },
+      "content": {
+        "title": "Our content",
+        "body": "Courses, puzzles, lessons, the AI coach and the Chesster brand belong to {legalName} or its licensors. You may use them for your own learning, not for resale."
+      },
+      "coach": {
+        "title": "AI coach",
+        "body": "The AI coach generates answers automatically and can make mistakes. Use it as a learning aid, not as a guaranteed source of truth."
+      },
+      "liability": {
+        "title": "Availability and liability",
+        "body": "We work to keep Chesster available and correct, but provide it “as is”. To the extent the law allows, we are not liable for indirect losses or for interruptions outside our reasonable control."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "We may update these terms. If a change is significant, we will tell you in the app or by email before it takes effect."
+      },
+      "law": {
+        "title": "Governing law",
+        "body": "These terms are governed by the laws of the Republic of Kazakhstan."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "Questions about these terms? Contact {legalName}:",
+      "privacyLink": "Privacy Policy"
+    }
+  },
+  "contactPage": {
+    "metaTitle": "Contact — Chesster",
+    "metaDescription": "How to reach the Chesster team.",
+    "title": "Contact us",
+    "intro": "Chesster is a product of {legalName}. We reply to messages within one business day.",
+    "company": "Company",
+    "phone": "Phone",
+    "email": "Email",
+    "legal": "See also our <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>."
   }
 }

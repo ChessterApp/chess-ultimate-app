@@ -18,6 +18,7 @@ import { HeroAnimatedBackground } from '@/components/landing/HeroAnimatedBackgro
 import { SocialButtons } from '@/components/landing/SocialButtons'
 import { PrefetchLinks } from '@/components/landing/PrefetchLinks'
 import { AccountDeletedBanner } from '@/components/landing/AccountDeletedBanner'
+import { LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_PHONE, SUPPORT_PHONE_HREF } from '@/lib/legal'
 
 // Apex ISR — tenant rendering forces dynamic via headers() below.
 export const revalidate = 3600
@@ -446,10 +447,10 @@ function ApexHomePage() {
             <div className="hidden md:block">
               <h4 className="text-white font-bold mb-4">{t('landing.footer.company')}</h4>
               <ul className="space-y-2 text-sm">
-                <li><FooterButton>{t('landing.footer.about')}</FooterButton></li>
-                <li><FooterButton>{t('landing.footer.careers')}</FooterButton></li>
-                <li><FooterButton>{t('landing.footer.blog')}</FooterButton></li>
-                <li><FooterButton>{t('landing.footer.press')}</FooterButton></li>
+                <li><FooterButton href="/contact">{t('landing.footer.contact')}</FooterButton></li>
+                <li><FooterButton href="/privacy">{t('landing.footer.privacy')}</FooterButton></li>
+                <li><FooterButton href="/terms">{t('landing.footer.terms')}</FooterButton></li>
+                <li><FooterButton href="/delete-account">{t('landing.footer.deleteAccount')}</FooterButton></li>
               </ul>
             </div>
 
@@ -461,11 +462,18 @@ function ApexHomePage() {
           </div>
 
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm">{t('landing.footer.copyright')}</p>
-            <div className="flex gap-6 text-sm">
-              <FooterButton>{t('landing.footer.privacy')}</FooterButton>
-              <FooterButton>{t('landing.footer.terms')}</FooterButton>
-              <FooterButton>{t('landing.footer.cookies')}</FooterButton>
+            <div className="text-sm space-y-1 text-center md:text-left">
+              <p>{t('landing.footer.copyright', { legalName: LEGAL_NAME })}</p>
+              <p>
+                <a href={SUPPORT_PHONE_HREF} className="hover:text-white transition-colors">{SUPPORT_PHONE}</a>
+                {' · '}
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white transition-colors">{SUPPORT_EMAIL}</a>
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <FooterButton href="/privacy">{t('landing.footer.privacy')}</FooterButton>
+              <FooterButton href="/terms">{t('landing.footer.terms')}</FooterButton>
+              <FooterButton href="/contact">{t('landing.footer.contact')}</FooterButton>
             </div>
           </div>
         </div>
