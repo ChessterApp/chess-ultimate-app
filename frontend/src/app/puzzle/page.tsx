@@ -295,11 +295,11 @@ export default function PuzzlePage() {
       if (err instanceof ApiError) {
         if (err.status === 429) {
           setRateLimited(true);
-          showToast('Too many requests — please slow down', 'error');
+          showToast(t('toasts.tooManyRequests'), 'error');
         } else if (err.status === 408) {
-          showToast('Request timed out — try again', 'error');
+          showToast(t('toasts.timedOut'), 'error');
         } else if (err.status === 0) {
-          showToast('Network error — check your connection', 'error');
+          showToast(t('toasts.network'), 'error');
         }
       }
       setError("Failed to load puzzle. Please try again.");
@@ -307,7 +307,7 @@ export default function PuzzlePage() {
       setLoading(false);
     }
   },
-  [applyPuzzle, loadPuzzle, showToast]
+  [applyPuzzle, loadPuzzle, showToast, t]
 );
   // Initialize with first puzzle
   useEffect(() => {
@@ -1019,7 +1019,7 @@ export default function PuzzlePage() {
                     >
                     <Chip
                       icon={<Star />}
-                      label={`${t('rating')}: ${puzzleData?.rating || "N/A"}`}
+                      label={`${t('rating')}: ${puzzleData?.rating || t('ratingNA')}`}
                       color="primary"
                       variant="outlined"
                       sx={{

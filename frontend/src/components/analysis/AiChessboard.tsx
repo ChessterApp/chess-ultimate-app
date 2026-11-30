@@ -142,6 +142,7 @@ export default function AiChessboardPanel({
 }: AiChessboardPanelProps) {
   const tEditor = useTranslations("editor");
   const tBoard = useTranslations("board");
+  const tNav = useTranslations("debut.explorer.board");
   const { play: playSound } = useSoundEffects();
   const haptic = useHaptic();
   // Fix hydration mismatch by ensuring client-only rendering
@@ -805,10 +806,10 @@ export default function AiChessboardPanel({
 
   // Get mode display info
   const getModeInfo = () => {
-    if (puzzleMode) return { label: "Puzzle Mode", color: "#ff9800" };
-    if (playMode) return { label: "Play Mode", color: "#4caf50" };
+    if (puzzleMode) return { label: tBoard("puzzleMode"), color: "#ff9800" };
+    if (playMode) return { label: tBoard("playMode"), color: "#4caf50" };
     if (gameReviewMode)
-      return { label: "Game Analysis Mode", color: "#eaeb96ff" };
+      return { label: tBoard("gameAnalysisMode"), color: "#eaeb96ff" };
     return { label: tEditor("analysisMode"), color: "#bc58ceff" };
   };
 
@@ -972,7 +973,7 @@ export default function AiChessboardPanel({
           <Stack direction="row" alignItems="center" spacing={2}>
             {(puzzleMode || playMode) && (
               <Typography variant="caption" sx={{ color: "grey.400" }}>
-                {(getBoardOrientation() ?? 'white').charAt(0).toUpperCase() + (getBoardOrientation() ?? 'white').slice(1)} to Play
+                {getBoardOrientation() === 'black' ? tBoard('blackToPlay') : tBoard('whiteToPlay')}
               </Typography>
             )}
           </Stack>
@@ -1045,12 +1046,12 @@ export default function AiChessboardPanel({
                 {/* ChessBase proportions: reset/start/end/flip = flex 1, prev/next = flex 1.42 */}
                 {/* Icon heights match CB originals: reset=60%, start/end=38%, prev/next=40%, flip=60% of button height */}
                 {[
-                  { icon: <CBResetIcon sx={{ width: 22, height: 22 }} />, onClick: resetBoard, disabled: false, title: "Reset board", flex: 1 },
-                  { icon: <CBGoToStartIcon sx={{ width: 18, height: 14 }} />, onClick: goToStart, disabled: isPreviousDisabled, title: "Go to start", flex: 1 },
-                  { icon: <CBPreviousMoveIcon sx={{ width: 14, height: 15 }} />, onClick: goToPreviousMove, disabled: isPreviousDisabled, title: "Previous move", flex: 1.42 },
-                  { icon: <CBNextMoveIcon sx={{ width: 14, height: 15 }} />, onClick: goToNextMove, disabled: isNextDisabled, title: "Next move", flex: 1.42 },
-                  { icon: <CBGoToEndIcon sx={{ width: 18, height: 14 }} />, onClick: goToEnd, disabled: isNextDisabled, title: "Go to end", flex: 1 },
-                  { icon: <CBFlipBoardIcon sx={{ width: 26, height: 22 }} />, onClick: flipBoard, disabled: false, title: "Flip board", flex: 1 },
+                  { icon: <CBResetIcon sx={{ width: 22, height: 22 }} />, onClick: resetBoard, disabled: false, title: tNav("reset"), flex: 1 },
+                  { icon: <CBGoToStartIcon sx={{ width: 18, height: 14 }} />, onClick: goToStart, disabled: isPreviousDisabled, title: tNav("goToStart"), flex: 1 },
+                  { icon: <CBPreviousMoveIcon sx={{ width: 14, height: 15 }} />, onClick: goToPreviousMove, disabled: isPreviousDisabled, title: tNav("prevMove"), flex: 1.42 },
+                  { icon: <CBNextMoveIcon sx={{ width: 14, height: 15 }} />, onClick: goToNextMove, disabled: isNextDisabled, title: tNav("nextMove"), flex: 1.42 },
+                  { icon: <CBGoToEndIcon sx={{ width: 18, height: 14 }} />, onClick: goToEnd, disabled: isNextDisabled, title: tNav("goToEnd"), flex: 1 },
+                  { icon: <CBFlipBoardIcon sx={{ width: 26, height: 22 }} />, onClick: flipBoard, disabled: false, title: tNav("flip"), flex: 1 },
                 ].map((btn, i) => (
                   <Box
                     key={i}
@@ -1129,7 +1130,7 @@ export default function AiChessboardPanel({
                     variant="caption"
                     sx={{ color: "text.secondary", mb: 1.5, display: "block" }}
                   >
-                    Piece Analysis
+                    {tBoard("pieceAnalysis")}
                   </Typography>
 
                   {showHangingPieces &&
@@ -1369,7 +1370,7 @@ export default function AiChessboardPanel({
                 <Select
                   value={boardTheme}
                   onChange={(e) => setBoardTheme(e.target.value)}
-                  label="Voice"
+                  label={tBoard("themeLabel")}
                   sx={{
                     color: "white",
                     "& .MuiOutlinedInput-notchedOutline": {
@@ -1409,7 +1410,7 @@ export default function AiChessboardPanel({
                 <Select
                   value={pieceType}
                   onChange={(e) => setPieceType(e.target.value)}
-                  label="Pieces"
+                  label={tBoard("pieceStyleLabel")}
                   sx={{
                     color: "white",
                     "& .MuiOutlinedInput-notchedOutline": {
@@ -1749,7 +1750,7 @@ export default function AiChessboardPanel({
                       <Box sx={{ position: "relative", mt: 1 }}>
                         <img
                           src={photoPreview}
-                          alt="Chess board preview"
+                          alt={tBoard("boardPreviewAlt")}
                           style={{
                             width: "100%",
                             maxHeight: "200px",

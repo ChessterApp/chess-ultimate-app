@@ -15,21 +15,23 @@ interface BreadcrumbsProps {
   className?: string
 }
 
+// Route segment → `navigation` message key.
 const ROUTE_LABELS: Record<string, string> = {
-  learn: 'Courses',
-  puzzle: 'Puzzles',
-  position: 'Analysis',
-  analyze: 'Analysis',
-  game: 'Game Review',
-  dashboard: 'Dashboard',
-  profile: 'Profile',
-  settings: 'Settings',
-  database: 'Openings',
-  editor: 'Board Editor',
-  opponent: 'Opponent Prep',
+  learn: 'courses',
+  puzzle: 'puzzles',
+  position: 'analysis',
+  analyze: 'analysis',
+  game: 'gameReview',
+  dashboard: 'dashboard',
+  profile: 'profile',
+  settings: 'settings',
+  database: 'database',
+  editor: 'editor',
+  opponent: 'opponent',
 }
 
 export default function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
+  const t = useTranslations('navigation')
   const pathname = usePathname() ?? ''
 
   const breadcrumbs: BreadcrumbItem[] = items || (() => {
@@ -39,7 +41,7 @@ export default function Breadcrumbs({ items, className = '' }: BreadcrumbsProps)
     let path = ''
     for (let i = 0; i < segments.length; i++) {
       path += `/${segments[i]}`
-      const label = ROUTE_LABELS[segments[i]] || decodeURIComponent(segments[i]).replace(/-/g, ' ')
+      const label = ROUTE_LABELS[segments[i]] ? t(ROUTE_LABELS[segments[i]]) : decodeURIComponent(segments[i]).replace(/-/g, ' ')
       const isLast = i === segments.length - 1
       crumbs.push({
         label: label.charAt(0).toUpperCase() + label.slice(1),
@@ -52,7 +54,7 @@ export default function Breadcrumbs({ items, className = '' }: BreadcrumbsProps)
   if (breadcrumbs.length <= 0) return null
 
   return (
-    <nav aria-label="Breadcrumb" className={`flex items-center gap-1.5 text-xs text-gray-400 mb-3 ${className}`}>
+    <nav aria-label={t('breadcrumb')} className={`flex items-center gap-1.5 text-xs text-gray-400 mb-3 ${className}`}>
       <Link href="/dashboard" className="hover:text-gray-600 transition-colors">
         <Home className="w-3.5 h-3.5" />
       </Link>
