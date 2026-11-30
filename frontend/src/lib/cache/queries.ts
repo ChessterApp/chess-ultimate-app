@@ -150,6 +150,16 @@ export const companionQuery = <T>(): QueryDef<Linked<T> | { gone: true }> => ({
   },
 })
 
+// ------------------------------------------------------------ puzzle rush
+
+/** The player's Puzzle Rush bests; refetched once a finished run is recorded. */
+export const puzzleRushBestsQuery = <T>(load: () => Promise<T>): QueryDef<T> => ({
+  key: 'puzzlerush/bests',
+  fetcher: load,
+  persist: true,
+  staleTime: 60_000,
+})
+
 // ------------------------------------------------------------ subscription
 
 /**

@@ -7,6 +7,9 @@ import { useTranslations } from 'next-intl';
 import { useAuth } from '@clerk/nextjs';
 import { usePuzzleRush } from '@/hooks/usePuzzleRush';
 import { rushApi } from '@/lib/puzzle-rush/api';
+import { puzzleRushBestsQuery } from '@/lib/cache/queries';
+import { invalidateAfter } from '@/lib/cache/invalidation';
+import { useQueryDef } from '@/lib/cache/useCachedQuery';
 import { STARTING_FEN } from '@/lib/puzzle-rush/runReducer';
 import { hasSeenRules, loadGuestBests, loadLastMode, markRulesSeen, DEFAULT_MODE } from '@/lib/puzzle-rush/storage';
 import type { BestsResponse, RushMode } from '@/lib/puzzle-rush/types';
@@ -50,7 +53,7 @@ export default function PuzzleRush() {
   const [tab, setTab] = useState<'play' | 'leaderboard'>('play');
   const [boardScope, setBoardScope] = useState<BoardScope>('global');
   const [rulesOpen, setRulesOpen] = useState(false);
-  const [bests, setBests] = useState<BestsResponse | null>(null);
+  const [guestBests, setGuestBests] = useState<BestsResponse | null>(null);
 
   const rush = usePuzzleRush(DEFAULT_MODE);
   const { state, tiles, countdown, showResults, closeResults, isPb, isGuest, auth } = rush;
@@ -68,14 +71,19 @@ export default function PuzzleRush() {
   // Refetch bests / boards once each finished run has been recorded.
   const finishedRun = rush.recorded ? state.runId ?? '' : '';
 
+  // Signed in: last-seen bests from the client cache at once, refreshed in
+  // the background and after each recorded run. Guests: on-device bests.
+  const serverBests = useQueryDef(
+    isGuest ? null : puzzleRushBestsQuery<BestsResponse>(() => rushApi.bests(auth())),
+  );
   useEffect(() => {
-    let live = true;
-    const load = isGuest ? Promise.resolve(loadGuestBests()) : rushApi.bests(auth());
-    load
-      .then((b) => { if (live) setBests(b); })
-      .catch(() => { if (live) setBests(null); });
-    return () => { live = false; };
-  }, [isGuest, auth, finishedRun]);
+    if (finishedRun && !isGuest) void invalidateAfter('puzzleRushRunRecorded');
+  }, [finishedRun, isGuest]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- guests read localStorage after mount / each run
+    if (isGuest) setGuestBests(loadGuestBests());
+  }, [isGuest, finishedRun]);
+  const bests = isGuest ? guestBests : serverBests.data ?? null;
 
   useEffect(() => {
     if (showResults && isPb) void firePbConfetti();

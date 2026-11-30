@@ -27,6 +27,8 @@ export const MUTATION_INVALIDATIONS = {
   subscriptionChanged: ['subscription'],
   /** Tournament register / cancel. */
   tournamentRegistration: ['tournaments'],
+  /** A finished Puzzle Rush run was recorded (bests may change). */
+  puzzleRushRunRecorded: ['puzzlerush/bests'],
 } as const satisfies Record<string, readonly string[]>
 
 export type MutationName = keyof typeof MUTATION_INVALIDATIONS
