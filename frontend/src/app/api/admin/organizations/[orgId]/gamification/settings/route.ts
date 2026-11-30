@@ -5,6 +5,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
+import { invalidateGamificationOrgOnOk } from '@/lib/gamification/cache-tags';
 
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:5001';
 
@@ -44,7 +45,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ orgI
   const { orgId } = await params;
   const body = await req.json();
   try {
-    return await forward('PUT', orgId, userId, body);
+    return invalidateGamificationOrgOnOk(await forward('PUT', orgId, userId, body), orgId);
   } catch {
     return NextResponse.json({ error: 'Service unavailable' }, { status: 502 });
   }

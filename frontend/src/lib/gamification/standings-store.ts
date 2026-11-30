@@ -11,6 +11,8 @@
  * standings are a query, never a stored number (§8.3).
  */
 import 'server-only';
+import { cachedShared } from '@/lib/shared-cache';
+import { gamificationOrgTag, gamificationStandingsTag, invalidateGamificationOrg } from './cache-tags';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getStudentBranches } from '@/lib/chess-empire-client';
 import { roundHalf } from './economy';
@@ -177,6 +179,24 @@ async function getOrgTopN(
   };
 }
 
+/**
+ * Live standings move with every ledger write (school-wide aggregate, the same
+ * for every student), so they are shared for a short TTL and dropped on the
+ * ledger writes made in this app (sync, reversal, trophy grant, season close)
+ * and on admin edits.
+ */
+export const STANDINGS_TTL_S = 60;
+
+/** `buildCurrentStandings` through the shared cache — read paths only. */
+export const buildCurrentStandingsCached = cachedShared(
+  'gam-standings',
+  (orgId: string) => buildCurrentStandings(orgId),
+  {
+    ttlS: STANDINGS_TTL_S,
+    tags: (orgId) => [gamificationStandingsTag(orgId), gamificationOrgTag(orgId)],
+  },
+);
+
 /** Convenience: standings for the org's current (active/last-closed) season. */
 export async function buildCurrentStandings(
   orgId: string,
@@ -268,6 +288,8 @@ export async function closeSeason(
     .eq('organization_id', orgId)
     .eq('id', season.id);
 
+  // Season flipped to closed + trophies granted: structure and standings changed.
+  invalidateGamificationOrg(orgId);
   return {
     status: 'ok',
     winner_legion_id: plan.winner_legion_id,

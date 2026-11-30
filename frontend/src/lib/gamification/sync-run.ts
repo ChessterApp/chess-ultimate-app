@@ -18,6 +18,7 @@ import {
   getTournamentResultsSince,
 } from '@/lib/chess-empire-client';
 import { getOrgConfig, getRanks, recomputePlayers } from '@/lib/gamification/store';
+import { invalidateGamificationStandings } from '@/lib/gamification/cache-tags';
 import {
   type AwardedResult,
   type CoinLedgerInsert,
@@ -204,5 +205,7 @@ export async function syncOrg(orgId: string): Promise<OrgSyncSummary> {
       .eq('organization_id', orgId);
   }
 
+  // Ledger rows may have changed: drop the shared standings for this org.
+  invalidateGamificationStandings(orgId);
   return summary;
 }

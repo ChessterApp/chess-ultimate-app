@@ -14,7 +14,7 @@ import { buildShopView } from '@/lib/gamification/items';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const r = await resolveStudent();
+  const r = await resolveStudent({ cached: true });
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
 
   const [items, inventory, balance] = await Promise.all([

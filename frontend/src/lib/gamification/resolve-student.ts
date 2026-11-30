@@ -8,19 +8,29 @@ import 'server-only';
 import { auth } from '@clerk/nextjs/server';
 import { loadOrgFromHeaders } from '@/lib/org-from-headers';
 import { getMembershipState } from '@/lib/chess-empire-member';
+import { getMembershipStateCached } from '@/lib/access-membership';
 
 export type ResolvedStudent =
   | { ok: true; orgId: string; studentId: string; ownerUserId: string }
   | { ok: false; status: 401 | 400 | 403; error: string };
 
-export async function resolveStudent(): Promise<ResolvedStudent> {
+/**
+ * `cached: true` reads the membership through the per-user access cache (≤60 s)
+ * — for GET routes only. Mutations (spend, loadout, companion writes) keep the
+ * default fresh read so a just-frozen link is refused at once.
+ */
+export async function resolveStudent(
+  opts: { cached?: boolean } = {},
+): Promise<ResolvedStudent> {
   const { userId } = await auth();
   if (!userId) return { ok: false, status: 401, error: 'Unauthorized' };
 
   const org = await loadOrgFromHeaders();
   if (!org) return { ok: false, status: 400, error: 'Organization not resolved' };
 
-  const membership = await getMembershipState({ orgId: org.id, clerkUserId: userId });
+  const membership = opts.cached
+    ? await getMembershipStateCached(org.id, userId)
+    : await getMembershipState({ orgId: org.id, clerkUserId: userId });
   if (membership.state !== 'verified' || !membership.studentId) {
     return { ok: false, status: 403, error: 'not_linked' };
   }

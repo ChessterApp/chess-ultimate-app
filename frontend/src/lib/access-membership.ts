@@ -10,8 +10,10 @@
 import 'server-only';
 import { auth } from '@clerk/nextjs/server';
 import {
+  getMembershipState,
   getMembershipStateForUser,
   type MembershipState,
+  type MembershipStateResult,
 } from '@/lib/chess-empire-member';
 import { getAccessPolicy, type AccessPolicy } from '@/lib/access-policy';
 import { getPersonalSubscription } from '@/lib/personal-subscription';
@@ -49,6 +51,21 @@ const loadCachedMembershipContext = cachedPerUser(
   'membership-context',
   loadMembershipContext,
 );
+
+/**
+ * Org-scoped membership row state through the per-user access cache (≤60 s,
+ * dropped by the same invalidation points as the layout guards). For READ
+ * paths only (dashboard routing, gamification GETs); mutations keep the fresh
+ * `getMembershipState`. A failed lookup throws and is never cached.
+ */
+export function getMembershipStateCached(
+  orgId: string,
+  userId: string,
+): Promise<MembershipStateResult> {
+  return cachedPerUser(`membership-state:${orgId}`, (uid) =>
+    getMembershipState({ orgId, clerkUserId: uid }),
+  )(userId);
+}
 
 export interface ResolveOptions {
   /**

@@ -9,16 +9,16 @@
 import 'server-only';
 import { NextResponse } from 'next/server';
 import { resolveStudent } from '@/lib/gamification/resolve-student';
-import { buildCurrentStandings } from '@/lib/gamification/standings-store';
+import { buildCurrentStandingsCached } from '@/lib/gamification/standings-store';
 import { studentProximity } from '@/lib/gamification/standings';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const r = await resolveStudent();
+  const r = await resolveStudent({ cached: true });
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
 
-  const bundle = await buildCurrentStandings(r.orgId);
+  const bundle = await buildCurrentStandingsCached(r.orgId);
   if (!bundle) {
     return NextResponse.json({ season: null, legions: [], my: null });
   }

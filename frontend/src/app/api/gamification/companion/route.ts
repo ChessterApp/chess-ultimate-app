@@ -21,7 +21,7 @@ export async function GET() {
     return NextResponse.json({ error: 'not_found' }, { status: 404 });
   }
 
-  const r = await resolveStudent();
+  const r = await resolveStudent({ cached: true });
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
 
   if (!(await isCompanionEnabledForOrg(r.orgId))) {

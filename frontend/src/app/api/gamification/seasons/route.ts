@@ -9,15 +9,15 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { resolveStudent } from '@/lib/gamification/resolve-student';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { getLegions, getSeasons } from '@/lib/gamification/store';
+import { getLegionsCached, getSeasonsCached } from '@/lib/gamification/store';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const r = await resolveStudent();
+  const r = await resolveStudent({ cached: true });
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
 
-  const [seasons, legions] = await Promise.all([getSeasons(r.orgId), getLegions(r.orgId)]);
+  const [seasons, legions] = await Promise.all([getSeasonsCached(r.orgId), getLegionsCached(r.orgId)]);
   const legionById = new Map(legions.map((l) => [l.id, l]));
 
   const closedIds = seasons.filter((s) => s.status === 'closed').map((s) => s.id);

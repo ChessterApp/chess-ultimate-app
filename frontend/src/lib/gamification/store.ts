@@ -23,6 +23,8 @@ import {
   buildProfile,
 } from './profile';
 import { getStudentBranches } from '@/lib/chess-empire-client';
+import { cachedShared } from '@/lib/shared-cache';
+import { CE_STUDENT_BRANCH_TAG, gamificationOrgTag } from './cache-tags';
 import { type ItemRow } from './items';
 
 const ITEM_COLS =
@@ -55,6 +57,44 @@ export async function getRanks(orgId: string): Promise<RankRow[]> {
   return (data ?? []).map((r) => ({ ...r, min_xp: num(r.min_xp) })) as RankRow[];
 }
 
+/** Org structure (ranks/config/legions/seasons) changes only on admin edits. */
+export const GAMIFICATION_ORG_TTL_S = 300;
+const orgTags = (orgId: string) => [gamificationOrgTag(orgId)];
+
+/** `getRanks` through the shared cache (read paths only; writers read fresh). */
+export const getRanksCached = cachedShared('gam-ranks', getRanks, {
+  ttlS: GAMIFICATION_ORG_TTL_S,
+  tags: orgTags,
+});
+
+/** `getOrgConfig` through the shared cache (read paths only). */
+export const getOrgConfigCached = cachedShared('gam-config', getOrgConfig, {
+  ttlS: GAMIFICATION_ORG_TTL_S,
+  tags: orgTags,
+});
+
+/** A student's CE branch id (a CE round trip); students rarely change branch. */
+const getStudentBranchCached = cachedShared(
+  'ce-student-branch',
+  async (studentId: string) => (await getStudentBranches([studentId])).get(studentId) ?? null,
+  { ttlS: GAMIFICATION_ORG_TTL_S, tags: () => [CE_STUDENT_BRANCH_TAG] },
+);
+
+const getLegionByBranchCached = cachedShared(
+  'gam-legion-by-branch',
+  async (orgId: string, branchId: string) => {
+    const { data, error } = await supabaseAdmin
+      .from('legions')
+      .select('id,name,totem,crest_url,color_primary,color_secondary')
+      .eq('organization_id', orgId)
+      .eq('ce_branch_id', branchId)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    return (data as ProfileLegion | null) ?? null;
+  },
+  { ttlS: GAMIFICATION_ORG_TTL_S, tags: (orgId) => orgTags(orgId) },
+);
+
 /**
  * Load the full client-facing gamification profile for a linked student.
  * Shared by the profile API route and the Empire homepage render pipeline.
@@ -76,8 +116,8 @@ export async function loadGamificationProfile(
       .eq('organization_id', orgId)
       .eq('student_id', studentId)
       .maybeSingle(),
-    getRanks(orgId),
-    getOrgConfig(orgId),
+    getRanksCached(orgId),
+    getOrgConfigCached(orgId),
     getTrophies(orgId, studentId),
     getStudentLegion(orgId, studentId),
   ]);
@@ -136,16 +176,9 @@ export async function getStudentLegion(
   studentId: string,
 ): Promise<ProfileLegion | null> {
   try {
-    const branches = await getStudentBranches([studentId]);
-    const branchId = branches.get(studentId) ?? null;
+    const branchId = await getStudentBranchCached(studentId);
     if (!branchId) return null;
-    const { data } = await supabaseAdmin
-      .from('legions')
-      .select('id,name,totem,crest_url,color_primary,color_secondary')
-      .eq('organization_id', orgId)
-      .eq('ce_branch_id', branchId)
-      .maybeSingle();
-    return (data as ProfileLegion | null) ?? null;
+    return await getLegionByBranchCached(orgId, branchId);
   } catch {
     return null;
   }
@@ -374,6 +407,16 @@ export async function getSeasons(orgId: string): Promise<SeasonRow[]> {
     .order('starts_at', { ascending: false });
   return (data ?? []) as unknown as SeasonRow[];
 }
+
+export const getLegionsCached = cachedShared('gam-legions', getLegions, {
+  ttlS: GAMIFICATION_ORG_TTL_S,
+  tags: orgTags,
+});
+
+export const getSeasonsCached = cachedShared('gam-seasons', getSeasons, {
+  ttlS: GAMIFICATION_ORG_TTL_S,
+  tags: orgTags,
+});
 
 /**
  * The season the cup surfaces should show: the single active season if one

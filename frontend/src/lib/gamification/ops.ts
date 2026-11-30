@@ -15,6 +15,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { roundHalf } from './economy';
 import { type LedgerEntry, type LedgerKind, buildReversalRows, mergeLedgerEntries } from './ops-core';
 import { getRanks, recomputePlayers } from './store';
+import { invalidateGamificationStandings } from './cache-tags';
 
 export { type LedgerEntry, type LedgerKind, buildReversalRows, mergeLedgerEntries } from './ops-core';
 
@@ -178,6 +179,7 @@ export async function reverseLedgerEntry(
   const ranks = await getRanks(orgId);
   await recomputePlayers(orgId, [entry.student_id], ranks);
 
+  invalidateGamificationStandings(orgId);
   return { status: 'ok', student_id: entry.student_id, amount: roundHalf(-entry.amount), ledger };
 }
 
@@ -222,5 +224,6 @@ export async function grantTrophy(
     )
     .select('id');
 
+  invalidateGamificationStandings(orgId);
   return { status: 'ok', granted: data?.length ?? 0 };
 }

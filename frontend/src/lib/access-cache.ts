@@ -43,18 +43,30 @@ export function cachedPerUser<T>(
   load: (userId: string) => Promise<T>,
 ): (userId: string) => Promise<T> {
   return async (userId: string) => {
+    let loaderFailed = false;
     const read = unstable_cache(
-      async (): Promise<Stamped<T>> => ({
-        value: await load(userId),
-        loadedAt: Date.now(),
-      }),
+      async (): Promise<Stamped<T>> => {
+        try {
+          return { value: await load(userId), loadedAt: Date.now() };
+        } catch (err) {
+          loaderFailed = true;
+          throw err;
+        }
+      },
       ['access-cache', name, userId],
       {
         revalidate: ACCESS_CACHE_TTL_S,
         tags: [ACCESS_CACHE_TAG, accessUserTag(userId)],
       },
     );
-    const hit = await read();
+    let hit: Stamped<T>;
+    try {
+      hit = await read();
+    } catch (err) {
+      if (loaderFailed) throw err;
+      // No data cache in this context (scripts, unit tests): read through.
+      return load(userId);
+    }
     if (Date.now() - hit.loadedAt <= ACCESS_CACHE_TTL_S * 1000) return hit.value;
     return load(userId);
   };

@@ -13,7 +13,7 @@ import { getStudentAchievements } from '@/lib/chess-empire-client';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const r = await resolveStudent();
+  const r = await resolveStudent({ cached: true });
   if (!r.ok) {
     // Unlinked/unauthenticated → empty strip rather than an error surface.
     return NextResponse.json({ achievements: [] });

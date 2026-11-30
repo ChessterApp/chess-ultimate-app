@@ -12,7 +12,7 @@ import { getInventory, getItems } from '@/lib/gamification/store';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const r = await resolveStudent();
+  const r = await resolveStudent({ cached: true });
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
 
   const [items, inventory] = await Promise.all([

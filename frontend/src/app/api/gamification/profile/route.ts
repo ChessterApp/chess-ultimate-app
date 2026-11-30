@@ -10,7 +10,7 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { loadOrgFromHeaders } from '@/lib/org-from-headers';
-import { getMembershipState } from '@/lib/chess-empire-member';
+import { getMembershipStateCached } from '@/lib/access-membership';
 import { loadGamificationProfile } from '@/lib/gamification/store';
 import { UNLINKED_PROFILE } from '@/lib/gamification/profile';
 
@@ -30,7 +30,7 @@ export async function GET() {
     return NextResponse.json(UNLINKED_PROFILE);
   }
 
-  const membership = await getMembershipState({ orgId: org.id, clerkUserId: userId });
+  const membership = await getMembershipStateCached(org.id, userId);
   if (membership.state !== 'verified' || !membership.studentId) {
     // D-8: unlinked students are hidden everywhere.
     return NextResponse.json(UNLINKED_PROFILE);
