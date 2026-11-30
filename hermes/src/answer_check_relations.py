@@ -213,7 +213,17 @@ def _issues(text: str, ctx: Any, stats: dict) -> list[str]:
     except Exception:  # noqa: BLE001
         pass
     judged: list = []
+    # «…на поле, с которого конь бьёт и короля, и слона», "find the square where the knight checks the king and eyes
+    # that bishop" (30.11): what the sentence says from those words on is about the board after a move to a square
+    # it does not name — no board of the turn is that one. The claims that reach past those words are not judged
+    # here (src/answer_check judges the attack by whether such a move exists).
+    from src.claim_scope import UNNAMED_SQUARE
+
+    frame = UNNAMED_SQUARE.search(text or "")
     for claim in claims:
+        if frame is not None and (claim.span or (0, 0))[1] > frame.start():
+            judged.append((claim, "unjudged"))
+            continue
         try:
             verdict = judge_claim(claim, ctx, state)
         except Exception:  # noqa: BLE001 — one broken claim never hides the others, never blocks the sentence

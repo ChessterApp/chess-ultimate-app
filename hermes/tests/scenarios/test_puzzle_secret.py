@@ -82,3 +82,46 @@ def test_the_solution_asked_for_is_given(screen):
     s.said = f"Решение: {' '.join(line)}."
     shown = s.ask(GIVE_UP)
     assert line[0].rstrip("+#") in shown.text
+
+
+# ── 30.11: the square alone tells the move; the comma a cut arrow leaves ─────────────────────────────────────────
+# Production 30.11 (Hermes 30.11, the owner's sign-in): «Give me a hint, which move is it?» — the notation was kept
+# back, and the answers said «from e7 the knight hits…», «the knight, and the square is e7».
+
+@pytest.mark.unit
+@pytest.mark.parametrize("words", [
+    "Вся суть — поле {sq}.",
+    "С {sq} ладья даёт шах, и король заперт.",
+    "Ладья, а поле — {sq}.",
+])
+def test_the_square_alone_is_the_same_move(screen, words):
+    s = screen()
+    s.ask(WARMUP)
+    square = s.puzzle["solution"][0].rstrip("+#")[-2:]
+    s.said = f"{BEFORE} {words.format(sq=square)} {AFTER}"
+    hint = s.ask(HINT)
+    assert square not in hint.text
+    assert BEFORE in hint.text and AFTER in hint.text
+
+
+@pytest.mark.unit
+def test_the_square_the_student_asks_about_is_talked_about(screen):
+    s = screen()
+    s.ask(WARMUP)
+    square = s.puzzle["solution"][0].rstrip("+#")[-2:]
+    s.said = f"Да, с {square} ладья даёт шах — подумай, чем ответят чёрные."
+    asked = s.ask(f"а если на {square}?")
+    assert square in asked.text
+
+
+@pytest.mark.unit
+def test_an_arrow_of_the_solution_cut_from_a_sentence_leaves_no_comma(screen):
+    import chess
+
+    s = screen()
+    s.ask(WARMUP)
+    move = chess.Board(s.puzzle["fen"]).parse_san(s.puzzle["solution"][0])
+    s.said = f"{BEFORE} Найди шах, который решает всё сразу, [[arrows: {move.uci()}]]. {AFTER}"
+    hint = s.ask(HINT)
+    assert "решает всё сразу." in hint.text and ",." not in hint.text
+    assert not [a for a in hint.get("board_actions") or [] if a.get("type") == "draw_arrows"]

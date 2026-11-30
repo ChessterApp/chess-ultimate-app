@@ -838,6 +838,69 @@ _TO_SQUARE = re.compile(
 _WORD = re.compile(r"[а-яёa-z]+", re.IGNORECASE)
 
 
+# A capture told in words: «бей на g6», «возьми пешку g6», "take on g6", "captures the pawn on g6" — the verb and,
+# within a few words, the square. Not «бьёт»: «конь бьёт слона f5» says the knight attacks it.
+_TAKES_ON = re.compile(
+    r"(?<![а-яёa-z])(?:бей|бейте|бер[её]т|бер[её]шь|бери|брать|взять|возьм\w*|забира\w*|забер\w*|"
+    r"съе\w*|руб\w*|take|takes|taking|capture|captures|capturing|grab|grabs|snap|snaps)(?![а-яёa-z])"
+    r"(?:\s+[а-яёa-z]+){0,3}?\s+(?P<sq>[a-h][1-8])(?![0-9a-z])", re.IGNORECASE)
+_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+|\n+")
+
+
+def _square_told(text: str, ctx: CheckContext) -> Optional[str]:
+    """The move of the solution a sentence gives away by its square alone (30.11) — its SAN, or None.
+
+    Prod 30.11, the puzzle 1.Ne7+: the notation was kept back and the answers said «from e7 the knight hits the king
+    and the bishop», «the knight, and the square is e7» — the second one the rewrite of a cut sentence. Three ways a
+    square tells a move, each read off the solution the server holds:
+
+    * the square a move of the student's goes to with nothing standing on it (src/solution_guard.tell_squares): an
+      empty square has nothing to speak of but the move there, whatever the words around it;
+    * the square with the piece that goes there named after it («на g6 ферзём», "on g6 with the queen") — before it
+      was read already (``_TO_SQUARE``);
+    * a capture on the square a move of the solution captures on («бей на g6», "take the pawn on g6")."""
+    secret = getattr(ctx, "puzzle_secret", None) or []
+    played = getattr(ctx, "puzzle_played", None) or []
+    if not secret:
+        return None
+    from src.answer_check import _piece_type
+    from src.solution_guard import tell_squares
+
+    telling = tell_squares(played, secret, getattr(ctx, "current", None))
+    captures, goes = {}, {}
+    for fen, uci in secret:
+        board = chess.Board(fen)
+        move = chess.Move.from_uci(uci)
+        piece = board.piece_at(move.from_square)
+        sq = chess.square_name(move.to_square)
+        if board.is_capture(move):
+            captures.setdefault(sq, board.san(move))
+        if piece is not None:
+            goes.setdefault((piece.piece_type, sq), board.san(move))
+    done = set()
+    for fen, uci in played:
+        board = chess.Board(fen)
+        move = chess.Move.from_uci(uci)
+        piece = board.piece_at(move.from_square)
+        done.add((piece.piece_type if piece else None, chess.square_name(move.to_square)))
+    for sentence in _SENTENCE_END.split(text):
+        low = sentence.lower()
+        for m in re.finditer(r"(?<![a-z0-9])([a-h][1-8])(?![0-9a-z])", low):
+            if m.group(1) in telling:
+                return telling[m.group(1)]
+        for m in _TO_SQUARE.finditer(sentence):
+            square = m.group("sq").lower()
+            after = re.split(r"[.!?;:,—–()]", sentence[m.end():])[0]
+            for ptype in (p for p in (_piece_type(w) for w in _WORD.findall(after)[:3]) if p):
+                if (ptype, square) in goes and (ptype, square) not in done:
+                    return goes[(ptype, square)]
+        for m in _TAKES_ON.finditer(sentence):
+            square = m.group("sq").lower()
+            if square in captures and not any(sq == square for _, sq in done):
+                return captures[square]
+    return None
+
+
 def _solution_told_issues(text: str, ctx: CheckContext) -> list[str]:
     """A sentence that names a move the student has still to find in the puzzle on the board — as notation («Rf1+»,
     «Лf1») or in words («ладья врывается на f1») — gives the puzzle away (``CheckContext.puzzle_secret``).
@@ -886,9 +949,17 @@ def _solution_told_issues(text: str, ctx: CheckContext) -> list[str]:
             pieces = {p for p in (_piece_type(w) for w in _WORD.findall(clause)[-4:]) if p}
             if any(ptype in pieces and sq == square for _, ptype, sq in done):
                 continue
+            # «слон на f5 не защищён» with a bishop on f5: where a piece stands, not where one goes (30.11 — the
+            # solution's last move was Bxf5, and the sentence about Black's bishop there was cut)
+            stands = getattr(ctx, "current", None)
+            stands = stands.piece_at(chess.parse_square(square)) if stands is not None else None
+            if stands is not None:
+                pieces.discard(stands.piece_type)
             found = next((san for san, ptype, sq in hidden if ptype in pieces and sq == square), None)
             if found:
                 break
+    if not found:
+        found = _square_told(text, ctx)
     if not found:
         return []
     return [f"{found} is a move of the solution of the puzzle the student is still solving — it must not be named, in "

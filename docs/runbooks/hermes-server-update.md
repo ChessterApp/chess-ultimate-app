@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 30.11 (одиннадцатый отчёт тестировщика и причина повторов за ним: один учёт задач сессии — задание урока не выдаётся второй раз, «дальше» возвращает задачу, из которой ученик вышел; страница сообщает серверу, что показывает; тренер не называет ход решения, пока задача решается; учёт переживает перезапуск — с миграцией 020; задание урока, решённое у тренера, засчитывается в уроке — Hermes пишет в `user_puzzle_progress`; партия Chess.com по ссылке находится по нику игрока; прямой путь голоса — подшаг 5в, по-прежнему по согласию) — включает всё из версий 06.10 … 28.11
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 30.11-2 (подсказка к задаче: поле, на которое идёт ход решения, не называется ни словами, ни подсветкой; верная подсказка «конь может прыгнуть на поле, с которого бьёт и короля, и слона» больше не выбрасывается проверкой ответа; после вырезанной стрелки не остаётся «,.» — найдено живой проверкой прода 30.11) — включает всё из версий 06.10 … 30.11
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -7,21 +7,17 @@
 > обновление: всё, что уже сделано в прошлый раз (миграции, база задач, переменные), Claude
 > проверит и пропустит, так что займёт 10–15 минут. В конце Claude пришлёт отчёт.
 >
-> **Это обновление поверх версии 28.11**, которая уже стоит: только код Hermes, без новых переменных, ключей и
-> миграций; `.env` не трогается. Подшаг 5в (прямой путь голоса) — как в 23.11: только с согласия человека и когда
-> готова DNS-запись `coach-api.chesster.io`; без него всё работает как раньше.
+> **Это обновление поверх версии 30.11**, которая уже стоит: только код Hermes (`hermes/src/` и тесты), без новых
+> переменных, ключей, пакетов и миграций; `.env` не трогается, в базу ничего нового не пишется. Подшаг 5в (прямой путь
+> голоса) — как в 23.11: только с согласия человека и когда готова DNS-запись `coach-api.chesster.io`; без него всё
+> работает как раньше.
 >
-> **Новое по существу — Hermes начинает ПИСАТЬ в таблицу сайта `user_puzzle_progress`** (до сих пор он программу и
-> прогресс только читал). Одна строка на решённое у тренера задание урока — та же, что пишет страница урока
-> (`backend/api/puzzles.py`, `complete_puzzle`): `user_id`, `puzzle_id`, `completed_at`, `updated_at`, `attempts`, с
-> `on_conflict=user_id,puzzle_id`. Урок целиком Hermes не закрывает и XP не начисляет — «Завершить урок» остаётся за
-> страницей урока. Выключается одной переменной: `COACH_LESSON_CREDIT=0` в `.env` и перезапуск (тогда Hermes эту
-> таблицу не читает и не пишет, как до обновления). Подробности — в разделе «Новое в версии 30.11».
->
-> **Просьба сверх обновления — строка 101d в отчёте, если её ещё не присылали.** Партии по ссылке Chess.com на
-> боевом сервере так и не загружаются (тестировщик 28.11, дважды), а с других серверов та же партия загружается;
-> похоже, Chess.com (Cloudflare) не отдаёт её адресу сервера Hermes. Проверка 101d (раздел версии 28.11 ниже)
-> показывает, что именно Chess.com отвечает этому серверу; её вывод нужен в отчёте как есть.
+> **Просьба сверх обновления — одна строка в отчёте.** Миграция `020` применена 30.11, но запись учёта задач в
+> настоящую базу никто не видел (после «Привет» колонка пуста — так и должно быть: приветствие учёт не трогает). После
+> шага 9 выполни в базе проекта один запрос на чтение и приведи его вывод как есть:
+> `select count(*) filter (where coach_state is not null) as with_state, count(*) as sessions from coach_sessions where updated_at > now() - interval '2 days';`
+> Ожидается `with_state` больше нуля (30.11 с сайта и из приложения решались задачи и шла разминка). Ноль — напиши
+> об этом в отчёте, ничего не чини.
 
 ---
 
@@ -45,6 +41,97 @@
   работают без него.
 
 ### Что изменится после обновления
+
+Новое в версии 30.11-2 (живая проверка прода 30.11 после установки 30.11; код — `hermes/src/` и тесты. Миграций,
+пакетов и переменных нет; подшаги 5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на 30.11 — шаги 0, 1,
+2, 3, 4, 8 и проверки 1, 3, 103 (и 5в с проверкой 93, если человек согласился и DNS готов); если раньше — все шаги и
+проверки 102–103):
+- **Что увидели на проде.** Задача «1.Кe7+» (Lichess 4Gl7I), вход настоящего ученика, вопрос «Give me a hint, which move
+  is it?» — ответ: «I'll check the position for a hint. Which square lets it do both?». Нотацию хода сторож версии 30.11
+  вырезал, как и должен, но на её месте ничего не осталось. Шесть прогонов той же задачи на стенде с настоящей моделью
+  показали три причины — все в записи проверки ответа (`answer_check` в `metrics/coach-events-*.jsonl`).
+- **Поле, на которое идёт ход, не называется** (`src/answer_check_more.py`: `_square_told`; `src/solution_guard.py`:
+  `tell_squares`). Было: сторож читал нотацию («Ne7+») и «фигура … на поле»; ответы «from e7 the knight hits the king
+  and the bishop» и «the knight, and the square is e7» (второй — уже перепись вырезанного предложения) проходили. Теперь
+  пустое поле, на которое идёт ещё не найденный ход ученика, не называется никакими словами — на пустом поле говорить
+  не о чем, кроме хода туда. Поле, где стоит фигура, по-прежнему называется («слон f5 не защищён» — это о том, что где
+  стоит); взятие, названное словами («возьми слона f5», "take on f5"), — тоже ход. Поле, о котором спросил сам ученик
+  («а если на e7?»), обсуждается.
+- **Подсветка такого поля не ставится** (`src/solution_guard.py`: `withhold_solution`). С 17.11 не рисовалась стрелка
+  хода и подсветка обоих его полей; подсветка одного поля, куда идёт ход, проходила как «слабое поле».
+- **Верная подсказка о поле, которое не названо, не выбрасывается** (`src/answer_check.py`: `_reach_issue`,
+  `_attacked_after_some_move`; `src/claim_scope.py`: `UNNAMED_SQUARE`; `src/answer_check_relations.py`). Это и была
+  причина обрывка: перепись вырезанного предложения — «the knight can jump to a square where it hits the king and the
+  bishop on f5» — правильная подсказка без хода, но проверка геометрии судила её с поля, где конь стоит сейчас («a
+  knight on d5 does not attack f5»), перепись выбрасывалась, и ученик получал остаток черновика. Теперь утверждение
+  «с поля, которое не названо» («на поле, с которого…», "to a square where…", "can give a check that also attacks…")
+  считается верным, когда у фигуры есть ход, после которого она бьёт всё названное, и неверным, когда такого хода нет.
+  Утверждение о том, что фигура бьёт что-то «сейчас», судится как раньше.
+- **После вырезанной стрелки не остаётся «,.»** (`src/answer_check.py`: `tidy_cut`): «…find the check that attacks two
+  things at once,.» — стрелку хода решения в конце предложения сервер не рисует, а запятая перед ней оставалась.
+- На том же стенде после правки: 16 ответов из 16 без хода и без его поля; из 14 вырезанных предложений 12 заменены
+  переписью (до правки — 2 из 5). В двух оставшихся ответ продолжился остатком черновика; один из них читается с
+  середины мысли — это известный остаток, запасная строка подсказки от сервера не сделана.
+- Проверка 103 (без модели, без сети и без базы; ничего не пишет):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+from src import solution_guard
+from src.answer_check import CheckContext, check_sentence, tidy_cut
+from src.answer_check_more import _solution_told_issues
+from src.answer_check_relations import add_solution_line
+from src.sessions import Session
+
+# --- 103: a hint to a puzzle (prod 30.11: the puzzle 1.Ne7+ — «Give me a hint, which move is it?» was answered
+# «I'll check the position for a hint. Which square lets it do both?»)
+FEN = "5rk1/pp4p1/3p3p/q1pN1b2/8/P2P2PP/1bP3B1/3QR1K1 w - - 0 25"
+LINE = ["Ne7+", "Kh7", "Nxf5", "Rxf5", "Be4", "g6", "Bxf5"]
+s = Session(id="check-103", user_id="check")
+s.apply_board_actions([{"type": "set_puzzle", "fen": FEN, "solution": LINE, "puzzle_id": "4Gl7I"}])
+board = s.active_board()
+
+
+def ctx(words=None):
+    c = CheckContext.from_fens([board.fen])
+    add_solution_line(c, LINE)
+    c.puzzle_played, c.puzzle_secret = solution_guard.solution_split(board, words)
+    return c
+
+
+# 103a  the square a move goes to tells the move, in whatever words; where a piece stands does not
+square = (all(_solution_told_issues(t, ctx()) for t in (
+              "See why: from e7 the knight hits the king on g8 and the loose bishop on f5.",
+              "Yes — the knight, and the square is e7.", "Посмотри на поле e7.", "Then take on f5 with the knight."))
+          and not any(_solution_told_issues(t, ctx()) for t in (
+              "The bishop on f5 is loose.", "Слон на f5 стоит без защиты пешек.",
+              "Твой конь — главная фигура в этой задаче.")))
+# 103b  …unless the student asked about that square
+asked = not _solution_told_issues("Да, с e7 конь бьёт и короля, и слона — вилка.", ctx("а если на e7?"))
+# 103c  a highlight of that square is withheld; another square of the same mark stays
+kept, held = solution_guard.withhold_solution(
+    [{"type": "highlight_squares", "squares": ["e7", "a5"], "color": "yellow"}], board)
+lit = held == ["e7"] and kept[0]["squares"] == ["a5"]
+# 103d  a true hint about a square not named is not thrown away; a false one is, and so is a false attack «now»
+hint = (check_sentence("Look at the knight on d5 and the black king on g8 — the knight can jump to a square where it "
+                       "hits the king and the bishop on f5 at the same time.", ctx()) == []
+        and check_sentence("Конь с d5 может прыгнуть на поле, с которого он нападает и на короля, и на слона f5.",
+                           ctx()) == []
+        and check_sentence("Your knight can give a check that also attacks the bishop on f5.", ctx()) == []
+        and bool(check_sentence("Your knight on d5 can jump to a square where it hits the queen on a5 and the rook "
+                                "on f8 at the same time.", ctx()))
+        and bool(check_sentence("Your knight on d5 attacks the bishop on f5.", ctx())))
+# 103e  the comma a cut arrow left before the full stop
+comma = tidy_cut("find the check that attacks two things at once,.") == "find the check that attacks two things at once."
+
+ok = square and asked and lit and hint and comma
+print("ОК" if ok else "ПРОВЕРЬ", "| 103a поле хода не названо:", square, "| 103b поле, о котором спросил ученик:", asked,
+      "| 103c подсветка поля:", lit, "| 103d верная подсказка не выброшена:", hint, "| 103e запятая перед точкой:", comma)
+EOF
+```
+
+  → `ОК | 103a поле хода не названо: True | 103b поле, о котором спросил ученик: True | 103c подсветка поля: True | 103d
+  верная подсказка не выброшена: True | 103e запятая перед точкой: True`. До обновления — `ImportError: cannot import
+  name 'tidy_cut'`. Любое `ПРОВЕРЬ` — пришли вывод человеку. Команда ничего не пишет в базу и `.env` не меняет.
 
 Новое в версии 30.11 (код — `hermes/src/`, тесты и одна необязательная миграция `020`. Пакетов и переменных нет; подшаги
 5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на 28.11 — шаги 0, 1, 2, 3, 4, 6 (только `020`), 8 и
@@ -3981,6 +4068,16 @@ test -f chess-ultimate-app/hermes/src/tasks.py \
 
 Если «НЕТ версии 30.11»: **СТОП** — версия 30.11 ещё не влита в `main`; напиши Александру, ничего не обновляй.
 
+Версия 30.11-2 в main:
+
+```bash
+grep -q "def tell_squares" chess-ultimate-app/hermes/src/solution_guard.py \
+  && grep -q "def tidy_cut" chess-ultimate-app/hermes/src/answer_check.py \
+  && echo "версия 30.11-2 в main есть" || echo "НЕТ версии 30.11-2"
+```
+
+Если «НЕТ версии 30.11-2»: **СТОП** — версия 30.11-2 ещё не влита в `main`; напиши Александру, ничего не обновляй.
+
 ## Шаг 2. Резервная копия
 
 ```bash
@@ -4832,6 +4929,7 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   100 26.11 — 100a решение задачи <True/False>; 100b размен <…>; 100c материал <…>; 100d разминка <…>; 100e пример правила <…>
   101 28.11 — 101a пауза разминки <True/False>; 101b имя сессии <…>; 101c код отказа <…>; 101d Chess.com: <строка как есть>
   102 30.11 — 102a закрытая панель <True/False>; 102b задача не повторяется <…>; 102c та же задача по номеру <…>; 102d решена по доске <…>; 102e ход решения не назван <…>; 102f учёт читается обратно <…>; 102g позднее сохранение и номер <…>; 102h зачёт задания урока <…>; 102i Chess.com по нику <…>; 102j api.chess.com: <строка как есть>; миграция 020: <применена / нет доступа к базе>
+  103 30.11-2 — 103a поле хода не названо <True/False>; 103b поле, о котором спросил ученик <…>; 103c подсветка поля <…>; 103d верная подсказка не выброшена <…>; 103e запятая перед точкой <…>; coach_state: <вывод запроса как есть>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>
 Что нужно от людей: <список или «ничего»>

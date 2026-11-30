@@ -4,10 +4,10 @@ The tester's reports of 16–28.11 are catalogued outside this repository (`Ches
 142 items). 44 of them are about what happens between the things a student does; the server decides 28 of
 those. This is where each of the 28 is held — exactly, so that «covered» is never said of more than it is true of.
 
-- **scenario** — played here by `tests/support/screen.py` against the real server: 22
+- **scenario** — played here by `tests/support/screen.py` against the real server: 23
 - **partly** — the facts the server gives are played here, the model's wording is not: 1
 - **unit** — held by a unit test of its module; not played here (it needs the engine's scan or the database): 4
-- **open** — not done: 1
+- **open** — not done: 0
 
 | id | report | what the tester saw | held by | where |
 |---|---|---|---|---|
@@ -38,10 +38,15 @@ those. This is where each of the 28 is held — exactly, so that «covered» is 
 | R10-4 | 2026-11-28 | Сессия, начатая с FEN, называется строкой FEN | scenario | tests/scenarios/test_sessions.py — a position named in words; a link not named by its address |
 | R11-2 | 2026-11-28 | «Дальше» в разминке пропускает нерешённую задачу | scenario | tests/scenarios/test_warmup.py — the panel closed, a question asked, and «дальше» is the same puzzle |
 | R11-3 | 2026-11-28 | Задача из урока выдаётся второй раз | scenario | tests/scenarios/test_lesson_tasks.py — a lesson opened with its first task goes on with its second |
-| R11-4 | 2026-11-28 | Задание урока, решённое у тренера, не засчитывается в уроке | open | not done: the coach has no way to write a lesson's progress (the lessons are the team's); a decision, not a test |
+| R11-4 | 2026-11-28 | Задание урока, решённое у тренера, не засчитывается в уроке | scenario | tests/scenarios/test_lesson_credit.py — a lesson's task solved at the coach is solved in the lesson (src/lesson_credit.py, 30.11); held on production 30.11: «The Rook» 2/12 → 3/12 |
 
 Not in this table: the flow items the screen alone decides (16 — the clients' own tests: `frontend/src/lib/coach/__tests__`,
 `frontend/src/components/coach/__tests__`, `mobile/scripts/test-*.ts`), and `tests/scenarios/test_puzzle_secret.py`,
 which holds the theme «подсказка и решение» of five reports (R1-4, R5-10, R7-7, R8-C1, R9-5) from the server's side.
+
+Found by the live check of production, not by a report (30.11, after Hermes 30.11 was installed): a hint that kept the
+notation back and named the square («the knight, and the square is e7»), or was left a stub after its sentence was cut
+(«Which square lets it do both?»). Held by `tests/scenarios/test_puzzle_secret.py` (the square alone, the square the
+student asks about, the comma a cut arrow leaves) and `tests/unit/test_hint_words_1130.py` (the production puzzle).
 
 A new report: add its items to the catalogue, a run for each one the server decides here, and its row above.

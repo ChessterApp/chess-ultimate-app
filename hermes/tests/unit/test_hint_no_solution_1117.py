@@ -97,10 +97,15 @@ class TestWithholdSolution:
         assert kept == [] and withheld == ["a1a8"]
         kept, _ = withhold_solution([{"type": "highlight_squares", "squares": ["a8", "g8", "a1"], "color": "red"}], board)
         assert kept == [{"type": "highlight_squares", "squares": ["g8"], "color": "red"}]
-        # One square alone is a hint — the piece to look at, the weak square — and stays.
-        for squares in (["a1"], ["a8", "g8"], ["f7", "g7", "h7"]):
+        # One square alone is a hint — the piece to look at, the weak squares — and stays.
+        for squares in (["a1"], ["g8"], ["f7", "g7", "h7"]):
             action = {"type": "highlight_squares", "squares": squares, "color": "yellow"}
             assert withhold_solution([action], board) == ([action], [])
+        # …but not the empty square the move goes to (30.11, src/solution_guard.tell_squares): nothing stands on a8
+        # to look at — lit, it is the move. Until 30.11 it stayed as «the weak square»; the words «the knight, and
+        # the square is e7» on production showed what a square alone tells.
+        kept, withheld = withhold_solution([{"type": "highlight_squares", "squares": ["a8", "g8"], "color": "yellow"}], board)
+        assert kept == [{"type": "highlight_squares", "squares": ["g8"], "color": "yellow"}] and withheld == ["a8"]
 
     def test_nothing_is_withheld_once_the_solution_was_shown_or_the_puzzle_solved(self):
         session, board = _puzzle_session("hint-shown")

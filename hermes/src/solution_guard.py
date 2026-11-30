@@ -13,6 +13,7 @@ tools alike. An arrow that is not a solution move is never touched, and nothing 
 or revealed.
 """
 
+import re
 from types import SimpleNamespace
 from typing import Optional
 
@@ -63,6 +64,7 @@ def solution_split(board_rec, student_words: Optional[str] = None) -> tuple:
     if not sol:
         return [], []
     named: set = set()
+    squares: set = set()
     if student_words:
         try:
             from src.answer_check import _MOVE, _to_san
@@ -70,15 +72,51 @@ def solution_split(board_rec, student_words: Optional[str] = None) -> tuple:
             named = {_plain(m.group("san")) for m in _MOVE.finditer(_to_san(student_words)[0])}
         except Exception:  # noqa: BLE001
             named = set()
+        # «а если на e7?» — an empty square named is a move there asked about (30.11, ``tell_squares``)
+        squares = set(_SQUARE_WORD.findall(student_words.lower()))
     played, secret = [], []
     for i, uci in enumerate(sol["ucis"]):
         move = chess.Move.from_uci(uci)
         if i < sol["reached"]:
             played.append((board.fen(), uci))
-        elif _plain(board.san(move)) not in named:
+        elif _plain(board.san(move)) not in named and not (
+                chess.square_name(move.to_square) in squares and board.piece_at(move.to_square) is None):
             secret.append((board.fen(), uci))
         board.push(move)
     return played, secret
+
+
+_SQUARE_WORD = re.compile(r"(?<![a-z0-9])([a-h][1-8])(?![0-9a-z])")
+
+
+def tell_squares(played: list, secret: list, current=None) -> dict:
+    """{square: san} — the squares that tell a move of the student's still to be found: where such a move goes when
+    nothing stands there, neither when it is played nor on the board now (*current*, a chess.Board). An empty square
+    has nothing on it to speak of — «с e7 конь бьёт и короля, и слона», "the knight, and the square is e7", a
+    highlight of e7 — so naming it names the move (prod 30.11: the notation was kept back, the square was not).
+    A square a piece stands on is spoken of for the piece («слон f5 не защищён»): that is where things stand.
+    *played*, *secret* — ``solution_split``; the student's side is the one that moves first in the solution."""
+    import chess
+
+    line = list(played or []) + list(secret or [])
+    if not line:
+        return {}
+    out: dict = {}
+    try:
+        student = chess.Board(line[0][0]).turn
+        for fen, uci in secret or []:
+            board = chess.Board(fen)
+            if board.turn != student:
+                continue
+            move = chess.Move.from_uci(uci)
+            if board.piece_at(move.to_square) is not None or board.is_en_passant(move):
+                continue
+            if current is not None and current.piece_at(move.to_square) is not None:
+                continue
+            out.setdefault(chess.square_name(move.to_square), board.san(move))
+    except Exception:  # noqa: BLE001 — a line that cannot be read hides no square
+        return out
+    return out
 
 
 def secret_line(board_rec, student_words: Optional[str] = None) -> list:
@@ -120,6 +158,7 @@ def withhold_solution(actions: list, board_rec) -> tuple[list, list]:
     actions of the list, as the arrows' own check does (src/board_markup.prune_board_actions): after a set_puzzle the
     marks are judged against that puzzle from its start, after any other position there is nothing to hide."""
     secret = set(secret_moves(board_rec))
+    telling = _telling(board_rec)
     kept, withheld = [], []
     for action in actions or []:
         if not isinstance(action, dict):
@@ -127,11 +166,13 @@ def withhold_solution(actions: list, board_rec) -> tuple[list, list]:
             continue
         kind = action.get("type")
         if kind == "set_puzzle" and action.get("fen"):
-            secret = set(secret_moves(SimpleNamespace(
-                kind="puzzle", fen=action["fen"],
-                puzzle={"fen": action["fen"], "solution": action.get("solution") or []})))
+            put_up = SimpleNamespace(kind="puzzle", fen=action["fen"],
+                                     puzzle={"fen": action["fen"], "solution": action.get("solution") or []})
+            secret = set(secret_moves(put_up))
+            telling = _telling(put_up)
         elif kind in ("set_fen", "load_pgn", "clear_board"):
             secret = set()
+            telling = {}
         elif kind == "draw_arrows" and secret:
             arrows = []
             for arrow in action.get("arrows") or []:
@@ -151,6 +192,10 @@ def withhold_solution(actions: list, board_rec) -> tuple[list, list]:
                 if a in squares and b in squares:
                     hide |= {a, b}
                     withheld.append(a + b)
+            for sq, san in telling.items():
+                if sq in squares and sq not in hide:
+                    hide.add(sq)                       # the move drawn as the one square it goes to (30.11)
+                    withheld.append(sq)
             if hide:
                 left = [s for s in action.get("squares") or [] if str(s).lower() not in hide]
                 if not left:
@@ -158,6 +203,18 @@ def withhold_solution(actions: list, board_rec) -> tuple[list, list]:
                 action = {**action, "squares": left}
         kept.append(action)
     return kept, list(dict.fromkeys(withheld))
+
+
+def _telling(board_rec) -> dict:
+    """``tell_squares`` of the puzzle on *board_rec* as it stands."""
+    try:
+        import chess
+
+        played, secret = solution_split(board_rec)
+        fen = getattr(board_rec, "fen", None)
+        return tell_squares(played, secret, chess.Board(fen) if fen else None)
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def _squares_of(arrow) -> Optional[tuple[str, str]]:

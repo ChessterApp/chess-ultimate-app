@@ -55,7 +55,8 @@ def test_a_sentence_that_names_a_move_still_to_be_found_is_an_issue(sentence):
     "Какая фигура может дать шах прямо сейчас?",
     "Ладья на d1 поддерживает ладью на d2.",                     # where the pieces stand, not where they go
     "Пешка на f7 закрывает королю выход.",
-    "Конь на d8 тут ни при чём.",                                # no knight goes there in the solution
+    # («Конь на d8 тут ни при чём» stood here until 30.11: d8 is the empty square the rook goes to, and a sentence
+    # that names it points at the move whatever piece it speaks of — tests/unit/test_hint_words_1130.py.)
 ])
 def test_a_hint_that_names_no_move_is_left_alone(sentence):
     assert _solution_told_issues(sentence, _ctx(_session())) == []

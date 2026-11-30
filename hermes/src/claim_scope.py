@@ -33,6 +33,13 @@ YES_NO = re.compile(r"^\W*(?:да|нет|конечно|увы|yes|no|nope|sure|
 FUTURE_VERB = re.compile(r"буд(?:ет|ут|ешь)|бы\b|останеш|останет|останут|окажеш|окажет|окажут|получиш|получит|"
                          r"would|will|'ll|can|could|end\s+up|going\s+to|get\s+left|с\s+(?:нападением|темпом|атакой|ударом)",
                          re.IGNORECASE)
+# The attack is from a square the sentence does not name: «конь может прыгнуть на поле, с которого бьёт и короля, и
+# слона f5», "the knight can jump to a square where it hits the king and the bishop on f5", "find the square where
+# the knight checks the king and eyes the bishop" — the hint to a puzzle, which must not name the move (30.11). What
+# follows these words is not about where the pieces stand now: it is about the board after a move to that square.
+UNNAMED_SQUARE = re.compile(
+    r"(?<![а-яёa-z])(?:(?:поле|поля|клетку|клетка|клетки|место)\s*,?\s*(?:с\s+которо(?:го|й)|откуда|где)"
+    r"|squares?\s*,?\s*(?:where|from\s+which|from\s+where))(?![а-яёa-z])", re.IGNORECASE)
 # A denial: «не», «нет», «нельзя», "not", "never", "can't"…
 DENIAL = re.compile(r"(?<![а-яёa-z])(?:не|ни|нет|никак|нельзя|not|never|nor|cannot|n't)(?![а-яёa-z])|[a-z]+n'?t(?![a-z])",
                     re.IGNORECASE)

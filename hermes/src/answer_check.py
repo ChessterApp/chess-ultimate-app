@@ -954,6 +954,46 @@ def _through_one(board: chess.Board, a: int, t: int) -> bool:
     return bool(between) and len(between & board.occupied) == 1
 
 
+# The attack is from a square the sentence does not name (src/claim_scope.UNNAMED_SQUARE): such a claim is not about
+# where the piece stands — it holds when the piece has a move after which it attacks everything named, and is wrong
+# when it has none. Prod 30.11: the rewrite of a cut hint said exactly this, was judged from d5 («a knight on d5 does
+# not attack f5») and thrown away — what was left of the draft read «Which square lets it do both?».
+from src.claim_scope import UNNAMED_SQUARE as _UNNAMED_SQUARE  # noqa: E402
+
+
+def _reach_issue(ptype: int, squares: list, targets: list, ctx: Optional["CheckContext"]) -> Optional[str]:
+    """None when a *ptype* piece on one of *squares* has a move after which it attacks every square of *targets*;
+    else the issue. None too when nothing can be judged: no board, no target, no such piece on those squares."""
+    if ctx is None or not targets or not squares:
+        return None
+    wanted = [chess.parse_square(t) for t in targets]
+    seen = False
+    for board in [b for b in (getattr(ctx, "boards", None) or []) if b is not None]:
+        for a in squares:
+            piece = board.piece_at(a)
+            if piece is None or piece.piece_type != ptype:
+                continue
+            seen = True
+            mover = board
+            if board.turn != piece.color:
+                mover = board.copy(stack=False)
+                mover.turn = piece.color
+                mover.ep_square = None
+            for move in mover.legal_moves:
+                if move.from_square != a:
+                    continue
+                after = mover.copy(stack=False)
+                after.push(move)
+                reach = after.attacks(move.to_square)
+                if all(t in reach for t in wanted):
+                    return None
+    if not seen:
+        return None
+    where = chess.square_name(squares[0]) if len(squares) == 1 else "the board"
+    return (f"the {_NAMES[ptype]} on {where} has no move after which it attacks {', '.join(targets)}"
+            + (" at once" if len(targets) > 1 else ""))
+
+
 def _attack_issue(ptype: int, m, text: str, ctx: Optional["CheckContext"] = None,
                   original: Optional[str] = None, about_now: bool = False) -> Optional[str]:
     """*about_now*: the subject's square is the position the claim is about
@@ -978,6 +1018,8 @@ def _attack_issue(ptype: int, m, text: str, ctx: Optional["CheckContext"] = None
         return None  # "the f2 pawn is under attack from the queen on h4": the pawn is the one attacked
     a = chess.parse_square(m["a"])
     targets = [t for t in _clause_targets(m["targets"], ctx) if t != m["a"] and not _negated_target(m["targets"], t)]
+    if not about_now and _UNNAMED_SQUARE.search(text[m.start(): m.start("verb")]):
+        return _reach_issue(ptype, [a], targets, ctx)  # «…на поле, с которого бьёт …»: from a square not named
     if ctx is not None and ctx.current is not None and not _lesson(ctx) and targets and re.match(r"держ|hold", m["verb"], re.IGNORECASE):
         from src.board_rules import pawn_held_back
 
@@ -1133,7 +1175,30 @@ def _attack_issues(text: str, original: Optional[str] = None, ctx: Optional["Che
                 fem = pron == "она"
                 named = [n for n in named if (re.match(r"(?:пешк|лад)", n["piece"].lower()) is not None) == fem
                          and not re.fullmatch(r"(?:коня|слона|ферзя|короля|пешку|ладью)", n["piece"].lower())]
-            if not named or _NEGATION.search(text[m.start(): m.start("verb")]):
+            if _NEGATION.search(text[m.start(): m.start("verb")]):
+                continue
+            # «конь может прыгнуть на поле, с которого он бьёт …»: the pronoun is the piece that goes there — the one
+            # named last before those words, with or without its square — and the attack is from that square.
+            clause_start = max(text.rfind(c, 0, m.start()) for c in ".!?\n") + 1
+            frame = None
+            for frame in _UNNAMED_SQUARE.finditer(text, clause_start, m.start()):
+                pass
+            if frame is not None:
+                words = list(_PIECE_WORD.finditer(text, clause_start, frame.start()))
+                mover = _piece_type(words[-1].group(0)) if words else None
+                if mover is None:
+                    continue
+                at = [n["a"] for n in _NAMED_PIECE.finditer(text[: frame.start()]) if _piece_type(n["piece"]) == mover]
+                if at:
+                    origins = [chess.parse_square(at[-1].lower())]
+                else:
+                    board = ctx.current
+                    origins = list(board.pieces(mover, chess.WHITE) | board.pieces(mover, chess.BLACK)) if board is not None else []
+                reach = _reach_issue(mover, origins, _clause_targets(m["targets"], ctx), ctx)
+                if reach:
+                    issues.append(reach)
+                continue
+            if not named:
                 continue
             last = named[-1]
             ptype = _piece_type(last["piece"])
@@ -2439,6 +2504,32 @@ def _attacked_after_asked_move(ctx: CheckContext, sq: int, color: bool) -> bool:
     return False
 
 
+# «Конь может дать шах, который заодно нападает на слона f5», "your knight can give a check that also attacks the
+# bishop on f5": what a move the sentence does not name would attack — the hint to a puzzle (30.11). The piece is
+# attacked «in this position» only after that move: the claim holds when the other side has a move after which it is.
+_CAN_MOVE = re.compile(
+    r"(?<![а-яёa-z])(?:может|можешь|могут|можете|сможет|сможешь|смогут|способ\w+|can|could|is\s+able\s+to|are\s+able\s+to)"
+    r"(?![а-яёa-z])(?:\s+[а-яёa-z]+){0,3}?\s+(?:дать|объявить|сделать|прыгнуть|пойти|встать|перейти|сыграть|шаховать|"
+    r"give|deliver|play|make|jump|move|go|land|step|check)(?![а-яёa-z])", re.IGNORECASE)
+
+
+def _attacked_after_some_move(board: chess.Board, sq: int, color: chess.Color) -> bool:
+    """The *color* piece on *sq* is attacked after some move of the other side (theirs to make now, or next)."""
+    mover = board
+    if board.turn == color:
+        mover = board.copy(stack=False)
+        mover.turn = not color
+        mover.ep_square = None
+    for move in mover.legal_moves:
+        if move.to_square == sq:
+            continue
+        after = mover.copy(stack=False)
+        after.push(move)
+        if after.attackers(not color, sq):
+            return True
+    return False
+
+
 def _unattacked_object_issues(text: str, original: str, ctx: CheckContext) -> list[str]:
     if ctx.current is None:
         return []
@@ -2477,6 +2568,10 @@ def _unattacked_object_issues(text: str, original: str, ctx: CheckContext) -> li
                 continue
             if _attacked_after_asked_move(ctx, sq, piece.color):
                 continue  # «А если b3?» — «ты нападаешь на слона c4»: the asked move's attack (row d1-b3, review 30.10)
+            if not lesson and (_CAN_MOVE.search(clause[:m.start()]) or _UNNAMED_SQUARE.search(clause[:m.start()])) \
+                    and _attacked_after_some_move(ctx.current, sq, piece.color):
+                continue  # "can give a check that also attacks the bishop on f5", "find the square where the
+                          # knight … attacks the bishop on f5": after a move not named (30.11)
             if piece.piece_type == chess.PAWN and any(
                     ctx.current.is_en_passant(mv) and mv.to_square + (-8 if ctx.current.turn == chess.WHITE else 8) == sq
                     for mv in ctx.current.legal_moves):
@@ -8411,6 +8506,16 @@ _RU_PROMO = re.compile(r"(?<=[a-h][18])=?([ФЛСК])(?![а-яё])")
 _RU_PROMO_MAP = {"Ф": "=Q", "Л": "=R", "С": "=B", "К": "=N"}
 
 
+# «…find the check that attacks two things at once,.» (30.11): a mark that drew the puzzle's solution was cut from
+# the end of the sentence (src/board_markup.py withholds it, and writes no move in its place), and the comma before
+# it was left against the full stop. A connector right before the sentence's end connects nothing.
+_CONNECTOR_AT_END = re.compile(r"[ \t]*[,:;—–][ \t]*(?=[.!?…](?:[\s»\")\]]|$))")
+
+
+def tidy_cut(text: str) -> str:
+    return _CONNECTOR_AT_END.sub("", text) if text else text
+
+
 def normalize_notation(text: str) -> str:
     """«Нf6+» → «Nf6+», «Рh8+» → «Rh8+», «Вf5» → «Bf5»; Russian letters typed as Latin ones —
     «Cc4» → «Bc4», «Kf7+ (конь с g5…)» → «Nf7+», «1.e4 e5 2.Kf3» → «2.Nf3»."""
@@ -8589,7 +8694,7 @@ class SentenceGate:
             sentences.append(self._buf)
             self._buf = ""
         for sentence in sentences:
-            sentence = chess_terms(normalize_notation(sentence), self.ctx.language, self.ctx.question_raw)  # «рыцарь» → «конь»
+            sentence = chess_terms(normalize_notation(tidy_cut(sentence)), self.ctx.language, self.ctx.question_raw)  # «рыцарь» → «конь»
             full = self._released + sentence
             self._released = ""
             if len(full.strip()) >= 12 and self._same(full, self._prev):
@@ -8652,7 +8757,7 @@ class SentenceGate:
         return buf[:cut]
 
     def flush(self) -> list[tuple[str, list[str], str]]:
-        rest, self._buf = chess_terms(normalize_notation(self._buf), self.ctx.language, self.ctx.question_raw), ""
+        rest, self._buf = chess_terms(normalize_notation(tidy_cut(self._buf)), self.ctx.language, self.ctx.question_raw), ""
         full, self._released = self._released + rest, ""
         pairs = self._hold([(rest, check_sentence(full, self.ctx) if self.enabled else [], full)] if rest else [])
         held, self._held = self._held, []
