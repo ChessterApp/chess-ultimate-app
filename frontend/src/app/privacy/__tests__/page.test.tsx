@@ -11,6 +11,9 @@ vi.mock('next-intl/server', () => ({
     createTranslator({ locale: 'en', messages: en, namespace: namespace as 'privacy' }),
 }));
 
+// Idle prefetch of /delete-account needs the app router; not under test here.
+vi.mock('@/components/IdlePrefetch', () => ({ default: () => null }));
+
 import PrivacyPage, { generateMetadata } from '../page';
 
 describe('/privacy', () => {

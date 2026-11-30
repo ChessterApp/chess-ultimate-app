@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import IdlePrefetch from '@/components/IdlePrefetch';
 
 // TODO legal: review under KZ Law 94-V on personal data before scaling
 
@@ -20,6 +21,7 @@ export default async function PrivacyPage() {
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-10 text-gray-800">
+      <IdlePrefetch hrefs={['/delete-account']} />
       <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
       <p className="mt-2 text-sm text-gray-500">{t('lastUpdated', { date: LAST_UPDATED })}</p>
       <p className="mt-6">{t('intro')}</p>

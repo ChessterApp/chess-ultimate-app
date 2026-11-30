@@ -13,6 +13,7 @@ import SectionSkeleton from '@/components/skeletons/SectionSkeleton'
 import { achievementsQuery, gamificationProfileQuery, inventoryQuery } from '@/lib/cache/queries'
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
+import IdlePrefetch from '@/components/IdlePrefetch'
 import type { CEAchievement } from '@/lib/chess-empire-client'
 import type { GamificationProfile } from '@/lib/gamification/profile'
 import type { ItemRow } from '@/lib/gamification/items'
@@ -26,6 +27,8 @@ function rankName(
   if (locale === 'kz') return rank.name_kk
   return rank.name_en
 }
+
+const LINKED_DESTINATIONS = ['/avatar', '/shop', '/legion', '/cup'] as const
 
 export default function ProfilePage() {
   const { user, isLoaded } = useUser()
@@ -81,6 +84,8 @@ export default function ProfilePage() {
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Rank-up / streak-milestone celebrations (§3, §5.5) */}
       <CelebrationController profile={profile} />
+      {/* The linked student's cosmetics/legion pages (not in the main nav). */}
+      {linked && <IdlePrefetch hrefs={LINKED_DESTINATIONS} />}
 
       {/* Profile Header */}
       <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white">
