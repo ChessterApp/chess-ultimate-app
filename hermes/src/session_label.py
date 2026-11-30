@@ -87,12 +87,28 @@ def label(session) -> str:
         if worded is None or during:
             return game
     if worded is not None:
+        linked = _game_link_in(worded[1])
+        if linked:
+            # «разбери эту партию https://www.chess.com/game/live/978…»: the session is the game's — its players once
+            # it is on a board, else the site it is from — not a sentence with an address in it (30.11).
+            return (paste_label(linked, session, _language(session)) or worded[1])[:LABEL_CHARS]
         return worded[1][:LABEL_CHARS]
     pasted = next((text for _, text in said if text), "")
     if pasted:
         return (paste_label(pasted, session, _language(session)) or " ".join(pasted.split()))[:LABEL_CHARS]
     last = messages[-1] if messages else None
     return (getattr(last, "content", "") or "")[:LABEL_CHARS] if last is not None else ""
+
+
+def _game_link_in(text: str) -> str:
+    """The Lichess / Chess.com game link among the words of *text*, or ""."""
+    try:
+        from src.tools.game_url import looks_like_game_url
+
+        return next((w.strip("«»\"'()<>,;") for w in (text or "").split()
+                     if "/" in w and looks_like_game_url(w.strip("«»\"'()<>,;"))), "")
+    except Exception:  # noqa: BLE001 — the name of a session never fails
+        return ""
 
 
 def _names_the_player(said: list, i: int) -> bool:

@@ -1003,6 +1003,14 @@ def _link_prestep(session, active_board, message: str) -> Optional[dict]:
                               f"The system looked: {what}. Tell them so in a sentence and ask to check the spelling "
                               "or to give the other player's username; or, on the game's page on Chess.com, «Поделиться» "
                               "(Share) → «PGN» → copy and paste it here. Do not call import_game_from_url now.")}
+        if username and exc.code == "unreachable:Chess.com":
+            # the name is there, Chess.com's public API is not (a timeout, the network): said as it is, the link waits
+            game_url.remember_link(session, link)
+            return {"block": ("## The student named a Chess.com player for the game they linked — Chess.com did not answer\n"
+                              "The system asked Chess.com's public service for that player's games and got no answer "
+                              "just now. Tell them so in a sentence: they can write the name again in a minute, or, on "
+                              "the game's page on Chess.com, «Поделиться» (Share) → «PGN» → copy and paste it here. Do "
+                              "not call import_game_from_url now and do not say the player or the game does not exist.")}
         return None
     except Exception:  # noqa: BLE001 — a network failure: the model's own tool may still say what happened
         logger.warning("link pre-step failed for %s", link[:120], exc_info=True)

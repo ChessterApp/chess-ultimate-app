@@ -36,7 +36,9 @@ def test_the_link_then_the_players_name_and_the_game_is_on_the_board(screen, che
 def test_the_name_in_a_few_words_is_a_name(screen, chesscom):
     s = screen()
     s.ask(f"разбери эту партию {LINK}")
+    assert s.name() == "Партия с Chess.com"                                  # not the sentence with the address in it
     assert len(_loaded(s.ask("мой ник hikaru"))) == 1
+    assert s.name() == "Hikaru – Gravity_Chess"
 
 
 @pytest.mark.unit
@@ -58,6 +60,28 @@ def test_a_player_who_was_not_in_the_game_is_said_so(screen, monkeypatch):
     s.ask(LINK)
     assert not _loaded(s.ask("GothamChess")) and "has no game with this link" in s.prompt
     assert len(_loaded(s.ask("hikaru"))) == 1
+
+
+@pytest.mark.unit
+def test_the_public_service_not_answering_is_said_as_that_and_the_link_waits(screen, monkeypatch):
+    """The name is given and Chess.com's public API does not answer (a timeout, a network that does not let it
+    through): not «no such player», not «no such game» — and the name written again later finds the game."""
+    import httpx
+
+    from src.tools import game_url
+    from tests.support.chesscom import _Client
+
+    def down(request):
+        raise httpx.ConnectError("no route", request=request)
+
+    monkeypatch.setattr(game_url.httpx, "Client", lambda *a, **k: _Client(transport=httpx.MockTransport(down)))
+    s = screen()
+    s.ask(LINK)
+    assert ASKS_NAME in s.prompt                                             # the link's own page did not answer either
+    silent = s.ask("Hikaru")
+    assert not _loaded(silent) and "did not answer" in s.prompt and "does not exist" in s.prompt
+    ChessCom().install(monkeypatch)                                          # a minute later Chess.com answers
+    assert len(_loaded(s.ask("Hikaru"))) == 1
 
 
 @pytest.mark.unit
