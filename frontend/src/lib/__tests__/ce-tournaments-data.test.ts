@@ -7,6 +7,9 @@
  *   - a per-member fetch failure degrades that member gracefully.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { nextCacheStore } from '../../../test/next-cache-model';
+
+vi.mock('next/cache', async () => (await import('../../../test/next-cache-model')).nextCacheModel);
 
 const authStore: { userId: string | null } = { userId: 'user-1' };
 vi.mock('@clerk/nextjs/server', () => ({
@@ -73,9 +76,14 @@ vi.mock('@/lib/chess-empire-client', () => ({
   }),
 }));
 
-import { loadCETournamentSnapshot } from '../ce-tournaments-data';
+import {
+  CE_TOURNAMENTS_TTL_S,
+  invalidateCETournaments,
+  loadCETournamentSnapshot,
+} from '../ce-tournaments-data';
 
 beforeEach(() => {
+  nextCacheStore.clear();
   authStore.userId = 'user-1';
   memberStore.members = [];
   edgeStore.edges = [];
@@ -313,5 +321,95 @@ describe('loadCETournamentSnapshot — hidden branches', async () => {
     const snap = await loadCETournamentSnapshot();
     expect(snap.tournaments.map((t) => t.id)).toEqual(['t-zh']);
     expect(snap.branches.map((b) => b.name)).toEqual(['Zhandosova']);
+  });
+});
+
+describe('loadCETournamentSnapshot — shared schedule cache (Nav P4)', async () => {
+  const ce = await import('@/lib/chess-empire-client');
+  const member = await import('@/lib/chess-empire-member');
+
+  beforeEach(() => {
+    vi.mocked(ce.listTournaments).mockClear();
+    vi.mocked(ce.getTournamentRoster).mockClear();
+    vi.mocked(member.getVerifiedMembersForUser).mockClear();
+    vi.useRealTimers();
+  });
+
+  it('serves the schedule from cache to a second viewer; viewer lookups always run', async () => {
+    memberStore.members = [{ state: 'verified', studentId: 'stu-a', relationship: 'self' }];
+    regsById['stu-a'] = [{ id: 'reg-a', tournament_id: 't-1' }];
+    const a = await loadCETournamentSnapshot();
+    expect(a.tournaments[0].is_registered).toBe(true);
+
+    authStore.userId = 'user-2';
+    memberStore.members = [{ state: 'verified', studentId: 'stu-b', relationship: 'self' }];
+    const b = await loadCETournamentSnapshot();
+
+    expect(ce.listTournaments).toHaveBeenCalledTimes(1);
+    expect(ce.getTournamentRoster).toHaveBeenCalledTimes(1);
+    expect(member.getVerifiedMembersForUser).toHaveBeenCalledTimes(2);
+    // User isolation: user-2 does not see user-1's registration.
+    expect(b.tournaments[0].is_registered).toBe(false);
+    expect(b.tournaments[0].registrations).toEqual([]);
+    expect(b.tournaments[0].roster).toEqual(['Existing One', 'Existing Two']);
+  });
+
+  it('invalidateCETournaments forces a fresh schedule', async () => {
+    await loadCETournamentSnapshot();
+    invalidateCETournaments();
+    vi.mocked(ce.getTournamentRoster).mockResolvedValueOnce(['Existing One', 'Existing Two', 'New Kid']);
+    const snap = await loadCETournamentSnapshot();
+    expect(ce.listTournaments).toHaveBeenCalledTimes(2);
+    expect(snap.tournaments[0].roster).toContain('New Kid');
+    expect(snap.tournaments[0].registered_count).toBe(3);
+  });
+
+  it('a failed schedule fetch is not cached', async () => {
+    vi.mocked(ce.listTournaments).mockRejectedValueOnce(new Error('ce down'));
+    const failed = await loadCETournamentSnapshot();
+    expect(failed.tournaments).toEqual([]);
+    const ok = await loadCETournamentSnapshot();
+    expect(ok.tournaments.map((t) => t.id)).toEqual(['t-1']);
+    expect(ce.listTournaments).toHaveBeenCalledTimes(2);
+  });
+
+  it('never serves a schedule older than the max-stale bound', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-11-30T12:00:00Z'));
+    await loadCETournamentSnapshot();
+    vi.setSystemTime(Date.now() + CE_TOURNAMENTS_TTL_S * 5 * 1000 + 1);
+    vi.mocked(ce.getTournamentRoster).mockResolvedValue(['Fresh']);
+    const snap = await loadCETournamentSnapshot();
+    expect(snap.tournaments[0].roster).toEqual(['Fresh']);
+    vi.mocked(ce.getTournamentRoster).mockResolvedValue(['Existing One', 'Existing Two']);
+    vi.useRealTimers();
+  });
+
+  it('starts the viewer lookups without waiting for the schedule (≤2 rounds)', async () => {
+    memberStore.members = [{ state: 'verified', studentId: 'stu-a', relationship: 'self' }];
+    let releaseSchedule!: () => void;
+    vi.mocked(ce.listTournaments).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseSchedule = () =>
+            resolve([
+              {
+                id: 't-1', name: 'Spring Open', info: null, tournament_date: '2026-03-14',
+                start_time: '10:30:00', time_format: 'Blitz', registration_fee: 0, rounds: 7,
+                capacity: 20, status: 'open', registered_count: 2, branch_id: 'br-1',
+                branch: { id: 'br-1', name: 'Almaty Arena' },
+              },
+            ] as Awaited<ReturnType<typeof ce.listTournaments>>);
+        }),
+    );
+    const edges = await import('@/lib/family-link-invite');
+    vi.mocked(edges.getFamilyLinkedStudentIds).mockClear();
+    const p = loadCETournamentSnapshot();
+    await new Promise((r) => setTimeout(r, 0));
+    // Schedule still pending, but both first-round viewer lookups already ran.
+    expect(member.getVerifiedMembersForUser).toHaveBeenCalledTimes(1);
+    expect(edges.getFamilyLinkedStudentIds).toHaveBeenCalledTimes(1);
+    releaseSchedule();
+    expect((await p).tournaments).toHaveLength(1);
   });
 });

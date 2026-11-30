@@ -32,12 +32,15 @@ import type {
   CETournamentCard,
   CEBranchRef,
   CETournamentMember,
+  CETournamentRegistration,
 } from '@/lib/ce-tournaments-data';
 
 /** A verified family member the viewer may register/cancel. */
 export type CEMember = CETournamentMember;
 
 export type CEViewer =
+  /** The viewer part is still streaming in (schedule already on screen). */
+  | { state: 'pending' }
   | { state: 'logged_out' }
   | { state: 'unverified' }
   | { state: 'verified'; studentName: string | null; members?: CEMember[] };
@@ -52,6 +55,29 @@ const LOCALE_TAG: Record<string, string> = {
   ru: 'ru-RU',
   kz: 'kk-KZ',
 };
+
+/**
+ * The viewer half of the snapshot, streamed from the server after the shared
+ * schedule has rendered (see ChessEmpireTournaments).
+ */
+export interface CEStreamedViewer {
+  viewer: CEViewer;
+  registrationsByTournament: Record<string, CETournamentRegistration[]>;
+  primaryRegistrationByTournament: Record<string, string>;
+}
+
+/** Apply the viewer's registrations to schedule cards rendered without them. */
+export function withViewerRegistrations(
+  cards: CETournamentCard[],
+  v: CEStreamedViewer,
+): CETournamentCard[] {
+  return cards.map((c) => ({
+    ...c,
+    registration_id: v.primaryRegistrationByTournament[c.id] ?? null,
+    is_registered: c.id in v.primaryRegistrationByTournament,
+    registrations: v.registrationsByTournament[c.id] ?? [],
+  }));
+}
 
 /** A member the viewer picked to register/cancel — sends `student_id`. */
 type RegisterTarget = { studentId: string; name: string | null };
@@ -558,15 +584,25 @@ function BranchCard({
 export default function CETournamentsView({
   tournaments,
   branches,
-  viewer,
+  viewer: viewerProp,
+  viewerPromise,
   deepLinkTournamentId = null,
 }: {
   tournaments: CETournamentCard[];
   branches?: CEBranchRef[];
   viewer: CEViewer;
+  /**
+   * When set, `viewer` is `pending` and the real viewer (membership, family,
+   * registrations) arrives through this promise. Resolving it here — instead of
+   * a Suspense fallback swap — keeps the accordion state the visitor already
+   * changed while it streamed.
+   */
+  viewerPromise?: Promise<CEStreamedViewer>;
   deepLinkTournamentId?: string | null;
 }) {
   const t = useTranslations('ceTournaments');
+  const [streamedViewer, setStreamedViewer] = useState<CEViewer | null>(null);
+  const viewer = streamedViewer ?? viewerProp;
 
   const members: CEMember[] =
     viewer.state === 'verified' ? viewer.members ?? [] : [];
@@ -643,6 +679,29 @@ export default function CETournamentsView({
     }
   }, [deepLinkTournamentId, deepLinkBranchId, expandedBranchId]);
 
+  useEffect(() => {
+    if (!viewerPromise) return;
+    let live = true;
+    viewerPromise.then(
+      (v) => {
+        if (!live) return;
+        setStreamedViewer(v.viewer);
+        // Cards with an in-flight mutation keep their optimistic state.
+        setItems((prev) =>
+          withViewerRegistrations(prev, v).map((it, i) =>
+            pendingRef.current.has(it.id) ? prev[i] : it,
+          ),
+        );
+      },
+      () => {
+        if (live) setStreamedViewer({ state: 'logged_out' });
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [viewerPromise]);
+
   const setFeedback = useCallback((id: string, patch: PanelFeedback) => {
     setFeedbackById((prev) => ({ ...prev, [id]: { ...prev[id], ...patch } }));
   }, []);
@@ -699,6 +758,8 @@ export default function CETournamentsView({
 
   const handleRegister = useCallback(
     async (card: CETournamentCard, target?: RegisterTarget) => {
+      // Viewer still streaming in: the click can't be attributed yet.
+      if (viewer.state === 'pending') return;
       setFeedback(card.id, { error: null, notice: null });
 
       if (viewer.state === 'logged_out') {

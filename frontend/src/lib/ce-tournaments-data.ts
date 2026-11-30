@@ -27,6 +27,7 @@ import {
   getStudentDisplayName,
   getTournamentRoster,
 } from '@/lib/chess-empire-client';
+import { cachedShared, invalidateSharedCache } from '@/lib/shared-cache';
 
 /** Branches hidden from the public schedule (mirrors the vanilla page). */
 export const EXCLUDED_BRANCHES = ['НИШ', 'Online', 'Детский Дом'];
@@ -96,13 +97,40 @@ export interface CETournamentSnapshot {
   tournaments: CETournamentCard[];
 }
 
-export async function loadCETournamentSnapshot(): Promise<CETournamentSnapshot> {
-  let rawTournaments: Awaited<ReturnType<typeof listTournaments>> = [];
-  try {
-    rawTournaments = await listTournaments(true);
-  } catch (err) {
-    console.error('[ce-tournaments] schedule fetch failed', err);
-  }
+/** A schedule card without the viewer's registration fields (shared by every viewer). */
+export type CEPublicTournamentCard = Omit<
+  CETournamentCard,
+  'registration_id' | 'is_registered' | 'registrations'
+>;
+
+export interface CEPublicSchedule {
+  branches: CEBranchRef[];
+  tournaments: CEPublicTournamentCard[];
+}
+
+/** The viewer-specific half of the snapshot. */
+export interface CEViewerSnapshot {
+  membership: CEMembership;
+  studentName: string | null;
+  members: CETournamentMember[];
+  /** tournament id → every family member registered for it. */
+  registrationsByTournament: Record<string, CETournamentRegistration[]>;
+  /** tournament id → the PRIMARY member's registration id. */
+  primaryRegistrationByTournament: Record<string, string>;
+}
+
+/** Cache tag for the public schedule; dropped on every register/cancel. */
+export const CE_TOURNAMENTS_TAG = 'ce-tournaments';
+/** Rosters change on register/cancel made in the CE app too; the 15 s poll reads through this. */
+export const CE_TOURNAMENTS_TTL_S = 30;
+
+async function fetchCEPublicSchedule(): Promise<CEPublicSchedule> {
+  // Schedule and branch directory in parallel; a failed schedule throws so the
+  // empty answer is never cached. The branch directory is best-effort.
+  const [rawTournaments, branchRows] = await Promise.all([
+    listTournaments(true),
+    listBranches().catch(() => [] as Awaited<ReturnType<typeof listBranches>>),
+  ]);
 
   // Rosters for every upcoming tournament, in parallel. Each is best-effort —
   // a failed roster degrades to [] without sinking the whole snapshot.
@@ -112,113 +140,10 @@ export async function loadCETournamentSnapshot(): Promise<CETournamentSnapshot> 
   const rosterById = new Map<string, string[]>();
   rawTournaments.forEach((t, i) => rosterById.set(t.id, rosterLists[i] ?? []));
 
-  // Viewer membership + every family member's registrations + display names.
-  // A family account holds several verified links; each member's name and
-  // registration set is fetched in parallel and best-effort (a failure degrades
-  // that member to a null name / no registrations without sinking the snapshot).
-  let membership: CEMembership = 'logged_out';
-  let studentName: string | null = null;
-  let members: CETournamentMember[] = [];
-  // Per-tournament: all members registered (drives the multi-member UI).
-  const registrationsByTournament = new Map<string, CETournamentRegistration[]>();
-  // Per-tournament: the PRIMARY member's registration id (legacy single-link
-  // fields — kept byte-compatible with the poll route + other consumers).
-  const primaryRegistrationByTournament = new Map<string, string>();
-  try {
-    const { userId } = await auth();
-    if (userId) {
-      const verified = (await getVerifiedMembersForUser(userId)).filter(
-        (m): m is typeof m & { studentId: string } => !!m.studentId,
-      );
-      // Students reached ONLY through an accepted family edge (self-registered /
-      // cross-branch kids). Deduped against owned rows — a member row always wins
-      // over an edge — so an edge never double-lists a student already owned. This
-      // union is the whole point of the feature: without it edge-linked kids are
-      // registerable by the API but invisible in the picker. Best-effort ([] on
-      // failure) so it never blocks the owned members.
-      const ownedIds = new Set(verified.map((m) => m.studentId));
-      const familyEdges = (await getFamilyLinkedStudentIds(userId)).filter(
-        (f) => f.studentId && !ownedIds.has(f.studentId),
-      );
-
-      // One unified, resolvable member list: owned rows first (so 'self' /
-      // ordering wins for the primary), then edge-only students.
-      const resolvable: CETournamentMember[] = [
-        ...verified.map((m) => ({
-          studentId: m.studentId,
-          name: null as string | null,
-          relationship: m.relationship,
-          source: m.source,
-        })),
-        ...familyEdges.map((f) => ({
-          studentId: f.studentId,
-          name: f.name,
-          relationship: f.relationship as MemberRelationship,
-          // Edge students are real branch players registered via the CE API.
-          source: 'chess_empire' as MemberSource,
-        })),
-      ];
-
-      if (resolvable.length > 0) {
-        membership = 'verified';
-        // Deterministic primary — 'self' wins, else the first entry (owned rows
-        // lead), matching `pickPrimaryState` in the member lib. Edge-only
-        // students never take the primary slot unless nothing is owned.
-        const primary =
-          resolvable.find((m) => m.relationship === 'self') ?? resolvable[0];
-
-        const [names, regLists] = await Promise.all([
-          Promise.all(
-            resolvable.map((m) =>
-              getStudentDisplayName(m.studentId).catch(() => null),
-            ),
-          ),
-          Promise.all(
-            resolvable.map((m) =>
-              getStudentTournamentRegistrations(m.studentId).catch(() => []),
-            ),
-          ),
-        ]);
-
-        members = resolvable.map((m, i) => ({
-          studentId: m.studentId,
-          // Prefer a freshly-resolved display name; fall back to the edge's
-          // stored name when the live lookup returns nothing.
-          name: names[i] ?? m.name,
-          relationship: m.relationship,
-          source: m.source,
-        }));
-        studentName =
-          members.find((m) => m.studentId === primary.studentId)?.name ?? null;
-
-        resolvable.forEach((m, i) => {
-          for (const r of regLists[i]) {
-            const list = registrationsByTournament.get(r.tournament_id) ?? [];
-            list.push({ studentId: m.studentId, registrationId: r.id });
-            registrationsByTournament.set(r.tournament_id, list);
-            if (m.studentId === primary.studentId) {
-              primaryRegistrationByTournament.set(r.tournament_id, r.id);
-            }
-          }
-        });
-      } else {
-        membership = 'unverified';
-      }
-    }
-  } catch (err) {
-    console.error('[ce-tournaments] viewer resolution failed', err);
-  }
-
   // Branch accordion. Prefer the full CE branch directory so empty branches
   // still render (with a "No tournaments" badge) like the vanilla page; fall
   // back to branches derived from the tournament rows if the directory is
   // unavailable. Excludes EXCLUDED_BRANCHES either way.
-  let branchRows: Awaited<ReturnType<typeof listBranches>> = [];
-  try {
-    branchRows = await listBranches();
-  } catch {
-    branchRows = [];
-  }
   const branchMap = new Map<string, string>();
   for (const b of branchRows) {
     if (!EXCLUDED_BRANCHES.includes(b.name)) branchMap.set(b.id, b.name);
@@ -236,7 +161,7 @@ export async function loadCETournamentSnapshot(): Promise<CETournamentSnapshot> 
     .map(([id, name]) => ({ id, name }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  const tournaments: CETournamentCard[] = rawTournaments
+  const tournaments: CEPublicTournamentCard[] = rawTournaments
     .filter((t) => !(t.branch && EXCLUDED_BRANCHES.includes(t.branch.name)))
     .map((t) => {
       const roster = rosterById.get(t.id) ?? [];
@@ -260,11 +185,187 @@ export async function loadCETournamentSnapshot(): Promise<CETournamentSnapshot> 
           (t as { registration_deadline?: string | null }).registration_deadline ??
           null,
         roster,
-        registration_id: primaryRegistrationByTournament.get(t.id) ?? null,
-        is_registered: primaryRegistrationByTournament.has(t.id),
-        registrations: registrationsByTournament.get(t.id) ?? [],
       };
     });
 
-  return { membership, studentName, members, branches, tournaments };
+  return { branches, tournaments };
+}
+
+const cachedCEPublicSchedule = cachedShared('ce-tournaments-public', fetchCEPublicSchedule, {
+  ttlS: CE_TOURNAMENTS_TTL_S,
+  tags: () => [CE_TOURNAMENTS_TAG],
+});
+
+/**
+ * Tournaments, rosters and branches — identical for every viewer, so shared
+ * across requests (`CE_TOURNAMENTS_TTL_S`, tag `CE_TOURNAMENTS_TAG`).
+ */
+export async function loadCEPublicSchedule(): Promise<CEPublicSchedule> {
+  try {
+    return await cachedCEPublicSchedule();
+  } catch (err) {
+    console.error('[ce-tournaments] schedule fetch failed', err);
+    return { branches: [], tournaments: [] };
+  }
+}
+
+/** Drop the shared schedule (rosters/counts) after a registration change. */
+export function invalidateCETournaments(): void {
+  invalidateSharedCache(CE_TOURNAMENTS_TAG);
+}
+
+const LOGGED_OUT: CEViewerSnapshot = {
+  membership: 'logged_out',
+  studentName: null,
+  members: [],
+  registrationsByTournament: {},
+  primaryRegistrationByTournament: {},
+};
+
+/**
+ * Viewer membership + every family member's registrations + display names.
+ * Never cached (registrations are personal and change on every click). Two
+ * rounds: owned links ∥ family edges, then names ∥ registrations. A family
+ * account holds several verified links; each member's name and registration
+ * set is fetched best-effort (a failure degrades that member to a null name /
+ * no registrations without sinking the snapshot).
+ */
+export async function loadCEViewer(userId: string | null): Promise<CEViewerSnapshot> {
+  if (!userId) return LOGGED_OUT;
+  try {
+    // Students reached ONLY through an accepted family edge (self-registered /
+    // cross-branch kids) are unioned in below. The edge lookup is best-effort
+    // ([] on failure) so it never blocks the owned members.
+    const [verifiedRows, edgeRows] = await Promise.all([
+      getVerifiedMembersForUser(userId),
+      getFamilyLinkedStudentIds(userId).catch(
+        () => [] as Awaited<ReturnType<typeof getFamilyLinkedStudentIds>>,
+      ),
+    ]);
+    const verified = verifiedRows.filter(
+      (m): m is typeof m & { studentId: string } => !!m.studentId,
+    );
+    // Deduped against owned rows — a member row always wins over an edge — so
+    // an edge never double-lists a student already owned. Without the union
+    // edge-linked kids are registerable by the API but invisible in the picker.
+    const ownedIds = new Set(verified.map((m) => m.studentId));
+    const familyEdges = edgeRows.filter(
+      (f) => f.studentId && !ownedIds.has(f.studentId),
+    );
+
+    // One unified, resolvable member list: owned rows first (so 'self' /
+    // ordering wins for the primary), then edge-only students.
+    const resolvable: CETournamentMember[] = [
+      ...verified.map((m) => ({
+        studentId: m.studentId,
+        name: null as string | null,
+        relationship: m.relationship,
+        source: m.source,
+      })),
+      ...familyEdges.map((f) => ({
+        studentId: f.studentId,
+        name: f.name,
+        relationship: f.relationship as MemberRelationship,
+        // Edge students are real branch players registered via the CE API.
+        source: 'chess_empire' as MemberSource,
+      })),
+    ];
+
+    if (resolvable.length === 0) return { ...LOGGED_OUT, membership: 'unverified' };
+
+    // Deterministic primary — 'self' wins, else the first entry (owned rows
+    // lead), matching `pickPrimaryState` in the member lib. Edge-only
+    // students never take the primary slot unless nothing is owned.
+    const primary =
+      resolvable.find((m) => m.relationship === 'self') ?? resolvable[0];
+
+    const [names, regLists] = await Promise.all([
+      Promise.all(
+        resolvable.map((m) =>
+          getStudentDisplayName(m.studentId).catch(() => null),
+        ),
+      ),
+      Promise.all(
+        resolvable.map((m) =>
+          getStudentTournamentRegistrations(m.studentId).catch(() => []),
+        ),
+      ),
+    ]);
+
+    const members = resolvable.map((m, i) => ({
+      studentId: m.studentId,
+      // Prefer a freshly-resolved display name; fall back to the edge's
+      // stored name when the live lookup returns nothing.
+      name: names[i] ?? m.name,
+      relationship: m.relationship,
+      source: m.source,
+    }));
+
+    const registrationsByTournament: Record<string, CETournamentRegistration[]> = {};
+    const primaryRegistrationByTournament: Record<string, string> = {};
+    resolvable.forEach((m, i) => {
+      for (const r of regLists[i]) {
+        (registrationsByTournament[r.tournament_id] ??= []).push({
+          studentId: m.studentId,
+          registrationId: r.id,
+        });
+        if (m.studentId === primary.studentId) {
+          primaryRegistrationByTournament[r.tournament_id] = r.id;
+        }
+      }
+    });
+
+    return {
+      membership: 'verified',
+      studentName:
+        members.find((m) => m.studentId === primary.studentId)?.name ?? null,
+      members,
+      registrationsByTournament,
+      primaryRegistrationByTournament,
+    };
+  } catch (err) {
+    console.error('[ce-tournaments] viewer resolution failed', err);
+    // Same outcome as before: a failed lookup leaves the signed-in viewer
+    // without membership rather than sinking the schedule.
+    return LOGGED_OUT;
+  }
+}
+
+/** Merge the shared schedule with one viewer's registrations. */
+export function mergeCESnapshot(
+  schedule: CEPublicSchedule,
+  viewer: CEViewerSnapshot,
+): CETournamentSnapshot {
+  return {
+    membership: viewer.membership,
+    studentName: viewer.studentName,
+    members: viewer.members,
+    branches: schedule.branches,
+    tournaments: schedule.tournaments.map((t) => ({
+      ...t,
+      registration_id: viewer.primaryRegistrationByTournament[t.id] ?? null,
+      is_registered: t.id in viewer.primaryRegistrationByTournament,
+      registrations: viewer.registrationsByTournament[t.id] ?? [],
+    })),
+  };
+}
+
+/** The viewer's Clerk id, or null when signed out / auth unavailable. */
+export async function resolveCEViewerUserId(): Promise<string | null> {
+  try {
+    return (await auth()).userId ?? null;
+  } catch (err) {
+    console.error('[ce-tournaments] viewer resolution failed', err);
+    return null;
+  }
+}
+
+/** Shared schedule (cached) and the viewer's part (fresh), in parallel. */
+export async function loadCETournamentSnapshot(): Promise<CETournamentSnapshot> {
+  const userId = await resolveCEViewerUserId();
+  const [schedule, viewer] = await Promise.all([
+    loadCEPublicSchedule(),
+    loadCEViewer(userId),
+  ]);
+  return mergeCESnapshot(schedule, viewer);
 }

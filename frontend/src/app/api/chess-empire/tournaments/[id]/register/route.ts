@@ -25,6 +25,7 @@ import {
   getStudentTournamentRegistrations,
   ChessEmpireAPIError,
 } from '@/lib/chess-empire-client';
+import { invalidateCETournaments } from '@/lib/ce-tournaments-data';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -197,6 +198,8 @@ export async function POST(req: Request, ctx: RouteContext) {
 
   try {
     const result = await registerForTournament(id, resolved.studentId, 'web');
+    // Rosters and counts are in the shared schedule cache.
+    invalidateCETournaments();
     return NextResponse.json({ ...result, ok: true });
   } catch (err) {
     if (err instanceof ChessEmpireAPIError) {
@@ -229,6 +232,7 @@ export async function DELETE(req: Request, ctx: RouteContext) {
       );
     }
     await cancelTournamentRegistration(registration.id);
+    invalidateCETournaments();
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof ChessEmpireAPIError) {

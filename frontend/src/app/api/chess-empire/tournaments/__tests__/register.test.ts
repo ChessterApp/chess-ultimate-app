@@ -64,6 +64,12 @@ vi.mock('@/lib/chess-empire-client', () => {
   };
 });
 
+// The shared schedule cache (rosters/counts) must be dropped on every change.
+const invalidateMock = vi.fn();
+vi.mock('@/lib/ce-tournaments-data', () => ({
+  invalidateCETournaments: () => invalidateMock(),
+}));
+
 import { POST, DELETE } from '../[id]/register/route';
 import { ChessEmpireAPIError } from '@/lib/chess-empire-client';
 
@@ -108,6 +114,31 @@ beforeEach(() => {
   registerMock.mockReset();
   cancelMock.mockReset();
   listRegsMock.mockReset();
+  invalidateMock.mockReset();
+});
+
+describe('shared schedule cache invalidation', () => {
+  it('a successful register drops the cached schedule', async () => {
+    registerMock.mockResolvedValue({ ok: true, registration_id: 'reg-1' });
+    expect((await POST(postReq(), ctx('t1'))).status).toBe(200);
+    expect(invalidateMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('a successful cancel drops the cached schedule', async () => {
+    listRegsMock.mockResolvedValue([{ id: 'reg-1', tournament_id: 't1' }]);
+    cancelMock.mockResolvedValue(undefined);
+    expect((await DELETE(delReq(), ctx('t1'))).status).toBe(200);
+    expect(invalidateMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('a rejected or failed register leaves the cache alone', async () => {
+    memberStore.members = [];
+    await POST(postReq(), ctx('t1'));
+    registerMock.mockRejectedValue(new Error('down'));
+    memberStore.members = [...SINGLE];
+    expect((await POST(postReq(), ctx('t1'))).status).toBe(502);
+    expect(invalidateMock).not.toHaveBeenCalled();
+  });
 });
 
 describe('POST /api/chess-empire/tournaments/[id]/register', () => {
