@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogTitle,
@@ -15,6 +16,7 @@ interface UserGameSelectProps {
 }
 
 const UserChessDotComGameSelect: React.FC<UserGameSelectProps> = ({ loadPGN }) => {
+  const t = useTranslations("gameImport");
   const [open, setOpen] = useState(false);
 
   const handleOpen = () => setOpen(true);
@@ -37,7 +39,7 @@ const UserChessDotComGameSelect: React.FC<UserGameSelectProps> = ({ loadPGN }) =
             fontWeight: 'medium',
           }}
         >
-          Select Chess.com Game
+          {t('selectChessCom')}
         </Button>
       </Stack>
 
@@ -72,7 +74,7 @@ const UserChessDotComGameSelect: React.FC<UserGameSelectProps> = ({ loadPGN }) =
             mb: 2,
           }}
         >
-          Select a Recent Chess.com Game
+          {t('selectRecentChessCom')}
         </DialogTitle>
 
         <DialogContent sx={{ p: 0 }}>
@@ -102,7 +104,7 @@ const UserChessDotComGameSelect: React.FC<UserGameSelectProps> = ({ loadPGN }) =
               minWidth: 100,
             }}
           >
-            Close
+            {t('close')}
           </Button>
         </DialogActions>
       </Dialog>

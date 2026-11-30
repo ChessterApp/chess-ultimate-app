@@ -347,7 +347,10 @@
     "analysis": "Талдау",
     "dashboard": "Басты",
     "coach": "AI",
-    "games": "Ойындар"
+    "games": "Ойындар",
+    "courses": "Курстар",
+    "gameReview": "Ойынды талдау",
+    "breadcrumb": "Навигация"
   },
   "gamesHub": {
     "title": "Ойындар",
@@ -522,7 +525,13 @@
       "cancel": "Болдырмау",
       "clearAll": "Барлығын тазалау",
       "applyGetPuzzle": "Қолдану және жұмбақ алу"
-    }
+    },
+    "toasts": {
+      "tooManyRequests": "Сұраулар тым көп — сәл баяулашы",
+      "timedOut": "Күту уақыты бітті — қайталап көр",
+      "network": "Желі қатесі — қосылымды тексер"
+    },
+    "ratingNA": "жоқ"
   },
   "opponent": {
     "title": "Қарсылас талдауы",
@@ -930,7 +939,14 @@
     "analyzing": "Талдау...",
     "uploadBoardPhoto": "Тақта фотосын жүктеу",
     "analyzingPosition": "Позицияны талдау...",
-    "done": "Дайын"
+    "done": "Дайын",
+    "puzzleMode": "Жұмбақ режимі",
+    "playMode": "Ойын режимі",
+    "gameAnalysisMode": "Ойынды талдау",
+    "whiteToPlay": "Ақтардың жүрісі",
+    "blackToPlay": "Қаралардың жүрісі",
+    "pieceAnalysis": "Фигураларды талдау",
+    "boardPreviewAlt": "Тақтаны алдын ала көру"
   },
   "playerSearch": {
     "eloMinPlaceholder": "1000",
@@ -1378,7 +1394,27 @@
         "goToEnd": "Соңына",
         "flip": "Тақтаны аудару"
       },
-      "notationEmpty": "Бастау үшін тақтада жүріс жаса."
+      "notationEmpty": "Бастау үшін тақтада жүріс жаса.",
+      "twic": {
+        "positionStats": "Позиция статистикасы",
+        "candidateMoves": "Мүмкін жүрістер",
+        "noData": "Біздің базада бұл позиция бойынша дерек жоқ.",
+        "winPct": "Жеңіс %",
+        "drawPct": "Тең %",
+        "lossPct": "Жеңіліс %",
+        "avgElo": "Орт. Эло",
+        "totalSuffix": " ({count, number})",
+        "searchPlayer": "Ойыншы аты бойынша іздеу...",
+        "both": "Екеуі де",
+        "noGames": "Бұл позицияда ойындар табылмады.",
+        "loadFailed": "Деректерді жүктеу мүмкін болмады. Қайталап көр.",
+        "signInRequired": "Ойындарды іздеу үшін кір"
+      },
+      "toasts": {
+        "gameDeleted": "Ойын жойылды",
+        "loadingGame": "Ойын жүктелуде...",
+        "loadingLichessGame": "Lichess-тен ойын жүктелуде..."
+      }
     }
   },
   "onboarding": {
@@ -3764,5 +3800,55 @@
     "deleteMessage": "«{name}» жойылсын ба? Ондағы {count, plural, other {# ойынды}} 30 күн ішінде қалпына келтіруге болады.",
     "deleteConfirm": "Жою",
     "cancel": "Болдырмау"
+  },
+  "gameImport": {
+    "selectLichess": "Lichess ойынын таңдау",
+    "selectRecentLichess": "Lichess-тегі соңғы ойынды таңда",
+    "selectChessCom": "Chess.com ойынын таңдау",
+    "selectRecentChessCom": "Chess.com-дағы соңғы ойынды таңда",
+    "close": "Жабу",
+    "lichessUsername": "Lichess атауы",
+    "chessComUsername": "Chess.com атауы",
+    "enterUsername": "Соңғы ойындарды жүктеу үшін ойыншы атын енгіз",
+    "noGames": "Бұл ойыншының ойындары табылмады",
+    "won": "Жеңіс",
+    "lost": "Жеңіліс",
+    "draw": "Тең",
+    "white": "ақтар",
+    "black": "қаралар",
+    "speeds": {
+      "ultrabullet": "Ультрабуллет",
+      "bullet": "Буллет",
+      "blitz": "Блиц",
+      "rapid": "Рапид",
+      "classical": "Классика",
+      "correspondence": "Хат арқылы",
+      "daily": "Күнделікті"
+    },
+    "pgn": {
+      "title": "PGN файлын жүктеу",
+      "subtitle": "Ойыныңды талдау үшін бір PGN файлын жүкте",
+      "choose": "PGN файлын таңдау",
+      "selected": "Таңдалған файл:",
+      "invalid": "Дұрыс .pgn файлын жүкте",
+      "empty": "Таңдалған файл бос сияқты",
+      "readError": "Файлды оқу мүмкін болмады"
+    }
+  },
+  "routeError": {
+    "tryAgain": "Қайталап көру",
+    "goToDashboard": "Басты бетке",
+    "backToProfile": "Профильге оралу",
+    "settingsTitle": "Баптаулар қатесі",
+    "settingsBody": "Баптауларды жүктеу мүмкін болмады. Қайталап көрейік.",
+    "databaseTitle": "Дебюттер базасын ашу мүмкін болмады",
+    "databaseBody": "Дебюттер базасын жүктегенде бірдеңе дұрыс болмады. Қайталап көрейік.",
+    "puzzleTitle": "Жұмбақтарды жүктеу мүмкін болмады",
+    "puzzleBody": "Жұмбақтарды жүктегенде бірдеңе дұрыс болмады. Қайталап көрейік."
+  },
+  "gameFetch": {
+    "noGames": "Бұл ойыншының ойындары табылмады",
+    "userNotFound": "Ойыншы табылмады",
+    "fetchFailed": "Ойындарды жүктеу мүмкін болмады"
   }
 }

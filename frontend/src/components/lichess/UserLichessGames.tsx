@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useLocalStorage } from "usehooks-ts";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   UserGame,
   fetchUserRecentGames,
   getSpeedColor,
-  getSpeedLabel,
-  formatGameDate
 } from "./LichessTypes";
 import {
   Box,
@@ -32,6 +31,8 @@ interface UserGameProp {
 }
 
 export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
+  const t = useTranslations("gameImport");
+  const format = useFormatter();
   const [requestCount, setRequestCount] = useState(0);
   const [lichessUsername, setLichessUsername] = useLocalStorage(
     "lichess-username",
@@ -84,13 +85,13 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
     let backgroundColor = "";
 
     if (isDraw || game.status === "draw" || game.status === "stalemate") {
-      resultText = "Draw";
+      resultText = t("draw");
       backgroundColor = "text.secondary";
     } else if (userIsWinner) {
-      resultText = "Won";
+      resultText = t("won");
       backgroundColor = "success.main";
     } else if (game.winner) {
-      resultText = "Lost";
+      resultText = t("lost");
       backgroundColor = "error.main";
     } else {
       resultText = game.status.charAt(0).toUpperCase() + game.status.slice(1);
@@ -123,7 +124,7 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
       <Box display="flex" justifyContent="center" mb={2}>
         <FormControl>
           <TextField
-            label="Lichess Username"
+            label={t("lichessUsername")}
             variant="outlined"
             value={lichessUsername}
             onChange={(e) => setLichessUsername(e.target.value)}
@@ -151,7 +152,7 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
 
       {!lichessUsername ? (
         <Typography textAlign="center" color="text.secondary">
-          Enter a username to load recent games
+          {t("enterUsername")}
         </Typography>
       ) : loading ? (
         <Box display="flex" justifyContent="center" mt={4}>
@@ -159,7 +160,7 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
         </Box>
       ) : games.length === 0 ? (
         <Typography textAlign="center" color="text.secondary">
-          No games found for this user
+          {t("noGames")}
         </Typography>
       ) : (
         <List sx={{ maxHeight: 400, overflowY: "auto" }}>
@@ -185,9 +186,9 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
                   <Box display="flex" alignItems="center">
                     {getSpeedIcon(game.speed)}
                     <span>
-                      {`${game.players.white.user?.name || "white"} (${
+                      {`${game.players.white.user?.name || t("white")} (${
                         game.players.white.rating || "?"
-                      }) vs ${game.players.black.user?.name || "black"} (${
+                      }) vs ${game.players.black.user?.name || t("black")} (${
                         game.players.black.rating || "?"
                       })`}
                     </span>
@@ -197,7 +198,7 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
                 secondary={
                   <Box display="flex" alignItems="center" gap={1}>
                     <Chip
-                      label={getSpeedLabel(game.speed)}
+                      label={t.has(`speeds.${game.speed}`) ? t(`speeds.${game.speed}`) : game.speed}
                       size="small"
                       sx={{
                         backgroundColor: getSpeedColor(game.speed),
@@ -205,7 +206,7 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
                         fontSize: "0.7rem",
                       }}
                     />
-                    <span>{formatGameDate(game.lastMoveAt)}</span>
+                    <span>{format.dateTime(new Date(game.lastMoveAt), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
                   </Box>
                 }
                 primaryTypographyProps={{

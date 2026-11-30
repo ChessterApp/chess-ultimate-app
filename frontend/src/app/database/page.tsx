@@ -503,9 +503,9 @@ export default function DebutPage() {
         return next;
       });
       setActiveTab(lastHomeTabRef.current);
-      setSnackbar({ open: true, msg: 'Game deleted', severity: 'success' });
+      setSnackbar({ open: true, msg: t('explorer.toasts.gameDeleted'), severity: 'success' });
     }
-  }, [activeTab, deleteUserGame, discardAutoSave]);
+  }, [activeTab, deleteUserGame, discardAutoSave, t]);
 
   // ─── Voice notes on moves (saved own games; read-only for shared databases) ───
   const voiceGameId = activeGameForTree && !activeGameForTree.isDraft && isActiveGameTree ? activeGameForTree.id : null;
@@ -1022,7 +1022,7 @@ export default function DebutPage() {
     let pgnText = game.pgn;
     if (!pgnText && game.id && (game.pgn_offset !== undefined || game.pgn_length !== undefined)) {
       try {
-        setSnackbar({ open: true, msg: 'Loading game...', severity: 'success' });
+        setSnackbar({ open: true, msg: t('explorer.toasts.loadingGame'), severity: 'success' });
         pgnText = await fetchGamePgn(Number(game.id));
       } catch (e: any) {
         setSnackbar({ open: true, msg: e.message || 'Failed to load PGN', severity: 'error' });
@@ -1033,7 +1033,7 @@ export default function DebutPage() {
     // Fetch PGN for Lichess games on demand
     if (!pgnText && game.source === 'lichess' && game.id) {
       try {
-        setSnackbar({ open: true, msg: 'Loading game from Lichess...', severity: 'success' });
+        setSnackbar({ open: true, msg: t('explorer.toasts.loadingLichessGame'), severity: 'success' });
         pgnText = await fetchLichessPgn(String(game.id));
       } catch (e: any) {
         setSnackbar({ open: true, msg: e.message || 'Failed to load Lichess PGN', severity: 'error' });

@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useLocalStorage } from "usehooks-ts";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   ChessDotComGame,
   fetchUserRecentGames,
-  formatGameDate,
   getTimeClassColor,
-  getTimeClassLabel,
 } from "./ChessDotComTypes";
 import {
   Box,
@@ -31,6 +30,8 @@ interface UserGameProp {
 }
 
 export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp) {
+  const t = useTranslations("gameImport");
+  const format = useFormatter();
   const [requestCount, setRequestCount] = useState(0);
   const [chessdotcomUsername, setChessdotcomUsername] = useLocalStorage(
     "chessdotcom-username",
@@ -79,11 +80,11 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
 
     let resultText = "";
     if (userPlayer.result === "win") {
-      resultText = "Won";
+      resultText = t("won");
     } else if (userPlayer.result === "resigned" || userPlayer.result === "timeout" || userPlayer.result === "checkmated") {
-      resultText = "Lost";
+      resultText = t("lost");
     } else if (userPlayer.result === "agreed" || userPlayer.result === "stalemate" || userPlayer.result === "repetition" || userPlayer.result === "insufficient") {
-      resultText = "Draw";
+      resultText = t("draw");
     } else {
       resultText = userPlayer.result;
     }
@@ -119,7 +120,7 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
       <Box display="flex" justifyContent="center" mb={2}>
         <FormControl>
           <TextField
-            label="Chess.com Username"
+            label={t("chessComUsername")}
             variant="outlined"
             value={chessdotcomUsername}
             onChange={(e) => setChessdotcomUsername(e.target.value)}
@@ -147,7 +148,7 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
 
       {!chessdotcomUsername ? (
         <Typography textAlign="center" color="text.secondary">
-          Enter a username to load recent games
+          {t("enterUsername")}
         </Typography>
       ) : loading ? (
         <Box display="flex" justifyContent="center" mt={4}>
@@ -155,7 +156,7 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
         </Box>
       ) : games.length === 0 ? (
         <Typography textAlign="center" color="text.secondary">
-          No games found for this user
+          {t("noGames")}
         </Typography>
       ) : (
         <List sx={{ maxHeight: 400, overflowY: "auto" }}>
@@ -189,7 +190,7 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
                 secondary={
                   <Box display="flex" alignItems="center" gap={1}>
                     <Chip
-                      label={getTimeClassLabel(game.time_class)}
+                      label={t.has(`speeds.${game.time_class}`) ? t(`speeds.${game.time_class}`) : game.time_class}
                       size="small"
                       sx={{
                         backgroundColor: getTimeClassColor(game.time_class),
@@ -197,7 +198,7 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
                         fontSize: "0.7rem",
                       }}
                     />
-                    <span>{formatGameDate(game.end_time)}</span>
+                    <span>{format.dateTime(new Date(game.end_time * 1000), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
                   </Box>
                 }
                 primaryTypographyProps={{

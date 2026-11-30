@@ -87,38 +87,6 @@ export const fetchUserRecentGames = async (
 };
 
 /**
- * Formats a Unix timestamp to a readable date string
- * @param timestamp Unix timestamp in seconds
- * @returns Formatted date string (e.g., "Jan 4, 2025 at 00:08")
- */
-export const formatGameDate = (timestamp: number): string => {
-    const date = new Date(timestamp * 1000);
-    return date.toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    });
-};
-
-/**
- * Gets the time class icon/label for display
- * @param timeClass Chess.com time class (bullet, blitz, rapid, daily)
- * @returns Display label
- */
-export const getTimeClassLabel = (timeClass: string): string => {
-    const labels: { [key: string]: string } = {
-        bullet: "Bullet",
-        blitz: "Blitz",
-        rapid: "Rapid",
-        daily: "Daily",
-        classical: "Classical",
-    };
-    return labels[timeClass] || timeClass;
-};
-
-/**
  * Gets a color code for the time class
  * @param timeClass Chess.com time class
  * @returns Hex color code

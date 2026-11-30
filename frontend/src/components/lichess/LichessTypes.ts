@@ -34,36 +34,6 @@ export const getSpeedColor = (speed: string): string => {
   }
 };
 
-export const getSpeedLabel = (speed: string): string => {
-  switch (speed) {
-    case "ultrabullet":
-      return "UltraBullet";
-    case "bullet":
-      return "Bullet";
-    case "blitz":
-      return "Blitz";
-    case "rapid":
-      return "Rapid";
-    case "classical":
-      return "Classical";
-    case "correspondence":
-      return "Correspondence";
-    default:
-      return speed.charAt(0).toUpperCase() + speed.slice(1);
-  }
-};
-
-export const formatGameDate = (timestamp: number): string => {
-  const date = new Date(timestamp);
-  return date.toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-};
-
 import { apiFetch, ApiError } from '@/lib/api';
 
 export const fetchUserRecentGames = async (

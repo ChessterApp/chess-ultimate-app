@@ -5,6 +5,7 @@
  */
 
 import React, { useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   Box,
   CircularProgress,
@@ -44,6 +45,8 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
   fen,
   onMoveClick,
 }) => {
+  const t = useTranslations("debut.explorer");
+  const format = useFormatter();
   const theme = useTheme();
   const [playerSearch, setPlayerSearch] = useState("");
   const [playerColor, setPlayerColor] = useState<"white" | "black" | "">("");
@@ -109,11 +112,11 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
         <Stack direction="row" alignItems="center" spacing={1}>
           <StorageIcon sx={{ color: "primary.main" }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            Position Statistics
+            {t('twic.positionStats')}
           </Typography>
           {candidatesData && (
             <Chip
-              label={`${(candidatesData.total_games ?? 0).toLocaleString()} games with this position`}
+              label={t("gamesWithPosition", { count: candidatesData.total_games ?? 0 })}
               size="small"
               sx={{ ml: 1 }}
             />
@@ -124,7 +127,7 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
       {/* Candidate Moves Section */}
       <Box sx={{ p: 2 }}>
         <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 600 }}>
-          Candidate Moves
+          {t('twic.candidateMoves')}
         </Typography>
 
         {candidatesLoading && (
@@ -135,13 +138,13 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
 
         {candidatesError && (
           <Typography variant="body2" color="error" sx={{ py: 2 }}>
-            {candidatesError}
+            {t('twic.loadFailed')}
           </Typography>
         )}
 
         {candidatesData && candidatesData.moves.length === 0 && (
           <Typography variant="body2" color="text.secondary" sx={{ py: 2 }}>
-            No data for this position in our database.
+            {t('twic.noData')}
           </Typography>
         )}
 
@@ -150,21 +153,21 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
             <Table size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 600 }}>Move</TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>{t('moveTree.move')}</TableCell>
                   <TableCell align="right" sx={{ fontWeight: 600 }}>
-                    Games
+                    {t('moveTree.games')}
                   </TableCell>
                   <TableCell align="right" sx={{ fontWeight: 600 }}>
-                    Win%
+                    {t('twic.winPct')}
                   </TableCell>
                   <TableCell align="right" sx={{ fontWeight: 600 }}>
-                    Draw%
+                    {t('twic.drawPct')}
                   </TableCell>
                   <TableCell align="right" sx={{ fontWeight: 600 }}>
-                    Loss%
+                    {t('twic.lossPct')}
                   </TableCell>
                   <TableCell align="right" sx={{ fontWeight: 600 }}>
-                    Avg Elo
+                    {t('twic.avgElo')}
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -191,7 +194,7 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
                     </TableCell>
                     <TableCell align="right">
                       <Typography variant="body2">
-                        {(move.games ?? 0).toLocaleString()}
+                        {format.number(move.games ?? 0)}
                       </Typography>
                     </TableCell>
                     <TableCell align="right">
@@ -242,8 +245,8 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
           onClick={() => setShowGames(!showGames)}
         >
           <Typography variant="subtitle2" sx={{ fontWeight: 600, flex: 1 }}>
-            Master Games
-            {gamesData && ` (${gamesData.total})`}
+            {t('masterGames')}
+            {gamesData && t('twic.totalSuffix', { count: gamesData.total })}
           </Typography>
           <IconButton size="small">
             {showGames ? <ExpandLessIcon /> : <ExpandMoreIcon />}
@@ -256,7 +259,7 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
             <Stack spacing={2} sx={{ mb: 2 }}>
               <TextField
                 size="small"
-                placeholder="Search by player name..."
+                placeholder={t('twic.searchPlayer')}
                 value={playerSearch}
                 onChange={(e) => setPlayerSearch(e.target.value)}
                 InputProps={{
@@ -271,9 +274,9 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
                 size="small"
                 fullWidth
               >
-                <ToggleButton value="">Both</ToggleButton>
-                <ToggleButton value="white">White</ToggleButton>
-                <ToggleButton value="black">Black</ToggleButton>
+                <ToggleButton value="">{t('twic.both')}</ToggleButton>
+                <ToggleButton value="white">{t('table.white')}</ToggleButton>
+                <ToggleButton value="black">{t('table.black')}</ToggleButton>
               </ToggleButtonGroup>
             </Stack>
 
@@ -285,13 +288,13 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
 
             {gamesError && (
               <Typography variant="body2" color="error" sx={{ py: 2 }}>
-                {gamesError}
+                {gamesError === 'Authentication required for game search' ? t('twic.signInRequired') : t('twic.loadFailed')}
               </Typography>
             )}
 
             {gamesData && gamesData.games.length === 0 && (
               <Typography variant="body2" color="text.secondary" sx={{ py: 2 }}>
-                No games found for this position.
+                {t('twic.noGames')}
               </Typography>
             )}
 

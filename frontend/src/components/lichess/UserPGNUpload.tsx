@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
     Button,
     Typography,
@@ -14,6 +15,7 @@ interface PGNUploaderProps {
 }
 
 const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
+    const t = useTranslations("gameImport");
     const [fileName, setFileName] = useState("");
     const [error, setError] = useState("");
 
@@ -24,7 +26,7 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
         setError(""); // Clear any previous errors
 
         if (!file.name.endsWith(".pgn")) {
-            setError("Please upload a valid .pgn file");
+            setError(t("pgn.invalid"));
             return;
         }
 
@@ -35,12 +37,12 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
                 setFileName(file.name);
                 loadPGN(content);
             } else {
-                setError("The selected file appears to be empty");
+                setError(t("pgn.empty"));
             }
         };
 
         reader.onerror = () => {
-            setError("Error reading the file");
+            setError(t("pgn.readError"));
         };
 
         reader.readAsText(file);
@@ -63,7 +65,7 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
                     textAlign: "center"
                 }}
             >
-                Upload PGN File
+                {t('pgn.title')}
             </Typography>
 
             <Typography
@@ -74,7 +76,7 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
                     textAlign: "center"
                 }}
             >
-                Upload a single PGN file to analyze your game
+                {t('pgn.subtitle')}
             </Typography>
 
             {error && (
@@ -108,7 +110,7 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
                         py: 1.5,
                     }}
                 >
-                    Choose PGN File
+                    {t('pgn.choose')}
                     <input
                         type="file"
                         accept=".pgn"
@@ -133,7 +135,7 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
                             variant="body2"
                             sx={{ color: "text.secondary" }}
                         >
-                            Selected file:
+                            {t('pgn.selected')}
                         </Typography>
                         <Typography
                             variant="body1"

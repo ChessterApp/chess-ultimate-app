@@ -347,7 +347,10 @@
     "analysis": "Анализ",
     "dashboard": "Главная",
     "coach": "ИИ Тренер",
-    "games": "Игры"
+    "games": "Игры",
+    "courses": "Курсы",
+    "gameReview": "Разбор партии",
+    "breadcrumb": "Навигация"
   },
   "gamesHub": {
     "title": "Игры",
@@ -522,7 +525,13 @@
       "cancel": "Отмена",
       "clearAll": "Очистить всё",
       "applyGetPuzzle": "Применить и получить задачу"
-    }
+    },
+    "toasts": {
+      "tooManyRequests": "Слишком много запросов — чуть помедленнее",
+      "timedOut": "Время ожидания истекло — попробуй ещё раз",
+      "network": "Ошибка сети — проверь подключение"
+    },
+    "ratingNA": "нет"
   },
   "opponent": {
     "title": "Анализ соперника",
@@ -930,7 +939,14 @@
     "analyzing": "Анализ...",
     "uploadBoardPhoto": "Загрузить фото доски",
     "analyzingPosition": "Анализ позиции...",
-    "done": "Готово"
+    "done": "Готово",
+    "puzzleMode": "Режим задач",
+    "playMode": "Режим игры",
+    "gameAnalysisMode": "Анализ партии",
+    "whiteToPlay": "Ход белых",
+    "blackToPlay": "Ход чёрных",
+    "pieceAnalysis": "Анализ фигур",
+    "boardPreviewAlt": "Предпросмотр доски"
   },
   "playerSearch": {
     "eloMinPlaceholder": "1000",
@@ -1378,7 +1394,27 @@
         "goToEnd": "В конец",
         "flip": "Перевернуть доску"
       },
-      "notationEmpty": "Сделай ход на доске, чтобы начать."
+      "notationEmpty": "Сделай ход на доске, чтобы начать.",
+      "twic": {
+        "positionStats": "Статистика позиции",
+        "candidateMoves": "Возможные ходы",
+        "noData": "В нашей базе нет данных по этой позиции.",
+        "winPct": "Победы %",
+        "drawPct": "Ничьи %",
+        "lossPct": "Поражения %",
+        "avgElo": "Ср. Эло",
+        "totalSuffix": " ({count, number})",
+        "searchPlayer": "Поиск по имени игрока...",
+        "both": "Оба",
+        "noGames": "В этой позиции партий не нашлось.",
+        "loadFailed": "Не удалось загрузить данные. Попробуй ещё раз.",
+        "signInRequired": "Войди, чтобы искать партии"
+      },
+      "toasts": {
+        "gameDeleted": "Партия удалена",
+        "loadingGame": "Загружаем партию...",
+        "loadingLichessGame": "Загружаем партию с Lichess..."
+      }
     }
   },
   "onboarding": {
@@ -3764,5 +3800,55 @@
     "deleteMessage": "Удалить «{name}»? {count, plural, one {Её # партию} few {Её # партии} many {Её # партий} other {Её # партии}} можно будет восстановить в течение 30 дней.",
     "deleteConfirm": "Удалить",
     "cancel": "Отмена"
+  },
+  "gameImport": {
+    "selectLichess": "Выбрать партию с Lichess",
+    "selectRecentLichess": "Выбери недавнюю партию с Lichess",
+    "selectChessCom": "Выбрать партию с Chess.com",
+    "selectRecentChessCom": "Выбери недавнюю партию с Chess.com",
+    "close": "Закрыть",
+    "lichessUsername": "Имя на Lichess",
+    "chessComUsername": "Имя на Chess.com",
+    "enterUsername": "Введи имя игрока, чтобы загрузить недавние партии",
+    "noGames": "У этого игрока не нашлось партий",
+    "won": "Победа",
+    "lost": "Поражение",
+    "draw": "Ничья",
+    "white": "белые",
+    "black": "чёрные",
+    "speeds": {
+      "ultrabullet": "Ультрапуля",
+      "bullet": "Пуля",
+      "blitz": "Блиц",
+      "rapid": "Рапид",
+      "classical": "Классика",
+      "correspondence": "По переписке",
+      "daily": "Ежедневные"
+    },
+    "pgn": {
+      "title": "Загрузить PGN-файл",
+      "subtitle": "Загрузи один PGN-файл, чтобы разобрать свою партию",
+      "choose": "Выбрать PGN-файл",
+      "selected": "Выбран файл:",
+      "invalid": "Загрузи файл с расширением .pgn",
+      "empty": "Похоже, выбранный файл пустой",
+      "readError": "Не удалось прочитать файл"
+    }
+  },
+  "routeError": {
+    "tryAgain": "Попробовать ещё раз",
+    "goToDashboard": "На главную",
+    "backToProfile": "Назад в профиль",
+    "settingsTitle": "Ошибка настроек",
+    "settingsBody": "Не получилось загрузить настройки. Давай попробуем ещё раз.",
+    "databaseTitle": "Не получилось открыть базу дебютов",
+    "databaseBody": "Что-то пошло не так при загрузке базы дебютов. Давай попробуем ещё раз.",
+    "puzzleTitle": "Не получилось загрузить задачи",
+    "puzzleBody": "Что-то пошло не так при загрузке задач. Давай попробуем ещё раз."
+  },
+  "gameFetch": {
+    "noGames": "У этого игрока не нашлось партий",
+    "userNotFound": "Игрок не найден",
+    "fetchFailed": "Не удалось загрузить партии"
   }
 }

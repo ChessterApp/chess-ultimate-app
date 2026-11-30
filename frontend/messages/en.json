@@ -347,7 +347,10 @@
     "analysis": "Analysis",
     "dashboard": "Dashboard",
     "coach": "AI Coach",
-    "games": "Games"
+    "games": "Games",
+    "courses": "Courses",
+    "gameReview": "Game Review",
+    "breadcrumb": "Breadcrumb"
   },
   "gamesHub": {
     "title": "Games",
@@ -522,7 +525,13 @@
       "cancel": "Cancel",
       "clearAll": "Clear All",
       "applyGetPuzzle": "Apply & Get Puzzle"
-    }
+    },
+    "toasts": {
+      "tooManyRequests": "Too many requests — please slow down",
+      "timedOut": "Request timed out — try again",
+      "network": "Network error — check your connection"
+    },
+    "ratingNA": "N/A"
   },
   "opponent": {
     "title": "Opponent Analysis",
@@ -930,7 +939,14 @@
     "analyzing": "Analyzing...",
     "uploadBoardPhoto": "Upload Board Photo",
     "analyzingPosition": "Analyzing position...",
-    "done": "Done"
+    "done": "Done",
+    "puzzleMode": "Puzzle Mode",
+    "playMode": "Play Mode",
+    "gameAnalysisMode": "Game Analysis Mode",
+    "whiteToPlay": "White to Play",
+    "blackToPlay": "Black to Play",
+    "pieceAnalysis": "Piece Analysis",
+    "boardPreviewAlt": "Chess board preview"
   },
   "playerSearch": {
     "eloMinPlaceholder": "1000",
@@ -1378,7 +1394,27 @@
         "goToEnd": "Go to end",
         "flip": "Flip board"
       },
-      "notationEmpty": "Make a move on the board to start."
+      "notationEmpty": "Make a move on the board to start.",
+      "twic": {
+        "positionStats": "Position Statistics",
+        "candidateMoves": "Candidate Moves",
+        "noData": "No data for this position in our database.",
+        "winPct": "Win%",
+        "drawPct": "Draw%",
+        "lossPct": "Loss%",
+        "avgElo": "Avg Elo",
+        "totalSuffix": " ({count, number})",
+        "searchPlayer": "Search by player name...",
+        "both": "Both",
+        "noGames": "No games found for this position.",
+        "loadFailed": "Could not load data. Please try again.",
+        "signInRequired": "Sign in to search games"
+      },
+      "toasts": {
+        "gameDeleted": "Game deleted",
+        "loadingGame": "Loading game...",
+        "loadingLichessGame": "Loading game from Lichess..."
+      }
     }
   },
   "onboarding": {
@@ -3764,5 +3800,55 @@
     "deleteMessage": "Delete ''{name}''? Its {count, plural, one {# game} other {# games}} will be recoverable for 30 days.",
     "deleteConfirm": "Delete",
     "cancel": "Cancel"
+  },
+  "gameImport": {
+    "selectLichess": "Select Lichess Game",
+    "selectRecentLichess": "Select a Recent Lichess Game",
+    "selectChessCom": "Select Chess.com Game",
+    "selectRecentChessCom": "Select a Recent Chess.com Game",
+    "close": "Close",
+    "lichessUsername": "Lichess Username",
+    "chessComUsername": "Chess.com Username",
+    "enterUsername": "Enter a username to load recent games",
+    "noGames": "No games found for this user",
+    "won": "Won",
+    "lost": "Lost",
+    "draw": "Draw",
+    "white": "White",
+    "black": "Black",
+    "speeds": {
+      "ultrabullet": "UltraBullet",
+      "bullet": "Bullet",
+      "blitz": "Blitz",
+      "rapid": "Rapid",
+      "classical": "Classical",
+      "correspondence": "Correspondence",
+      "daily": "Daily"
+    },
+    "pgn": {
+      "title": "Upload PGN File",
+      "subtitle": "Upload a single PGN file to analyze your game",
+      "choose": "Choose PGN File",
+      "selected": "Selected file:",
+      "invalid": "Please upload a valid .pgn file",
+      "empty": "The selected file appears to be empty",
+      "readError": "Error reading the file"
+    }
+  },
+  "routeError": {
+    "tryAgain": "Try Again",
+    "goToDashboard": "Go to Dashboard",
+    "backToProfile": "Back to Profile",
+    "settingsTitle": "Settings error",
+    "settingsBody": "Couldn't load your settings. Let's try that again.",
+    "databaseTitle": "Couldn't load the opening explorer",
+    "databaseBody": "Something went wrong loading the opening explorer. Let's try again.",
+    "puzzleTitle": "Couldn't load puzzles",
+    "puzzleBody": "Something went wrong loading puzzles. Let's try again."
+  },
+  "gameFetch": {
+    "noGames": "No games found for this user",
+    "userNotFound": "User not found",
+    "fetchFailed": "Failed to fetch games"
   }
 }
