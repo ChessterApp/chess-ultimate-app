@@ -127,3 +127,21 @@ describe('section assets (Nav P4)', () => {
     spy.mockRestore()
   })
 })
+
+describe('warmSectionsWhenIdle (Nav P4)', () => {
+  it('warms every mapped gamification section once idle (flag-dark companion skipped)', async () => {
+    const { GAMIFICATION_SECTIONS, warmSectionsWhenIdle } = await import('../warmup')
+    warmSectionsWhenIdle(GAMIFICATION_SECTIONS)
+    vi.advanceTimersByTime(5_000)
+    expect(prefetchMock.mock.calls.map((c) => (c as unknown[])[0]).sort()).toEqual(
+      [
+        'gamification/legion',
+        'gamification/cup',
+        'gamification/seasons',
+        'gamification/items',
+        'gamification/coins',
+        'gamification/inventory',
+      ].sort(),
+    )
+  })
+})

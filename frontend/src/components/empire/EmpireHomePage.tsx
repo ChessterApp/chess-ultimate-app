@@ -16,7 +16,9 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { GAMIFICATION_SECTIONS, warmSectionsWhenIdle } from '@/lib/cache/warmup';
 import { formatDate } from '@/lib/formatDate';
 import type {
   CEAchievement,
@@ -141,6 +143,11 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
   const t = useTranslations('empire');
   const tg = useTranslations('gamification');
   const locale = useLocale();
+
+  // A verified student's next clicks are the gamification pages: warm their
+  // data once the home has settled (idle), so the first visit renders data.
+  const verified = props.state === 'verified';
+  useEffect(() => (verified ? warmSectionsWhenIdle(GAMIFICATION_SECTIONS) : undefined), [verified]);
 
   if (props.state === 'no_link') {
     return (
