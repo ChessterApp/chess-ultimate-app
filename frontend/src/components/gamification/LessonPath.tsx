@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
+import { warmHandlers, warmWhenIdle } from '@/lib/cache/warmup';
 import { useTranslations } from 'next-intl';
 
 interface Lesson {
@@ -131,6 +133,9 @@ function getZigzagOffset(index: number): string {
 export function LessonPath({ courses, courseSlug, ceilingHint, onCeilingLockClick }: LessonPathProps) {
   const t = useTranslations('learn');
   const groups = groupByLevel(courses);
+  // The "continue" course is the likeliest next click: warm its data when idle.
+  const continueSlug = courses.find(c => !c.isLocked && c.progress < 100)?.slug;
+  useEffect(() => (continueSlug ? warmWhenIdle(`/learn/${continueSlug}`) : undefined), [continueSlug]);
   let globalIndex = 0;
 
   return (
@@ -222,6 +227,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
     <div className="flex flex-col items-center">
       <Link
         href={course.isLocked ? '#' : `/learn/${course.slug}`}
+        {...(course.isLocked ? {} : warmHandlers(`/learn/${course.slug}`))}
         className={`relative flex items-center justify-center w-20 h-20 rounded-full transition-all duration-300 ${
           course.isLocked
             ? isCeilingLocked
@@ -292,6 +298,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
       {isCurrentActive && !course.isLocked && (
         <Link
           href={`/learn/${course.slug}`}
+          {...warmHandlers(`/learn/${course.slug}`)}
           className={`mt-2 px-5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r ${colors.gradient} shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all`}
         >
           {course.progress > 0 ? t('continue') : t('start')}
@@ -350,7 +357,9 @@ function LessonNode({ lesson, courseSlug, colors }: LessonNodeProps) {
       {lesson.isLocked ? (
         nodeContent
       ) : (
-        <Link href={`/learn/${courseSlug}/${lesson.slug}`}>{nodeContent}</Link>
+        <Link href={`/learn/${courseSlug}/${lesson.slug}`} {...warmHandlers(`/learn/${courseSlug}/${lesson.slug}`)}>
+          {nodeContent}
+        </Link>
       )}
       <span
         className={`mt-1 text-xs text-center max-w-[80px] truncate ${
@@ -379,6 +388,7 @@ export function HorizontalLessonPath({ lessons, courseSlug, level }: HorizontalL
         <div key={lesson.id} className="flex items-center shrink-0">
           <Link
             href={lesson.isLocked ? '#' : `/learn/${courseSlug}/${lesson.slug}`}
+            {...(lesson.isLocked ? {} : warmHandlers(`/learn/${courseSlug}/${lesson.slug}`))}
             className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all ${
               lesson.isLocked
                 ? 'bg-gray-200 text-gray-400 cursor-not-allowed'

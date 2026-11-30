@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useAuth, SignInButton } from '@clerk/nextjs'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
@@ -10,6 +10,7 @@ import { ApiError } from '@/lib/api'
 import { courseDetailQuery } from '@/lib/cache/queries'
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import { useToast } from '@/components/ToastProvider'
+import { warmHandlers, warmWhenIdle } from '@/lib/cache/warmup'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 interface Course {
@@ -96,6 +97,24 @@ export default function CoursePage() {
     const requiredProgress = data?.progress[lesson.requires_lesson_id]
     return requiredProgress?.status === 'completed'
   }
+
+  const lessonHref = (lesson: Lesson) => `/learn/${courseSlug}/${lesson.slug || generateSlug(lesson.title)}`
+
+  // The "continue" lesson (first unlocked, unfinished one in module order) is
+  // the likeliest next click: warm its data once the browser is idle.
+  const continueHref = useMemo(() => {
+    if (!data) return null
+    for (const m of data.modules) {
+      for (const l of data.lessons[m.id] ?? []) {
+        const unlocked = !l.requires_lesson_id || data.progress[l.requires_lesson_id]?.status === 'completed'
+        if (unlocked && data.progress[l.id]?.status !== 'completed') {
+          return `/learn/${courseSlug}/${l.slug || generateSlug(l.title)}`
+        }
+      }
+    }
+    return null
+  }, [data, courseSlug])
+  useEffect(() => (continueHref ? warmWhenIdle(continueHref) : undefined), [continueHref])
 
   // In-place skeleton only on a first visit (cached data renders at once).
   if (!isLoaded || isLoading) {
@@ -249,7 +268,8 @@ export default function CoursePage() {
 
                     {unlocked ? (
                       <Link
-                        href={`/learn/${courseSlug}/${lesson.slug || generateSlug(lesson.title)}`}
+                        href={lessonHref(lesson)}
+                        {...warmHandlers(lessonHref(lesson))}
                         className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors"
                       >
                         {isCompleted ? t('course.review') : t('course.start')}

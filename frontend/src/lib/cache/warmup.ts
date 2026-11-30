@@ -13,6 +13,7 @@ import {
   achievementsQuery,
   coinsQuery,
   companionQuery,
+  courseDetailQuery,
   courseProgressQuery,
   coursesQuery,
   cupQuery,
@@ -21,6 +22,7 @@ import {
   inventoryQuery,
   leaderboardQuery,
   legionQuery,
+  lessonQuery,
   seasonsQuery,
   shopItemsQuery,
   tournamentsCalendarQuery,
@@ -53,9 +55,24 @@ const SECTION_QUERIES: Record<string, Defs> = {
   ...(COMPANION_ENABLED ? { '/companion': () => [companionQuery()] } : {}),
 }
 
+/** Dynamic routes: course overview and lesson pages. */
+const DYNAMIC_QUERIES: [RegExp, (m: RegExpMatchArray, locale: string) => QueryDef<unknown>[]][] = [
+  [/^\/learn\/([^/]+)$/, (m, l) => [courseDetailQuery(decodeURIComponent(m[1]), l)]],
+  [
+    /^\/learn\/([^/]+)\/([^/]+)$/,
+    (m, l) => [lessonQuery(decodeURIComponent(m[1]), decodeURIComponent(m[2]), l)],
+  ],
+]
+
 export function sectionQueries(href: string, locale: string): QueryDef<unknown>[] {
   const path = href.split(/[?#]/)[0]
-  return SECTION_QUERIES[path]?.(locale) ?? []
+  const fixed = SECTION_QUERIES[path]
+  if (fixed) return fixed(locale)
+  for (const [re, defs] of DYNAMIC_QUERIES) {
+    const m = path.match(re)
+    if (m) return defs(m, locale)
+  }
+  return []
 }
 
 /** Save-Data or a 2G-class connection: don't spend the user's data on guesses. */
@@ -95,4 +112,43 @@ export function cancelWarmSection(href: string) {
     clearTimeout(t)
     timers.delete(href)
   }
+}
+
+/**
+ * Pointer/focus/touch handlers that warm `href`'s data (spread onto a plain
+ * <Link> that should not get PrefetchLink's full RSC prefetch, e.g. one of
+ * many lesson nodes).
+ */
+export function warmHandlers(href: string) {
+  return {
+    onMouseEnter: () => warmSection(href),
+    onMouseLeave: () => cancelWarmSection(href),
+    onFocus: () => warmSection(href),
+    onTouchStart: () => warmSection(href),
+  }
+}
+
+type IdleWindow = Window & {
+  requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+  cancelIdleCallback?: (id: number) => void
+}
+
+/**
+ * Warm the data of the page the user is most likely to open next once the
+ * browser is idle (the "continue" course / lesson). Returns a cancel function.
+ */
+export function warmWhenIdle(href: string): () => void {
+  if (typeof window === 'undefined' || !getCacheUser() || isConstrainedConnection()) return () => {}
+  const w = window as IdleWindow
+  const run = () => {
+    for (const d of sectionQueries(href, currentLocale())) {
+      void prefetch(d.key, d.fetcher, { staleTime: WARM_STALE_TIME, persist: d.persist })
+    }
+  }
+  if (w.requestIdleCallback) {
+    const id = w.requestIdleCallback(run, { timeout: 2_000 })
+    return () => w.cancelIdleCallback?.(id)
+  }
+  const t = setTimeout(run, 300)
+  return () => clearTimeout(t)
 }

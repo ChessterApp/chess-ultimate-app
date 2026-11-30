@@ -11,7 +11,7 @@ vi.mock('../queryCache', () => ({
   prefetch: (...a: unknown[]) => prefetchMock(...(a as [])),
 }))
 
-import { WARMUP_DELAY_MS, cancelWarmSection, sectionQueries, warmSection } from '../warmup'
+import { WARMUP_DELAY_MS, cancelWarmSection, sectionQueries, warmHandlers, warmSection, warmWhenIdle } from '../warmup'
 
 function setConnection(c: unknown) {
   Object.defineProperty(navigator, 'connection', { value: c, configurable: true })
@@ -75,6 +75,42 @@ describe('warmSection', () => {
     user = null
     warmSection('/avatar')
     vi.advanceTimersByTime(WARMUP_DELAY_MS)
+    expect(prefetchMock).not.toHaveBeenCalled()
+  })
+})
+
+describe('dynamic Learn routes (Nav P4)', () => {
+  it('maps a course to its detail query and a lesson to its lesson query', () => {
+    expect(sectionQueries('/learn/chess-basics', 'ru').map((d) => d.key)).toEqual(['learn/course/chess-basics/ru'])
+    expect(sectionQueries('/learn/chess-basics/the-king', 'en').map((d) => d.key)).toEqual([
+      'learn/lesson/chess-basics/the-king/en',
+    ])
+    expect(sectionQueries('/learn/a/b/c', 'en')).toEqual([])
+  })
+
+  it('warmHandlers warm on hover/focus/touch and cancel on leave', () => {
+    const h = warmHandlers('/learn/chess-basics/the-king')
+    h.onMouseEnter()
+    h.onMouseLeave()
+    vi.advanceTimersByTime(WARMUP_DELAY_MS)
+    expect(prefetchMock).not.toHaveBeenCalled()
+    h.onTouchStart()
+    vi.advanceTimersByTime(WARMUP_DELAY_MS)
+    expect(prefetchMock.mock.calls.map((c) => (c as unknown[])[0])).toEqual(['learn/lesson/chess-basics/the-king/ru'])
+  })
+
+  it('warmWhenIdle prefetches once idle, can be cancelled, and skips signed-out users', () => {
+    const cancel = warmWhenIdle('/learn/chess-basics')
+    cancel()
+    vi.advanceTimersByTime(5_000)
+    expect(prefetchMock).not.toHaveBeenCalled()
+    warmWhenIdle('/learn/chess-basics')
+    vi.advanceTimersByTime(5_000)
+    expect(prefetchMock.mock.calls.map((c) => (c as unknown[])[0])).toEqual(['learn/course/chess-basics/ru'])
+    user = null
+    prefetchMock.mockClear()
+    warmWhenIdle('/learn/chess-basics')
+    vi.advanceTimersByTime(5_000)
     expect(prefetchMock).not.toHaveBeenCalled()
   })
 })

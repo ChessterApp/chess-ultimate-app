@@ -147,6 +147,8 @@ export default function LessonPage() {
   const [error, setError] = useState<string | null>(null)
   const [isChatExpanded, setIsChatExpanded] = useState(true)
   const chatContentRef = useRef<HTMLDivElement>(null)
+  // The lesson whose chat history was requested (once per lesson).
+  const chatHistoryFor = useRef<string | null>(null)
   // Latest puzzle context (multi- or single-puzzle) lifted from the board
   // components, sent to the AI tutor with each chat message.
   const puzzleContextRef = useRef<TutorPuzzleContext | null>(null)
@@ -188,27 +190,37 @@ export default function LessonPage() {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL
         const headers = { 'Authorization': `Bearer ${token}` }
 
-        // Fetch lesson and chat history in parallel for faster loading
+        // Chat history loads alongside but never holds the lesson back: the
+        // board and text render as soon as the lesson arrives, and the history
+        // is placed above anything typed meanwhile.
+        const chatFor = `${courseSlug}/${lessonSlug}`
+        if (chatHistoryFor.current !== chatFor) {
+          chatHistoryFor.current = chatFor
+          apiFetch<any>(`${apiUrl}/api/learn/${courseSlug}/${lessonSlug}/chat?locale=${locale}`, { headers })
+            .then((chatData) => {
+              const history: Message[] = chatData?.messages || []
+              if (history.length > 0) setMessages(prev => [...history, ...prev])
+            })
+            .catch(() => {})
+        }
+
         let progressStatus: string | undefined
         try {
           const def = lessonQuery<Lesson>(courseSlug, lessonSlug, locale)
           const key = cacheUser ? fullKey(cacheUser, def.key) : null
-          const [lessonData, chatData] = await Promise.all([
-            // Joins a hover warm-up already in flight; skips the request when
-            // the cached copy is fresh.
-            key && isFresh(key, 15_000)
-              ? Promise.resolve(readEntry<Lesson>(key).data!)
-              : key
-                ? fetchQuery(key, def.fetcher, { getToken })
-                : def.fetcher(getToken),
-            apiFetch<any>(`${apiUrl}/api/learn/${courseSlug}/${lessonSlug}/chat?locale=${locale}`, { headers }).catch(() => ({ messages: [] }))
-          ])
+          // Joins a hover warm-up already in flight; skips the request when
+          // the cached copy is fresh.
+          const lessonData = key && isFresh(key, 15_000)
+            ? readEntry<Lesson>(key).data!
+            : key
+              ? await fetchQuery(key, def.fetcher, { getToken })
+              : await def.fetcher(getToken)
 
           setLesson(lessonData)
           setLessonLocale(locale)
           progressStatus = lessonData.progress_status
           setError(null)
-          setMessages(chatData.messages || [])
+          setLoading(false)
         } catch (e) {
           if (e instanceof ApiError && e.status === 401) {
             setError('lesson.sessionExpired')

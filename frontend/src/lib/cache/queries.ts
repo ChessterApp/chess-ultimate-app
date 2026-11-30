@@ -79,6 +79,9 @@ export const courseDetailQuery = <T>(courseSlug: string, locale: string): QueryD
       headers: { Authorization: `Bearer ${token}` },
     })
   },
+  // Survives a reload in this tab (large courses exceed the persist cap and
+  // simply stay in memory); progress mutations invalidate it.
+  persist: true,
 })
 
 export const lessonQuery = <T>(courseSlug: string, lessonSlug: string, locale: string): QueryDef<T> => ({

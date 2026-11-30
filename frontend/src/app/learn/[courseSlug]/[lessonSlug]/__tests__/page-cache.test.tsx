@@ -146,4 +146,20 @@ describe('Lesson page — client data cache', () => {
     expect(screen.getByText('Rook en')).toBeTruthy();
     expect(screen.queryByText('lesson.loadError')).toBeNull();
   });
+
+  it('renders the lesson without waiting for the chat history (Nav P4)', async () => {
+    let releaseChat!: (v: unknown) => void;
+    apiFetch.mockImplementation(async (url: string) => {
+      if (url.includes('/chat')) return new Promise((r) => (releaseChat = r));
+      if (url.includes('/progress')) return {};
+      return lessonIn('en');
+    });
+    render(<LessonPage />);
+    // Lesson on screen and the "in progress" POST sent while the chat still hangs.
+    await screen.findByText('Rook en');
+    await waitFor(() => expect(calls('/progress', 'POST')).toHaveLength(1));
+    releaseChat({ messages: [{ role: 'assistant', content: 'Earlier tip' }] });
+    await screen.findByText('Earlier tip');
+    expect(calls('/chat')).toHaveLength(1);
+  });
 });
