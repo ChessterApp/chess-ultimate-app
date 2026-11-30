@@ -14,6 +14,7 @@
 import 'server-only';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomBytes } from 'node:crypto';
+import { invalidateAccessCache } from '@/lib/access-cache';
 
 export class OrgScopeError extends Error {
   constructor(message: string = 'org_scope_mismatch') {
@@ -328,6 +329,7 @@ async function updateMemberStatus(
     .select(MEMBER_COLUMNS)
     .single();
   if (error) throw new Error(`updateMemberStatus: ${error.message}`);
+  invalidateAccessCache((data as CeMemberRow).user_id);
   return data as CeMemberRow;
 }
 
@@ -579,6 +581,7 @@ export async function setMemberAccessExpiry({
     .select(MEMBER_COLUMNS)
     .single();
   if (error) throw new Error(`setMemberAccessExpiry: ${error.message}`);
+  invalidateAccessCache((data as CeMemberRow).user_id);
 
   // Audit trail — no dedicated table exists for this action, so log a
   // structured line (actor, member, old → new) for after-the-fact review.
@@ -733,6 +736,14 @@ export interface AdminLinkArgs {
 export async function adminLinkStudent(
   args: AdminLinkArgs,
 ): Promise<CeMemberRow> {
+  const member = await upsertAdminLink(args);
+  // May re-point a row from another user (placeholder replacement), so drop
+  // every user's cached access rather than just the target's.
+  invalidateAccessCache();
+  return member;
+}
+
+async function upsertAdminLink(args: AdminLinkArgs): Promise<CeMemberRow> {
   const {
     orgId,
     targetUserId,

@@ -4,6 +4,11 @@
  * select/update/insert calls and script per-table responses.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+
+const invalidateAccessCacheMock = vi.fn();
+vi.mock('@/lib/access-cache', () => ({
+  invalidateAccessCache: (userId?: string | null) => invalidateAccessCacheMock(userId),
+}));
 import {
   __setAdminClientFactoryForTests,
   listOrgCeMembers,
@@ -394,6 +399,20 @@ describe('adminLinkStudent — member role', () => {
     expect(insertOp?.payload?.external_student_id).toBe('s-1');
   });
 
+  it('drops every user’s cached access (the row may be re-pointed)', async () => {
+    invalidateAccessCacheMock.mockClear();
+    scripts.organization_members = {
+      insertRow: { id: 'm-new', role: 'student', external_student_id: 's-1' },
+    };
+    await adminLinkStudent({
+      orgId: 'org-1',
+      targetUserId: 'user-1',
+      studentId: 's-1',
+      actorClerkUserId: 'admin-1',
+    });
+    expect(invalidateAccessCacheMock).toHaveBeenCalledWith(undefined);
+  });
+
   it('writes role:coach when memberType=coach', async () => {
     scripts.organization_members = {
       insertRow: { id: 'm-new', role: 'coach', external_student_id: 'c-1' },
@@ -452,6 +471,18 @@ describe('freezeMember / unfreezeMember / revokeMember', () => {
     });
     const updateOp = ops.find((o) => o.op === 'update');
     expect(updateOp?.patch?.link_status).toBe('frozen');
+  });
+
+  it('a status change drops the member user’s cached access', async () => {
+    invalidateAccessCacheMock.mockClear();
+    setMemberScript({
+      id: 'm-1',
+      organization_id: 'org-1',
+      link_status: 'verified',
+      user_id: 'user_frozen',
+    });
+    await freezeMember({ orgId: 'org-1', memberId: 'm-1', actorClerkUserId: 'u' });
+    expect(invalidateAccessCacheMock).toHaveBeenCalledWith('user_frozen');
   });
 
   it('unfreezeMember flips back to verified and clears revoked_at', async () => {

@@ -15,6 +15,7 @@ import {
 } from '@/lib/chess-empire-member';
 import { getAccessPolicy, type AccessPolicy } from '@/lib/access-policy';
 import { getPersonalSubscription } from '@/lib/personal-subscription';
+import { cachedPerUser } from '@/lib/access-cache';
 
 export async function resolveMembershipState(): Promise<MembershipState | null> {
   try {
@@ -34,25 +35,47 @@ export interface MembershipContext {
   personalSubActive: boolean;
 }
 
+async function loadMembershipContext(userId: string): Promise<MembershipContext> {
+  const membership = await getMembershipStateForUser(userId);
+  const state = membership.state;
+  if (state !== 'frozen' && state !== 'expired') {
+    return { state, personalSubActive: false };
+  }
+  const sub = await getPersonalSubscription(userId);
+  return { state, personalSubActive: sub.active };
+}
+
+const loadCachedMembershipContext = cachedPerUser(
+  'membership-context',
+  loadMembershipContext,
+);
+
+export interface ResolveOptions {
+  /**
+   * Skip the cross-request access cache. API guards that hand out paid value
+   * (coach, explorer) pass this so a just-revoked membership is denied at once.
+   */
+  fresh?: boolean;
+}
+
 /**
  * Resolve the signed-in user's membership state AND whether they hold an active
  * personal subscription — the two inputs the access policy needs. The personal
  * subscription is only looked up when the state is actually restricted
  * (`frozen`/`expired`): for everyone else the override is irrelevant, so we skip
- * the extra Supabase round-trip. Best-effort throughout — any failure resolves
- * to full access.
+ * the extra Supabase round-trip. Page guards read through the per-user access
+ * cache (`access-cache.ts`, ≤60 s). Best-effort throughout — any failure
+ * resolves to full access, and a failure is never cached.
  */
-export async function resolveMembershipContext(): Promise<MembershipContext> {
+export async function resolveMembershipContext(
+  { fresh = false }: ResolveOptions = {},
+): Promise<MembershipContext> {
   try {
     const { userId } = await auth();
     if (!userId) return { state: null, personalSubActive: false };
-    const membership = await getMembershipStateForUser(userId);
-    const state = membership.state;
-    if (state !== 'frozen' && state !== 'expired') {
-      return { state, personalSubActive: false };
-    }
-    const sub = await getPersonalSubscription(userId);
-    return { state, personalSubActive: sub.active };
+    return fresh
+      ? await loadMembershipContext(userId)
+      : await loadCachedMembershipContext(userId);
   } catch (err) {
     console.error('[access] membership context resolve failed', err);
     return { state: null, personalSubActive: false };
@@ -64,7 +87,9 @@ export async function resolveMembershipContext(): Promise<MembershipContext> {
  * subscription override. This is the server-side entry point shared by the
  * route guard, the Learn ceiling resolver and the API guard.
  */
-export async function resolveAccessPolicy(): Promise<AccessPolicy> {
-  const { state, personalSubActive } = await resolveMembershipContext();
+export async function resolveAccessPolicy(
+  options: ResolveOptions = {},
+): Promise<AccessPolicy> {
+  const { state, personalSubActive } = await resolveMembershipContext(options);
   return getAccessPolicy(state, personalSubActive);
 }

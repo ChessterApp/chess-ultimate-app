@@ -22,6 +22,7 @@ import 'server-only';
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { invalidateAccessCache } from '@/lib/access-cache';
 
 const MEMBER_SOURCES = ['chess_empire', 'online'];
 
@@ -72,6 +73,7 @@ export async function DELETE(
     console.error('[chess-empire/link/members DELETE] delete failed', deleteError);
     return NextResponse.json({ error: 'server_error' }, { status: 500 });
   }
+  invalidateAccessCache(userId);
 
   return NextResponse.json({ ok: true });
 }

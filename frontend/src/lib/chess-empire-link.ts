@@ -10,6 +10,7 @@
  */
 import 'server-only';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { invalidateAccessCache } from '@/lib/access-cache';
 
 export class LinkNotFoundError extends Error {
   constructor(message: string = 'link_not_found') {
@@ -86,6 +87,7 @@ export async function confirmPendingLink(
     .update({ link_status: 'verified', link_verified_at: nowIso })
     .eq('id', row.id);
   if (error) throw new Error(`chess-empire-link.confirm: ${error.message}`);
+  invalidateAccessCache(clerkUserId);
 
   await supabase.from('link_attempts').insert({
     organization_id: row.organization_id,
@@ -115,6 +117,7 @@ export async function rejectPendingLink(
     .delete()
     .eq('id', row.id);
   if (error) throw new Error(`chess-empire-link.reject: ${error.message}`);
+  invalidateAccessCache(clerkUserId);
 
   await supabase.from('link_attempts').insert({
     organization_id: row.organization_id,

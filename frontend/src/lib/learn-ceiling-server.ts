@@ -8,6 +8,10 @@
  *   - the `/learn/[courseSlug]` route guard (redirect above-ceiling courses)
  *   - the restricted Home hub ("Level N complete — continue with Level N+1")
  *
+ * The policy comes from the per-user access cache and the public course list
+ * from the Next data cache (5 min); progress is always read fresh, because
+ * finishing a level moves the ceiling.
+ *
  * Best-effort throughout: full-access members short-circuit before any fetch,
  * and any failure resolves to an open state (no ceiling) so a transient backend
  * blip never locks a member out of Learn.
@@ -26,6 +30,8 @@ import {
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:5001';
 const DEFAULT_LOCALE = 'ru';
 const FETCH_TIMEOUT_MS = 6000;
+/** The course list is public and rarely edited — share it across requests. */
+const COURSES_REVALIDATE_S = 300;
 
 interface BackendCourse {
   id: string;
@@ -106,6 +112,7 @@ export async function resolveLearnCeiling(): Promise<LearnCeiling> {
 async function fetchCourses(locale: string): Promise<BackendCourse[]> {
   const res = await fetch(`${BACKEND_URL}/api/courses?locale=${locale}`, {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    next: { revalidate: COURSES_REVALIDATE_S },
   });
   if (!res.ok) return [];
   const data = await res.json();

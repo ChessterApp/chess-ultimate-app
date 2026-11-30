@@ -20,6 +20,7 @@
 import 'server-only';
 import { clerkClient } from '@clerk/nextjs/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { invalidateAccessCache } from '@/lib/access-cache';
 import {
   verifyInviteJwt,
   jwtJtiHash,
@@ -201,6 +202,9 @@ export async function upsertMemberLink({
   if (error) {
     throw new Error(`organization_members upsert failed: ${error.message}`);
   }
+  // The conflict target is the student, so the upsert can re-point a row away
+  // from another user: drop every user's cached access, not just this one's.
+  invalidateAccessCache();
 }
 
 export type JwtLinkResult =

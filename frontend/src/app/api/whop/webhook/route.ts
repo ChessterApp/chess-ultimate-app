@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { invalidateAccessCache } from '@/lib/access-cache';
 import { verifyWhopSignature } from './verify';
 import { isRefundEvent, processRefundPayload } from '@/lib/refunds';
 
@@ -134,6 +135,8 @@ async function handleIndividualSubscription(
   if (upsertError) {
     console.error('[Whop Webhook] Upsert error:', upsertError);
   }
+  // A personal plan overrides a frozen/expired school membership.
+  invalidateAccessCache(userId);
 
   const { data: sub } = await supabaseAdmin
     .from('subscriptions')
