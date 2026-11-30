@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  extendsSentText, sameSentText, fillerFor, groupChunks, localeOf, looksLikeMove, movePhrase, newWords, rotationDue, turnLocale, speakable, spokenMove, splitLong, takeSentences, ttsRetryDelay, utteranceReady,
+  extendsSentText, sameSentText, groupChunks, localeOf, looksLikeMove, movePhrase, newWords, rotationDue, turnLocale, speakable, spokenMove, splitLong, takeSentences, ttsRetryDelay, utteranceReady,
   SILENCE_MS, STT_STABLE_MS, STT_STABLE_SLOW_MS, STT_ROTATE_MS, STT_ROTATE_HARD_MS, STT_QUIET_MS, TTS_WAIT_MAX_MS,
 } from '../voice-pipeline';
 
@@ -46,8 +46,6 @@ describe('voice pipeline helpers', () => {
     expect(localeOf('What should I play here?')).toBe('en');
     expect(localeOf('e4')).toBe('ru');           // a bare move in Latin letters: the interface language
     expect(localeOf('', 'kk')).toBe('kk');
-    expect(fillerFor('ru', 0)).toBe('/voice/fillers/ru-1.pcm');
-    expect(fillerFor('en', 0.99)).toBe('/voice/fillers/en-2.pcm');
   });
 
   it('groups short sentences into one TTS call and keeps a short tail for the next', () => {

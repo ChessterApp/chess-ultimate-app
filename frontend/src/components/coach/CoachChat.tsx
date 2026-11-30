@@ -518,6 +518,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
       setTimeout(() => sendMessageRef.current(text), 120);
     },
     locale: () => (typeof document !== 'undefined' ? document.documentElement.lang || 'ru' : 'ru'),
+    inGame: () => screenRef.current?.mode === 'play',  // a game on the screen: the wait is filled rarely and briefly
   });
   const pipelineRef = useRef(pipeline);
   pipelineRef.current = pipeline;

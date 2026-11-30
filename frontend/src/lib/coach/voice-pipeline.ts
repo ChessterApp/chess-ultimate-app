@@ -199,16 +199,77 @@ export function turnLocale(text: string, ui: PipelineLocale, previous: PipelineL
   return localeOf(text, ui);
 }
 
-/** A canned spoken filler («Сейчас посмотрю») that plays at once while the text coach thinks. */
-export const FILLERS: Record<PipelineLocale, string[]> = {
-  ru: ['/voice/fillers/ru-1.pcm', '/voice/fillers/ru-2.pcm', '/voice/fillers/ru-3.pcm'],
-  kk: ['/voice/fillers/kk-1.pcm', '/voice/fillers/kk-2.pcm'],
-  en: ['/voice/fillers/en-1.pcm', '/voice/fillers/en-2.pcm'],
+// ── the spoken filler («Сейчас посмотрю.») ──────────────────────────────────
+// A canned clip in the coach's voice that fills the wait for the text coach's answer. Until 30.11 one of three
+// played at once after every request that was not a move — «Секунду, гляну на доску» after each one of a long game
+// got on the nerves of the people who tested the audio mode with their students (voice message, 30.11). Now:
+//   · it plays only when nothing has sounded FILLER_AFTER_MS after the student's words — a quick answer needs none;
+//   · when the answer's text is already there and only its sound is on the way, a short one («Так…») — the wait
+//     is nearly over, and a whole phrase would hold the answer back;
+//   · in a game it is a short one too («Так…», «Хм…»), and at most one in GAME_FILLER_EVERY of the turns that waited;
+//   · the clips are a pool, and none of the last FILLER_KEEP is said again.
+// The clips of 18.11 (ru-1…3, kk-1…2, en-1…2) keep their names: older builds of the app ask for them.
+
+export interface FillerPool {
+  /** A question, a request outside a game: «Сейчас посмотрю.», «Дай подумать.» */
+  long: string[];
+  /** In a game: «Так…», «Хм…» */
+  short: string[];
+}
+
+const clips = (locale: string, names: Array<number | string>) => names.map((n) => `/voice/fillers/${locale}-${n}.pcm`);
+
+export const FILLERS: Record<PipelineLocale, FillerPool> = {
+  // (ru-2 «Секунду, гляну на доску.» is left out: the phrase the message was about)
+  ru: { long: clips('ru', [1, 3, 4, 5, 6, 7, 8, 9]), short: clips('ru', ['s1', 's2', 's3', 's4', 's5']) },
+  kk: { long: clips('kk', [1, 2, 3, 4, 5, 6, 7, 8]), short: clips('kk', ['s1', 's2', 's3', 's4', 's5']) },
+  en: { long: clips('en', [1, 2, 3, 4, 5, 6, 7, 8]), short: clips('en', ['s1', 's2', 's3', 's4', 's5']) },
 };
 
-export function fillerFor(locale: PipelineLocale, pick: number = Math.random()): string {
-  const list = FILLERS[locale] ?? FILLERS.ru;
-  return list[Math.min(list.length - 1, Math.floor(pick * list.length))];
+/** Nothing has sounded this long after the student's words: the filler plays. */
+export const FILLER_AFTER_MS = 2000;
+/** The last clips said are not said again. */
+export const FILLER_KEEP = 3;
+/** In a game: one filler at most in this many turns that waited long enough for one. */
+export const GAME_FILLER_EVERY = 3;
+
+/** What the fillers of this voice session have been: the clips said last, and the waits of a game passed in silence. */
+export interface FillerMemory {
+  recent: string[];
+  silentInGame: number;
+}
+
+export function newFillerMemory(): FillerMemory {
+  return { recent: [], silentInGame: GAME_FILLER_EVERY };  // the first wait of a game gets its «Так…»
+}
+
+/** What the wait is like when its filler is due. */
+export interface FillerWait {
+  /** A game against the coach is on the screen. */
+  inGame: boolean;
+  /** The answer's text has come and its sound is being made: the wait is nearly over. */
+  soon: boolean;
+}
+
+/**
+ * The clip for a wait that has lasted FILLER_AFTER_MS, or null — silence (a game's turn between two fillers).
+ * `memory` is updated: the clip is remembered, a game's silent wait counted.
+ */
+export function nextFiller(locale: PipelineLocale, wait: FillerWait, memory: FillerMemory, pick: number = Math.random()): string | null {
+  const pool = FILLERS[locale] ?? FILLERS.ru;
+  if (wait.inGame) {
+    if (memory.silentInGame < GAME_FILLER_EVERY - 1) {
+      memory.silentInGame += 1;
+      return null;
+    }
+    memory.silentInGame = 0;
+  }
+  const list = wait.inGame || wait.soon ? pool.short : pool.long;
+  const fresh = list.filter((path) => !memory.recent.includes(path));
+  const from = fresh.length ? fresh : list;
+  const path = from[Math.min(from.length - 1, Math.floor(pick * from.length))];
+  memory.recent = [...memory.recent, path].slice(-FILLER_KEEP);
+  return path;
 }
 
 // ── the transcription connection's lifetime (25.10) ─────────────────────────

@@ -14,7 +14,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GoogleGenAI } from '@google/genai';
 import type { LiveStatus } from './useGeminiLive';
 import {
-  FIRST_CHUNK_MAX_CHARS, INTERIM_REPLACE_MS, STT_RECONNECT_DELAYS_MS, STT_ROTATE_RETRY_MS, TTS_BLOCK_MS, TTS_IN_FLIGHT, extendsSentText, sameSentText, fillerFor,
+  FIRST_CHUNK_MAX_CHARS, INTERIM_REPLACE_MS, STT_RECONNECT_DELAYS_MS, STT_ROTATE_RETRY_MS, TTS_BLOCK_MS, TTS_IN_FLIGHT, extendsSentText, sameSentText, FILLER_AFTER_MS, newFillerMemory, nextFiller,
   groupChunks, localeOf, looksLikeMove, movePhrase, newWords, rotationDue, speakable, splitLong, takeSentences, ttsRetryDelay, turnLocale, utteranceReady,
   type PipelineLocale,
 } from '@/lib/coach/voice-pipeline';
@@ -120,6 +120,8 @@ export interface UsePipelineVoiceOptions {
   onUtterance: (text: string) => void;
   /** The interface language, the fallback when the words do not tell. */
   locale?: () => string;
+  /** A game against the coach is on the screen: the wait is filled rarely and briefly («Так…»), 30.11. */
+  inGame?: () => boolean;
   onError?: (msg: string) => void;
 }
 
@@ -247,6 +249,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
   const turnSeqRef = useRef(0);
   const talkLocaleRef = useRef<PipelineLocale | null>(null);  // the language of the student's last words that named one
   const fillerCacheRef = useRef<Map<string, Int16Array>>(new Map());
+  const fillerMemoryRef = useRef(newFillerMemory());  // the clips said last, a game's waits passed in silence
 
   const isSupported =
     typeof window !== 'undefined' &&
@@ -482,7 +485,17 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
   }, [startFetches, drain, restage]);
 
   const playFiller = useCallback(async (turn: Turn, locale: PipelineLocale) => {
-    const path = fillerFor(locale);
+    // Only a wait that lasts: an answer that starts within FILLER_AFTER_MS is not announced (30.11).
+    await new Promise<void>((resolve) => {
+      const timer = setTimeout(resolve, FILLER_AFTER_MS);
+      turn.controller.signal.addEventListener('abort', () => { clearTimeout(timer); resolve(); }, { once: true });
+    });
+    // …and only while nothing of the answer has sounded: its text may be there, its sound still on the way.
+    const sounded = () => turn.spokenAnswer || turn.pieces.some((piece) => piece.parts.length > 0);
+    const over = () => turn.done && turn.pieces.length === 0;  // the answer ended with nothing to read
+    if (turn.controller.signal.aborted || over() || sounded()) return;
+    const path = nextFiller(locale, { inGame: !!optionsRef.current.inGame?.(), soon: turn.pieces.length > 0 }, fillerMemoryRef.current);
+    if (!path) return;  // a game's turn between two fillers: silence
     try {
       let pcm = fillerCacheRef.current.get(path);
       if (!pcm) {
@@ -493,7 +506,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
         fillerCacheRef.current.set(path, pcm);
       }
       if (turn.controller.signal.aborted) return;
-      if (turn.pieces.length || turn.spokenAnswer) return;  // the answer is already being read: no «сейчас посмотрю» after it (26.10)
+      if (over() || sounded()) return;  // the answer is already being read: no «сейчас посмотрю» after it (26.10)
       enqueue(pcm, () => {
         const end = speechEndAtRef.current;
         if (end !== null) setTimings((t) => ({ ...t, firstSoundMs: Math.round(performance.now() - end) }));
@@ -837,6 +850,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
   const connect = useCallback(async () => {
     if (sessionRef.current) return;
     setError(null);
+    fillerMemoryRef.current = newFillerMemory();
     setStatus('connecting');
     // The direct path's pass (23.11) is asked now, beside the microphone: the first phrase does not wait for it.
     warmDirect();
