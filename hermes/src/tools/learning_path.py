@@ -870,11 +870,21 @@ def get_lesson(
         diagram = (out.get("diagrams") or [None])[0]
         # The lesson's own task carries the id every other door knows it by (src/tools/puzzles.lesson_task_id):
         # it is the same task for the request for the next one, not a stranger to it (tester 28.11).
-        shown = out.get("board_puzzle") or next(
-            ({"fen": p["fen"], "solution": p["solution"], "puzzle_id": f"site:{row['id']}:{p['n']}"}
-             for p in out.get("puzzles") or [] if p.get("fen")),
-            None,
-        )
+        # …and it is the first task the student has not solved yet — in the lesson or at the coach
+        # (src/lesson_credit.done, 30.11); the first one when all are solved or nothing is known.
+        solved_here: set = set()
+        if user_id and not out.get("board_puzzle"):
+            try:
+                from src import lesson_credit
+
+                solved_here = lesson_credit.done(user_id, str(row["id"]))
+            except Exception:  # noqa: BLE001
+                solved_here = set()
+        with_fen = [p for p in out.get("puzzles") or [] if p.get("fen")]
+        first = next((p for p in with_fen if p["n"] not in solved_here), with_fen[0] if with_fen else None)
+        shown = out.get("board_puzzle") or (
+            {"fen": first["fen"], "solution": first["solution"], "puzzle_id": f"site:{row['id']}:{first['n']}"}
+            if first else None)
         if diagram and not out.get("board_puzzle"):
             # A lesson is taught from its own diagram first; the tasks come after.
             out["board_actions"] = [{"type": "set_fen", "fen": diagram["fen"]}]

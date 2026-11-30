@@ -223,12 +223,24 @@ def line_up_lesson(session, lesson: dict) -> int:
         return 0
     up = {a.get("puzzle_id") for a in actions if a.get("type") == "set_puzzle"}
     keys = session.puzzle_keys_shown
-    rest = [t for t in lesson_tasks(lesson) if t["puzzle_id"] not in up
+    solved = _solved_in_lesson(getattr(session, "user_id", None), lesson)
+    rest = [t for t in lesson_tasks(lesson) if t["puzzle_id"] not in up and t["n"] not in solved
             and not _seen(t["puzzle_id"], t["fen"], session.puzzles_shown, keys)]
     if not rest and not session.puzzle_queue:
         return 0
     session.set_puzzle_queue(rest, theme="")
     return len(rest)
+
+
+def _solved_in_lesson(user_id: Optional[str], full: dict) -> set:
+    """The numbers of the lesson's tasks the student has completed — on the lesson page or at the coach
+    (src/lesson_credit.done): they are not handed out again."""
+    try:
+        from src import lesson_credit
+
+        return lesson_credit.done(user_id, str(full.get("lesson_id") or ""))
+    except Exception:  # noqa: BLE001 — nothing known: nothing hidden
+        return set()
 
 
 def site_puzzle(theme: Optional[str], resolved: Optional[str], user_id: Optional[str] = None,
@@ -269,8 +281,9 @@ def site_puzzles(theme: Optional[str], resolved: Optional[str], user_id: Optiona
             full = get_lesson(l.get("id") or "", user_id=user_id, locale=locale, show=False)
             if "error" in full or full.get("ambiguous"):
                 continue
+            solved = _solved_in_lesson(user_id, full)
             for task in lesson_tasks(full, themes=[resolved or theme]):
-                if _seen(task["puzzle_id"], task["fen"], excluded, exclude_keys):
+                if task["n"] in solved or _seen(task["puzzle_id"], task["fen"], excluded, exclude_keys):
                     continue
                 out.append(task)
                 if len(out) >= count:
@@ -314,8 +327,9 @@ def site_next_puzzles(user_id: Optional[str], locale: Optional[str] = "ru",
             full = get_lesson(l.get("id") or "", user_id=user_id, locale=locale, show=False)
             if "error" in full or full.get("ambiguous"):
                 continue
+            solved = _solved_in_lesson(user_id, full)
             for task in lesson_tasks(full, next_in_programme=True):
-                if _seen(task["puzzle_id"], task["fen"], excluded, exclude_keys):
+                if task["n"] in solved or _seen(task["puzzle_id"], task["fen"], excluded, exclude_keys):
                     continue
                 out.append(task)
                 if len(out) >= count:

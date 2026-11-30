@@ -427,6 +427,10 @@ COACH_TABLEBASE_LINE_CHECKS = int(os.environ.get("COACH_TABLEBASE_LINE_CHECKS", 
 # the theme first (the student's programme, with the set's address), the Lichess
 # puzzle set only when the site has none. COACH_PUZZLES_FROM_SITE=0 → Lichess as before.
 COACH_PUZZLES_FROM_SITE = _env_flag("COACH_PUZZLES_FROM_SITE", True)
+# A lesson's task solved at the coach is written as solved in the lesson (user_puzzle_progress — the row the lesson
+# page writes), and a task solved in the lesson is not handed out by the coach (src/lesson_credit.py, 30.11).
+# COACH_LESSON_CREDIT=0 → the coach neither writes nor reads it, as before.
+COACH_LESSON_CREDIT = _env_flag("COACH_LESSON_CREDIT", True)
 
 # Load the framework, the engines and the ECO book when the server starts, not
 # on the first students' questions (1-2 s slower after every restart).

@@ -27,6 +27,12 @@ def progress(monkeypatch, puzzle_db):
 
 
 @pytest.fixture
+def lessons(progress):
+    """The lesson page's record of solved tasks (tests/support/stand.LessonTable): what the coach reads and writes."""
+    return stand.install.lessons
+
+
+@pytest.fixture
 def screen():
     made = []
 

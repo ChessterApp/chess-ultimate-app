@@ -114,6 +114,48 @@ def lesson_rows(table, select, select_min, url, key, **query) -> list:
                                 for n, task in enumerate(lesson["tasks"], start=1)]}]
 
 
+class LessonTable:
+    """Supabase's ``lesson_puzzles`` and ``user_puzzle_progress`` for the stand's lessons (src/lesson_credit.py): the
+    rows the lesson page reads and writes. ``done`` — {(user, row id)} — is what a scenario sets (a task solved on
+    the lesson page) and asserts (a task solved at the coach)."""
+
+    def __init__(self):
+        self.done: set = set()
+        self.writes: list = []
+
+    @staticmethod
+    def row(lesson_id: str, n: int) -> str:
+        return f"{lesson_id}-{n}"
+
+    def solve_on_the_page(self, user: str, lesson_id: str, *numbers: int) -> None:
+        self.done |= {(user, self.row(lesson_id, n)) for n in numbers}
+
+    def numbers(self, user: str, lesson_id: str) -> set:
+        return {n for n in range(1, len(LESSONS[lesson_id]["tasks"]) + 1) if (user, self.row(lesson_id, n)) in self.done}
+
+    # the two requests of src/lesson_credit.py, as PostgREST answers them
+    def get(self, url, params=None, headers=None, timeout=None):
+        import httpx
+
+        params = params or {}
+        if url.endswith("/lesson_puzzles"):
+            lesson = str(params.get("lesson_id", "")).replace("eq.", "")
+            tasks = LESSONS.get(lesson, {}).get("tasks", [])
+            rows = [{"id": self.row(lesson, n), "order_index": n} for n in range(1, len(tasks) + 1)]
+        else:
+            user = str(params.get("user_id", "")).replace("eq.", "")
+            wanted = str(params.get("puzzle_id", "")).removeprefix("in.(").removesuffix(")").split(",")
+            rows = [{"puzzle_id": r} for r in wanted if (user, r) in self.done]
+        return httpx.Response(200, json=rows, request=httpx.Request("GET", url))
+
+    def post(self, url, params=None, json=None, headers=None, timeout=None):
+        import httpx
+
+        self.writes.append(dict(json or {}))
+        self.done.add((json["user_id"], json["puzzle_id"]))
+        return httpx.Response(201, request=httpx.Request("POST", url))
+
+
 def install(monkeypatch, puzzle_db: str, progress: dict = None, rating: int = 1200) -> dict:
     """The stand around the server for one scenario. Returns the student's progress (lesson id → {"status"}) — a
     scenario may change it, as the site does when a lesson is completed."""
@@ -143,4 +185,15 @@ def install(monkeypatch, puzzle_db: str, progress: dict = None, rating: int = 12
 
     monkeypatch.setattr(game_mode, "_engine_move", _engine_move)
     monkeypatch.setattr(game_mode, "_evaluate", _evaluate)
+    # The lesson page's own record of solved tasks: there, and written at once (production writes off the turn).
+    from src import lesson_credit
+
+    table = LessonTable()
+    monkeypatch.setattr(lesson_credit, "enabled", lambda: True)
+    monkeypatch.setattr(lesson_credit, "_sb", lambda: table)
+    monkeypatch.setattr(lesson_credit, "_done_cache", {})
+    monkeypatch.setattr(lesson_credit, "solved_in_background",
+                        lambda user_id, puzzle_id: bool(lesson_credit.task_of(puzzle_id) and user_id)
+                        and lesson_credit.solved(user_id, *lesson_credit.task_of(puzzle_id)))
+    install.lessons = table             # for the scenarios' ``lessons`` fixture
     return done

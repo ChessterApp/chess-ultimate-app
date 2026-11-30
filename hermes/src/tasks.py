@@ -137,6 +137,7 @@ def saved(session, board) -> None:
         if entry["key"] == held:
             if entry["status"] in (UP, LEFT) and entry.get("end") and key_of(board.fen) == entry["end"]:
                 entry["status"] = SOLVED
+                _credit(session, entry)
         elif entry["status"] == UP:
             entry["status"] = LEFT
 
@@ -163,6 +164,20 @@ def late_save(session, board, fen: Optional[str]) -> bool:
         if key in puzzle_line_keys(entry["fen"], entry.get("solution") or []):
             return True
     return False
+
+
+def _credit(session, entry: dict) -> None:
+    """The task was solved on the board: when it is a task of a site's lesson, it is solved in the lesson too
+    (src/lesson_credit.py — the row the lesson page writes). Once for a task; never for one whose solution was shown."""
+    if entry.get("credited") or not entry.get("puzzle_id"):
+        return
+    try:
+        from src import lesson_credit
+
+        if lesson_credit.solved_in_background(getattr(session, "user_id", None), entry["puzzle_id"]):
+            entry["credited"] = True
+    except Exception:  # noqa: BLE001 — bookkeeping never breaks a save
+        logger.debug("lesson credit failed", exc_info=True)
 
 
 def revealed(session, board) -> None:
@@ -239,5 +254,6 @@ def reconcile(session, board, screen: Optional[dict]) -> Optional[str]:
         entry["status"] = UP
     if shown.get("solved") and entry["status"] == UP:
         entry["status"] = SOLVED
+        _credit(session, entry)
         return "solved"
     return None
