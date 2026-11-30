@@ -88,7 +88,10 @@ Option 3.
     position~~ — done the same day: the clients take such a position as saved (`positionAfter`), and the server
     passes over a save that belongs to a task the board no longer holds (`tasks.late_save`);
   - ~~the Live voice page sends no `screen`~~ — done the same day: its intent and tool requests carry it;
-  - a lesson's task solved at the coach is not credited in the lesson (`/learn` keeps its own progress).
+  - ~~a lesson's task solved at the coach is not credited in the lesson~~ — done 30.11 by the owner's word:
+    `hermes/src/lesson_credit.py` writes the row the lesson page writes (`user_puzzle_progress`) when the record says
+    a lesson's task was solved, and reads it so that a task solved in the lesson is not handed out; the lesson's own
+    completion and XP stay the lesson page's. Off with `COACH_LESSON_CREDIT=0`.
 
 ## Notes
 
