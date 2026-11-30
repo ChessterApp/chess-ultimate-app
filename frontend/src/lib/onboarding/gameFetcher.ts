@@ -380,3 +380,10 @@ export async function fetchAndAnalyzeGames(
     };
   }
 }
+
+/** Maps a fetch error message to a `gameFetch` message key for display. */
+export function gameFetchErrorKey(message: string | undefined): 'noGames' | 'userNotFound' | 'fetchFailed' {
+  if (message?.startsWith('No games found')) return 'noGames';
+  if (message?.startsWith('User not found')) return 'userNotFound';
+  return 'fetchFailed';
+}

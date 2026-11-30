@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { fetchAndAnalyzeGames, type OnboardingGameData, type PlayerStats, type OpeningStat } from '@/lib/onboarding/gameFetcher';
+import { useTranslations } from 'next-intl';
+import { fetchAndAnalyzeGames, gameFetchErrorKey, type OnboardingGameData, type PlayerStats, type OpeningStat } from '@/lib/onboarding/gameFetcher';
 
 const STORAGE_KEY = 'chesster_analysis';
 
@@ -217,6 +218,7 @@ function ConnectPrompt({ onConnect }: { onConnect: (platform: 'chessdotcom' | 'l
 // ─── Main Page ───────────────────────────────────────────────────────────────
 
 export default function AnalysisPage() {
+  const tFetch = useTranslations('gameFetch');
   const [data, setData] = useState<OnboardingGameData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -296,7 +298,7 @@ export default function AnalysisPage() {
         {/* Error */}
         {error && (
           <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 mb-6 text-red-300 text-sm">
-            {error}
+            {tFetch(gameFetchErrorKey(error))}
           </div>
         )}
 
