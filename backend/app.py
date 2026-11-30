@@ -60,7 +60,7 @@ print(f"MVP1 Directory: {mvp1_dir}")
 print(f"Modified sys.path: {sys.path[:3]}...")  # Show first 3 paths
 
 from flask import Flask, request, jsonify
-from flask_cors import CORS
+from utils.cors import configure_cors
 from dotenv import load_dotenv
 import openai
 
@@ -104,7 +104,7 @@ if flask_env == 'development':
 else:
     logger.info(f"CORS enabled for production origins: {cors_origins}")
 
-CORS(app, origins=cors_origins, supports_credentials=True)
+configure_cors(app, cors_origins)
 
 # Setup performance monitoring middleware
 try:
