@@ -330,7 +330,7 @@ export default function ProfilePage() {
             >
               <div className="flex items-center gap-3">
                 <span className="text-xl">♞</span>
-                <span className="font-medium text-gray-900">Board & App Settings</span>
+                <span className="font-medium text-gray-900">{t('profile.boardAppSettings')}</span>
               </div>
               <span className="text-gray-400">→</span>
             </Link>

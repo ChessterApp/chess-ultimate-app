@@ -415,7 +415,8 @@
       "knightRankDesc": "Достигните уровня Конь",
       "courseComplete": "Курс завершён",
       "courseCompleteDesc": "Завершите любой курс"
-    }
+    },
+    "boardAppSettings": "Настройки доски и приложения"
   },
   "lesson": {
     "completeLesson": "Завершить урок",
@@ -3578,5 +3579,44 @@
     "phone": "Телефон",
     "email": "Email",
     "legal": "См. также <privacy>Политику конфиденциальности</privacy> и <terms>Условия использования</terms>."
+  },
+  "settingsPage": {
+    "title": "Настройки",
+    "subtitle": "Настрой шахматы под себя",
+    "back": "Назад",
+    "appearance": "Оформление",
+    "appearanceDesc": "Выбери режим отображения",
+    "modes": {
+      "light": "Светлая",
+      "dark": "Тёмная",
+      "system": "Как в системе"
+    },
+    "boardTheme": "Тема доски",
+    "boardThemeDesc": "Выбери цвета доски",
+    "boardThemes": {
+      "classic": "Классика",
+      "green": "Лес",
+      "blue": "Океан",
+      "gray": "Модерн",
+      "wood": "Дерево",
+      "chessbase": "ChessBase"
+    },
+    "pieceStyle": "Стиль фигур",
+    "pieceStyleDesc": "Выбери дизайн фигур",
+    "boardOptions": "Параметры доски",
+    "showCoordinates": "Показывать координаты",
+    "showCoordinatesDesc": "Подписи a–h и 1–8",
+    "evalBar": "Шкала оценки",
+    "evalBarDesc": "Показывать оценку движка",
+    "animationSpeed": "Скорость анимации",
+    "animationMs": "{ms} мс",
+    "instant": "Мгновенно",
+    "slow": "Медленно",
+    "sound": "Звук",
+    "soundEffects": "Звуковые эффекты",
+    "soundEffectsDesc": "Включить все звуки",
+    "moveSounds": "Звук ходов",
+    "moveSoundsDesc": "Звук при каждом ходе фигуры",
+    "preview": "Предпросмотр"
   }
 }

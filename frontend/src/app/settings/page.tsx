@@ -5,12 +5,14 @@ import { useLocalStorage } from 'usehooks-ts'
 import { BOARD_THEMES, PIECE_STYLE_TYPES, DEFAULT_BOARD_SHOW_COORDINATE, DEFAULT_BOARD_ANIMATION_DURATION } from '@/lib/setting/helper'
 import { useDarkMode } from '@/hooks/useDarkMode'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 
 const BOARD_THEME_KEYS = Object.keys(BOARD_THEMES) as (keyof typeof BOARD_THEMES)[]
 const PIECE_KEYS = Object.keys(PIECE_STYLE_TYPES) as (keyof typeof PIECE_STYLE_TYPES)[]
 
 export default function SettingsPage() {
   const router = useRouter()
+  const t = useTranslations('settingsPage')
 
   // Board settings — same localStorage keys as AiChessboard/DebutBoard
   const [boardTheme, setBoardTheme] = useLocalStorage<string>('board_theme', 'chessbase')
@@ -36,6 +38,7 @@ export default function SettingsPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
+              aria-label={t('back')}
               className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,8 +46,8 @@ export default function SettingsPage() {
               </svg>
             </button>
             <div>
-              <h1 className="text-2xl font-bold">Settings</h1>
-              <p className="text-purple-200 text-sm">Customize your chess experience</p>
+              <h1 className="text-2xl font-bold">{t('title')}</h1>
+              <p className="text-purple-200 text-sm">{t('subtitle')}</p>
             </div>
           </div>
         </div>
@@ -54,13 +57,12 @@ export default function SettingsPage() {
 
         {/* Appearance */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">🌗 Appearance</h2>
-          <p className="text-sm text-gray-500 mb-4">Choose your display mode</p>
+          <h2 className="text-lg font-bold text-gray-900 mb-1">🌗 {t('appearance')}</h2>
+          <p className="text-sm text-gray-500 mb-4">{t('appearanceDesc')}</p>
 
           <div className="grid grid-cols-3 gap-3">
             {(['light', 'dark', 'system'] as const).map((mode) => {
               const isSelected = theme === mode
-              const labels = { light: 'Light', dark: 'Dark', system: 'System' }
               const icons = { light: '☀️', dark: '🌙', system: '💻' }
               return (
                 <button
@@ -74,7 +76,7 @@ export default function SettingsPage() {
                 >
                   <span className="text-2xl">{icons[mode]}</span>
                   <span className={`text-sm font-medium ${isSelected ? 'text-purple-700' : 'text-gray-600'}`}>
-                    {labels[mode]}
+                    {t(`modes.${mode}`)}
                   </span>
                 </button>
               )
@@ -84,8 +86,8 @@ export default function SettingsPage() {
 
         {/* Board Theme */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">♞ Board Theme</h2>
-          <p className="text-sm text-gray-500 mb-4">Choose your board colors</p>
+          <h2 className="text-lg font-bold text-gray-900 mb-1">♞ {t('boardTheme')}</h2>
+          <p className="text-sm text-gray-500 mb-4">{t('boardThemeDesc')}</p>
 
           <div className="grid grid-cols-3 gap-3">
             {BOARD_THEME_KEYS.map((key) => {
@@ -118,7 +120,7 @@ export default function SettingsPage() {
                     })}
                   </div>
                   <div className={`text-xs font-medium text-center mt-1.5 ${isSelected ? 'text-purple-700' : 'text-gray-600'}`}>
-                    {theme.name}
+                    {t(`boardThemes.${key}`)}
                   </div>
                   {isSelected && (
                     <div className="absolute -top-1 -right-1 w-5 h-5 bg-purple-500 rounded-full flex items-center justify-center">
@@ -135,8 +137,8 @@ export default function SettingsPage() {
 
         {/* Piece Style */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">♚ Piece Style</h2>
-          <p className="text-sm text-gray-500 mb-4">Choose your piece design</p>
+          <h2 className="text-lg font-bold text-gray-900 mb-1">♚ {t('pieceStyle')}</h2>
+          <p className="text-sm text-gray-500 mb-4">{t('pieceStyleDesc')}</p>
 
           <div className="grid grid-cols-3 gap-3">
             {PIECE_KEYS.map((key) => {
@@ -173,14 +175,14 @@ export default function SettingsPage() {
 
         {/* Board Options */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">⚙️ Board Options</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-4">⚙️ {t('boardOptions')}</h2>
 
           <div className="space-y-4">
             {/* Show Coordinates */}
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Show coordinates</div>
-                <div className="text-sm text-gray-500">Display a-h and 1-8 labels</div>
+                <div className="font-medium text-gray-900">{t('showCoordinates')}</div>
+                <div className="text-sm text-gray-500">{t('showCoordinatesDesc')}</div>
               </div>
               <button
                 onClick={() => setShowCoordinates(!showCoordinates)}
@@ -197,8 +199,8 @@ export default function SettingsPage() {
             {/* Show Eval Bar */}
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Evaluation bar</div>
-                <div className="text-sm text-gray-500">Show engine evaluation</div>
+                <div className="font-medium text-gray-900">{t('evalBar')}</div>
+                <div className="text-sm text-gray-500">{t('evalBarDesc')}</div>
               </div>
               <button
                 onClick={() => setShowEvalBar(!showEvalBar)}
@@ -216,8 +218,8 @@ export default function SettingsPage() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <div className="font-medium text-gray-900">Animation speed</div>
-                  <div className="text-sm text-gray-500">{animationDuration}ms</div>
+                  <div className="font-medium text-gray-900">{t('animationSpeed')}</div>
+                  <div className="text-sm text-gray-500">{t('animationMs', { ms: animationDuration })}</div>
                 </div>
               </div>
               <input
@@ -230,8 +232,8 @@ export default function SettingsPage() {
                 className="w-full accent-purple-500"
               />
               <div className="flex justify-between text-xs text-gray-400 mt-1">
-                <span>Instant</span>
-                <span>Slow</span>
+                <span>{t('instant')}</span>
+                <span>{t('slow')}</span>
               </div>
             </div>
           </div>
@@ -239,13 +241,13 @@ export default function SettingsPage() {
 
         {/* Sound Settings */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">🔊 Sound</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-4">🔊 {t('sound')}</h2>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Sound effects</div>
-                <div className="text-sm text-gray-500">Enable all sounds</div>
+                <div className="font-medium text-gray-900">{t('soundEffects')}</div>
+                <div className="text-sm text-gray-500">{t('soundEffectsDesc')}</div>
               </div>
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
@@ -261,8 +263,8 @@ export default function SettingsPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Move sounds</div>
-                <div className="text-sm text-gray-500">Play sound on piece moves</div>
+                <div className="font-medium text-gray-900">{t('moveSounds')}</div>
+                <div className="text-sm text-gray-500">{t('moveSoundsDesc')}</div>
               </div>
               <button
                 onClick={() => setMoveSound(!moveSound)}
@@ -282,7 +284,7 @@ export default function SettingsPage() {
 
         {/* Live Preview */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">👁️ Preview</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-4">👁️ {t('preview')}</h2>
           <div className="flex justify-center">
             <div className="w-64 aspect-square rounded-xl overflow-hidden grid grid-cols-8 grid-rows-8 shadow-lg">
               {Array.from({ length: 64 }).map((_, i) => {

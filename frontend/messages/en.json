@@ -415,7 +415,8 @@
       "knightRankDesc": "Reach Knight level",
       "courseComplete": "Course Complete",
       "courseCompleteDesc": "Complete any course"
-    }
+    },
+    "boardAppSettings": "Board & App Settings"
   },
   "lesson": {
     "completeLesson": "Complete Lesson",
@@ -3578,5 +3579,44 @@
     "phone": "Phone",
     "email": "Email",
     "legal": "See also our <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>."
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "subtitle": "Customize your chess experience",
+    "back": "Back",
+    "appearance": "Appearance",
+    "appearanceDesc": "Choose your display mode",
+    "modes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "boardTheme": "Board Theme",
+    "boardThemeDesc": "Choose your board colors",
+    "boardThemes": {
+      "classic": "Classic",
+      "green": "Forest",
+      "blue": "Ocean",
+      "gray": "Modern",
+      "wood": "Wooden",
+      "chessbase": "ChessBase"
+    },
+    "pieceStyle": "Piece Style",
+    "pieceStyleDesc": "Choose your piece design",
+    "boardOptions": "Board Options",
+    "showCoordinates": "Show coordinates",
+    "showCoordinatesDesc": "Display a-h and 1-8 labels",
+    "evalBar": "Evaluation bar",
+    "evalBarDesc": "Show engine evaluation",
+    "animationSpeed": "Animation speed",
+    "animationMs": "{ms} ms",
+    "instant": "Instant",
+    "slow": "Slow",
+    "sound": "Sound",
+    "soundEffects": "Sound effects",
+    "soundEffectsDesc": "Enable all sounds",
+    "moveSounds": "Move sounds",
+    "moveSoundsDesc": "Play sound on piece moves",
+    "preview": "Preview"
   }
 }

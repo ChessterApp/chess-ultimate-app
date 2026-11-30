@@ -415,7 +415,8 @@
       "knightRankDesc": "Ат деңгейіне жетіңіз",
       "courseComplete": "Курс аяқталды",
       "courseCompleteDesc": "Кез келген курсты аяқтаңыз"
-    }
+    },
+    "boardAppSettings": "Тақта мен қолданба баптаулары"
   },
   "lesson": {
     "completeLesson": "Сабақты аяқтау",
@@ -3578,5 +3579,44 @@
     "phone": "Телефон",
     "email": "Email",
     "legal": "Сондай-ақ <privacy>Құпиялылық саясатын</privacy> және <terms>Пайдалану шарттарын</terms> қараңыз."
+  },
+  "settingsPage": {
+    "title": "Баптаулар",
+    "subtitle": "Шахматты өзіңе ыңғайлы етіп бапта",
+    "back": "Артқа",
+    "appearance": "Көрініс",
+    "appearanceDesc": "Көрсету режимін таңда",
+    "modes": {
+      "light": "Жарық",
+      "dark": "Қараңғы",
+      "system": "Жүйедегідей"
+    },
+    "boardTheme": "Тақта тақырыбы",
+    "boardThemeDesc": "Тақтаның түстерін таңда",
+    "boardThemes": {
+      "classic": "Классика",
+      "green": "Орман",
+      "blue": "Мұхит",
+      "gray": "Заманауи",
+      "wood": "Ағаш",
+      "chessbase": "ChessBase"
+    },
+    "pieceStyle": "Фигуралар стилі",
+    "pieceStyleDesc": "Фигуралардың дизайнын таңда",
+    "boardOptions": "Тақта параметрлері",
+    "showCoordinates": "Координаттарды көрсету",
+    "showCoordinatesDesc": "a–h және 1–8 белгілері",
+    "evalBar": "Бағалау шкаласы",
+    "evalBarDesc": "Қозғалтқыш бағасын көрсету",
+    "animationSpeed": "Анимация жылдамдығы",
+    "animationMs": "{ms} мс",
+    "instant": "Лезде",
+    "slow": "Баяу",
+    "sound": "Дыбыс",
+    "soundEffects": "Дыбыс әсерлері",
+    "soundEffectsDesc": "Барлық дыбыстарды қосу",
+    "moveSounds": "Жүріс дыбыстары",
+    "moveSoundsDesc": "Фигура жүргенде дыбыс шығару",
+    "preview": "Алдын ала көру"
   }
 }
