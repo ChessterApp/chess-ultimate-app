@@ -32,7 +32,7 @@ import { contextChips } from '@/lib/coach/context-chips';
 import type { CoachMode } from '@/lib/coach/coach-mode';
 import type { ReviewMomentsSummary } from '@/lib/coach/tool-summary';
 import { countDirectMessage, directPost } from '@/lib/coach/direct-client';
-import { urlFailure } from '@/lib/coach/url-failure';
+import { goesToCoach, urlFailure } from '@/lib/coach/url-failure';
 import type { ScreenEcho } from '@/lib/coach/screen-echo';
 
 /** «ход чёрных», "black to move", «қаралардың жүрісі» → 'b' (and White likewise); else null. */
@@ -695,6 +695,13 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
           // The coach server's code in the student's language (lib/coach/url-failure, tester 28.11); «variant:Chess960»
           // — another game than chess (tester 20.11) — said plainly.
           const failure = urlFailure(data.error, res.status, url);
+          if (goesToCoach(failure)) {
+            // Chess.com did not give the game by its link alone: the coach takes the link in the chat and asks for
+            // the name of one of the players — the game is found by it (30.11).
+            replaceLocalLine(lineId, t('urlToCoach'));
+            sendMessageRef.current(url);
+            return;
+          }
           replaceLocalLine(lineId, failure.key === 'urlVariant'
             ? t('urlVariant', { variant: failure.variant === 'Chess960' ? t('chess960') : failure.variant })
             : 'site' in failure ? t(failure.key, { site: failure.site }) : t(failure.key));

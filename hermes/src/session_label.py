@@ -76,7 +76,8 @@ def label(session) -> str:
     messages = list(getattr(session, "messages", None) or [])
     users = [m for m in messages if getattr(m, "role", "") == "user" and (getattr(m, "content", "") or "").strip()]
     said = [(m, own_words(m.content)) for m in users]
-    worded = next(((m, text) for m, text in said if text and not is_board_paste(text)), None)
+    worded = next(((m, text) for i, (m, text) in enumerate(said)
+                   if text and not is_board_paste(text) and not _names_the_player(said, i)), None)
     game = game_label(session)
     if game:
         began = [getattr(b, "created_at", None) for b in _game_boards(session)]
@@ -92,6 +93,22 @@ def label(session) -> str:
         return (paste_label(pasted, session, _language(session)) or " ".join(pasted.split()))[:LABEL_CHARS]
     last = messages[-1] if messages else None
     return (getattr(last, "content", "") or "")[:LABEL_CHARS] if last is not None else ""
+
+
+def _names_the_player(said: list, i: int) -> bool:
+    """The student's message *i* is the username they gave for the Chess.com link of the message before it (the coach
+    asked whose game it is — src/server._link_prestep, 30.11): an answer to that question, not what the session is
+    about. A session begun with a link was named «Hikaru»."""
+    if i == 0:
+        return False
+    try:
+        from src.tools.game_url import chesscom_link_in, player_named
+
+        before = next((text for _, text in reversed(said[:i]) if chesscom_link_in(text)), None)
+        between = [text for _, text in said[:i] if text and not chesscom_link_in(text) and not player_named(text)]
+        return bool(before) and not between and player_named(said[i][1]) is not None
+    except Exception:  # noqa: BLE001 — the name of a session never fails
+        return False
 
 
 # ── a paste named in words (28.11) ────────────────────────────────────────────────────────────────────────────────

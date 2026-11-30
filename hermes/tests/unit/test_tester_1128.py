@@ -209,7 +209,7 @@ def test_a_link_that_is_no_game(url, code):
 
 @pytest.mark.unit
 def test_the_tool_tells_the_model_how_the_student_brings_the_game_anyway(monkeypatch):
-    def refused(url, client=None):
+    def refused(url, client=None, username=None):
         raise game_url.GameUrlError("Chess.com did not give the game (HTTP 403).", "unreachable:Chess.com")
 
     monkeypatch.setattr(game_url, "fetch_game_by_url", refused)
@@ -224,10 +224,10 @@ def test_the_endpoint_answers_the_code_502_for_a_site_that_did_not_give_the_game
 
     from src import server
 
-    def refused(url, client=None):
+    def refused(url, client=None, username=None):
         raise game_url.GameUrlError("Chess.com did not give the game (HTTP 403).", "unreachable:Chess.com")
 
-    def unknown(url, client=None):
+    def unknown(url, client=None, username=None):
         raise game_url.GameUrlError("Chess.com does not know this game.", "not_found:Chess.com")
 
     monkeypatch.setattr(game_url, "fetch_game_by_url", refused)

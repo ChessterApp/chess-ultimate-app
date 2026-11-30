@@ -955,6 +955,70 @@ def _puzzle_prestep(session, active_board, message: str, user_id: Optional[str],
     return {"result": result, "block": block, "summary": summary, "actions": actions}
 
 
+# For how many of the student's messages a link Chess.com did not give waits for a player's name.
+LINK_TURNS = 3
+
+
+def _link_prestep(session, active_board, message: str) -> Optional[dict]:
+    """A Chess.com game by its link — done here, before the model answers (src/tools/game_url.py, 30.11).
+
+    Chess.com does not give a game by its link to the production coach (tester 28.11, twice: «Не удалось получить
+    партию с Chess.com»), and its public API reaches a game only through one of its players. So:
+
+    * a Chess.com game link in the message — the game is fetched; when Chess.com does not give it, the session keeps
+      the link and the turn's block has the coach ask for the username of one of the players;
+    * the student's next words that are a username (within ``LINK_TURNS`` messages) — the game is found among that
+      player's games and put on the board; a name Chess.com does not know, or a player who has no such game, is
+      said so, and the link goes on waiting.
+
+    {"block", "actions"?} or None (no link and none waiting, a live game, anything this step does not decide — the
+    model's own import_game_from_url then, as before)."""
+    from src.tools import game_url
+    from src.tools.game_play import live_game_board
+
+    if live_game_board(session) is not None:
+        return None
+    link = game_url.chesscom_link_in(message)
+    username = None
+    if link is None:
+        pending = getattr(session, "_pending_link", None)
+        if not pending or session.user_turns() - int(pending.get("turn") or 0) > LINK_TURNS:
+            return None
+        username = game_url.player_named(message)
+        if username is None:
+            return None                  # not a name on its own: an ordinary message
+        link = pending["url"]
+    try:
+        game = game_url.fetch_game_by_url(link, username=username)
+    except game_url.GameUrlError as exc:
+        if exc.code == "unreachable:Chess.com" and username is None:
+            game_url.remember_link(session, link)
+            return {"block": ("## A Chess.com game link — Chess.com did not give the game by the link alone\n"
+                              f"{game_url.ASK_PLAYER_HINT} Do not call import_game_from_url for this link now.")}
+        if username and exc.code in ("player_not_found:Chess.com", "not_players_game:Chess.com"):
+            game_url.remember_link(session, link)     # the link goes on waiting for the right name
+            what = (f"Chess.com has no player «{username}»" if exc.code.startswith("player_not_found")
+                    else f"the player «{username}» has no game with this link on Chess.com")
+            return {"block": ("## The student named a Chess.com player for the game they linked — it was NOT found\n"
+                              f"The system looked: {what}. Tell them so in a sentence and ask to check the spelling "
+                              "or to give the other player's username; or, on the game's page on Chess.com, «Поделиться» "
+                              "(Share) → «PGN» → copy and paste it here. Do not call import_game_from_url now.")}
+        return None
+    except Exception:  # noqa: BLE001 — a network failure: the model's own tool may still say what happened
+        logger.warning("link pre-step failed for %s", link[:120], exc_info=True)
+        return None
+    session._pending_link = None
+    actions = [{"type": "load_pgn", "pgn": game["pgn"]}]
+    session.apply_board_actions(actions, board_id=active_board.id)
+    how = f" (found among the games of «{username}» on Chess.com)" if username else ""
+    return {"actions": actions, "game": game, "block": (
+        f"## The game the student linked is ALREADY on the board (the system loaded it{how})\n"
+        f"{game.get('white')} – {game.get('black')}, result {game.get('result')}"
+        + (f", {game.get('date')}" if game.get("date") else "") + ". "
+        "Do not call import_game_from_url or board_control load_pgn for it. Say in a sentence that the game is on "
+        "the board, and go on with what they asked — a review of it if they asked for one, else offer one.")}
+
+
 def _puzzle_block(board) -> str:
     """The puzzle on *board* — its solution and how far the student got — while the board still shows
     it or a position along its solution; "" otherwise (a board set to something else since)."""
@@ -2021,6 +2085,9 @@ class CoachMessageRequest(CoachRequest):
 
 class CoachImportUrlRequest(CoachRequest):
     url: str
+    # Chess.com only: the username of one of the game's players — the game is then found among that player's games
+    # on Chess.com's public API (src/tools/game_url.chesscom_game_of_player, 30.11).
+    username: Optional[str] = None
 
 
 class CoachGameStartRequest(CoachRequest):
@@ -2503,6 +2570,16 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             logger.warning("puzzle pre-step failed", exc_info=True)
             puzzle_step = None
         if puzzle_step:
+            active_board = session.ensure_board()
+    # A Chess.com game by its link, or by the name of one of its players for a link that is waiting (30.11).
+    link_step = None
+    if not game_step and not puzzle_step:
+        try:
+            link_step = await asyncio.to_thread(_link_prestep, session, active_board, body.message)
+        except Exception:  # noqa: BLE001 — the model can still call import_game_from_url
+            logger.warning("link pre-step failed", exc_info=True)
+            link_step = None
+        if link_step and link_step.get("actions"):
             active_board = session.ensure_board()
     # The student turned away from a warm-up (a pasted game, another position): said once, by the server (20.11).
     warmup_paused = None
@@ -3571,6 +3648,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     message = f"{message}\n\n{famous['block']}"
                 if game_step:
                     message = f"{message}\n\n{game_step['block']}"
+                if link_step:
+                    message = f"{message}\n\n{link_step['block']}"
                 if puzzle_step:
                     message = f"{message}\n\n{puzzle_step['block']}"
                     # A puzzle of a warm-up, or the warm-up's ending: its place / its count is the server's to say —
@@ -4257,6 +4336,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if puzzle_step and puzzle_step.get("actions"):
             # The puzzle asked for, put up by the pre-step: on the page before the first word.
             yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in puzzle_step["actions"]]})
+        if link_step and link_step.get("actions"):
+            # The game behind the link the student gave: on the page before the first word.
+            yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in link_step["actions"]]})
         if solution_step and solution_step.get("actions"):
             # The puzzle's solution asked for: its arrows on the page before the first word.
             yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in solution_step["actions"]]})
@@ -4269,7 +4351,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if (review_pgn and review_future is not None and not review_from_board) or (famous and not famous.get("hidden")) \
                 or (endgame and endgame["shown"]) or (game_step and (game_step.get("view") or game_step.get("actions"))) \
                 or (puzzle_step and puzzle_step.get("actions")) or (solution_step and solution_step.get("actions")) \
-                or (opening_plan and opening_plan.load):
+                or (link_step and link_step.get("actions")) or (opening_plan and opening_plan.load):
             # The pre-step put a position up: «Покажу на доске» is about it — in the draft and in a rewrite of it alike
             # (review 30.10: only the draft's gate knew, the rewrite's dropped a kept promise).
             gate.board_changed()
@@ -6576,7 +6658,10 @@ async def coach_import_url(body: CoachImportUrlRequest, request: Request):
     url = (body.url or "").strip()
     loop = asyncio.get_event_loop()
     try:
-        return await loop.run_in_executor(None, fetch_game_by_url, url)
+        import functools
+
+        username = (body.username or "").strip() or None
+        return await loop.run_in_executor(None, functools.partial(fetch_game_by_url, url, username=username))
     except GameUrlError as exc:
         # The detail is the code the page says in the student's language (src/tools/game_url.GameUrlError, 28.11).
         raise HTTPException(status_code=502 if exc.code.startswith("unreachable:") else 400, detail=exc.code)

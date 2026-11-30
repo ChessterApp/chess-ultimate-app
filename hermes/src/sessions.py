@@ -121,6 +121,9 @@ class Session(BaseModel):
     # Every task that went on a board of this session, by its position, with its state — up, solved, shown, left
     # (src/tasks.py, 29.11): the one record every door writes to and reads. Not serialized, as the queue.
     _tasks: dict = PrivateAttr(default_factory=dict)
+    # A Chess.com game link the site did not give by itself: {"url", "turn"} — the student is being asked for the
+    # username of one of its players (src/tools/game_url.remember_link, src/server._link_prestep).
+    _pending_link: Optional[dict] = PrivateAttr(default=None)
     # The state last written to the database (``persist_state``), as JSON: written again only when it changed.
     _state_saved: Optional[str] = PrivateAttr(default=None)
     # The number of the student's messages when a database tool (search_master_games, get_game_pgn,

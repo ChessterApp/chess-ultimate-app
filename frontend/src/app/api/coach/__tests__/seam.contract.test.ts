@@ -109,7 +109,7 @@ const rows: Row[] = [
     body: { turn_id: 't1', session_id: 's1', rating: 1, surface: 'voice', comment: 'ok' }, hermes: 'POST /api/coach/feedback', hermesUrl: /\/api\/coach\/feedback$/,
     hermesOnly: { client_ts: 'the buttons send none; Hermes records its own time' } },
   { name: 'import-url', route: 'import-url', method: 'POST', client: 'components/coach/CoachChat.tsx:642-645',
-    body: { url: 'https://lichess.org/abcdefgh' }, hermes: 'POST /api/coach/import-url', hermesUrl: /\/api\/coach\/import-url$/ },
+    body: { url: 'https://www.chess.com/game/live/97872578329', username: 'Hikaru' }, hermes: 'POST /api/coach/import-url', hermesUrl: /\/api\/coach\/import-url$/ },
   { name: 'sessions (create)', route: 'sessions', method: 'POST', client: 'lib/coach/boards-api.ts:170-171 (CoachChat.tsx:536 sends {})',
     body: { title: 'Новая' }, hermes: 'POST /api/coach/sessions', hermesUrl: /\/api\/coach\/sessions$/ },
   { name: 'sessions/[id] (update)', route: 'sessions/[id]', method: 'PATCH', client: 'lib/coach/boards-api.ts:173-177', params: { id: 's1' },

@@ -67,7 +67,8 @@
  "POST /api/coach/import-url": {
   "model": "CoachImportUrlRequest",
   "fields": [
-   "url"
+   "url",
+   "username"
   ]
  },
  "POST /api/coach/metrics": {

@@ -6,7 +6,7 @@ const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
 /**
  * POST /api/coach/import-url — a game by its Lichess / Chess.com link.
- * Body: { url }. Answers Hermes' { pgn, white, black, result, date, eco, … }.
+ * Body: { url, username? }. Answers Hermes' { pgn, white, black, result, date, eco, … }.
  * The page loads the PGN on the board itself (like a pasted PGN); a bad link
  * comes back as 400 with a readable `detail`, an unreachable site as 502.
  */
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   const denied = await requireApiAccess();
   if (denied) return denied;
 
-  let body: { url?: string };
+  let body: { url?: string; username?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -33,7 +33,11 @@ export async function POST(request: NextRequest) {
     const response = await fetch(`${HERMES_URL}/api/coach/import-url`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': userId },
-      body: JSON.stringify({ url: body.url }),
+      // `username`: a Chess.com player of the game — Hermes then finds it among that player's games (30.11).
+      body: JSON.stringify({
+        url: body.url,
+        username: typeof body.username === 'string' && /^@?[A-Za-z0-9_-]{3,25}$/.test(body.username.trim()) ? body.username.trim() : undefined,
+      }),
       signal: AbortSignal.timeout(30000),
     });
     const data = await response.json().catch(() => ({}));

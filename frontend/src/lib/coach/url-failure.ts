@@ -36,3 +36,12 @@ export function urlFailure(code: string | null | undefined, status: number | nul
   }
   return { key: 'urlFailedPlain' };
 }
+
+/**
+ * Chess.com does not give a game by its link to the coach's server: the link goes to the coach in the chat instead,
+ * and the coach asks for the username of one of the players — the game is then found among that player's games
+ * (hermes/src/tools/game_url.chesscom_game_of_player, 30.11). Until then the student was told to paste the PGN.
+ */
+export function goesToCoach(failure: UrlFailure): boolean {
+  return failure.key === 'urlUnreachable' && failure.site === 'Chess.com';
+}
