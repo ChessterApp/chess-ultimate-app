@@ -1,0 +1,26 @@
+{
+ "/api/learn/chess-basics/files?locale=ru": {
+  "body": "{\"content\":\"\\u0432\\u0435\\u0440\\u0442\\u0438\\u043a\\u0430\\u043b\\u0438\",\"content_ru\":\"\\u0432\\u0435\\u0440\\u0442\\u0438\\u043a\\u0430\\u043b\\u0438\",\"course_level\":\"beginner\",\"course_slug\":\"chess-basics\",\"course_title\":\"\\u041e\\u0441\\u043d\\u043e\\u0432\\u044b\",\"id\":\"l-1a2\",\"lesson_type\":\"exercise\",\"module_id\":\"m-1a\",\"order_index\":2,\"progress_status\":\"completed\",\"requires_lesson_id\":\"l-1a1\",\"slug\":\"files\",\"title\":\"\\u0412\\u0435\\u0440\\u0442\\u0438\\u043a\\u0430\\u043b\\u0438\",\"title_ru\":\"\\u0412\\u0435\\u0440\\u0442\\u0438\\u043a\\u0430\\u043b\\u0438\"}\n",
+  "status": 200
+ },
+ "/api/learn/chess-basics/squares?locale=en": {
+  "body": "{\"content\":\"squares\",\"content_ru\":null,\"course_level\":\"beginner\",\"course_slug\":\"chess-basics\",\"course_title\":\"Chess Basics\",\"id\":\"l-1a1\",\"lesson_type\":\"theory\",\"module_id\":\"m-1a\",\"order_index\":1,\"progress_status\":\"completed\",\"requires_lesson_id\":null,\"slug\":\"squares\",\"title\":\"Squares\",\"title_ru\":\"\\u041f\\u043e\\u043b\\u044f\"}\n",
+  "status": 200
+ },
+ "/api/learn/chess-basics/the-king?locale=en": {
+  "body": "{\"course_slug\":\"chess-basics\",\"error\":\"Lesson locked\",\"requires_lesson_slug\":\"queen-fork\"}\n",
+  "status": 403
+ },
+ "/api/learn/tactics/knight-fork?locale=en": {
+  "body": "{\"course_slug\":\"tactics\",\"error\":\"Lesson locked\",\"requires_lesson_slug\":\"the-king\"}\n",
+  "status": 403
+ },
+ "/api/learn/tactics/nope?locale=en": {
+  "body": "{\"error\":\"Lesson not found\"}\n",
+  "status": 404
+ },
+ "/api/learn/tactics/queen-fork?locale=ru": {
+  "body": "{\"content\":\"qfork\",\"content_ru\":null,\"course_level\":\"intermediate\",\"course_slug\":\"tactics\",\"course_title\":\"\\u0422\\u0430\\u043a\\u0442\\u0438\\u043a\\u0430\",\"id\":\"l-2a2\",\"lesson_type\":\"theory\",\"module_id\":\"m-2a\",\"order_index\":2,\"progress_status\":\"not_started\",\"requires_lesson_id\":\"l-1a1\",\"slug\":\"queen-fork\",\"title\":\"Queen Fork\",\"title_ru\":null}\n",
+  "status": 200
+ }
+}

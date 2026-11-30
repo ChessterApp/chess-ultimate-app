@@ -560,29 +560,32 @@ def get_lesson_by_slug(course_slug, lesson_slug):
         if not lesson:
             return jsonify({"error": "Lesson not found"}), 404
 
+        # The lesson's own progress and its prerequisite's in ONE read, run
+        # alongside the membership/ceiling check (unused on a 403).
+        required_id = lesson.get('requires_lesson_id')
+        progress_ids = [lesson['id']] + ([required_id] if required_id else [])
+        progress_future = _io_pool.submit(
+            retry_supabase_query,
+            lambda: supabase.table('user_progress')
+                .select('lesson_id, status')
+                .eq('user_id', user_id)
+                .in_('lesson_id', progress_ids)
+                .execute()
+        )
+
         # Learn ceiling: a restricted member may not open lessons above their level.
         denial = restricted_level_denial(course['id'])
         if denial:
             return denial
 
-        progress = retry_supabase_query(
-            lambda: supabase.table('user_progress')
-                .select('status')
-                .eq('user_id', user_id)
-                .eq('lesson_id', lesson['id'])
-                .execute()
-        )
-        progress_status = progress.data[0].get('status') if progress.data else 'not_started'
+        status_by_lesson = {}
+        for row in progress_future.result().data or []:
+            status_by_lesson.setdefault(row['lesson_id'], row.get('status'))
+        progress_status = status_by_lesson[lesson['id']] if lesson['id'] in status_by_lesson else 'not_started'
 
         # Check if lesson is locked
-        if lesson.get('requires_lesson_id'):
-            progress = supabase.table('user_progress')\
-                .select('status')\
-                .eq('user_id', user_id)\
-                .eq('lesson_id', lesson['requires_lesson_id'])\
-                .execute()
-
-            if not progress.data or progress.data[0].get('status') != 'completed':
+        if required_id:
+            if status_by_lesson.get(required_id) != 'completed':
                 # Get required lesson for redirect - use * to avoid slug column not existing
                 required_lesson = supabase.table('lessons')\
                     .select('*')\
