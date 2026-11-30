@@ -76,6 +76,18 @@ def _get_clerk_org_id(org_id: str) -> str | None:
 
 # --- Organization lookup ---
 
+# Tenant middleware resolves the org on every request. The payload is the same
+# for every caller (org branding/config, no auth, nothing user-specific), so
+# shared caches may keep it for 5 min and serve it stale for 10 more while
+# revalidating. Only 200s are marked cacheable; 404s stay uncached.
+ORG_LOOKUP_CACHE_CONTROL = 'public, max-age=300, stale-while-revalidate=600'
+
+
+def _org_lookup_response(org: dict):
+    response = jsonify(org)
+    response.headers['Cache-Control'] = ORG_LOOKUP_CACHE_CONTROL
+    return response
+
 @admin_bp.route('/organizations/by-slug/<slug>', methods=['GET'])
 def get_org_by_slug(slug: str):
     """Get organization details by subdomain slug."""
@@ -83,7 +95,7 @@ def get_org_by_slug(slug: str):
     result = supabase.table('organizations').select('*').eq('slug', slug).eq('status', 'active').single().execute()
     if not result.data:
         return jsonify({'error': 'Not found'}), 404
-    return jsonify(result.data)
+    return _org_lookup_response(result.data)
 
 
 @admin_bp.route('/organizations/by-custom-domain/<path:host>', methods=['GET'])
@@ -109,7 +121,7 @@ def get_org_by_custom_domain(host: str):
     )
     if not result.data:
         return jsonify({'error': 'Not found'}), 404
-    return jsonify(result.data)
+    return _org_lookup_response(result.data)
 
 
 # --- Members ---

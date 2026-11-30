@@ -122,6 +122,18 @@ class TestGetOrgBySlug:
             assert body['slug'] == ORG_SLUG
             assert body['name'] == 'Test Chess School'
 
+    def test_org_found_is_publicly_cacheable(self, client):
+        with patch('routes.admin._get_supabase') as mock_sb:
+            mock_sb.return_value.table = _make_table_dispatcher({
+                'organizations': SAMPLE_ORG,
+            })
+            resp = client.get(f'/api/admin/organizations/by-slug/{ORG_SLUG}')
+            assert resp.headers['Cache-Control'] == (
+                'public, max-age=300, stale-while-revalidate=600'
+            )
+            # Same answer for every caller: no cookie is set, nothing varies on auth.
+            assert 'Set-Cookie' not in resp.headers
+
     def test_org_not_found(self, client):
         with patch('routes.admin._get_supabase') as mock_sb:
             mock_sb.return_value.table = _make_table_dispatcher({
@@ -129,6 +141,7 @@ class TestGetOrgBySlug:
             })
             resp = client.get('/api/admin/organizations/by-slug/nonexistent')
             assert resp.status_code == 404
+            assert 'public' not in resp.headers.get('Cache-Control', '')
 
 
 # ─── Members ─────────────────────────────────────────────────────────────────

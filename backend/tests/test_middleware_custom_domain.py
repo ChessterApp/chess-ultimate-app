@@ -43,6 +43,9 @@ class TestMiddlewareCustomDomainLookup:
         assert body['id'] == ORG_ID
         assert body['slug'] == SAMPLE_ORG['slug']
         assert body['custom_domain'] == 'chess.example.com'
+        assert resp.headers['Cache-Control'] == (
+            'public, max-age=300, stale-while-revalidate=600'
+        )
 
     def test_404_on_unknown_host(self, client):
         rows = {'organizations': []}

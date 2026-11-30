@@ -1,5 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextFetchEvent, NextRequest, NextResponse } from 'next/server'
+import { createOrgLookup, fetchOrgFromBackend, type OrgRef } from '@/lib/org-lookup-cache'
 
 const isPublicRoute = createRouteMatcher([
   '/sign-in(.*)',
@@ -110,58 +111,18 @@ export function isApexHost(request: NextRequest): boolean {
   return false
 }
 
-// In-memory cache for org lookups (TTL: 5 minutes)
-const orgCache = new Map<string, { data: Record<string, string>; expiry: number }>()
-const customDomainCache = new Map<string, { data: Record<string, string> | null; expiry: number }>()
-const ORG_CACHE_TTL = 5 * 60 * 1000
+const backendUrl = () => process.env.BACKEND_URL || 'http://localhost:5001'
 
-async function lookupOrg(slug: string): Promise<{ id: string; slug: string } | null> {
-  const now = Date.now()
-  const cached = orgCache.get(slug)
-  if (cached && cached.expiry > now) {
-    return cached.data as unknown as { id: string; slug: string }
-  }
+const lookupOrg = createOrgLookup((slug) =>
+  fetchOrgFromBackend(`${backendUrl()}/api/admin/organizations/by-slug/${slug}`),
+)
+const lookupOrgByCustomDomain = createOrgLookup((host) =>
+  fetchOrgFromBackend(
+    `${backendUrl()}/api/admin/organizations/by-custom-domain/${encodeURIComponent(host)}`,
+  ),
+)
 
-  try {
-    const backendUrl = process.env.BACKEND_URL || 'http://localhost:5001'
-    const res = await fetch(`${backendUrl}/api/admin/organizations/by-slug/${slug}`, {
-      signal: AbortSignal.timeout(3000),
-    })
-    if (!res.ok) return null
-    const data = await res.json()
-    orgCache.set(slug, { data, expiry: now + ORG_CACHE_TTL })
-    return data
-  } catch {
-    return null
-  }
-}
-
-async function lookupOrgByCustomDomain(host: string): Promise<{ id: string; slug: string } | null> {
-  const now = Date.now()
-  const cached = customDomainCache.get(host)
-  if (cached && cached.expiry > now) {
-    return cached.data as unknown as { id: string; slug: string } | null
-  }
-
-  try {
-    const backendUrl = process.env.BACKEND_URL || 'http://localhost:5001'
-    const res = await fetch(
-      `${backendUrl}/api/admin/organizations/by-custom-domain/${encodeURIComponent(host)}`,
-      { signal: AbortSignal.timeout(3000) },
-    )
-    if (!res.ok) {
-      // Cache negative lookups too — avoids hammering the backend with 404s
-      // from spam hosts. TTL keeps a recovery window short.
-      customDomainCache.set(host, { data: null, expiry: now + ORG_CACHE_TTL })
-      return null
-    }
-    const data = await res.json()
-    customDomainCache.set(host, { data, expiry: now + ORG_CACHE_TTL })
-    return data
-  } catch {
-    return null
-  }
-}
+type WaitUntil = (promise: Promise<unknown>) => void
 
 /**
  * Resolve the org behind a request. Order: apex → subdomain → custom domain.
@@ -213,11 +174,15 @@ export default async function middleware(request: NextRequest, event: NextFetchE
   // browser, not to RSC — that pipeline was silently broken and caused
   // /dashboard on chess-empire.chesster.io to skip the personalized delegation
   // and fall through to the generic Chesster dashboard.
-  let resolvedOrg: { id: string; slug: string } | null = null
+  // Cached across requests (org-lookup-cache.ts). RSC/prefetch requests are not
+  // skipped: Next strips their Flight headers before middleware runs, and their
+  // render reads x-org-id like any other request.
+  const waitUntil: WaitUntil | undefined = event?.waitUntil?.bind(event)
+  let resolvedOrg: OrgRef | null = null
   if (orgSlug) {
-    resolvedOrg = await lookupOrg(orgSlug)
+    resolvedOrg = await lookupOrg(orgSlug, waitUntil)
   } else if (isCustomDomain) {
-    resolvedOrg = await lookupOrgByCustomDomain(host)
+    resolvedOrg = await lookupOrgByCustomDomain(host, waitUntil)
   }
   if (resolvedOrg) {
     request.headers.set('x-org-id', resolvedOrg.id)
