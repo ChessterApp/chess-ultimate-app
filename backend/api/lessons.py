@@ -13,7 +13,9 @@ from utils.auth import (
 )
 from utils.cache import with_cache
 from api.lesson_xp import lesson_xp
+from services.course_tree import get_course_tree
 from concurrent.futures import ThreadPoolExecutor
+import os
 import time
 import logging
 
@@ -64,14 +66,9 @@ def get_locale():
         return 'kk'
     return 'en'
 
-# Simple in-memory cache for course/lesson data (reduces Supabase round trips)
-_cache = {
-    'courses': None,
-    'courses_time': 0,
-    'lessons_by_course': {},  # course_id -> lessons list
-    'lessons_time': {}  # course_id -> timestamp
-}
-CACHE_TTL = 300  # 5 minutes
+# Independent Supabase reads of one request run here in parallel. Small and
+# per worker process, well under the HTTP client's connection pool.
+_io_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix='lessons-io')
 
 
 def retry_supabase_query(query_func, max_retries=3, base_delay=0.5):
@@ -96,44 +93,19 @@ def retry_supabase_query(query_func, max_retries=3, base_delay=0.5):
     raise last_error
 
 
-def get_cached_courses():
-    """Get courses with caching."""
-    now = time.time()
-    if _cache['courses'] and (now - _cache['courses_time']) < CACHE_TTL:
-        return _cache['courses']
+def _tree():
+    """The shared static course tree (services/course_tree.py, 5 min TTL)."""
+    return retry_supabase_query(lambda: get_course_tree(supabase))
 
-    result = retry_supabase_query(
-        lambda: supabase.table('courses').select('*').execute()
-    )
-    _cache['courses'] = result.data
-    _cache['courses_time'] = now
-    return result.data
+
+def get_cached_courses():
+    """All courses, ordered by order_index (from the course tree cache)."""
+    return _tree().courses
 
 
 def get_cached_lessons_for_course(course_id):
-    """Get all lessons for a course with caching."""
-    now = time.time()
-    if course_id in _cache['lessons_by_course']:
-        if (now - _cache['lessons_time'].get(course_id, 0)) < CACHE_TTL:
-            return _cache['lessons_by_course'][course_id]
-
-    # Get modules for this course with retry
-    modules_result = retry_supabase_query(
-        lambda: supabase.table('modules').select('id').eq('course_id', course_id).execute()
-    )
-    if not modules_result.data:
-        return []
-
-    module_ids = [m['id'] for m in modules_result.data]
-
-    # Get lessons for these modules with retry
-    lessons_result = retry_supabase_query(
-        lambda: supabase.table('lessons').select('*').in_('module_id', module_ids).execute()
-    )
-
-    _cache['lessons_by_course'][course_id] = lessons_result.data
-    _cache['lessons_time'][course_id] = now
-    return lessons_result.data
+    """Every lesson of a course (from the course tree cache)."""
+    return _tree().lessons_for_course(course_id)
 
 
 @lessons_bp.route('/api/courses', methods=['GET'])
@@ -155,8 +127,7 @@ def get_courses():
     """
     try:
         locale = get_locale()
-        result = supabase.table('courses').select('*').order('order_index').execute()
-        return jsonify(localize_list(result.data, locale)), 200
+        return jsonify(localize_list(get_cached_courses(), locale)), 200
     except Exception as e:
         return jsonify({"error": f"Failed to fetch courses: {str(e)}"}), 500
 
@@ -183,13 +154,7 @@ def get_course_modules(course_id):
     """
     try:
         locale = get_locale()
-        result = supabase.table('modules')\
-            .select('*')\
-            .eq('course_id', course_id)\
-            .order('order_index')\
-            .execute()
-
-        return jsonify(localize_list(result.data, locale)), 200
+        return jsonify(localize_list(_tree().modules_for_course(course_id), locale)), 200
     except Exception as e:
         return jsonify({"error": f"Failed to fetch modules: {str(e)}"}), 500
 
@@ -222,6 +187,47 @@ def get_courses_progress():
         return jsonify({"error": f"Failed to fetch course progress: {str(e)}"}), 500
 
 
+# ─── Optional SQL functions (migration 20261130_057_learn_stats_rpc.sql) ─────
+# Off unless LEARN_STATS_RPC=1. When on but the function is missing (migration
+# not applied) or the call fails, the Python path answers instead; a missing
+# function is remembered for the life of the process so it is not retried on
+# every request (restart after applying the migration).
+LEARN_STATS_RPC_ENV = 'LEARN_STATS_RPC'
+COURSE_PROGRESS_RPC = 'learn_course_progress_counts'
+DERIVED_PROFILE_RPC = 'learn_derived_profile_stats'
+_missing_rpcs = set()
+
+
+def _learn_rpc(name, user_id):
+    """Call a Learn stats SQL function; None means "use the Python path"."""
+    if os.environ.get(LEARN_STATS_RPC_ENV) != '1' or name in _missing_rpcs:
+        return None
+    try:
+        return supabase.rpc(name, {'p_user_id': user_id}).execute().data
+    except Exception as exc:
+        message = str(exc)
+        if 'PGRST202' in message or '42883' in message:
+            _missing_rpcs.add(name)
+        logger.warning('[learn] %s failed, using the Python path: %s', name, exc)
+        return None
+
+
+def _progress_entry(course_id, total, completed):
+    """Exactly 100 iff every lesson is complete; never 100 otherwise."""
+    if total <= 0:
+        progress = 0
+    elif completed >= total:
+        progress = 100
+    else:
+        progress = min(round(completed / total * 100), 99)
+    return {
+        'courseId': course_id,
+        'completedLessons': completed,
+        'totalLessons': total,
+        'progress': progress,
+    }
+
+
 def compute_progress_by_course(user_id):
     """
     Aggregate a user's completed lessons into per-course totals.
@@ -230,79 +236,40 @@ def compute_progress_by_course(user_id):
     where `progress` is 0..100 and exactly 100 iff every lesson in the course is
     complete. Shared by GET /api/courses/progress and the restricted Learn
     ceiling (`restricted_level_denial`).
+
+    Lesson totals come from the cached course tree, so a warm call is one
+    query (the user's completed rows). With LEARN_STATS_RPC=1 the whole
+    aggregate is one SQL function call instead.
     """
-    # Every course starts at zeros so courses with no lessons return zeros.
-    courses = get_cached_courses()
-    result = {}
-    for course in courses:
-        result[course['id']] = {
-            'courseId': course['id'],
-            'completedLessons': 0,
-            'totalLessons': 0,
-            'progress': 0,
+    rows = _learn_rpc(COURSE_PROGRESS_RPC, user_id)
+    if rows is not None:
+        return {
+            r['course_id']: _progress_entry(
+                r['course_id'], r['total_lessons'], r['completed_lessons'],
+            )
+            for r in rows
         }
 
-    course_ids = [c['id'] for c in courses]
-    if not course_ids:
-        return result
+    tree = _tree()
+    totals = {c['id']: 0 for c in get_cached_courses()}
+    completed = dict.fromkeys(totals, 0)
+    for course_id in tree.lesson_course.values():
+        if course_id in totals:
+            totals[course_id] += 1
 
-    # Map module_id -> course_id
-    modules_result = retry_supabase_query(
-        lambda: supabase.table('modules')
-            .select('id, course_id')
-            .in_('course_id', course_ids)
+    progress_result = retry_supabase_query(
+        lambda: supabase.table('user_progress')
+            .select('lesson_id')
+            .eq('user_id', user_id)
+            .eq('status', 'completed')
             .execute()
     )
-    module_to_course = {m['id']: m['course_id'] for m in (modules_result.data or [])}
-    module_ids = list(module_to_course.keys())
-    if not module_ids:
-        return result
+    for prog in (progress_result.data or []):
+        course_id = tree.lesson_course.get(prog['lesson_id'])
+        if course_id in completed:
+            completed[course_id] += 1
 
-    # Map lesson_id -> course_id (via module) and count lessons per course
-    lessons_result = retry_supabase_query(
-        lambda: supabase.table('lessons')
-            .select('id, module_id')
-            .in_('module_id', module_ids)
-            .execute()
-    )
-    lesson_to_course = {}
-    for lesson in (lessons_result.data or []):
-        course_id = module_to_course.get(lesson['module_id'])
-        if course_id is None:
-            continue
-        lesson_to_course[lesson['id']] = course_id
-        result[course_id]['totalLessons'] += 1
-
-    # ONE user_progress query for all lessons across all courses
-    all_lesson_ids = list(lesson_to_course.keys())
-    if all_lesson_ids:
-        progress_result = retry_supabase_query(
-            lambda: supabase.table('user_progress')
-                .select('lesson_id, status')
-                .eq('user_id', user_id)
-                .in_('lesson_id', all_lesson_ids)
-                .execute()
-        )
-        for prog in (progress_result.data or []):
-            if prog.get('status') != 'completed':
-                continue
-            course_id = lesson_to_course.get(prog['lesson_id'])
-            if course_id is None:
-                continue
-            result[course_id]['completedLessons'] += 1
-
-    # Compute percentage: exactly 100 iff every lesson complete; never 100 otherwise.
-    for agg in result.values():
-        total = agg['totalLessons']
-        completed = agg['completedLessons']
-        if total <= 0:
-            agg['progress'] = 0
-        elif completed >= total:
-            agg['progress'] = 100
-        else:
-            agg['progress'] = min(round(completed / total * 100), 99)
-
-    return result
+    return {cid: _progress_entry(cid, totals[cid], completed[cid]) for cid in totals}
 
 
 def restricted_level_denial(course_id):
@@ -380,6 +347,20 @@ def get_derived_profile():
     try:
         user_id = get_current_user_id()
 
+        stats = _learn_rpc(DERIVED_PROFILE_RPC, user_id)
+        if stats is not None:
+            return jsonify({
+                'total_completions': stats['total_completions'],
+                'completion_dates': stats['completion_dates'],
+                'lesson_xp': sum(
+                    row['n'] * lesson_xp(row['lesson_type'], row['level'])
+                    for row in stats['xp_counts']
+                ),
+            }), 200
+
+        # The XP table comes from the course tree; on a cold tree, load it while
+        # the user's rows are in flight.
+        xp_future = _io_pool.submit(_lesson_xp_by_id)
         result = retry_supabase_query(
             lambda: supabase.table('user_progress')
                 .select('lesson_id, status, completed_at')
@@ -391,7 +372,7 @@ def get_derived_profile():
         # completed_at is TIMESTAMPTZ; PostgREST serializes it in UTC, so the
         # leading YYYY-MM-DD is the UTC calendar day of the completion.
         completion_dates = [r['completed_at'][:10] for r in completed if r.get('completed_at')]
-        xp_by_lesson = _lesson_xp_by_id()
+        xp_by_lesson = xp_future.result()
 
         return jsonify({
             'total_completions': len(completed),
@@ -462,7 +443,8 @@ def get_course_by_slug(course_slug):
     """
     Get course by slug (SEO-friendly URL)
 
-    OPTIMIZED: Uses caching and parallel queries for faster response.
+    Course, modules and lessons come from the shared course tree cache; the
+    user's progress query runs while the Learn ceiling check resolves.
 
     Args:
         course_slug: URL-friendly slug (e.g., 'chess-fundamentals')
@@ -472,13 +454,11 @@ def get_course_by_slug(course_slug):
     """
     try:
         user_id = get_current_user_id()
-
-        # OPTIMIZATION 1: Use cached courses instead of fresh query
-        courses = get_cached_courses()
+        tree = _tree()
 
         # Find course by slug or by generated slug from title
         course = None
-        for c in courses:
+        for c in get_cached_courses():
             if c.get('slug') == course_slug:
                 course = c
                 break
@@ -491,21 +471,18 @@ def get_course_by_slug(course_slug):
             return jsonify({"error": "Course not found"}), 404
 
         course_id = course['id']
+        modules = tree.modules_for_course(course_id)
+        lessons_by_module = {
+            m['id']: tree.lessons_by_module[m['id']]
+            for m in modules if m['id'] in tree.lessons_by_module
+        }
+        lesson_ids = [lesson['id'] for group in lessons_by_module.values() for lesson in group]
+        progress_future = _io_pool.submit(_fetch_lessons_progress, user_id, lesson_ids) if lesson_ids else None
 
         # Learn ceiling: a restricted member may not open a course above their level.
         denial = restricted_level_denial(course_id)
         if denial:
             return denial
-
-        # OPTIMIZATION 2: Fetch modules (still need fresh for ordering)
-        modules_result = retry_supabase_query(
-            lambda: supabase.table('modules')
-                .select('*')
-                .eq('course_id', course_id)
-                .order('order_index')
-                .execute()
-        )
-        modules = modules_result.data
 
         if not modules:
             return jsonify({
@@ -515,53 +492,7 @@ def get_course_by_slug(course_slug):
                 "progress": {}
             }), 200
 
-        module_ids = [m['id'] for m in modules]
-
-        # OPTIMIZATION 3: Parallel fetch lessons and prepare for progress query
-        def fetch_lessons():
-            return retry_supabase_query(
-                lambda: supabase.table('lessons')
-                    .select('*')
-                    .in_('module_id', module_ids)
-                    .order('order_index')
-                    .execute()
-            )
-
-        # Execute lessons query (progress query depends on lesson_ids, so can't fully parallelize)
-        lessons_result = fetch_lessons()
-        all_lessons = lessons_result.data
-
-        # Group lessons by module_id
-        lessons_by_module = {}
-        lesson_ids = []
-        for lesson in all_lessons:
-            module_id = lesson['module_id']
-            if module_id not in lessons_by_module:
-                lessons_by_module[module_id] = []
-            lessons_by_module[module_id].append(lesson)
-            lesson_ids.append(lesson['id'])
-
-        # Fetch progress (with retry)
-        progress_map = {}
-        if lesson_ids:
-            # Capture lesson_ids in closure to avoid late binding
-            ids_to_fetch = lesson_ids[:]
-            progress_result = retry_supabase_query(
-                lambda: supabase.table('user_progress')
-                    .select('lesson_id, status, completed_at, started_at, time_spent_seconds, score')
-                    .eq('user_id', user_id)
-                    .in_('lesson_id', ids_to_fetch)
-                    .execute()
-            )
-            if progress_result:
-                for prog in progress_result.data:
-                    progress_map[prog['lesson_id']] = {
-                        'status': prog.get('status', 'not_started'),
-                        'completed_at': prog.get('completed_at'),
-                        'started_at': prog.get('started_at'),
-                        'time_spent_seconds': prog.get('time_spent_seconds', 0),
-                        'score': prog.get('score')
-                    }
+        progress_map = progress_future.result() if progress_future else {}
 
         locale = get_locale()
         # Localize lessons within each module group
@@ -580,6 +511,27 @@ def get_course_by_slug(course_slug):
         import traceback
         traceback.print_exc()
         return jsonify({"error": f"Failed to fetch course: {str(e)}"}), 500
+
+
+def _fetch_lessons_progress(user_id, lesson_ids):
+    """lesson_id -> the user's progress fields, for the given lessons."""
+    progress_result = retry_supabase_query(
+        lambda: supabase.table('user_progress')
+            .select('lesson_id, status, completed_at, started_at, time_spent_seconds, score')
+            .eq('user_id', user_id)
+            .in_('lesson_id', lesson_ids)
+            .execute()
+    )
+    return {
+        prog['lesson_id']: {
+            'status': prog.get('status', 'not_started'),
+            'completed_at': prog.get('completed_at'),
+            'started_at': prog.get('started_at'),
+            'time_spent_seconds': prog.get('time_spent_seconds', 0),
+            'score': prog.get('score')
+        }
+        for prog in (progress_result.data or [])
+    }
 
 
 @lessons_bp.route('/api/learn/<course_slug>/<lesson_slug>', methods=['GET'])
@@ -650,7 +602,8 @@ def get_lesson_by_slug(course_slug, lesson_slug):
 
         # Include course info in response
         locale = get_locale()
-        localized_lesson = localize(lesson, locale)
+        # Copy: localize() returns the cached tree row itself for 'en'.
+        localized_lesson = dict(localize(lesson, locale))
         localized_course = localize(course, locale)
         localized_lesson['course_slug'] = course_slug
         localized_lesson['course_title'] = localized_course['title']

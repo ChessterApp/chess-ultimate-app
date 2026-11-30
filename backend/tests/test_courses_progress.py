@@ -31,54 +31,15 @@ LESSONS = [
 ]
 
 
-class FakeResult:
-    def __init__(self, data):
-        self.data = data
-
-
-class FakeTable:
-    """Table-aware chainable mock. Filters `.in_()` against the seeded rows."""
-
-    def __init__(self, rows, progress_rows):
-        self._rows = rows
-        self._progress_rows = progress_rows
-        self._name = None
-        self._in_filters = {}
-
-    def select(self, *args, **kwargs):
-        return self
-
-    def order(self, *args, **kwargs):
-        return self
-
-    def eq(self, *args, **kwargs):
-        return self
-
-    def in_(self, column, values):
-        self._in_filters[column] = set(values)
-        return self
-
-    def execute(self):
-        rows = list(self._rows)
-        for column, allowed in self._in_filters.items():
-            rows = [r for r in rows if r.get(column) in allowed]
-        return FakeResult(rows)
-
-
 def make_supabase(progress_rows):
     """Return a fake supabase whose .table(name) serves the right dataset."""
-    datasets = {
+    from tests.course_tree_fixture import FakeSupabase
+    return FakeSupabase(tables={
         'courses': COURSES,
         'modules': MODULES,
         'lessons': LESSONS,
-        'user_progress': progress_rows,
-    }
-
-    class FakeSupabase:
-        def table(self, name):
-            return FakeTable(datasets.get(name, []), progress_rows)
-
-    return FakeSupabase()
+        'user_progress': [dict(r, user_id=USER_ID) for r in progress_rows],
+    })
 
 
 @pytest.fixture
@@ -106,18 +67,6 @@ def auth_headers():
 def mock_jwt():
     with patch('utils.auth._decode_clerk_token', return_value={'sub': USER_ID}):
         yield
-
-
-@pytest.fixture(autouse=True)
-def clear_courses_cache():
-    """The endpoint uses get_cached_courses(); reset the module cache each test
-    so the patched supabase is actually consulted."""
-    import api.lessons as lessons
-    lessons._cache['courses'] = None
-    lessons._cache['courses_time'] = 0
-    yield
-    lessons._cache['courses'] = None
-    lessons._cache['courses_time'] = 0
 
 
 def _get_progress(client, auth_headers, progress_rows):
