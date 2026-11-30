@@ -28,15 +28,19 @@ export async function GET() {
     // Auto-claim any pending cookie before reporting state, so a polling client
     // that never managed a body-JWT replay still links from the cookie alone.
     await autoClaimPendingCookie(userId);
-    const membership = await getMembershipStateForUser(userId);
+    // Membership (always fresh: this endpoint is polled to see a link land) and
+    // the pending-cookie check run together.
+    const [membership, livePending] = await Promise.all([
+      getMembershipStateForUser(userId),
+      hasLivePendingCookie(),
+    ]);
     // `recoverable` tells a still-`no_link` client whether the branch link can
     // yet complete from server-side cookie state, or whether it's a dead end
     // (e.g. an external browser after an in-app-webview OAuth bounce, which
     // carries no pending cookie). The `state` field is unchanged. A `frozen`
     // membership is a hard NO — the school paused it and only an admin can
     // reactivate, so re-claiming the invite (even with a live cookie) is futile.
-    const recoverable =
-      membership.state === 'frozen' ? false : await hasLivePendingCookie();
+    const recoverable = membership.state === 'frozen' ? false : livePending;
     // Phase 3: a paused/expired school link is overridden to full access when
     // the user pays for their own plan. We surface the flag so the client
     // provider resolves the same policy the server does. Only meaningful (and

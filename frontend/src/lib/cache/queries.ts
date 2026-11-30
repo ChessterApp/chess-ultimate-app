@@ -150,6 +150,18 @@ export const companionQuery = <T>(): QueryDef<Linked<T> | { gone: true }> => ({
   },
 })
 
+// ------------------------------------------------------------------ family
+
+/**
+ * The caller's verified Chess Empire family links (+ branch invite token).
+ * A failed lookup throws (the card stays hidden / keeps the last list).
+ */
+export const familyMembersQuery = <T>(): QueryDef<T> => ({
+  key: 'family/members',
+  fetcher: () => sameOriginGet<T>('/api/chess-empire/link/members'),
+  staleTime: 30_000,
+})
+
 // ------------------------------------------------------------ puzzle rush
 
 /** The player's Puzzle Rush bests; refetched once a finished run is recorded. */

@@ -145,3 +145,20 @@ describe('GET /api/chess-empire/link/status', () => {
     expect(res.status).toBe(500);
   });
 });
+
+describe('GET /api/chess-empire/link/status — one round (Nav P4)', () => {
+  it('starts the pending-cookie check alongside the membership read', async () => {
+    const member = await import('@/lib/chess-empire-member');
+    const pending = await import('@/lib/pending-registration');
+    let release!: () => void;
+    vi.mocked(member.getMembershipStateForUser).mockImplementationOnce(
+      () => new Promise((r) => (release = () => r({ state: 'no_link', role: 'student' } as never))),
+    );
+    vi.mocked(pending.hasLivePendingCookie).mockClear();
+    const p = GET();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(pending.hasLivePendingCookie).toHaveBeenCalledTimes(1);
+    release();
+    expect((await p).status).toBe(200);
+  });
+});

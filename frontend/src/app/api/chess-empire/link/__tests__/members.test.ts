@@ -45,6 +45,7 @@ const nameStore: Record<string, string | null> = {};
 const branchStore: Record<string, string | null> = {};
 vi.mock('@/lib/chess-empire-client', () => ({
   getStudentDisplayName: vi.fn(async (id: string) => nameStore[id] ?? null),
+  fetchStudentDisplayName: vi.fn(async (id: string) => nameStore[id] ?? null),
   getStudentBranches: vi.fn(
     async (ids: string[]) => new Map(ids.map((id) => [id, branchStore[id] ?? null])),
   ),

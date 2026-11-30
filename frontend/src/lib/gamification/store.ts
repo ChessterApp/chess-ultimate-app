@@ -22,9 +22,9 @@ import {
   type StreakRow,
   buildProfile,
 } from './profile';
-import { getStudentBranches } from '@/lib/chess-empire-client';
 import { cachedShared } from '@/lib/shared-cache';
-import { CE_STUDENT_BRANCH_TAG, gamificationOrgTag } from './cache-tags';
+import { gamificationOrgTag } from './cache-tags';
+import { getStudentBranchCached } from '@/lib/ce-read-cache';
 import { type ItemRow } from './items';
 
 const ITEM_COLS =
@@ -72,13 +72,6 @@ export const getOrgConfigCached = cachedShared('gam-config', getOrgConfig, {
   ttlS: GAMIFICATION_ORG_TTL_S,
   tags: orgTags,
 });
-
-/** A student's CE branch id (a CE round trip); students rarely change branch. */
-const getStudentBranchCached = cachedShared(
-  'ce-student-branch',
-  async (studentId: string) => (await getStudentBranches([studentId])).get(studentId) ?? null,
-  { ttlS: GAMIFICATION_ORG_TTL_S, tags: () => [CE_STUDENT_BRANCH_TAG] },
-);
 
 const getLegionByBranchCached = cachedShared(
   'gam-legion-by-branch',

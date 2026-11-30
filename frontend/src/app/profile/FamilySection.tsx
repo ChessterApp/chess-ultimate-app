@@ -6,8 +6,8 @@
  * Lists every verified Chess Empire member linked to this account (name,
  * relationship tag, link status), lets the parent remove a child/other link
  * (with an explicit confirm that spells out that school-side registrations are
- * NOT cancelled), and hosts the "add family member" panel. Fetches from
- * `GET /api/chess-empire/link/members`; renders nothing until the account has
+ * NOT cancelled), and hosts the "add family member" panel. Reads
+ * `GET /api/chess-empire/link/members` through the client data cache; renders nothing until the account has
  * at least one verified link, so a fully-unlinked user sees no empty card.
  *
  * The `self` link cannot be removed here (out of scope — it's effectively
@@ -15,9 +15,12 @@
  * control. Single-member accounts still see the card so a solo user can
  * discover the family feature and add a child.
  */
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import AddFamilyMember from '@/components/empire/AddFamilyMember'
+import { familyMembersQuery } from '@/lib/cache/queries'
+import { useQueryDef } from '@/lib/cache/useCachedQuery'
+import { invalidateAfter } from '@/lib/cache/invalidation'
 
 type Relationship = 'self' | 'child' | 'other'
 
@@ -32,30 +35,16 @@ export default function FamilySection() {
   const t = useTranslations('family')
   const tct = useTranslations('ceTournaments')
 
-  const [members, setMembers] = useState<FamilyMember[] | null>(null)
-  const [loaded, setLoaded] = useState(false)
+  // Client data cache: a revisit renders the last-seen list at once and
+  // refreshes it in the background (lib/cache/queries.ts).
+  const { data, error: loadError, mutate } = useQueryDef(
+    familyMembersQuery<{ members?: FamilyMember[] }>(),
+  )
+  const members = data ? data.members ?? [] : loadError ? [] : null
+  const loaded = members !== null
   const [confirmingId, setConfirmingId] = useState<string | null>(null)
   const [removingId, setRemovingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/chess-empire/link/members')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { members?: FamilyMember[] } | null) => {
-        if (cancelled) return
-        setMembers(data?.members ?? [])
-      })
-      .catch(() => {
-        if (!cancelled) setMembers([])
-      })
-      .finally(() => {
-        if (!cancelled) setLoaded(true)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   const remove = async (studentId: string) => {
     setRemovingId(studentId)
@@ -69,7 +58,8 @@ export default function FamilySection() {
         setError(t('removeError'))
         return
       }
-      setMembers((prev) => (prev ?? []).filter((m) => m.studentId !== studentId))
+      mutate((prev) => ({ ...prev, members: (prev?.members ?? []).filter((m) => m.studentId !== studentId) }))
+      void invalidateAfter('familyChanged')
       setConfirmingId(null)
     } catch {
       setError(t('removeError'))

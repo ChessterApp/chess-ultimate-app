@@ -35,6 +35,7 @@ describe('sectionQueries', () => {
       'gamification/profile',
       'gamification/inventory',
       'gamification/achievements',
+      'family/members',
     ])
     expect(sectionQueries('/shop?x=1', 'en').map((d) => d.key)).toEqual(['gamification/items'])
     expect(sectionQueries('/cup', 'en').map((d) => d.key)).toEqual(['gamification/cup', 'gamification/seasons'])

@@ -22,53 +22,34 @@ import { auth } from '@clerk/nextjs/server';
 import { getVerifiedMembersForUser } from '@/lib/chess-empire-member';
 import { getFamilyLinkedStudentIds } from '@/lib/family-link-invite';
 import {
-  getStudentDisplayName,
-  getStudentBranches,
-} from '@/lib/chess-empire-client';
-import { supabaseAdmin } from '@/lib/supabase-admin';
-
-interface BranchTokenRow {
-  token: string;
-  kind: string | null;
-  expires_at: string | null;
-  revoked_at: string | null;
-  created_at: string | null;
-}
+  getActiveBranchToken,
+  getStudentBranchCached,
+  getStudentDisplayNameCached,
+} from '@/lib/ce-read-cache';
 
 /**
  * Resolve a currently-valid, non-online branch invite token for the branch the
  * given student belongs to. Best-effort: returns null on any failure so the
- * add-member panel simply falls back to its "open your invite link" copy.
+ * add-member panel simply falls back to its "open your invite link" copy. Both
+ * steps read through the shared CE caches (`ce-read-cache.ts`).
  */
 async function resolveBranchTokenForStudent(
   studentId: string,
 ): Promise<string | null> {
   try {
-    const branches = await getStudentBranches([studentId]);
-    const branchId = branches.get(studentId) ?? null;
+    const branchId = await getStudentBranchCached(studentId);
     if (!branchId) return null;
-
-    const { data, error } = await supabaseAdmin
-      .from('branch_invite_tokens')
-      .select('token, kind, expires_at, revoked_at, created_at')
-      .eq('external_branch_id', branchId);
-    if (error || !data) return null;
-
-    const now = Date.now();
-    const active = (data as BranchTokenRow[]).filter((row) => {
-      if (row.revoked_at) return false;
-      if (row.kind === 'online') return false;
-      if (row.expires_at && new Date(row.expires_at).getTime() < now) return false;
-      return true;
-    });
-    // Newest token per branch wins — mirrors the /register picker.
-    active.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
-    return active[0]?.token ?? null;
+    return await getActiveBranchToken(branchId);
   } catch {
     return null;
   }
 }
 
+/**
+ * Rounds (Nav speed P4): owned links ∥ family edges, then every name ∥ the
+ * branch token. CE names, the student's branch and the branch's tokens come
+ * from shared caches, so a warm call is one Supabase round.
+ */
 export async function GET() {
   const { userId } = await auth();
   if (!userId) {
@@ -76,49 +57,48 @@ export async function GET() {
   }
 
   try {
-    const members = await getVerifiedMembersForUser(userId);
-    const owned = await Promise.all(
-      members.map(async (m) => ({
-        studentId: m.studentId as string,
-        name: m.studentId
-          ? await getStudentDisplayName(m.studentId).catch(() => null)
-          : null,
-        relationship: m.relationship,
-        status: m.state,
-        // Onboarding track — the client forks the add-member UI on the primary
-        // member's source ('online' → invite form; 'chess_empire' → roster search).
-        source: m.source,
-      })),
-    );
-
-    // Students reached via accepted cross-branch family invites — real linked
-    // accounts, shown so the tournament picker can register them too. De-duped
-    // against owned rows. Best-effort: [] on any failure.
-    const ownedIds = new Set(owned.map((m) => m.studentId));
-    const familyLinked = await getFamilyLinkedStudentIds(userId);
-    const linked = await Promise.all(
-      familyLinked
-        .filter((f) => !ownedIds.has(f.studentId))
-        .map(async (f) => ({
-          studentId: f.studentId,
-          name:
-            (await getStudentDisplayName(f.studentId).catch(() => null)) ??
-            f.name,
-          relationship: f.relationship,
-          status: 'verified' as const,
-          source: 'chess_empire' as const,
-        })),
-    );
-    const withNames = [...owned, ...linked];
+    const [members, familyLinked] = await Promise.all([
+      getVerifiedMembersForUser(userId),
+      // Students reached via accepted cross-branch family invites. Best-effort.
+      getFamilyLinkedStudentIds(userId).catch(
+        () => [] as Awaited<ReturnType<typeof getFamilyLinkedStudentIds>>,
+      ),
+    ]);
 
     // Server-side branch resolution for the cross-device add-member flow: derive
     // the branch from the primary verified member ('self' wins, else the first).
     const primary = members.find((m) => m.relationship === 'self') ?? members[0];
-    const branchToken = primary?.studentId
-      ? await resolveBranchTokenForStudent(primary.studentId)
-      : null;
 
-    return NextResponse.json({ members: withNames, branchToken });
+    // Edge-linked students are real linked accounts, shown so the tournament
+    // picker can register them too. De-duped against owned rows.
+    const ownedIds = new Set(members.map((m) => m.studentId as string));
+    const edges = familyLinked.filter((f) => !ownedIds.has(f.studentId));
+
+    const [owned, linked, branchToken] = await Promise.all([
+      Promise.all(
+        members.map(async (m) => ({
+          studentId: m.studentId as string,
+          name: m.studentId ? await getStudentDisplayNameCached(m.studentId) : null,
+          relationship: m.relationship,
+          status: m.state,
+          // Onboarding track — the client forks the add-member UI on the primary
+          // member's source ('online' → invite form; 'chess_empire' → roster search).
+          source: m.source,
+        })),
+      ),
+      Promise.all(
+        edges.map(async (f) => ({
+          studentId: f.studentId,
+          name: (await getStudentDisplayNameCached(f.studentId)) ?? f.name,
+          relationship: f.relationship,
+          status: 'verified' as const,
+          source: 'chess_empire' as const,
+        })),
+      ),
+      primary?.studentId ? resolveBranchTokenForStudent(primary.studentId) : Promise.resolve(null),
+    ]);
+
+    return NextResponse.json({ members: [...owned, ...linked], branchToken });
   } catch (err) {
     console.error('[chess-empire/link/members] lookup failed', err);
     return NextResponse.json({ error: 'server_error' }, { status: 500 });

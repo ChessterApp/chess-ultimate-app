@@ -13,6 +13,10 @@ import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../messages/en.json';
 import FamilySection from '../FamilySection';
 
+vi.mock('@clerk/nextjs', () => ({
+  useAuth: () => ({ isLoaded: true, isSignedIn: true, userId: 'user_1', getToken: async () => 'tok' }),
+}));
+
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
 }));
@@ -93,14 +97,18 @@ describe('FamilySection', () => {
   });
 
   it('confirms and removes a child via DELETE', async () => {
+    // The server list reflects the unlink (the cache refetches it after the write).
+    let unlinked = false;
     fetchMock.mockImplementation((url: string, opts?: RequestInit) => {
       if (url.includes('/link/members/')) {
         expect(opts?.method).toBe('DELETE');
+        unlinked = true;
         return Promise.resolve({ ok: true, json: async () => ({ ok: true }) });
       }
       return Promise.resolve(
         membersResponse([
-          { studentId: 'stu-kid', name: 'Aruzhan Kid', relationship: 'child', status: 'verified' },
+          { studentId: 'stu-self', name: 'Alex Parent', relationship: 'self', status: 'verified' },
+          ...(unlinked ? [] : [{ studentId: 'stu-kid', name: 'Aruzhan Kid', relationship: 'child', status: 'verified' }]),
         ]),
       );
     });
@@ -150,5 +158,29 @@ describe('FamilySection', () => {
 
     expect(await screen.findByText(en.family.removeError)).toBeTruthy();
     expect(screen.getByText('Aruzhan Kid')).toBeTruthy();
+  });
+
+  it('a revisit renders the cached list at once; a removal marks it stale (Nav P4)', async () => {
+    const { fullKey, isFresh } = await import('@/lib/cache/queryCache');
+    fetchMock.mockResolvedValue(
+      membersResponse([
+        { studentId: 'stu-self', name: 'Alex Parent', relationship: 'self', status: 'verified' },
+        { studentId: 'stu-kid', name: 'Aruzhan Kid', relationship: 'child', status: 'verified' },
+      ]),
+    );
+    const first = renderSection();
+    await screen.findByText('Aruzhan Kid');
+    first.unmount();
+    fetchMock.mockClear();
+
+    renderSection();
+    expect(screen.getByText('Aruzhan Kid')).toBeTruthy();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    fireEvent.click(screen.getByRole('button', { name: /Aruzhan Kid/ }));
+    fireEvent.click(screen.getByRole('button', { name: en.family.removeConfirmButton }));
+    await waitFor(() => expect(screen.queryByText('Aruzhan Kid')).toBeNull());
+    expect(isFresh(fullKey('user_1', 'family/members'), 60_000)).toBe(true); // refetched after the write
   });
 });

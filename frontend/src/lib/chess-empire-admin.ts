@@ -12,6 +12,7 @@
  *  - SUPABASE_SERVICE_ROLE_KEY
  */
 import 'server-only';
+import { invalidateBranchTokens } from '@/lib/ce-read-cache';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomBytes } from 'node:crypto';
 import { invalidateAccessCache } from '@/lib/access-cache';
@@ -224,6 +225,7 @@ export async function rotateBranchToken({
     .single();
   if (insertErr) throw new Error(`rotateBranchToken: ${insertErr.message}`);
 
+  invalidateBranchTokens();
   return {
     revoked: revokedData as BranchTokenRow,
     created: createdData as BranchTokenRow,
@@ -253,6 +255,7 @@ export async function revokeBranchToken({
     .select('*')
     .single();
   if (error) throw new Error(`revokeBranchToken: ${error.message}`);
+  invalidateBranchTokens();
   return data as BranchTokenRow;
 }
 
@@ -304,6 +307,7 @@ export async function insertBranchToken({
     .select('*')
     .single();
   if (error) throw new Error(`insertBranchToken: ${error.message}`);
+  invalidateBranchTokens();
   return data as BranchTokenRow;
 }
 

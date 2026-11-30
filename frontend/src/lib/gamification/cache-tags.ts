@@ -12,8 +12,6 @@ import { invalidateSharedCache } from '@/lib/shared-cache';
 export const gamificationOrgTag = (orgId: string) => `gamification-org:${orgId}`;
 /** Live season standings (ledger aggregate). */
 export const gamificationStandingsTag = (orgId: string) => `gamification-standings:${orgId}`;
-/** CE student → branch (one entry per student id). */
-export const CE_STUDENT_BRANCH_TAG = 'ce-student-branch';
 
 /** Admin edit of ranks/settings/legions/seasons: structure and standings both change. */
 export function invalidateGamificationOrg(orgId: string): void {

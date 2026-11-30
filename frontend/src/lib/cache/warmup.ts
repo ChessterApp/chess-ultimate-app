@@ -18,6 +18,7 @@ import {
   coursesQuery,
   cupQuery,
   derivedProfileQuery,
+  familyMembersQuery,
   gamificationProfileQuery,
   inventoryQuery,
   leaderboardQuery,
@@ -38,7 +39,7 @@ type Defs = (locale: string) => QueryDef<unknown>[]
 const SECTION_QUERIES: Record<string, Defs> = {
   '/dashboard': (l) => [coursesQuery(l), courseProgressQuery(), derivedProfileQuery(), gamificationProfileQuery()],
   '/learn': (l) => [coursesQuery(l), courseProgressQuery()],
-  '/profile': () => [gamificationProfileQuery(), inventoryQuery(), achievementsQuery()],
+  '/profile': () => [gamificationProfileQuery(), inventoryQuery(), achievementsQuery(), familyMembersQuery()],
   '/shop': () => [shopItemsQuery()],
   '/coins': () => [coinsQuery()],
   '/avatar': () => [inventoryQuery()],

@@ -1193,23 +1193,28 @@ export async function getStudentBranches(
  */
 export async function getStudentDisplayName(studentId: string): Promise<string | null> {
   try {
-    const key = getServiceKey();
-    const params = new URLSearchParams({
-      select: 'first_name,last_name',
-      id: `eq.${studentId}`,
-      limit: '1',
-    });
-    const resp = await ceFetch(`${ceRestBase()}/students?${params.toString()}`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json' },
-    });
-    const rows = await expectJson<Array<{ first_name?: string | null; last_name?: string | null }>>(resp);
-    const row = rows[0];
-    if (!row) return null;
-    const name = `${row.first_name ?? ''} ${row.last_name ?? ''}`.trim();
-    return name || null;
+    return await fetchStudentDisplayName(studentId);
   } catch {
     return null;
   }
+}
+
+/** `getStudentDisplayName` that throws on a failed lookup (for caching callers). */
+export async function fetchStudentDisplayName(studentId: string): Promise<string | null> {
+  const key = getServiceKey();
+  const params = new URLSearchParams({
+    select: 'first_name,last_name',
+    id: `eq.${studentId}`,
+    limit: '1',
+  });
+  const resp = await ceFetch(`${ceRestBase()}/students?${params.toString()}`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json' },
+  });
+  const rows = await expectJson<Array<{ first_name?: string | null; last_name?: string | null }>>(resp);
+  const row = rows[0];
+  if (!row) return null;
+  const name = `${row.first_name ?? ''} ${row.last_name ?? ''}`.trim();
+  return name || null;
 }
 
 // ---------------------------------------------------------------------------

@@ -24,6 +24,7 @@
  * family edge only forms once they accept.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { readBranchWelcomeUrl } from '@/lib/invite-storage';
@@ -240,6 +241,7 @@ export default function AddFamilyMember({
       setDone(t('addMemberSuccess', { name }));
       reset();
       close();
+      void invalidateAfter('familyChanged');
       router.refresh();
     } catch {
       setError(t('addMemberError'));

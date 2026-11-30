@@ -27,6 +27,8 @@ export const MUTATION_INVALIDATIONS = {
   subscriptionChanged: ['subscription'],
   /** Tournament register / cancel. */
   tournamentRegistration: ['tournaments'],
+  /** Family member added (link-existing / invite accepted) or removed. */
+  familyChanged: ['family'],
   /** A finished Puzzle Rush run was recorded (bests may change). */
   puzzleRushRunRecorded: ['puzzlerush/bests'],
 } as const satisfies Record<string, readonly string[]>

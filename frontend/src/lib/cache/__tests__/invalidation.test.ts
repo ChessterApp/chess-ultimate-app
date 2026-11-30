@@ -22,6 +22,7 @@ const KEYS = [
   'leaderboard/all/rated',
   'puzzlerush/bests',
   'databases/list',
+  'family/members',
 ]
 
 // What each mutation must leave stale (and, implicitly, everything else fresh).
@@ -48,6 +49,7 @@ const EXPECTED: Record<MutationName, string[]> = {
   subscriptionChanged: ['subscription/status'],
   tournamentRegistration: ['tournaments/list/all'],
   puzzleRushRunRecorded: ['puzzlerush/bests'],
+  familyChanged: ['family/members'],
 }
 
 beforeEach(async () => {
