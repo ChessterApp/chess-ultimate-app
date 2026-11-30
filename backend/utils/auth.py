@@ -10,6 +10,7 @@ import jwt
 from jwt import PyJWKClient
 import logging
 import os
+import threading
 import time
 import requests
 
@@ -290,6 +291,45 @@ def require_super_admin(f):
 _MEMBER_SOURCES = ('chess_empire', 'online')
 _ACTIVE_SUB_STATUSES = ('active', 'trialing')
 
+# Cross-request cache of resolve_membership_restriction results, per worker
+# process: user_id -> (monotonic expiry, result). Only successful lookups are
+# stored (a fail-open answer never is). Every route this gates is a read or a
+# stateless compute call (Maia move), so none needs a fresh check; writes that
+# change a member's link call invalidate_membership_cache. Writes made by the
+# frontend, the CE sync or another worker are bounded by the TTL.
+MEMBERSHIP_CACHE_TTL_SECONDS = 60
+_MEMBERSHIP_CACHE_MAX = 10000
+_membership_cache: dict = {}
+_membership_cache_lock = threading.Lock()
+
+
+def invalidate_membership_cache(user_id: str | None = None) -> None:
+    """Drop one user's cached membership answer, or everyone's (user_id=None)."""
+    with _membership_cache_lock:
+        if user_id is None:
+            _membership_cache.clear()
+        else:
+            _membership_cache.pop(user_id, None)
+
+
+def _cached_membership(user_id: str):
+    with _membership_cache_lock:
+        entry = _membership_cache.get(user_id)
+        if entry and entry[0] > time.monotonic():
+            return entry[1]
+        return None
+
+
+def _store_membership(user_id: str, result: dict) -> None:
+    with _membership_cache_lock:
+        if len(_membership_cache) >= _MEMBERSHIP_CACHE_MAX:
+            now = time.monotonic()
+            for key in [k for k, (exp, _) in _membership_cache.items() if exp <= now]:
+                del _membership_cache[key]
+            if len(_membership_cache) >= _MEMBERSHIP_CACHE_MAX:
+                _membership_cache.clear()
+        _membership_cache[user_id] = (time.monotonic() + MEMBERSHIP_CACHE_TTL_SECONDS, result)
+
 
 def _iso_to_epoch_ms(value) -> float | None:
     """Parse an ISO-8601 timestamp to epoch milliseconds; None if unparseable."""
@@ -382,9 +422,10 @@ def resolve_membership_restriction(user_id: str) -> dict:
     Resolve whether `user_id` is a restricted member (frozen/expired without an
     active personal subscription). Returns {'restricted': bool, 'reason': str|None}.
 
-    Cached per request on `flask.g`. FAILS OPEN (restricted=False) on any Supabase
-    error so an outage never locks everyone out — only a successful lookup that
-    actually finds a restricted state returns restricted=True.
+    Cached per request on `flask.g` and for MEMBERSHIP_CACHE_TTL_SECONDS per
+    process. FAILS OPEN (restricted=False) on any Supabase error so an outage
+    never locks everyone out — only a successful lookup that actually finds a
+    restricted state returns restricted=True. A failed lookup is not cached.
     """
     if not user_id:
         return {'restricted': False, 'reason': None}
@@ -396,6 +437,10 @@ def resolve_membership_restriction(user_id: str) -> dict:
         g._membership_restriction_cache = cache
     if user_id in cache:
         return cache[user_id]
+    cached = _cached_membership(user_id)
+    if cached is not None:
+        cache[user_id] = cached
+        return cached
 
     result = {'restricted': False, 'reason': None}
     try:
@@ -404,6 +449,7 @@ def resolve_membership_restriction(user_id: str) -> dict:
         if state in ('frozen', 'expired'):
             if not _has_active_personal_subscription(supabase, user_id):
                 result = {'restricted': True, 'reason': state}
+        _store_membership(user_id, result)
     except Exception as exc:  # connectivity / client error → fail open
         logger.warning('[access] membership restriction check failed (fail-open): %s', exc)
         result = {'restricted': False, 'reason': None}

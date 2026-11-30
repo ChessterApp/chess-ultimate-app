@@ -35,6 +35,7 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/api/admin')
 ADMIN_ROLES = ('owner', 'admin', 'teacher')
 
 
+from utils.auth import invalidate_membership_cache
 from utils.supabase_client import get_supabase as _get_supabase
 
 
@@ -406,6 +407,7 @@ def remove_member(org_id: str, target_user_id: str):
     supabase.table('organization_members').delete().eq(
         'organization_id', org_id
     ).eq('user_id', target_user_id).execute()
+    invalidate_membership_cache(target_user_id)
 
     # Fail-soft Clerk membership cleanup. Skip placeholder invite rows.
     if not target_user_id.startswith('invite:'):

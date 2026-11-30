@@ -32,6 +32,7 @@ CLERK_WEBHOOK_SECRET = os.getenv('CLERK_WEBHOOK_SECRET', '')
 VERCEL_WEBHOOK_SECRET = os.getenv('VERCEL_WEBHOOK_SECRET', '')
 
 
+from utils.auth import invalidate_membership_cache
 from utils.supabase_client import get_supabase as _get_supabase
 
 
@@ -355,6 +356,7 @@ def _handle_member_deleted(data: dict):
     supabase.table('organization_members').delete().eq(
         'organization_id', org_id
     ).eq('user_id', user_id).execute()
+    invalidate_membership_cache(user_id)
 
     logger.info(f'Member removed: user={user_id} org={slug or clerk_org_id}')
 
@@ -510,6 +512,8 @@ def _handle_user_created(event: dict) -> None:
         member_payload,
         on_conflict='organization_id,external_student_id,external_source',
     ).execute()
+    # The conflict target is the student, so the row may move between users.
+    invalidate_membership_cache()
 
     # 6) Add Clerk org membership. 422 = already-member is fine; other errors
     # bubble so Svix retries and the JWT stays unconsumed for the next attempt.
