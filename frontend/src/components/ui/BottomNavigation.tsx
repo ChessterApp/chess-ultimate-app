@@ -135,10 +135,10 @@ export function BottomNavigation({ className = '' }: BottomNavigationProps) {
                 onClick={() =>
                   setLockedFeature(featureKeyForPath(item.href) ?? item.labelKey)
                 }
-                className="relative flex flex-col items-center justify-center flex-1 h-full text-gray-300"
+                className="relative flex flex-col items-center justify-start pt-2 flex-1 min-w-0 px-1 h-full text-gray-300"
               >
                 <div>{item.icon}</div>
-                <span className="text-xs mt-1 font-medium">{t(item.labelKey)}</span>
+                <span className="text-xs leading-tight text-center mt-0.5 font-medium">{t(item.labelKey)}</span>
                 <Lock
                   className="absolute top-2 right-1/4 h-3 w-3"
                   data-testid="nav-lock"
@@ -153,7 +153,7 @@ export function BottomNavigation({ className = '' }: BottomNavigationProps) {
               href={item.href}
               onWarmup={item.href === '/play' ? warmMaiaLazy : undefined}
               onTouchStart={item.href === '/play' ? warmMaiaLazy : undefined}
-              className={`flex flex-col items-center justify-center flex-1 h-full transition-colors ${
+              className={`flex flex-col items-center justify-start pt-2 flex-1 min-w-0 px-1 h-full transition-colors ${
                 active
                   ? 'text-purple-600'
                   : 'text-gray-500 hover:text-gray-700 active:text-purple-500'
@@ -162,7 +162,7 @@ export function BottomNavigation({ className = '' }: BottomNavigationProps) {
               <div className={`${active ? 'scale-110' : ''} transition-transform`}>
                 {active && item.activeIcon ? item.activeIcon : item.icon}
               </div>
-              <span className={`text-xs mt-1 ${active ? 'font-semibold' : 'font-medium'}`}>
+              <span className={`text-xs leading-tight text-center mt-0.5 ${active ? 'font-semibold' : 'font-medium'}`}>
                 {t(item.labelKey)}
               </span>
             </PrefetchLink>
