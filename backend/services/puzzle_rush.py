@@ -24,6 +24,7 @@ import random
 import re
 import secrets
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -58,6 +59,9 @@ MAX_ATTEMPTS = 500
 FINISH_RPC = 'puzzle_rush_finish_run'
 FINISH_END_REASONS = ('strikes', 'timeout', 'quit')
 ATTEMPT_RESULTS = ('solved', 'failed', 'unfinished')
+
+# Independent reads of one finish request run here (small; per process).
+_io_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix='puzzle-rush-io')
 
 _SEED_RE = re.compile(r'^[0-9a-f]{8,64}$')
 _UCI_RE = re.compile(r'^[a-h][1-8][a-h][1-8][qrbn]?$')
@@ -606,6 +610,13 @@ def finish_run(user_id: str, body: dict, tz: ZoneInfo, now: datetime | None = No
         else:
             a['answered_at'] = None
 
+    # A survival run may be pushed to the school board afterwards; read the
+    # user's CE links while the finish RPC is in flight instead of after it.
+    links_future = (
+        _io_pool.submit(school.linked_student_ids, user_id)
+        if mode == 'survival' and school.get_client().write_enabled() else None
+    )
+
     seconds = MODE_SECONDS[mode]
     run = {
         'id': run_id,
@@ -650,7 +661,7 @@ def finish_run(user_id: str, body: dict, tz: ZoneInfo, now: datetime | None = No
         'duration_ms': stored.get('duration_ms', run['duration_ms']),
         'personal_rank': res.get('personal_rank'),
         'global_rank': res.get('global_rank'),
-        'school': school.maybe_push(school_run),
+        'school': school.maybe_push(school_run, links_future=links_future),
     }
 
 

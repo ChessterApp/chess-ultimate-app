@@ -118,6 +118,20 @@ def board(client, token='tok-a', **params):
 # ─── Mapping: links → push / needs_student ───────────────────────────────────
 
 class TestMapping:
+    def test_prefetched_links_are_read_once(self, client, rpc, ce, sb):
+        link(sb, USER_A, S1)
+        real = school.linked_student_ids
+        with patch('services.puzzle_rush_school.linked_student_ids', side_effect=real) as links:
+            data = finish(client, survival()).get_json()
+        assert data['school']['status'] == 'pushed'
+        assert links.call_count == 1  # the prefetched answer is reused, not re-read
+
+    def test_links_not_prefetched_when_school_writes_are_off(self, client, rpc, ce):
+        ce.enabled = False
+        with patch('services.puzzle_rush_school.linked_student_ids') as links:
+            assert finish(client, survival()).get_json()['school'] == {'status': 'disabled'}
+        links.assert_not_called()
+
     def test_unlinked_user_never_pushes(self, client, rpc, ce):
         data = finish(client, survival()).get_json()
         assert data['school'] == {'status': 'unlinked'}

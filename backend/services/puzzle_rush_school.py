@@ -141,26 +141,29 @@ def _save(run: dict, result: dict):
         logger.warning('puzzle rush school: saving outcome of run %s failed: %s', run['id'], e)
 
 
-def maybe_push(run: dict, student_id: str | None = None) -> dict | None:
+def maybe_push(run: dict, student_id: str | None = None, links_future=None) -> dict | None:
     """Push a finished survival run to CE if it qualifies. None for runs that
-    can never count (non-survival, guest, unfinished). Never raises."""
+    can never count (non-survival, guest, unfinished). Never raises.
+
+    `links_future` optionally carries `linked_student_ids(user_id)` started
+    earlier (in parallel with the finish RPC) to save a round trip."""
     if run.get('mode') != 'survival' or not run.get('user_id') or not run.get('ended_at'):
         return None
     try:
-        return _maybe_push(run, student_id)
+        return _maybe_push(run, student_id, links_future)
     except Exception:
         logger.exception('puzzle rush school: push of run %s failed', run.get('id'))
         return {'status': 'error', 'student_id': student_id}
 
 
-def _maybe_push(run: dict, student_id: str | None) -> dict:
+def _maybe_push(run: dict, student_id: str | None, links_future=None) -> dict:
     if not get_client().write_enabled():
         return {'status': 'disabled'}
     if run.get('school_push_status') == 'pushed':  # retried finish / claim
         return stored(run)
 
     if student_id is None:
-        links = linked_student_ids(run['user_id'])
+        links = links_future.result() if links_future else linked_student_ids(run['user_id'])
         if not links:
             result = {'status': 'unlinked'}
         elif (run.get('score') or 0) <= 0:
