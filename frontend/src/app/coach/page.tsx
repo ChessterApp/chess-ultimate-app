@@ -36,6 +36,7 @@ import { coachApi, CoachApiError, SESSION_NOT_FOUND, type BoardRecord, type Game
 import { clearSessionId, loadSessionId, saveSessionId } from '@/lib/coach/session-storage';
 import { coachMode, currentMode, initialCoachMode } from '@/lib/coach/coach-mode';
 import { screenEcho } from '@/lib/coach/screen-echo';
+import { invalidateAfter } from '@/lib/cache/invalidation';
 import { coachRemark, movesWentBack, moveVerdict, rematchOptions, type GameStartOptions, type MoveVerdict } from '@/lib/coach/play';
 import {
   applyTabActions,
@@ -542,6 +543,18 @@ export default function CoachPage() {
     // board callbacks are stable (useCallback) — only the session id drives this.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
+
+  // A lesson's task solved here is solved in the lesson too — the coach server writes it (hermes/src/lesson_credit.py,
+  // 30.11). The Learn pages keep their progress in the client cache (lib/cache), and this write is not one of their
+  // own: they are told to refetch, once the board's save has reached the server.
+  const solvedPuzzle = board.puzzleMode && board.puzzleState?.solved
+    ? `${board.puzzleState.fen}|${board.puzzleState.epoch ?? 0}`
+    : null;
+  useEffect(() => {
+    if (!solvedPuzzle) return;
+    const timer = setTimeout(() => void invalidateAfter('lessonPuzzleCompleted'), 2500);
+    return () => clearTimeout(timer);
+  }, [solvedPuzzle]);
 
   // Keep the study board's position on the server (debounced) so a reload
   // shows what the student was looking at even without a chat turn.
