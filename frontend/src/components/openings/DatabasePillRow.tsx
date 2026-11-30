@@ -14,7 +14,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Box, Typography, InputBase, Popover, Button, TextField } from '@mui/material';
 import { FolderOpen, Add, Edit, DeleteOutline, Restore, IosShare, ContentCopy, LinkOff } from '@mui/icons-material';
-import { useDatabases, type UserDatabase, type DeletedDatabase } from '@/hooks/useDatabases';
+import { cachedDeletedDatabases, useDatabases, type UserDatabase, type DeletedDatabase } from '@/hooks/useDatabases';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 
 /** Build the per-database share link consumed by the ?sdb= deep-link handler. */
@@ -76,7 +76,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
 
   // ─── Delete confirmation + recently-deleted/restore panel ───
   const [deleteTarget, setDeleteTarget] = useState<UserDatabase | null>(null);
-  const [deleted, setDeleted] = useState<DeletedDatabase[]>([]);
+  const [deleted, setDeleted] = useState<DeletedDatabase[]>(cachedDeletedDatabases);
   const [restoreAnchor, setRestoreAnchor] = useState<HTMLElement | null>(null);
 
   // ─── Share popover (per-database link) ───

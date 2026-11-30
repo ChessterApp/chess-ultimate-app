@@ -11,11 +11,35 @@
  * recently-deleted databases for the restore panel.
  */
 
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { useAuth } from '@clerk/nextjs';
 import { apiFetch as globalApiFetch } from '@/lib/api';
+import { fetchQuery, fullKey, getCacheUser, getData, invalidate, setData } from '@/lib/cache/queryCache';
 
 const API_BASE = '/api/databases';
+
+/**
+ * Client data cache keys (Nav speed P4): the lists render from the last-seen
+ * copy at once and refresh in the background. The hook writes every local
+ * change (optimistic or confirmed) back to the cache, and a delete/restore
+ * drops the recently-deleted list.
+ */
+export const DATABASE_KEYS = {
+  list: 'databases/list',
+  shared: 'databases/shared',
+  deleted: 'databases/deleted',
+} as const;
+
+/** Last-seen recently-deleted list for the signed-in user (for initial render). */
+export function cachedDeletedDatabases(): DeletedDatabase[] {
+  return getData<DeletedDatabase[]>(DATABASE_KEYS.deleted) ?? [];
+}
+
+/** Fetch through the cache (dedupes concurrent reads) when a user is known. */
+function readThrough<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const user = getCacheUser();
+  return user ? fetchQuery<T>(fullKey(user, key), load, { force: true }) : load();
+}
 
 // ─── Types ───────────────────────────────
 
@@ -62,14 +86,18 @@ function isConflict(e: unknown): boolean {
 export function useDatabases() {
   const { getToken } = useAuth();
 
-  const [databases, setDatabasesState] = useState<UserDatabase[]>([]);
-  const [sharedDatabases, setSharedDatabases] = useState<SharedDatabase[]>([]);
+  const [databases, setDatabasesState] = useState<UserDatabase[]>(
+    () => getData<UserDatabase[]>(DATABASE_KEYS.list) ?? [],
+  );
+  const [sharedDatabases, setSharedDatabases] = useState<SharedDatabase[]>(
+    () => getData<SharedDatabase[]>(DATABASE_KEYS.shared) ?? [],
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Mirror the list into a ref so optimistic mutations can read the prior state
   // synchronously (a state-updater closure runs too late to capture it reliably).
-  const databasesRef = useRef<UserDatabase[]>([]);
+  const databasesRef = useRef<UserDatabase[]>(databases);
   const setDatabases = useCallback(
     (updater: UserDatabase[] | ((prev: UserDatabase[]) => UserDatabase[])) => {
       setDatabasesState(prev => {
@@ -80,6 +108,16 @@ export function useDatabases() {
     },
     [],
   );
+  // Keep the cached copies equal to what is on screen (optimistic edits and
+  // rollbacks included) — once there is real data, never an initial [].
+  const listLoaded = useRef(getData(DATABASE_KEYS.list) !== undefined);
+  const sharedLoaded = useRef(getData(DATABASE_KEYS.shared) !== undefined);
+  useEffect(() => {
+    if (listLoaded.current) setData(DATABASE_KEYS.list, databases);
+  }, [databases]);
+  useEffect(() => {
+    if (sharedLoaded.current) setData(DATABASE_KEYS.shared, sharedDatabases);
+  }, [sharedDatabases]);
 
   const fetchWithAuth = useCallback(async <T,>(
     path: string,
@@ -103,7 +141,8 @@ export function useDatabases() {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchWithAuth<UserDatabase[]>('');
+      const data = await readThrough(DATABASE_KEYS.list, () => fetchWithAuth<UserDatabase[]>(''));
+      listLoaded.current = true;
       setDatabases(data);
       return data;
     } catch (e: unknown) {
@@ -178,6 +217,7 @@ export function useDatabases() {
     setDatabases(prev => prev.filter(db => db.id !== id));
     try {
       await fetchWithAuth<{ success: boolean }>(`/${id}`, { method: 'DELETE' });
+      void invalidate(DATABASE_KEYS.deleted);
       return true;
     } catch (e: unknown) {
       setDatabases(previous); // roll back the optimistic removal
@@ -190,6 +230,7 @@ export function useDatabases() {
     setError(null);
     try {
       const restored = await fetchWithAuth<UserDatabase>(`/${id}/restore`, { method: 'POST' });
+      void invalidate(DATABASE_KEYS.deleted);
       // Re-fetch so the restored pill lands in its canonical (default-first) slot
       // with an up-to-date game_count.
       await refresh();
@@ -202,7 +243,7 @@ export function useDatabases() {
 
   const listDeleted = useCallback(async (): Promise<DeletedDatabase[]> => {
     try {
-      return await fetchWithAuth<DeletedDatabase[]>('/deleted');
+      return await readThrough(DATABASE_KEYS.deleted, () => fetchWithAuth<DeletedDatabase[]>('/deleted'));
     } catch {
       return [];
     }
@@ -242,7 +283,8 @@ export function useDatabases() {
 
   const refreshShared = useCallback(async (): Promise<SharedDatabase[]> => {
     try {
-      const data = await fetchWithAuth<SharedDatabase[]>('/shared');
+      const data = await readThrough(DATABASE_KEYS.shared, () => fetchWithAuth<SharedDatabase[]>('/shared'));
+      sharedLoaded.current = true;
       setSharedDatabases(data);
       return data;
     } catch {

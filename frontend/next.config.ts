@@ -97,6 +97,17 @@ const nextConfig = {
                 headers: SECURITY_HEADERS,
             },
             {
+                // ECO opening tables (~5 MB, change only with a data update):
+                // reuse for a day, refresh in the background for a week.
+                source: '/data/eco/:file*',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, stale-while-revalidate=604800',
+                    },
+                ],
+            },
+            {
                 // ISR pages - Cache for 1 hour with stale-while-revalidate
                 source: '/',
                 headers: [

@@ -64,8 +64,24 @@ const DYNAMIC_QUERIES: [RegExp, (m: RegExpMatchArray, locale: string) => QueryDe
   ],
 ]
 
+const pathOf = (href: string) => href.split(/[?#]/)[0]
+
+/**
+ * Static data a section downloads on first use (not user data): started on
+ * the same warm-up so the click finds it in flight or done. Loaded lazily so
+ * the nav doesn't pull these modules into its own chunk.
+ */
+const SECTION_ASSETS: Record<string, () => void> = {
+  // ~5 MB of opening names, fetched once per session.
+  '/database': () => void import('@/lib/openingdatabase/ecoDatabase').then((m) => m.preloadEcoDatabases()),
+}
+
+function warmAssets(href: string) {
+  SECTION_ASSETS[pathOf(href)]?.()
+}
+
 export function sectionQueries(href: string, locale: string): QueryDef<unknown>[] {
-  const path = href.split(/[?#]/)[0]
+  const path = pathOf(href)
   const fixed = SECTION_QUERIES[path]
   if (fixed) return fixed(locale)
   for (const [re, defs] of DYNAMIC_QUERIES) {
@@ -93,7 +109,7 @@ const timers = new Map<string, ReturnType<typeof setTimeout>>()
 export function warmSection(href: string) {
   if (!getCacheUser() || isConstrainedConnection()) return
   const defs = sectionQueries(href, currentLocale())
-  if (defs.length === 0 || timers.has(href)) return
+  if ((defs.length === 0 && !SECTION_ASSETS[pathOf(href)]) || timers.has(href)) return
   timers.set(
     href,
     setTimeout(() => {
@@ -101,6 +117,7 @@ export function warmSection(href: string) {
       for (const d of defs) {
         void prefetch(d.key, d.fetcher, { staleTime: WARM_STALE_TIME, persist: d.persist })
       }
+      warmAssets(href)
     }, WARMUP_DELAY_MS),
   )
 }

@@ -3,7 +3,8 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useDatabases, type UserDatabase } from '../useDatabases';
+import { DATABASE_KEYS, useDatabases, type UserDatabase } from '../useDatabases';
+import { getData, isFresh, fullKey, setCacheUser } from '@/lib/cache/queryCache';
 
 // ─── Mocks ───────────────────────────────
 
@@ -315,5 +316,64 @@ describe('useDatabases', () => {
     expect(url).toBe('/api/databases/shared/tok-shared/copy');
     expect(opts.method).toBe('POST');
     expect(result.current.databases).toEqual([DEFAULT_DB, newDb]);
+  });
+});
+
+describe('useDatabases — client data cache (Nav P4)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetToken.mockResolvedValue('test-token');
+    setCacheUser('u1');
+  });
+
+  it('a revisit renders the last-seen lists at once, then refreshes', async () => {
+    mockApiFetch.mockResolvedValueOnce([DEFAULT_DB, OPENINGS_DB]);
+    const first = renderHook(() => useDatabases());
+    await act(async () => {
+      await first.result.current.refresh();
+    });
+    first.unmount();
+
+    const second = renderHook(() => useDatabases());
+    expect(second.result.current.databases.map((d) => d.id)).toEqual(['db-default', 'db-openings']);
+  });
+
+  it('optimistic edits (and rollbacks) are written back to the cache', async () => {
+    mockApiFetch.mockResolvedValueOnce([DEFAULT_DB, OPENINGS_DB]);
+    const { result } = renderHook(() => useDatabases());
+    await act(async () => {
+      await result.current.refresh();
+    });
+    mockApiFetch.mockResolvedValueOnce({ success: true });
+    await act(async () => {
+      await result.current.deleteDatabase('db-openings');
+    });
+    expect(getData<UserDatabase[]>(DATABASE_KEYS.list)?.map((d) => d.id)).toEqual(['db-default']);
+    mockApiFetch.mockRejectedValueOnce(new Error('nope'));
+    await act(async () => {
+      await result.current.renameDatabase('db-default', 'Renamed');
+    });
+    expect(getData<UserDatabase[]>(DATABASE_KEYS.list)?.[0].name).toBe('My Games');
+  });
+
+  it('never caches the initial empty list before a real answer', () => {
+    renderHook(() => useDatabases());
+    expect(getData(DATABASE_KEYS.list)).toBeUndefined();
+  });
+
+  it('delete marks the recently-deleted list stale; another user never sees this cache', async () => {
+    mockApiFetch.mockResolvedValueOnce([{ id: 'x', name: 'Old', deleted_at: '', game_count: 0, days_left: 3 }]);
+    const { result } = renderHook(() => useDatabases());
+    await act(async () => {
+      await result.current.listDeleted();
+    });
+    expect(isFresh(fullKey('u1', DATABASE_KEYS.deleted), 60_000)).toBe(true);
+    mockApiFetch.mockResolvedValueOnce({ success: true });
+    await act(async () => {
+      await result.current.deleteDatabase('db-openings');
+    });
+    expect(isFresh(fullKey('u1', DATABASE_KEYS.deleted), 60_000)).toBe(false);
+    setCacheUser('u2');
+    expect(getData(DATABASE_KEYS.deleted)).toBeUndefined();
   });
 });

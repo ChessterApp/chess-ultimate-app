@@ -114,3 +114,16 @@ describe('dynamic Learn routes (Nav P4)', () => {
     expect(prefetchMock).not.toHaveBeenCalled()
   })
 })
+
+describe('section assets (Nav P4)', () => {
+  it('warming /database starts the ECO download once the debounce fires', async () => {
+    const eco = await import('@/lib/openingdatabase/ecoDatabase')
+    const spy = vi.spyOn(eco, 'preloadEcoDatabases').mockImplementation(() => {})
+    warmSection('/database')
+    expect(spy).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(WARMUP_DELAY_MS)
+    await vi.dynamicImportSettled()
+    expect(spy).toHaveBeenCalledTimes(1)
+    spy.mockRestore()
+  })
+})

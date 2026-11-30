@@ -25,6 +25,7 @@ const h = vi.hoisted(() => ({
 
 vi.mock('@/hooks/useDatabases', () => ({
   useDatabases: () => h.state,
+  cachedDeletedDatabases: () => [],
 }));
 
 import DatabasePillRow from '../DatabasePillRow';
