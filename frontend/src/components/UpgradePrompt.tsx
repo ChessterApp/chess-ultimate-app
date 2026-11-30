@@ -2,10 +2,12 @@
 
 import { useSubscription } from '@/hooks/useSubscription';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
 
 export default function UpgradePrompt({ feature }: { feature?: string }) {
   const { active, loading } = useSubscription();
+  const { isSignedIn } = useAuth();
   const router = useRouter();
   const t = useTranslations('upgradePrompt');
 
@@ -23,7 +25,7 @@ export default function UpgradePrompt({ feature }: { feature?: string }) {
               : t('descriptionGeneric')}
           </p>
           <button
-            onClick={() => router.push('/onboarding')}
+            onClick={() => router.push(isSignedIn ? '/upgrade/continue' : '/onboarding')}
             className="w-full bg-purple-600 text-white font-bold py-3 rounded-full hover:bg-purple-700 transition-colors"
           >
             {t('viewPlans')}
