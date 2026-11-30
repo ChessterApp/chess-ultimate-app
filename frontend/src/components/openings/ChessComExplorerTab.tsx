@@ -145,7 +145,7 @@ export default function ChessComExplorerTab({
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <TextField
           size="small"
-          placeholder="Chess.com username"
+          placeholder={t('explorer.chesscom.usernamePlaceholder')}
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -185,7 +185,7 @@ export default function ChessComExplorerTab({
             px: 1.5,
           }}
         >
-          Search
+          {t('explorer.chesscom.search')}
         </Button>
       </Box>
 
@@ -267,18 +267,18 @@ export default function ChessComExplorerTab({
                 mb: filtersOpen ? 0.5 : 0,
               }}
             >
-              Filters {filteredByPosition.length > 0 && `(${filteredByPosition.length})`}
+              {filteredByPosition.length > 0 ? t('explorer.chesscom.filtersCount', { count: filteredByPosition.length }) : t('explorer.chesscom.filters')}
             </Button>
           )}
 
           <Collapse in={filtersOpen} timeout="auto">
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
               <FormControl size="small" sx={{ minWidth: { xs: '48%', sm: 100 } }}>
-                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>Time Control</InputLabel>
+                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>{t('explorer.chesscom.timeControl')}</InputLabel>
                 <Select
                   value={timeControl}
                   onChange={(e) => setTimeControl(e.target.value)}
-                  label="Time Control"
+                  label={t('explorer.chesscom.timeControl')}
                   sx={{
                     fontSize: 11,
                     height: 32,
@@ -289,17 +289,17 @@ export default function ChessComExplorerTab({
                     },
                   }}
                 >
-                  <MenuItem value="all" sx={{ fontSize: 11 }}>All</MenuItem>
-                  <MenuItem value="bullet" sx={{ fontSize: 11 }}>Bullet</MenuItem>
-                  <MenuItem value="blitz" sx={{ fontSize: 11 }}>Blitz</MenuItem>
-                  <MenuItem value="rapid" sx={{ fontSize: 11 }}>Rapid</MenuItem>
-                  <MenuItem value="classical" sx={{ fontSize: 11 }}>Classical</MenuItem>
+                  <MenuItem value="all" sx={{ fontSize: 11 }}>{t('explorer.chesscom.timeControls.all')}</MenuItem>
+                  <MenuItem value="bullet" sx={{ fontSize: 11 }}>{t('explorer.chesscom.timeControls.bullet')}</MenuItem>
+                  <MenuItem value="blitz" sx={{ fontSize: 11 }}>{t('explorer.chesscom.timeControls.blitz')}</MenuItem>
+                  <MenuItem value="rapid" sx={{ fontSize: 11 }}>{t('explorer.chesscom.timeControls.rapid')}</MenuItem>
+                  <MenuItem value="classical" sx={{ fontSize: 11 }}>{t('explorer.chesscom.timeControls.classical')}</MenuItem>
                 </Select>
               </FormControl>
 
               <Box sx={{ width: { xs: '100%', sm: 150 }, px: 1 }}>
                 <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 600, mb: 0.5, display: 'block' }}>
-                  Min Rating: {minRating}
+                  {t('explorer.chesscom.minRating', { rating: minRating })}
                 </Typography>
                 <Slider
                   value={minRating}
@@ -324,7 +324,7 @@ export default function ChessComExplorerTab({
 
               {filteredByPosition.length > 0 && !isMobile && (
                 <Chip
-                  label={`${filteredByPosition.length} games`}
+                  label={t('explorer.gamesCount', { count: filteredByPosition.length })}
                   size="small"
                   sx={{ height: 20, fontSize: 11, bgcolor: '#1f2937', color: '#fff', ml: 'auto' }}
                 />
@@ -346,7 +346,7 @@ export default function ChessComExplorerTab({
           />
           {progress && progress.total > 0 && (
             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 10, mt: 0.5, display: 'block' }}>
-              Loading archives... {progress.loaded} of {progress.total} months
+              {t('explorer.chesscom.loadingArchives', { loaded: progress.loaded, total: progress.total })}
             </Typography>
           )}
         </Box>
@@ -356,7 +356,7 @@ export default function ChessComExplorerTab({
       {error && !loading && (
         <Box sx={{ py: 1, px: 1.5, bgcolor: 'rgba(239, 68, 68, 0.1)', borderRadius: 1, border: '1px solid rgba(239, 68, 68, 0.3)' }}>
           <Typography variant="caption" sx={{ color: '#ef4444', fontSize: 11, display: 'block', mb: 0.5 }}>
-            {error}
+            {error === 'Player not found' ? t('explorer.chesscom.playerNotFound') : t('explorer.chesscom.fetchFailed')}
           </Typography>
           <Button
             size="small"
@@ -364,7 +364,7 @@ export default function ChessComExplorerTab({
             onClick={retry}
             sx={{ fontSize: 10, textTransform: 'none', color: '#ef4444', minHeight: 0, py: 0.3 }}
           >
-            Retry
+            {t('explorer.chesscom.retry')}
           </Button>
         </Box>
       )}
@@ -374,7 +374,7 @@ export default function ChessComExplorerTab({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
           <Chip
             icon={<MyLocation sx={{ fontSize: 12, '&&': { color: '#14b8a6' } }} />}
-            label="Filtered by current position"
+            label={t('explorer.chesscom.filteredByPosition')}
             size="small"
             sx={{
               height: 20,
@@ -387,7 +387,7 @@ export default function ChessComExplorerTab({
           />
           {!loading && totalCount > 0 && (
             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
-              {filteredByPositionCount} / {totalCount} games reached this position
+              {t('explorer.chesscom.reachedPosition', { reached: filteredByPositionCount, total: totalCount })}
             </Typography>
           )}
         </Box>
@@ -397,7 +397,7 @@ export default function ChessComExplorerTab({
       {!loading && !error && filteredByPosition.length > 0 && (
         <Box>
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', fontSize: 11, mb: 0.5, display: 'block' }}>
-            Games
+            {t('explorer.chesscom.gamesHeading')}
           </Typography>
 
           <GameTable
@@ -436,8 +436,8 @@ export default function ChessComExplorerTab({
       {!searchUsername && !loading && (
         <EmptyState
           type="no-search"
-          message="Enter a Chess.com username"
-          hint="Search a player's games. When a position is selected on the board, results will be filtered to games that reached it."
+          message={t('explorer.chesscom.enterUsername')}
+          hint={t('explorer.chesscom.enterUsernameHint')}
         />
       )}
 
@@ -445,8 +445,10 @@ export default function ChessComExplorerTab({
       {!loading && !error && searchUsername && positionFilterActive && filteredByPosition.length === 0 && totalCount > 0 && (
         <EmptyState
           type="no-games"
-          message={`No games by ${searchUsername} reached this position in the last ${archiveMonths >= 999 ? 'all' : archiveMonths} months`}
-          hint="Try a longer period or a different position."
+          message={archiveMonths >= 999
+            ? t('explorer.chesscom.noneReachedAll', { name: searchUsername })
+            : t('explorer.chesscom.noneReachedMonths', { name: searchUsername, months: archiveMonths })}
+          hint={t('explorer.chesscom.tryLonger')}
         />
       )}
 
@@ -459,8 +461,8 @@ export default function ChessComExplorerTab({
       {!loading && !error && searchUsername && games.length === 0 && (
         <EmptyState
           type="no-games"
-          message="No games found for this player"
-          hint="Try a different Chess.com username"
+          message={t('explorer.chesscom.noGamesForPlayer')}
+          hint={t('explorer.chesscom.tryDifferentUsername')}
         />
       )}
     </Box>

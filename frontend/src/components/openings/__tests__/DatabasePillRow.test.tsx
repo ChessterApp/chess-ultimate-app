@@ -1,7 +1,16 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { render as rtlRender, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import React from 'react';
+import { NextIntlClientProvider } from 'next-intl';
+import en from '../../../../messages/en.json';
+import ru from '../../../../messages/ru.json';
+
+function render(ui: React.ReactElement, locale = 'en') {
+  return rtlRender(
+    <NextIntlClientProvider locale={locale} messages={locale === 'ru' ? ru : en}>{ui}</NextIntlClientProvider>,
+  );
+}
 
 // Mock the data hook so the pill row renders against controlled state. The hook
 // is exercised directly in src/hooks/__tests__/useDatabases.test.ts.
@@ -113,6 +122,20 @@ describe('DatabasePillRow', () => {
     await waitFor(() => expect(h.fns.deleteDatabase).toHaveBeenCalledWith('db-openings'));
     // Active db was deleted → fall back to the default db.
     await waitFor(() => expect(onSelect).toHaveBeenCalledWith('db-default'));
+  });
+
+  it('renders the pills and delete dialog in Russian with plural forms', async () => {
+    h.state = { ...h.state, databases: [DEFAULT_DB, { ...OPENINGS_DB, game_count: 5 }] };
+    render(<DatabasePillRow masterGameCount={1000} selectedDatabaseId={null} onSelect={vi.fn()} />, 'ru');
+    await waitFor(() => expect(h.fns.listDeleted).toHaveBeenCalled());
+
+    expect(screen.getByText('Мастера')).toBeTruthy();
+    expect(screen.getByText('Новая')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Удалить «Openings»'));
+    expect(screen.getByText('Удалить базу')).toBeTruthy();
+    expect(
+      screen.getByText('Удалить «Openings»? Её 5 партий можно будет восстановить в течение 30 дней.'),
+    ).toBeTruthy();
   });
 
   it('does not delete when the confirmation is cancelled', async () => {

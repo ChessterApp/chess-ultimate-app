@@ -316,9 +316,9 @@ describe('MyGamesPanel shared read-only mode', () => {
     // No add / edit / delete / per-row share / favorite-toggle controls.
     expect(screen.queryByText('myGames.addGame')).toBeNull();
     expect(screen.queryByText('myGames.searchPlaceholder')).toBeNull();
-    expect(screen.queryByLabelText('edit game')).toBeNull();
-    expect(screen.queryByLabelText('delete game')).toBeNull();
-    expect(screen.queryByLabelText('toggle favorite')).toBeNull();
+    expect(screen.queryByLabelText('explorer.actions.editGame')).toBeNull();
+    expect(screen.queryByLabelText('explorer.actions.deleteGame')).toBeNull();
+    expect(screen.queryByLabelText('explorer.actions.toggleFavorite')).toBeNull();
     expect(screen.queryByLabelText('share game')).toBeNull();
   });
 
@@ -361,8 +361,8 @@ describe('MyGamesPanel shared read-only mode', () => {
     expect(await screen.findByText('Najdorf prep')).toBeTruthy();
     expect(screen.getByText('Carlsen')).toBeTruthy();
     expect(screen.queryByText('myGames.addVariation')).toBeNull();
-    expect(screen.queryByLabelText('edit game')).toBeNull();
-    expect(screen.queryByLabelText('delete game')).toBeNull();
+    expect(screen.queryByLabelText('explorer.actions.editGame')).toBeNull();
+    expect(screen.queryByLabelText('explorer.actions.deleteGame')).toBeNull();
   });
 
   it('renders a friendly empty state for an empty collection', async () => {

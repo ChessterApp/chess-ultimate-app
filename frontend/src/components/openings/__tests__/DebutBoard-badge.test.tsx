@@ -4,6 +4,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import React from 'react';
+import { NextIntlClientProvider } from 'next-intl';
+import en from '../../../../messages/en.json';
 
 vi.mock('@/components/chess/ChessgroundBoard', () => ({ default: () => <div data-testid="cg" /> }));
 
@@ -14,12 +16,14 @@ afterEach(() => cleanup());
 const noop = () => {};
 function renderBoard(props: Partial<React.ComponentProps<typeof DebutBoard>>) {
   return render(
-    <DebutBoard
-      fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
-      orientation="white"
-      onMove={noop} onReset={noop} onGoToStart={noop} onPrev={noop} onNext={noop} onGoToEnd={noop} onFlip={noop}
-      {...props}
-    />,
+    <NextIntlClientProvider locale="en" messages={en}>
+      <DebutBoard
+        fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+        orientation="white"
+        onMove={noop} onReset={noop} onGoToStart={noop} onPrev={noop} onNext={noop} onGoToEnd={noop} onFlip={noop}
+        {...props}
+      />
+    </NextIntlClientProvider>,
   );
 }
 

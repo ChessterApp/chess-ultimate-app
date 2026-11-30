@@ -256,12 +256,12 @@ export default function AnalysisSection({
                     sx={{ display: 'flex', gap: 0.25, opacity: { xs: 1, md: 0 }, transition: 'opacity 0.15s' }}
                   >
                     {onEdit && (
-                      <IconButton size="small" onClick={(e) => { e.stopPropagation(); onEdit(e, game); }} sx={{ p: 0.5 }} aria-label="edit game">
+                      <IconButton size="small" onClick={(e) => { e.stopPropagation(); onEdit(e, game); }} sx={{ p: 0.5 }} aria-label={t('explorer.actions.editGame')}>
                         <Edit sx={{ fontSize: 14, color: 'text.secondary' }} />
                       </IconButton>
                     )}
                     {onDelete && (
-                      <IconButton size="small" onClick={(e) => { e.stopPropagation(); onDelete(e, game); }} sx={{ p: 0.5 }} aria-label="delete game">
+                      <IconButton size="small" onClick={(e) => { e.stopPropagation(); onDelete(e, game); }} sx={{ p: 0.5 }} aria-label={t('explorer.actions.deleteGame')}>
                         <Delete sx={{ fontSize: 14, color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
                       </IconButton>
                     )}

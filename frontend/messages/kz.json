@@ -1262,6 +1262,123 @@
       "moreSymbols": "Тағы символдар…",
       "fewerSymbols": "Азырақ символ",
       "moveSymbols": "Жүріс символдары"
+    },
+    "explorer": {
+      "masterGames": "Шеберлер ойындары",
+      "lichessMasters": "Lichess шеберлері",
+      "lichessPlayers": "Lichess ойыншылары",
+      "source": {
+        "myGame": "Менің ойыным",
+        "internal": "Ішкі",
+        "saved": "Сақталған"
+      },
+      "moveTree": {
+        "move": "Жүріс",
+        "games": "Ойындар",
+        "score": "Нәтиже",
+        "avgElo": "Орт. Эло",
+        "avgYear": "Орт. жыл",
+        "noMoves": "Базада жүрістер табылмады",
+        "showLess": "Жасыру ▴",
+        "more": "Тағы {count, number} ▾",
+        "whitePct": "Ақтар: {pct}%",
+        "drawPct": "Тең: {pct}%",
+        "blackPct": "Қаралар: {pct}%"
+      },
+      "gamesCount": "{count, plural, other {# ойын}}",
+      "gamesReachPosition": "{count, plural, other {Бұл позициядағы # ойын}}",
+      "gamesWithPosition": "{count, plural, other {Бұл позициядағы # ойын}}",
+      "masterDbCount": "Шеберлер базасы: {count, plural, other {# ойын}}",
+      "table": {
+        "year": "Жыл",
+        "white": "Ақтар",
+        "elo": "Эло",
+        "black": "Қаралар",
+        "result": "Нәтиже",
+        "eco": "ECO",
+        "share": "Бөлісу"
+      },
+      "empty": {
+        "noGames": "Бұл позицияда ойындар табылмады",
+        "noGamesHint": "Басқа позицияны қарап көр немесе сүзгілерді өзгерт",
+        "noSearch": "Нәтижені көру үшін іздеу шарттарын енгіз",
+        "noSearchHint": "Ойыншыны аты бойынша тауып, оның ойындарын қара",
+        "noResults": "Сүзгілерге сай ойындар жоқ",
+        "noResultsHint": "Сүзгілерді немесе уақыт бақылауын өзгертіп көр",
+        "unavailable": "Позиция бойынша іздеу қолжетімсіз",
+        "unavailableHint": "Бұл көздегі ойындарды көру үшін ойыншы бойынша ізде"
+      },
+      "share": {
+        "shareGame": "Ойынмен бөлісу",
+        "chessGame": "Шахмат ойыны",
+        "linkCopied": "Сілтеме көшірілді",
+        "shareFailed": "Сілтемемен бөлісу мүмкін болмады"
+      },
+      "chesscom": {
+        "usernamePlaceholder": "Chess.com атауы",
+        "search": "Іздеу",
+        "timeControl": "Уақыт бақылауы",
+        "timeControls": {
+          "all": "Барлығы",
+          "bullet": "Буллет",
+          "blitz": "Блиц",
+          "rapid": "Рапид",
+          "classical": "Классика"
+        },
+        "minRating": "Ең төмен рейтинг: {rating}",
+        "filters": "Сүзгілер",
+        "filtersCount": "Сүзгілер ({count, number})",
+        "loadingArchives": "Мұрағат жүктелуде... {total} айдың {loaded}",
+        "retry": "Қайталау",
+        "playerNotFound": "Ойыншы табылмады",
+        "fetchFailed": "Chess.com ойындарын жүктеу мүмкін болмады",
+        "filteredByPosition": "Тек ағымдағы позиция",
+        "reachedPosition": "{total, plural, other {# ойынның}} {reached, number} осы позицияға жетті",
+        "gamesHeading": "Ойындар",
+        "enterUsername": "Chess.com атауын енгіз",
+        "enterUsernameHint": "Ойыншының ойындарын ізде. Тақтада позиция таңдалса, тек сол позиция кездескен ойындар қалады.",
+        "noneReachedMonths": "Соңғы {months, plural, other {# айда}} {name} ойындарында бұл позиция кездеспеді",
+        "noneReachedAll": "{name} ойындарында бұл позиция кездеспеді",
+        "tryLonger": "Ұзағырақ кезеңді немесе басқа позицияны таңдап көр.",
+        "noGamesForPlayer": "Бұл ойыншының ойындары табылмады",
+        "tryDifferentUsername": "Басқа Chess.com атауын енгізіп көр"
+      },
+      "lichess": {
+        "moveStats": "Жүріс статистикасы",
+        "avgElo": "Орт. Эло",
+        "topGames": "Үздік ойындар",
+        "topGamesAll": "Үздік ойындар (барлығы {count, number})",
+        "filters": "Сүзгілер",
+        "minRating": "Ең төмен рейтинг",
+        "maxRating": "Ең жоғары рейтинг",
+        "speed": "Жылдамдық",
+        "unavailable": "⚠️ Lichess Explorer қазір қолжетімсіз. Сақталған деректер болса, соларды көрсетеміз.",
+        "loadFailed": "Lichess деректерін жүктеу мүмкін болмады",
+        "playerLoadFailed": "Ойыншы деректерін жүктеу мүмкін болмады",
+        "retry": "Қайталау",
+        "playerAs": "{name} — {color}",
+        "noGamesFor": "{name} ойындары табылмады"
+      },
+      "actions": {
+        "editGame": "Ойынды өзгерту",
+        "deleteGame": "Ойынды жою",
+        "toggleFavorite": "Таңдаулы",
+        "favorite": "Таңдаулыға қосу",
+        "unfavorite": "Таңдаулыдан алып тастау",
+        "deleteTitle": "Ойынды жою",
+        "deleteBody": "Бұл ойынды шынымен жойғың келе ме? Мұны кері қайтару мүмкін емес.",
+        "cancel": "Болдырмау",
+        "delete": "Жою"
+      },
+      "board": {
+        "reset": "Тақтаны қалпына келтіру",
+        "goToStart": "Басына",
+        "prevMove": "Алдыңғы жүріс",
+        "nextMove": "Келесі жүріс",
+        "goToEnd": "Соңына",
+        "flip": "Тақтаны аудару"
+      },
+      "notationEmpty": "Бастау үшін тақтада жүріс жаса."
     }
   },
   "onboarding": {
@@ -3618,5 +3735,34 @@
     "moveSounds": "Жүріс дыбыстары",
     "moveSoundsDesc": "Фигура жүргенде дыбыс шығару",
     "preview": "Алдын ала көру"
+  },
+  "databasePills": {
+    "master": "Шеберлер",
+    "new": "Жаңа",
+    "newDatabase": "Жаңа база",
+    "newDatabaseName": "Жаңа базаның атауы",
+    "namePlaceholder": "Атауы…",
+    "renameDatabase": "Базаның атын өзгерту",
+    "rename": "«{name}» атын өзгерту",
+    "share": "«{name}» бөлісу",
+    "delete": "«{name}» жою",
+    "sharedDatabase": "Ортақ база",
+    "unavailable": "Қолжетімсіз",
+    "sharedAria": "Ортақ база «{name}»",
+    "removeShared": "«{name}» ортақ базасын алып тастау",
+    "recentlyDeleted": "Жақында жойылғандар",
+    "recentlyDeletedAria": "Жақында жойылғандар ({count})",
+    "deletedMeta": "{count, plural, other {# ойын}} · {days, plural, other {# күн}} қалды",
+    "restore": "Қалпына келтіру",
+    "creatingLink": "Сілтеме жасалуда…",
+    "shareNote": "Осы сілтемемен кірген кез келген адам базадағы ойындарды көре алады (тек қарау).",
+    "copy": "Көшіру",
+    "copied": "Көшірілді",
+    "revoke": "Кері қайтару",
+    "shareFailed": "Бөлісу сілтемесін жасау мүмкін болмады.",
+    "deleteTitle": "Базаны жою",
+    "deleteMessage": "«{name}» жойылсын ба? Ондағы {count, plural, other {# ойынды}} 30 күн ішінде қалпына келтіруге болады.",
+    "deleteConfirm": "Жою",
+    "cancel": "Болдырмау"
   }
 }

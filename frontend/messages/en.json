@@ -1262,6 +1262,123 @@
       "moreSymbols": "More symbols…",
       "fewerSymbols": "Fewer symbols",
       "moveSymbols": "Move symbols"
+    },
+    "explorer": {
+      "masterGames": "Master Games",
+      "lichessMasters": "Lichess Masters",
+      "lichessPlayers": "Lichess Players",
+      "source": {
+        "myGame": "My Game",
+        "internal": "Internal",
+        "saved": "Saved"
+      },
+      "moveTree": {
+        "move": "Move",
+        "games": "Games",
+        "score": "Score",
+        "avgElo": "AvElo",
+        "avgYear": "AvYear",
+        "noMoves": "No moves found in database",
+        "showLess": "Show less ▴",
+        "more": "+{count, number} more ▾",
+        "whitePct": "White: {pct}%",
+        "drawPct": "Draw: {pct}%",
+        "blackPct": "Black: {pct}%"
+      },
+      "gamesCount": "{count, plural, one {# game} other {# games}}",
+      "gamesReachPosition": "{count, plural, one {# game reaches this position} other {# games reach this position}}",
+      "gamesWithPosition": "{count, plural, one {# game with this position} other {# games with this position}}",
+      "masterDbCount": "Master DB: {count, plural, one {# game} other {# games}}",
+      "table": {
+        "year": "Year",
+        "white": "White",
+        "elo": "Elo",
+        "black": "Black",
+        "result": "Result",
+        "eco": "ECO",
+        "share": "Share"
+      },
+      "empty": {
+        "noGames": "No games found for this position",
+        "noGamesHint": "Try exploring a different position or adjusting your filters",
+        "noSearch": "Enter search criteria to see results",
+        "noSearchHint": "Search by player name to explore their games",
+        "noResults": "No games match your filters",
+        "noResultsHint": "Try adjusting your search filters or time control settings",
+        "unavailable": "Position search not available",
+        "unavailableHint": "Use player search to explore games from this source"
+      },
+      "share": {
+        "shareGame": "Share game",
+        "chessGame": "Chess game",
+        "linkCopied": "Link copied",
+        "shareFailed": "Could not share link"
+      },
+      "chesscom": {
+        "usernamePlaceholder": "Chess.com username",
+        "search": "Search",
+        "timeControl": "Time Control",
+        "timeControls": {
+          "all": "All",
+          "bullet": "Bullet",
+          "blitz": "Blitz",
+          "rapid": "Rapid",
+          "classical": "Classical"
+        },
+        "minRating": "Min Rating: {rating}",
+        "filters": "Filters",
+        "filtersCount": "Filters ({count, number})",
+        "loadingArchives": "Loading archives... {loaded} of {total} months",
+        "retry": "Retry",
+        "playerNotFound": "Player not found",
+        "fetchFailed": "Failed to fetch Chess.com games",
+        "filteredByPosition": "Filtered by current position",
+        "reachedPosition": "{reached, number} / {total, plural, one {# game} other {# games}} reached this position",
+        "gamesHeading": "Games",
+        "enterUsername": "Enter a Chess.com username",
+        "enterUsernameHint": "Search a player's games. When a position is selected on the board, results will be filtered to games that reached it.",
+        "noneReachedMonths": "No games by {name} reached this position in the last {months, plural, one {# month} other {# months}}",
+        "noneReachedAll": "No games by {name} reached this position",
+        "tryLonger": "Try a longer period or a different position.",
+        "noGamesForPlayer": "No games found for this player",
+        "tryDifferentUsername": "Try a different Chess.com username"
+      },
+      "lichess": {
+        "moveStats": "Move Statistics",
+        "avgElo": "Avg Elo",
+        "topGames": "Top Games",
+        "topGamesAll": "Top Games (showing all {count, number} available)",
+        "filters": "Filters",
+        "minRating": "Min Rating",
+        "maxRating": "Max Rating",
+        "speed": "Speed",
+        "unavailable": "⚠️ Lichess Explorer is currently unavailable. Showing cached data if available.",
+        "loadFailed": "Failed to load Lichess data",
+        "playerLoadFailed": "Failed to load player data",
+        "retry": "Retry",
+        "playerAs": "{name} as {color}",
+        "noGamesFor": "No games found for {name}"
+      },
+      "actions": {
+        "editGame": "Edit game",
+        "deleteGame": "Delete game",
+        "toggleFavorite": "Toggle favorite",
+        "favorite": "Favorite",
+        "unfavorite": "Unfavorite",
+        "deleteTitle": "Delete Game",
+        "deleteBody": "Are you sure you want to delete this game? This action cannot be undone.",
+        "cancel": "Cancel",
+        "delete": "Delete"
+      },
+      "board": {
+        "reset": "Reset board",
+        "goToStart": "Go to start",
+        "prevMove": "Previous move",
+        "nextMove": "Next move",
+        "goToEnd": "Go to end",
+        "flip": "Flip board"
+      },
+      "notationEmpty": "Make a move on the board to start."
     }
   },
   "onboarding": {
@@ -3618,5 +3735,34 @@
     "moveSounds": "Move sounds",
     "moveSoundsDesc": "Play sound on piece moves",
     "preview": "Preview"
+  },
+  "databasePills": {
+    "master": "Master",
+    "new": "New",
+    "newDatabase": "New database",
+    "newDatabaseName": "New database name",
+    "namePlaceholder": "Name…",
+    "renameDatabase": "Rename database",
+    "rename": "Rename {name}",
+    "share": "Share {name}",
+    "delete": "Delete {name}",
+    "sharedDatabase": "Shared database",
+    "unavailable": "Unavailable",
+    "sharedAria": "Shared database {name}",
+    "removeShared": "Remove shared {name}",
+    "recentlyDeleted": "Recently deleted",
+    "recentlyDeletedAria": "Recently deleted ({count})",
+    "deletedMeta": "{count, plural, one {# game} other {# games}} · {days, plural, one {# day} other {# days}} left",
+    "restore": "Restore",
+    "creatingLink": "Creating link…",
+    "shareNote": "Anyone signed in with this link can view (read-only) this database's games.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "revoke": "Revoke",
+    "shareFailed": "Could not create a share link.",
+    "deleteTitle": "Delete database",
+    "deleteMessage": "Delete ''{name}''? Its {count, plural, one {# game} other {# games}} will be recoverable for 30 days.",
+    "deleteConfirm": "Delete",
+    "cancel": "Cancel"
   }
 }

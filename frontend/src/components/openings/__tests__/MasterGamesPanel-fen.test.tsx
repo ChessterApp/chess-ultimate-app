@@ -5,7 +5,8 @@ import React from 'react';
 
 // next-intl: return the key so assertions are locale-independent
 vi.mock('next-intl', () => ({
-  useTranslations: () => (key: string) => key,
+  useTranslations: () => (key: string, params?: { count?: number }) =>
+    params?.count !== undefined ? `${key}:${params.count}` : key,
 }));
 
 // apiFetch is called on mount for the master DB game count — stub it out
@@ -44,7 +45,7 @@ describe('MasterGamesPanel (board position driven)', () => {
     render(<MasterGamesPanel fen={FEN_AFTER_E4} masterGames={games} masterGamesTotal={12345} />);
 
     expect(screen.getByTestId('game-table').textContent).toBe('2 games');
-    expect(screen.getByText('12,345 games reach this position')).toBeTruthy();
+    expect(screen.getByText('explorer.gamesReachPosition:12345')).toBeTruthy();
   });
 
   it('has no repertoire game-linking UI', () => {

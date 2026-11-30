@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { useTranslations } from 'next-intl';
 import { Box } from '@mui/material';
 import ChessgroundBoard from '@/components/chess/ChessgroundBoard';
 import {
@@ -97,6 +98,7 @@ export default function DebutBoard({
   onReset, onGoToStart, onPrev, onNext, onGoToEnd, onFlip, squareBadge, reservedWidth = 0,
   extraAutoShapes, nextBadgeCount,
 }: DebutBoardProps) {
+  const t = useTranslations('debut.explorer.board');
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
 
   const [showCoordinates] = useLocalStorage<boolean>('board_show_coordinates', DEFAULT_BOARD_SHOW_COORDINATE);
@@ -162,12 +164,12 @@ export default function DebutBoard({
         }}
       >
         {[
-          { icon: <CBResetIcon sx={{ width: 22, height: 22 }} />, onClick: onReset, title: 'Reset board', flex: 1 },
-          { icon: <CBGoToStartIcon sx={{ width: 18, height: 14 }} />, onClick: onGoToStart, title: 'Go to start', flex: 1 },
-          { icon: <CBPreviousMoveIcon sx={{ width: 14, height: 15 }} />, onClick: onPrev, title: 'Previous move', flex: 1.42 },
-          { icon: <CBNextMoveIcon sx={{ width: 14, height: 15 }} />, onClick: onNext, title: 'Next move', flex: 1.42, badge: nextBadgeCount },
-          { icon: <CBGoToEndIcon sx={{ width: 18, height: 14 }} />, onClick: onGoToEnd, title: 'Go to end', flex: 1 },
-          { icon: <CBFlipBoardIcon sx={{ width: 26, height: 22 }} />, onClick: onFlip, title: 'Flip board', flex: 1 },
+          { icon: <CBResetIcon sx={{ width: 22, height: 22 }} />, onClick: onReset, title: t('reset'), flex: 1 },
+          { icon: <CBGoToStartIcon sx={{ width: 18, height: 14 }} />, onClick: onGoToStart, title: t('goToStart'), flex: 1 },
+          { icon: <CBPreviousMoveIcon sx={{ width: 14, height: 15 }} />, onClick: onPrev, title: t('prevMove'), flex: 1.42 },
+          { icon: <CBNextMoveIcon sx={{ width: 14, height: 15 }} />, onClick: onNext, title: t('nextMove'), flex: 1.42, badge: nextBadgeCount },
+          { icon: <CBGoToEndIcon sx={{ width: 18, height: 14 }} />, onClick: onGoToEnd, title: t('goToEnd'), flex: 1 },
+          { icon: <CBFlipBoardIcon sx={{ width: 26, height: 22 }} />, onClick: onFlip, title: t('flip'), flex: 1 },
         ].map((btn: { icon: React.ReactNode; onClick: () => void; title: string; flex: number; badge?: number }, i) => (
           <Box
             key={i}

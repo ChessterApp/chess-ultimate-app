@@ -124,8 +124,8 @@ describe('AnalysisSection', () => {
     const onEdit = vi.fn();
     const onDelete = vi.fn();
     const { onOpenGame } = renderSection({ onEdit, onDelete });
-    fireEvent.click(screen.getAllByLabelText('edit game')[0]);
-    fireEvent.click(screen.getAllByLabelText('delete game')[0]);
+    fireEvent.click(screen.getAllByLabelText('explorer.actions.editGame')[0]);
+    fireEvent.click(screen.getAllByLabelText('explorer.actions.deleteGame')[0]);
     expect(onEdit.mock.calls[0][1]).toBe(four[0]);
     expect(onDelete.mock.calls[0][1]).toBe(four[0]);
     expect(onOpenGame).not.toHaveBeenCalled();

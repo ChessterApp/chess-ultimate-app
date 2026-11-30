@@ -86,7 +86,7 @@ export default function MasterGamesPanel({
           </Typography>
           {masterGamesTotal > 0 && (
             <Chip
-              label={`${(masterGamesTotal ?? 0).toLocaleString()} games reach this position`}
+              label={t('explorer.gamesReachPosition', { count: masterGamesTotal ?? 0 })}
               size="small"
               sx={{ height: 16, fontSize: 10, bgcolor: '#1f2937', color: '#fff', ml: 'auto' }}
             />
@@ -110,7 +110,7 @@ export default function MasterGamesPanel({
         </Box>
         {masterDbGameCount !== null && (
           <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 10, opacity: 0.7, display: 'block', mb: 0.5 }}>
-            Master DB: {masterDbGameCount.toLocaleString()} games
+            {t('explorer.masterDbCount', { count: masterDbGameCount })}
           </Typography>
         )}
 

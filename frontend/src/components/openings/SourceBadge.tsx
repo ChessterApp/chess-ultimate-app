@@ -5,6 +5,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Chip } from '@mui/material';
 
 export type GameSource = 'twic' | 'lichess' | 'chesscom' | 'pgn' | 'user' | 'internal';
@@ -13,18 +14,19 @@ interface SourceBadgeProps {
   source: GameSource | string;
 }
 
-const SOURCE_LABELS: Record<string, string> = {
-  twic: 'Master Games',
-  lichess: 'Lichess',
-  chesscom: 'Chess.com',
-  pgn: 'PGN',
-  user: 'My Game',
-  internal: 'Internal',
-  pgn_import: 'My Game',
-  board_entry: 'My Game',
-  scoresheet: 'My Game',
-  manual: 'My Game',
-  database: 'Saved',
+// Brand names stay as-is; other values are debut.explorer message keys.
+const SOURCE_LABELS: Record<string, { brand: string } | { key: 'masterGames' | 'source.myGame' | 'source.internal' | 'source.saved' }> = {
+  twic: { key: 'masterGames' },
+  lichess: { brand: 'Lichess' },
+  chesscom: { brand: 'Chess.com' },
+  pgn: { brand: 'PGN' },
+  user: { key: 'source.myGame' },
+  internal: { key: 'source.internal' },
+  pgn_import: { key: 'source.myGame' },
+  board_entry: { key: 'source.myGame' },
+  scoresheet: { key: 'source.myGame' },
+  manual: { key: 'source.myGame' },
+  database: { key: 'source.saved' },
 };
 
 const SOURCE_COLORS: Record<string, { bg: string; color: string }> = {
@@ -43,7 +45,9 @@ const SOURCE_COLORS: Record<string, { bg: string; color: string }> = {
 
 export default function SourceBadge({ source }: SourceBadgeProps) {
   const normalizedSource = source.toLowerCase();
-  const label = SOURCE_LABELS[normalizedSource] || source;
+  const t = useTranslations('debut.explorer');
+  const entry = SOURCE_LABELS[normalizedSource];
+  const label = !entry ? source : 'brand' in entry ? entry.brand : t(entry.key);
   const colors = SOURCE_COLORS[normalizedSource] || { bg: '#6b7280', color: '#fff' };
 
   return (

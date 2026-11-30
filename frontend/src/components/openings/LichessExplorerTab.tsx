@@ -199,23 +199,23 @@ export default function LichessExplorerTab({
     return (
       <Box sx={{ opacity: loading ? 0.5 : 1, transition: 'opacity 0.15s ease' }}>
         <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', fontSize: 11, mb: 0.5, display: 'block' }}>
-          Move Statistics
+          {t('explorer.lichess.moveStats')}
         </Typography>
         <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
           <Box component="thead">
             <Box component="tr" sx={{ borderBottom: '1px solid var(--border-strong)' }}>
               <Typography component="th" sx={{ fontSize: 10, fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.5px', py: 0.5, px: 0.5, textAlign: 'left' }}>
-                Move
+                {t('explorer.moveTree.move')}
               </Typography>
               <Typography component="th" sx={{ fontSize: 10, fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.5px', py: 0.5, px: 0.5, textAlign: 'right' }}>
-                Games
+                {t('explorer.moveTree.games')}
               </Typography>
               <Typography component="th" sx={{ fontSize: 10, fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.5px', py: 0.5, px: 0.5, textAlign: 'center', minWidth: 90 }}>
-                Score
+                {t('explorer.moveTree.score')}
               </Typography>
               {showAvgRating && (
                 <Typography component="th" sx={{ fontSize: 10, fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.5px', py: 0.5, px: 0.5, textAlign: 'right' }}>
-                  Avg Elo
+                  {t('explorer.lichess.avgElo')}
                 </Typography>
               )}
             </Box>
@@ -241,9 +241,9 @@ export default function LichessExplorerTab({
                 </Box>
                 <Box component="td" sx={{ py: 0.4, px: 0.5 }}>
                   <Box sx={{ display: 'flex', width: '100%', height: 10, borderRadius: '2px', overflow: 'hidden', minWidth: 60 }}>
-                    <Box sx={{ width: `${stat.white_pct}%`, bgcolor: '#f0f0f0', minWidth: parseFloat(stat.white_pct) > 0 ? 1 : 0 }} title={`White: ${stat.white_pct}%`} />
-                    <Box sx={{ width: `${stat.draw_pct}%`, bgcolor: '#888', minWidth: parseFloat(stat.draw_pct) > 0 ? 1 : 0 }} title={`Draw: ${stat.draw_pct}%`} />
-                    <Box sx={{ width: `${stat.black_pct}%`, bgcolor: '#333', minWidth: parseFloat(stat.black_pct) > 0 ? 1 : 0 }} title={`Black: ${stat.black_pct}%`} />
+                    <Box sx={{ width: `${stat.white_pct}%`, bgcolor: '#f0f0f0', minWidth: parseFloat(stat.white_pct) > 0 ? 1 : 0 }} title={t('explorer.moveTree.whitePct', { pct: stat.white_pct })} />
+                    <Box sx={{ width: `${stat.draw_pct}%`, bgcolor: '#888', minWidth: parseFloat(stat.draw_pct) > 0 ? 1 : 0 }} title={t('explorer.moveTree.drawPct', { pct: stat.draw_pct })} />
+                    <Box sx={{ width: `${stat.black_pct}%`, bgcolor: '#333', minWidth: parseFloat(stat.black_pct) > 0 ? 1 : 0 }} title={t('explorer.moveTree.blackPct', { pct: stat.black_pct })} />
                   </Box>
                 </Box>
                 {showAvgRating && (
@@ -270,7 +270,7 @@ export default function LichessExplorerTab({
     return (
       <Box>
         <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', fontSize: 11, mb: 0.5, display: 'block' }}>
-          {games.length < 5 && games.length > 0 ? `Top Games (showing all ${games.length} available)` : 'Top Games'}
+          {games.length < 5 && games.length > 0 ? t('explorer.lichess.topGamesAll', { count: games.length }) : t('explorer.lichess.topGames')}
         </Typography>
 
         <GameTable
@@ -340,7 +340,7 @@ export default function LichessExplorerTab({
         </ToggleButtonGroup>
         {aggregateTotalGames > 0 && (
           <Chip
-            label={`${aggregateTotalGames.toLocaleString()} games`}
+            label={t('explorer.gamesCount', { count: aggregateTotalGames })}
             size="small"
             sx={{ height: 20, fontSize: 11, bgcolor: '#1f2937', color: '#fff', ml: 'auto' }}
           />
@@ -457,7 +457,7 @@ export default function LichessExplorerTab({
                 mb: filtersOpen ? 0.5 : 0,
               }}
             >
-              Filters
+              {t('explorer.lichess.filters')}
             </Button>
           )}
 
@@ -465,7 +465,7 @@ export default function LichessExplorerTab({
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
               {/* Rating Range - From */}
               <FormControl size="small" sx={{ minWidth: { xs: '48%', sm: 100 } }}>
-                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>Min Rating</InputLabel>
+                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>{t('explorer.lichess.minRating')}</InputLabel>
                 <Select
                   value={minRating}
                   onChange={(e) => {
@@ -476,7 +476,7 @@ export default function LichessExplorerTab({
                       setMaxRating(newMin);
                     }
                   }}
-                  label="Min Rating"
+                  label={t('explorer.lichess.minRating')}
                   sx={{
                     fontSize: 11,
                     height: 32,
@@ -495,7 +495,7 @@ export default function LichessExplorerTab({
 
               {/* Rating Range - To */}
               <FormControl size="small" sx={{ minWidth: { xs: '48%', sm: 100 } }}>
-                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>Max Rating</InputLabel>
+                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>{t('explorer.lichess.maxRating')}</InputLabel>
                 <Select
                   value={maxRating}
                   onChange={(e) => {
@@ -506,7 +506,7 @@ export default function LichessExplorerTab({
                       setMinRating(newMax);
                     }
                   }}
-                  label="Max Rating"
+                  label={t('explorer.lichess.maxRating')}
                   sx={{
                     fontSize: 11,
                     height: 32,
@@ -525,12 +525,12 @@ export default function LichessExplorerTab({
 
               {/* Speed Filter - Multi-select */}
               <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 120 } }}>
-                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>Speed</InputLabel>
+                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>{t('explorer.lichess.speed')}</InputLabel>
                 <Select
                   multiple
                   value={selectedSpeeds}
                   onChange={(e) => setSelectedSpeeds(e.target.value as string[])}
-                  label="Speed"
+                  label={t('explorer.lichess.speed')}
                   renderValue={(selected) => `${selected.length} selected`}
                   sx={{
                     fontSize: 11,
@@ -559,7 +559,7 @@ export default function LichessExplorerTab({
 
               {aggregateTotalGames > 0 && !isMobile && (
                 <Chip
-                  label={`${aggregateTotalGames.toLocaleString()} games`}
+                  label={t('explorer.gamesCount', { count: aggregateTotalGames })}
                   size="small"
                   sx={{ height: 20, fontSize: 11, bgcolor: '#1f2937', color: '#fff', ml: 'auto' }}
                 />
@@ -584,7 +584,7 @@ export default function LichessExplorerTab({
       {aggregateUpstreamDown && !aggregateLoading && !aggregateError && (
         <Box sx={{ py: 1, px: 1.5, bgcolor: 'rgba(251, 191, 36, 0.1)', borderRadius: 1, border: '1px solid rgba(251, 191, 36, 0.4)' }}>
           <Typography variant="caption" sx={{ color: '#f59e0b', fontSize: 11, display: 'block', mb: 0.5 }}>
-            ⚠️ Lichess Explorer is currently unavailable. Showing cached data if available.
+            {t('explorer.lichess.unavailable')}
           </Typography>
         </Box>
       )}
@@ -593,7 +593,7 @@ export default function LichessExplorerTab({
       {aggregateError && !aggregateLoading && (
         <Box sx={{ py: 1, px: 1.5, bgcolor: 'rgba(239, 68, 68, 0.1)', borderRadius: 1, border: '1px solid rgba(239, 68, 68, 0.3)' }}>
           <Typography variant="caption" sx={{ color: '#ef4444', fontSize: 11, display: 'block', mb: 0.5 }}>
-            Failed to load Lichess data
+            {t('explorer.lichess.loadFailed')}
           </Typography>
           <Button
             size="small"
@@ -601,7 +601,7 @@ export default function LichessExplorerTab({
             onClick={retryAggregate}
             sx={{ fontSize: 10, textTransform: 'none', color: '#ef4444', minHeight: 0, py: 0.3 }}
           >
-            Retry
+            {t('explorer.lichess.retry')}
           </Button>
         </Box>
       )}
@@ -629,12 +629,12 @@ export default function LichessExplorerTab({
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: { xs: 'wrap', sm: 'nowrap' }, mt: 1 }}>
               {/* Speed Filter - Multi-select */}
               <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 120 } }}>
-                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>Speed</InputLabel>
+                <InputLabel sx={{ fontSize: 11, color: 'text.secondary' }}>{t('explorer.lichess.speed')}</InputLabel>
                 <Select
                   multiple
                   value={playerSpeeds}
                   onChange={(e) => setPlayerSpeeds(e.target.value as string[])}
-                  label="Speed"
+                  label={t('explorer.lichess.speed')}
                   renderValue={(selected) => `${selected.length} selected`}
                   sx={{
                     fontSize: 11,
@@ -725,7 +725,7 @@ export default function LichessExplorerTab({
           {playerUpstreamDown && !playerLoading && !playerError && searchUsername && (
             <Box sx={{ py: 1, px: 1.5, bgcolor: 'rgba(251, 191, 36, 0.1)', borderRadius: 1, border: '1px solid rgba(251, 191, 36, 0.4)' }}>
               <Typography variant="caption" sx={{ color: '#f59e0b', fontSize: 11, display: 'block' }}>
-                ⚠️ Lichess Explorer is currently unavailable. Showing cached data if available.
+                {t('explorer.lichess.unavailable')}
               </Typography>
             </Box>
           )}
@@ -734,7 +734,7 @@ export default function LichessExplorerTab({
           {playerError && !playerLoading && searchUsername && (
             <Box sx={{ py: 1, px: 1.5, bgcolor: 'rgba(239, 68, 68, 0.1)', borderRadius: 1, border: '1px solid rgba(239, 68, 68, 0.3)' }}>
               <Typography variant="caption" sx={{ color: '#ef4444', fontSize: 11, display: 'block', mb: 0.5 }}>
-                Failed to load player data
+                {t('explorer.lichess.playerLoadFailed')}
               </Typography>
               <Button
                 size="small"
@@ -742,7 +742,7 @@ export default function LichessExplorerTab({
                 onClick={retryPlayer}
                 sx={{ fontSize: 10, textTransform: 'none', color: '#ef4444', minHeight: 0, py: 0.3 }}
               >
-                Retry
+                {t('explorer.lichess.retry')}
               </Button>
             </Box>
           )}
@@ -754,10 +754,10 @@ export default function LichessExplorerTab({
               {playerTotalGames > 0 && (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11 }}>
-                    {searchUsername} as {playerColor === 'white' ? t('lichessPlayer.white') : t('lichessPlayer.black')}
+                    {t('explorer.lichess.playerAs', { name: searchUsername, color: playerColor === 'white' ? t('lichessPlayer.white') : t('lichessPlayer.black') })}
                   </Typography>
                   <Chip
-                    label={`${playerTotalGames.toLocaleString()} games`}
+                    label={t('explorer.gamesCount', { count: playerTotalGames })}
                     size="small"
                     sx={{ height: 20, fontSize: 11, bgcolor: '#1f2937', color: '#fff' }}
                   />
@@ -776,7 +776,7 @@ export default function LichessExplorerTab({
 
               {/* Empty state - no player games found */}
               {!playerLoading && !playerError && playerTotalGames === 0 && (
-                <EmptyState type="no-games" message={`No games found for ${searchUsername}`} />
+                <EmptyState type="no-games" message={t('explorer.lichess.noGamesFor', { name: searchUsername })} />
               )}
             </>
           )}

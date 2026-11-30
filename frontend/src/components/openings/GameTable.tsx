@@ -7,6 +7,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Box,
   Table,
@@ -26,6 +27,7 @@ interface GameTableProps {
 }
 
 export default function GameTable({ games, onOpenGame, loading }: GameTableProps) {
+  const t = useTranslations('debut.explorer.table');
   if (games.length === 0) return null;
 
   return (
@@ -33,14 +35,14 @@ export default function GameTable({ games, onOpenGame, loading }: GameTableProps
       <Table size="small" sx={{ minWidth: 420 }}>
         <TableHead>
           <TableRow>
-            <TableCell sx={thSx}>Year</TableCell>
-            <TableCell sx={thSx}>White</TableCell>
-            <TableCell sx={thSx}>Elo</TableCell>
-            <TableCell sx={thSx}>Black</TableCell>
-            <TableCell sx={thSx}>Elo</TableCell>
-            <TableCell sx={thSx}>Result</TableCell>
+            <TableCell sx={thSx}>{t('year')}</TableCell>
+            <TableCell sx={thSx}>{t('white')}</TableCell>
+            <TableCell sx={thSx}>{t('elo')}</TableCell>
+            <TableCell sx={thSx}>{t('black')}</TableCell>
+            <TableCell sx={thSx}>{t('elo')}</TableCell>
+            <TableCell sx={thSx}>{t('result')}</TableCell>
             <TableCell sx={thSx}>ECO</TableCell>
-            <TableCell sx={thSx} aria-label="Share" />
+            <TableCell sx={thSx} aria-label={t('share')} />
           </TableRow>
         </TableHead>
         <TableBody>

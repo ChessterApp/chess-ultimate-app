@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Box, Typography, Chip } from '@mui/material';
 import type { MoveCandidate } from '@/hooks/useMasterGames';
 
@@ -12,6 +13,7 @@ interface PositionSummaryProps {
 }
 
 export default function PositionSummary({ ecoCode, openingName, totalGames, moves }: PositionSummaryProps) {
+  const t = useTranslations('debut.explorer');
   // Aggregate W/D/L across all moves
   const totals = moves.reduce(
     (acc, m) => ({
@@ -60,7 +62,7 @@ export default function PositionSummary({ ecoCode, openingName, totalGames, move
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
             <Typography sx={{ color: 'var(--text-tertiary)', fontSize: 11 }}>
-              {(totalGames ?? 0).toLocaleString()} games
+              {t('gamesCount', { count: totalGames ?? 0 })}
             </Typography>
           </Box>
 

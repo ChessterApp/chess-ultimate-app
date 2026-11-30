@@ -202,6 +202,8 @@ interface MoveNotationProps {
   voiceNotes?: VoiceNotePlayback;
   /** Show move comments read-only (editable comments always show). */
   showComments?: boolean;
+  /** Shown when the tree has no moves yet. */
+  emptyLabel?: string;
 }
 
 interface MoveHandlers {
@@ -489,7 +491,7 @@ function ActionBarButton({ label, showLabel, disabled, onClick, children }: {
   );
 }
 
-export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loading, contextMenuActions, voiceNotes, showComments = false }: MoveNotationProps) {
+export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loading, contextMenuActions, voiceNotes, showComments = false, emptyLabel = 'Make a move on the board to start.' }: MoveNotationProps) {
   const selectedRef = useRef<HTMLSpanElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; node: OpeningNode } | null>(null);
@@ -734,7 +736,7 @@ export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loadi
   if (!tree || elements.length === 0) {
     return (
       <Box sx={{ px: 1, py: 0.75, color: 'text.secondary', textAlign: 'center' }}>
-        <Typography sx={{ fontFamily: 'monospace', fontSize: '12px', fontStyle: 'italic' }}>Make a move on the board to start.</Typography>
+        <Typography sx={{ fontFamily: 'monospace', fontSize: '12px', fontStyle: 'italic' }}>{emptyLabel}</Typography>
       </Box>
     );
   }

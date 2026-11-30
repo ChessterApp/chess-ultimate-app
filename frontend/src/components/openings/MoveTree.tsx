@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Box, Typography, LinearProgress, Select, MenuItem } from '@mui/material';
 import type { MoveCandidate } from '@/hooks/useMasterGames';
 
@@ -22,6 +23,8 @@ type SortDir = 'asc' | 'desc';
 const DEFAULT_VISIBLE = 5;
 
 export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen, source = 'twic', onSourceChange }: MoveTreeProps) {
+  const t = useTranslations('debut.explorer');
+  const format = useFormatter();
   // Parse move number and side to play from FEN
   const movePrefix = useMemo(() => {
     if (!fen) return '';
@@ -72,7 +75,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
     return (
       <Box sx={{ py: 1.5, px: 1.5 }}>
         <Typography variant="caption" sx={{ color: 'var(--text-tertiary)', fontSize: 11, fontStyle: 'italic' }}>
-          No moves found in database
+          {t('moveTree.noMoves')}
         </Typography>
       </Box>
     );
@@ -126,9 +129,9 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
               '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#14b8a6' },
             }}
           >
-            <MenuItem value="twic" sx={{ fontSize: 11 }}>Master Games</MenuItem>
-            <MenuItem value="lichess-masters" sx={{ fontSize: 11 }}>Lichess Masters</MenuItem>
-            <MenuItem value="lichess-players" sx={{ fontSize: 11 }}>Lichess Players</MenuItem>
+            <MenuItem value="twic" sx={{ fontSize: 11 }}>{t('masterGames')}</MenuItem>
+            <MenuItem value="lichess-masters" sx={{ fontSize: 11 }}>{t('lichessMasters')}</MenuItem>
+            <MenuItem value="lichess-players" sx={{ fontSize: 11 }}>{t('lichessPlayers')}</MenuItem>
           </Select>
         </Box>
       )}
@@ -136,14 +139,14 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
       <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, opacity: loading ? 0.5 : 1, transition: 'opacity 0.15s ease' }}>
         <Box component="thead">
           <Box component="tr" sx={{ borderBottom: '1px solid var(--border-strong)' }}>
-            <SortHeader field="san" label="Move" minW={48} />
-            <SortHeader field="count" label="Games" align="right" minW={50} />
+            <SortHeader field="san" label={t('moveTree.move')} minW={48} />
+            <SortHeader field="count" label={t('moveTree.games')} align="right" minW={50} />
             <SortHeader field="percentage" label="%" align="right" minW={36} />
             <Typography component="th" sx={{ fontSize: 10, fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.5px', py: 0.5, px: 0.5, minWidth: 90, textAlign: 'center' }}>
-              Score
+              {t('moveTree.score')}
             </Typography>
-            <SortHeader field="avg_elo" label="AvElo" align="right" minW={44} />
-            <SortHeader field="avg_year" label="AvYear" align="right" minW={44} />
+            <SortHeader field="avg_elo" label={t('moveTree.avgElo')} align="right" minW={44} />
+            <SortHeader field="avg_year" label={t('moveTree.avgYear')} align="right" minW={44} />
           </Box>
         </Box>
         <Box component="tbody">
@@ -182,7 +185,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
                 {/* Games */}
                 <Box component="td" sx={{ py: 0.4, px: 0.5, textAlign: 'right' }}>
                   <Typography component="span" sx={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'monospace' }}>
-                    {(move.count ?? 0).toLocaleString()}
+                    {format.number(move.count ?? 0)}
                   </Typography>
                 </Box>
 
@@ -213,7 +216,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
                           bgcolor: '#f0f0f0',
                           minWidth: wPct > 0 ? 1 : 0,
                         }}
-                        title={`White: ${wPct.toFixed(1)}%`}
+                        title={t('moveTree.whitePct', { pct: wPct.toFixed(1) })}
                       />
                       {/* Draws */}
                       <Box
@@ -222,7 +225,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
                           bgcolor: '#888',
                           minWidth: dPct > 0 ? 1 : 0,
                         }}
-                        title={`Draw: ${dPct.toFixed(1)}%`}
+                        title={t('moveTree.drawPct', { pct: dPct.toFixed(1) })}
                       />
                       {/* Black wins */}
                       <Box
@@ -231,7 +234,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
                           bgcolor: '#333',
                           minWidth: bPct > 0 ? 1 : 0,
                         }}
-                        title={`Black: ${bPct.toFixed(1)}%`}
+                        title={t('moveTree.blackPct', { pct: bPct.toFixed(1) })}
                       />
                     </Box>
                   </Box>
@@ -277,7 +280,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
               '&:hover': { color: '#2dd4bf' },
             }}
           >
-            {expanded ? 'Show less ▴' : `+${sortedMoves.length - DEFAULT_VISIBLE} more ▾`}
+            {expanded ? t('moveTree.showLess') : t('moveTree.more', { count: sortedMoves.length - DEFAULT_VISIBLE })}
           </Typography>
         </Box>
       )}

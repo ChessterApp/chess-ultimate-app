@@ -5,6 +5,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Box, Tab, Tabs } from '@mui/material';
 
 export type ExplorerTab = 'twic' | 'lichess' | 'chesscom';
@@ -24,6 +25,7 @@ export default function ExplorerTabs({
   lichessContent,
   chesscomContent,
 }: ExplorerTabsProps) {
+  const t = useTranslations('debut.explorer');
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       {/* Tab headers - responsive horizontal scroll on mobile */}
@@ -78,7 +80,7 @@ export default function ExplorerTabs({
             },
           }}
         >
-          <Tab label="Master Games" value="twic" />
+          <Tab label={t('masterGames')} value="twic" />
           <Tab label="Lichess" value="lichess" />
           <Tab label="Chess.com" value="chesscom" />
         </Tabs>

@@ -12,6 +12,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Box, Typography, InputBase, Popover, Button, TextField } from '@mui/material';
 import { FolderOpen, Add, Edit, DeleteOutline, Restore, IosShare, ContentCopy, LinkOff } from '@mui/icons-material';
 import { cachedDeletedDatabases, useDatabases, type UserDatabase, type DeletedDatabase } from '@/hooks/useDatabases';
@@ -66,6 +67,8 @@ const countSx = (active: boolean) => ({
 });
 
 export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, sharedDatabaseToken, onSelect, reloadKey }: DatabasePillRowProps) {
+  const t = useTranslations('databasePills');
+  const format = useFormatter();
   const { databases, sharedDatabases, error, refresh, createDatabase, renameDatabase, deleteDatabase, restoreDatabase, listDeleted, shareDatabase, revokeShare, refreshShared, unsubscribeShared } = useDatabases();
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -231,10 +234,10 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
           sx={{ ...pillSx(masterActive), fontFamily: 'inherit', appearance: 'none' }}
         >
           <span aria-hidden style={{ fontSize: 13, lineHeight: 1 }}>📖</span>
-          <span>Master</span>
+          <span>{t('master')}</span>
           {masterGameCount !== null && (
             <Typography component="span" sx={countSx(masterActive)}>
-              {masterGameCount.toLocaleString()}
+              {format.number(masterGameCount)}
             </Typography>
           )}
         </Box>
@@ -255,7 +258,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                     else if (e.key === 'Escape') { e.preventDefault(); setEditingId(null); }
                   }}
                   onBlur={() => setEditingId(null)}
-                  inputProps={{ 'aria-label': 'Rename database', maxLength: 80, size: Math.max(6, editingValue.length) }}
+                  inputProps={{ 'aria-label': t('renameDatabase'), maxLength: 80, size: Math.max(6, editingValue.length) }}
                   sx={{ fontSize: 12, fontWeight: 600, color: 'inherit', p: 0, '& input': { p: 0 } }}
                 />
               </Box>
@@ -285,7 +288,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 component="span"
                 role="button"
                 tabIndex={0}
-                aria-label={`Rename ${db.name}`}
+                aria-label={t('rename', { name: db.name })}
                 className="db-action"
                 onClick={(e) => { e.stopPropagation(); beginRename(db); }}
                 onKeyDown={(e) => {
@@ -307,7 +310,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                   component="span"
                   role="button"
                   tabIndex={0}
-                  aria-label={`Share ${db.name}`}
+                  aria-label={t('share', { name: db.name })}
                   className="db-action"
                   onClick={(e) => openShare(e, db)}
                   onKeyDown={(e) => {
@@ -330,7 +333,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                   component="span"
                   role="button"
                   tabIndex={0}
-                  aria-label={`Delete ${db.name}`}
+                  aria-label={t('delete', { name: db.name })}
                   className="db-action"
                   onClick={(e) => { e.stopPropagation(); setDeleteTarget(db); }}
                   onKeyDown={(e) => {
@@ -354,14 +357,14 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
         {/* "Shared with me" — distinct read-only pills (Legacy folder style) */}
         {(sharedDatabases ?? []).map((s) => {
           const active = sharedDatabaseToken === s.source_token;
-          const label = s.available ? (s.name || 'Shared database') : 'Unavailable';
+          const label = s.available ? (s.name || t('sharedDatabase')) : t('unavailable');
           return (
             <Box
               key={s.source_token}
               role="button"
               tabIndex={0}
               aria-pressed={active}
-              aria-label={`Shared database ${label}`}
+              aria-label={t('sharedAria', { name: label })}
               onClick={() => { if (s.available) onSelect(null, s.source_token); }}
               onKeyDown={(e) => {
                 if ((e.key === 'Enter' || e.key === ' ') && s.available) { e.preventDefault(); onSelect(null, s.source_token); }
@@ -383,7 +386,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 component="span"
                 role="button"
                 tabIndex={0}
-                aria-label={`Remove shared ${label}`}
+                aria-label={t('removeShared', { name: label })}
                 className="db-action"
                 onClick={(e) => handleUnsubscribe(e, s.source_token)}
                 onKeyDown={(e) => {
@@ -410,7 +413,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
             <Add sx={{ fontSize: 14 }} />
             <InputBase
               inputRef={newInputRef}
-              placeholder="Name…"
+              placeholder={t('namePlaceholder')}
               value={newValue}
               onChange={(e) => setNewValue(e.target.value)}
               onKeyDown={(e) => {
@@ -418,7 +421,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 else if (e.key === 'Escape') { e.preventDefault(); cancelCreate(); }
               }}
               onBlur={cancelCreate}
-              inputProps={{ 'aria-label': 'New database name', maxLength: 80, size: Math.max(6, newValue.length) }}
+              inputProps={{ 'aria-label': t('newDatabaseName'), maxLength: 80, size: Math.max(6, newValue.length) }}
               sx={{ fontSize: 12, fontWeight: 600, color: 'inherit', p: 0, '& input': { p: 0 } }}
             />
           </Box>
@@ -427,11 +430,11 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
             component="button"
             type="button"
             onClick={beginCreate}
-            aria-label="New database"
+            aria-label={t('newDatabase')}
             sx={{ ...pillSx(false), fontFamily: 'inherit', appearance: 'none', color: 'var(--text-tertiary)' }}
           >
             <Add sx={{ fontSize: 14 }} />
-            <span>New</span>
+            <span>{t('new')}</span>
           </Box>
         )}
 
@@ -441,7 +444,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
             component="button"
             type="button"
             onClick={(e) => setRestoreAnchor(e.currentTarget)}
-            aria-label={`Recently deleted (${deleted.length})`}
+            aria-label={t('recentlyDeletedAria', { count: deleted.length })}
             sx={{
               ...pillSx(false),
               fontFamily: 'inherit',
@@ -452,7 +455,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
             }}
           >
             <Restore sx={{ fontSize: 14 }} />
-            <span>Recently deleted</span>
+            <span>{t('recentlyDeleted')}</span>
             <Typography component="span" sx={countSx(false)}>{deleted.length}</Typography>
           </Box>
         )}
@@ -475,7 +478,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
         slotProps={{ paper: { sx: { p: 1, minWidth: 240, maxWidth: 300 } } }}
       >
         <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', px: 0.5, pb: 0.5 }}>
-          Recently deleted
+          {t('recentlyDeleted')}
         </Typography>
         {deleted.map((d) => (
           <Box
@@ -487,7 +490,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 {d.name}
               </Typography>
               <Typography sx={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
-                {d.game_count} games · {d.days_left} days left
+                {t('deletedMeta', { count: d.game_count, days: d.days_left })}
               </Typography>
             </Box>
             <Button
@@ -496,7 +499,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
               onClick={() => handleRestore(d.id)}
               sx={{ fontSize: 11, textTransform: 'none', flexShrink: 0 }}
             >
-              Restore
+              {t('restore')}
             </Button>
           </Box>
         ))}
@@ -512,15 +515,15 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
         slotProps={{ paper: { sx: { p: 1.5, width: 300 } } }}
       >
         <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', mb: 0.5 }}>
-          Share {shareTarget?.name}
+          {t('share', { name: shareTarget?.name ?? '' })}
         </Typography>
         {shareLoading && (
-          <Typography sx={{ fontSize: 12, color: 'var(--text-tertiary)' }}>Creating link…</Typography>
+          <Typography sx={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{t('creatingLink')}</Typography>
         )}
         {!shareLoading && shareToken && (
           <>
             <Typography sx={{ fontSize: 11, color: 'var(--text-tertiary)', mb: 0.75 }}>
-              Anyone signed in with this link can view (read-only) this database&apos;s games.
+              {t('shareNote')}
             </Typography>
             <TextField
               value={buildDatabaseShareUrl(typeof window !== 'undefined' ? window.location.origin : '', shareToken)}
@@ -537,7 +540,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 onClick={copyShareLink}
                 sx={{ textTransform: 'none', fontSize: 12, flex: 1 }}
               >
-                {shareCopied ? 'Copied' : 'Copy'}
+                {shareCopied ? t('copied') : t('copy')}
               </Button>
               <Button
                 size="small"
@@ -546,14 +549,14 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 onClick={revokeShareLink}
                 sx={{ textTransform: 'none', fontSize: 12 }}
               >
-                Revoke
+                {t('revoke')}
               </Button>
             </Box>
           </>
         )}
         {!shareLoading && !shareToken && (
           <Typography sx={{ fontSize: 12, color: 'error.main' }}>
-            {error || 'Could not create a share link.'}
+            {error || t('shareFailed')}
           </Typography>
         )}
       </Popover>
@@ -562,10 +565,10 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         variant="danger"
-        title="Delete database"
-        message={deleteTarget ? `Delete '${deleteTarget.name}'? Its ${deleteTarget.game_count} games will be recoverable for 30 days.` : ''}
-        confirmText="Delete"
-        cancelText="Cancel"
+        title={t('deleteTitle')}
+        message={deleteTarget ? t('deleteMessage', { name: deleteTarget.name, count: deleteTarget.game_count }) : ''}
+        confirmText={t('deleteConfirm')}
+        cancelText={t('cancel')}
         onConfirm={confirmDelete}
         onCancel={() => setDeleteTarget(null)}
       />

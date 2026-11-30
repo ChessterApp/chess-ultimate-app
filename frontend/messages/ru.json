@@ -1262,6 +1262,123 @@
       "moreSymbols": "Ещё символы…",
       "fewerSymbols": "Меньше символов",
       "moveSymbols": "Символы ходов"
+    },
+    "explorer": {
+      "masterGames": "Партии мастеров",
+      "lichessMasters": "Мастера Lichess",
+      "lichessPlayers": "Игроки Lichess",
+      "source": {
+        "myGame": "Моя партия",
+        "internal": "Внутренняя",
+        "saved": "Сохранённая"
+      },
+      "moveTree": {
+        "move": "Ход",
+        "games": "Партии",
+        "score": "Счёт",
+        "avgElo": "Ср. Эло",
+        "avgYear": "Ср. год",
+        "noMoves": "В базе нет ходов",
+        "showLess": "Свернуть ▴",
+        "more": "Ещё {count, number} ▾",
+        "whitePct": "Белые: {pct}%",
+        "drawPct": "Ничья: {pct}%",
+        "blackPct": "Чёрные: {pct}%"
+      },
+      "gamesCount": "{count, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
+      "gamesReachPosition": "{count, plural, one {# партия с этой позицией} few {# партии с этой позицией} many {# партий с этой позицией} other {# партии с этой позицией}}",
+      "gamesWithPosition": "{count, plural, one {# партия с этой позицией} few {# партии с этой позицией} many {# партий с этой позицией} other {# партии с этой позицией}}",
+      "masterDbCount": "База мастеров: {count, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
+      "table": {
+        "year": "Год",
+        "white": "Белые",
+        "elo": "Эло",
+        "black": "Чёрные",
+        "result": "Итог",
+        "eco": "ECO",
+        "share": "Поделиться"
+      },
+      "empty": {
+        "noGames": "В этой позиции партий не нашлось",
+        "noGamesHint": "Попробуй другую позицию или измени фильтры",
+        "noSearch": "Введи условия поиска, чтобы увидеть результаты",
+        "noSearchHint": "Найди игрока по имени и посмотри его партии",
+        "noResults": "Нет партий по этим фильтрам",
+        "noResultsHint": "Попробуй изменить фильтры или контроль времени",
+        "unavailable": "Поиск по позиции недоступен",
+        "unavailableHint": "Используй поиск по игроку, чтобы смотреть партии из этого источника"
+      },
+      "share": {
+        "shareGame": "Поделиться партией",
+        "chessGame": "Шахматная партия",
+        "linkCopied": "Ссылка скопирована",
+        "shareFailed": "Не удалось поделиться ссылкой"
+      },
+      "chesscom": {
+        "usernamePlaceholder": "Имя на Chess.com",
+        "search": "Найти",
+        "timeControl": "Контроль времени",
+        "timeControls": {
+          "all": "Все",
+          "bullet": "Пуля",
+          "blitz": "Блиц",
+          "rapid": "Рапид",
+          "classical": "Классика"
+        },
+        "minRating": "Мин. рейтинг: {rating}",
+        "filters": "Фильтры",
+        "filtersCount": "Фильтры ({count, number})",
+        "loadingArchives": "Загружаем архив... {loaded} из {total} мес.",
+        "retry": "Повторить",
+        "playerNotFound": "Игрок не найден",
+        "fetchFailed": "Не удалось загрузить партии с Chess.com",
+        "filteredByPosition": "Только текущая позиция",
+        "reachedPosition": "{reached, number} из {total, plural, one {# партии} few {# партий} many {# партий} other {# партии}} дошли до этой позиции",
+        "gamesHeading": "Партии",
+        "enterUsername": "Введи имя игрока на Chess.com",
+        "enterUsernameHint": "Найди партии игрока. Если на доске выбрана позиция, останутся только партии, где она встречалась.",
+        "noneReachedMonths": "За {months, plural, one {последний # месяц} few {последние # месяца} many {последние # месяцев} other {последние # месяца}} у {name} нет партий с этой позицией",
+        "noneReachedAll": "У {name} нет партий с этой позицией",
+        "tryLonger": "Попробуй период подлиннее или другую позицию.",
+        "noGamesForPlayer": "У этого игрока не нашлось партий",
+        "tryDifferentUsername": "Попробуй другое имя на Chess.com"
+      },
+      "lichess": {
+        "moveStats": "Статистика ходов",
+        "avgElo": "Ср. Эло",
+        "topGames": "Лучшие партии",
+        "topGamesAll": "Лучшие партии (все {count, number})",
+        "filters": "Фильтры",
+        "minRating": "Мин. рейтинг",
+        "maxRating": "Макс. рейтинг",
+        "speed": "Скорость",
+        "unavailable": "⚠️ Lichess Explorer сейчас недоступен. Показываем сохранённые данные, если они есть.",
+        "loadFailed": "Не удалось загрузить данные Lichess",
+        "playerLoadFailed": "Не удалось загрузить данные игрока",
+        "retry": "Повторить",
+        "playerAs": "{name} — {color}",
+        "noGamesFor": "Партии игрока {name} не найдены"
+      },
+      "actions": {
+        "editGame": "Изменить партию",
+        "deleteGame": "Удалить партию",
+        "toggleFavorite": "Избранное",
+        "favorite": "В избранное",
+        "unfavorite": "Убрать из избранного",
+        "deleteTitle": "Удалить партию",
+        "deleteBody": "Точно удалить эту партию? Отменить это будет нельзя.",
+        "cancel": "Отмена",
+        "delete": "Удалить"
+      },
+      "board": {
+        "reset": "Сбросить доску",
+        "goToStart": "В начало",
+        "prevMove": "Предыдущий ход",
+        "nextMove": "Следующий ход",
+        "goToEnd": "В конец",
+        "flip": "Перевернуть доску"
+      },
+      "notationEmpty": "Сделай ход на доске, чтобы начать."
     }
   },
   "onboarding": {
@@ -3618,5 +3735,34 @@
     "moveSounds": "Звук ходов",
     "moveSoundsDesc": "Звук при каждом ходе фигуры",
     "preview": "Предпросмотр"
+  },
+  "databasePills": {
+    "master": "Мастера",
+    "new": "Новая",
+    "newDatabase": "Новая база",
+    "newDatabaseName": "Название новой базы",
+    "namePlaceholder": "Название…",
+    "renameDatabase": "Переименовать базу",
+    "rename": "Переименовать «{name}»",
+    "share": "Поделиться «{name}»",
+    "delete": "Удалить «{name}»",
+    "sharedDatabase": "Общая база",
+    "unavailable": "Недоступна",
+    "sharedAria": "Общая база «{name}»",
+    "removeShared": "Убрать общую базу «{name}»",
+    "recentlyDeleted": "Недавно удалённые",
+    "recentlyDeletedAria": "Недавно удалённые ({count})",
+    "deletedMeta": "{count, plural, one {# партия} few {# партии} many {# партий} other {# партии}} · осталось {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "restore": "Восстановить",
+    "creatingLink": "Создаём ссылку…",
+    "shareNote": "Любой, кто вошёл в аккаунт и открыл эту ссылку, сможет смотреть партии этой базы (только просмотр).",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "revoke": "Отозвать",
+    "shareFailed": "Не удалось создать ссылку.",
+    "deleteTitle": "Удалить базу",
+    "deleteMessage": "Удалить «{name}»? {count, plural, one {Её # партию} few {Её # партии} many {Её # партий} other {Её # партии}} можно будет восстановить в течение 30 дней.",
+    "deleteConfirm": "Удалить",
+    "cancel": "Отмена"
   }
 }

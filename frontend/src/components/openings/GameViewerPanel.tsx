@@ -271,11 +271,11 @@ export default function GameViewerPanel({
               black={game.black}
             />
             {onToggleFavorite && (
-              <Tooltip title={isFavorite ? 'Unfavorite' : 'Favorite'}>
+              <Tooltip title={isFavorite ? t('explorer.actions.unfavorite') : t('explorer.actions.favorite')}>
                 <IconButton
                   size="small"
                   onClick={onToggleFavorite}
-                  aria-label="toggle favorite"
+                  aria-label={t('explorer.actions.toggleFavorite')}
                   sx={{ p: 0.5, ml: 0.5 }}
                 >
                   {isFavorite
@@ -290,7 +290,7 @@ export default function GameViewerPanel({
                 <IconButton
                   size="small"
                   onClick={onEditGame}
-                  aria-label="edit game"
+                  aria-label={t('explorer.actions.editGame')}
                   sx={{ p: 0.5, ml: 0.5 }}
                 >
                   <Edit sx={{ fontSize: 18, color: 'text.secondary' }} />
@@ -298,11 +298,11 @@ export default function GameViewerPanel({
               </Tooltip>
             )}
             {onDeleteGame && (
-              <Tooltip title="Delete game">
+              <Tooltip title={t('explorer.actions.deleteGame')}>
                 <IconButton
                   size="small"
                   onClick={() => setDeleteDialogOpen(true)}
-                  aria-label="delete game"
+                  aria-label={t('explorer.actions.deleteGame')}
                   sx={{ p: 0.5, ml: 0.5 }}
                 >
                   <Delete sx={{ fontSize: 18, color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
@@ -358,6 +358,7 @@ export default function GameViewerPanel({
             contextMenuActions={editContextMenuActions}
             voiceNotes={voiceNotes}
             showComments
+            emptyLabel={t('explorer.notationEmpty')}
           />
         ) : (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.3, alignItems: 'baseline' }}>
@@ -513,15 +514,15 @@ export default function GameViewerPanel({
 
       {/* Delete confirmation dialog */}
       <Dialog open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
-        <DialogTitle>Delete Game</DialogTitle>
+        <DialogTitle>{t('explorer.actions.deleteTitle')}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Are you sure you want to delete this game? This action cannot be undone.
+            {t('explorer.actions.deleteBody')}
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
-          <Button onClick={handleDeleteConfirm} color="error" variant="contained">Delete</Button>
+          <Button onClick={() => setDeleteDialogOpen(false)}>{t('explorer.actions.cancel')}</Button>
+          <Button onClick={handleDeleteConfirm} color="error" variant="contained">{t('explorer.actions.delete')}</Button>
         </DialogActions>
       </Dialog>
     </Box>

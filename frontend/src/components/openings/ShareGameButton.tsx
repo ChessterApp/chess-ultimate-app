@@ -9,6 +9,7 @@
  * clipboard with a "Link copied" toast.
  */
 import React, { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { IconButton, Tooltip, Snackbar, Alert } from '@mui/material';
 import { IosShare } from '@mui/icons-material';
 import { encodeGameSlug, type GameSource } from '@/lib/gameSlug';
@@ -52,6 +53,7 @@ interface ShareGameButtonProps {
 export default function ShareGameButton({
   source, gameId, white, black, sx, size = 'small',
 }: ShareGameButtonProps) {
+  const t = useTranslations('debut.explorer.share');
   const [toast, setToast] = useState<{ open: boolean; msg: string; severity: 'success' | 'error' }>(
     { open: false, msg: '', severity: 'success' }
   );
@@ -67,29 +69,29 @@ export default function ShareGameButton({
     e.stopPropagation(); // never trigger the row's open-game handler
     if (!supported) return;
     const url = buildGameShareUrl(window.location.origin, resolvedSource as GameSource, numericId);
-    const names = white && black ? `${white} vs ${black}` : 'Chess game';
+    const names = white && black ? `${white} vs ${black}` : t('chessGame');
     const title = `${names} · Chesster`;
     try {
       const method = await shareOrCopyGame({ url, title });
       if (method === 'clipboard') {
-        setToast({ open: true, msg: 'Link copied', severity: 'success' });
+        setToast({ open: true, msg: t('linkCopied'), severity: 'success' });
       }
     } catch (err: any) {
       // User-cancelled native share is not an error.
       if (err?.name === 'AbortError') return;
-      setToast({ open: true, msg: 'Could not share link', severity: 'error' });
+      setToast({ open: true, msg: t('shareFailed'), severity: 'error' });
     }
-  }, [supported, resolvedSource, numericId, white, black]);
+  }, [supported, resolvedSource, numericId, white, black, t]);
 
   if (!supported) return null;
 
   return (
     <>
-      <Tooltip title="Share game">
+      <Tooltip title={t('shareGame')}>
         <IconButton
           size={size}
           onClick={handleClick}
-          aria-label="Share game"
+          aria-label={t('shareGame')}
           sx={{ p: 0.5, color: 'text.secondary', ...sx }}
         >
           <IosShare sx={{ fontSize: 18 }} />

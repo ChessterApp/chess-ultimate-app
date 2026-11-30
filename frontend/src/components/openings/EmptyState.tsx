@@ -5,6 +5,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { Search, Info, SportsEsports } from '@mui/icons-material';
 
@@ -16,30 +17,31 @@ interface EmptyStateProps {
   hint?: string;
 }
 
-const EMPTY_STATE_CONFIG: Record<EmptyStateType, { icon: React.ReactNode; defaultMessage: string; defaultHint?: string }> = {
+const EMPTY_STATE_CONFIG: Record<EmptyStateType, { icon: React.ReactNode; defaultMessage: string; defaultHint: string }> = {
   'no-games': {
     icon: <SportsEsports sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
-    defaultMessage: 'No games found for this position',
-    defaultHint: 'Try exploring a different position or adjusting your filters',
+    defaultMessage: 'empty.noGames',
+    defaultHint: 'empty.noGamesHint',
   },
   'no-search': {
     icon: <Search sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
-    defaultMessage: 'Enter search criteria to see results',
-    defaultHint: 'Search by player name to explore their games',
+    defaultMessage: 'empty.noSearch',
+    defaultHint: 'empty.noSearchHint',
   },
   'no-results': {
     icon: <Search sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
-    defaultMessage: 'No games match your filters',
-    defaultHint: 'Try adjusting your search filters or time control settings',
+    defaultMessage: 'empty.noResults',
+    defaultHint: 'empty.noResultsHint',
   },
   'position-search-unavailable': {
     icon: <Info sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
-    defaultMessage: 'Position search not available',
-    defaultHint: 'Use player search to explore games from this source',
+    defaultMessage: 'empty.unavailable',
+    defaultHint: 'empty.unavailableHint',
   },
 };
 
 export default function EmptyState({ type, message, hint }: EmptyStateProps) {
+  const t = useTranslations('debut.explorer');
   const config = EMPTY_STATE_CONFIG[type];
 
   return (
@@ -65,21 +67,19 @@ export default function EmptyState({ type, message, hint }: EmptyStateProps) {
           mb: 0.5,
         }}
       >
-        {message || config.defaultMessage}
+        {message || t(config.defaultMessage)}
       </Typography>
-      {(hint || config.defaultHint) && (
-        <Typography
-          variant="caption"
-          sx={{
-            color: 'text.secondary',
-            fontSize: 11,
-            opacity: 0.7,
-            maxWidth: 300,
-          }}
-        >
-          {hint || config.defaultHint}
-        </Typography>
-      )}
+      <Typography
+        variant="caption"
+        sx={{
+          color: 'text.secondary',
+          fontSize: 11,
+          opacity: 0.7,
+          maxWidth: 300,
+        }}
+      >
+        {hint || t(config.defaultHint)}
+      </Typography>
     </Box>
   );
 }

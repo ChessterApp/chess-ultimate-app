@@ -631,12 +631,12 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
             <TableHead>
               <TableRow>
                 <TableCell sx={thSx}></TableCell>
-                <TableCell sx={thSx}>Year</TableCell>
-                <TableCell sx={thSx}>White</TableCell>
-                <TableCell sx={thSx}>Elo</TableCell>
-                <TableCell sx={thSx}>Black</TableCell>
-                <TableCell sx={thSx}>Elo</TableCell>
-                <TableCell sx={thSx}>Result</TableCell>
+                <TableCell sx={thSx}>{t('explorer.table.year')}</TableCell>
+                <TableCell sx={thSx}>{t('explorer.table.white')}</TableCell>
+                <TableCell sx={thSx}>{t('explorer.table.elo')}</TableCell>
+                <TableCell sx={thSx}>{t('explorer.table.black')}</TableCell>
+                <TableCell sx={thSx}>{t('explorer.table.elo')}</TableCell>
+                <TableCell sx={thSx}>{t('explorer.table.result')}</TableCell>
                 <TableCell sx={thSx}>ECO</TableCell>
                 {!isShared && <TableCell sx={thSx}></TableCell>}
               </TableRow>
@@ -704,7 +704,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                           size="small"
                           onClick={(e) => handleToggleFavorite(e, game.id)}
                           sx={{ p: 0.5 }}
-                          aria-label="toggle favorite"
+                          aria-label={t('explorer.actions.toggleFavorite')}
                         >
                           {game.is_favorite
                             ? <Star sx={{ fontSize: 16, color: '#f59e0b' }} />
@@ -715,7 +715,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                           size="small"
                           onClick={(e) => handleEditGame(e, game)}
                           sx={{ p: 0.5 }}
-                          aria-label="edit game"
+                          aria-label={t('explorer.actions.editGame')}
                         >
                           <Edit sx={{ fontSize: 14, color: 'text.secondary' }} />
                         </IconButton>
@@ -728,7 +728,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                           size="small"
                           onClick={(e) => handleDelete(e, game.id)}
                           sx={{ p: 0.5 }}
-                          aria-label="delete game"
+                          aria-label={t('explorer.actions.deleteGame')}
                         >
                           <Delete sx={{ fontSize: 14, color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
                         </IconButton>
