@@ -35,7 +35,7 @@ vi.mock('@/lib/gamification/store', () => ({
   loadGamificationProfile: vi.fn(async () => null),
 }));
 vi.mock('@/lib/gamification/standings-store', () => ({
-  buildCurrentStandings: vi.fn(async () => null),
+  buildCurrentStandingsCached: vi.fn(async () => null),
 }));
 
 vi.mock('@/lib/chess-empire-member', () => ({

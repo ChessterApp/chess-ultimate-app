@@ -102,7 +102,7 @@ vi.mock('@/lib/gamification/store', () => ({
 
 const standingsStore: { current: unknown } = { current: null };
 vi.mock('@/lib/gamification/standings-store', () => ({
-  buildCurrentStandings: vi.fn(async () => standingsStore.current),
+  buildCurrentStandingsCached: vi.fn(async () => standingsStore.current),
 }));
 
 import { loadEmpireHomeData, toEmpireHomeJson } from '../empire-home-data';
@@ -267,5 +267,22 @@ describe('toEmpireHomeJson', () => {
   it('passes simple kinds through unchanged', () => {
     expect(toEmpireHomeJson({ kind: 'frozen' })).toEqual({ kind: 'frozen' });
     expect(toEmpireHomeJson({ kind: 'coach', coach: null })).toEqual({ kind: 'coach', coach: null });
+  });
+});
+
+describe('loadEmpireHomeData — one parallel round for a verified student (Nav P4)', () => {
+  it('starts the secondary fetches without waiting for the profile', async () => {
+    let releaseProfile!: () => void;
+    getStudentProfile.mockImplementationOnce(
+      () => new Promise((r) => (releaseProfile = () => r(fullProfile))),
+    );
+    const p = loadEmpireHomeData('org-1', 'user-1');
+    await new Promise((r) => setTimeout(r, 0));
+    expect(getStudentRatings).toHaveBeenCalledTimes(1);
+    expect(getStudentRank).toHaveBeenCalledTimes(1);
+    expect(getStudentAchievements).toHaveBeenCalledTimes(1);
+    releaseProfile();
+    const data = await p;
+    expect(data.kind).toBe('student');
   });
 });

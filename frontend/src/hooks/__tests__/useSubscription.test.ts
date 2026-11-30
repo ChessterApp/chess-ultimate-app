@@ -37,6 +37,7 @@ vi.mock('@powersync/react', () => ({
 const mockFetchResponse = vi.fn();
 global.fetch = vi.fn().mockImplementation(() =>
   Promise.resolve({
+    ok: true,
     json: () => Promise.resolve(mockFetchResponse()),
   })
 ) as any;
@@ -147,7 +148,7 @@ describe('useSubscription', () => {
       expect(result.current.loading).toBe(true);
 
       await act(async () => {
-        resolveStatus({ json: () => Promise.resolve({ active: true, plan: 'pro', status: 'active' }) });
+        resolveStatus({ ok: true, json: () => Promise.resolve({ active: true, plan: 'pro', status: 'active' }) });
       });
 
       await waitFor(() => expect(result.current.active).toBe(true));
@@ -283,5 +284,24 @@ describe('useSubscription', () => {
       expect(result.current.loading).toBe(false);
       expect(result.current.active).toBe(false);
     });
+  });
+});
+
+describe('subscriptionStatusQuery (Nav P4)', () => {
+  it('persists, is fresh for a minute, and never caches a failed lookup', async () => {
+    const { subscriptionStatusQuery } = await import('@/lib/cache/queries');
+    const def = subscriptionStatusQuery<{ active: boolean }>();
+    expect(def.persist).toBe(true);
+    expect(def.staleTime).toBe(60_000);
+    (global.fetch as any).mockImplementationOnce(() =>
+      Promise.resolve({ ok: true, json: () => Promise.resolve({ active: false, plan: null, error: 'db down' }) }),
+    );
+    await expect(def.fetcher(async () => null)).rejects.toThrow('db down');
+    (global.fetch as any).mockImplementationOnce(() => Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({}) }));
+    await expect(def.fetcher(async () => null)).rejects.toThrow('500');
+    (global.fetch as any).mockImplementationOnce(() =>
+      Promise.resolve({ ok: true, json: () => Promise.resolve({ active: true, plan: 'pro' }) }),
+    );
+    await expect(def.fetcher(async () => null)).resolves.toEqual({ active: true, plan: 'pro' });
   });
 });

@@ -155,9 +155,19 @@ export const companionQuery = <T>(): QueryDef<Linked<T> | { gone: true }> => ({
  */
 export const subscriptionStatusQuery = <T>(): QueryDef<T> => ({
   key: 'subscription/status',
-  // Read the body whatever the status (error bodies carry `active: false`).
-  fetcher: async () => (await fetch('/api/subscription/status')).json() as Promise<T>,
-  staleTime: 0,
+  // A failed lookup (non-2xx, or the route's `{active:false, error}` body)
+  // throws so it never replaces a good answer in the cache.
+  fetcher: async () => {
+    const res = await fetch('/api/subscription/status')
+    if (!res.ok) throw new HttpError(res.status)
+    const body = (await res.json()) as T & { error?: string }
+    if (body.error) throw new Error(body.error)
+    return body
+  },
+  // Shown instantly on every page (and after a reload in this tab), refreshed
+  // in the background after a minute; checkout return invalidates it.
+  persist: true,
+  staleTime: 60_000,
 })
 
 // ------------------------------------------------- leaderboard/tournaments

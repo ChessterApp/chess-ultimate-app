@@ -15,7 +15,7 @@
  * exactly as before.
  */
 import 'server-only';
-import { getMembershipState } from '@/lib/chess-empire-member';
+import { getMembershipStateCached } from '@/lib/access-membership';
 import { resolveStudentDisplayName } from '@/lib/student-name';
 import {
   getStudentProfile,
@@ -33,7 +33,7 @@ import {
   type CEStudentRank,
 } from '@/lib/chess-empire-client';
 import { loadGamificationProfile } from '@/lib/gamification/store';
-import { buildCurrentStandings } from '@/lib/gamification/standings-store';
+import { buildCurrentStandingsCached } from '@/lib/gamification/standings-store';
 import {
   type LegionStanding,
   type StudentProximity,
@@ -82,7 +82,8 @@ export async function loadEmpireHomeData(
 ): Promise<EmpireHomeData> {
   let membership;
   try {
-    membership = await getMembershipState({ orgId, clerkUserId: userId });
+    // Per-user access cache (≤60 s; link/freeze writes drop it).
+    membership = await getMembershipStateCached(orgId, userId);
   } catch (err) {
     console.error('[empire-home] member lookup failed', err);
     throw err;
@@ -159,21 +160,21 @@ export async function loadEmpireHomeData(
     };
   }
 
-  let profile: CEStudentProfile;
-  try {
-    profile = await getStudentProfile(studentId);
-  } catch (err) {
+  // The profile is required (its failure is a lookup error) and alone decides
+  // nothing the secondary fetches need — they key on the studentId we already
+  // have — so a verified student's whole set runs in one parallel round.
+  const profileP = getStudentProfile(studentId).catch((err) => {
     console.error('[empire-home] profile fetch failed', err);
     throw err;
-  }
-
-  const studentDisplayName = resolveStudentDisplayName(profile);
+  });
 
   if (membership.state === 'pending_confirm') {
-    return { kind: 'pending_confirm', studentDisplayName };
+    const profile = await profileP;
+    return { kind: 'pending_confirm', studentDisplayName: resolveStudentDisplayName(profile) };
   }
 
-  const [ratings, rank, gamification, achievements, standingsBundle] = await Promise.all([
+  const [profile, ratings, rank, gamification, achievements, standingsBundle] = await Promise.all([
+    profileP,
     getStudentRatings(studentId, 30).catch((err) => {
       console.error('[empire-home] ratings fetch failed', err);
       return [];
@@ -195,11 +196,14 @@ export async function loadEmpireHomeData(
       console.error('[empire-home] achievements fetch failed', err);
       return [];
     }),
-    buildCurrentStandings(orgId).catch((err) => {
+    // School-wide aggregate, shared across students (≤60 s, dropped on ledger writes).
+    buildCurrentStandingsCached(orgId).catch((err) => {
       console.error('[empire-home] standings fetch failed', err);
       return null;
     }),
   ]);
+
+  const studentDisplayName = resolveStudentDisplayName(profile);
 
   // Caller's own legion standing (§9.2) — members stripped, plus their Top-N
   // proximity. Best-effort: a missing season / unmapped branch leaves it null.
