@@ -27,7 +27,8 @@ export default function DatabaseStatus({ status }: DatabaseStatusProps) {
     return (
       <div className="mb-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+          {/* Decorative "live" dot, not a loading state. */}
+          <span data-decorative aria-hidden="true" className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
           <div>
             <span className="text-green-800 dark:text-green-200 font-medium">
               {t('database.ready')}
