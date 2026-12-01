@@ -857,6 +857,19 @@ def language_request(message: str) -> Optional[str]:
     return found[1] if found else None
 
 
+def _slight_latin(message: str) -> bool:
+    """*message* is a word or two in Latin letters and nothing else — a nickname, a name, «ok», «Sicilian».
+
+    Such a message is not a switch to English: «hikaru», typed in answer to «напиши ник одного из игроков», turned a
+    Russian conversation English («I'll check what we can look at about Hikaru», a tester's phone, 01.12). It names
+    English only when nothing said before it has a language of its own."""
+    text = re.sub(r"https?://\S+|www\.\S+", " ", message or "")
+    if re.search(r"[А-Яа-яЁёәғқңөұүһіӘҒҚҢӨҰҮҺІ]", text):
+        return False
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9+#=x'_-]*", text) if not _NOTATION_TOKEN.match(w) and len(w) >= 2]
+    return 0 < len(words) <= 2
+
+
 def conversation_language(user_messages, locale: Optional[str] = None) -> tuple[str, str]:
     """The language the coach answers in next, and why.
 
@@ -868,6 +881,7 @@ def conversation_language(user_messages, locale: Optional[str] = None) -> tuple[
     comments of a game, which answer no message, use the same choice.
     """
     newest_script = None
+    slight = None  # a word or two in Latin letters: English only if no message before it says otherwise
     other = None
     for i, text in enumerate(user_messages):
         asked = language_request(text)
@@ -876,7 +890,12 @@ def conversation_language(user_messages, locale: Optional[str] = None) -> tuple[
         if i == 0:
             other = other_language_request(text)
         if newest_script is None:
-            newest_script = _script_language(text)
+            script = _script_language(text)
+            if script == "en" and _slight_latin(text):
+                slight = slight or script
+            else:
+                newest_script = script
+    newest_script = newest_script or slight
     if other:
         # A language the coach does not speak, asked for just now: the answer
         # says so and goes on in the language that would have been used.
