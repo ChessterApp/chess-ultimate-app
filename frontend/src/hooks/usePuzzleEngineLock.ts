@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 /**
  * Keeps engine analysis locked on a puzzle until it is solved or the solution
@@ -9,9 +9,8 @@ import { useCallback, useEffect, useState } from "react";
 export function usePuzzleEngineLock(puzzle: object | null, solved: boolean) {
   const [unlockedFor, setUnlockedFor] = useState<object | null>(null);
 
-  useEffect(() => {
-    if (solved && puzzle) setUnlockedFor(puzzle);
-  }, [solved, puzzle]);
+  // Solving unlocks for good (a reset of the same puzzle keeps it open).
+  if (solved && puzzle && unlockedFor !== puzzle) setUnlockedFor(puzzle);
 
   const unlock = useCallback(() => setUnlockedFor(puzzle), [puzzle]);
 
