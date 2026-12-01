@@ -4928,8 +4928,17 @@ async def coach_chat(body: CoachChatRequest, request: Request):
 
         # turn_id rides the final frame so the client can attach 👍/👎 feedback
         # to this completed answer (additive field — existing consumers ignore it).
+        # ``ms``: where the turn's time went on the server, from the request's arrival (01.12) — the numbers of the
+        # «turn timings» log line, so a measurement from the page splits the road from the server's own work without
+        # a look into the server's log. Additive like turn_id.
+        turn_ms = {"total": int((time.monotonic() - request_started) * 1000), "rounds": iterations}
+        for name, value in (("answer_first", stages.get("answer_first")), ("answer_shown", stages.get("answer_shown")),
+                            ("speech_head", stages.get("speech_head")), ("engine", engine_state.get("ms")),
+                            ("live", live_state.get("ms"))):
+            if isinstance(value, int):
+                turn_ms[name] = value
         yield _sse({"done": True, "session_id": session.id, "turn_id": turn_id,
-                    "active_board_id": session.active_board_id})
+                    "active_board_id": session.active_board_id, "ms": turn_ms})
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 

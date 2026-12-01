@@ -137,6 +137,9 @@ class TestTwoStage:
         assert kinds[i_sep + 1] == ("stage", "answer")
         assert kinds[i_sep + 2] == ("delta", "Ход ")
         assert frames[-1]["done"] is True
+        # The turn's stage times ride the final frame (01.12): the answer waited for the agent's 0.4 s.
+        ms = frames[-1]["ms"]
+        assert ms["total"] >= ms["answer_first"] >= 400 and "rounds" in ms
 
         # Persisted assistant message == what the screen shows (modulo whitespace).
         session = session_store.get(frames[-1]["session_id"], "two-stage-user")

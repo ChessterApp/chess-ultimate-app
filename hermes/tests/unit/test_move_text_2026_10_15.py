@@ -67,3 +67,39 @@ def test_question_moves_names_no_extra_move_for_long_notation():
     assert [m["san"] for m in question_moves("А если Ng1-f3?", fen)] == ["Nf3"]
     assert [m["san"] for m in question_moves("а если кf3?", fen)] == ["Nf3"]
     assert [m["san"] for m in question_moves("А если слон си четыре?", fen)] == ["Bc4"]
+
+
+# ── castling said as the move (01.12: in a voice game it cost a whole extra round of the model) ──────────────
+_ONE_WING = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"      # only O-O is legal
+_BOTH_WINGS = "r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 4 8"  # O-O and O-O-O
+
+
+@pytest.mark.parametrize("text", ["рокировка", "Рокировка.", "рокируюсь", "я рокируюсь", "делаю рокировку", "Рокировку!",
+                                  "короткая рокировка", "рокировка в короткую сторону", "castle", "castle kingside",
+                                  "қысқа рокировка", "рокировка жасаймын", "давай рокировку"])
+def test_castling_said_as_a_move_is_the_move(text):
+    assert one_move(text, chess.Board(_ONE_WING)) == "O-O"
+
+
+@pytest.mark.parametrize("text,san", [("короткая рокировка", "O-O"), ("длинная рокировка", "O-O-O"),
+                                      ("рокируюсь в длинную сторону", "O-O-O"), ("castle queenside", "O-O-O"),
+                                      ("ұзын рокировка", "O-O-O"), ("рокировка на королевский фланг", "O-O")])
+def test_the_named_wing_is_played_when_both_are_legal(text, san):
+    assert one_move(text, chess.Board(_BOTH_WINGS)) == san
+
+
+@pytest.mark.parametrize("text", ["рокировка", "рокируюсь", "castle"])
+def test_castling_with_no_wing_named_and_both_legal_is_not_decided_here(text):
+    assert one_move(text, chess.Board(_BOTH_WINGS)) is None
+
+
+@pytest.mark.parametrize("text", ["Когда нельзя делать рокировку?", "рокировка?", "а рокировка здесь хороша",
+                                  "можно ли сделать рокировку", "почему ты сделал рокировку", "что такое рокировка",
+                                  "длинная рокировка",                 # not legal on this board
+                                  "короткая или длинная рокировка", "не хочу рокировку"])
+def test_a_question_or_an_impossible_castling_is_no_move(text):
+    assert one_move(text, chess.Board(_ONE_WING)) is None
+
+
+def test_castling_is_no_move_where_it_is_not_legal():
+    assert one_move("рокировка", chess.Board()) is None

@@ -95,6 +95,47 @@ def moves_in(text: str, board: chess.Board) -> list[dict]:
     return named_moves(normalize(text), board)
 
 
+# Castling said as the move itself: «рокировка», «короткая рокировка», «рокируюсь в длинную сторону», "castle
+# kingside", «қысқа рокировка». Until 01.12 no reader took it for a move: in a voice game the model had to call
+# make_game_move itself — a whole extra round (stand: first word at 2.5 s against ~1.2 s for a move the server plays).
+# The whole utterance must be the move: «когда нельзя делать рокировку?» is a question and stays one.
+_CASTLE_WORD = re.compile(r"^(?:рокировк\w*|рокир\w*|castl\w*)$")
+_CASTLE_SHORT = re.compile(r"^(?:коротк\w*|королевск\w*|қысқа|short|kingside|king)$")
+_CASTLE_LONG = re.compile(r"^(?:длинн\w*|ферзев\w*|ұзын|long|queenside|queen)$")
+_CASTLE_FRAME = frozenset({
+    "я", "ну", "давай", "тогда", "теперь", "делаю", "сделаю", "сделай", "сделаем", "делаем", "хочу", "буду", "иду",
+    "в", "на", "сторону", "сторона", "фланг", "фланге", "side", "i", "let's", "lets", "do", "make", "the", "a",
+    "мен", "жасаймын", "жасайын", "жаса", "жасайық",
+})
+
+
+def castling_said(text: str, board: chess.Board) -> Optional[str]:
+    """«O-O» / «O-O-O» when *text* is castling said as a move and the position leaves no doubt which: the wing is
+    named and legal, or only one wing is legal. None otherwise (a question, both wings legal and none named, an
+    illegal castling) — the turn then goes on as it did."""
+    raw = (text or "").replace("ё", "е").replace("Ё", "Е").lower().strip()
+    if not raw or "?" in raw:
+        return None
+    words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", raw.rstrip(".!"))
+    if not words or len(words) > 6 or not any(_CASTLE_WORD.match(w) for w in words):
+        return None
+    short = any(_CASTLE_SHORT.match(w) for w in words)
+    long_ = any(_CASTLE_LONG.match(w) for w in words)
+    if any(not (_CASTLE_WORD.match(w) or _CASTLE_SHORT.match(w) or _CASTLE_LONG.match(w) or w in _CASTLE_FRAME)
+           for w in words) or (short and long_):
+        return None
+    legal = []
+    for wing in ("O-O", "O-O-O"):
+        try:
+            legal.append(board.san(board.parse_san(wing)))
+        except ValueError:
+            pass
+    if short or long_:
+        want = "O-O-O" if long_ else "O-O"
+        return next((san for san in legal if san.rstrip("+#") == want), None)
+    return legal[0] if len(legal) == 1 else None
+
+
 def one_move(text: str, board: chess.Board) -> Optional[str]:
     """The one legal move *text* names, in SAN — written in any notation (SAN, long, UCI, Russian) or in
     words; None when it names none or several."""
@@ -103,6 +144,9 @@ def one_move(text: str, board: chess.Board) -> Optional[str]:
     t = normalize(text).strip()
     if not t:
         return None
+    castle = castling_said(text, board)
+    if castle:
+        return castle
     def notation(candidate: str) -> Optional[str]:
         try:
             return board.san(board.parse_san(candidate))
