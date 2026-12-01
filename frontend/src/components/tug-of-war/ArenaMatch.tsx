@@ -69,6 +69,7 @@ export interface ArenaMatchProps {
   onToggleMute: () => void;
   onRematch: () => void;
   onTryFixed?: () => void;
+  backButton?: React.ReactNode;
 }
 
 export default function ArenaMatch({
@@ -88,6 +89,7 @@ export default function ArenaMatch({
   onToggleMute,
   onRematch,
   onTryFixed,
+  backButton,
 }: ArenaMatchProps) {
   const t = useTranslations('tugOfWar');
   const reduce = useReducedMotion();
@@ -157,6 +159,7 @@ export default function ArenaMatch({
         }}
       >
         <div className="flex shrink-0 items-center gap-[1vw]">
+          {backButton}
           <div className="flex h-[9vh] w-[9vh] items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-[4vh] font-black shadow-[0_0_0_4px_rgba(59,130,246,0.35)]">
             {initial}
           </div>

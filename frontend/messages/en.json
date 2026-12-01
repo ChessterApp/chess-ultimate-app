@@ -3180,6 +3180,13 @@
     "defaultTeamB": "Rooks",
     "yourMove": "Your move",
     "skipped": "Skipped — next puzzle!",
+    "back": {
+      "label": "Back",
+      "confirmTitle": "Leave the match?",
+      "confirmBody": "The match will end.",
+      "leave": "Leave",
+      "stay": "Stay"
+    },
     "youPlayWhite": "You play White — find the best move",
     "youPlayBlack": "You play Black — find the best move",
     "wins": "TEAM {team} WINS!",

@@ -16,6 +16,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import SetupScreen, { type StartConfig } from '@/components/tug-of-war/SetupScreen';
 import MatchScreen from '@/components/tug-of-war/MatchScreen';
+import BackButton from '@/components/tug-of-war/BackButton';
 import { gameReducer, initialState } from '@/lib/tug-of-war/gameReducer';
 import {
   prefetchAdaptive,
@@ -145,8 +146,17 @@ export default function TugOfWarPage() {
     dispatch({ type: 'REMATCH' });
   };
 
+  // Back from a match (or its end screen) returns to the lobby; a late refill
+  // is dropped by the matchId bump.
+  const leaveMatch = () => {
+    matchId.current += 1;
+    setSession(null);
+    dispatch({ type: 'REMATCH' });
+  };
+
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+      {state.phase === 'setup' && <BackButton className="absolute left-4 top-4 z-50" />}
       {state.phase === 'setup' ? (
         <SetupScreen
           initialTeamA={state.teamAName}
@@ -164,6 +174,7 @@ export default function TugOfWarPage() {
           adaptive={adaptive ?? undefined}
           onRematch={adaptive ? rematchAdaptive : undefined}
           onTryFixed={tryFixed}
+          backButton={<BackButton compact confirm={state.phase === 'match'} onBack={leaveMatch} />}
         />
       )}
 

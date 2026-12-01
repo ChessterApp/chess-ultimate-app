@@ -78,6 +78,8 @@ interface MatchScreenProps {
   onRematch?: () => void;
   /** Adaptive end screen: back to setup to pick a fixed rank. */
   onTryFixed?: () => void;
+  /** "← Back", shown first in the top bar (the app nav is hidden here). */
+  backButton?: React.ReactNode;
 }
 
 export default function MatchScreen({
@@ -87,6 +89,7 @@ export default function MatchScreen({
   adaptive,
   onRematch = () => dispatch({ type: 'REMATCH' }),
   onTryFixed,
+  backButton,
 }: MatchScreenProps) {
   const t = useTranslations('tugOfWar');
   const [feedbackA, setFeedbackA] = useState<Feedback>('idle');
@@ -264,6 +267,7 @@ export default function MatchScreen({
         onToggleMute={toggleMute}
         onRematch={onRematch}
         onTryFixed={onTryFixed}
+        backButton={backButton}
       />
     );
   }
@@ -271,8 +275,11 @@ export default function MatchScreen({
   return (
     <div className="relative flex h-screen w-full flex-col gap-[1.2vh] overflow-hidden px-[2vw] py-[1.5vh] text-white">
       {/* Top bar */}
-      <div className="flex shrink-0 items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-5 py-2">
-        <TeamHeader name={state.teamAName} score={state.boardA.solved} accent="blue" align="left" />
+      <div className="flex shrink-0 items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 sm:px-5">
+        <div className="flex items-center gap-3">
+          {backButton}
+          <TeamHeader name={state.teamAName} score={state.boardA.solved} accent="blue" align="left" />
+        </div>
         <div className="flex flex-col items-center gap-1">
           <div className="text-[0.7rem] font-bold uppercase tracking-widest text-white/40">{t('ropeLabel')}</div>
           <div className="text-2xl font-black leading-none tabular-nums">
