@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { Chess } from 'chess.js'
-import { Box, Alert } from '@mui/material'
+import { Box, Alert, useTheme } from '@mui/material'
 import { useReducedMotion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import ChessgroundBoard from '@/components/chess/ChessgroundBoard'
@@ -14,7 +14,8 @@ import GameHeader from '@/components/play/GameHeader'
 import GameDock from '@/components/play/GameDock'
 import GameEndModal from '@/components/play/GameEndModal'
 import LeaveGameDialog from '@/components/play/LeaveGameDialog'
-import { boardFrameSizeSx } from '@/components/play/boardFrame'
+import { boardSlotSx, boardFrameSx, snapBoardPx } from '@/components/play/boardFrame'
+import { MAX_DEFAULT_BOARD_SIZE } from '@/lib/setting/helper'
 import { outcomeFromPosition, type GameOutcome } from '@/lib/gameOutcome'
 import { useMaia } from '@/hooks/useMaia'
 import { useStockfishPlay } from '@/hooks/useStockfishPlay'
@@ -140,6 +141,38 @@ export default function PlayPage() {
     setChromeHidden(inGame)
     return () => setChromeHidden(false)
   }, [inGame, setChromeHidden])
+
+  // Size the board from its slot, snapped to what chessground actually draws,
+  // so the white frame hugs the board with no empty strip. Desktop (md+) uses
+  // the max board in its auto grid column.
+  const theme = useTheme()
+  const boardSlotRef = useRef<HTMLDivElement>(null)
+  const boardFrameRef = useRef<HTMLDivElement>(null)
+  const [boardPx, setBoardPx] = useState<number | undefined>(undefined)
+  const boardShown = inGame && !!selectedBot
+  useLayoutEffect(() => {
+    const slot = boardSlotRef.current
+    const frame = boardFrameRef.current
+    if (!boardShown || !slot || !frame) return
+    const desktop =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia(theme.breakpoints.up('md').replace(/^@media\s*/, ''))
+        : null
+    const measure = () => {
+      const border = parseFloat(getComputedStyle(frame).borderLeftWidth) || 0
+      const available = desktop?.matches ? MAX_DEFAULT_BOARD_SIZE : slot.clientWidth - 2 * border
+      const px = snapBoardPx(available, window.devicePixelRatio)
+      if (px > 0) setBoardPx(px)
+    }
+    measure()
+    desktop?.addEventListener?.('change', measure)
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(slot)
+    return () => {
+      desktop?.removeEventListener?.('change', measure)
+      observer?.disconnect()
+    }
+  }, [boardShown, theme])
 
   // Auto-download model when not cached
   const downloadTriggered = useRef(false)
@@ -682,26 +715,31 @@ export default function PlayPage() {
               />
             </Box>
 
-            {/* Board card */}
-            <Box
-              sx={{
-                gridArea: 'board',
-                borderRadius: '20px',
-                overflow: 'hidden',
-                border: 'solid rgba(255,255,255,.95)',
-                ...boardFrameSizeSx,
-                boxShadow: `0 16px 40px ${gameTheme(selectedBot).deep}59`,
-                lineHeight: 0,
-              }}
-            >
-              <ChessgroundBoard
-                fen={fen}
-                onMove={handleMove}
-                orientation={orientation}
-                lastMove={lastMove}
-                hintMove={hintMove}
-                movable={playerCanMove && !thinking}
-              />
+            {/* Board card: the slot is measured, the frame shrink-wraps the board */}
+            <Box ref={boardSlotRef} sx={{ gridArea: 'board', ...boardSlotSx }}>
+              <Box
+                ref={boardFrameRef}
+                sx={{
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  border: 'solid rgba(255,255,255,.95)',
+                  ...boardFrameSx,
+                  // Unmeasured: fill the slot and let the board size itself, as before.
+                  ...(boardPx === undefined && { width: '100%' }),
+                  boxShadow: `0 16px 40px ${gameTheme(selectedBot).deep}59`,
+                  lineHeight: 0,
+                }}
+              >
+                <ChessgroundBoard
+                  fen={fen}
+                  onMove={handleMove}
+                  orientation={orientation}
+                  lastMove={lastMove}
+                  hintMove={hintMove}
+                  movable={playerCanMove && !thinking}
+                  boardSize={boardPx}
+                />
+              </Box>
             </Box>
 
             {/* Bottom action bar — pinned to the bottom on mobile */}
