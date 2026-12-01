@@ -13,11 +13,13 @@ import GameSetup from '@/components/play/GameSetup'
 import GameHeader from '@/components/play/GameHeader'
 import GameDock from '@/components/play/GameDock'
 import GameEndModal from '@/components/play/GameEndModal'
+import LeaveGameDialog from '@/components/play/LeaveGameDialog'
 import { boardFrameSizeSx } from '@/components/play/boardFrame'
 import { outcomeFromPosition, type GameOutcome } from '@/lib/gameOutcome'
 import { useMaia } from '@/hooks/useMaia'
 import { useStockfishPlay } from '@/hooks/useStockfishPlay'
-import { usePhaseHistory } from '@/hooks/usePhaseHistory'
+import { usePhaseHistory, type RestoreMeta } from '@/hooks/usePhaseHistory'
+import { useLeaveGameGuard } from '@/hooks/useLeaveGameGuard'
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { useChromeVisibility } from '@/components/ChromeVisibilityContext'
 import { playText } from '@/lib/botI18n'
@@ -97,6 +99,15 @@ export default function PlayPage() {
   const [hintMove, setHintMove] = useState<[Key, Key] | undefined>(undefined)
   const prefersReducedMotion = useReducedMotion()
 
+  // Half-moves the player has made (bot's opening move as white doesn't count).
+  const historyLen = chess.history().length
+  const playerMovesMade =
+    actualPlayerColor === 'w' ? Math.ceil(historyLen / 2) : Math.floor(historyLen / 2)
+
+  // Leaving an unfinished game (after the player's first move) asks first:
+  // back arrow, in-app links, browser Back (popstate) and refresh/close.
+  const leaveGuard = useLeaveGameGuard(gamePhase === 'playing' && !gameResult && playerMovesMade > 0)
+
   // Bot-move cancellation: the pending "thinking" setTimeout and a generation
   // counter that invalidates any in-flight makeBotMove. When the user leaves
   // the game (Back button → popstate), cancelBotWork() clears both so no stale
@@ -157,8 +168,16 @@ export default function PlayPage() {
   // so `playing`/`ended` land on `setup` for the selected bot instead of a hard
   // reset to `selecting`. Any pending bot move is cancelled whenever we land
   // anywhere other than `playing`.
-  const restoreFromUrl = (target: PlayPhaseState, replace: (p: PlayPhaseState) => void) => {
+  const restoreFromUrl = (target: PlayPhaseState, meta: RestoreMeta<PlayPhaseState>) => {
     const bot = target.bot ? getBotById(target.bot) ?? null : null
+
+    // Browser Back out of a live game: put the game entry back and ask. Leave
+    // then replays the Back, which the guard lets through.
+    if (!meta.initial && target.phase !== 'playing' && leaveGuard.shouldAsk() && selectedBot) {
+      meta.push({ phase: 'playing', bot: selectedBot.id })
+      leaveGuard.guard(() => window.history.back())
+      return
+    }
 
     if (target.phase !== 'playing') cancelBotWork()
 
@@ -168,7 +187,7 @@ export default function PlayPage() {
       setGameResult(null)
       setGameOutcome(null)
       // Correct the URL in place (no new entry) when downgrading playing/ended.
-      if (target.phase !== 'setup') replace({ phase: 'setup', bot: bot.id })
+      if (target.phase !== 'setup') meta.replace({ phase: 'setup', bot: bot.id })
       return
     }
 
@@ -185,7 +204,7 @@ export default function PlayPage() {
       bot: params.get('bot'),
     }),
     serialize: (p) => ({ phase: p.phase, bot: p.bot }),
-    onRestore: (phase, meta) => restoreFromUrl(phase, meta.replace),
+    onRestore: (phase, meta) => restoreFromUrl(phase, meta),
   })
 
   const handleBotSelect = (bot: Bot) => {
@@ -479,7 +498,7 @@ export default function PlayPage() {
     <Box
       component="button"
       type="button"
-      onClick={() => history.back()}
+      onClick={() => leaveGuard.guard(() => history.back())}
       aria-label={playText(t, 'back', 'Back')}
       data-testid="play-back-button"
       sx={{
@@ -519,9 +538,6 @@ export default function PlayPage() {
   // Hint/Take-back availability. `playerMovesMade` counts the player's own
   // half-moves so Take back is disabled until they've actually moved (matters
   // when the player is black and the bot opens).
-  const historyLen = chess.history().length
-  const playerMovesMade =
-    actualPlayerColor === 'w' ? Math.ceil(historyLen / 2) : Math.floor(historyLen / 2)
   const canHint = playerCanMove && !thinking && !gameResult
   const canTakeback = playerMovesMade > 0 && !gameResult
 
@@ -704,6 +720,13 @@ export default function PlayPage() {
               />
             </Box>
           </Box>
+
+          <LeaveGameDialog
+            bot={selectedBot}
+            open={leaveGuard.asking}
+            onLeave={leaveGuard.leave}
+            onStay={leaveGuard.stay}
+          />
 
           {gameOutcome && (
             <GameEndModal
