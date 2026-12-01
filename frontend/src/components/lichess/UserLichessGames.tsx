@@ -3,6 +3,7 @@ import { useLocalStorage } from "usehooks-ts";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   UserGame,
+  LichessLookupStatus,
   fetchUserRecentGames,
   getSpeedColor,
 } from "./LichessTypes";
@@ -40,6 +41,7 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
   );
   const [games, setGames] = useState<UserGame[]>([]);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<LichessLookupStatus>("found");
 
   useEffect(() => {
     if (!lichessUsername) {
@@ -47,15 +49,22 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
       return;
     }
 
+    // Ignore a slow answer for a name the user has since changed.
+    let cancelled = false;
     setLoading(true);
     const timeout = setTimeout(async () => {
-      const games = await fetchUserRecentGames(lichessUsername);
-      setGames(games);
+      const result = await fetchUserRecentGames(lichessUsername);
+      if (cancelled) return;
+      setGames(result.games);
+      setStatus(result.status);
       setLoading(false);
     }, requestCount === 0 ? 0 : 500);
 
     setRequestCount((prev) => prev + 1);
-    return () => clearTimeout(timeout);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+    };
   }, [lichessUsername]);
 
   const getSpeedIcon = (speed: string) => {
@@ -156,8 +165,16 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
         </Typography>
       ) : loading ? (
         <Box display="flex" justifyContent="center" mt={4}>
-          <CircularProgress sx={{ color: "primary.main" }} />
+          <CircularProgress aria-label={t("searching")} sx={{ color: "primary.main" }} />
         </Box>
+      ) : status === "notFound" ? (
+        <Typography role="alert" textAlign="center" color="error.main">
+          {t("playerNotFound")}
+        </Typography>
+      ) : status === "error" ? (
+        <Typography role="alert" textAlign="center" color="error.main">
+          {t("searchError")}
+        </Typography>
       ) : games.length === 0 ? (
         <Typography textAlign="center" color="text.secondary">
           {t("noGames")}

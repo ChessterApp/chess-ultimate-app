@@ -1068,7 +1068,10 @@
       "both": "Both",
       "recentGames": "Recent Games",
       "enterUsername": "Search a Lichess player",
-      "enterUsernameHint": "Enter a Lichess username to explore their opening repertoire"
+      "enterUsernameHint": "Enter a Lichess username to explore their opening repertoire",
+      "searching": "Searching…",
+      "notFound": "Player not found on Lichess",
+      "searchError": "Couldn't reach Lichess. Check your connection and try again."
     },
     "onlineSearchFilters": {
       "period1Month": "1 month",
@@ -3819,6 +3822,9 @@
     "chessComUsername": "Chess.com Username",
     "enterUsername": "Enter a username to load recent games",
     "noGames": "No games found for this user",
+    "searching": "Searching…",
+    "playerNotFound": "Player not found on Lichess",
+    "searchError": "Couldn't reach Lichess. Check your connection and try again.",
     "won": "Won",
     "lost": "Lost",
     "draw": "Draw",

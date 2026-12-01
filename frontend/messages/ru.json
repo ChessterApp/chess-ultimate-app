@@ -1068,7 +1068,10 @@
       "both": "Все",
       "recentGames": "Последние партии",
       "enterUsername": "Поиск игрока Lichess",
-      "enterUsernameHint": "Введите имя пользователя Lichess для изучения его дебютного репертуара"
+      "enterUsernameHint": "Введите имя пользователя Lichess для изучения его дебютного репертуара",
+      "searching": "Ищем…",
+      "notFound": "Игрок не найден на Lichess",
+      "searchError": "Не удалось связаться с Lichess. Проверьте соединение и попробуйте ещё раз."
     },
     "onlineSearchFilters": {
       "period1Month": "1 месяц",
@@ -3819,6 +3822,9 @@
     "chessComUsername": "Имя на Chess.com",
     "enterUsername": "Введи имя игрока, чтобы загрузить недавние партии",
     "noGames": "У этого игрока не нашлось партий",
+    "searching": "Ищем…",
+    "playerNotFound": "Игрок не найден на Lichess",
+    "searchError": "Не удалось связаться с Lichess. Проверьте соединение и попробуйте ещё раз.",
     "won": "Победа",
     "lost": "Поражение",
     "draw": "Ничья",

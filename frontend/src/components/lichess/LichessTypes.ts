@@ -36,22 +36,43 @@ export const getSpeedColor = (speed: string): string => {
 
 import { apiFetch, ApiError } from '@/lib/api';
 
+/** Outcome of a Lichess username lookup: the player exists, Lichess says there's no such user, or the lookup itself failed. */
+export type LichessLookupStatus = "found" | "notFound" | "error";
+
 export const fetchUserRecentGames = async (
     username: string
-): Promise<UserGame[]> => {
+): Promise<{ games: UserGame[]; status: LichessLookupStatus }> => {
     try {
         const rawData = await apiFetch<string>(
             `https://lichess.org/api/games/user/${username}?until=${Date.now()}&max=20&pgnInJson=true&sort=dateDesc`,
             { method: "GET", headers: { accept: "application/x-ndjson" } }
         );
 
-        return rawData
+        const games = rawData
             .split("\n")
             .filter(Boolean)
             .map((game) => JSON.parse(game)) as UserGame[];
+        return { games, status: "found" };
     } catch (error) {
-        if (error instanceof ApiError && error.status === 404) return [];
+        if (error instanceof ApiError && error.status === 404) return { games: [], status: "notFound" };
         console.error("Error fetching recent games:", error);
-        return [];
+        return { games: [], status: "error" };
+    }
+};
+
+/**
+ * Checks a Lichess username via the same-origin verify-player proxy, which
+ * tells a genuine 404 / closed account apart from a network or upstream failure.
+ */
+export const lookupLichessPlayer = async (username: string): Promise<LichessLookupStatus> => {
+    try {
+        const res = await fetch(
+            `/api/onboarding/verify-player?platform=lichess&username=${encodeURIComponent(username)}`
+        );
+        if (!res.ok) return "error";
+        const data = await res.json();
+        return data?.found ? "found" : "notFound";
+    } catch {
+        return "error";
     }
 };

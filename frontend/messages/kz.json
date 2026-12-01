@@ -1068,7 +1068,10 @@
       "both": "Барлығы",
       "recentGames": "Соңғы ойындар",
       "enterUsername": "Lichess ойыншысын іздеу",
-      "enterUsernameHint": "Олардың дебют репертуарын зерттеу үшін Lichess пайдаланушы атын енгізіңіз"
+      "enterUsernameHint": "Олардың дебют репертуарын зерттеу үшін Lichess пайдаланушы атын енгізіңіз",
+      "searching": "Іздеуде…",
+      "notFound": "Ойыншы Lichess-те табылмады",
+      "searchError": "Lichess-ке қосылу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз."
     },
     "onlineSearchFilters": {
       "period1Month": "1 ай",
@@ -3819,6 +3822,9 @@
     "chessComUsername": "Chess.com атауы",
     "enterUsername": "Соңғы ойындарды жүктеу үшін ойыншы атын енгіз",
     "noGames": "Бұл ойыншының ойындары табылмады",
+    "searching": "Іздеуде…",
+    "playerNotFound": "Ойыншы Lichess-те табылмады",
+    "searchError": "Lichess-ке қосылу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.",
     "won": "Жеңіс",
     "lost": "Жеңіліс",
     "draw": "Тең",

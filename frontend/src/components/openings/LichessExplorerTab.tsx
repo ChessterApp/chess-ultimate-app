@@ -25,9 +25,11 @@ import {
   useMediaQuery,
   useTheme,
   Collapse,
+  CircularProgress,
 } from '@mui/material';
 import { ChevronLeft, ChevronRight, Refresh, Search, FilterList } from '@mui/icons-material';
 import { useLichessExplorer, LichessExplorerResponse, LichessMove, LichessTopGame } from '@/hooks/useLichessExplorer';
+import { lookupLichessPlayer, type LichessLookupStatus } from '@/components/lichess/LichessTypes';
 import type { GameSearchResult } from '@/hooks/useMasterGames';
 import GameTable from './GameTable';
 import EmptyState from './EmptyState';
@@ -67,6 +69,9 @@ export default function LichessExplorerTab({
   // Player search state (only for database='lichess')
   const [username, setUsername] = useState('');
   const [searchUsername, setSearchUsername] = useState('');
+  // Username lookup before the (slow) explorer query: 'pending' while Lichess
+  // answers, then notFound/error if the search didn't resolve to a player.
+  const [lookup, setLookup] = useState<'pending' | Exclude<LichessLookupStatus, 'found'> | null>(null);
   const [playerColor, setPlayerColor] = useState<string>('white'); // white/black/'' for any
   const [playerResultFilter, setPlayerResultFilter] = useState<string>(''); // win/draw/loss/'' for any
   const [playerSpeeds, setPlayerSpeeds] = useState<string[]>(DEFAULT_SPEEDS);
@@ -122,10 +127,20 @@ export default function LichessExplorerTab({
     }
   }, [database]);
 
-  // Handle player search
-  const handleSearch = () => {
-    if (username.trim()) {
-      setSearchUsername(username.trim());
+  // Handle player search: confirm the player exists first so a typo shows
+  // "not found" instead of an empty explorer / generic upstream warning.
+  const searching = lookup === 'pending' || (playerLoading && !!searchUsername);
+  const handleSearch = async () => {
+    const name = username.trim();
+    if (!name || searching) return;
+    setLookup('pending');
+    const status = await lookupLichessPlayer(name);
+    if (status === 'found') {
+      setLookup(null);
+      setSearchUsername(name);
+    } else {
+      setLookup(status);
+      setSearchUsername('');
     }
   };
 
@@ -378,9 +393,14 @@ export default function LichessExplorerTab({
             <Button
               size="small"
               variant="contained"
-              startIcon={<Search sx={{ fontSize: 14 }} />}
+              startIcon={
+                searching
+                  ? <CircularProgress size={12} sx={{ color: 'inherit' }} />
+                  : <Search sx={{ fontSize: 14 }} />
+              }
               onClick={handleSearch}
-              disabled={playerLoading}
+              disabled={searching}
+              aria-busy={searching}
               sx={{
                 height: 32,
                 fontSize: 11,
@@ -393,9 +413,21 @@ export default function LichessExplorerTab({
                 px: 1.5,
               }}
             >
-              {t('lichessPlayer.search')}
+              {searching ? t('lichessPlayer.searching') : t('lichessPlayer.search')}
             </Button>
           </Box>
+
+          {(lookup === 'notFound' || lookup === 'error') && (
+            <Typography
+              role="alert"
+              variant="caption"
+              sx={{ color: '#ef4444', fontSize: 11, display: 'block', mt: 0.5 }}
+            >
+              {lookup === 'notFound'
+                ? t('lichessPlayer.notFound')
+                : t('lichessPlayer.searchError')}
+            </Typography>
+          )}
 
           {/* Color and Result filters - visible when username is entered */}
           {searchUsername && (
