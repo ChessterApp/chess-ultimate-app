@@ -32,6 +32,8 @@ export const DEFAULT_BOARD_FLIPPED = false;
 export const DEFAULT_BOARD_SIZE = 552;
 export const DEFAULT_BOARD_SHOW_COORDINATE = true;
 export const DEFAULT_BOARD_ANIMATION_DURATION = 50;
+// Largest size a container-measured ChessgroundBoard (no explicit boardSize) grows to.
+export const MAX_DEFAULT_BOARD_SIZE = 520;
 export const DEFAULT_BOARD_SHOW_FEN = false;
 export const DEFAULT_BOARD_HANGING_PIECE = false;
 export const DEFAULT_BOARD_SEMI_PROTECTED_PIECE = false;

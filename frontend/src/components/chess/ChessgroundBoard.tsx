@@ -10,7 +10,7 @@ import { Chess } from 'chess.js';
 import 'chessground/assets/chessground.base.css';
 import 'chessground/assets/chessground.brown.css';
 import '@/styles/chessground-theme.css';
-import { DEFAULT_BOARD_ANIMATION_DURATION } from '@/lib/setting/helper';
+import { DEFAULT_BOARD_ANIMATION_DURATION, MAX_DEFAULT_BOARD_SIZE } from '@/lib/setting/helper';
 import { useBoardTheme } from '@/lib/setting/useBoardTheme';
 import { isPromotionMove, type PromotionRole } from '@/lib/chess/promotion';
 import PromotionOverlay from './PromotionOverlay';
@@ -110,11 +110,6 @@ export default function ChessgroundBoard({
     to: Key;
     color: 'white' | 'black';
   } | null>(null);
-
-  // Maximum default size on roomy layouts (desktop). Container measurement
-  // caps to this so the board never grows unbounded when placed in a wide,
-  // definite-width container without an explicit boardSize.
-  const MAX_DEFAULT_BOARD_SIZE = 520;
 
   // When no explicit boardSize is passed, size the board to fit its actual
   // parent container rather than the raw window width. This keeps the full
@@ -243,6 +238,7 @@ export default function ChessgroundBoard({
     frameRef.current = null;
   }, []);
 
+  // Capped so the board never grows unbounded in a wide container.
   const responsiveBoardSize =
     containerWidth && containerWidth > 0
       ? Math.min(containerWidth, MAX_DEFAULT_BOARD_SIZE)

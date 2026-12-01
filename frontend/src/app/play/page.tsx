@@ -13,6 +13,7 @@ import GameSetup from '@/components/play/GameSetup'
 import GameHeader from '@/components/play/GameHeader'
 import GameDock from '@/components/play/GameDock'
 import GameEndModal from '@/components/play/GameEndModal'
+import { boardFrameSizeSx } from '@/components/play/boardFrame'
 import { outcomeFromPosition, type GameOutcome } from '@/lib/gameOutcome'
 import { useMaia } from '@/hooks/useMaia'
 import { useStockfishPlay } from '@/hooks/useStockfishPlay'
@@ -672,7 +673,7 @@ export default function PlayPage() {
                 borderRadius: '20px',
                 overflow: 'hidden',
                 border: 'solid rgba(255,255,255,.95)',
-                borderWidth: { xs: '3px', sm: '5px' },
+                ...boardFrameSizeSx,
                 boxShadow: `0 16px 40px ${gameTheme(selectedBot).deep}59`,
                 lineHeight: 0,
               }}
