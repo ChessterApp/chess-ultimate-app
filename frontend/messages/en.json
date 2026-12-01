@@ -1,6 +1,7 @@
 {
   "common": {
     "chesster": "{appName}",
+    "chessPlayer": "Chess player",
     "getStarted": "GET STARTED",
     "signIn": "SIGN IN",
     "signUp": "SIGN UP",

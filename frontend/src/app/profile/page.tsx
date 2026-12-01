@@ -14,6 +14,7 @@ import { achievementsQuery, gamificationProfileQuery, inventoryQuery } from '@/l
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
 import IdlePrefetch from '@/components/IdlePrefetch'
+import { getDisplayName } from '@/lib/displayName'
 import type { CEAchievement } from '@/lib/chess-empire-client'
 import type { GamificationProfile } from '@/lib/gamification/profile'
 import type { ItemRow } from '@/lib/gamification/items'
@@ -79,6 +80,8 @@ export default function ProfilePage() {
   }
 
   const linked = profile?.linked === true
+  // Same name as the home greeting.
+  const displayName = getDisplayName(user, t('common.chessPlayer'))
 
   return (
     <div className="min-h-screen bg-gray-50 animate-page-enter">
@@ -97,14 +100,14 @@ export default function ProfilePage() {
               <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
                 {user.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={user.imageUrl} alt={user.firstName || 'Profile'} className="w-full h-full object-cover" />
+                  <img src={user.imageUrl} alt={displayName} className="w-full h-full object-cover" />
                 ) : (
                   <span className="text-4xl">👤</span>
                 )}
               </div>
             )}
             <div className="flex-1">
-              <h1 className="text-2xl font-bold">{user.firstName || 'Chess Player'}</h1>
+              <h1 className="text-2xl font-bold">{displayName}</h1>
               <p className="text-purple-200">{user.emailAddresses[0]?.emailAddress}</p>
               {linked && profile && (
                 <div className="flex items-center gap-3 mt-2 flex-wrap">

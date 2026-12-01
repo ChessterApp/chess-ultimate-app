@@ -1,6 +1,7 @@
 {
   "common": {
     "chesster": "{appName}",
+    "chessPlayer": "Шахматист",
     "getStarted": "НАЧАТЬ",
     "signIn": "ВОЙТИ",
     "signUp": "РЕГИСТРАЦИЯ",

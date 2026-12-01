@@ -21,6 +21,7 @@ import { useLessonCompletions } from '@/hooks/useLessonCompletions'
 import { computeLockStates } from '@/lib/learn-gating'
 import type { GamificationProfile } from '@/lib/gamification/profile'
 import { deriveProfile, computeDailyStreak } from '@/lib/gamification/derived'
+import { getDisplayName } from '@/lib/displayName'
 
 interface Course {
   id: string
@@ -224,7 +225,7 @@ export default function ChessterDashboard({
   }
 
   const greeting = useMemo(() => {
-    const name = user?.firstName || t('common.chesster')
+    const name = getDisplayName(user, t('common.chessPlayer'))
 
     // Before mount, render a stable, time-agnostic greeting so SSR and the first
     // client render are identical; swap to the time-aware word once mounted.
@@ -234,7 +235,7 @@ export default function ChessterDashboard({
     if (hour < 12) return `${t('mascot.greeting.morning')}, ${name}!`
     if (hour < 18) return `${t('mascot.greeting.afternoon')}, ${name}!`
     return `${t('mascot.greeting.evening')}, ${name}!`
-  }, [user?.firstName, t, mounted])
+  }, [user, t, mounted])
 
   const mascotMessage = useMemo(() => {
     if (streakCount >= 7) return t('mascot.messages.onFire')

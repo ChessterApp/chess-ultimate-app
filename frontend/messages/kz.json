@@ -1,6 +1,7 @@
 {
   "common": {
     "chesster": "{appName}",
+    "chessPlayer": "Шахматшы",
     "getStarted": "БАСТАУ",
     "signIn": "КІРУ",
     "signUp": "ТІРКЕЛУ",
