@@ -161,3 +161,44 @@ describe('ArenaMatch', () => {
     expect(card.textContent).toContain('rematch');
   });
 });
+
+describe('Side prompt ("You play White/Black — find the best move")', () => {
+  const blackPuzzle = (id: string): TugPuzzle => ({
+    ...puzzle(id),
+    fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 4 4',
+  });
+  const blackMatch = (): GameState =>
+    gameReducer(initialState(), {
+      type: 'START_MATCH',
+      teamAName: 'You',
+      teamBName: 'Master Zebra',
+      queueA: [blackPuzzle('a1')],
+      queueB: [puzzle('b1')],
+    });
+  const prompts = () => screen.getAllByTestId('tug-side-prompt');
+
+  it('shows the player side above the board in the Arena (md+)', () => {
+    mockViewport(true);
+    render(<MatchScreen state={blackMatch()} dispatch={vi.fn()} bot={botLevel('master')} />);
+    expect(prompts()).toHaveLength(1);
+    expect(prompts()[0].getAttribute('data-side')).toBe('black');
+    expect(prompts()[0].textContent).toBe('youPlayBlack');
+    // Above the board, not under it.
+    const board = screen.getByTestId('tug-board');
+    expect(prompts()[0].compareDocumentPosition(board) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows the player side on the mobile bot layout', () => {
+    mockViewport(false);
+    render(<MatchScreen state={match()} dispatch={vi.fn()} bot={botLevel('master')} />);
+    expect(prompts()).toHaveLength(1);
+    expect(prompts()[0].getAttribute('data-side')).toBe('white');
+    expect(prompts()[0].textContent).toBe('youPlayWhite');
+  });
+
+  it('shows each team its own side in Team vs Team', () => {
+    mockViewport(true);
+    render(<MatchScreen state={blackMatch()} dispatch={vi.fn()} />);
+    expect(prompts().map((p) => p.getAttribute('data-side'))).toEqual(['black', 'white']);
+  });
+});

@@ -32,6 +32,7 @@ import {
   MatchClock,
   MatchResult,
   MuteButton,
+  SidePrompt,
   ZEBRA_SRC,
   flashAnim,
   shakeAnim,
@@ -303,6 +304,7 @@ export default function MatchScreen({
         // Desktop / smartboard: large human board, small bot column on the right.
         <div className="flex min-h-0 flex-1 flex-col gap-[1.2vh] md:flex-row md:items-stretch md:justify-center md:gap-[2vw]">
           <BoardPanel
+            fen={puzzleA?.fen}
             feedback={feedbackA}
             used={state.boardA.wrongAttempts}
             accent="blue"
@@ -325,6 +327,7 @@ export default function MatchScreen({
       ) : (
         <div className="flex min-h-0 flex-1 items-stretch justify-center gap-[2vw]">
           <BoardPanel
+            fen={puzzleA?.fen}
             feedback={feedbackA}
             used={state.boardA.wrongAttempts}
             accent="blue"
@@ -335,6 +338,7 @@ export default function MatchScreen({
             )}
           </BoardPanel>
           <BoardPanel
+            fen={puzzleB?.fen}
             feedback={feedbackB}
             used={state.boardB.wrongAttempts}
             accent="orange"
@@ -393,12 +397,14 @@ function TeamHeader({
 
 function BoardPanel({
   children,
+  fen,
   feedback,
   used,
   accent,
   skip,
 }: {
   children: React.ReactNode;
+  fen?: string;
   feedback: Feedback;
   used: number;
   accent: 'blue' | 'orange';
@@ -407,6 +413,7 @@ function BoardPanel({
   const t = useTranslations('tugOfWar');
   return (
     <div className="relative flex h-full min-h-0 flex-1 flex-col items-center justify-center gap-[0.8vh]">
+      {fen && <SidePrompt fen={fen} accent={accent} />}
       <div className="flex min-h-0 w-full flex-1 items-center justify-center">
         <motion.div
           className="aspect-square h-full min-w-0 max-h-full max-w-full rounded-xl"

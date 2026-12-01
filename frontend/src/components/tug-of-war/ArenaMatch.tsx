@@ -24,6 +24,7 @@ import {
   MatchClock,
   MatchResult,
   MuteButton,
+  SidePrompt,
   ZEBRA_SRC,
   flashAnim,
   shakeAnim,
@@ -34,7 +35,6 @@ import type { TeamSide, TugPuzzle } from '@/lib/tug-of-war/types';
 import type { BotLevel } from '@/lib/tug-of-war/bot';
 import type { BotView } from '@/lib/tug-of-war/useTugBot';
 import type { AdaptiveView } from '@/lib/tug-of-war/useAdaptiveBot';
-import { orientationFromFen } from '@/lib/tug-of-war/orientation';
 
 /** Human board edge: fits under the band at 16:9 and beside the zebra at 4:3. */
 const BOARD = 'min(64vh, 44vw)';
@@ -140,7 +140,6 @@ export default function ArenaMatch({
     if (missedTimer.current) clearTimeout(missedTimer.current);
   }, []);
 
-  const toMove = puzzleA && orientationFromFen(puzzleA.fen) === 'black' ? t('bot.blackToMove') : t('bot.whiteToMove');
   const initial = (state.teamAName.trim()[0] ?? 'A').toUpperCase();
 
   return (
@@ -219,6 +218,7 @@ export default function ArenaMatch({
         }`}
       >
         <div className="relative flex flex-col items-center gap-[1vh]" style={{ width: BOARD }}>
+          {puzzleA && <SidePrompt fen={puzzleA.fen} accent="blue" />}
           <motion.div
             ref={humanRef}
             className="w-full rounded-xl shadow-[0_0_40px_6px_rgba(59,130,246,0.35)]"
@@ -227,10 +227,7 @@ export default function ArenaMatch({
           >
             {puzzleA && <TugBoard puzzle={puzzleA} accent="blue" disabled={over} {...handlersA} />}
           </motion.div>
-          <div className="flex items-center gap-2 text-[1.9vh] font-semibold text-white/60">
-            <span className="text-blue-300">{toMove}</span>
-            <AttemptDots used={state.boardA.wrongAttempts} />
-          </div>
+          <AttemptDots used={state.boardA.wrongAttempts} />
           <Toast show={skipToast.A} className="-top-1 bg-blue-500">
             {t('skipped')}
           </Toast>

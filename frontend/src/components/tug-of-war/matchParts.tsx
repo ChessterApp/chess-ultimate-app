@@ -12,6 +12,7 @@ import { MAX_WRONG_ATTEMPTS, ROPE_LIMIT } from '@/lib/tug-of-war/gameReducer';
 import type { GameState } from '@/lib/tug-of-war/gameReducer';
 import { BOT_LEVELS } from '@/lib/tug-of-war/bot';
 import { rankNumber, type AdaptiveState, type SavedAdaptive } from '@/lib/tug-of-war/adaptive';
+import { orientationFromFen } from '@/lib/tug-of-war/orientation';
 
 export const ZEBRA_SRC = '/static/images/chesster-logo-v3.png';
 
@@ -30,6 +31,29 @@ export function AttemptDots({ used }: { used: number }) {
           className={`h-[1.4vh] w-[1.4vh] max-h-2.5 max-w-2.5 rounded-full ${i < used ? 'bg-red-500' : 'bg-white/25'}`}
         />
       ))}
+    </div>
+  );
+}
+
+/** "You play Black — find the best move": the solving side, shown above the board. */
+export function SidePrompt({ fen, accent }: { fen: string; accent: 'blue' | 'orange' }) {
+  const t = useTranslations('tugOfWar');
+  const side = orientationFromFen(fen);
+  return (
+    <div
+      data-testid="tug-side-prompt"
+      data-side={side}
+      className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-bold text-white sm:text-base md:text-[2.2vh] ${
+        accent === 'blue' ? 'border-blue-400/50 bg-blue-500/20' : 'border-orange-400/50 bg-orange-500/20'
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 ${
+          side === 'black' ? 'border-white/70 bg-slate-950' : 'border-slate-400 bg-white'
+        }`}
+      />
+      {t(side === 'black' ? 'youPlayBlack' : 'youPlayWhite')}
     </div>
   );
 }

@@ -3180,6 +3180,8 @@
     "defaultTeamB": "Rooks",
     "yourMove": "Your move",
     "skipped": "Skipped — next puzzle!",
+    "youPlayWhite": "You play White — find the best move",
+    "youPlayBlack": "You play Black — find the best move",
     "wins": "TEAM {team} WINS!",
     "rematch": "Rematch",
     "muteOn": "Mute sound",
@@ -3235,9 +3237,7 @@
       },
       "fixed": "Fixed level",
       "zebraThinking": "Zebra is thinking…",
-      "zebraMissed": "Zebra missed!",
-      "whiteToMove": "White to move",
-      "blackToMove": "Black to move"
+      "zebraMissed": "Zebra missed!"
     },
     "adaptive": {
       "title": "Adaptive — Find my level",
