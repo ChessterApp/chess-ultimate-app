@@ -480,6 +480,7 @@
     "tabs": {
       "puzzleInfo": "Информация",
       "stockfishAnalysis": "Анализ Stockfish",
+      "engineLocked": "Сначала реши задачу",
       "aiChat": "ИИ Чат"
     },
     "themes": {

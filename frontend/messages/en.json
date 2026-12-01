@@ -480,6 +480,7 @@
     "tabs": {
       "puzzleInfo": "Puzzle Info",
       "stockfishAnalysis": "Stockfish Analysis",
+      "engineLocked": "Solve the puzzle first",
       "aiChat": "AI Chat"
     },
     "themes": {

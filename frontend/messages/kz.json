@@ -480,6 +480,7 @@
     "tabs": {
       "puzzleInfo": "Жұмбақ ақпараты",
       "stockfishAnalysis": "Stockfish талдауы",
+      "engineLocked": "Алдымен жұмбақты шеш",
       "aiChat": "ЖИ Чат"
     },
     "themes": {

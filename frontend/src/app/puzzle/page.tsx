@@ -38,6 +38,7 @@ import StockfishAnalysisTab from "@/components/tabs/StockfishTab";
 import ChatTab from "@/components/tabs/ChatTab";
 import useChesster from "@/hooks/useChesster";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
+import { usePuzzleEngineLock } from "@/hooks/usePuzzleEngineLock";
 import { apiFetch, ApiError } from '@/lib/api';
 import { useToast } from '@/components/ToastProvider';
 import RateLimitNotice from '@/components/RateLimitNotice';
@@ -367,10 +368,17 @@ export default function PuzzlePage() {
     []
   );
 
+  // Engine analysis stays locked until the puzzle is solved or revealed.
+  const { locked: engineLocked, unlock: unlockEngine } = usePuzzleEngineLock(puzzleData, puzzleComplete);
+  useEffect(() => {
+    if (engineLocked && analysisTab === 1) setAnalysisTab(0);
+  }, [engineLocked, analysisTab, setAnalysisTab]);
+
   // Show solution
   const showSolution = useCallback(() => {
     if (!puzzleData) return;
 
+    unlockEngine();
     setShowingSolution(true);
     setSolutionViewIndex(0);
 
@@ -382,7 +390,7 @@ export default function PuzzlePage() {
 
     // Clear any existing move highlights
     setMoveSquares({});
-  }, [puzzleData]);
+  }, [puzzleData, unlockEngine]);
 
   // Navigate through solution
   const navigateSolution = useCallback(
@@ -762,7 +770,22 @@ export default function PuzzlePage() {
                 }}
               >
                 <Tab label={t('tabs.puzzleInfo')} />
-                <Tab label={t('tabs.stockfishAnalysis')} />
+                <Tab
+                  data-testid="puzzle-engine-tab"
+                  disabled={engineLocked}
+                  label={
+                    engineLocked ? (
+                      <Box component="span" sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                        <span>🔒 {t('tabs.stockfishAnalysis')}</span>
+                        <Box component="span" sx={{ fontSize: "0.7rem", textTransform: "none" }}>
+                          {t('tabs.engineLocked')}
+                        </Box>
+                      </Box>
+                    ) : (
+                      t('tabs.stockfishAnalysis')
+                    )
+                  }
+                />
                 <Tab label={t('tabs.aiChat')} />
               </Tabs>
             </Box>
@@ -1085,7 +1108,7 @@ export default function PuzzlePage() {
               </Stack>
             </TabPanel>
 
-            <TabPanel value={analysisTab} index={1}>
+            {!engineLocked && <TabPanel value={analysisTab} index={1}>
               <Typography variant="h6" gutterBottom>
                 {t('stockfish.title')}
               </Typography>
@@ -1103,7 +1126,7 @@ export default function PuzzlePage() {
                 setEngineDepth={setEngineDepth}
                 setEngineLines={setEngineLines}
               />
-            </TabPanel>
+            </TabPanel>}
 
             <TabPanel value={analysisTab} index={2}>
               <ChatTab
