@@ -459,6 +459,13 @@ _cache_lock = threading.Lock()
 def clear_analysis_cache() -> None:
     with _cache_lock:
         _cache.clear()
+    # What was concluded from the cached searches goes with them: the review's checks of its moments (02.12).
+    try:
+        from src.tools import critical_moments
+
+        critical_moments.clear_verdicts()
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _result_depth(result: dict) -> int:

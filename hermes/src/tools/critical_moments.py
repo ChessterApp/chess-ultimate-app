@@ -250,6 +250,12 @@ def find_critical_moments(
                     deadline=deadline, budget_ms=verify_budget_ms)
 
 
+def clear_verdicts() -> None:
+    """Forget the checks' verdicts (src/tools/stockfish.clear_analysis_cache clears them with the analyses)."""
+    with _verdicts_lock:
+        _verdicts.clear()
+
+
 def _verify_claim(board: chess.Board, played: str, instead: str, max_ms: int) -> float | None:
     """How much better *instead* is than *played* (UCI) for the side to move, in capped pawns, by a search of just the
     two moves to VERIFY_DEPTH within *max_ms*; None when the search says nothing about both."""
