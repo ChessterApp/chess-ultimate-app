@@ -30,7 +30,7 @@ export default function PlansSheet({ title, subtitle, closeLabel, footnote, onCl
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center">
       <div
         data-testid="plans-sheet-backdrop"
         className="absolute inset-0 bg-gray-900/55"

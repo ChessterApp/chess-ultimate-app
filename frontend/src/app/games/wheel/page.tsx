@@ -36,16 +36,11 @@ export default function WheelPage() {
       else router.push('/games');
     };
     return (
-      <div className="relative min-h-[100dvh] overflow-hidden bg-gradient-to-b from-amber-100 to-amber-200">
-        {/* Decorative wheel the sheet slides over — the real game is Pro-only. */}
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-[12vh] h-64 w-64 -translate-x-1/2 rounded-full border-8 border-white shadow-xl"
-          style={{
-            background:
-              'conic-gradient(#f87171 0 45deg,#fbbf24 0 90deg,#34d399 0 135deg,#60a5fa 0 180deg,#a78bfa 0 225deg,#f472b6 0 270deg,#fb923c 0 315deg,#2dd4bf 0 360deg)',
-          }}
-        />
+      <>
+        {/* The real wheel page stays behind the sheet, inert — the game is Pro-only. */}
+        <div inert aria-hidden="true" data-testid="wheel-behind-sheet">
+          <WheelGame />
+        </div>
         <PlansSheet
           title={t('plansTitle')}
           subtitle={t('plansSubtitle')}
@@ -53,7 +48,7 @@ export default function WheelPage() {
           footnote={t('plansFootnote')}
           onClose={close}
         />
-      </div>
+      </>
     );
   }
 

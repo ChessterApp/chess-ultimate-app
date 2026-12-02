@@ -54,6 +54,13 @@ describe('Wheel page for free users', () => {
     expect(h.push).not.toHaveBeenCalled();
   });
 
+  it('keeps the real wheel page behind the sheet, not interactive', () => {
+    renderPage();
+    const behind = screen.getByTestId('wheel-behind-sheet');
+    expect(behind.textContent).toContain('wheel-game');
+    expect(behind.hasAttribute('inert')).toBe(true);
+  });
+
   it('✕ closes the sheet by leaving the wheel', () => {
     renderPage();
     fireEvent.click(screen.getByLabelText('Закрыть'));
