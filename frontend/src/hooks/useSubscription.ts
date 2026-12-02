@@ -119,11 +119,16 @@ function useSubscriptionLegacy(
 
 export function useSubscriptionFetch(): SubscriptionState {
   const { isLoaded, isSignedIn, userId } = useAuth();
+  const server = useSubscriptionLegacy(isLoaded, isSignedIn, userId);
   // Feature flag is a module-level constant, so hook order is stable across renders.
   if (LOCAL_FIRST_SUBSCRIPTION) {
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    return useSubscriptionPowerSync(isLoaded, userId ?? undefined);
+    const local = useSubscriptionPowerSync(isLoaded, userId ?? undefined);
+    // The local copy can only say "active". Before PowerSync has connected and
+    // done its first sync (fresh browser, init failure) it has no row, which
+    // looked like "free" and put premium users behind the paywall (2026-12-02).
+    // So anything short of an active local row defers to the server's answer.
+    return local.active ? local : server;
   }
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  return useSubscriptionLegacy(isLoaded, isSignedIn, userId);
+  return server;
 }

@@ -172,6 +172,25 @@ describe('useSubscription', () => {
   describe('PowerSync mode (feature flag on)', () => {
     beforeEach(() => {
       mockLocalFirstSubscription = true;
+      mockFetchResponse.mockReturnValue({ active: false, plan: null, status: 'none' });
+    });
+
+    // Regression (2026-12-02): before PowerSync connects, useQuery returns
+    // `isLoading:false` + "PowerSync not configured" and no rows, which came
+    // out as "loaded, inactive" — premium users got the paywall sheet.
+    it('defers to the server while PowerSync has no row yet (premium user)', async () => {
+      mockQueryResult.mockReturnValue({
+        data: [],
+        isLoading: false,
+        error: new Error('PowerSync not configured.'),
+      });
+      mockFetchResponse.mockReturnValue({ active: true, plan: 'manual', status: 'active' });
+
+      const { result } = renderHook(() => useSubscriptionFetch());
+      expect(result.current).toMatchObject({ loading: true, active: false });
+      await waitFor(() => expect(result.current.loading).toBe(false));
+      expect(result.current.active).toBe(true);
+      expect(result.current.plan).toBe('manual');
     });
 
     it('should return loading when PowerSync not ready', () => {
@@ -226,7 +245,7 @@ describe('useSubscription', () => {
       expect(result.current.plan).toBe('manual');
     });
 
-    it('treats a row whose billing period has elapsed as inactive', () => {
+    it('treats a row whose billing period has elapsed as inactive', async () => {
       mockQueryResult.mockReturnValue({
         data: [{
           id: 'sub-1',
@@ -240,7 +259,7 @@ describe('useSubscription', () => {
       });
 
       const { result } = renderHook(() => useSubscriptionFetch());
-      expect(result.current.loading).toBe(false);
+      await waitFor(() => expect(result.current.loading).toBe(false));
       expect(result.current.active).toBe(false);
       expect(result.current.plan).toBeNull();
     });
@@ -256,7 +275,7 @@ describe('useSubscription', () => {
       expect(result.current.active).toBe(false);
     });
 
-    it('should return inactive when no subscription row exists', () => {
+    it('should return inactive when no row exists and the server agrees', async () => {
       mockQueryResult.mockReturnValue({
         data: [],
         isLoading: false,
@@ -264,7 +283,7 @@ describe('useSubscription', () => {
       });
 
       const { result } = renderHook(() => useSubscriptionFetch());
-      expect(result.current.loading).toBe(false);
+      await waitFor(() => expect(result.current.loading).toBe(false));
       expect(result.current.active).toBe(false);
     });
 
