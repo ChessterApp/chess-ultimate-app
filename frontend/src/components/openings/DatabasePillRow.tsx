@@ -75,6 +75,9 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
   const [editingValue, setEditingValue] = useState('');
   const [creating, setCreating] = useState(false);
   const [newValue, setNewValue] = useState('');
+  // Bumped on every "+ New" so the input is a fresh DOM node: Android keyboards
+  // otherwise re-commit the last name typed into the reused field (QA 02.12 #4).
+  const [createSeq, setCreateSeq] = useState(0);
   const newInputRef = useRef<HTMLInputElement>(null);
 
   // ─── Delete confirmation + recently-deleted/restore panel ───
@@ -123,6 +126,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
     setEditingId(null);
     setCreating(true);
     setNewValue('');
+    setCreateSeq(n => n + 1);
   }, []);
 
   useEffect(() => {
@@ -134,6 +138,9 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
     if (!name) return; // keep input open; empty is a no-op
     const created = await createDatabase(name);
     if (created) {
+      // End the keyboard's composition before the field closes, so it can't
+      // carry the old name into the next one.
+      newInputRef.current?.blur();
       setCreating(false);
       setNewValue('');
       onSelect(created.id);
@@ -412,8 +419,10 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
           <Box sx={{ ...pillSx(false), cursor: 'text' }}>
             <Add sx={{ fontSize: 14 }} />
             <InputBase
+              key={createSeq}
               inputRef={newInputRef}
               placeholder={t('namePlaceholder')}
+              autoComplete="off"
               value={newValue}
               onChange={(e) => setNewValue(e.target.value)}
               onKeyDown={(e) => {
@@ -421,7 +430,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 else if (e.key === 'Escape') { e.preventDefault(); cancelCreate(); }
               }}
               onBlur={cancelCreate}
-              inputProps={{ 'aria-label': t('newDatabaseName'), maxLength: 80, size: Math.max(6, newValue.length) }}
+              inputProps={{ 'aria-label': t('newDatabaseName'), maxLength: 80, size: Math.max(6, newValue.length), autoCorrect: 'off', autoCapitalize: 'off', spellCheck: false }}
               sx={{ fontSize: 12, fontWeight: 600, color: 'inherit', p: 0, '& input': { p: 0 } }}
             />
           </Box>

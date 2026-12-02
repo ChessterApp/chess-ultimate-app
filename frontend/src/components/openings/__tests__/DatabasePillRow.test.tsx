@@ -103,6 +103,25 @@ describe('DatabasePillRow', () => {
     expect(screen.getByText('New')).toBeTruthy();
   });
 
+  it('opens "+ New" on a fresh, empty, autofill-off input after creating a db (QA 02.12 #4)', async () => {
+    h.fns.createDatabase.mockResolvedValue({ id: 'db-q3', name: 'Q3', is_default: false, game_count: 0 });
+    render(<DatabasePillRow masterGameCount={100} selectedDatabaseId={null} onSelect={vi.fn()} />);
+
+    fireEvent.click(screen.getByLabelText('New database'));
+    const first = screen.getByLabelText('New database name') as HTMLInputElement;
+    fireEvent.change(first, { target: { value: 'Q3' } });
+    fireEvent.keyDown(first, { key: 'Enter' });
+    await waitFor(() => expect(h.fns.createDatabase).toHaveBeenCalledWith('Q3'));
+    await waitFor(() => expect(screen.queryByLabelText('New database name')).toBeNull());
+
+    fireEvent.click(screen.getByLabelText('New database'));
+    const second = screen.getByLabelText('New database name') as HTMLInputElement;
+    expect(second.value).toBe('');
+    expect(second).not.toBe(first);
+    expect(second.getAttribute('autocomplete')).toBe('off');
+    expect(second.getAttribute('autocorrect')).toBe('off');
+  });
+
   it('hides the delete affordance for the default db but shows it for user dbs', () => {
     render(<DatabasePillRow masterGameCount={100} selectedDatabaseId={null} onSelect={vi.fn()} />);
     expect(screen.queryByLabelText('Delete My Games')).toBeNull();
