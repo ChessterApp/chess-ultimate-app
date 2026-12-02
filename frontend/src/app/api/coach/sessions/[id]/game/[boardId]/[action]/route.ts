@@ -4,6 +4,7 @@ import { requireApiAccess } from '@/lib/require-api-access';
 import { proxyToHermes } from '@/lib/coach/hermes-proxy';
 import { requestLocale } from '@/i18n/detect';
 import { hermesErrorFrame, unreachableFrame, type CoachErrorFrame } from '@/lib/coach/coach-errors';
+import { hermesFetch, WAIT_STREAM_MS } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 const ACTIONS = new Set(['move', 'resign', 'takeback', 'continue', 'comment']);  // continue: the game goes on from an earlier ply (26.10)
@@ -51,12 +52,11 @@ export async function POST(
     });
   let hermesResponse: Response;
   try {
-    hermesResponse = await fetch(`${HERMES_URL}${path}`, {
+    hermesResponse = await hermesFetch(`${HERMES_URL}${path}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': userId },
       body: JSON.stringify({ locale, ...(body as Record<string, unknown>) }),
-      signal: AbortSignal.timeout(30000),
-    });
+    }, { timeoutMs: 30000, waitMs: WAIT_STREAM_MS });
   } catch (err: unknown) {
     return errorStream(unreachableFrame(err));
   }

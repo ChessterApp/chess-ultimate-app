@@ -1,6 +1,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { requireCoachAccess } from '@/lib/coach-access';
 import { resolveUserTier } from '@/lib/subscription-tier';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 export const runtime = 'nodejs';
 export const preferredRegion = 'iad1';
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
   let upstream: Response;
   try {
     const tier = await resolveUserTier(userId);
-    upstream = await fetch(`${HERMES_URL}/api/coach/voice/stt`, {
+    upstream = await hermesFetch(`${HERMES_URL}/api/coach/voice/stt`, {
       method: 'POST',
       headers: {
         'Content-Type': request.headers.get('content-type') || 'audio/wav',
@@ -42,8 +43,7 @@ export async function POST(request: Request) {
         ...(locale ? { 'X-Voice-Locale': locale } : {}),
       },
       body: audio,
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
+    }, { timeoutMs: TIMEOUT_MS });
   } catch (err) {
     console.warn('[voice/stt] hermes unreachable', err instanceof Error ? err.message : err);
     return Response.json({ error: 'STT unreachable' }, { status: 502 });

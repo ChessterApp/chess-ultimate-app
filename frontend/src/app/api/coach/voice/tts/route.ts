@@ -1,6 +1,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { requireCoachAccess } from '@/lib/coach-access';
 import { resolveUserTier } from '@/lib/subscription-tier';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 export const runtime = 'nodejs';
 export const preferredRegion = 'iad1';
@@ -66,12 +67,11 @@ async function throughHermes(userId: string, text: string, locale: string | unde
   let upstream: Response;
   try {
     const tier = await resolveUserTier(userId);
-    upstream = await fetch(`${HERMES_URL}/api/coach/voice/tts`, {
+    upstream = await hermesFetch(`${HERMES_URL}/api/coach/voice/tts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': userId, 'x-subscription-tier': tier },
       body: JSON.stringify({ text, locale }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
+    }, { timeoutMs: TIMEOUT_MS });
   } catch (err) {
     console.warn('[voice/tts] hermes unreachable', err instanceof Error ? err.message : err);
     return null;

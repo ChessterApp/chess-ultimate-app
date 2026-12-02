@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { requireApiAccess } from '@/lib/require-api-access';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -26,12 +27,12 @@ export async function GET(
   const query = limit ? `?limit=${encodeURIComponent(limit)}` : '';
 
   try {
-    const response = await fetch(
+    const response = await hermesFetch(
       `${HERMES_URL}/api/coach/sessions/${encodeURIComponent(id)}/messages${query}`,
       {
         headers: { 'X-User-Id': userId },
-        signal: AbortSignal.timeout(10000),
       },
+      { timeoutMs: 10000 },
     );
 
     if (!response.ok) {
@@ -88,7 +89,7 @@ export async function POST(
   }
 
   try {
-    const response = await fetch(
+    const response = await hermesFetch(
       `${HERMES_URL}/api/coach/sessions/${encodeURIComponent(id)}/messages`,
       {
         method: 'POST',
@@ -104,8 +105,8 @@ export async function POST(
           client_ts: typeof body.client_ts === 'string' ? body.client_ts : undefined,
           turn_id: typeof body.turn_id === 'string' ? body.turn_id : undefined,
         }),
-        signal: AbortSignal.timeout(10000),
       },
+      { timeoutMs: 10000 },
     );
 
     if (!response.ok) {

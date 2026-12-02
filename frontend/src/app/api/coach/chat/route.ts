@@ -9,6 +9,7 @@ import { coachLearnFloor, learnFloorHeader } from '@/lib/coach/learn-floor';
 import { requestLocale } from '@/i18n/detect';
 import { hermesErrorFrame, unreachableFrame } from '@/lib/coach/coach-errors';
 import { readScreenEcho } from '@/lib/coach/screen-echo';
+import { hermesFetch, WAIT_CHAT_MS } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -84,7 +85,7 @@ export async function POST(request: NextRequest) {
       };
 
       try {
-        const hermesResponse = await fetch(`${HERMES_URL}/api/coach/chat`, {
+        const hermesResponse = await hermesFetch(`${HERMES_URL}/api/coach/chat`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -122,8 +123,7 @@ export async function POST(request: NextRequest) {
             // What the page shows (29.11, lib/coach/screen-echo): the known fields only.
             screen: readScreenEcho(body.screen),
           }),
-          signal: AbortSignal.timeout(HERMES_TIMEOUT_MS),
-        });
+        }, { timeoutMs: HERMES_TIMEOUT_MS, waitMs: WAIT_CHAT_MS });
 
         if (!hermesResponse.ok) {
           // Hermes's reason with a code the chat shows in the student's language — a 429 used to reach the

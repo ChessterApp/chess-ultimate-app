@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { requireApiAccess } from '@/lib/require-api-access';
 import { resolveUserTier } from '@/lib/subscription-tier';
 import { contextNoteOf } from '@/lib/coach/click-analysis';
+import { hermesFetch, WAIT_STREAM_MS } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -64,7 +65,7 @@ export async function POST(request: NextRequest) {
   // stream it became «Hermes error: 429» in the chat (28.10).
   let hermesResponse: Response;
   try {
-    hermesResponse = await fetch(`${HERMES_URL}/api/coach/analysis/stream`, {
+    hermesResponse = await hermesFetch(`${HERMES_URL}/api/coach/analysis/stream`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -78,8 +79,7 @@ export async function POST(request: NextRequest) {
         context_type: body.context_type,
         context_note: contextNoteOf(body.context_note),
       }),
-      signal: AbortSignal.timeout(60000),
-    });
+    }, { timeoutMs: 60000, waitMs: WAIT_STREAM_MS });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error';
     return new Response(JSON.stringify({ error: message }), {

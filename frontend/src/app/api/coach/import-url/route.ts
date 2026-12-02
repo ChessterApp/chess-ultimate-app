@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { requireApiAccess } from '@/lib/require-api-access';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -30,7 +31,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const response = await fetch(`${HERMES_URL}/api/coach/import-url`, {
+    const response = await hermesFetch(`${HERMES_URL}/api/coach/import-url`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': userId },
       // `username`: a Chess.com player of the game — Hermes then finds it among that player's games (30.11).
@@ -38,8 +39,7 @@ export async function POST(request: NextRequest) {
         url: body.url,
         username: typeof body.username === 'string' && /^@?[A-Za-z0-9_-]{3,25}$/.test(body.username.trim()) ? body.username.trim() : undefined,
       }),
-      signal: AbortSignal.timeout(30000),
-    });
+    }, { timeoutMs: 30000 });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       return NextResponse.json(

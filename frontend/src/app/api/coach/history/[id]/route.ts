@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { requireApiAccess } from '@/lib/require-api-access';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -25,12 +26,12 @@ export async function GET(
   const { id } = await params;
 
   try {
-    const response = await fetch(
+    const response = await hermesFetch(
       `${HERMES_URL}/api/coach/history/${encodeURIComponent(id)}`,
       {
         headers: { 'X-User-Id': userId },
-        signal: AbortSignal.timeout(10000),
       },
+      { timeoutMs: 10000 },
     );
 
     const data = await response.json();

@@ -6,6 +6,7 @@ import { resolveUserTier } from '@/lib/subscription-tier';
 import { coachLearnFloor, learnFloorHeader } from '@/lib/coach/learn-floor';
 import { requestLocale } from '@/i18n/detect';
 import { readScreenEcho } from '@/lib/coach/screen-echo';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
   const [tier, learnFloor] = await Promise.all([resolveUserTier(userId), coachLearnFloor(userId)]);
 
   try {
-    const response = await fetch(
+    const response = await hermesFetch(
       `${HERMES_URL}/api/coach/tool/${encodeURIComponent(body.name)}`,
       {
         method: 'POST',
@@ -67,8 +68,8 @@ export async function POST(request: NextRequest) {
           // What the page shows (lib/coach/screen-echo, 29.11): the known fields only.
           screen: readScreenEcho(body.screen),
         }),
-        signal: AbortSignal.timeout(TOOL_TIMEOUT_MS),
       },
+      { timeoutMs: TOOL_TIMEOUT_MS },
     );
 
     if (!response.ok) {

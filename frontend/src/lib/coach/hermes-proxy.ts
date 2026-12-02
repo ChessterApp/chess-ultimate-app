@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { requireApiAccess } from '@/lib/require-api-access';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -33,15 +34,14 @@ export async function proxyToHermes(
   }
 
   try {
-    const response = await fetch(`${HERMES_URL}${path}`, {
+    const response = await hermesFetch(`${HERMES_URL}${path}`, {
       method,
       headers: {
         'Content-Type': 'application/json',
         'X-User-Id': userId,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(10000),
-    });
+    }, { timeoutMs: 10000 });
 
     if (!response.ok) {
       let detail: unknown;

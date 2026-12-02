@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { requireApiAccess } from '@/lib/require-api-access';
 import { resolveUserTier } from '@/lib/subscription-tier';
 import { contextNoteOf } from '@/lib/coach/click-analysis';
+import { hermesFetch } from '@/lib/coach/hermes-fetch';
 
 const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
   const tier = await resolveUserTier(userId);
 
   try {
-    const response = await fetch(`${HERMES_URL}/api/coach/analysis`, {
+    const response = await hermesFetch(`${HERMES_URL}/api/coach/analysis`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -62,8 +63,7 @@ export async function POST(request: NextRequest) {
         // query, which Hermes caps at 2000 characters (28.10).
         context_note: contextNoteOf(body.context_note),
       }),
-      signal: AbortSignal.timeout(60000),
-    });
+    }, { timeoutMs: 60000 });
 
     const data = await response.json();
     return NextResponse.json(data, { status: response.status });
