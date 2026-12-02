@@ -857,6 +857,43 @@ def language_request(message: str) -> Optional[str]:
     return found[1] if found else None
 
 
+# A request that sets the language of the conversation, by its own words: the imperfective «говори / отвечай / пиши»
+# (do it from now on — against the perfective «объясни / расскажи / скажи», do it once), a switch («перейди»,
+# «давай», «теперь», "switch", "from now on", «көш»), «только / always».
+_STANDING = re.compile(
+    _B + r"(?:говори(?:те)?|отвечай(?:те)?|пиши(?:те)?|разговаривай(?:те)?|общайся|общайтесь|объясняй(?:те)?|"
+    r"комментируй(?:те)?|рассказывай(?:те)?|продолжай(?:те)?|продолжим|продолжаем|"
+    r"перейди(?:те)?|переходи(?:те)?|перейд[её]м|перейти|переключи(?:сь|тесь|ться)?|переключаемся|переходим|"
+    r"вернись|вернитесь|верн[её]мся|вернуться|обратно|снова|опять|теперь|дальше|давай(?:те)?|"
+    r"только|всегда|вс[её]\s+время|с\s+этого\s+момента|отныне|"
+    r"смени(?:те)?|поменяй(?:те)?|измени(?:те)?|выбери(?:те)?|поставь(?:те)?|установи(?:те)?|"
+    r"говорить|отвечать|писать|общаться|разговаривать|объяснять|язык\w*|"
+    r"speak|talk|switch|continue|communicate|use|chat|go\s+on|carry\s+on|let'?s|only|always|prefer|rather|"
+    r"stick\s+to|keep|stay|language|back\s+to|again|from\s+now\s+on|"
+    r"сөйле(?:ңіз|ші|ңізші)?|ауыс\w*|көш\w*|жалғастыр\w*|тіл\w*|тек|әрқашан|енді)" + _E, re.IGNORECASE)
+_REQUEST_FILLER = frozenset({
+    "мне", "меня", "мной", "со", "с", "на", "по", "а", "и", "ну", "же", "ка", "это", "этот", "эту", "вот", "так",
+    "me", "to", "in", "the", "it", "this", "that", "for", "with", "and", "so", "маған", "менімен", "осы", "бұл"})
+
+
+def _one_off_request(message: str) -> bool:
+    """*message* asks for a language for one answer: the request comes with the task itself and without a word that
+    sets the language of the conversation — «объясни на казахском что такое шах», "explain in Russian what a fork
+    is". The language is for that explanation; the student's next message in their own language is answered in it
+    (tester 01.12 and 02.12: «сколько стоит конь в пешках» after it was answered in Kazakh). «Отвечай на казахском»,
+    «давай по-английски», «по-русски: что такое вилка?» said as a switch, a message that is only a language — those
+    hold until the next request."""
+    text = (message or "")[:4000]
+    if _short_language(text) or _STANDING.search(text):
+        return False
+    rest = text
+    for _, rx in _LANGUAGE_WORD:
+        rest = rx.sub(" ", rest)
+    rest = _ASKS.sub(" ", rest)
+    words = [w for w in re.findall(r"[^\W\d_]{2,}", rest.lower()) if w not in _REQUEST_FILLER]
+    return len(words) >= 2
+
+
 def _slight_latin(message: str) -> bool:
     """*message* is a word or two in Latin letters and nothing else — a nickname, a name, «ok», «Sicilian».
 
@@ -885,7 +922,9 @@ def conversation_language(user_messages, locale: Optional[str] = None) -> tuple[
     other = None
     for i, text in enumerate(user_messages):
         asked = language_request(text)
-        if asked:
+        # A language asked for one answer (_one_off_request) is over once the student has written again in a
+        # language of their own; until then (a nickname, a move, «ok») the answers stay in it.
+        if asked and (i == 0 or newest_script is None or not _one_off_request(text)):
             return asked, "asked"
         if i == 0:
             other = other_language_request(text)
@@ -1520,12 +1559,25 @@ def review_block(result: dict, card: Optional[dict] = None, told: bool = False, 
         if on_card and f"{m.get('move_number')}{dots}{m.get('move')}" not in on_card:
             line += ". NOT on the student's card — not one of the review's moments: do not count it"
         lines.append(line)
-    if not moments:
+    # Possible moments the deeper look has not reached yet (src/tools/critical_moments.UNCHECKED_KEEP, 02.12): not
+    # moments, and not proof of a clean game either.
+    pending = int(result.get("moments_unchecked") or 0)
+    if not moments and pending:
+        lines.append(f"- No confirmed moment yet: {pending} possible mistake{'s are' if pending != 1 else ' is'} still "
+                     "being checked deeper by the engine. Do not call the game clean and do not name a mistake of "
+                     "your own: say that the deeper check is still running and that you can look again in a moment.")
+    elif not moments:
         lines.append("- The engine found no swing of 1.5 pawns or more: a clean game.")
     else:
         # «Главная ошибка — 4.Nxe5» was told with 5.Nxf7 (-0.3 → -6.1) the first move listed (bench 15.11).
         lines.append("Every move of the game that is not listed lost less than 1.5 pawns by the engine: none of them "
                      "is the main mistake or a blunder — at most an inaccuracy, and only if you can say why.")
+        if pending:
+            lines.append(f"{pending} more possible moment{'s are' if pending != 1 else ' is'} still being checked "
+                         "deeper: do not say the list is complete.")
+    lines.append("A move of the game that is not listed is NOT a missed chance: when the engine's lines for its "
+                 "position put another move a few tenths higher, the two are equally good — never say the other move "
+                 "was stronger, faster or gave better chances.")
     if on_card:
         lines.append(
             "Explain in your own words what went wrong and what was better. Set a position on the board only when "

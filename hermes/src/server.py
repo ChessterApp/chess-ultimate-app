@@ -3785,6 +3785,18 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     review_future, engine_started, review_state, job=review_job,
                     on_late=lambda: engine_precompute.review_soon(f"{session_id}/review", review_pgn))
                 if review:
+                    # A game played with the coach is reviewed with the better moves its own record already told
+                    # (02.12: «лучше было 6.Фf3» in the words, «6.g4» on the card), and the possible moments nobody
+                    # has checked yet go to the background, whose verdicts the next look at the game reads.
+                    from src.game_mode import told_better_moves
+                    from src.tools.critical_moments import as_told_in_game
+
+                    review = as_told_in_game(review, told_better_moves(session, review_pgn))
+                    if review.get("moments_unchecked"):
+                        try:
+                            engine_precompute.review_soon(f"{session_id}/review", review_pgn)
+                        except Exception:  # noqa: BLE001 — the background is a bonus
+                            logger.debug("review hand-off failed", exc_info=True)
                     # The «Моменты» card of the review (src/review_moments.py) is built first and the words follow
                     # it: the block names the card's moments and the answer opens with the server's own line — their
                     # count and moves (18.11: the text told «три ключевых момента» over a card of six).

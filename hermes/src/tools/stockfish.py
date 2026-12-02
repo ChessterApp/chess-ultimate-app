@@ -844,7 +844,37 @@ def _handle_analyze_position(args: dict, **kwargs) -> str:
         from src.game_mode import GAME_TOOL_NOTE
 
         result["game_note"] = GAME_TOOL_NOTE
+    note = close_lines_note(result) if isinstance(result, dict) else None
+    if note:
+        result = {**result, "equal_moves_note": note}
     return json.dumps(result, indent=2)
+
+
+# Lines this close to the first (pawns) are the same strength as far as a search of this depth can tell: the order
+# among them changes with the depth. Tester 02.12, the Opera Game: depth 16 gave 8.Qxb7 +2.4 and Morphy's 8.Nc3 +2.1,
+# the coach taught that 8.Qxb7 «давало лучшие шансы» — depth 48 puts 8.Nc3 first.
+CLOSE_LINES_PAWNS = 0.5
+
+
+def close_lines_note(result: dict) -> str | None:
+    """What to tell the model with an analysis whose first lines are within CLOSE_LINES_PAWNS of each other: the
+    moves are equal choices. None when the first line stands apart, is a mate, or there is one line."""
+    try:
+        lines = [ln for ln in (result.get("lines") or []) if (ln.get("pv") or "").split()]
+        if len(lines) < 2 or lines[0].get("mate_in") is not None:
+            return None
+        top = float(lines[0].get("score") or 0.0)
+        close = [ln for ln in lines[1:] if ln.get("mate_in") is None
+                 and abs(top - float(ln.get("score") or 0.0)) <= CLOSE_LINES_PAWNS]
+        if not close:
+            return None
+        moves = [(ln.get("pv") or "").split()[0] for ln in [lines[0], *close]]
+        return (f"The first moves of {len(moves)} lines ({', '.join(moves)}) are within {CLOSE_LINES_PAWNS} pawns of "
+                "each other: equally good at this depth, their order may change deeper. Do not call one of them "
+                "stronger or better than another, and never call a game's move among them a mistake or a missed "
+                "chance.")
+    except Exception:  # noqa: BLE001
+        return None
 
 
 registry.register(

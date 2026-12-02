@@ -11,6 +11,7 @@ import time
 
 import chess
 import chess.pgn
+import collections
 import io
 
 from tools.registry import registry
@@ -45,6 +46,21 @@ VERIFY_BUDGET_MS = int(os.environ.get("CRITICAL_MOMENTS_VERIFY_BUDGET_MS", "6000
 # The background review (src/engine_precompute) checks every moment it can: nobody waits on it, and the answer
 # then reads the checks from the cache.
 VERIFY_BUDGET_BACKGROUND_MS = int(os.environ.get("CRITICAL_MOMENTS_VERIFY_BUDGET_BACKGROUND_MS", "20000"))
+# A check is a check only when its search went clearly deeper than the scan: one that the time bound stopped near the
+# scan's own depth says nothing new (02.12).
+VERIFY_MIN_DEPTH = int(os.environ.get("CRITICAL_MOMENTS_VERIFY_MIN_DEPTH", str(ANALYSIS_DEPTH + 3)))
+# A claim nobody checked stands only as a blunder-size swing. Tester 02.12, the Opera Game on production: the card
+# held «8.Nc3 — better 8.Qxb7» while the same answer's engine line (depth 16) had the two moves 0.3 apart. The turn's
+# share for the checks (the server's REVIEW_VERIFY_MS) covers the biggest claim or two, the rest stayed «as the scan
+# found them» — and the smallest swings of a depth-12 scan are where it is wrong. The background checks them all
+# (VERIFY_BUDGET_BACKGROUND_MS) and its verdicts are kept (_verdicts), so the next look at the game has them.
+UNCHECKED_KEEP = float(os.environ.get("CRITICAL_MOMENTS_UNCHECKED_KEEP", "3.0"))
+# The checks' verdicts, (fen, played, alternative) → how much better the alternative is. The analysis cache serves a
+# check only at the full VERIFY_DEPTH, and a slow host never gets there within VERIFY_MS: the background's checks
+# were made again by every turn, within a budget that fits one of them.
+_VERDICTS_MAX = 4096
+_verdicts: "collections.OrderedDict" = collections.OrderedDict()
+_verdicts_lock = threading.Lock()
 
 CRITICAL_MOMENTS_SCHEMA = {
     "name": "find_critical_moments",
@@ -241,18 +257,30 @@ def _verify_claim(board: chess.Board, played: str, instead: str, max_ms: int) ->
 
     moves = (played, instead)
     fen = board.fen()
+    key = (fen, played, instead)
+    with _verdicts_lock:
+        if key in _verdicts:
+            _verdicts.move_to_end(key)
+            return _verdicts[key]
     res = stockfish._cache_get(fen, VERIFY_DEPTH, 2, moves)
     if res is None:
         res = stockfish.analyze_position(fen, depth=VERIFY_DEPTH, multipv=2, searchmoves=moves, max_ms=max_ms)
         stockfish._cache_put(fen, res, moves)
-    score = {}
+    score, deep = {}, True
     for line in res.get("lines") or []:
         first = (line.get("pv") or "").split()[:1]
         if first and first[0] not in score:
             score[first[0]] = _for_mover(float(line.get("score") or 0.0), chess.WHITE)  # already the mover's
-    if played not in score or instead not in score:
+            if line.get("mate_in") is None and int(line.get("depth") or res.get("depth") or 0) < VERIFY_MIN_DEPTH:
+                deep = False
+    if played not in score or instead not in score or not deep:
         return None
-    return score[instead] - score[played]
+    better = score[instead] - score[played]
+    with _verdicts_lock:
+        _verdicts[key] = better
+        while len(_verdicts) > _VERDICTS_MAX:
+            _verdicts.popitem(last=False)
+    return better
 
 
 def _check_stopped() -> bool:
@@ -319,7 +347,7 @@ def _moments(positions: list, moves_san: list, scanned: list, threshold: float, 
     # The biggest swings first, each checked deeper until enough are confirmed; a claim left unchecked when the
     # budget runs out stays as the scan found it (as before the check).
     by_loss = sorted(critical, key=lambda c: -c[0])
-    kept, dropped = [], 0
+    kept, dropped, unchecked = [], 0, 0
     spent_ms = 0.0
     for loss, moment, i in by_loss:
         if MAX_MOMENTS > 0 and len(kept) >= MAX_MOMENTS:
@@ -328,21 +356,26 @@ def _moments(positions: list, moves_san: list, scanned: list, threshold: float, 
         left = (VERIFY_BUDGET_MS if budget_ms is None else budget_ms) - spent_ms
         if deadline is not None:
             left = min(left, (deadline - time.monotonic()) * 1000.0)
+        checked = False
         if verify is not None and instead and left >= 200 and not _check_stopped():
             board = positions[i]
             played = board.parse_san(moves_san[i]).uci()
             t0 = time.monotonic()
             try:
                 better = verify(board, played, instead, int(min(VERIFY_MS, left)))
-            except Exception as exc:  # noqa: BLE001 — the scan's claim stands
+            except Exception as exc:  # noqa: BLE001 — an unchecked claim
                 logger.warning("critical moment check failed: %s", exc)
                 better = None
             spent_ms += (time.monotonic() - t0) * 1000.0
-            if better is not None and better < threshold:
+            checked = better is not None
+            if checked and better < threshold:
                 dropped += 1
                 continue
+        if verify is not None and instead and not checked and loss < UNCHECKED_KEEP:
+            unchecked += 1  # not a moment until a deeper look says so (UNCHECKED_KEEP)
+            continue
         kept.append((loss, moment, i))
-    found = len(critical) - dropped
+    found = len(critical) - dropped - unchecked
     # Back in game order.
     moments = [m for _, m, _ in sorted(kept, key=lambda c: c[2])]
 
@@ -354,7 +387,39 @@ def _moments(positions: list, moves_san: list, scanned: list, threshold: float, 
     }
     if found > len(moments):
         result["moments_found"] = found
+    if unchecked:
+        result["moments_unchecked"] = unchecked  # possible moments the deeper look has not reached yet
     return result
+
+
+def as_told_in_game(result: dict, told: dict) -> dict:
+    """*result* with the better move of a moment replaced by the one the coach's own game record holds for that
+    move (*told*: ply → SAN, src/game_mode.told_better_moves). One position, one better move: the game judged the
+    student's move when it was played and told «better 6.Qf3»; the review's scan searched the position again and its
+    card said «6.g4» — two near-equal moves, each the first line of its own search (tester 02.12: «ребёнок получает
+    два разных совета на один и тот же момент»). The record is what was already said, so the review follows it.
+    Returns *result* itself when nothing changes; never raises."""
+    try:
+        moments = result.get("critical_moments") or []
+        changed = []
+        for m in moments:
+            ply = (int(m.get("move_number") or 0) - 1) * 2 + (1 if m.get("side") == "white" else 2)
+            said = told.get(ply)
+            if not said or said == m.get("best_move"):
+                changed.append(m)
+                continue
+            board = chess.Board(m.get("fen_before"))
+            move = board.parse_san(said)  # raises when the record's move does not fit the position
+            if board.san(move) == m.get("move"):
+                changed.append(m)
+                continue
+            changed.append({**m, "best_move": board.san(move), "best_line": board.san(move)})
+        if all(a is b for a, b in zip(changed, moments)):
+            return result
+        return {**result, "critical_moments": changed}
+    except Exception:  # noqa: BLE001 — the scan's own moves stand
+        logger.debug("review not aligned with the game record", exc_info=True)
+        return result
 
 
 def _pool_on() -> bool:

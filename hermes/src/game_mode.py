@@ -918,6 +918,31 @@ def _mistake_text(a: dict, with_cp: bool = False) -> str:
             + (f", better {a['best']}" if a.get("best") else "") + ")")
 
 
+def told_better_moves(session, pgn: Optional[str]) -> dict:
+    """ply → the better move the record of the student's game with the coach holds (the annotation made when the move
+    was played — what the move comment, the game's summary and every later turn tell), for the game whose moves are
+    *pgn*'s. Empty when *pgn* is not a game of this session against the coach. A review of the game names the same
+    move (src/tools/critical_moments.as_told_in_game). Never raises."""
+    try:
+        game = chess.pgn.read_game(io.StringIO(pgn or ""))
+        if game is None:
+            return {}
+        board, moves = game.board(), []
+        for move in game.mainline_moves():
+            moves.append(board.san(move))
+            board.push(move)
+        if not moves:
+            return {}
+        for rec in getattr(session, "boards", None) or []:
+            state = getattr(rec, "game_state", None) or {}
+            if getattr(rec, "kind", None) == "game" and list(state.get("moves") or []) == moves:
+                return {int(a["ply"]): a["best"] for a in state.get("annotations") or []
+                        if a.get("best") and a.get("ply")}
+    except Exception:  # noqa: BLE001
+        logger.debug("told better moves failed", exc_info=True)
+    return {}
+
+
 def resigned_early(state: dict) -> bool:
     """The student resigned with no mistake or blunder in the game and the position not bad by the engine's last
     look at it (or no look at all): nothing was lost on the board."""
