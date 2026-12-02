@@ -3163,7 +3163,11 @@
     "cancel": "Cancel",
     "saving": "Saving…",
     "save": "Save",
-    "untitled": "Untitled"
+    "untitled": "Untitled",
+    "plansTitle": "Spin the wheel with Chesster Pro",
+    "plansSubtitle": "The prize wheel, lessons, puzzles and coach — no limits",
+    "plansClose": "Close",
+    "plansFootnote": "Cancel anytime."
   },
   "tugOfWar": {
     "title": "Chess Tug of War",
