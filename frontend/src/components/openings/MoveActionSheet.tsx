@@ -9,6 +9,7 @@
 import React, { useState } from 'react';
 import { Box, Button, ButtonBase, Drawer, TextField, Typography } from '@mui/material';
 import NagPalette, { type NagPaletteLabels } from './NagPalette';
+import useSheetAboveKeyboard from '@/hooks/useSheetAboveKeyboard';
 
 export type MoveSheetView = 'actions' | 'nags' | 'comment' | 'voice';
 
@@ -35,6 +36,9 @@ interface MoveActionSheetProps {
   /** Content of the 'voice' view (the voice-note recorder). */
   voice?: React.ReactNode;
 }
+
+// Rides on top of the on-screen keyboard itself (see useSheetAboveKeyboard).
+const KEYBOARD_SHEET_ATTRS = { 'data-keyboard-managed': '', 'data-keyboard-sheet': '' };
 
 const DESTRUCTIVE_ACTIONS = new Set(['deleteMove', 'deleteVoiceNote']);
 
@@ -83,6 +87,7 @@ export default function MoveActionSheet({
   open, view, title, actions, onAction, onClose,
   nags, onNagToggle, nagLabels, comment, onCommentSave, labels, voice,
 }: MoveActionSheetProps) {
+  const kb = useSheetAboveKeyboard();
   return (
     <Drawer
       anchor="bottom"
@@ -90,11 +95,15 @@ export default function MoveActionSheet({
       onClose={onClose}
       slotProps={{
         paper: {
+          ...KEYBOARD_SHEET_ATTRS,
           sx: {
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
-            maxHeight: '80vh',
-            pb: 'calc(12px + env(safe-area-inset-bottom))',
+            // While the keyboard is open, sit on top of it; the home-indicator
+            // inset is behind the keyboard then.
+            bottom: kb.bottom,
+            maxHeight: kb.open ? `min(80vh, ${kb.maxHeight}px)` : '80vh',
+            pb: kb.open ? '12px' : 'calc(12px + env(safe-area-inset-bottom))',
           },
         },
       }}

@@ -44,6 +44,9 @@ vi.mock('@/components/coach/CoachChat', async () => {
   };
 });
 
+let keyboard = { open: false, height: 0, top: 0 };
+vi.mock('@/hooks/useOnScreenKeyboard', () => ({ default: () => keyboard }));
+
 function move(partial: Partial<ReviewMove> & { ply: number }): ReviewMove {
   return {
     san: 'Nxe5',
@@ -68,7 +71,10 @@ beforeEach(() => {
   setWidth(1200);
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  keyboard = { open: false, height: 0, top: 0 };
+});
 
 describe('CoachDrawer open/close', () => {
   it('is closed and does not mount the chat until first opened', () => {
@@ -162,5 +168,39 @@ describe('CoachDrawer responsive mode', () => {
     expect(screen.getByTestId('coach-drawer').getAttribute('data-mode')).toBe('mobile');
     expect(screen.getByTestId('coach-drawer-handle')).toBeTruthy();
     expect(screen.getByTestId('coach-drawer-backdrop')).toBeTruthy();
+  });
+});
+
+describe('CoachDrawer above the on-screen keyboard', () => {
+  beforeEach(() => {
+    setWidth(375);
+    Object.defineProperty(window, 'innerHeight', { configurable: true, writable: true, value: 844 });
+  });
+
+  it('lifts the mobile sheet onto the open keyboard and caps its height', () => {
+    keyboard = { open: true, height: 387, top: 0 };
+    renderIntl(<CoachDrawer open onClose={() => {}} gameId="g1" move={move({ ply: 28 })} />);
+    const panel = screen.getByTestId('coach-drawer');
+    expect(panel.hasAttribute('data-keyboard-managed')).toBe(true);
+    expect(panel.hasAttribute('data-keyboard-sheet')).toBe(true);
+    expect(panel.style.bottom).toBe('457px');
+    expect(panel.style.height).toBe('379px');
+  });
+
+  it('keeps the original sheet while the keyboard is closed', () => {
+    renderIntl(<CoachDrawer open onClose={() => {}} gameId="g1" move={move({ ply: 28 })} />);
+    const panel = screen.getByTestId('coach-drawer');
+    expect(panel.style.bottom).toBe('0px');
+    expect(panel.style.height).toBe('62vh');
+  });
+
+  it('leaves the desktop slide-over alone', () => {
+    setWidth(1200);
+    keyboard = { open: true, height: 387, top: 0 };
+    renderIntl(<CoachDrawer open onClose={() => {}} gameId="g1" move={move({ ply: 28 })} />);
+    const panel = screen.getByTestId('coach-drawer');
+    expect(panel.hasAttribute('data-keyboard-managed')).toBe(false);
+    expect(panel.style.bottom).toBe('0px');
+    expect(panel.style.top).toBe('0px');
   });
 });

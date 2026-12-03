@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import CoachChat, { type CoachChatHandle } from '@/components/coach/CoachChat';
+import useSheetAboveKeyboard from '@/hooks/useSheetAboveKeyboard';
 import type { ReviewMove } from './types';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -41,6 +42,7 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
   const t = useTranslations('gameReview');
   const locale = useLocale();
   const chatRef = useRef<CoachChatHandle>(null);
+  const kb = useSheetAboveKeyboard();
 
   // Responsive mode: desktop slide-over vs mobile bottom sheet.
   const [isMobile, setIsMobile] = useState(
@@ -137,8 +139,9 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
         position: 'fixed',
         left: 0,
         right: 0,
-        bottom: 0,
-        height: `${sheetVh}vh`,
+        // Ride on top of the on-screen keyboard (the chat composer is inside).
+        bottom: kb.bottom,
+        height: kb.open ? Math.min((sheetVh / 100) * window.innerHeight, kb.maxHeight ?? Infinity) : `${sheetVh}vh`,
         transform: open ? 'translateY(0)' : 'translateY(100%)',
         borderTopLeftRadius: 18,
         borderTopRightRadius: 18,
@@ -177,6 +180,8 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
         data-testid="coach-drawer"
         data-open={open ? 'true' : 'false'}
         data-mode={isMobile ? 'mobile' : 'desktop'}
+        data-keyboard-managed={isMobile ? '' : undefined}
+        data-keyboard-sheet={isMobile ? '' : undefined}
         role="dialog"
         aria-modal={isMobile ? 'true' : undefined}
         aria-hidden={open ? undefined : 'true'}

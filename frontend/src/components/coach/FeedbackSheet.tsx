@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
+import useSheetAboveKeyboard from '@/hooks/useSheetAboveKeyboard';
 
 /** Quick reasons, sent as a stable code in front of the free text. */
 export const FEEDBACK_REASONS = [
@@ -39,6 +40,7 @@ export default function FeedbackSheet({ onSend, onClose }: FeedbackSheetProps) {
   const [reason, setReason] = useState<FeedbackReason | null>(null);
   const [text, setText] = useState('');
   const firstRef = useRef<HTMLButtonElement>(null);
+  const kb = useSheetAboveKeyboard();
   const comment = feedbackComment(reason, text);
 
   useEffect(() => {
@@ -60,11 +62,17 @@ export default function FeedbackSheet({ onSend, onClose }: FeedbackSheetProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="feedback-sheet-title"
+        data-keyboard-managed
+        data-keyboard-sheet
+        // Above the on-screen keyboard while it is open (items-end parent).
+        style={kb.open ? { marginBottom: kb.bottom, maxHeight: kb.maxHeight } : undefined}
         onSubmit={(e) => {
           e.preventDefault();
           if (comment) onSend(comment);
         }}
-        className="animate-fade-in relative w-full max-w-md rounded-t-2xl border border-(--coach-border) bg-(--coach-surface) px-4 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl lg:rounded-2xl lg:pt-4 lg:pb-4"
+        className={`animate-fade-in relative w-full max-w-md rounded-t-2xl border border-(--coach-border) bg-(--coach-surface) px-4 pt-2 ${
+          kb.open ? 'overflow-y-auto pb-4' : 'pb-[calc(1rem+env(safe-area-inset-bottom))]'
+        } shadow-2xl lg:rounded-2xl lg:pt-4 lg:pb-4`}
       >
         <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-(--coach-grabber) lg:hidden" aria-hidden />
         <div className="flex items-center justify-between">
