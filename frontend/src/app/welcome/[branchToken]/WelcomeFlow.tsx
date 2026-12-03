@@ -390,7 +390,7 @@ function SearchStep({
         {isOnline ? t('onlineSubHeading') : t('subHeading')}
       </p>
 
-      <div className="mt-6">
+      <div className="mt-6" data-keyboard-managed>
         <label htmlFor="welcome-search" className="sr-only">
           {t('searchPlaceholder')}
         </label>

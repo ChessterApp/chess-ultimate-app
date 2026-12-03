@@ -31,6 +31,12 @@ vi.mock('@/hooks/useKeyboardShortcuts', () => ({
 vi.mock('@/lib/engine/warmup', () => ({ prewarmEngines: vi.fn(), warmMaiaLazy: vi.fn() }))
 vi.mock('@/lib/cache/CacheAuthSync', () => ({ CacheAuthSync: () => null }))
 
+let keyboardOpen = false
+vi.mock('@/hooks/useOnScreenKeyboard', () => ({
+  default: () => ({ open: keyboardOpen, height: keyboardOpen ? 387 : 0, top: 0 }),
+}))
+vi.mock('@/hooks/useKeepFocusedFieldVisible', () => ({ default: () => {} }))
+
 import ClientShell from '../ClientShell'
 
 /**
@@ -163,5 +169,31 @@ describe('ClientShell registration screens (no bottom nav)', () => {
     expect(screen.getByTestId('bottom-nav')).toBeTruthy()
     expect(screen.getByTestId('top-nav')).toBeTruthy()
     expect(main.className).toContain('pb-[calc(4rem+env(safe-area-inset-bottom))]')
+  })
+})
+
+describe('ClientShell on-screen keyboard', () => {
+  afterEach(() => {
+    cleanup()
+    keyboardOpen = false
+  })
+
+  function renderAt(path: string) {
+    pathname = path
+    const { container } = render(<ClientShell><p>page</p></ClientShell>)
+    return container.querySelector('main') as HTMLElement
+  }
+
+  it('hides the bottom nav while the keyboard is open but keeps the padding and top NavBar', () => {
+    keyboardOpen = true
+    const main = renderAt('/dashboard')
+    expect(screen.queryByTestId('bottom-nav')).toBeNull()
+    expect(screen.getByTestId('top-nav')).toBeTruthy()
+    expect(main.className).toContain('pb-[calc(4rem+env(safe-area-inset-bottom))]')
+  })
+
+  it('shows the bottom nav while the keyboard is closed', () => {
+    renderAt('/dashboard')
+    expect(screen.getByTestId('bottom-nav')).toBeTruthy()
   })
 })

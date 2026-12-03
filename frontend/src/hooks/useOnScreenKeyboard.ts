@@ -23,7 +23,7 @@ const KEYBOARD_MIN_PX = 150;
 
 const CLOSED: OnScreenKeyboard = { open: false, height: 0, top: 0 };
 
-function isEditable(el: Element | null): boolean {
+export function isEditable(el: Element | null): boolean {
   if (!el) return false;
   if (el instanceof HTMLTextAreaElement) return !el.readOnly && !el.disabled;
   if (el instanceof HTMLInputElement) {

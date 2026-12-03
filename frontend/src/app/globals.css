@@ -1252,3 +1252,10 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
     animation-duration: 400ms;
   }
 }
+
+/* iOS zooms in on focus of any field under 16px and the field slides out of
+   view. !important beats inline fontSize and text-sm/text-xs on the fields. */
+@media (max-width: 767px) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  textarea, select, .MuiInputBase-input, [contenteditable="true"] { font-size: max(16px, 1em) !important; }
+}

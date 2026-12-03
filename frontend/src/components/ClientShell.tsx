@@ -14,6 +14,8 @@ import { BottomNavigation } from "@/components/ui/BottomNavigation"
 import DesktopSidebar from "@/components/ui/DesktopSidebar"
 import { useDarkMode } from "@/hooks/useDarkMode"
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts"
+import useOnScreenKeyboard from "@/hooks/useOnScreenKeyboard"
+import useKeepFocusedFieldVisible from "@/hooks/useKeepFocusedFieldVisible"
 import KeyboardShortcutsHelp from "@/components/KeyboardShortcutsHelp"
 import SyncBoundary from "@/components/SyncBoundary"
 import SyncIndicator from "@/components/SyncIndicator"
@@ -45,7 +47,13 @@ export default function ClientShell({ children }: { children: ReactNode }) {
   // is intentionally left untouched. Reset by the page on unmount/phase change.
   const [chromeHidden, setChromeHidden] = useState(false)
   const mobileNavHidden = hideNav || chromeHidden
-  const bottomNavHidden = mobileNavHidden || HIDE_BOTTOM_NAV_PATHS.some(path => pathname?.startsWith(path))
+  const bottomNavRouteHidden = mobileNavHidden || HIDE_BOTTOM_NAV_PATHS.some(path => pathname?.startsWith(path))
+  // While the on-screen keyboard is open the bottom nav would sit on top of it.
+  // Only the nav goes: <main> keeps its padding, so the page doesn't reflow by
+  // 64px mid-animation and move the focused field.
+  const keyboard = useOnScreenKeyboard()
+  const bottomNavHidden = bottomNavRouteHidden || keyboard.open
+  useKeepFocusedFieldVisible()
 
   // Apply dark mode class to <html> on every page load
   const { isDark } = useDarkMode()
@@ -98,7 +106,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
             )}
 
             {/* Main content area */}
-            <main className={`flex-1 min-w-0 ${bottomNavHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
+            <main className={`flex-1 min-w-0 ${bottomNavRouteHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
               <Suspense fallback={<PageSkeleton />}>
                 {/* Static marketing test page — no user data, skip the sync gate */}
                 {pathname?.startsWith('/landing-test') ? children : (
@@ -110,8 +118,8 @@ export default function ClientShell({ children }: { children: ReactNode }) {
             </main>
 
             {/* Mobile bottom nav — hidden on desktop, hidden on auth pages,
-                registration screens, and while an in-game page requests
-                full-screen chrome. */}
+                registration screens, while an in-game page requests
+                full-screen chrome, and while the on-screen keyboard is open. */}
             {!bottomNavHidden && (
               <div className="md:hidden">
                 <BottomNavigation />

@@ -128,6 +128,7 @@ export default function CoachShell({
   return (
     <div
       ref={shellRef}
+      data-keyboard-managed
       className="coach-shell fixed inset-x-0 top-0 z-[45] flex h-[100dvh] flex-col overflow-hidden bg-(--coach-bg) [container-type:size]"
       style={{
         ...(keyboard.open ? { top: keyboard.top, height: keyboard.height } : {}),
