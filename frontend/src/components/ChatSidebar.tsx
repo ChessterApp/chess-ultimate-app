@@ -257,7 +257,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
       {/* Mobile: backdrop */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 z-40 bg-black/50"
+          className="md:hidden fixed inset-0 z-[55] bg-black/50"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
@@ -267,7 +267,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
       <aside
         aria-label="Chat sessions"
         aria-hidden={!mobileOpen}
-        className={`md:hidden fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] flex flex-col bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 shadow-xl transform transition-transform duration-200 ease-in-out ${
+        className={`md:hidden fixed inset-y-0 left-0 z-[60] w-80 max-w-[85vw] flex flex-col bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 shadow-xl transform transition-transform duration-200 ease-in-out ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

@@ -702,7 +702,7 @@ export default function LessonPage() {
             <div className="border-t border-gray-100 dark:border-gray-700">
               <div
                 ref={chatContentRef}
-                className="h-[400px] overflow-y-auto space-y-4 p-4"
+                className="h-[50vh] md:h-[400px] overflow-y-auto space-y-4 p-4"
               >
                 {messages.length === 0 && (
                   <p className="text-gray-500 text-center mt-8">
@@ -756,6 +756,7 @@ export default function LessonPage() {
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
               placeholder={t('lesson.askQuestion')}
+              enterKeyHint="send"
               className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600"
               disabled={sendingMessage}
             />

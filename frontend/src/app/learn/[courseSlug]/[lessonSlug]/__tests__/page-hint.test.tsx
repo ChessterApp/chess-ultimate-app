@@ -65,3 +65,14 @@ describe('Lesson page single-exercise hint text', () => {
     expect(screen.getByText('Slide all the way up')).toBeTruthy();
   });
 });
+
+describe('Lesson page AI tutor on a phone keyboard', () => {
+  it('uses a half-screen messages box on mobile and a send key on the input', async () => {
+    render(<LessonPage />);
+    const input = await screen.findByPlaceholderText('lesson.askQuestion');
+    expect(input.getAttribute('enterkeyhint')).toBe('send');
+    const box = screen.getByText('lesson.aiTutorPrompt').parentElement as HTMLElement;
+    expect(box.className).toContain('h-[50vh]');
+    expect(box.className).toContain('md:h-[400px]');
+  });
+});

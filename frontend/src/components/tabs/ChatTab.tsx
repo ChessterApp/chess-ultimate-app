@@ -44,6 +44,7 @@ import {
 // import ModelSetting from "./ModelSetting";
 import { ChatMessage } from "../../hooks/useChesster";
 import useVoiceRecorder from "../../hooks/useVoiceRecorder";
+import useOnScreenKeyboard from "@/hooks/useOnScreenKeyboard";
 import CoachToggle from "../coach/CoachToggle";
 import { calculateChatPrice } from "@/lib/docs/helper";
 import { useLocalStorage } from "usehooks-ts";
@@ -112,6 +113,9 @@ const chatPromptKeys = [
   "promptPositionalVsTactical", "promptTimeManagement", "promptOpeningMistakes",
   "promptKingSafety", "promptPatterns",
 ];
+
+// The keyboard animates in; measure once it has settled.
+const KEYBOARD_SETTLE_MS = 300;
 
 export const ChatTab: React.FC<ChatTabProps> = ({
   sessionMode,
@@ -259,6 +263,22 @@ export const ChatTab: React.FC<ChatTabProps> = ({
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLDivElement>(null);
+  const keyboard = useOnScreenKeyboard();
+
+  // Phones: the chat sits in a fixed-height card, so scrolling the page to the
+  // focused field can still leave the composer row clipped under the keyboard.
+  useEffect(() => {
+    if (!keyboard.open || window.matchMedia?.('(min-width: 768px)').matches) return;
+    const timer = setTimeout(() => {
+      const row = composerRef.current;
+      if (!row || !row.contains(document.activeElement)) return;
+      if (row.getBoundingClientRect().bottom > keyboard.top + keyboard.height) {
+        row.scrollIntoView({ block: 'end' });
+      }
+    }, KEYBOARD_SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [keyboard]);
 
   // Initialize speech synthesis
   useEffect(() => {
@@ -1398,6 +1418,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
 
       {/* Chat Input */}
       <Paper
+        ref={composerRef}
         sx={{
           p: 1.5,
           backgroundColor: "background.paper",
@@ -1491,6 +1512,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                       fontSize: `${fontSize}px`
                     },
                   },
+                  htmlInput: { enterKeyHint: "send" },
                 }}
               />
               {voiceSupported && (

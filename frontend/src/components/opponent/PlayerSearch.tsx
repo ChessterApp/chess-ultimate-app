@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { apiFetch, ApiError } from '@/lib/api'
 import { useToast } from '@/components/ToastProvider'
+import useOnScreenKeyboard, { type OnScreenKeyboard } from '@/hooks/useOnScreenKeyboard'
 
 interface SearchResult {
   name: string
@@ -11,6 +12,16 @@ interface SearchResult {
   total_games: number
   highest_elo: number | null
   title: string | null
+}
+
+// max-h-96
+const DROPDOWN_MAX_PX = 384
+const DROPDOWN_MIN_PX = 120
+
+/** Dropdown height that stops above an open keyboard; undefined keeps max-h-96. */
+export function dropdownMaxHeight(kb: OnScreenKeyboard, dropdownTop: number): number | undefined {
+  if (!kb.open) return undefined
+  return Math.min(DROPDOWN_MAX_PX, Math.max(DROPDOWN_MIN_PX, kb.top + kb.height - dropdownTop - 8))
 }
 
 interface PlayerSearchProps {
@@ -26,6 +37,9 @@ export default function PlayerSearch({ onSelect }: PlayerSearchProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+  const kb = useOnScreenKeyboard()
+  const [maxHeight, setMaxHeight] = useState<number | undefined>()
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || ''
 
@@ -73,6 +87,12 @@ export default function PlayerSearch({ onSelect }: PlayerSearchProps) {
 
     return () => clearTimeout(timer)
   }, [query, API_URL])
+
+  const dropdownShown = isOpen && results.length > 0
+  useLayoutEffect(() => {
+    const el = dropdownRef.current
+    setMaxHeight(el ? dropdownMaxHeight(kb, el.getBoundingClientRect().top) : undefined)
+  }, [kb, dropdownShown, results])
 
   const handleSelect = (player: SearchResult) => {
     setQuery(player.name)
@@ -122,8 +142,12 @@ export default function PlayerSearch({ onSelect }: PlayerSearchProps) {
       </form>
 
       {/* Autocomplete Dropdown */}
-      {isOpen && results.length > 0 && (
-        <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto">
+      {dropdownShown && (
+        <div
+          ref={dropdownRef}
+          style={maxHeight === undefined ? undefined : { maxHeight }}
+          className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto"
+        >
           {results.map((player, index) => (
             <button
               key={index}

@@ -79,6 +79,14 @@ describe('ChatSidebar mobile drawer', () => {
     expect(screen.getByRole('button', { name: /close chat sessions/i })).toBeTruthy();
   });
 
+  it('drawer and its backdrop sit above the bottom nav (z-50)', () => {
+    const { container } = renderSidebar();
+    fireEvent.click(screen.getByRole('button', { name: /open chat sessions/i }));
+    expect(getDrawer(container).className).toContain('z-[60]');
+    const backdrop = container.querySelector('div[aria-hidden="true"].bg-black\\/50') as HTMLElement;
+    expect(backdrop.className).toContain('z-[55]');
+  });
+
   it('mobile drawer is still available when the desktop sidebar is collapsed', () => {
     const { container } = renderSidebar({ isCollapsed: true });
     expect(screen.getByRole('button', { name: /open chat sessions/i })).toBeTruthy();
