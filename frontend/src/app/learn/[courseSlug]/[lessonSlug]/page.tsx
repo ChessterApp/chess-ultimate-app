@@ -757,13 +757,13 @@ export default function LessonPage() {
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
               placeholder={t('lesson.askQuestion')}
               enterKeyHint="send"
-              className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600"
+              className="flex-1 min-w-0 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600"
               disabled={sendingMessage}
             />
             <button
               onClick={sendMessage}
               disabled={sendingMessage || !inputMessage.trim()}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors disabled:opacity-50"
+              className="shrink-0 bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-6 py-2 rounded-lg transition-colors disabled:opacity-50"
             >
               {t('lesson.send')}
             </button>

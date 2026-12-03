@@ -75,4 +75,12 @@ describe('Lesson page AI tutor on a phone keyboard', () => {
     expect(box.className).toContain('h-[50vh]');
     expect(box.className).toContain('md:h-[400px]');
   });
+
+  it('lets the input shrink so the send button stays on a narrow phone', async () => {
+    render(<LessonPage />);
+    const input = await screen.findByPlaceholderText('lesson.askQuestion');
+    expect(input.className).toContain('min-w-0');
+    const send = screen.getByText('lesson.send');
+    expect(send.className).toContain('shrink-0');
+  });
 });
