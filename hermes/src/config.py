@@ -576,6 +576,10 @@ DETECTOR_DEFAULTS = {
     "unshown_board_voice": "on",
     # …in the text turn the issue would withhold the sentence: recorded only until its flags are reviewed
     "unshown_board": "shadow",
+    # 03.12 (src/review_claims.py): a move of the game the turn is about, sound by the engine's scan of that game, told
+    # as a mistake, a blunder or a missed chance, or bettered by another move («главная упущенная возможность белых —
+    # 9.Bg5», «вместо 10.Nxb5 было 10.Bxf6!», «9...b5??» — the Opera Game on the stand). Reads the scan's cache only.
+    "review_unlisted": "on",
 }
 RELATION_DETECTORS = frozenset({
     "pin_escape", "pin_noun", "locked", "cover_cause", "idea_scope", "start_cue", "bare_pawn_line", "loaded_line",

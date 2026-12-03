@@ -475,6 +475,9 @@ class CheckContext:
     # …and the issues of those checks switched on that cut a sentence: a rewrite written for them alone has no board
     # word for src/rewrite_proof to prove (src/answer_check_db.only_db_issues; integration 04.11).
     db_cut: list = field(default_factory=list)
+    # The game this turn is about — the one reviewed, or the finished game on the board (src/server.py): a move of it
+    # called a mistake or bettered is judged against the scan of that game (src/review_claims.py, 03.12).
+    review_pgn: Optional[str] = None
     # The facts the model was given this turn (src/turn_facts.Fact; plan 31.10, filled by P8's providers): a detector
     # may quote the one it relied on («(you were given: …)»). Empty until a provider fills it.
     facts: list = field(default_factory=list)
@@ -631,6 +634,16 @@ def _just_played(ctx: Optional["CheckContext"]) -> Optional[set]:
     """The turn's own moves of a game on the board — the student's last and the engine's reply."""
     moves = getattr(ctx, "game_moves", None) if ctx is not None else None
     return {m.rstrip("+#") for m in moves[-2:]} if moves else None
+
+
+def _review_claim_issues(text: str, ctx) -> list:
+    """A move of the game the turn is about, told as a mistake against the engine's scan (src/review_claims.py)."""
+    pgn = getattr(ctx, "review_pgn", None)
+    if not pgn:
+        return []
+    from src.review_claims import judge
+
+    return judge(text, pgn)
 
 
 def _fail_open(fn, *args) -> list:
@@ -8313,6 +8326,8 @@ def _check_sentence(sentence: str, ctx: CheckContext) -> list[str]:
               + _detector("check_claim", ctx, _fail_open(_check_claim_issues, text, ctx))
               # a material claim with no amount, by the sign of the balance (review-miss 03.11)
               + _detector("material_direction", ctx, _fail_open(_material_direction_issues, lowered, ctx))
+              # a sound move of the reviewed game called a mistake, a blunder, a missed chance, or bettered (03.12)
+              + _detector("review_unlisted", ctx, _fail_open(_review_claim_issues, text, ctx))
               + _asked_motif_issues(lowered, text, ctx) + _composition_issues(lowered, text, ctx)
               # ECO codes, variations named after a person, «usually X» — by the ECO book (prod check 29.10)
               + opening_book_issues(law_text, ctx))

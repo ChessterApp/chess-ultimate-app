@@ -3399,6 +3399,11 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             logger.debug("solution lines failed", exc_info=True)
         # A game on the board: the coach's moves are the engine's — «я ответил Кc6» with no such move is
         # not shown (src/answer_check._coach_move_issues; stand, 2026-10-12).
+        # The game the answer is about — the one reviewed this turn, else the finished game on the board: a move of it
+        # called a mistake or bettered is judged against that game's scan (src/review_claims.py, 03.12). Not a game in
+        # progress: nothing of it is scanned, and the coach gives hints there.
+        if not (active_board.kind == "game" and (active_board.game_state or {}).get("status") == "playing"):
+            check_ctx.review_pgn = review_pgn or (getattr(active_board, "pgn", None) or None)
         if active_board.kind == "game" and active_board.game_state:
             check_ctx.game_engine_moves = _engine_moves(active_board.game_state)
             check_ctx.game_moves = list(active_board.game_state.get("moves") or [])
@@ -3560,6 +3565,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
 
                 if tool_name in GAME_TRAIL_TOOLS:
                     session.note_game_tools()
+                if tool_name == "find_critical_moments" and isinstance(args, dict) and args.get("pgn"):
+                    check_ctx.review_pgn = args["pgn"]  # the game the model had scanned (src/review_claims.py)
                 # What the database said this turn: «база ничего не вернула» is told only after an empty search.
                 noted = len(getattr(check_ctx, "db_results", None) or [])
                 note_tool_result(check_ctx, tool_name, result, shown=not session.board_lock_strict)

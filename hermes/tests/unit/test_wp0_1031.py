@@ -280,6 +280,7 @@ PLAN_NAMES = {
     "material_direction",
     "castle_state",
     "unshown_board_voice", "unshown_board",  # voice 11.11 (src/unshown_board.py)
+    "review_unlisted",  # 03.12 (src/review_claims.py)
 }
 
 
