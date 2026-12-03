@@ -16,6 +16,7 @@ from __future__ import annotations
 import contextvars
 import functools
 import logging
+import os
 import time
 from typing import Optional
 
@@ -437,9 +438,69 @@ def _verdict(loss: Optional[float], after_pawns: Optional[float], mover: chess.C
     return "a sound move — it keeps the evaluation"
 
 
+# An idea within this of the game's own move is its equal: the note's own word for a move that gives up less is
+# «a sound move — it keeps the evaluation» (INACCURACY), so the comparison cannot call the other one stronger.
+EQUAL_PAWNS = INACCURACY
+# The comparison's one search of the two moves (critical_moments._verify_claim): its bound within the turn's wait for
+# the idea note (COACH_ENGINE_NOTE_WAIT_MS, after the note's own two short looks).
+COMPARE_MS = int(os.environ.get("COACH_IDEA_COMPARE_MS", "1200"))
+
+
+def _against_played(board: chess.Board, played: Optional[str], items: list) -> Optional[str]:
+    """The idea beside the move the game made at that moment (*played*, SAN): which is stronger and by how much, or
+    that they are equal — by ONE deeper search of just the two moves, the check the review's moments get
+    (critical_moments._verify_claim; its verdicts are kept, so the same question has the same answer). Without it the
+    model had the idea's evaluation and nothing of the game's move and chose between them itself — «8.Qxb7 давало
+    лучшие шансы, чем 8.Nc3» in the Opera Game, where the two are a few tenths apart (tester 02.12). Two separate short
+    looks do not do: on the stand 03.12 they put Qxb7 at +3.0 and at +3.5 against Nc3's +2.6 — «equal» in one answer,
+    «stronger by 0.9» in the next. A search that did not get deep enough says so, and the model is told not to choose."""
+    if not played:
+        return None
+    try:
+        move = board.parse_san(played)
+    except ValueError:
+        return None
+    san = board.san(move)
+    number = f"{board.fullmove_number}{'.' if board.turn == chess.WHITE else '...'}"
+    after = board.copy(stack=False)
+    after.push(move)
+    if after.is_checkmate():
+        return f"- The game's own move here, {number}{san}, is checkmate: no other move is better."
+    from src.tools.critical_moments import _verify_claim
+
+    said = []
+    for item in items:
+        idea = item.get("san")
+        if not idea or idea == san or item.get("mate") or item.get("draw"):
+            continue
+        try:
+            gain = _verify_claim(board, move.uci(), board.parse_san(idea).uci(), COMPARE_MS)  # the idea over the game's move
+        except Exception:  # noqa: BLE001
+            logger.debug("hypothetical: comparison of %s with the game's %s failed", idea, san, exc_info=True)
+            gain = None
+        if gain is None:
+            said.append(f"{idea} and the game's {san} have not been compared deeply enough: do not say which of the "
+                        f"two is stronger")
+        elif abs(gain) <= EQUAL_PAWNS:
+            said.append(f"{idea} and the game's {san} are EQUALLY good (within {EQUAL_PAWNS} pawns by a deeper search "
+                        f"of the two): do not call either of them stronger, more precise, faster or the better chance "
+                        f"— say they are equal and how the two differ in character")
+        elif gain > 0:
+            said.append(f"{idea} is stronger than the game's {san}, by about {abs(gain):.1f} pawns (a deeper search of "
+                        f"the two)")
+        else:
+            said.append(f"the game's {san} is stronger than {idea}, by about {abs(gain):.1f} pawns (a deeper search of "
+                        f"the two)")
+    if not said:
+        return None
+    told = "; ".join(said)
+    return f"- The game's own move here was {number}{san}. " + told[0].upper() + told[1:] + "."
+
+
 def hypothetical_notes(fen: str, moves: list[dict], movetime_ms: int = 300,
-                       reveal_best: bool = True) -> Optional[dict]:
-    """Engine facts for the legal *moves* (items with a ``move``) from *fen*.
+                       reveal_best: bool = True, played: Optional[str] = None) -> Optional[dict]:
+    """Engine facts for the legal *moves* (items with a ``move``) from *fen*. *played*: the move the game made from
+    this position (an earlier moment of a finished game) — the ideas are then compared with it (_against_played).
 
     Returns {"note": text for the turn context, "fens": positions after the
     moves, "items": per-move data} or None when nothing could be analysed.
@@ -537,6 +598,13 @@ def hypothetical_notes(fen: str, moves: list[dict], movetime_ms: int = 300,
                       "reply": reply, "facts": facts, "headline": headline})
     if not lines:
         return None
+    try:
+        compared = _against_played(board, played, items)
+    except Exception:  # noqa: BLE001 — the ideas' own facts stand without it
+        logger.debug("hypothetical: comparison with the game's move failed", exc_info=True)
+        compared = None
+    if compared:
+        lines.append(compared)
     return {"note": "\n".join(lines), "fens": fens, "items": items}
 
 
@@ -563,6 +631,38 @@ def _safe_squares(board: chess.Board, sq: chess.Square) -> list[str]:
     return out
 
 
+def _really_lost(after: chess.Board, reply: chess.Move, sq: chess.Square) -> bool:
+    """The piece on *sq* is lost to *reply* whatever its side answers: after each legal answer the replying side still
+    comes out ahead by exchange count (its best capture on the piece's square or on the square the answer went to) —
+    the count position_facts.fork_holds makes, for one target and any gain. «No safe square» alone is not it: in check
+    a piece has no move at all, and the queen that takes the attacking queen back loses nothing (8.Qxb7 Qb4+ 9.Qxb4:
+    «the queen on b7 is TRAPPED … lost», stand 03.12). The lesson tutor keeps the earlier reading (turn_facts.suspended)."""
+    try:
+        from src.position_facts import _best_capture, _material, _vetting
+
+        if not _vetting():
+            return True
+        mover = after.turn
+        start = _material(after, mover)
+        b = after.copy(stack=False)
+        b.push(reply)
+        for answer in b.legal_moves:
+            b2 = b.copy(stack=False)
+            b2.push(answer)
+            if b2.is_checkmate() or b2.is_stalemate():
+                return False
+            squares = {answer.to_square}
+            piece = b2.piece_at(sq)
+            if piece is not None and piece.color != mover:
+                squares.add(sq)
+            if _material(b2, mover) + _best_capture(b2, squares) - start < 1:
+                return False
+        return True
+    except Exception:  # noqa: BLE001 — an outcome that cannot be proved is not told
+        logger.debug("hypothetical: trapped-piece check failed", exc_info=True)
+        return False
+
+
 def _reply_point(after: chess.Board, reply_san: str) -> Optional[str]:
     """What the opponent's best reply does, when it is concrete: a fork, an
     attack on a piece that has no safe square left (a trapped piece — 6.b3? b5
@@ -584,7 +684,7 @@ def _reply_point(after: chess.Board, reply_san: str) -> Optional[str]:
             continue
         if _VALUE[piece.piece_type] <= _VALUE[b.piece_type_at(move.to_square)] and b.attackers(victim_side, sq):
             continue  # attacked by an equal or bigger piece and defended: not lost
-        if not _safe_squares(b, sq):
+        if not _safe_squares(b, sq) and _really_lost(after, move, sq):
             trapped.append(f"the {'white' if piece.color else 'black'} {chess.piece_name(piece.piece_type)} "
                            f"on {chess.square_name(sq)}")
     bits = []

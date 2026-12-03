@@ -1575,9 +1575,9 @@ def review_block(result: dict, card: Optional[dict] = None, told: bool = False, 
         if pending:
             lines.append(f"{pending} more possible moment{'s are' if pending != 1 else ' is'} still being checked "
                          "deeper: do not say the list is complete.")
-    lines.append("A move of the game that is not listed is NOT a missed chance: when the engine's lines for its "
-                 "position put another move a few tenths higher, the two are equally good — never say the other move "
-                 "was stronger, faster or gave better chances.")
+    from src.review_moments import NOT_LISTED_RULE
+
+    lines.append(NOT_LISTED_RULE)
     if on_card:
         lines.append(
             "Explain in your own words what went wrong and what was better. Set a position on the board only when "

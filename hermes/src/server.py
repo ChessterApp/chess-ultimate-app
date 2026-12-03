@@ -2941,6 +2941,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
 
                 hypo_future = _engine_pool.submit(
                     hypothetical_notes, idea_fen, legal_named, idea_movetime, not idea_live,
+                    past["played"] if past and not idea_live else None,  # the idea beside the game's own move
                 )
                 hypo_future.add_done_callback(
                     lambda f, sid=session.id, bid=active_board.id: _after_ideas(f, sid, bid))
@@ -6177,7 +6178,8 @@ async def coach_voice_idea(body: VoiceIdeaRequest, request: Request):
         if legal and config.COACH_HYPOTHETICAL_NOTE:
             from src.hypothetical import hypothetical_notes
 
-            hypo = hypothetical_notes(fen, legal, config.COACH_VOICE_IDEA_MOVETIME_MS, not body.live_game)
+            hypo = hypothetical_notes(fen, legal, config.COACH_VOICE_IDEA_MOVETIME_MS, not body.live_game,
+                                      past["played"] if past and not body.live_game else None)
         return {
             "note": voice_idea_note(moves, hypo, bool(body.live_game), language=_spoken_language(body.text),
                                     where=past["label"] if past else None),

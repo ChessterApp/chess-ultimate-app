@@ -346,6 +346,14 @@ def moments_line(card: Any, language: Optional[str] = None, spoken: bool = False
                              moves=", ".join(played_label(m) for m in moments))
 
 
+# Told with every review, whichever way it reached the model — the server's review step (prompt_builder.review_block)
+# or the model's own find_critical_moments call (stand 03.12: asked «были ли у белых упущенные возможности?» about the
+# Opera Game, the model called the tool, got one moment — Black's — and added «вместо 10.Nxb5 было 10.Bxf6!» of its own).
+NOT_LISTED_RULE = ("A move of the game that is not listed is NOT a missed chance: when the engine's lines for its "
+                   "position put another move a few tenths higher, the two are equally good — never say the other move "
+                   "was stronger, faster or gave better chances.")
+
+
 def card_note(card: Any, told: bool = False, found: Optional[int] = None) -> str:
     """What the model is told about the card of the review (English): its moments are the review's moments — the
     same count, the same moves. *told*: the server has written ``moments_line`` at the head of the answer (the text

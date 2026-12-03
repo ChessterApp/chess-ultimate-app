@@ -728,7 +728,11 @@ def describe_move(board: chess.Board, move: chess.Move) -> str:
         and (p.piece_type == chess.KING or VALUES[p.piece_type] >= 3)
     ]
     moved = VALUES[board.piece_type_at(move.from_square)]
-    if len(targets) >= 2:
+    # «A fork» is an outcome — it wins something — so it is said only when it holds by exchange count against every
+    # reply (fork_holds, as the fork facts are vetted since 31.10). 8.Qxb7 Qb4+ in the Opera Game attacks the king, the
+    # bishop c4 and the queen b7, and 9.Qxb4 simply trades queens: the note called it a fork and the coach told the
+    # student the queen was lost (stand 03.12, the tester's question about move 8).
+    if len(targets) >= 2 and (not _vetting() or fork_holds(board, move, targets)):
         bits.append(f"a fork of {_pieces(after, targets)}")
     elif after.is_check():
         bits.append("with check")

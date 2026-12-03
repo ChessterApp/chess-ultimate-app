@@ -645,11 +645,13 @@ def _handle_find_critical_moments(args: dict, **kwargs) -> str:
     if isinstance(result, dict) and "error" not in result:
         # The card the student gets with this result (src/tool_summaries.build_summary): the model is told its
         # moments and their count with the moments themselves — «три ключевых момента» over a card of six (18.11).
-        from src.review_moments import build_review_moments, card_note
+        from src.review_moments import NOT_LISTED_RULE, build_review_moments, card_note
 
         note = card_note(build_review_moments(result, pgn=args.get("pgn")), found=result.get("moments_found"))
         if note:
             result = {**result, "card_note": note}
+        # The whole game was scanned: what is not in ``critical_moments`` is not a mistake of either side.
+        result = {**result, "not_listed": "This list is the engine's scan of every move of both sides. " + NOT_LISTED_RULE}
     return json.dumps(result, indent=2, ensure_ascii=False)
 
 
