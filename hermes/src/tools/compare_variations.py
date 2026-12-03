@@ -102,6 +102,17 @@ def _handle_compare_variations(args: dict, **kwargs) -> str:
         else:
             result["variations"] = [{k: x for k, x in v.items() if k != "moves"} for v in result["variations"][:1]]
         result["game_note"] = GAME_TOOL_NOTE
+    # The same word on close lines as analyze_position gives (02.12), which this tool never had: on production
+    # 03.12 its scores alone made the coach call 8.Qxb7 better than the Opera Game's 8.Nc3.
+    if isinstance(result, dict) and result.get("variations"):
+        from src.tools.stockfish import close_lines_note
+
+        note = close_lines_note(
+            {"lines": [{"pv": v.get("moves") or "", "score": v.get("score"),
+                        **({"mate_in": v["mate_in"]} if "mate_in" in v else {})} for v in result["variations"]]},
+            None if turn else args.get("fen"))
+        if note:
+            result = {**result, "equal_moves_note": note}
     return json.dumps(result, indent=2)
 
 

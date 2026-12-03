@@ -851,7 +851,8 @@ def _handle_analyze_position(args: dict, **kwargs) -> str:
         from src.game_mode import GAME_TOOL_NOTE
 
         result["game_note"] = GAME_TOOL_NOTE
-    note = close_lines_note(result) if isinstance(result, dict) else None
+    # (the deeper look at the first two moves only outside a game: there the lines are cut, and the coach hints)
+    note = close_lines_note(result, None if turn else args.get("fen")) if isinstance(result, dict) else None
     if note:
         result = {**result, "equal_moves_note": note}
     return json.dumps(result, indent=2)
@@ -863,9 +864,19 @@ def _handle_analyze_position(args: dict, **kwargs) -> str:
 CLOSE_LINES_PAWNS = 0.5
 
 
-def close_lines_note(result: dict) -> str | None:
+# A first line further ahead than CLOSE_LINES_PAWNS but by less than this is checked by one deeper search of just the
+# two moves before the model is left to read the gap as «stronger» (prod 03.12: compare_variations put 8.Qxb7 half a
+# pawn to 1.4 pawns above the Opera Game's 8.Nc3 depending on its depth, and the coach said «лучше 8.Фxb7» in the
+# very turn whose idea note — the same two moves searched together — had them equal).
+CLOSE_CHECK_PAWNS = 1.5
+
+
+def close_lines_note(result: dict, fen: str | None = None) -> str | None:
     """What to tell the model with an analysis whose first lines are within CLOSE_LINES_PAWNS of each other: the
-    moves are equal choices. None when the first line stands apart, is a mate, or there is one line."""
+    moves are equal choices. With *fen*, a first line up to CLOSE_CHECK_PAWNS ahead of the second is checked by the
+    deeper search of the two moves the review's moments and the idea note use (critical_moments._verify_claim, its
+    verdict kept): equal there, the two are told as equal. None when the first line stands apart, is a mate, or
+    there is one line."""
     try:
         lines = [ln for ln in (result.get("lines") or []) if (ln.get("pv") or "").split()]
         if len(lines) < 2 or lines[0].get("mate_in") is not None:
@@ -874,7 +885,7 @@ def close_lines_note(result: dict) -> str | None:
         close = [ln for ln in lines[1:] if ln.get("mate_in") is None
                  and abs(top - float(ln.get("score") or 0.0)) <= CLOSE_LINES_PAWNS]
         if not close:
-            return None
+            return _deeper_equal_note(lines, fen)
         moves = [(ln.get("pv") or "").split()[0] for ln in [lines[0], *close]]
         return (f"The first moves of {len(moves)} lines ({', '.join(moves)}) are within {CLOSE_LINES_PAWNS} pawns of "
                 "each other: equally good at this depth, their order may change deeper. Do not call one of them "
@@ -882,6 +893,32 @@ def close_lines_note(result: dict) -> str | None:
                 "chance.")
     except Exception:  # noqa: BLE001
         return None
+
+
+def _deeper_equal_note(lines: list, fen: str | None) -> str | None:
+    """The first two lines' moves by one deeper search of just the two (see CLOSE_CHECK_PAWNS); None unless that
+    search puts them within hypothetical.EQUAL_PAWNS of each other."""
+    if not fen or lines[1].get("mate_in") is not None:
+        return None
+    gap = abs(float(lines[0].get("score") or 0.0) - float(lines[1].get("score") or 0.0))
+    if gap > CLOSE_CHECK_PAWNS:
+        return None
+    import chess
+
+    from src.hypothetical import COMPARE_MS, EQUAL_PAWNS
+    from src.tools.critical_moments import _verify_claim
+
+    first, second = (lines[0]["pv"].split()[0], lines[1]["pv"].split()[0])
+    board = chess.Board(fen)
+    if any(chess.Move.from_uci(m) not in board.legal_moves for m in (first, second)):
+        return None
+    deeper = _verify_claim(board, second, first, COMPARE_MS)  # how much better the first is than the second
+    if deeper is None or abs(deeper) > EQUAL_PAWNS:
+        return None
+    return (f"By a deeper search of just the two, {first} and {second} are equally good (within {EQUAL_PAWNS} pawns): "
+            "the gap between their scores above is this search's depth, not a difference in strength. Do not call "
+            "one of them stronger or better than the other, and never call a game's move among them a mistake or a "
+            "missed chance.")
 
 
 registry.register(
