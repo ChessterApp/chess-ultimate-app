@@ -26,6 +26,10 @@ import { CacheAuthSync } from "@/lib/cache/CacheAuthSync"
 // Pages where the navigation should be hidden
 const HIDE_NAV_PATHS = ['/sign-in', '/sign-up', '/', '/onboarding', '/admin', '/for-schools/start', '/landing-test', '/games/tug-of-war']
 
+// Registration screens: keep the top NavBar (parents need the language switch)
+// but drop the bottom nav so it never sits between the form and the keyboard.
+const HIDE_BOTTOM_NAV_PATHS = ['/register', '/welcome', '/family/join']
+
 // Routes whose pages were built against MUI's CssBaseline reset. The MUI theme
 // itself is provided on every route (so the shell tree never changes shape);
 // only the global CssBaseline is limited to these.
@@ -41,6 +45,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
   // is intentionally left untouched. Reset by the page on unmount/phase change.
   const [chromeHidden, setChromeHidden] = useState(false)
   const mobileNavHidden = hideNav || chromeHidden
+  const bottomNavHidden = mobileNavHidden || HIDE_BOTTOM_NAV_PATHS.some(path => pathname?.startsWith(path))
 
   // Apply dark mode class to <html> on every page load
   const { isDark } = useDarkMode()
@@ -93,7 +98,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
             )}
 
             {/* Main content area */}
-            <main className={`flex-1 min-w-0 ${mobileNavHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
+            <main className={`flex-1 min-w-0 ${bottomNavHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
               <Suspense fallback={<PageSkeleton />}>
                 {/* Static marketing test page — no user data, skip the sync gate */}
                 {pathname?.startsWith('/landing-test') ? children : (
@@ -105,8 +110,9 @@ export default function ClientShell({ children }: { children: ReactNode }) {
             </main>
 
             {/* Mobile bottom nav — hidden on desktop, hidden on auth pages,
-                hidden while an in-game page requests full-screen chrome. */}
-            {!mobileNavHidden && (
+                registration screens, and while an in-game page requests
+                full-screen chrome. */}
+            {!bottomNavHidden && (
               <div className="md:hidden">
                 <BottomNavigation />
               </div>

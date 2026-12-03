@@ -16,13 +16,14 @@
  */
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useBranding } from '@/contexts/OrganizationContext';
 import { usePhaseHistory } from '@/hooks/usePhaseHistory';
+import usePinAboveKeyboard from '@/hooks/usePinAboveKeyboard';
 import {
   persistWelcomeOnboardingUrl,
   persistBranchWelcomeUrl,
@@ -78,6 +79,10 @@ export default function WelcomeFlow({
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [trialLoading, setTrialLoading] = useState(false);
   const [trialError, setTrialError] = useState<string | null>(null);
+
+  // Keep the search field above the phone keyboard as results come and go.
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const { spacerPx } = usePinAboveKeyboard(searchInputRef, [query, results?.length, searching]);
 
   // Persist where onboarding started so the sign-up guard can bounce an
   // abandoned bare sign-up back here (white-label domains only). Runs once on
@@ -287,7 +292,10 @@ export default function WelcomeFlow({
   }, [trialLoading, branchToken, isSignedIn, router, t]);
 
   return (
-    <div className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
+    <div
+      className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]"
+      style={spacerPx ? { paddingBottom: `calc(${spacerPx}px + env(safe-area-inset-bottom))` } : undefined}
+    >
       <div className="w-full max-w-md bg-white md:bg-white rounded-3xl md:rounded-3xl p-6 md:p-8 mt-4 md:mt-0 shadow-xl">
         <div className="text-center mb-6">
           <div className="bg-white rounded-full inline-flex items-center justify-center shadow-lg w-24 h-24 md:w-28 md:h-28 overflow-hidden">
@@ -317,6 +325,7 @@ export default function WelcomeFlow({
             isOnline={isOnline}
             query={query}
             onQueryChange={setQuery}
+            inputRef={searchInputRef}
             searching={searching}
             results={results}
             searchError={searchError}
@@ -346,6 +355,7 @@ function SearchStep({
   isOnline,
   query,
   onQueryChange,
+  inputRef,
   searching,
   results,
   searchError,
@@ -358,6 +368,7 @@ function SearchStep({
   isOnline: boolean;
   query: string;
   onQueryChange: (v: string) => void;
+  inputRef: RefObject<HTMLInputElement | null>;
   searching: boolean;
   results: StudentResult[] | null;
   searchError: string | null;
@@ -385,6 +396,7 @@ function SearchStep({
         </label>
         <input
           id="welcome-search"
+          ref={inputRef}
           type="text"
           autoComplete="off"
           autoCorrect="off"

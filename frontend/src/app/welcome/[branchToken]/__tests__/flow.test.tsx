@@ -107,6 +107,14 @@ describe('WelcomeFlow', () => {
     expect(container.querySelector('#welcome-search')).not.toBeNull();
   });
 
+  it('keeps the search field at 16px (text-base) so iOS does not zoom on focus', () => {
+    const { container } = renderFlow();
+    const input = container.querySelector('#welcome-search');
+    expect(input?.classList.contains('text-base')).toBe(true);
+    // No keyboard → no spacer padding on the page wrapper.
+    expect((container.firstElementChild as HTMLElement).style.paddingBottom).toBe('');
+  });
+
   it('persists the welcome URL in sessionStorage on mount', () => {
     sessionStorage.clear();
     renderFlow();

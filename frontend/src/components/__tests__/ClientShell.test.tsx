@@ -1,6 +1,37 @@
-import { describe, it, expect } from 'vitest'
+// @vitest-environment jsdom
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { readFileSync } from 'fs'
 import { join } from 'path'
+import { cleanup, render, screen } from '@testing-library/react'
+import type { ReactNode } from 'react'
+
+let pathname = '/dashboard'
+vi.mock('next/navigation', () => ({ usePathname: () => pathname }))
+
+const { Pass } = vi.hoisted(() => ({
+  Pass: ({ children }: { children?: ReactNode }) => children ?? null,
+}))
+
+vi.mock('@/components/Navbar', () => ({ default: () => <nav data-testid="top-nav" /> }))
+vi.mock('@/components/ui/BottomNavigation', () => ({ BottomNavigation: () => <nav data-testid="bottom-nav" /> }))
+vi.mock('@/components/ui/DesktopSidebar', () => ({ default: () => null }))
+vi.mock('@/components/SubscriptionProvider', () => ({ default: Pass }))
+vi.mock('@/components/OfflineBanner', () => ({ default: Pass }))
+vi.mock('@/components/ToastProvider', () => ({ default: Pass }))
+vi.mock('@/components/UnhandledErrorBoundary', () => ({ default: () => null }))
+vi.mock('@/components/SyncBoundary', () => ({ default: Pass }))
+vi.mock('@/components/SyncIndicator', () => ({ default: () => null }))
+vi.mock('@/components/KeyboardShortcutsHelp', () => ({ default: () => null }))
+vi.mock('@/components/access/LockedRedirectListener', () => ({ default: () => null }))
+vi.mock('@/components/premium/PremiumCelebrationGate', () => ({ default: () => null }))
+vi.mock('@/hooks/useDarkMode', () => ({ useDarkMode: () => ({ isDark: false }) }))
+vi.mock('@/hooks/useKeyboardShortcuts', () => ({
+  useKeyboardShortcuts: () => ({ showHelp: false, setShowHelp: () => {} }),
+}))
+vi.mock('@/lib/engine/warmup', () => ({ prewarmEngines: vi.fn(), warmMaiaLazy: vi.fn() }))
+vi.mock('@/lib/cache/CacheAuthSync', () => ({ CacheAuthSync: () => null }))
+
+import ClientShell from '../ClientShell'
 
 /**
  * ClientShell - Suspense Boundary Tests
@@ -104,5 +135,33 @@ describe('ClientShell MUI provider (stable tree)', () => {
   it('does not statically import engine singletons into the shell', () => {
     expect(source).not.toContain('@/lib/engine/stockfishSingleton')
     expect(source).not.toContain('@/lib/engine/maiaSingleton')
+  })
+})
+
+describe('ClientShell registration screens (no bottom nav)', () => {
+  afterEach(cleanup)
+
+  function renderAt(path: string) {
+    pathname = path
+    const { container } = render(<ClientShell><p>page</p></ClientShell>)
+    return container.querySelector('main') as HTMLElement
+  }
+
+  it.each(['/register', '/welcome/abc', '/welcome/abc/registered', '/family/join/tok'])(
+    '%s hides the bottom nav and its padding but keeps the top NavBar',
+    (path) => {
+      const main = renderAt(path)
+      expect(screen.queryByTestId('bottom-nav')).toBeNull()
+      expect(screen.getByTestId('top-nav')).toBeTruthy()
+      expect(main.className).not.toContain('pb-[calc(4rem')
+      expect(screen.getByText('page')).toBeTruthy()
+    },
+  )
+
+  it('/dashboard keeps both navs and the bottom-nav padding', () => {
+    const main = renderAt('/dashboard')
+    expect(screen.getByTestId('bottom-nav')).toBeTruthy()
+    expect(screen.getByTestId('top-nav')).toBeTruthy()
+    expect(main.className).toContain('pb-[calc(4rem+env(safe-area-inset-bottom))]')
   })
 })
