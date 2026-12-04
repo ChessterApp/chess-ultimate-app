@@ -20,6 +20,26 @@ from typing import Optional
 REVEALED = "revealed"
 
 
+def guarded(session, board_rec):
+    """The board the guards read: *board_rec* itself, or — when it shows a task the student left unsolved and may
+    come back to (src/tasks.left_here) — a stand-in that still holds that task as its puzzle, so its solution is
+    kept from the answer's words and from the board's arrows exactly as while the panel was open. Once the student
+    asks for the solution the task is ``shown`` (tasks.shown_left) and the board is theirs again."""
+    try:
+        from src import tasks
+
+        entry = tasks.left_here(session, board_rec)
+    except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
+        entry = None
+    if not entry:
+        return board_rec
+    puzzle = {"fen": entry["fen"], "solution": list(entry["solution"])}
+    if entry.get("puzzle_id"):
+        puzzle["puzzle_id"] = entry["puzzle_id"]
+    return SimpleNamespace(kind="puzzle", puzzle=puzzle, fen=board_rec.fen, id=getattr(board_rec, "id", None),
+                           left_task=entry)
+
+
 def secret_moves(board_rec) -> list[tuple[str, str]]:
     """The (from, to) squares of the solution moves still to be played of the unsolved puzzle on *board_rec*, in the
     solution's order — [] when the board is no puzzle, the puzzle is solved or left, or its solution was shown."""

@@ -65,6 +65,7 @@ from src.prompt_builder import (
     engine_note_block,
     hypothetical_block,
     conversation_language,
+    spoken_so_far,
     language_note,
     review_block,
     get_prompt_version,
@@ -1341,8 +1342,10 @@ def _puzzle_secret(session, board_id: Optional[str] = None) -> list:
     try:
         from src.solution_guard import secret_moves
 
+        from src.solution_guard import guarded
+
         board = (session.get_board(board_id) if board_id else None) or session.active_board()
-        return secret_moves(board) if board is not None else []
+        return secret_moves(guarded(session, board)) if board is not None else []
     except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
         return []
 
@@ -1354,8 +1357,10 @@ def _hint_safe(actions: list, session, board_id: Optional[str] = None) -> list:
     try:
         from src.solution_guard import withhold_solution
 
+        from src.solution_guard import guarded
+
         board = (session.get_board(board_id) if board_id else None) or session.active_board()
-        kept, withheld = withhold_solution(actions, board)
+        kept, withheld = withhold_solution(actions, guarded(session, board))
     except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
         logger.debug("solution guard failed", exc_info=True)
         return actions
@@ -1627,7 +1632,7 @@ def _session_language(session, locale: Optional[str]) -> tuple[str, str]:
     comments — the tester (2026-10-01) asked the coach to speak Russian and
     the comments stayed in the interface language."""
     texts = [m.content for m in reversed(session.messages) if m.role == "user"]
-    return conversation_language(texts, locale)
+    return conversation_language(texts, locale, spoken_so_far(session.messages))
 
 
 def _student_error_text(locale: Optional[str]) -> str:
@@ -2752,6 +2757,32 @@ async def coach_chat(body: CoachChatRequest, request: Request):
     # hint toward Qe2 for a puzzle solved by Qxf1+ — the solution was only in the turn that set it (prod,
     # 2026-10-13).
     puzzle_note = _puzzle_block(active_board)
+    # A task the student closed without solving, its position still on the board (src/tasks.left_here, 04.12): the
+    # turn knows its solution and keeps it as while the panel was open — until the student asks to be shown it.
+    puzzle_board = active_board   # the board the solution checks read: the puzzle's, or the left task's stand-in
+    if not puzzle_note and not live_game:
+        try:
+            from src import tasks as _left_tasks
+            from src.solution_guard import guarded
+            from src.tools.puzzles import asks_solution as _asks_solution
+
+            stand_in = guarded(session, active_board)
+            left_task = getattr(stand_in, "left_task", None)
+            if left_task:
+                puzzle_note = _puzzle_block(stand_in)
+                if puzzle_note and _asks_solution(body.message):
+                    _left_tasks.shown_left(session, left_task)   # theirs to hear now; no guard from here on
+                elif puzzle_note:
+                    puzzle_board = stand_in
+                    puzzle_note += (
+                        "\nThe student CLOSED this task without solving it; it waits for them (they can come back "
+                        "to it). Whatever they ask about this position now — its evaluation, a plan, the best move "
+                        "— answer in words about the position (material, the kings, what is under attack, what to "
+                        "look at) and do NOT name, describe or draw the solution's moves; say they can return to "
+                        "the task or ask to be shown its solution.")
+        except Exception:  # noqa: BLE001 — the turn goes on as before
+            logger.debug("left task lookup failed", exc_info=True)
+            puzzle_board = active_board
     # «Сдаюсь, покажи решение» on the puzzle: the system shows the verified solution (arrows) and hands the model
     # the exact line to say (src/tools/puzzles.puzzle_solution, 23.10 — left to the model, «Qf3+ Kg1 и Qh1#»
     # was told for a puzzle solved by Nh3#).
@@ -3370,7 +3401,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             try:
                 from src.tools.puzzles import solution_line
 
-                sol_line = solution_line(active_board)
+                sol_line = solution_line(puzzle_board)
                 check_ctx.puzzle_solution = sol_line["sans"] if sol_line else None
             except Exception:  # noqa: BLE001
                 check_ctx.puzzle_solution = None
@@ -3379,7 +3410,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             try:
                 from src.solution_guard import solution_split
 
-                check_ctx.puzzle_played, check_ctx.puzzle_secret = solution_split(active_board, body.message)
+                check_ctx.puzzle_played, check_ctx.puzzle_secret = solution_split(puzzle_board, body.message)
             except Exception:  # noqa: BLE001 — the check is a net, never a reason to lose the turn
                 check_ctx.puzzle_played, check_ctx.puzzle_secret = [], []
         # The lines that solve the task on the board, from the position the answer is about: a puzzle answer
@@ -3390,7 +3421,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             from src.answer_check_relations import add_solution_line, line_from
 
             if puzzle_note and check_ctx.puzzle_solution:
-                pz = getattr(active_board, "puzzle", None) or {}
+                pz = getattr(puzzle_board, "puzzle", None) or {}
                 add_solution_line(check_ctx, line_from(pz.get("fen"), check_ctx.puzzle_solution, check_ctx.current))
             if site_puzzle_hit and site_puzzle_hit.get("solution"):
                 add_solution_line(check_ctx, line_from(site_puzzle_hit.get("fen"), site_puzzle_hit["solution"],

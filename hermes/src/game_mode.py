@@ -1166,6 +1166,78 @@ def _better_words(state: dict, annotation: dict) -> str:
         return ""
 
 
+def better_line_facts(state: dict, annotation: dict) -> list[str]:
+    """What the better move does and does not do about the piece the student lost in the game — read off the board —
+    and where it leads, as the engine saw it when it judged the student's move (the line of that very search, from
+    the store: no new search).
+
+    The comment had the better move and nothing after it, and gave it a purpose of its own: «Your 7...Kf8 let
+    8.Qxc5+ win your bishop with check. You could have played 7...Kg6 instead. How could moving your king have helped
+    you protect your bishop?» — after 7...Kg6 White takes the bishop all the same, 8.Qxc5, only without check
+    (tester 04.12). [] when there is nothing to tell."""
+    try:
+        moves = list(state.get("moves") or [])
+        ply = int(annotation.get("ply") or 0)
+        if not annotation.get("best") or not 1 <= ply <= len(moves):
+            return []
+        before = _replay(moves[: ply - 1])
+        best = before.parse_san(str(annotation["best"]))
+        student = before.turn
+        after_best = before.copy(stack=False)
+        after_best.push(best)
+        out: list[str] = []
+        # The piece the game's reply took: can it be taken after the better move as well?
+        if len(moves) > ply:
+            actual = before.copy(stack=False)
+            actual.push(before.parse_san(moves[ply - 1]))
+            reply = actual.parse_san(moves[ply])
+            lost = actual.piece_at(reply.to_square)
+            there = after_best.piece_at(reply.to_square)
+            if (lost is not None and lost.color == student and actual.is_capture(reply) and there is not None
+                    and there.color == student and there.piece_type == lost.piece_type):
+                from src.board_math import see
+
+                # …and win it: a capture the better move has made a losing one (the piece is defended now) is the
+                # piece saved.
+                takes = [m for m in after_best.legal_moves if m.to_square == reply.to_square and see(after_best, m) > 0]
+                same = next((m for m in takes if m.from_square == reply.from_square), takes[0] if takes else None)
+                if same is not None:
+                    piece = f"{chess.piece_name(lost.piece_type)} on {chess.square_name(reply.to_square)}"
+                    differs = ""
+                    if actual.gives_check(reply) and not after_best.gives_check(same):
+                        differs = (" The difference is the check: in the game the capture came with check, after the "
+                                   "better move it comes without one, so the student gets a free move in return.")
+                    out.append(f"The better move does NOT save the {piece}: after it "
+                               f"{move_label(ply + 1, after_best.san(same))} ({move_words(after_best, same)}) is still "
+                               f"possible. Never say or ask that the better move protects, saves or defends that "
+                               f"piece.{differs}")
+        try:  # where the engine's own line goes after the better move
+            from src.game_engine import EVAL_DEPTH
+            from src.tools import stockfish
+
+            hit = stockfish.exact_get(before.fen(), EVAL_DEPTH, 1)
+            pv = ((hit or {}).get("lines") or [{}])[0].get("pv") or ""
+            ucis = pv.split() if isinstance(pv, str) else [str(u) for u in pv]
+            if ucis and ucis[0] == best.uci():
+                line, told = after_best.copy(stack=False), []
+                for i, uci in enumerate(ucis[1:3], start=1):
+                    move = chess.Move.from_uci(uci)
+                    if move not in line.legal_moves:
+                        break
+                    told.append(f"{move_label(ply + i, line.san(move))} ({move_words(line, move)})")
+                    line.push(move)
+                if told:
+                    out.append(f"After the better move the engine's own line goes on: {' '.join(told)}.")
+        except Exception:  # noqa: BLE001
+            logger.debug("better line: the engine's line failed", exc_info=True)
+        if out:
+            out.append("Speak of the better move by these facts only: do not give it a purpose they do not show.")
+        return out
+    except Exception:  # noqa: BLE001 — a comment is never lost over its facts
+        logger.debug("better line facts failed", exc_info=True)
+        return []
+
+
 def move_facts(state: dict) -> list[str]:
     """What the student's last move and the engine's reply did on the board, as plain facts for the comment.
 
@@ -1231,6 +1303,7 @@ def comment_prompt(board_rec: Board, locale: Optional[str], event: str = "move",
         facts.append(student_eval_words(int(last.get("eval_after") or 0)))
         if last.get("best"):
             facts.append(f"Better move was: {last['best']}{_better_words(state, last)}.")
+            facts.extend(better_line_facts(state, last))
         if state.get("moves"):
             facts.append(f"Your reply on the board: {state['moves'][-1]}.")
         facts.extend(move_facts(state))

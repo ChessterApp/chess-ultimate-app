@@ -187,6 +187,34 @@ def revealed(session, board) -> None:
         entry["status"] = SHOWN
 
 
+def left_here(session, board) -> Optional[dict]:
+    """The task the student left unsolved whose position *board* still shows — its start or a position along its
+    solution — on a board that is no puzzle's any more (the panel closed with ✕: ``reconcile``), or None.
+
+    A task left is a task to come back to («напиши „дальше“, чтобы вернуться к ней»): its solution stays the
+    student's to find. Until 04.12 the board became «their own position, no solution to guard», and the chip that
+    appears right there — «Оцени позицию» — had the coach write «20...Кb3 создаёт вилку на слона c1 и ладью a1» with
+    the arrows of a warm-up's first task (tester 04.12)."""
+    if board is None or getattr(board, "kind", None) in ("game", "puzzle") or not getattr(board, "fen", None):
+        return None
+    from src.boards import puzzle_line_keys
+
+    now = key_of(board.fen)
+    for entry in _record(session).values():
+        if entry.get("status") != LEFT or not entry.get("solution"):
+            continue
+        keys = puzzle_line_keys(entry.get("fen"), entry.get("solution"))
+        if now in keys[:-1]:  # the last key is the solved position: nothing left to find there
+            return entry
+    return None
+
+
+def shown_left(session, entry: Optional[dict]) -> None:
+    """The student asked for the solution of the task they had left: it is ``shown`` — told now, not theirs to solve."""
+    if entry and entry.get("status") == LEFT:
+        entry["status"] = SHOWN
+
+
 def left_all(session) -> list:
     """Every task still up is left unsolved — a game against the coach begins, the screen is the game's now. The
     tasks that were up."""

@@ -109,12 +109,44 @@ class TestLoad:
             time.sleep(1.5)
             return GAMES
 
+        # (the games themselves are waited for a little longer — the tests below; 04.12)
         sources = {"games": slow, "insights": lambda: INSIGHTS, "focus": lambda: FOCUS}
         started = time.monotonic()
-        with patch.object(daily_plan, "_sources", return_value=sources):
+        with patch.object(daily_plan, "_sources", return_value=sources), patch.object(daily_plan, "REVIEW_EXTRA_S", 0.0):
             plan = load_daily_plan("u1", budget_s=0.2)
         assert time.monotonic() - started < 1.0
         assert [c["type"] for c in plan["cards"]] == ["weak_spot", "play_coach"]
+
+    # 04.12 (tester): the first plan after a restart named a game saved from the Database as «the last game» — the
+    # read of the games against the coach had come late and was left out like any late source.
+    COACH = {"id": "coach-game:b1", "pgn": GAMES[0]["pgn"], "white": "Ты", "black": "Тренер (1200)", "source": "coach",
+             "student_color": "white", "created_at": "2099-01-01T00:00:00Z"}
+
+    def test_the_games_against_the_coach_are_waited_for_a_little_longer(self):
+        def slow():
+            time.sleep(0.5)
+            return [self.COACH]
+
+        sources = {"games": lambda: GAMES, "coach_games": slow, "insights": lambda: [], "focus": lambda: []}
+        with patch.object(daily_plan, "_sources", return_value=sources), patch.object(daily_plan, "REVIEW_EXTRA_S", 1.5), \
+                patch("src.engine_precompute.game_offered"):
+            plan = load_daily_plan("u1", budget_s=0.2)
+        assert plan["cards"][0]["type"] == "review_last_game" and plan["cards"][0]["game_id"] == "coach-game:b1"
+
+    def test_without_them_the_plan_names_no_last_game(self):
+        def never():
+            time.sleep(1.2)
+            return [self.COACH]
+
+        for coach in (never, lambda: None):   # late beyond the longer wait; not read (the database did not answer)
+            sources = {"games": lambda: GAMES, "coach_games": coach, "insights": lambda: INSIGHTS, "focus": lambda: FOCUS}
+            started = time.monotonic()
+            with patch.object(daily_plan, "_sources", return_value=sources), \
+                    patch.object(daily_plan, "REVIEW_EXTRA_S", 0.3), patch("src.engine_precompute.game_offered"):
+                plan = load_daily_plan("u1", budget_s=0.2)
+            assert time.monotonic() - started < 1.0
+            types = [c["type"] for c in plan["cards"]]
+            assert "review_last_game" not in types and "play_coach" in types and "weak_spot" in types
 
     def test_a_failing_source_is_left_out(self):
         def boom():

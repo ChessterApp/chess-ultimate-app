@@ -907,8 +907,24 @@ def _slight_latin(message: str) -> bool:
     return 0 < len(words) <= 2
 
 
-def conversation_language(user_messages, locale: Optional[str] = None) -> tuple[str, str]:
+def spoken_so_far(messages) -> Optional[str]:
+    """The language the coach's latest answer of the session is written in (ru / kk / en), or None when it has not
+    answered yet. *messages*: the session's messages, oldest first (objects with ``role`` and ``content``)."""
+    for m in reversed(list(messages or [])):
+        if getattr(m, "role", "") == "assistant":
+            found = _script_language(getattr(m, "content", "") or "")
+            if found:
+                return found
+    return None
+
+
+def conversation_language(user_messages, locale: Optional[str] = None, spoken: Optional[str] = None) -> tuple[str, str]:
     """The language the coach answers in next, and why.
+
+    *spoken*: the language the coach has been answering in this session (spoken_so_far). A word or two in Latin
+    letters does not turn that conversation English: a link pasted first carries no language, the coach asked for the
+    nickname in Russian, and «hikaru» made everything after it English — the answer, then the comments and the result
+    of a game played in that session (tester 04.12; the 01.12 rule looked only at what the student had written).
 
     *user_messages* are the student's messages, newest first (for a chat turn,
     the current one first). Returns a locale code and one of: "asked" — the
@@ -934,13 +950,16 @@ def conversation_language(user_messages, locale: Optional[str] = None) -> tuple[
                 slight = slight or script
             else:
                 newest_script = script
-    newest_script = newest_script or slight
+    why = "message"
+    if newest_script is None and slight:
+        # Nothing the student wrote has a language of its own: the conversation stays in the one it is in.
+        newest_script, why = (spoken, "conversation") if spoken else (slight, "message")
     if other:
         # A language the coach does not speak, asked for just now: the answer
         # says so and goes on in the language that would have been used.
         return (newest_script or _locale_code(locale)), f"unsupported:{other}"
     if newest_script:
-        return newest_script, "message"
+        return newest_script, why
     return _locale_code(locale), "interface"
 
 
@@ -970,6 +989,8 @@ def kazakh_terms_note(code: Optional[str]) -> str:
 _LANGUAGE_WHY = {
     "asked": "the language the student asked for; keep it until they ask otherwise",
     "message": "the language of the student's message",
+    "conversation": "the language this conversation is in; the student's last message is a name or a word in Latin "
+                    "letters, not a switch to English",
     "interface": "the student's interface language",
 }
 

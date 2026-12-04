@@ -284,11 +284,11 @@ def _language(session) -> str:
     """The session's language for its label: the student's (src/prompt_builder.conversation_language), else the
     coach's own answers' — a session of pastes alone carries none of the student's words."""
     try:
-        from src.prompt_builder import _script_language, conversation_language
+        from src.prompt_builder import _script_language, conversation_language, spoken_so_far
 
         messages = list(getattr(session, "messages", None) or [])
         users = [m.content for m in reversed(messages) if getattr(m, "role", "") == "user"]
-        code, why = conversation_language(users, None)
+        code, why = conversation_language(users, None, spoken_so_far(messages))
         if why != "interface":
             return code
         for m in reversed(messages):

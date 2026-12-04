@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import io
 import logging
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout, wait
 from typing import Any, Callable, Optional
@@ -40,6 +41,13 @@ RECENT_COACH_GAMES = 3
 MIN_REVIEW_PLIES = 8
 MAX_TITLE = 80
 BUDGET_S = 0.8
+# «Разбор последней партии» names one game, so it is offered only from a whole read of where games live — the saved
+# ones and the games against the coach. Right after a restart the read of the coach's games came late, the plan left
+# it out as any late source, and the card named an older game saved from the Database as the last one (tester 04.12,
+# the first entry after the update; 19.11 the same card for the same reason of a missing source). These two sources
+# get this much longer; without them still, the plan has no such card that time — the rest of it is shown.
+REVIEW_SOURCES = ("games", "coach_games")
+REVIEW_EXTRA_S = float(os.environ.get("COACH_PLAN_REVIEW_EXTRA_S", "1.7"))
 
 _ECO_RE = re.compile(r"^[A-E]\d\d$")
 _pool = ThreadPoolExecutor(max_workers=6, thread_name_prefix="daily-plan")
@@ -167,17 +175,20 @@ def build_daily_plan(
     focus: Optional[list] = None,
     names: Optional[set] = None,
     coach_games: Optional[list] = None,
+    review_known: bool = True,
 ) -> dict:
     """The plan from the student's rows (each source may be None: not read in time / failed). *names*: the student's
     linked Lichess / Chess.com usernames (src/game_owner.linked_names), None when not known. *coach_games*: their
-    finished games against the coach (src/coach_games.recent)."""
+    finished games against the coach (src/coach_games.recent). *review_known*: False when the games could not all be
+    read (REVIEW_SOURCES) — the plan then has no «review the last game» card."""
     coach_games = coach_games if isinstance(coach_games, list) else None
     games = games if isinstance(games, list) else []
     names = names if isinstance(names, set) else None
     insights = insights if isinstance(insights, list) else []
     focus = focus if isinstance(focus, list) else []
     cards: list[dict] = []
-    for build in (lambda: _review_card(games, insights, names, coach_games), lambda: _weak_spot_card(focus, insights),
+    for build in (lambda: _review_card(games, insights, names, coach_games) if review_known else None,
+                  lambda: _weak_spot_card(focus, insights),
                   lambda: _opening_card(games, names)):
         try:
             card = build()
@@ -219,6 +230,9 @@ def load_daily_plan(user_id: str, budget_s: float = BUDGET_S) -> dict:
         except Exception:  # noqa: BLE001 — a pool that cannot start still gives the minimal plan
             logger.debug("daily plan source %s not started", name, exc_info=True)
     wait(list(futures.values()), timeout=budget_s)
+    late = [futures[name] for name in REVIEW_SOURCES if name in futures and not futures[name].done()]
+    if late and REVIEW_EXTRA_S > 0:
+        wait(late, timeout=REVIEW_EXTRA_S)
     rows: dict[str, Any] = {}
     for name, future in futures.items():
         if not future.done():
@@ -228,8 +242,11 @@ def load_daily_plan(user_id: str, budget_s: float = BUDGET_S) -> dict:
             rows[name] = future.result(timeout=0)
         except (FutureTimeout, Exception):  # noqa: BLE001
             logger.debug("daily plan source %s failed", name, exc_info=True)
+    review_known = all(isinstance(rows.get(name), list) for name in REVIEW_SOURCES if name in futures)
+    if not review_known:
+        logger.info("daily plan: the games were not all read — no review card this time")
     plan = build_daily_plan(rows.get("games"), rows.get("insights"), rows.get("focus"), rows.get("names"),
-                            rows.get("coach_games"))
+                            rows.get("coach_games"), review_known=review_known)
     _offer_review_game(user_id, plan, [g for k in ("coach_games", "games") if isinstance(rows.get(k), list)
                                        for g in rows[k]])
     return plan

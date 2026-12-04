@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 03.12 (инструмент сравнения вариантов называет близкие ходы равными; один совет на одну позицию: разбор партии с тренером называет тот же ход «лучше», что тренер назвал в партии; спорный «момент» разбора не показывается, пока движок не перепроверил его глубже; близкие по оценке ходы тренеру поданы как равные; «вилка» и «фигура поймана» говорятся только с доказательством, идея ученика сравнивается с ходом партии одним расчётом, нормальный ход партии, названный ошибкой, не показывается; язык, о котором попросили для одного объяснения, действует на один ответ; язык ответа: ник или одно-два слова латиницей не переводят разговор на английский; скорость: «рокировка», сказанная в партии словами, играется сервером сразу, без лишнего круга модели; каждый ответ тренера несёт время своих этапов на сервере — чтобы замер со страницы отделял дорогу от работы сервера; плюс одна просьба: прислать разбивку времени ходов из журнала) — включает всё из версий 06.10 … 30.11-2
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 04.12 (ник после ссылки не переводит разговор на английский; решение брошенной задачи остаётся закрытым; комментарий знает, чего «лучший ход» не спасает; карточка «Разбор последней партии» — только по полному списку партий; инструмент сравнения вариантов называет близкие ходы равными; один совет на одну позицию: разбор партии с тренером называет тот же ход «лучше», что тренер назвал в партии; спорный «момент» разбора не показывается, пока движок не перепроверил его глубже; близкие по оценке ходы тренеру поданы как равные; «вилка» и «фигура поймана» говорятся только с доказательством, идея ученика сравнивается с ходом партии одним расчётом, нормальный ход партии, названный ошибкой, не показывается; язык, о котором попросили для одного объяснения, действует на один ответ; язык ответа: ник или одно-два слова латиницей не переводят разговор на английский; скорость: «рокировка», сказанная в партии словами, играется сервером сразу, без лишнего круга модели; каждый ответ тренера несёт время своих этапов на сервере — чтобы замер со страницы отделял дорогу от работы сервера; плюс одна просьба: прислать разбивку времени ходов из журнала) — включает всё из версий 06.10 … 30.11-2
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -6,6 +6,8 @@
 > (тому же, что обновлял его в прошлый раз). Больше ничего писать не нужно. Это повторное
 > обновление: всё, что уже сделано в прошлый раз (миграции, база задач, переменные), Claude
 > проверит и пропустит, так что займёт 10–15 минут. В конце Claude пришлёт отчёт.
+>
+> **04.12 ставится поверх 03.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–107): только код Hermes, без пакетов и миграций; новая переменная необязательна.
 >
 > **03.12 ставится поверх 02.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–106): только код Hermes, без переменных, пакетов и миграций.
 >
@@ -71,6 +73,105 @@
   работают без него.
 
 ### Что изменится после обновления
+
+Новое в версии 04.12 (отчёт тестировщика 04.12; код — `hermes/src/prompt_builder.py`, `hermes/src/server.py`,
+`hermes/src/session_label.py`, `hermes/src/tasks.py`, `hermes/src/solution_guard.py`, `hermes/src/game_mode.py`,
+`hermes/src/daily_plan.py` и тесты. Миграций и пакетов нет; подшаги 5а и 5б не выполняются, 5в — как в версии 23.11
+ниже. Если сервер на 03.12 — шаги 0, 1, 2, 3, 4, 8 и проверки 1, 3, 108; если раньше — все шаги и проверки 104–108):
+- **Ник после ссылки не переводит разговор на английский** (`src/prompt_builder.py`: `spoken_so_far`,
+  `conversation_language`; `src/server.py`: `_session_language`). Что увидели: ученик вставил одну ссылку на партию
+  Chess.com, тренер по-русски спросил ник, ученик написал «hikaru» — ответ по-английски, а затем по-английски пошли
+  и комментарии к ходам, и итог партии, сыгранной в этой же сессии. Правило 01.12-2 смотрело только на сообщения
+  ученика: у ссылки языка нет, значит, «до ника ничего не сказано» — и ник решал. Теперь слово-два латиницей не меняют
+  язык, на котором тренер уже отвечает в этой сессии.
+- **Решение задачи, закрытой крестиком, остаётся закрытым** (`src/tasks.py`: `left_here`, `shown_left`;
+  `src/solution_guard.py`: `guarded`; `src/server.py`). Что увидели: первая задача разминки, ученик нажал «Выйти из
+  задачи», внизу появилась кнопка «Оцени позицию» — и тренер написал решение («20...Кb3 создаёт вилку…») со стрелками,
+  хотя задача не засчитана и к ней можно вернуться. После закрытия панели сервер считал позицию «своей позицией
+  ученика» и решение не охранял. Теперь, пока на доске стоит позиция оставленной нерешённой задачи, её решение
+  закрыто так же, как при открытой панели: ни в тексте, ни стрелками. «Покажи решение» открывает его, как и раньше.
+- **Комментарий к ходу знает, чего «лучший ход» не спасает** (`src/game_mode.py`: `better_line_facts`). Что увидели:
+  «Your 7...Kf8 let 8.Qxc5+ win your bishop with check. You could have played 7...Kg6 instead. How could moving your
+  king have helped you protect your bishop?» — после 7...Крg6 слона берут так же, только без шаха. Комментарию
+  давали лучший ход и ничего про то, что после него; цель хода модель додумывала. Теперь сервер проверяет по доске:
+  если фигуру, потерянную в партии, после «лучшего» хода всё равно можно выгодно взять — так и сказано, вместе с
+  разницей (взятие с шахом или без) и линией движка из уже сделанного расчёта (нового расчёта нет).
+- **Карточка «Разбор последней партии» строится только по полному списку партий** (`src/daily_plan.py`:
+  `REVIEW_SOURCES`, `REVIEW_EXTRA_S`). Что увидели: первый вход в тренера после обновления — в карточке старая партия
+  из Базы (DrNykterstein – Night-King96), хотя последняя партия ученика — с тренером; дальше карточка была верной.
+  Сразу после перезапуска чтение партий с тренером не уложилось в 0,8 с, было отброшено как любой опоздавший
+  источник, и «последней» стала сохранённая. Теперь эти два чтения ждут ещё до 1,7 с (переменная
+  `COACH_PLAN_REVIEW_EXTRA_S`, задавать не нужно), а если партий всё равно не прочитали — в этот раз карточки разбора
+  в плане нет; остальные карточки показываются.
+- Проверка 108 (без модели, без сети и без базы; движок не запускает; ничего не пишет):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+import time
+import types
+
+from src import daily_plan, game_mode, tasks
+from src.prompt_builder import conversation_language, spoken_so_far
+from src.solution_guard import guarded, secret_moves
+
+# --- 108a: a nickname after a pasted link stays in the conversation's language
+URL = "https://www.chess.com/game/live/97872578329"
+msg = lambda role, content: types.SimpleNamespace(role=role, content=content)
+talk = [msg("user", URL), msg("assistant", "Напиши ник одного из игроков на Chess.com."), msg("user", "hikaru")]
+nick = (conversation_language(["hikaru", URL], "ru", spoken_so_far(talk)) == ("ru", "conversation")
+        and conversation_language(["hello"], "ru", None) == ("en", "message")
+        and conversation_language(["What should I play as White?", "Что такое вилка?"], "ru", "ru")[0] == "en")
+
+# --- 108b: a task left with ✕ keeps its solution
+FEN, SOL = "3nkb1r/p5pp/5P2/n7/Ppp5/6P1/1P3PBP/RNB3K1 b k - 0 20", ["Nb3", "Ra2", "Nxc1"]
+
+
+class S:
+    _tasks, boards = {}, []
+    user_turns = staticmethod(lambda: 1)
+
+
+tasks.went_up(S, types.SimpleNamespace(id="b", kind="puzzle", fen=FEN, puzzle={"fen": FEN, "solution": SOL}),
+              {"fen": FEN, "solution": SOL})
+plain = types.SimpleNamespace(id="b", kind="explore", fen=FEN, puzzle=None)
+tasks.saved(S, plain)
+kept = secret_moves(guarded(S, plain))[:1] == [("a5", "b3")]
+tasks.shown_left(S, tasks.left_here(S, plain))
+left = kept and guarded(S, plain) is plain
+
+# --- 108c: the better move that does not save the piece
+GAME = "e4 e5 d4 Nf6 dxe5 Nxe4 Bc4 Bc5 Nf3 Nxf2 Bxf7+ Kxf7 Qd5+ Kf8 Qxc5+".split()
+note = {"ply": 14, "san": "Kf8", "verdict": "blunder", "best": "Kg6"}
+told = " ".join(game_mode.better_line_facts({"moves": GAME, "student_color": "black", "annotations": [note]}, note))
+saved = "e4 e5 Qh5 Nf6 Qxe5+".split()
+note2 = {"ply": 4, "san": "Nf6", "verdict": "blunder", "best": "Nc6"}
+told2 = " ".join(game_mode.better_line_facts({"moves": saved, "student_color": "black", "annotations": [note2]}, note2))
+better = "does NOT save the bishop on c5" in told and "8.Qxc5" in told and "does NOT save" not in told2
+
+# --- 108d: no «last game» card from a partial read
+PGN = "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7"
+real_sources, real_extra = daily_plan._sources, daily_plan.REVIEW_EXTRA_S
+try:
+    daily_plan.REVIEW_EXTRA_S = 0.2
+    daily_plan._sources = lambda uid: {"games": lambda: [{"id": "g1", "pgn": PGN, "white": "A", "black": "B"}],
+                                       "coach_games": lambda: (time.sleep(1.0), [])[1]}
+    partial = [c["type"] for c in daily_plan.load_daily_plan("check-108", budget_s=0.1)["cards"]]
+    daily_plan._sources = lambda uid: {"games": lambda: [{"id": "g1", "pgn": PGN, "white": "A", "black": "B"}],
+                                       "coach_games": lambda: []}
+    whole = [c["type"] for c in daily_plan.load_daily_plan("check-108", budget_s=0.1)["cards"]]
+finally:
+    daily_plan._sources, daily_plan.REVIEW_EXTRA_S = real_sources, real_extra
+card = "review_last_game" not in partial and "play_coach" in partial and whole[0] == "review_last_game"
+
+ok = nick and left and better and card
+print("ОК" if ok else "ПРОВЕРЬ", "| 108a ник после ссылки:", nick, "| 108b брошенная задача закрыта:", left,
+      "| 108c лучший ход не спасает:", better, "| 108d карточка по полному списку:", card)
+EOF
+```
+
+  → `ОК | 108a ник после ссылки: True | 108b брошенная задача закрыта: True | 108c лучший ход не спасает: True | 108d карточка по полному списку: True`.
+  До обновления команда падает с `ImportError: cannot import name 'spoken_so_far'`. Команда ничего не пишет в базу и
+  `.env` не меняет.
 
 Новое в версии 03.12 (живая проверка прода 03.12 после установки 02.12; код — `hermes/src/tools/stockfish.py`,
 `hermes/src/tools/compare_variations.py` и тест. Миграций, пакетов и переменных нет; подшаги 5а и 5б не выполняются,
@@ -4454,6 +4555,18 @@ grep -q "def castling_said" chess-ultimate-app/hermes/src/move_text.py \
 
 Если «НЕТ версии 01.12»: **СТОП** — версия 01.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
 
+Версия 04.12 в main:
+
+```bash
+grep -q "def spoken_so_far" chess-ultimate-app/hermes/src/prompt_builder.py \
+  && grep -q "def left_here" chess-ultimate-app/hermes/src/tasks.py \
+  && grep -q "def better_line_facts" chess-ultimate-app/hermes/src/game_mode.py \
+  && grep -q "REVIEW_SOURCES" chess-ultimate-app/hermes/src/daily_plan.py \
+  && echo "версия 04.12 в main есть" || echo "НЕТ версии 04.12"
+```
+
+Если «НЕТ версии 04.12»: **СТОП** — версия 04.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
+
 Версия 03.12 в main:
 
 ```bash
@@ -5339,6 +5452,7 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   105 01.12-2 — 105a ник не меняет язык <True/False>; 105b английская речь — английский <…>; 105c просьба о языке держится <…>
   106 02.12 — 106a язык на один ответ <True/False>; 106b разбор называет ход из партии <…>; 106c непроверенный момент не показан <…>; 106d близкие линии равны <…>; 106e вилка и ловушка доказаны <…>; 106f идея против хода партии <…>; 106g нормальный ход не назван ошибкой <…>
   107 03.12 — 107a близкие варианты равны <True/False>; 107b разрыв сверен глубже <…>; 107c настоящий разрыв остаётся <…>
+  108 04.12 — 108a ник после ссылки <True/False>; 108b брошенная задача закрыта <…>; 108c лучший ход не спасает <…>; 108d карточка по полному списку <…>
 Время ходов (turn timings): <вывод команды из начала инструкции как есть / строк нет>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>
