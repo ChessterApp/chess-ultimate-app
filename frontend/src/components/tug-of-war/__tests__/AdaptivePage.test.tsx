@@ -35,7 +35,7 @@ vi.mock('@/lib/analytics/events', async (importOriginal) => ({
   track: trackMock,
 }));
 
-import TugOfWarPage from '@/app/games/tug-of-war/page';
+import TugOfWarPage from '@/app/games/(gated)/tug-of-war/page';
 import { saveAdaptive } from '@/lib/tug-of-war/adaptive';
 
 afterEach(() => {

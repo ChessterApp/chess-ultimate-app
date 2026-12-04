@@ -16,12 +16,21 @@ vi.hoisted(() => {
   process.env.NEXT_PUBLIC_WHOP_YEARLY_PLAN = 'plan_year';
 });
 
-const h = vi.hoisted(() => ({ push: vi.fn(), back: vi.fn(), active: false }));
+const h = vi.hoisted(() => ({
+  push: vi.fn(),
+  back: vi.fn(),
+  active: false,
+  loading: false,
+  orgSlug: null as string | null,
+}));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: h.push, back: h.back }) }));
 vi.mock('next/image', () => ({ default: (p: { alt: string }) => <img alt={p.alt} /> }));
 vi.mock('@clerk/nextjs', () => ({ useAuth: () => ({ isLoaded: true, isSignedIn: true }) }));
 vi.mock('@/hooks/useSubscription', () => ({
-  useSubscription: () => ({ active: h.active, loading: false }),
+  useSubscription: () => ({ active: h.active, loading: h.loading }),
+}));
+vi.mock('@/contexts/OrganizationContext', () => ({
+  useOrganization: () => ({ org: h.orgSlug ? { slug: h.orgSlug } : null }),
 }));
 vi.mock('@/components/wheel/WheelGame', () => ({ default: () => <div>wheel-game</div> }));
 
@@ -39,6 +48,8 @@ beforeEach(() => {
   h.push.mockClear();
   h.back.mockClear();
   h.active = false;
+  h.loading = false;
+  h.orgSlug = null;
 });
 afterEach(cleanup);
 
@@ -80,5 +91,39 @@ describe('Wheel page for free users', () => {
     renderPage();
     expect(screen.getByText('wheel-game')).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
+describe('Wheel page on chess-empire.chesster.io', () => {
+  beforeEach(() => {
+    h.orgSlug = 'chess-empire';
+  });
+
+  it('free users get the wheel with no plans sheet', () => {
+    renderPage();
+    expect(screen.getByText('wheel-game')).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByTestId('wheel-behind-sheet')).toBeNull();
+    expect(h.push).not.toHaveBeenCalled();
+  });
+
+  it('does not wait on the subscription check, so the sheet cannot flash', () => {
+    h.loading = true;
+    renderPage();
+    expect(screen.getByText('wheel-game')).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('subscribers get the wheel too', () => {
+    h.active = true;
+    renderPage();
+    expect(screen.getByText('wheel-game')).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('other white-label orgs keep the plans sheet', () => {
+    h.orgSlug = 'some-other-school';
+    renderPage();
+    expect(screen.getByRole('dialog')).toBeTruthy();
   });
 });

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
 import { useSubscription } from '@/hooks/useSubscription';
+import { useOrganization } from '@/contexts/OrganizationContext';
 import LoadingScreen from '@/components/LoadingScreen';
 import PlansSheet from '@/components/access/PlansSheet';
 import WheelGame from '@/components/wheel/WheelGame';
@@ -12,6 +13,9 @@ import WheelGame from '@/components/wheel/WheelGame';
 export default function WheelPage() {
   const { isSignedIn, isLoaded } = useAuth();
   const subscription = useSubscription();
+  const { org } = useOrganization();
+  // The wheel is free on chess-empire.chesster.io — no subscription check, no plans sheet.
+  const isFree = org?.slug === 'chess-empire';
   const router = useRouter();
   const t = useTranslations('wheel');
 
@@ -22,7 +26,7 @@ export default function WheelPage() {
     }
   }, [isLoaded, isSignedIn, router]);
 
-  if (!isLoaded || subscription.loading) {
+  if (!isLoaded || (!isFree && subscription.loading)) {
     return <LoadingScreen isVisible={true} />;
   }
 
@@ -30,7 +34,7 @@ export default function WheelPage() {
     return null; // Will redirect via useEffect
   }
 
-  if (!subscription.active) {
+  if (!isFree && !subscription.active) {
     const close = () => {
       if (window.history.length > 1) router.back();
       else router.push('/games');

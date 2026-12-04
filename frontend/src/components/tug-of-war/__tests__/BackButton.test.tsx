@@ -36,7 +36,7 @@ vi.mock('@/lib/analytics/events', async (importOriginal) => ({
 }));
 
 import BackButton from '../BackButton';
-import TugOfWarPage from '@/app/games/tug-of-war/page';
+import TugOfWarPage from '@/app/games/(gated)/tug-of-war/page';
 
 let historyLength = 1;
 beforeEach(() => {

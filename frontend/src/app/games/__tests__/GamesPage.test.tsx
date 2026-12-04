@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import React from 'react';
-import GamesPage from '../page';
+import GamesPage from '../(gated)/page';
 
 // next-intl — echo keys so assertions are locale-independent.
 vi.mock('next-intl', () => ({
