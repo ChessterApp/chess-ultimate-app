@@ -1670,7 +1670,10 @@
     "description": "{feature} is a premium feature. Upgrade to unlock it and get unlimited access to all {appName} tools.",
     "descriptionGeneric": "Get unlimited access to all lessons, analysis, puzzles, and more.",
     "viewPlans": "View Plans",
-    "maybeLater": "Maybe later"
+    "maybeLater": "Maybe later",
+    "plansSubtitle": "All lessons, puzzles, analysis and the coach — no limits",
+    "plansClose": "Close",
+    "plansFootnote": "Cancel anytime."
   },
   "scoresheet": {
     "uploadTitle": "Upload Scoresheet Images",
