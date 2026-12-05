@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import path from 'path';
 
 // Node 25+ defines global localStorage/sessionStorage (localStorage is undefined
@@ -15,6 +15,8 @@ export default defineConfig({
     environment: 'node',
     execArgv: nodeWebStorageOff,
     setupFiles: ['./test/setup-query-cache.ts'],
+    // Playwright smoke specs (e2e/smoke/*.spec.ts) run via `npm run smoke`, not Vitest.
+    exclude: [...configDefaults.exclude, 'e2e/**'],
   },
   // Bypass the app's PostCSS/Tailwind config for CSS imports pulled in by
   // components under test (e.g. chessground stylesheets); the Tailwind v4

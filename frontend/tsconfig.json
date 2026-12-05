@@ -39,6 +39,7 @@
   ],
   "exclude": [
     "node_modules",
+    "e2e",
     "src/stockfish/engine/sf17-79.js",
     "**/__tests__/**",
     "**/*.test.ts",
