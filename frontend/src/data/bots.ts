@@ -22,6 +22,8 @@ export interface Bot {
   emoji?: string
   /** Per-bot signature colors (beginner heroes); others fall back to a tier palette. */
   colors?: BotColors
+  /** Themed world overriding the tier world (e.g. org-branded coach bots). */
+  world?: TierWorld
 }
 
 export const TIER_COLORS: Record<BotTier, string> = {
@@ -317,6 +319,43 @@ export const getBotById = (id: string): Bot | undefined => {
   return BOTS.find((bot) => bot.id === id)
 }
 
+/** A titled group of bots on the /play grid, rendered top to bottom. */
+export interface RosterSection {
+  key: string
+  world: TierWorld
+  bots: Bot[]
+}
+
+/** The full bot lineup offered on /play for one brand. */
+export interface BotRoster {
+  key: 'chesster' | 'chess-empire'
+  sections: RosterSection[]
+}
+
+const TIERS: BotTier[] = ['beginner', 'intermediate', 'advanced', 'master']
+
+export const CHESSTER_ROSTER: BotRoster = {
+  key: 'chesster',
+  sections: TIERS.map((tier) => ({ key: tier, world: TIER_WORLDS[tier], bots: getBotsByTier(tier) })),
+}
+
+/** Every bot in a roster, in display order. */
+export const getRosterBots = (roster: BotRoster): Bot[] => roster.sections.flatMap((s) => s.bots)
+
+export const getRosterBotById = (roster: BotRoster, id: string): Bot | undefined =>
+  getRosterBots(roster).find((bot) => bot.id === id)
+
+/**
+ * The bot after `bot` in roster order, or null at the end of the roster or
+ * when the next bot is weaker (e.g. the last coach before the Chesster tiers).
+ */
+export const getNextStrongerBot = (roster: BotRoster, bot: Bot): Bot | null => {
+  const bots = getRosterBots(roster)
+  const idx = bots.findIndex((b) => b.id === bot.id)
+  const next = idx >= 0 ? bots[idx + 1] : undefined
+  return next && next.rating >= bot.rating ? next : null
+}
+
 /**
  * Resolve a bot's signature palette. Beginner heroes carry hand-picked colors;
  * every other bot gets a bright tier-default hue, cycled by its position within
@@ -347,13 +386,13 @@ export interface GameTheme {
 }
 
 /**
- * Theme for the in-game screen: the tier's world gradient dips the whole screen,
+ * Theme for the in-game screen: the bot's world (tier world unless overridden) gradient dips the whole screen,
  * while accent colors come from the bot's personal palette (beginner heroes) or
  * the tier frame (everyone else). Keeps play-screen components free of hardcoded
  * hex values.
  */
 export const gameTheme = (bot: Bot): GameTheme => {
-  const world = tierWorld(bot.tier)
+  const world = bot.world ?? tierWorld(bot.tier)
   const accent = bot.colors ?? world.frame
   return {
     screenGradient: world.screenGradient,

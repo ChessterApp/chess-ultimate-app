@@ -1,0 +1,47 @@
+import { CHESSTER_ROSTER, type Bot, type BotRoster, type BotTier, type TierWorld } from './bots'
+
+/** Chess Empire branded world (royal purple + gold) for the coach section. */
+export const EMPIRE_COACH_WORLD: TierWorld = {
+  key: 'empireCoaches',
+  emoji: '👑',
+  scenery: { primary: '#9333EA', secondary: '#6B21A8', accent: '#FBBF24' },
+  headerGradient: 'linear-gradient(135deg, #6B21A8 0%, #9333EA 100%)',
+  screenGradient: 'linear-gradient(160deg, #6B21A8 0%, #9333EA 55%, #D8B4FE 100%)',
+  deco: ['👑', '♟️', '⭐'],
+  frame: { main: '#9333EA', deep: '#6B21A8', tint: '#F7F0FF' },
+}
+
+/** Same rating bands as the Chesster tiers. */
+const tierForRating = (rating: number): BotTier => {
+  if (rating <= 1000) return 'beginner'
+  if (rating <= 1600) return 'intermediate'
+  if (rating <= 2000) return 'advanced'
+  return 'master'
+}
+
+/**
+ * Placeholder Chess Empire coaches: ids are stable and name-independent so
+ * real names/photos can replace these later without breaking URLs or analytics.
+ */
+export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
+  const n = i + 1
+  const rating = 400 + i * 200
+  return {
+    id: `ce-coach-${String(n).padStart(2, '0')}`,
+    name: `Coach ${n}`,
+    rating,
+    tier: tierForRating(rating),
+    description: 'Chess Empire coach',
+    playStyle: 'Coach',
+    emoji: '🎓',
+    world: EMPIRE_COACH_WORLD,
+  }
+})
+
+export const EMPIRE_ROSTER: BotRoster = {
+  key: 'chess-empire',
+  sections: [
+    { key: 'empireCoaches', world: EMPIRE_COACH_WORLD, bots: EMPIRE_COACHES },
+    ...CHESSTER_ROSTER.sections,
+  ],
+}
