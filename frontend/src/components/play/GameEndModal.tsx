@@ -4,7 +4,8 @@ import React from 'react'
 import { Box } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
-import { BOTS, gameTheme } from '@/data/bots'
+import { gameTheme, getNextStrongerBot } from '@/data/bots'
+import { useBotRoster } from '@/hooks/useBotRoster'
 import { nunito } from '@/lib/fonts'
 import BotAvatar from './BotAvatar'
 import GameEndModalBase from './GameEndModalBase'
@@ -22,7 +23,7 @@ interface GameEndModalProps {
   onClose: () => void
   /** Play again / Rematch: fresh game vs the same bot. */
   onPlayAgain: () => void
-  /** Start a fresh game vs the next (stronger) bot in BOTS order. */
+  /** Start a fresh game vs the next (stronger) bot in the active roster. */
   onTryStronger: (nextBot: Bot) => void
   /** Back to bot selection. */
   onChooseAnother: () => void
@@ -68,9 +69,9 @@ export default function GameEndModal({
   const theme = gameTheme(bot)
   const { main, deep, tint } = theme
 
-  // Next bot in the ladder (for "Try a stronger bot"); null on the last bot.
-  const idx = BOTS.findIndex((b) => b.id === bot.id)
-  const nextBot = idx >= 0 && idx < BOTS.length - 1 ? BOTS[idx + 1] : null
+  // Next bot in the roster ladder (for "Try a stronger bot"); null at its top.
+  const roster = useBotRoster()
+  const nextBot = getNextStrongerBot(roster, bot)
 
   const avatar = (
     <BotAvatar

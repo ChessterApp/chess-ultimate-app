@@ -7,12 +7,12 @@
  */
 import { describe, it, expect } from 'vitest';
 
-import { BOTS, TIER_WORLDS, gameTheme, getBotById } from '../bots';
+import { BOTS, CHESSTER_ROSTER, TIER_WORLDS, gameTheme, getRosterBotById } from '../bots';
 import type { BotTier } from '../bots';
 
 describe('gameTheme', () => {
   it('uses a beginner hero personal palette for accents but the tier gradient for the screen', () => {
-    const luna = getBotById('luna-1100');
+    const luna = getRosterBotById(CHESSTER_ROSTER, 'luna-1100');
     expect(luna?.colors).toBeDefined();
     const theme = gameTheme(luna!);
 
@@ -25,7 +25,7 @@ describe('gameTheme', () => {
   });
 
   it('falls back to the tier frame palette for bots without personal colors', () => {
-    const sven = getBotById('sven-1400'); // intermediate, no personal colors
+    const sven = getRosterBotById(CHESSTER_ROSTER, 'sven-1400'); // intermediate, no personal colors
     expect(sven?.colors).toBeUndefined();
     const theme = gameTheme(sven!);
     const frame = TIER_WORLDS.intermediate.frame;

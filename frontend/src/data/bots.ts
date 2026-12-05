@@ -315,10 +315,6 @@ export const getBotsByTier = (tier: BotTier): Bot[] => {
   return BOTS.filter((bot) => bot.tier === tier)
 }
 
-export const getBotById = (id: string): Bot | undefined => {
-  return BOTS.find((bot) => bot.id === id)
-}
-
 /** A titled group of bots on the /play grid, rendered top to bottom. */
 export interface RosterSection {
   key: string

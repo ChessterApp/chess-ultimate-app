@@ -61,7 +61,7 @@ vi.mock('@/hooks/useStockfishPlay', () => ({
 
 vi.mock('@/components/play/BotGrid', async () => {
   const actual: any = await vi.importActual('@/data/bots');
-  const bot = actual.getBotById('luna-1100');
+  const bot = actual.getRosterBotById(actual.CHESSTER_ROSTER, 'luna-1100');
   return {
     default: ({ onSelectBot }: any) =>
       React.createElement(

@@ -26,7 +26,8 @@ import { useChromeVisibility } from '@/components/ChromeVisibilityContext'
 import { playText } from '@/lib/botI18n'
 import { fredoka } from '@/lib/fonts'
 import type { Bot } from '@/data/bots'
-import { gameTheme, getBotById } from '@/data/bots'
+import { gameTheme, getRosterBotById } from '@/data/bots'
+import { useBotRoster } from '@/hooks/useBotRoster'
 import type { Key } from 'chessground/types'
 
 // Import chessground CSS
@@ -67,6 +68,7 @@ function selectMove(
 
 export default function PlayPage() {
   const t = useTranslations('bots')
+  const roster = useBotRoster()
   const { status, error, evaluatePosition, downloadModel, usingServerFallback } =
     useMaia()
   const stockfishPlay = useStockfishPlay()
@@ -202,7 +204,7 @@ export default function PlayPage() {
   // reset to `selecting`. Any pending bot move is cancelled whenever we land
   // anywhere other than `playing`.
   const restoreFromUrl = (target: PlayPhaseState, meta: RestoreMeta<PlayPhaseState>) => {
-    const bot = target.bot ? getBotById(target.bot) ?? null : null
+    const bot = target.bot ? getRosterBotById(roster, target.bot) ?? null : null
 
     // Browser Back out of a live game: put the game entry back and ask. Leave
     // then replays the Back, which the guard lets through.
@@ -224,7 +226,7 @@ export default function PlayPage() {
       return
     }
 
-    // selecting (or a phase whose bot no longer exists)
+    // selecting (or a bot that isn't in this tenant's roster)
     setSelectedBot(null)
     setGamePhase('selecting')
     setGameResult(null)
@@ -273,7 +275,11 @@ export default function PlayPage() {
     setLastMove(undefined)
     engineWaitTracked.current = false
     history.push({ phase: 'playing', bot: bot.id })
-    track(ANALYTICS_EVENTS.BOT_GAME_STARTED, { bot_id: bot.id, bot_level: bot.rating })
+    track(ANALYTICS_EVENTS.BOT_GAME_STARTED, {
+      bot_id: bot.id,
+      bot_level: bot.rating,
+      roster: roster.key,
+    })
 
     // If player is black, bot moves first
     if (actualColor === 'b') {
@@ -418,6 +424,7 @@ export default function PlayPage() {
       track(ANALYTICS_EVENTS.BOT_GAME_FINISHED, {
         bot_id: selectedBot.id,
         bot_level: selectedBot.rating,
+        roster: roster.key,
         result: outcome,
         moves_count: chess.history().length,
       })
@@ -520,7 +527,7 @@ export default function PlayPage() {
   // Play again / Rematch: fresh game vs the same bot.
   const handlePlayAgain = () => startGame(selectedBot)
 
-  // Try a stronger bot: fresh game vs the next bot in BOTS order.
+  // Try a stronger bot: fresh game vs the next bot in the active roster.
   const handleTryStronger = (nextBot: Bot) => startGame(nextBot)
 
   // Visible back arrow shown in setup/playing/ended. Delegates to

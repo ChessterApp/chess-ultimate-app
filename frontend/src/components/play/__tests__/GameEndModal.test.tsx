@@ -41,17 +41,24 @@ vi.mock('@/components/chess/LottieCelebration', () => ({
   default: () => <div data-testid="lottie-stub" />,
 }))
 
+const orgState = vi.hoisted(() => ({ slug: null as string | null }))
+vi.mock('@/contexts/OrganizationContext', () => ({
+  useOrganization: () => ({ org: orgState.slug ? { slug: orgState.slug } : null, isWhiteLabel: !!orgState.slug }),
+}))
+
 vi.mock('@/hooks/useSoundEffects', () => ({
   useSoundEffects: () => ({ play: playSpy }),
 }))
 
 import GameEndModal from '../GameEndModal'
 import { BOTS } from '@/data/bots'
+import { EMPIRE_COACHES } from '@/data/empireCoaches'
 
 const firstBot = BOTS[0]
 const lastBot = BOTS[BOTS.length - 1]
 
 beforeEach(() => {
+  orgState.slug = null
   motionState.reduced = false
   playSpy.mockClear()
 })
@@ -203,5 +210,38 @@ describe('GameEndModal reduced motion', () => {
     expect(getByTestId('game-end-modal')).not.toBeNull()
     expect(getByTestId('game-end-title').textContent).toBe('winTitle')
     expect(queryByTestId('game-end-confetti')).toBeNull()
+  })
+})
+
+describe('GameEndModal next bot follows the active roster', () => {
+  const tryStronger = (bot: (typeof BOTS)[number]) => {
+    const onTryStronger = vi.fn()
+    const { queryByTestId } = render(
+      <GameEndModal {...baseProps} bot={bot} outcome="playerWin" onTryStronger={onTryStronger} />,
+    )
+    const button = queryByTestId('game-end-secondary')
+    if (button) fireEvent.click(button)
+    return button ? onTryStronger.mock.calls[0][0] : null
+  }
+
+  it('chess-empire: coach N → coach N+1', () => {
+    orgState.slug = 'chess-empire'
+    expect(tryStronger(EMPIRE_COACHES[2])).toBe(EMPIRE_COACHES[3])
+  })
+
+  it('chess-empire: no weaker "stronger" bot after the top coach', () => {
+    orgState.slug = 'chess-empire'
+    expect(tryStronger(EMPIRE_COACHES[EMPIRE_COACHES.length - 1])).toBeNull()
+  })
+
+  it('chess-empire: Chesster bots still climb their own ladder', () => {
+    orgState.slug = 'chess-empire'
+    expect(tryStronger(BOTS[3])).toBe(BOTS[4])
+    cleanup()
+    expect(tryStronger(lastBot)).toBeNull()
+  })
+
+  it('chesster.io: a coach is not in the roster, so no next bot', () => {
+    expect(tryStronger(EMPIRE_COACHES[0])).toBeNull()
   })
 })

@@ -1,4 +1,4 @@
-import type { Bot, BotTier } from '@/data/bots'
+import type { Bot, BotTier, TierWorld } from '@/data/bots'
 import { TIER_LABELS, TIER_WORLDS } from '@/data/bots'
 
 /**
@@ -34,8 +34,8 @@ export const playText = (
   values?: Record<string, string | number>,
 ): string => (t.has(`play.${key}`) ? t(`play.${key}`, values) : fallback)
 
-/** Localized world name for a tier, falling back to the i18n key itself. */
-export const worldName = (t: Translator, tier: BotTier): string => {
-  const key = TIER_WORLDS[tier].key
+/** Localized world name for a tier (or world), falling back to the i18n key itself. */
+export const worldName = (t: Translator, tierOrWorld: BotTier | TierWorld): string => {
+  const key = typeof tierOrWorld === 'string' ? TIER_WORLDS[tierOrWorld].key : tierOrWorld.key
   return t.has(`worlds.${key}`) ? t(`worlds.${key}`) : `worlds.${key}`
 }
