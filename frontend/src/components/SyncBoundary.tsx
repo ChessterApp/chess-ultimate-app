@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import { type ReactNode, useEffect, useSyncExternalStore } from 'react';
 import { usePowerSyncContext } from '@/lib/powersync/PowerSyncProvider';
 import { INSTANT_LOADING, POWERSYNC_ENABLED } from '@/lib/feature-flags';
 
@@ -25,12 +25,28 @@ export default function SyncBoundary({ children, fallback }: SyncBoundaryProps) 
   return <SyncBoundaryInner fallback={fallback}>{children}</SyncBoundaryInner>;
 }
 
+const noopSubscribe = () => () => {};
+
+/** False while hydrating (matches the server render), true once mounted. */
+function useHydrated() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
 function SyncBoundaryInner({ children, fallback }: SyncBoundaryProps) {
   const { isReady } = usePowerSyncContext();
+  const hydrated = useHydrated();
 
-  // Check if we've ever completed an initial sync
-  const hasEverSynced = typeof window !== 'undefined' &&
+  // The server has no localStorage and PowerSync is never ready there, so it
+  // always renders the fallback. Hydration must render that too — by the time
+  // this boundary hydrates, PowerSync may already be ready or the flag set,
+  // and rendering children then is a hydration mismatch (React #418).
+  const hasEverSynced = hydrated &&
     localStorage.getItem('chesster:initial_sync_done') === 'true';
+
+  // Mark that initial sync has completed
+  useEffect(() => {
+    if (isReady) localStorage.setItem('chesster:initial_sync_done', 'true');
+  }, [isReady]);
 
   // If we've synced before, render immediately (OPFS has data)
   if (hasEverSynced) {
@@ -38,13 +54,8 @@ function SyncBoundaryInner({ children, fallback }: SyncBoundaryProps) {
   }
 
   // First-ever load: wait for PowerSync to be ready
-  if (!isReady) {
+  if (!hydrated || !isReady) {
     return <>{fallback ?? <FirstLoadIndicator />}</>;
-  }
-
-  // Mark that initial sync has completed
-  if (typeof window !== 'undefined') {
-    localStorage.setItem('chesster:initial_sync_done', 'true');
   }
 
   return <>{children}</>;
