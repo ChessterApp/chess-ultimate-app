@@ -37,6 +37,14 @@ const HIDE_BOTTOM_NAV_PATHS = ['/register', '/welcome', '/family/join']
 // only the global CssBaseline is limited to these.
 const MUI_ROUTES = ['/database', '/game', '/position', '/puzzle', '/practice', '/courses']
 
+// Whole-segment match: '/game' covers /game and /game/123 but not /games —
+// a stray CssBaseline there SSRs an inline emotion <style> that broke
+// hydration on /games/tug-of-war (React #418).
+export function needsMuiBaseline(pathname: string | null | undefined): boolean {
+  if (!pathname) return false
+  return MUI_ROUTES.some(route => pathname === route || pathname.startsWith(route + '/'))
+}
+
 export default function ClientShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const hideNav = HIDE_NAV_PATHS.some(path => pathname === path || (path !== '/' && pathname?.startsWith(path)))
@@ -62,7 +70,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
   const { showHelp, setShowHelp } = useKeyboardShortcuts()
 
   // Check if current route needs MUI's global CssBaseline reset
-  const needsMui = MUI_ROUTES.some(route => pathname?.startsWith(route))
+  const needsMui = needsMuiBaseline(pathname)
 
   // Pre-warm engines once the browser is idle so the first visit to /play feels
   // instant (engine code is loaded lazily, never in the shared bundle). Stockfish (7MB) is warmed, and the Maia model download is kicked
