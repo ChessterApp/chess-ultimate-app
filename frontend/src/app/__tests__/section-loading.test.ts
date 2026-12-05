@@ -17,7 +17,7 @@ const SECTIONS = [
 
 // Layouts with a server guard: a same-segment loading.tsx can't cover them, so
 // the guard must run inside SuspendedGuard rather than block the layout.
-const GUARDED = ['play', 'coach', 'games', 'editor', 'database', 'learn/[courseSlug]']
+const GUARDED = ['play', 'coach', 'games/(gated)', 'editor', 'database', 'learn/[courseSlug]']
 
 describe('section loading states', () => {
   it.each(SECTIONS)('%s has a loading.tsx', (section) => {
