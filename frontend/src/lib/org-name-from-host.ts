@@ -10,11 +10,13 @@
 // lookup failure. Lookups use Next's fetch cache so we don't hammer the
 // backend on every request.
 
+import { canonicalHost } from './staging-hosts';
+
 const APEX_SUFFIX = '.chesster.io';
 
 export function slugFromHost(host: string | undefined | null): string | null {
-  if (!host) return null;
-  const lower = host.split(':')[0].toLowerCase();
+  const lower = canonicalHost(host);
+  if (!lower) return null;
   if (lower === 'chesster.io' || lower === 'www.chesster.io') return null;
   if (!lower.endsWith(APEX_SUFFIX)) return null;
   const slug = lower.slice(0, -APEX_SUFFIX.length);

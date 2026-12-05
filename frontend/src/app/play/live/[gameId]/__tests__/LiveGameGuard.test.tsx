@@ -71,6 +71,17 @@ describe('LiveGameGuard', () => {
     );
   });
 
+  it('signed-out on staging.chesster.io behaves like the apex (relative sign-in path)', () => {
+    userState.isSignedIn = false;
+    setLocation('staging.chesster.io', 'https://staging.chesster.io/play/live/abc');
+
+    render(<LiveGameGuard>{child}</LiveGameGuard>);
+
+    expect(assign).toHaveBeenCalledWith(
+      '/sign-in?redirect_url=' + encodeURIComponent('https://staging.chesster.io/play/live/abc'),
+    );
+  });
+
   it('signed-in renders children and never redirects (no double-redirect on chesster.io)', () => {
     userState.isSignedIn = true;
     setLocation('chesster.io', 'https://chesster.io/play/live/abc');

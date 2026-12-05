@@ -1,6 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextFetchEvent, NextRequest, NextResponse } from 'next/server'
 import { createOrgLookup, fetchOrgFromBackend, type OrgRef } from '@/lib/org-lookup-cache'
+import { canonicalHost } from '@/lib/staging-hosts'
 
 const isPublicRoute = createRouteMatcher([
   '/sign-in(.*)',
@@ -83,7 +84,7 @@ function clearClerkCookies(request: NextRequest, redirectPath: string) {
  * Returns null for main domain (chesster.io, www.chesster.io, localhost).
  */
 export function extractOrgSlug(request: NextRequest): string | null {
-  const host = request.headers.get('host') || ''
+  const host = canonicalHost(request.headers.get('host'))
 
   // Dev mode: use ?org=slug query param
   if (host.startsWith('localhost')) {
@@ -107,7 +108,7 @@ export function extractOrgSlug(request: NextRequest): string | null {
  * or in localhost dev. Subdomains like school.chesster.io return false.
  */
 export function isApexHost(request: NextRequest): boolean {
-  const host = (request.headers.get('host') || '').split(':')[0]
+  const host = canonicalHost(request.headers.get('host'))
   if (host === 'chesster.io' || host === 'www.chesster.io') return true
   if (host === 'localhost' || host === '127.0.0.1' || host.startsWith('localhost')) return true
   return false
@@ -136,7 +137,7 @@ export async function resolveOrg(
   if (isApexHost(request)) return null
   const slug = extractOrgSlug(request)
   if (slug) return lookupOrg(slug)
-  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase()
+  const host = canonicalHost(request.headers.get('host'))
   if (!host) return null
   return lookupOrgByCustomDomain(host)
 }
@@ -144,7 +145,7 @@ export async function resolveOrg(
 export default async function middleware(request: NextRequest, event: NextFetchEvent) {
   // Extract org slug from subdomain
   const orgSlug = extractOrgSlug(request)
-  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase()
+  const host = canonicalHost(request.headers.get('host'))
   // A custom-domain request: not the apex, no subdomain match → resolve by host.
   const isCustomDomain = !isApexHost(request) && !orgSlug && !!host
 

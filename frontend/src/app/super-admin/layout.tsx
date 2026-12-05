@@ -3,12 +3,13 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
 import SuperAdminShell from './SuperAdminShell';
+import { canonicalHost } from '@/lib/staging-hosts';
 
 export const dynamic = 'force-dynamic';
 
 function isApexHost(host: string | null): boolean {
-  if (!host) return false;
-  const bare = host.split(':')[0];
+  const bare = canonicalHost(host);
+  if (!bare) return false;
   if (bare === 'chesster.io' || bare === 'www.chesster.io') return true;
   if (bare === 'localhost' || bare === '127.0.0.1' || bare.startsWith('localhost')) return true;
   return false;

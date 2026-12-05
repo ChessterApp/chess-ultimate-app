@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
 import AdminShell from './AdminShell';
+import { canonicalHost } from '@/lib/staging-hosts';
 
 type MemberRole = 'owner' | 'admin' | 'teacher' | 'student';
 const ADMIN_ROLES: MemberRole[] = ['owner', 'admin', 'teacher'];
@@ -26,7 +27,7 @@ async function getUserOrgRole(userId: string, orgId: string): Promise<MemberRole
 const APEX_HOST = 'chesster.io';
 
 function isApexHost(host: string): boolean {
-  const bare = host.split(':')[0];
+  const bare = canonicalHost(host);
   return bare === APEX_HOST || bare === `www.${APEX_HOST}` || bare === 'localhost' || bare === '127.0.0.1';
 }
 

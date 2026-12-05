@@ -19,6 +19,7 @@ import { useUser } from '@clerk/nextjs';
 import { Box, Typography } from '@mui/material';
 import { fredoka, nunito } from '@/lib/fonts';
 import { LIVE_INK, LIVE_INK_SOFT } from '@/lib/livePlayTheme';
+import { canonicalHost } from '@/lib/staging-hosts';
 
 const APEX_HOSTS = new Set(['chesster.io', 'www.chesster.io', 'localhost', '127.0.0.1']);
 
@@ -27,7 +28,7 @@ function signInUrl(): string {
   const { hostname, href } = window.location;
   // Clerk's sign-in is only registered on the apex; tenant hosts must bounce
   // there and come back. On the apex a relative path keeps the same origin.
-  const base = APEX_HOSTS.has(hostname) ? '' : 'https://chesster.io';
+  const base = APEX_HOSTS.has(canonicalHost(hostname)) ? '' : 'https://chesster.io';
   return `${base}/sign-in?redirect_url=${encodeURIComponent(href)}`;
 }
 
