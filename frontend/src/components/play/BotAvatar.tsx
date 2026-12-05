@@ -5,6 +5,7 @@ import { Box } from '@mui/material'
 import type { SxProps, Theme } from '@mui/material'
 import type { Bot } from '@/data/bots'
 import { fredoka } from '@/lib/fonts'
+import PersonSilhouette from './PersonSilhouette'
 
 interface BotAvatarProps {
   bot: Bot
@@ -27,8 +28,8 @@ interface BotAvatarProps {
 
 /**
  * Circular bot portrait with graceful fallback: shows the avatar image when
- * present and loadable, otherwise the bot emoji (or name initial) on a tinted
- * circle. Falls back automatically if the image 404s — avatar files for some
+ * present and loadable, otherwise a person silhouette for human bots or the bot
+ * emoji (or name initial) on a tinted circle. Falls back automatically if the image 404s — avatar files for some
  * bots may land after this ships.
  */
 export default function BotAvatar({
@@ -84,6 +85,8 @@ export default function BotAvatar({
           onError={() => setErrored(true)}
           sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
+      ) : bot.portrait === 'person' ? (
+        <PersonSilhouette color={deep} sx={{ width: '78%', alignSelf: 'flex-end' }} />
       ) : (
         <Box
           data-testid="bot-avatar-fallback"

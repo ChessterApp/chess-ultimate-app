@@ -1,10 +1,12 @@
 import React from 'react'
 import { Box } from '@mui/material'
-import type { BotTier } from '@/data/bots'
+import type { BotTier, TierWorld } from '@/data/bots'
 import { tierWorld } from '@/data/bots'
 
 interface WorldSceneryProps {
   tier: BotTier
+  /** Org-branded world (e.g. Chess Empire coaches); replaces the tier scenery. */
+  world?: TierWorld
 }
 
 /**
@@ -13,9 +15,8 @@ interface WorldSceneryProps {
  * cards can render the same scenery without id collisions. Backgrounds use CSS
  * gradients on the container. `slice` makes each square art slot fully covered.
  */
-export default function WorldScenery({ tier }: WorldSceneryProps) {
-  const world = tierWorld(tier)
-  const { primary, secondary, accent } = world.scenery
+export default function WorldScenery({ tier, world }: WorldSceneryProps) {
+  const { primary, secondary, accent } = (world ?? tierWorld(tier)).scenery
 
   const background: Record<BotTier, string> = {
     beginner: 'linear-gradient(180deg, #E0F2FE 0%, #7DD3FC 100%)',
@@ -28,11 +29,14 @@ export default function WorldScenery({ tier }: WorldSceneryProps) {
     <Box
       data-testid="world-scenery"
       data-tier={tier}
+      data-world={world?.key}
       aria-hidden="true"
       sx={{
         position: 'absolute',
         inset: 0,
-        background: background[tier],
+        background: world
+          ? `radial-gradient(110% 85% at 50% 30%, ${primary} 0%, ${secondary} 100%)`
+          : background[tier],
         pointerEvents: 'none',
       }}
     >
@@ -43,7 +47,19 @@ export default function WorldScenery({ tier }: WorldSceneryProps) {
         height="100%"
         style={{ display: 'block' }}
       >
-        {tier === 'beginner' && (
+        {world && (
+          <>
+            {/* Gold ring framing the portrait + a chessboard floor */}
+            <circle cx="50" cy="34" r="27" fill="none" stroke={accent} strokeWidth="1.5" opacity="0.8" />
+            <g fill={accent} opacity="0.18">
+              {Array.from({ length: 10 }, (_, i) => (
+                <rect key={i} x={i * 10} y={i % 2 ? 90 : 80} width="10" height="10" />
+              ))}
+            </g>
+          </>
+        )}
+
+        {!world && tier === 'beginner' && (
           <>
             {/* Layered river waves */}
             <path d="M0 66 Q25 58 50 66 T100 66 V100 H0 Z" fill={secondary} opacity="0.6" />
@@ -52,7 +68,7 @@ export default function WorldScenery({ tier }: WorldSceneryProps) {
           </>
         )}
 
-        {tier === 'intermediate' && (
+        {!world && tier === 'intermediate' && (
           <>
             {/* Treeline silhouette */}
             <rect x="0" y="84" width="100" height="16" fill={accent} />
@@ -64,7 +80,7 @@ export default function WorldScenery({ tier }: WorldSceneryProps) {
           </>
         )}
 
-        {tier === 'advanced' && (
+        {!world && tier === 'advanced' && (
           <>
             {/* Lava glow + volcano silhouette */}
             <circle cx="50" cy="46" r="26" fill="#FDE68A" opacity="0.55" />
@@ -75,7 +91,7 @@ export default function WorldScenery({ tier }: WorldSceneryProps) {
           </>
         )}
 
-        {tier === 'master' && (
+        {!world && tier === 'master' && (
           <>
             {/* Stars */}
             <circle cx="18" cy="20" r="1.6" fill="#FFFFFF" />

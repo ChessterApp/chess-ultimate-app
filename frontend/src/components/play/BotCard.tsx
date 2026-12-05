@@ -3,8 +3,9 @@ import { Box, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { tierWorld } from '@/data/bots'
-import { botDescription, botPlayStyle } from '@/lib/botI18n'
+import { botDescription, botName, botPlayStyle } from '@/lib/botI18n'
 import { fredoka, nunito } from '@/lib/fonts'
+import PersonSilhouette from './PersonSilhouette'
 import WorldScenery from './WorldScenery'
 
 interface BotCardProps {
@@ -20,7 +21,8 @@ const GOLD_TEXT = '#6B4A00'
 
 export default function BotCard({ bot, selected = false, onClick }: BotCardProps) {
   const t = useTranslations('bots')
-  const world = tierWorld(bot.tier)
+  const world = bot.world ?? tierWorld(bot.tier)
+  const name = botName(t, bot)
   // World frame themes the whole tier (border + card tint); beginner heroes keep
   // their personal signature colors on the name banner + chip so the four stay
   // distinct, everyone else inherits the world frame.
@@ -72,19 +74,31 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
       <Box sx={{ position: 'relative' }}>
         {/* Square art slot — world scenery painted behind every card */}
         <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1 / 1' }}>
-          <WorldScenery tier={bot.tier} />
+          <WorldScenery tier={bot.tier} world={bot.world} />
 
           {bot.avatar ? (
             <Box
               component="img"
               src={bot.avatar}
-              alt={bot.name}
+              alt={name}
               sx={{
                 position: 'relative',
                 display: 'block',
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
+              }}
+            />
+          ) : bot.portrait === 'person' ? (
+            <PersonSilhouette
+              color="#FFFFFF"
+              sx={{
+                position: 'absolute',
+                left: '27%',
+                top: '14%',
+                width: '46%',
+                opacity: 0.92,
+                filter: 'drop-shadow(0 4px 6px rgba(40,50,78,.2))',
               }}
             />
           ) : (
@@ -177,7 +191,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
               color: '#fff',
             }}
           >
-            {bot.name}
+            {name}
           </Typography>
         </Box>
       </Box>

@@ -35,6 +35,7 @@ export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
     playStyle: 'Coach',
     emoji: '🎓',
     world: EMPIRE_COACH_WORLD,
+    portrait: 'person',
   }
 })
 

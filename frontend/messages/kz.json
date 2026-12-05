@@ -2650,6 +2650,56 @@
       "description": "Элиталық гроссмейстер күші, аяусыз ойын",
       "playStyle": "Элиталық"
     },
+    "ce-coach-01": {
+      "name": "Жаттықтырушы 1",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-02": {
+      "name": "Жаттықтырушы 2",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-03": {
+      "name": "Жаттықтырушы 3",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-04": {
+      "name": "Жаттықтырушы 4",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-05": {
+      "name": "Жаттықтырушы 5",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-06": {
+      "name": "Жаттықтырушы 6",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-07": {
+      "name": "Жаттықтырушы 7",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-08": {
+      "name": "Жаттықтырушы 8",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-09": {
+      "name": "Жаттықтырушы 9",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
+    "ce-coach-10": {
+      "name": "Жаттықтырушы 10",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
     "collectSubtitle": "Әр кейіпкерден жеңіске жет!",
     "tiers": {
       "beginner": "Бастауыш",
@@ -2661,7 +2711,8 @@
       "freshRiver": "Мөлдір өзен",
       "emeraldForest": "Зүмірет орман",
       "volcanoArena": "Жанартау патшалығы",
-      "skyCastle": "Аспан сарайы"
+      "skyCastle": "Аспан сарайы",
+      "empireCoaches": "Chess Empire жаттықтырушылары"
     },
     "artComingSoon": "Сурет жақында қосылады",
     "play": {

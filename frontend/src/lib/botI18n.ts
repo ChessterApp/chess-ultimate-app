@@ -10,6 +10,10 @@ type Translator = ((
   values?: Record<string, string | number>,
 ) => string) & { has: (key: string) => boolean }
 
+/** Localized bot display name, falling back to the raw bots.ts name. */
+export const botName = (t: Translator, bot: Bot): string =>
+  t.has(`${bot.id}.name`) ? t(`${bot.id}.name`) : bot.name
+
 /** Localized bot description, falling back to the raw bots.ts string. */
 export const botDescription = (t: Translator, bot: Bot): string =>
   t.has(`${bot.id}.description`) ? t(`${bot.id}.description`) : bot.description

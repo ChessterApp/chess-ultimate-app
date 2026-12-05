@@ -12,7 +12,7 @@ import {
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { gameTheme } from '@/data/bots'
-import { playText } from '@/lib/botI18n'
+import { botName, playText } from '@/lib/botI18n'
 import { fredoka, nunito } from '@/lib/fonts'
 
 interface GameDockProps {
@@ -361,8 +361,8 @@ export default function GameDock({
             {playText(
               t,
               'resignConfirmBody',
-              `If you give up, ${bot.name} wins. You can start a new game any time!`,
-              { name: bot.name },
+              `If you give up, ${botName(t, bot)} wins. You can start a new game any time!`,
+              { name: botName(t, bot) },
             )}
           </DialogContentText>
         </DialogContent>

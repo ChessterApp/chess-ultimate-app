@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { gameTheme, getNextStrongerBot } from '@/data/bots'
 import { useBotRoster } from '@/hooks/useBotRoster'
+import { botName } from '@/lib/botI18n'
 import { nunito } from '@/lib/fonts'
 import BotAvatar from './BotAvatar'
 import GameEndModalBase from './GameEndModalBase'
@@ -66,6 +67,7 @@ export default function GameEndModal({
   userColor,
 }: GameEndModalProps) {
   const t = useTranslations('gameEnd')
+  const tBots = useTranslations('bots')
   const theme = gameTheme(bot)
   const { main, deep, tint } = theme
 
@@ -169,7 +171,7 @@ export default function GameEndModal({
       theme={theme}
       outcome={outcome}
       resigned={resigned}
-      opponentName={bot.name}
+      opponentName={botName(tBots, bot)}
       avatar={avatar}
       actions={actions}
       open={open}

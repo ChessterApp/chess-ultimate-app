@@ -3,7 +3,7 @@ import { Box, Typography, Paper } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { tierWorld } from '@/data/bots'
-import { botDescription, playText, tierLabel, worldName } from '@/lib/botI18n'
+import { botDescription, botName, playText, tierLabel, worldName } from '@/lib/botI18n'
 import { fredoka, nunito } from '@/lib/fonts'
 import BotAvatar from './BotAvatar'
 
@@ -37,7 +37,8 @@ export default function GameSetup({
   disabled = false,
 }: GameSetupProps) {
   const t = useTranslations('bots')
-  const world = tierWorld(bot.tier)
+  const name = botName(t, bot)
+  const world = bot.world ?? tierWorld(bot.tier)
   const { main, deep, tint } = world.frame
 
   return (
@@ -83,7 +84,7 @@ export default function GameSetup({
           <Box component="span" aria-hidden="true" sx={{ mr: 0.75 }}>
             {world.emoji}
           </Box>
-          {worldName(t, bot.tier)} · {tierLabel(t, bot.tier)}
+          {worldName(t, world)} · {tierLabel(t, bot.tier)}
         </Box>
 
         {/* Wave edge */}
@@ -138,7 +139,7 @@ export default function GameSetup({
             color: INK,
           }}
         >
-          {bot.name}
+          {name}
         </Typography>
 
         <Box sx={{ mt: 1, mb: 0.75 }}>
@@ -258,7 +259,7 @@ export default function GameSetup({
               : { transform: 'translateY(2px)', boxShadow: `0 4px 0 ${deep}, 0 10px 20px ${deep}47` },
           }}
         >
-          {playText(t, 'playAgainst', `Play against ${bot.name}`, { name: bot.name })}{' '}
+          {playText(t, 'playAgainst', `Play against ${name}`, { name })}{' '}
           <Box component="span" aria-hidden="true">
             {world.emoji}
           </Box>

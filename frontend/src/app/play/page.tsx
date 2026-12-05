@@ -23,7 +23,7 @@ import { usePhaseHistory, type RestoreMeta } from '@/hooks/usePhaseHistory'
 import { useLeaveGameGuard } from '@/hooks/useLeaveGameGuard'
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { useChromeVisibility } from '@/components/ChromeVisibilityContext'
-import { playText } from '@/lib/botI18n'
+import { botName, playText } from '@/lib/botI18n'
 import { fredoka } from '@/lib/fonts'
 import type { Bot } from '@/data/bots'
 import { gameTheme, getRosterBotById } from '@/data/bots'
@@ -475,8 +475,8 @@ export default function PlayPage() {
     cancelBotWork()
     setPlayerCanMove(false)
     setGameResult(
-      playText(t, 'resigned', `You resigned. ${selectedBot.name} wins!`, {
-        name: selectedBot.name,
+      playText(t, 'resigned', `You resigned. ${botName(t, selectedBot)} wins!`, {
+        name: botName(t, selectedBot),
       }),
     )
     setGameOutcome('botWin')

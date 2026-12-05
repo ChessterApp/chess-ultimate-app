@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { gameTheme } from '@/data/bots'
-import { playText, worldName } from '@/lib/botI18n'
+import { botName, playText, worldName } from '@/lib/botI18n'
 import { fredoka, nunito } from '@/lib/fonts'
 import BotAvatar from './BotAvatar'
 
@@ -71,14 +71,15 @@ export default function GameHeader({
   syncing = false,
 }: GameHeaderProps) {
   const t = useTranslations('bots')
+  const name = botName(t, bot)
   const theme = gameTheme(bot)
   const { deep, tint } = theme
 
   const statusText = thinking
-    ? playText(t, 'thinking', `${bot.name} is thinking`, { name: bot.name })
+    ? playText(t, 'thinking', `${name} is thinking`, { name })
     : yourMove
       ? playText(t, 'yourMove', 'Your move!')
-      : `${theme.worldEmoji} ${worldName(t, bot.tier)}`
+      : `${theme.worldEmoji} ${worldName(t, bot.world ?? bot.tier)}`
 
   return (
     <Box
@@ -164,7 +165,7 @@ export default function GameHeader({
             lineHeight: 1.1,
           }}
         >
-          {bot.name}
+          {name}
         </Typography>
         <Box
           data-testid="thinking-bubble"

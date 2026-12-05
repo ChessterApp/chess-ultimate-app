@@ -2650,6 +2650,56 @@
       "description": "Элитная гроссмейстерская сила, беспощадная игра",
       "playStyle": "Элитный"
     },
+    "ce-coach-01": {
+      "name": "Тренер 1",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-02": {
+      "name": "Тренер 2",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-03": {
+      "name": "Тренер 3",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-04": {
+      "name": "Тренер 4",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-05": {
+      "name": "Тренер 5",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-06": {
+      "name": "Тренер 6",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-07": {
+      "name": "Тренер 7",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-08": {
+      "name": "Тренер 8",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-09": {
+      "name": "Тренер 9",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
+    "ce-coach-10": {
+      "name": "Тренер 10",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
     "tiers": {
       "beginner": "Начинающий",
@@ -2661,7 +2711,8 @@
       "freshRiver": "Свежая река",
       "emeraldForest": "Изумрудный лес",
       "volcanoArena": "Королевство Вулкана",
-      "skyCastle": "Небесный замок"
+      "skyCastle": "Небесный замок",
+      "empireCoaches": "Тренеры Chess Empire"
     },
     "artComingSoon": "Иллюстрация скоро появится",
     "play": {

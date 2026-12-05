@@ -26,7 +26,8 @@ vi.mock('next-intl', () => ({
   useTranslations: () => {
     const t = (key: string, values?: Record<string, string | number>) =>
       values?.botName !== undefined ? `${key}:${values.botName}` : key
-    t.has = () => true
+    // Chesster bots have no `<id>.name` message, so the raw bots.ts name is used.
+    t.has = (key: string) => !key.endsWith('.name')
     return t
   },
 }))

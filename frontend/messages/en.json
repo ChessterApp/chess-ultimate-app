@@ -2650,6 +2650,56 @@
       "description": "Elite grandmaster strength, unforgiving play",
       "playStyle": "Elite"
     },
+    "ce-coach-01": {
+      "name": "Coach 1",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-02": {
+      "name": "Coach 2",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-03": {
+      "name": "Coach 3",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-04": {
+      "name": "Coach 4",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-05": {
+      "name": "Coach 5",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-06": {
+      "name": "Coach 6",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-07": {
+      "name": "Coach 7",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-08": {
+      "name": "Coach 8",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-09": {
+      "name": "Coach 9",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
+    "ce-coach-10": {
+      "name": "Coach 10",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
     "collectSubtitle": "Collect a win against every character!",
     "tiers": {
       "beginner": "Beginner",
@@ -2661,7 +2711,8 @@
       "freshRiver": "Fresh River",
       "emeraldForest": "Emerald Forest",
       "volcanoArena": "Kingdom of Vulcan",
-      "skyCastle": "Sky Castle"
+      "skyCastle": "Sky Castle",
+      "empireCoaches": "Chess Empire Coaches"
     },
     "artComingSoon": "Art coming soon",
     "play": {

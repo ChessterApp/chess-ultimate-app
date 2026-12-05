@@ -24,6 +24,8 @@ export interface Bot {
   colors?: BotColors
   /** Themed world overriding the tier world (e.g. org-branded coach bots). */
   world?: TierWorld
+  /** Placeholder portrait when there is no `avatar`: 'person' draws a neutral human silhouette. */
+  portrait?: 'person'
 }
 
 export const TIER_COLORS: Record<BotTier, string> = {
