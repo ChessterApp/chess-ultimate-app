@@ -1,5 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 import crypto from 'crypto';
+import { execSync } from 'child_process';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -7,6 +8,17 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 // This changes on every build, forcing browsers to refetch piece images
 // even if they have stale cached responses from before CORP headers were added.
 const ASSET_VERSION = crypto.randomBytes(8).toString('hex');
+
+// Commit being built, served by /api/version. Vercel exposes it as an env var; a VPS
+// build reads it from git. Empty when neither is available (e.g. a tarball build).
+function buildSha(): string {
+    if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA;
+    try {
+        return execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    } catch {
+        return '';
+    }
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -27,6 +39,7 @@ const nextConfig = {
     env: {
         // Expose build hash to client-side code for cache-busting query params
         NEXT_PUBLIC_ASSET_VERSION: ASSET_VERSION,
+        NEXT_PUBLIC_BUILD_SHA: buildSha(),
     },
     async rewrites() {
         const backendUrl = process.env.VERCEL
