@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "smoke": "playwright test -c e2e/playwright.config.ts"
+    "smoke": "playwright test -c e2e/playwright.config.ts",
+    "smoke:auth": "playwright test -c e2e/playwright.config.ts --project auth"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.44",

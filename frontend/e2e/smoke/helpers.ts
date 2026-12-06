@@ -1,4 +1,4 @@
-import { test as base, expect, type Page, type Response } from '@playwright/test';
+import { test as base, expect, type BrowserContext, type Page, type Response } from '@playwright/test';
 import en from '../../messages/en.json';
 import ru from '../../messages/ru.json';
 import kz from '../../messages/kz.json';
@@ -7,17 +7,59 @@ import kz from '../../messages/kz.json';
 // observed in a smoke run, with a comment saying where it comes from.
 const CONSOLE_ERROR_ALLOWLIST: RegExp[] = [];
 
-// The production Clerk instance only answers requests whose Origin is https://*.chesster.io.
-// Against any other origin (localhost, a bare IP) its Frontend API returns 400
-// origin_invalid, Clerk never loads and every page hangs on its loading state. For those
-// runs, proxy the Frontend API calls with a chesster.io Origin and hand the response back
-// with CORS opened to the real origin. Real chesster.io hosts are left untouched.
+// The production Clerk instance only answers requests whose Origin is https://*.chesster.io,
+// and the Flask API (api.chesster.io) only allows chesster.io origins in CORS. Against any
+// other origin (localhost, a bare IP) Clerk's Frontend API returns 400 origin_invalid, Clerk
+// never loads and every page hangs on its loading state. For those runs, proxy both with a
+// chesster.io Origin and hand the response back with CORS opened to the real origin. Real
+// chesster.io hosts are left untouched.
 const CLERK_FAPI = 'https://clerk.chesster.io/v1/**';
-const CLERK_ORIGIN = 'https://chesster.io';
+const CHESSTER_API = 'https://api.chesster.io/**';
+const CHESSTER_ORIGIN = 'https://chesster.io';
+// Clerk's server-side session cookies on the page host (see openPage).
+const CLERK_HOST_COOKIES = /^__(session|client_uat)/;
 
 function needsClerkShim(baseURL: string) {
   const url = new URL(baseURL);
   return url.protocol !== 'https:' || !/(^|\.)chesster\.io$/.test(url.hostname);
+}
+
+/** Installs the Clerk FAPI + api.chesster.io proxies on `context` when `baseURL` needs them. */
+async function installClerkShim(context: BrowserContext, baseURL: string) {
+  if (!needsClerkShim(baseURL)) return;
+  const origin = new URL(baseURL).origin;
+  const cors = { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' };
+
+  await context.route(CLERK_FAPI, async (route) => {
+    // The browser won't send Clerk's SameSite=Lax `__client` cookie cross-site from
+    // localhost, so without it every page load starts signed out. Attach the jar's cookies.
+    const cookie = (await context.cookies(route.request().url())).map((c) => `${c.name}=${c.value}`).join('; ');
+    const response = await route.fetch({
+      headers: { ...route.request().headers(), origin: CHESSTER_ORIGIN, cookie },
+    });
+    await route.fulfill({ response, headers: { ...response.headers(), ...cors } });
+    // FAPI sets __client_uat on .chesster.io; mirror it onto the page host so the Next
+    // server's Clerk middleware accepts the __session cookie Clerk writes there for API calls.
+    const uat = (await context.cookies(CHESSTER_ORIGIN)).filter((c) => c.name.startsWith('__client_uat'));
+    if (uat.length) await context.addCookies(uat.map(({ name, value }) => ({ name, value, url: origin })));
+  });
+
+  await context.route(CHESSTER_API, async (route) => {
+    const request = route.request();
+    if (request.method() === 'OPTIONS') {
+      await route.fulfill({
+        status: 204,
+        headers: {
+          ...cors,
+          'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+          'access-control-allow-headers': request.headers()['access-control-request-headers'] || '*',
+        },
+      });
+      return;
+    }
+    const response = await route.fetch({ headers: { ...request.headers(), origin: CHESSTER_ORIGIN } });
+    await route.fulfill({ response, headers: { ...response.headers(), ...cors } });
+  });
 }
 
 type Fixtures = {
@@ -28,22 +70,7 @@ type Fixtures = {
 export const test = base.extend<Fixtures>({
   pageErrors: [
     async ({ page, baseURL }, use) => {
-      if (baseURL && needsClerkShim(baseURL)) {
-        const origin = new URL(baseURL).origin;
-        await page.context().route(CLERK_FAPI, async (route) => {
-          const response = await route.fetch({
-            headers: { ...route.request().headers(), origin: CLERK_ORIGIN },
-          });
-          await route.fulfill({
-            response,
-            headers: {
-              ...response.headers(),
-              'access-control-allow-origin': origin,
-              'access-control-allow-credentials': 'true',
-            },
-          });
-        });
-      }
+      if (baseURL) await installClerkShim(page.context(), baseURL);
 
       const errors: string[] = [];
       page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
@@ -55,6 +82,9 @@ export const test = base.extend<Fixtures>({
       });
 
       await use(errors);
+      // Proxied requests still in flight when the test ends would fail it (and dump their
+      // headers, session JWT included, into the report).
+      await page.context().unrouteAll({ behavior: 'ignoreErrors' });
 
       expect(errors, 'page errors / console errors').toEqual([]);
     },
@@ -76,6 +106,13 @@ export async function openPage(page: Page, path: string): Promise<Response> {
   base.searchParams.forEach((value, key) => {
     if (!url.searchParams.has(key)) url.searchParams.set(key, value);
   });
+  if (needsClerkShim(baseURL)) {
+    // Clerk's session JWT lives 60 s; a document request carrying a stale one makes the
+    // Next middleware redirect to Clerk's handshake, which rejects localhost (422). Load
+    // the document signed out instead — clerk-js restores the session client-side via the
+    // FAPI proxy, so server-side auth() is not exercised off chesster.io.
+    await page.context().clearCookies({ name: CLERK_HOST_COOKIES, domain: base.hostname });
+  }
   const response = await page.goto(url.toString());
   expect(response, `no response for ${url}`).not.toBeNull();
   expect(response!.status(), `HTTP status of ${url}`).toBeLessThan(400);
