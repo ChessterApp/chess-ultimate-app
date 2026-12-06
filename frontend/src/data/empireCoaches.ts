@@ -24,6 +24,11 @@ const COACH_AVATARS: Record<number, string> = {
   2: '/bots/ce-coach-02-full.webp',
 }
 
+/** Real coach names by coach number; the rest keep "Coach N". */
+const COACH_NAMES: Record<number, string> = {
+  2: 'Nail Ildusovich',
+}
+
 /** Full uncropped photos that fill the whole card tile. */
 const COACH_CARD_PHOTOS: Record<number, string> = {
   2: '/bots/ce-coach-02-tile.webp',
@@ -40,7 +45,7 @@ export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
     avatar: COACH_AVATARS[n],
     cardPhoto: COACH_CARD_PHOTOS[n],
     id: `ce-coach-${String(n).padStart(2, '0')}`,
-    name: `Coach ${n}`,
+    name: COACH_NAMES[n] ?? `Coach ${n}`,
     rating,
     tier: tierForRating(rating),
     description: 'Chess Empire coach',

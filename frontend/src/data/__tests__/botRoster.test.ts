@@ -54,7 +54,7 @@ describe('EMPIRE_ROSTER', () => {
     expect(EMPIRE_ROSTER.sections[0].key).toBe('empireCoaches');
     expect(bots.slice(0, 10).map((b) => [b.id, b.name, b.rating])).toEqual([
       ['ce-coach-01', 'Coach 1', 400],
-      ['ce-coach-02', 'Coach 2', 600],
+      ['ce-coach-02', 'Nail Ildusovich', 600],
       ['ce-coach-03', 'Coach 3', 800],
       ['ce-coach-04', 'Coach 4', 1000],
       ['ce-coach-05', 'Coach 5', 1200],
