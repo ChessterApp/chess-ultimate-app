@@ -46,7 +46,8 @@ chesster.io Origin for those runs only (preflights answered locally).
 e2e-bot is a Clerk user on the live instance (`user_3N3ayq56mMSLGIMuSQW1NZjd5l8`,
 e2e-bot@chesster.io, no password, `public_metadata {e2e: true}`).
 
-- The `auth-setup` project (`smoke/auth/auth.setup.ts`) runs once per run: it mints a
+- The `auth-setup` project (`smoke/auth/auth.setup.ts`, sign-in logic in `smoke/auth/sign-in.ts`,
+  shared with the `verify-chesster` skill in `.claude/skills/`) runs once per run: it mints a
   5-minute sign-in token with the Clerk Backend API (`POST /v1/sign_in_tokens`), signs in
   on `/sign-in` with the `ticket` strategy and saves the browser state to
   `$SMOKE_OUT/.auth/e2e-bot.json`. That file holds a live session for the bot — keep

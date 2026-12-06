@@ -19,13 +19,13 @@ const CHESSTER_ORIGIN = 'https://chesster.io';
 // Clerk's server-side session cookies on the page host (see openPage).
 const CLERK_HOST_COOKIES = /^__(session|client_uat)/;
 
-function needsClerkShim(baseURL: string) {
+export function needsClerkShim(baseURL: string) {
   const url = new URL(baseURL);
   return url.protocol !== 'https:' || !/(^|\.)chesster\.io$/.test(url.hostname);
 }
 
 /** Installs the Clerk FAPI + api.chesster.io proxies on `context` when `baseURL` needs them. */
-async function installClerkShim(context: BrowserContext, baseURL: string) {
+export async function installClerkShim(context: BrowserContext, baseURL: string) {
   if (!needsClerkShim(baseURL)) return;
   const origin = new URL(baseURL).origin;
   const cors = { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' };
