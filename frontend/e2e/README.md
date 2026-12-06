@@ -24,6 +24,33 @@ Uses the Chromium already in `~/.cache/ms-playwright` (`@playwright/test` is pin
 | `SMOKE_WORKERS` | `2` | parallel browsers; 4 saturates the VPS when the server is local |
 | `CLERK_SECRET_KEY` | parsed from `frontend/.env.local` | signs e2e-bot in; set it empty (`CLERK_SECRET_KEY=`) to skip the logged-in checks |
 
+## Deploy gate (`deploy.sh`)
+
+`bash deploy.sh` ships a commit to chesster.io / chess-empire.chesster.io only after this suite
+passes against that exact Vercel build:
+
+1. push, restart the Flask backend (VPS; not gated);
+2. wait for the newest production build of HEAD to be READY. If it ERRORs with the Turbopack
+   font/cache signature (`Can't resolve '@vercel/turbopack-next/internal/font/google/font'`), redeploy
+   that commit once without build cache; any other ERROR fails;
+3. alias `staging.chesster.io` + `staging-ce.chesster.io` to it and wait until their `/api/version`
+   returns HEAD;
+4. `npm run smoke` against staging (`SMOKE_WORKERS=4`, `--retries=1`, `SMOKE_OUT=/var/tmp/smoke-gate`,
+   overwritten each run). Failure → exit 1, "Production NOT changed, still on <sha>" + report path;
+5. promote the deployment (Vercel promote API) and wait until both production domains serve HEAD;
+6. only then rebuild the VPS mirror (PM2 `chess-frontend`, localhost:3000).
+
+| Flag | |
+|---|---|
+| `--dry-run` | no push, no backend restart; runs steps 2–4 (on origin's tip if HEAD is unpushed), stops before promote/VPS |
+| `--skip-gate` | emergencies: skips staging + smoke, promotes with a loud warning |
+
+The Vercel calls live in `scripts/vercel-gate.mjs` (unit tests: `scripts/vercel-gate.test.mjs`).
+**The gate only holds while the project's "auto-assign custom production domains" is OFF** —
+while it is ON, Vercel moves production at READY and `deploy.sh` warns that the gate is advisory
+(and, on failure, reports that production already serves the failing build).
+`bash scripts/vercel-auto-assign.sh status|on|off` shows/toggles it.
+
 ## What each check catches
 
 - **HTTP status < 400** — route missing, server error, broken redirect.
