@@ -1,18 +1,24 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 // Stand-in board: reports a fresh (unrevealed) state on mount and exposes a
-// button that reports the hint as revealed, like pressing Hint does.
+// button that reports the hint as revealed, like pressing Hint does. The button
+// appears only after the mount report, so a slow effect flush can't land the
+// stale `false` after the click.
 const boardProps: any[] = [];
 vi.mock('@/components/chess', () => ({
   AnimatedChessBoard: (props: any) => {
     boardProps.push(props);
+    const [mounted, setMounted] = useState(false);
     const report = (hintRevealed: boolean) =>
       props.onBoardStateChange({ currentFen: props.fen, attempts: 0, solved: false, hintRevealed });
-    useEffect(() => report(false), []); // eslint-disable-line react-hooks/exhaustive-deps
-    return <button onClick={() => report(true)}>reveal</button>;
+    useEffect(() => {
+      report(false);
+      setMounted(true);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    return mounted ? <button onClick={() => report(true)}>reveal</button> : null;
   },
   PuzzleSequence: () => null,
 }));
