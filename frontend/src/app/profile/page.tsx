@@ -33,7 +33,7 @@ const LINKED_DESTINATIONS = ['/avatar', '/shop', '/legion', '/cup'] as const
 
 export default function ProfilePage() {
   const { user, isLoaded } = useUser()
-  const { signOut } = useClerk()
+  const { signOut, openUserProfile } = useClerk()
   const router = useRouter()
   const t = useTranslations()
   const locale = useLocale()
@@ -339,8 +339,9 @@ export default function ProfilePage() {
               <span className="text-gray-400">→</span>
             </Link>
 
-            <Link
-              href="/user-profile"
+            {/* Clerk's account modal — the app has no /user-profile route. */}
+            <button
+              onClick={() => openUserProfile()}
               className="w-full flex items-center justify-between p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
             >
               <div className="flex items-center gap-3">
@@ -348,7 +349,7 @@ export default function ProfilePage() {
                 <span className="font-medium text-gray-900">{t('profile.accountSettings')}</span>
               </div>
               <span className="text-gray-400">→</span>
-            </Link>
+            </button>
 
             <button
               onClick={handleSignOut}

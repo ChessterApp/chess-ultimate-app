@@ -11,7 +11,7 @@ const read = (p: string) => readFileSync(join(APP, p), 'utf-8')
 
 describe('profile navigation uses <Link>', () => {
   const src = read('profile/page.tsx')
-  it.each(['/avatar', '/shop', '/legion', '/cup', '/settings', '/user-profile'])('%s', (href) => {
+  it.each(['/avatar', '/shop', '/legion', '/cup', '/settings'])('%s', (href) => {
     expect(src).toContain(`href="${href}"`)
     expect(src).not.toContain(`router.push('${href}')`)
   })

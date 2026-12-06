@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import React from 'react';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../messages/en.json';
 import { buildProfile, type GamificationProfile } from '@/lib/gamification/profile';
 import { DEFAULT_CONFIG } from '@/lib/gamification/economy';
 
 const requested: string[] = [];
+const openUserProfile = vi.fn();
 let profile: Pick<GamificationProfile, 'linked'> = { linked: false };
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -16,7 +17,7 @@ vi.mock('@clerk/nextjs', () => ({
     isLoaded: true,
     user: { id: 'user_1', firstName: 'E2E', imageUrl: '', emailAddresses: [{ emailAddress: 'e2e@x.io' }] },
   }),
-  useClerk: () => ({ signOut: vi.fn() }),
+  useClerk: () => ({ signOut: vi.fn(), openUserProfile }),
 }));
 vi.mock('@/lib/cache/useCachedQuery', () => ({
   useQueryDef: (def: { key: string } | null) => {
@@ -58,5 +59,16 @@ describe('profile inventory fetch', () => {
     profile = buildProfile('student_1', null, null, [], DEFAULT_CONFIG);
     renderPage();
     expect(requested).toContain('gamification/inventory');
+  });
+});
+
+describe('profile account settings', () => {
+  it("opens Clerk's account modal instead of linking to a missing route", () => {
+    profile = { linked: false };
+    renderPage();
+    const entry = screen.getByRole('button', { name: new RegExp(en.profile.accountSettings) });
+    fireEvent.click(entry);
+    expect(openUserProfile).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('a[href="/user-profile"]')).toBeNull();
   });
 });
