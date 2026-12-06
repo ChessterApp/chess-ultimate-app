@@ -27,6 +27,12 @@ function flatten(ns: Namespace): Record<string, string> {
   return out;
 }
 
+/**
+ * Proper nouns written the same in every locale. Coach 1 goes by the initials
+ * "C.B." everywhere; transliterating them would mean guessing the full name.
+ */
+const SAME_IN_EVERY_LOCALE = new Set(['ce-coach-01.name']);
+
 describe('bots namespace i18n', () => {
   it('exists in every locale', () => {
     for (const [locale, messages] of Object.entries(locales)) {
@@ -68,6 +74,7 @@ describe('bots namespace i18n', () => {
     const kzFlat = flatten(kz.bots as Namespace);
 
     for (const [key, value] of Object.entries(enFlat)) {
+      if (SAME_IN_EVERY_LOCALE.has(key)) continue;
       expect(ruFlat[key], `ru.bots.${key} left untranslated`).not.toBe(value);
       expect(kzFlat[key], `kz.bots.${key} left untranslated`).not.toBe(value);
     }

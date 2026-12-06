@@ -27,6 +27,12 @@ const lookup = (bots: Messages, path: string): unknown =>
 
 const LOCALES = { en: en.bots, ru: ru.bots, kz: kz.bots } as Record<string, Messages>;
 
+/**
+ * Proper nouns written the same in every locale. Coach 1 goes by the initials
+ * "C.B." everywhere; transliterating them would mean guessing the full name.
+ */
+const SAME_IN_EVERY_LOCALE = new Set(['ce-coach-01.name']);
+
 const COACH_KEYS = [
   `worlds.${EMPIRE_COACH_WORLD.key}`,
   ...EMPIRE_COACHES.flatMap((c) => [`${c.id}.name`, `${c.id}.description`, `${c.id}.playStyle`]),
@@ -55,6 +61,7 @@ describe('Empire coach messages', () => {
 
   it.each(['ru', 'kz'])('%s translates the section title and coach names (not English)', (locale) => {
     for (const key of [`worlds.${EMPIRE_COACH_WORLD.key}`, ...EMPIRE_COACHES.map((c) => `${c.id}.name`)]) {
+      if (SAME_IN_EVERY_LOCALE.has(key)) continue;
       expect(lookup(LOCALES[locale], key), `${locale}: bots.${key}`).not.toBe(lookup(LOCALES.en, key));
     }
   });
