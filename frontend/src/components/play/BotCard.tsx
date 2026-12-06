@@ -72,7 +72,17 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
     >
       {/* Card top: world scenery + art + rating pill + name banner */}
       <Box sx={{ position: 'relative' }}>
-        {/* Square art slot — world scenery painted behind every card */}
+        {bot.cardPhoto ? (
+          /* Full-bleed photo: the whole tile is the uncropped picture */
+          <Box
+            component="img"
+            src={bot.cardPhoto}
+            alt={name}
+            data-testid="bot-card-photo"
+            sx={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+        ) : (
+        /* Square art slot — world scenery painted behind every card */
         <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1 / 1' }}>
           <WorldScenery tier={bot.tier} world={bot.world} />
 
@@ -149,6 +159,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
             </Box>
           )}
         </Box>
+        )}
 
         {/* Rating pill */}
         <Box
@@ -196,7 +207,8 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
         </Box>
       </Box>
 
-      {/* Body: description + play-style chip */}
+      {/* Body: description + play-style chip (full-bleed photo cards show the name only) */}
+      {!bot.cardPhoto && (
       <Box sx={{ padding: '16px 18px 20px' }}>
         <Typography
           component="p"
@@ -231,6 +243,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
           {botPlayStyle(t, bot)}
         </Box>
       </Box>
+      )}
     </Box>
   )
 }

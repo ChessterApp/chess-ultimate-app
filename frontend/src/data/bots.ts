@@ -26,6 +26,8 @@ export interface Bot {
   world?: TierWorld
   /** Placeholder portrait when there is no `avatar`: 'person' draws a neutral human silhouette. */
   portrait?: 'person'
+  /** Full-bleed photo filling the whole card tile (uncropped, name overlaid, no body text). */
+  cardPhoto?: string
 }
 
 export const TIER_COLORS: Record<BotTier, string> = {

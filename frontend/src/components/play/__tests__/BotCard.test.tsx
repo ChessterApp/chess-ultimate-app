@@ -108,3 +108,22 @@ describe('BotCard', () => {
     expect(card?.getAttribute('aria-pressed')).toBe('true');
   });
 });
+
+describe('BotCard full-bleed photo', () => {
+  const photoBot: Bot = {
+    ...withAvatar,
+    id: 'ce-coach-02',
+    name: 'Coach 2',
+    cardPhoto: '/bots/ce-coach-02-tile.webp',
+  };
+
+  it('fills the tile with the uncropped photo and keeps only the name', () => {
+    const { container, getByTestId } = render(<BotCard bot={photoBot} onClick={() => {}} />);
+    const img = getByTestId('bot-card-photo') as HTMLImageElement;
+    expect(img.getAttribute('src')).toBe('/bots/ce-coach-02-tile.webp');
+    expect(img.style.objectFit).not.toBe('cover');
+    expect(container.textContent).toContain('Coach 2');
+    expect(container.textContent).not.toContain('Patient');
+    expect(container.textContent).not.toContain('Friendly and encouraging');
+  });
+});

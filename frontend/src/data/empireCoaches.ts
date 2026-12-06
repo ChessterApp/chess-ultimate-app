@@ -24,6 +24,11 @@ const COACH_AVATARS: Record<number, string> = {
   2: '/bots/ce-coach-02-full.webp',
 }
 
+/** Full uncropped photos that fill the whole card tile. */
+const COACH_CARD_PHOTOS: Record<number, string> = {
+  2: '/bots/ce-coach-02-tile.webp',
+}
+
 /**
  * Placeholder Chess Empire coaches: ids are stable and name-independent so
  * real names/photos can replace these later without breaking URLs or analytics.
@@ -33,6 +38,7 @@ export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
   const rating = 400 + i * 200
   return {
     avatar: COACH_AVATARS[n],
+    cardPhoto: COACH_CARD_PHOTOS[n],
     id: `ce-coach-${String(n).padStart(2, '0')}`,
     name: `Coach ${n}`,
     rating,

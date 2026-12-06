@@ -79,6 +79,7 @@ describe('EMPIRE_ROSTER', () => {
 
   it('gives coach 2 a real photo while the others keep the silhouette', () => {
     expect(EMPIRE_COACHES[1].avatar).toBe('/bots/ce-coach-02-full.webp');
+    expect(EMPIRE_COACHES[1].cardPhoto).toBe('/bots/ce-coach-02-tile.webp');
     for (const coach of EMPIRE_COACHES.filter((_, i) => i !== 1)) {
       expect(coach.avatar).toBeUndefined();
       expect(coach.portrait).toBe('person');
