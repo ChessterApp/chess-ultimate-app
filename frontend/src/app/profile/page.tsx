@@ -44,9 +44,10 @@ export default function ProfilePage() {
   )
   const profile = profileData ?? null
 
-  // Composited avatar loadout (§9.1) — resolve the equipped item per slot.
+  // Composited avatar loadout (§9.1) — resolve the equipped item per slot. Only for a
+  // linked student: the route 400s on the apex host (no org) and the avatar needs a link.
   const { data: inventory } = useQueryDef(
-    signedIn ? inventoryQuery<{ items: ItemRow[]; loadout: Record<string, string> }>() : null,
+    profile?.linked === true ? inventoryQuery<{ items: ItemRow[]; loadout: Record<string, string> }>() : null,
   )
   const equipped = useMemo(() => {
     const eq: Partial<Record<string, ItemRow>> = {}
