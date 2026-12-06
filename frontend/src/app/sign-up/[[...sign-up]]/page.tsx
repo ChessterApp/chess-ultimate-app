@@ -7,6 +7,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { useBranding, useOrganization } from '@/contexts/OrganizationContext'
+import { useHydrated } from '@/hooks/useHydrated'
 import {
   CE_INVITE_JWT_STORAGE_KEY,
   clearInviteOnboardingState,
@@ -69,6 +70,10 @@ export default function SignUpPage() {
   const branding = useBranding()
   const router = useRouter()
   const { isWhiteLabel, org } = useOrganization()
+  // Clerk's form renders from clerk-js load state, which the server never
+  // has; if clerk-js loads before this page hydrates, rendering it then
+  // mismatches the server HTML (React #418). Mount it after hydration.
+  const hydrated = useHydrated()
   const searchParams = useSearchParams()
   const pathname = usePathname()
   const queryInviteJwt = searchParams?.get('invite') ?? null
@@ -545,41 +550,43 @@ export default function SignUpPage() {
           </div>
         )}
 
-        <SignUp
-          unsafeMetadata={unsafeMetadata}
-          appearance={{
-            layout: {
-              socialButtonsPlacement: 'bottom',
-              socialButtonsVariant: 'blockButton',
-              termsPageUrl: '/terms',
-              privacyPageUrl: '/privacy',
-            },
-            variables: {
-              colorPrimary: branding.primaryColor || '#9333ea',
-              colorText: '#3c3c3c',
-              colorTextSecondary: '#afafaf',
-              colorBackground: '#ffffff',
-              colorInputBackground: '#ffffff',
-              colorInputText: '#3c3c3c',
-              borderRadius: '16px',
-              fontFamily: 'inherit',
-            },
-            elements: {
-              rootBox: 'w-full',
-              card: 'shadow-none border-0 bg-white p-4 rounded-3xl',
-              headerTitle: 'text-2xl font-bold text-gray-800 text-center',
-              headerSubtitle: 'text-sm text-gray-500 text-center',
-              formFieldInput: 'rounded-2xl border-2 border-gray-200 py-4 px-5 text-base focus:border-purple-500',
-              formFieldLabel: 'hidden',
-              formButtonPrimary: 'bg-purple-600 hover:bg-purple-700 rounded-2xl py-4 font-bold uppercase tracking-wide border-b-4 border-purple-800 active:border-b-2 active:translate-y-0.5 transition-all',
-              socialButtonsBlockButton: 'border-2 border-gray-200 rounded-2xl py-3 hover:bg-gray-50 transition-colors',
-              socialButtonsBlockButtonText: 'font-bold uppercase text-sm text-gray-700',
-              dividerLine: 'bg-gray-200',
-              dividerText: 'text-gray-400 uppercase font-semibold text-sm',
-              footerAction: '',
-            },
-          }}
-        />
+        {hydrated && (
+          <SignUp
+            unsafeMetadata={unsafeMetadata}
+            appearance={{
+              layout: {
+                socialButtonsPlacement: 'bottom',
+                socialButtonsVariant: 'blockButton',
+                termsPageUrl: '/terms',
+                privacyPageUrl: '/privacy',
+              },
+              variables: {
+                colorPrimary: branding.primaryColor || '#9333ea',
+                colorText: '#3c3c3c',
+                colorTextSecondary: '#afafaf',
+                colorBackground: '#ffffff',
+                colorInputBackground: '#ffffff',
+                colorInputText: '#3c3c3c',
+                borderRadius: '16px',
+                fontFamily: 'inherit',
+              },
+              elements: {
+                rootBox: 'w-full',
+                card: 'shadow-none border-0 bg-white p-4 rounded-3xl',
+                headerTitle: 'text-2xl font-bold text-gray-800 text-center',
+                headerSubtitle: 'text-sm text-gray-500 text-center',
+                formFieldInput: 'rounded-2xl border-2 border-gray-200 py-4 px-5 text-base focus:border-purple-500',
+                formFieldLabel: 'hidden',
+                formButtonPrimary: 'bg-purple-600 hover:bg-purple-700 rounded-2xl py-4 font-bold uppercase tracking-wide border-b-4 border-purple-800 active:border-b-2 active:translate-y-0.5 transition-all',
+                socialButtonsBlockButton: 'border-2 border-gray-200 rounded-2xl py-3 hover:bg-gray-50 transition-colors',
+                socialButtonsBlockButtonText: 'font-bold uppercase text-sm text-gray-700',
+                dividerLine: 'bg-gray-200',
+                dividerText: 'text-gray-400 uppercase font-semibold text-sm',
+                footerAction: '',
+              },
+            }}
+          />
+        )}
 
         {/* Custom footer with sign-in link */}
         <div className="text-center mt-4">

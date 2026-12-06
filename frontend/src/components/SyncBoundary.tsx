@@ -1,8 +1,9 @@
 'use client';
 
-import { type ReactNode, useEffect, useSyncExternalStore } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { usePowerSyncContext } from '@/lib/powersync/PowerSyncProvider';
 import { INSTANT_LOADING, POWERSYNC_ENABLED } from '@/lib/feature-flags';
+import { useHydrated } from '@/hooks/useHydrated';
 
 interface SyncBoundaryProps {
   children: ReactNode;
@@ -23,13 +24,6 @@ export default function SyncBoundary({ children, fallback }: SyncBoundaryProps) 
   }
 
   return <SyncBoundaryInner fallback={fallback}>{children}</SyncBoundaryInner>;
-}
-
-const noopSubscribe = () => () => {};
-
-/** False while hydrating (matches the server render), true once mounted. */
-function useHydrated() {
-  return useSyncExternalStore(noopSubscribe, () => true, () => false);
 }
 
 function SyncBoundaryInner({ children, fallback }: SyncBoundaryProps) {
