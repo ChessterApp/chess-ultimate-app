@@ -35,7 +35,7 @@ const HIDE_BOTTOM_NAV_PATHS = ['/register', '/welcome', '/family/join']
 // Routes whose pages were built against MUI's CssBaseline reset. The MUI theme
 // itself is provided on every route (so the shell tree never changes shape);
 // only the global CssBaseline is limited to these.
-const MUI_ROUTES = ['/database', '/game', '/position', '/puzzle', '/practice', '/courses']
+const MUI_ROUTES = ['/database', '/game', '/position', '/practice', '/courses']
 
 // Whole-segment match: '/game' covers /game and /game/123 but not /games —
 // a stray CssBaseline there SSRs an inline emotion <style> that broke

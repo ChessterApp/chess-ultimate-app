@@ -107,10 +107,11 @@ describe('prefetch queue', () => {
         '/courses': 5,
       });
       const queue = buildPrefetchQueue();
-      const puzzleTask = queue.find(
-        (t) => t.url === '/api/puzzles' && t.priority >= 3
+      const coursesTask = queue.find(
+        (t) => t.url === '/api/courses' && t.priority >= 3
       );
-      expect(puzzleTask).toBeDefined();
+      expect(coursesTask).toBeDefined();
+      expect(queue.some((t) => t.url === '/api/puzzles')).toBe(false);
     });
 
     it('includes global catalog at priority 100', () => {

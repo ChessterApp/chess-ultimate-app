@@ -1,9 +1,9 @@
-import { test, expect, openPage, expectStyled } from './helpers';
+import { test, expect, openPage, expectStyled, anyLocale } from './helpers';
 
-// /puzzle is public in middleware but the page itself asks signed-out visitors to sign in
-// (components/loading/SignUpWarning) — the board only renders for signed-in users.
-test('puzzle page renders its signed-out prompt', async ({ page }) => {
+// /puzzle is Puzzle Rush; guests can play (scores stay on the device).
+test('puzzle page renders Puzzle Rush for guests', async ({ page }) => {
   await openPage(page, '/puzzle');
-  await expect(page.getByText('Please sign in to view this page.')).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: anyLocale((m) => m.puzzleRush.tabs.play) })).toBeVisible();
+  await expect(page.locator('[data-mode="survival"]')).toBeVisible();
   await expectStyled(page);
 });

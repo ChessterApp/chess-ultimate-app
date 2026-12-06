@@ -101,6 +101,10 @@ describe('ClientShell stable tree', () => {
 
     act(() => { pathname = '/puzzle' })
     rerender(<ClientShell><p>x</p></ClientShell>)
+    expect(marginReset()).toBe(false)
+
+    act(() => { pathname = '/database' })
+    rerender(<ClientShell><p>x</p></ClientShell>)
     expect(marginReset()).toBe(true)
   })
 })

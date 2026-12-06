@@ -477,64 +477,6 @@
   "navbar": {
     "title": "Chess Learning Platform"
   },
-  "puzzle": {
-    "tabs": {
-      "puzzleInfo": "Puzzle Info",
-      "stockfishAnalysis": "Stockfish Analysis",
-      "engineLocked": "Solve the puzzle first",
-      "aiChat": "AI Chat"
-    },
-    "themes": {
-      "title": "Puzzle Themes",
-      "quickSelect": "Quick Select",
-      "randomPuzzle": "Random Puzzle",
-      "advancedSelection": "Advanced Theme Selection",
-      "activeThemes": "Active Themes",
-      "thisPuzzle": "This Puzzle"
-    },
-    "solution": {
-      "title": "Solution View",
-      "previous": "Previous",
-      "next": "Next",
-      "exit": "Exit Solution"
-    },
-    "actions": {
-      "hint": "Hint",
-      "showSolution": "Show Solution",
-      "reset": "Reset",
-      "nextPuzzle": "Next Puzzle"
-    },
-    "rating": "Rating",
-    "status": {
-      "complete": "Puzzle Complete!",
-      "hintUsed": "Hint used",
-      "perfectSolve": "Perfect solve!",
-      "wrongMove": "Wrong move! Use the Show Solution button to see the correct moves.",
-      "hintShown": "Hint: The highlighted squares show the best move!",
-      "viewingSolution": "Viewing solution - use the navigation buttons to step through the moves.",
-      "notFound": "Puzzle combo not present! Please try other puzzle themes"
-    },
-    "stockfish": {
-      "title": "Stockfish 17 NNUE LITE Analysis"
-    },
-    "dialog": {
-      "selectThemes": "Select Puzzle Themes",
-      "selectThemesDesc": "Choose one or more themes to focus your puzzle practice. Leave empty for random puzzles.",
-      "selectThemesLabel": "Select Themes",
-      "searchPlaceholder": "Type to search themes...",
-      "popularThemes": "Popular Themes",
-      "byDifficulty": "By Difficulty",
-      "cancel": "Cancel",
-      "clearAll": "Clear All",
-      "applyGetPuzzle": "Apply & Get Puzzle"
-    },
-    "toasts": {
-      "tooManyRequests": "Too many requests — please slow down",
-      "timedOut": "Request timed out — try again",
-      "network": "Network error — check your connection"
-    },
-    "ratingNA": "N/A"
-  },
   "opponent": {
     "title": "Opponent Analysis",
     "subtitle": "Search for any player to analyze their games, openings, and playing style",
@@ -3637,11 +3579,6 @@
     },
     "errors": {
       "start": "Couldn't start a rush. Try again."
-    },
-    "entry": {
-      "title": "Puzzle Rush",
-      "desc": "Race the clock — solve as many puzzles as you can before three strikes.",
-      "cta": "Play Puzzle Rush"
     },
     "retry": {
       "findWhite": "Find the best move for White",

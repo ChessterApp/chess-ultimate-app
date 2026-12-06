@@ -286,7 +286,7 @@ export default function PuzzleRush() {
     <div className={`${styles.root} ${fraunces.variable}`}>
       <div className={styles.shell}>
         {!inRun && (
-          <Link href="/puzzle" className={styles.backLink}>← {t('back')}</Link>
+          <Link href="/games" className={styles.backLink}>← {t('back')}</Link>
         )}
         {body}
       </div>

@@ -201,14 +201,14 @@ describe('ClientShell on-screen keyboard', () => {
 describe('needsMuiBaseline', () => {
   it('matches MUI routes and their subpaths', async () => {
     const { needsMuiBaseline } = await import('../ClientShell')
-    for (const p of ['/game', '/game/abc', '/puzzle', '/puzzle/123', '/database', '/position/x', '/practice', '/courses/1']) {
+    for (const p of ['/game', '/game/abc', '/database', '/position/x', '/practice', '/courses/1']) {
       expect(needsMuiBaseline(p), p).toBe(true)
     }
   })
 
   it('does not match routes that only share a prefix', async () => {
     const { needsMuiBaseline } = await import('../ClientShell')
-    for (const p of ['/games', '/games/tug-of-war', '/games/puzzlerush', '/games/wheel', '/puzzles-x', '/', '/dashboard', null, undefined]) {
+    for (const p of ['/games', '/games/tug-of-war', '/games/puzzlerush', '/games/wheel', '/puzzle', '/puzzle/123', '/puzzles-x', '/', '/dashboard', null, undefined]) {
       expect(needsMuiBaseline(p as string | null | undefined), String(p)).toBe(false)
     }
   })

@@ -6,7 +6,7 @@
  *  1. Last visited page data (from localStorage)
  *  2. Dashboard data (most common landing)
  *  3+. Usage-ranked pages (from localStorage tracking)
- *  100. Global catalog data (courses, puzzles)
+ *  100. Global catalog data (courses)
  *
  * Prefetch fires fetch requests so the Service Worker caches them.
  * The queue processes sequentially to avoid flooding the network.
@@ -24,7 +24,6 @@ export interface PrefetchTask {
 const PAGE_PREFETCH_MAP: Record<string, string[]> = {
   '/dashboard': ['/api/subscription/status', '/api/games'],
   '/database': ['/api/openings/games/by-position?fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR%20w%20KQkq%20-%200%201'],
-  '/puzzle': ['/api/puzzles'],
   '/courses': ['/api/courses'],
   '/analysis': [],
 };
@@ -112,7 +111,7 @@ export function buildPrefetchQueue(): PrefetchTask[] {
   });
 
   // Priority 100: Global catalog
-  addTasks(['/api/courses', '/api/puzzles'], 100);
+  addTasks(['/api/courses'], 100);
 
   // Sort by priority
   tasks.sort((a, b) => a.priority - b.priority);
