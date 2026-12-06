@@ -77,6 +77,14 @@ describe('EMPIRE_ROSTER', () => {
     for (const coach of EMPIRE_COACHES) expect(coach.world).toBe(EMPIRE_COACH_WORLD);
   });
 
+  it('gives coach 2 a real photo while the others keep the silhouette', () => {
+    expect(EMPIRE_COACHES[1].avatar).toBe('/bots/ce-coach-02.webp');
+    for (const coach of EMPIRE_COACHES.filter((_, i) => i !== 1)) {
+      expect(coach.avatar).toBeUndefined();
+      expect(coach.portrait).toBe('person');
+    }
+  });
+
   it('resolves bots by id only within the roster', () => {
     expect(getRosterBotById(EMPIRE_ROSTER, 'ce-coach-03')?.rating).toBe(800);
     expect(getRosterBotById(EMPIRE_ROSTER, 'luna-1100')?.name).toBe('Luna');

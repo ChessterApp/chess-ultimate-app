@@ -19,6 +19,11 @@ const tierForRating = (rating: number): BotTier => {
   return 'master'
 }
 
+/** Real coach photos by coach number; the rest keep the person silhouette. */
+const COACH_AVATARS: Record<number, string> = {
+  2: '/bots/ce-coach-02.webp',
+}
+
 /**
  * Placeholder Chess Empire coaches: ids are stable and name-independent so
  * real names/photos can replace these later without breaking URLs or analytics.
@@ -27,6 +32,7 @@ export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
   const n = i + 1
   const rating = 400 + i * 200
   return {
+    avatar: COACH_AVATARS[n],
     id: `ce-coach-${String(n).padStart(2, '0')}`,
     name: `Coach ${n}`,
     rating,
