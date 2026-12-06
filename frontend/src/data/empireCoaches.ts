@@ -21,7 +21,7 @@ const tierForRating = (rating: number): BotTier => {
 
 /** Real coach photos by coach number; the rest keep the person silhouette. */
 const COACH_AVATARS: Record<number, string> = {
-  2: '/bots/ce-coach-02.webp',
+  2: '/bots/ce-coach-02-full.webp',
 }
 
 /**
