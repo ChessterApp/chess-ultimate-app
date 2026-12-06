@@ -53,7 +53,7 @@ describe('EMPIRE_ROSTER', () => {
     expect(bots).toHaveLength(26);
     expect(EMPIRE_ROSTER.sections[0].key).toBe('empireCoaches');
     expect(bots.slice(0, 10).map((b) => [b.id, b.name, b.rating])).toEqual([
-      ['ce-coach-01', 'Coach 1', 400],
+      ['ce-coach-01', 'C.B.', 400],
       ['ce-coach-02', 'Nail Ildusovich', 600],
       ['ce-coach-03', 'Coach 3', 800],
       ['ce-coach-04', 'Coach 4', 1000],
@@ -77,10 +77,12 @@ describe('EMPIRE_ROSTER', () => {
     for (const coach of EMPIRE_COACHES) expect(coach.world).toBe(EMPIRE_COACH_WORLD);
   });
 
-  it('gives coach 2 a real photo while the others keep the silhouette', () => {
+  it('gives coaches 1 and 2 real photos while the others keep the silhouette', () => {
+    expect(EMPIRE_COACHES[0].avatar).toBe('/bots/ce-coach-01-full.webp');
+    expect(EMPIRE_COACHES[0].cardPhoto).toBe('/bots/ce-coach-01-tile.webp');
     expect(EMPIRE_COACHES[1].avatar).toBe('/bots/ce-coach-02-full.webp');
     expect(EMPIRE_COACHES[1].cardPhoto).toBe('/bots/ce-coach-02-tile.webp');
-    for (const coach of EMPIRE_COACHES.filter((_, i) => i !== 1)) {
+    for (const coach of EMPIRE_COACHES.filter((_, i) => i > 1)) {
       expect(coach.avatar).toBeUndefined();
       expect(coach.portrait).toBe('person');
     }

@@ -21,16 +21,19 @@ const tierForRating = (rating: number): BotTier => {
 
 /** Real coach photos by coach number; the rest keep the person silhouette. */
 const COACH_AVATARS: Record<number, string> = {
+  1: '/bots/ce-coach-01-full.webp',
   2: '/bots/ce-coach-02-full.webp',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
 const COACH_NAMES: Record<number, string> = {
+  1: 'C.B.',
   2: 'Nail Ildusovich',
 }
 
 /** Full uncropped photos that fill the whole card tile. */
 const COACH_CARD_PHOTOS: Record<number, string> = {
+  1: '/bots/ce-coach-01-tile.webp',
   2: '/bots/ce-coach-02-tile.webp',
 }
 
