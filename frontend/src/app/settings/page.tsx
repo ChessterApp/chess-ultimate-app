@@ -5,6 +5,7 @@ import { useLocalStorage } from 'usehooks-ts'
 import { BOARD_THEMES, PIECE_STYLE_TYPES, DEFAULT_BOARD_SHOW_COORDINATE, DEFAULT_BOARD_ANIMATION_DURATION } from '@/lib/setting/helper'
 import { useDarkMode } from '@/hooks/useDarkMode'
 import Image from 'next/image'
+import { getPieceImageSrc, type PieceCode } from '@/lib/chess/fenEditor'
 import { useTranslations } from 'next-intl'
 
 const BOARD_THEME_KEYS = Object.keys(BOARD_THEMES) as (keyof typeof BOARD_THEMES)[]
@@ -143,7 +144,9 @@ export default function SettingsPage() {
           <div className="grid grid-cols-3 gap-3">
             {PIECE_KEYS.map((key) => {
               const isSelected = pieceType === key
-              const previewSrc = `/static/pieces/${key}/bN.svg`
+              // Same path mapping as the board (SVG vs PNG sets, folder case, ?v= cache-buster);
+              // `unoptimized` because next/image rejects query strings on local images.
+              const previewSrc = getPieceImageSrc('bN', key)
               return (
                 <button
                   key={key}
@@ -160,6 +163,7 @@ export default function SettingsPage() {
                       alt={key}
                       width={48}
                       height={48}
+                      unoptimized
                       className="w-full h-full"
                       onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                     />
@@ -313,10 +317,11 @@ export default function SettingsPage() {
                   >
                     {piece && (
                       <Image
-                        src={`/static/pieces/${pieceType}/${piece}.svg`}
+                        src={getPieceImageSrc(piece as PieceCode, pieceType)}
                         alt=""
                         width={32}
                         height={32}
+                        unoptimized
                         className="w-full h-full p-0.5"
                         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                       />
