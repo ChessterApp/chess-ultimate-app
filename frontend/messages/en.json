@@ -3436,7 +3436,7 @@
   "puzzleRush": {
     "title": "Puzzle Rush",
     "subtitle": "Solve as many as you can. 3 strikes ends the run.",
-    "back": "Back to puzzles",
+    "back": "Back to games",
     "tabs": {
       "play": "Play",
       "leaderboard": "Leaderboard"
