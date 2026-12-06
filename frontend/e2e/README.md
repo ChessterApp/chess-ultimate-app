@@ -93,3 +93,36 @@ would bounce a stale 60 s session JWT to Clerk's handshake, which rejects localh
 `openPage` loads each document without the host's Clerk cookies. Server-side `auth()` in
 page renders is therefore exercised only against real chesster.io hosts; `/api/*` calls
 made after Clerk loads are authenticated.
+
+## Nightly / weekly
+
+Regressions that slip past the deploy gate (data changes, third-party breakage, flaky
+hydration) are caught by a nightly run against production; a weekly report shows whether we
+fix more than we build. Both live in the repo-root `scripts/`, parsing in
+`scripts/nightly-report.mjs` (unit tests: `node --test scripts/nightly-report.test.mjs`).
+
+- **`scripts/nightly-check.sh`**: `npm test` (vitest), `npm run smoke` against chesster.io +
+  chess-empire.chesster.io, the verify-chesster doctor and the read-only journeys
+  (puzzle-rush, tug-of-war, play-vs-bot, learn-course; coach is skipped, e2e-bot has no
+  subscription). Each step runs even if an earlier one failed, under its own `timeout` and a
+  19-minute total budget. Under 5 GB free disk the browser steps are skipped and reported as
+  failures. Writes `/var/tmp/nightly-check/<UTC date>/summary.{json,md}` (per-step status,
+  counts, durations, failing tests, flaky-on-retry tests, served `/api/version` sha) plus logs,
+  the smoke `report.json` and failure screenshots/traces (never `.auth`), and the journeys'
+  `result.json` (full evidence stays in `/var/tmp/verify-chesster/`). 50 MB cap per night
+  (traces dropped first), 14 nights kept. Exit 0 only if every step passed; on failure it sends
+  `openclaw system event "Nightly check FAILED: …"`, on success it only logs one line.
+- **`scripts/weekly-fix-feat.sh`**: conventional commits on `origin/main` over the last 7 days
+  by type (fix, feat, chore, test, refactor, docs, other; scoped and `!` types count under
+  their type, merge commits are excluded), the fix:feat ratio, every fix commit, and the
+  nightly pass rate of the 7 nights before. Writes `/var/tmp/nightly-check/weekly-<UTC date>.md`
+  and sends the one-line version via `openclaw system event`.
+
+Cron (UTC; installed by hand, not by these scripts):
+
+```cron
+# 02:00 Almaty
+0 21 * * * /root/chess-app/scripts/nightly-check.sh >> /var/log/chesster-nightly.log 2>&1
+# Mon 08:00 Almaty
+0 3 * * 1 /root/chess-app/scripts/weekly-fix-feat.sh >> /var/log/chesster-nightly.log 2>&1
+```
