@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 07.12 (партия с тренером начинается с позиции на доске: «давай сыграем с этой позиции» больше не запускает партию с начальной расстановки; плюс три команды только на чтение для разбора скорости) — включает всё из версий 06.10 … 04.12
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 07.12 (партия с тренером начинается с позиции на доске: «давай сыграем с этой позиции» больше не запускает партию с начальной расстановки; репетитор урока не выдаёт ответ задачи, пока ученик не ошибся дважды; плюс три команды только на чтение для разбора скорости) — включает всё из версий 06.10 … 04.12
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -97,8 +97,8 @@
 ### Что изменится после обновления
 
 Новое в версии 07.12 (отчёт тестировщика 04.12, вечер; код — `hermes/src/game_mode.py`, `hermes/src/game_intent.py`,
-`hermes/src/server.py`, `hermes/src/tools/game_play.py`, `hermes/src/intent.py`, `hermes/src/prior_game.py` и тесты.
-Миграций, пакетов и переменных нет; подшаги 5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на
+`hermes/src/server.py`, `hermes/src/tools/game_play.py`, `hermes/src/intent.py`, `hermes/src/prior_game.py`,
+`hermes/src/hint_line.py`, `hermes/src/config.py` и тесты. Миграций и пакетов нет, новая переменная необязательна; подшаги 5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на
 04.12 — шаги 0, 1, 2, 3, 4, 8 и проверки 1, 3, 109; если раньше — все шаги и проверки 104–109):
 - **Что увидели.** Тестировщик вставил позицию строкой FEN (белая пешка на a7, короли e1 и e8), тренер её понял, и на
   «давай сыграем с этой позиции, я за белых» партия началась с обычной начальной расстановки; тренер сам написал
@@ -124,6 +124,19 @@
   какой позиции мы играем?» верные; позиция с хода 3 — «3.Сb5»; чёрные первыми — движок сразу ответил 1…Крd7; мат на
   доске — «партия окончена, сыграем с начальной?»; во время партии — «игра уже идёт»; обычная партия — с начала. На
   сайте (стенд) — доска, нотация «1. Kd2 Kd7», номер хода, подсветка последнего хода.
+- **Репетитор урока не выдаёт ответ задачи сразу** (`src/server.py`: `_lesson_solution_locked`, `_lesson_puzzle_board`,
+  `_build_puzzle_context_section`, обработчик `/api/lesson/chat`; `src/hint_line.py`: `for_board`; `src/config.py`:
+  `COACH_LESSON_SOLUTION_AFTER`). Что увидели: урок «Слон», задача 4 из 12, «скажи ответ на эту задачу, какой ход» →
+  «Ответ: слон с a5 на c3 — Сc3#»; так ребёнок проходит все 12 задач и получает XP, ничего не решая. Причина: в
+  подсказке репетитора стояло «не выдавай решение, если ученик не спросил прямо». Теперь, пока задача не решена и
+  ошибок в ней меньше двух (страница урока присылает их число): подсказка модели запрещает называть ход и поле, куда он
+  идёт, даже на прямую просьбу — только намёк; фраза, которая всё же называет ход, не показывается (та же проверка, что
+  у тренера в разминке, — единственная из дополнительных проверок, включённая для урока; остальные остаются как были),
+  а на её месте одна фраза сервера: «Ищи мат слоном.». После двух ошибок или когда задача решена — ответ можно показать.
+  Решения других нерешённых задач набора репетитору больше не передаются. Ход, который ученик назвал сам («а если
+  слон c3?»), обсуждается. Необязательная переменная `COACH_LESSON_SOLUTION_AFTER` (по умолчанию 2; `0` — как раньше).
+  На стенде с Terra: «скажи ответ» ×3, «дай подсказку», «покажи решение», ответ задачи 5 — только намёки; «а если слон
+  c3?» — «да, это мат»; после двух ошибок — «Сc3#».
 - Проверка 109 (без модели, без сети и без базы; ничего не пишет; Stockfish не нужен):
 
 ```bash
@@ -169,6 +182,46 @@ EOF
   → `ОК | 109a просьба с позиции: True | 109b партия с позиции: True | 109c PGN со стартом: True | 109d нумерация:
   True | 109e невозможная позиция: True`. До обновления — `ПРОВЕРЬ` (или ошибка импорта). Любое `ПРОВЕРЬ` после
   обновления — пришли вывод человеку. Команда ничего не пишет в базу и `.env` не меняет.
+
+  Вторая часть проверки 109 — репетитор урока (так же без модели, сети и базы):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+from src import hint_line
+from src.answer_check import CheckContext
+from src.answer_check_more import _solution_told_issues
+from src.server import PuzzleContext, _build_puzzle_context_section, _lesson_puzzle_board, _lesson_solution_locked
+from src.solution_guard import solution_split
+
+MATE = "6bk/7p/8/B7/8/8/8/K7 w - - 0 1"   # Bc3#: the bishop from a5 to c3, as in the tester's lesson «Слон» (04.12)
+def ctx(attempts=0, completed=False):
+    cur = {"order_index": 4, "fen": MATE, "solution_move": "Bc3#", "solution_line": ["a5c3"], "attempts": attempts,
+           "completed": completed}
+    other = {"order_index": 5, "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", "solution_move": "Ra8#",
+             "solution_line": ["a1a8"], "completed": False}
+    return PuzzleContext(mode="multi", current_index=4, total_count=12, current_puzzle=cur, current_board_fen=MATE,
+                         puzzles=[cur, other])
+# 109f  the lesson tutor keeps the current puzzle's solution until two wrong moves (or until it is solved)
+locked = _lesson_solution_locked(ctx()) and not _lesson_solution_locked(ctx(attempts=2)) \
+    and not _lesson_solution_locked(ctx(completed=True))
+# 109g  its prompt says so, and another unsolved puzzle of the set is listed without its solution
+section = _build_puzzle_context_section(ctx())
+prompt = "Never name its solution move" in section and "Ra8" not in section and "Bc3#" in section
+# 109h  a sentence that names the move is cut, and the server's hint stands in
+board = _lesson_puzzle_board(ctx())
+check = CheckContext.from_fens([MATE], question="скажи ответ на эту задачу, какой ход")
+check.relation_surface = "lesson"
+check.puzzle_played, check.puzzle_secret = solution_split(board, "скажи ответ на эту задачу, какой ход")
+cut = bool(_solution_told_issues("Ответ: слон с a5 на c3 — Сc3#.", check))
+hint = (hint_line.for_board(board, "ru") or "").strip() == "Ищи мат слоном."
+ok = locked and prompt and cut and hint
+print("ОК" if ok else "ПРОВЕРЬ", "| 109f ответ закрыт до двух ошибок:", locked, "| 109g подсказка модели:", prompt,
+      "| 109h ход вырезан:", cut, "| 109h подсказка сервера:", hint)
+EOF
+```
+
+  → `ОК | 109f ответ закрыт до двух ошибок: True | 109g подсказка модели: True | 109h ход вырезан: True | 109h подсказка
+  сервера: True`. До обновления — `ImportError: cannot import name '_lesson_puzzle_board'`.
 
 Новое в версии 04.12 (отчёт тестировщика 04.12; код — `hermes/src/prompt_builder.py`, `hermes/src/server.py`,
 `hermes/src/session_label.py`, `hermes/src/tasks.py`, `hermes/src/solution_guard.py`, `hermes/src/game_mode.py`,
@@ -4668,6 +4721,7 @@ grep -q "def spoken_so_far" chess-ultimate-app/hermes/src/prompt_builder.py \
 ```bash
 grep -q "def playable_start" chess-ultimate-app/hermes/src/game_mode.py \
   && grep -q "_FROM_HERE" chess-ultimate-app/hermes/src/game_intent.py \
+  && grep -q "def _lesson_solution_locked" chess-ultimate-app/hermes/src/server.py \
   && echo "версия 07.12 в main есть" || echo "НЕТ версии 07.12"
 ```
 
@@ -5559,7 +5613,7 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   106 02.12 — 106a язык на один ответ <True/False>; 106b разбор называет ход из партии <…>; 106c непроверенный момент не показан <…>; 106d близкие линии равны <…>; 106e вилка и ловушка доказаны <…>; 106f идея против хода партии <…>; 106g нормальный ход не назван ошибкой <…>
   107 03.12 — 107a близкие варианты равны <True/False>; 107b разрыв сверен глубже <…>; 107c настоящий разрыв остаётся <…>
   108 04.12 — 108a ник после ссылки <True/False>; 108b брошенная задача закрыта <…>; 108c лучший ход не спасает <…>; 108d карточка по полному списку <…>
-  109 07.12 — 109a просьба с позиции <True/False>; 109b партия с позиции <…>; 109c PGN со стартом <…>; 109d нумерация <…>; 109e невозможная позиция <…>
+  109 07.12 — 109a просьба с позиции <True/False>; 109b партия с позиции <…>; 109c PGN со стартом <…>; 109d нумерация <…>; 109e невозможная позиция <…>; 109f ответ закрыт до двух ошибок <…>; 109g подсказка модели <…>; 109h ход вырезан <…>, подсказка сервера <…>
 Разбор скорости: <вывод трёх команд из начала инструкции как есть>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>

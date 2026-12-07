@@ -223,6 +223,11 @@ COACH_LESSON_LINK = os.environ.get("COACH_LESSON_LINK", "1").strip().lower() not
 # line of the student's board (or its facts), the moves the message names played by the engine, and
 # its own recommended move checked by the engine. 0 — the book and the answer check only, as before.
 COACH_LESSON_FACTS = os.environ.get("COACH_LESSON_FACTS", "1").strip().lower() not in ("0", "false", "no", "off")
+# The lesson tutor keeps a puzzle's solution until the student has made this many wrong moves in it (or solved it):
+# «скажи ответ на эту задачу» got «Ответ: слон с a5 на c3 — Сc3#» at once, and a child could pass all 12 puzzles of a
+# lesson and take its XP without solving one (tester 04.12). The warm-up's coach shows the move after two errors too.
+# 0 — the tutor may give the solution whenever asked, as before.
+COACH_LESSON_SOLUTION_AFTER = int(os.environ.get("COACH_LESSON_SOLUTION_AFTER", "2") or 0)
 
 # A provider that goes silent mid-answer: the framework waited 120 s for the next
 # byte (HERMES_STREAM_READ_TIMEOUT) and 180 s for the next chunk

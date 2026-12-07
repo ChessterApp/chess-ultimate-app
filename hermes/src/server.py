@@ -5115,13 +5115,14 @@ def _uci_line_to_readable(fen: Optional[str], line: list[str]) -> str:
         return " ".join(line)
 
 
-def _format_puzzle_line(p: "PuzzleContextPuzzle") -> str:
-    """One-line summary of a puzzle for the 'PUZZLE SET' listing."""
+def _format_puzzle_line(p: "PuzzleContextPuzzle", with_solution: bool = True) -> str:
+    """One-line summary of a puzzle for the 'PUZZLE SET' listing. *with_solution* False: the solution is left out (a
+    puzzle the student has not solved — the tutor cannot give away what it was not told, 07.12)."""
     idx = p.order_index if p.order_index is not None else "?"
     parts = [f"  #{idx}"]
     if p.fen:
         parts.append(f"FEN: {p.fen}")
-    line_txt = _uci_line_to_readable(p.fen, p.solution_line) or (p.solution_move or "")
+    line_txt = (_uci_line_to_readable(p.fen, p.solution_line) or (p.solution_move or "")) if with_solution else ""
     if line_txt:
         parts.append(f"solution: {line_txt}")
     if p.hint_text:
@@ -5133,11 +5134,37 @@ def _format_puzzle_line(p: "PuzzleContextPuzzle") -> str:
     return " | ".join(parts)
 
 
+def _lesson_solution_locked(pc: "Optional[PuzzleContext]") -> bool:
+    """The lesson's current puzzle is unsolved and the student has made fewer than COACH_LESSON_SOLUTION_AFTER wrong
+    moves in it: its solution is kept from them (tester 04.12 — «скажи ответ на эту задачу» got «Ответ: Сc3#» at once).
+    The warm-up's coach shows the move after two errors as well."""
+    cur = pc.current_puzzle if pc is not None else None
+    after = config.COACH_LESSON_SOLUTION_AFTER
+    if cur is None or after <= 0 or cur.completed:
+        return False
+    return int(cur.attempts or 0) < after
+
+
+def _lesson_puzzle_board(pc: "Optional[PuzzleContext]"):
+    """The lesson's current puzzle as the coach's guards read a puzzle board (src/solution_guard), or None."""
+    from types import SimpleNamespace
+
+    cur = pc.current_puzzle if pc is not None else None
+    if cur is None or not cur.fen:
+        return None
+    solution = [str(m) for m in (cur.solution_line or ([cur.solution_move] if cur.solution_move else []))]
+    if not solution:
+        return None
+    return SimpleNamespace(kind="puzzle", puzzle={"fen": cur.fen, "solution": solution},
+                           fen=pc.current_board_fen or cur.fen, id=None)
+
+
 def _build_puzzle_context_section(pc: "PuzzleContext") -> str:
     """Render a clearly delimited puzzle-grounding section for the system prompt.
     Returns "" when there is nothing useful to add."""
     if pc is None or (pc.mode in (None, "none") and not pc.puzzles and not pc.current_puzzle):
         return ""
+    locked = _lesson_solution_locked(pc)
 
     lines: list[str] = ["\n\n=== PUZZLE CONTEXT (do not reveal verbatim) ==="]
 
@@ -5146,7 +5173,8 @@ def _build_puzzle_context_section(pc: "PuzzleContext") -> str:
         shown = pc.puzzles[:_MAX_PUZZLES_IN_PROMPT]
         lines.append(f"\nPUZZLE SET FOR THIS LESSON ({total} total):")
         for p in shown:
-            lines.append(_format_puzzle_line(p))
+            # an unsolved puzzle's solution is not listed: only the current one's, for the hints (07.12)
+            lines.append(_format_puzzle_line(p, with_solution=bool(p.completed) or not config.COACH_LESSON_SOLUTION_AFTER))
         if len(pc.puzzles) > len(shown):
             lines.append(f"  …and {len(pc.puzzles) - len(shown)} more (omitted to keep prompt size sane).")
 
@@ -5170,13 +5198,25 @@ def _build_puzzle_context_section(pc: "PuzzleContext") -> str:
     if pc.current_board_fen:
         lines.append(f"  Student's current board position: {pc.current_board_fen}")
 
+    if locked:
+        lines.append(
+            "\nThe student has NOT solved the current puzzle and has made fewer than "
+            f"{config.COACH_LESSON_SOLUTION_AFTER} wrong moves in it. Never name its solution move or the square it "
+            "goes to — not even when they ask for the answer directly («скажи ответ», «какой ход», \"what's the "
+            "move\"). Give ONE hint instead: the piece to look at, the idea, the target, or a question that leads "
+            "there; you may say kindly that the answer can be shown after a couple of tries. The system removes any "
+            "sentence that names the move. Use the solution only to make the hint lead to it."
+        )
+    else:
+        lines.append(
+            "\nUse the solution to guide the student — ask leading questions and give hints first; the student has "
+            "tried enough (or solved it), so when they ask for the answer you may show the solution and explain why it "
+            "works."
+        )
     lines.append(
-        "\nUse the solution to guide the student — ask leading questions and give "
-        "hints first. Do NOT blurt out the full solution unless the student asks "
-        "directly or has failed several times. You may answer questions about ANY "
-        "puzzle in the set above, not just the current one. Note that a puzzle's "
-        "theme may differ from the lesson's overall theme, so reason about each "
-        "puzzle on its own terms."
+        "You may answer questions about ANY puzzle in the set above, not just the current one — for an unsolved one "
+        "whose solution is not listed, a hint only. Note that a puzzle's theme may differ from the lesson's overall "
+        "theme, so reason about each puzzle on its own terms."
     )
     return "\n".join(lines)
 
@@ -5424,6 +5464,16 @@ async def lesson_chat(body: LessonChatRequest, request: Request):
         fens += [d["fen"] for d in book.get("diagrams") or []]
     check_ctx = CheckContext.from_fens([f for f in fens if f], question=body.message)
     check_ctx.relation_surface = "lesson"  # the relation checker stays out of the lesson tutor (the team's; 19.10)
+    # The current puzzle's solution, kept as the coach keeps a puzzle's (src/answer_check_more._solution_told_issues):
+    # a sentence that names the move still to find is not shown while the student has not earned it (tester 04.12).
+    puzzle_board = _lesson_puzzle_board(pc) if _lesson_solution_locked(pc) else None
+    if puzzle_board is not None:
+        try:
+            from src.solution_guard import solution_split
+
+            check_ctx.puzzle_played, check_ctx.puzzle_secret = solution_split(puzzle_board, body.message)
+        except Exception:  # noqa: BLE001 — the guard is best-effort; the prompt rule still stands
+            logger.debug("lesson tutor: puzzle secret failed", exc_info=True)
     lang = (body.locale or "").lower()
     check_ctx.language = {"kz": "kk"}.get(lang, lang) if lang in _LESSON_LANG else None
     note = facts["note"]
@@ -5444,13 +5494,48 @@ async def lesson_chat(body: LessonChatRequest, request: Request):
         dropped: list[dict] = []
 
         after_drop = [0]
+        hint_said = [False]
+
+        def _hint(issues) -> list:
+            """A sentence cut for naming the puzzle's move: the server's own hint stands in, once («Ищи мат слоном.»,
+            src/hint_line) — «Ответ: Сc3#» alone would leave «Это мат в один ход!» and nothing else (07.12)."""
+            if hint_said[0] or puzzle_board is None:
+                return []
+            try:
+                from src import hint_line
+
+                text = hint_line.for_board(puzzle_board, lang or "ru", "".join(shown)) if hint_line.told(issues) else None
+            except Exception:  # noqa: BLE001 — the hole stays
+                logger.debug("lesson tutor: the server's hint failed", exc_info=True)
+                text = None
+            if not text:
+                return []
+            hint_said[0] = True
+            shown.append(text)
+            return [_sse({"delta": text})]
+
+        def _told_solution(sentence: str) -> list:
+            """The one check of the coach's extra set the lesson's gate runs (the rest stay main's, 19.10): a sentence
+            that names the move still to find in the current puzzle (src/answer_check_more._solution_told_issues)."""
+            if not getattr(check_ctx, "puzzle_secret", None):
+                return []
+            try:
+                from src.answer_check_more import _solution_told_issues
+
+                return _solution_told_issues(sentence, check_ctx)
+            except Exception:  # noqa: BLE001 — the guard is best-effort
+                logger.debug("lesson tutor: solution check failed", exc_info=True)
+                return []
 
         def _frames(pairs):
             frames = []
             for piece, issues, sentence in pairs:
+                if not issues:
+                    issues = _told_solution(sentence)
                 if issues:
                     logger.info("answer check (lesson tutor): %s | %s", "; ".join(issues), sentence.strip()[:200])
                     dropped.append({"sentence": sentence.strip()[:300], "issues": issues})
+                    frames.extend(_hint(issues))
                     continue
                 if dropped and len(dropped) > after_drop[0]:
                     after_drop[0] = len(dropped)

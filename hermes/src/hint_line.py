@@ -96,6 +96,14 @@ def line(session, board_rec, language: Optional[str], shown: str = "") -> Option
     «Смотри: » the sentence goes on in lower case, after a full stop (or at the start) it begins with a capital."""
     if board_rec is None or went_up_this_turn(session, board_rec):
         return None
+    return for_board(board_rec, language, shown)
+
+
+def for_board(board_rec, language: Optional[str], shown: str = "") -> Optional[str]:
+    """``line`` without a coach session: the hint for the puzzle on *board_rec* as it stands (the lesson tutor's puzzle,
+    07.12 — a lesson page's puzzle is always one the student is already solving)."""
+    if board_rec is None:
+        return None
     found = next_move(board_rec)
     if found is None:
         return None
