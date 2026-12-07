@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { clerkClient } from '@clerk/nextjs/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { FEEDBACK_BUCKET } from '@/lib/beta-feedback';
 import { findCoachesByEmail } from '@/lib/chess-empire-client';
 import { getMembershipStateForUser } from '@/lib/chess-empire-member';
 import { logLinkAttempt, upsertMemberLink, linkMemberViaInviteJwt } from '@/lib/chess-empire-jwt-link';
@@ -259,6 +260,7 @@ async function completeChessEmpireOnboarding(data: ClerkUserData): Promise<void>
  */
 async function cascadeDeleteUserData(clerkUserId: string): Promise<void> {
   await removeVoiceNoteAudio(clerkUserId);
+  await deleteBetaFeedback(clerkUserId);
   const { data, error } = await supabaseAdmin.rpc('delete_user_data', {
     p_clerk_id: clerkUserId,
   });
@@ -287,6 +289,33 @@ async function removeVoiceNoteAudio(clerkUserId: string): Promise<void> {
     if (removeError) throw removeError;
   } catch (err) {
     console.warn(`[clerk-webhook] voice-note audio cleanup failed user=${clerkUserId}:`, err);
+  }
+}
+
+/**
+ * Beta-tester feedback (backend migration 059) is not in delete_user_data:
+ * remove the user's screenshots from Storage, then their rows. A database
+ * without the table is skipped; any other failure throws so Svix retries.
+ */
+async function deleteBetaFeedback(clerkUserId: string): Promise<void> {
+  const { data, error } = await supabaseAdmin
+    .from('beta_feedback')
+    .select('screenshot_paths')
+    .eq('clerk_id', clerkUserId);
+  if (error) {
+    if (error.code === 'PGRST205' || error.code === '42P01') return;
+    throw new Error(`beta_feedback lookup failed for user=${clerkUserId}: ${error.message}`);
+  }
+  const paths = (data ?? []).flatMap((row: { screenshot_paths: string[] | null }) => row.screenshot_paths ?? []);
+  if (paths.length > 0) {
+    const { error: removeError } = await supabaseAdmin.storage.from(FEEDBACK_BUCKET).remove(paths);
+    if (removeError) {
+      throw new Error(`beta-feedback screenshots removal failed for user=${clerkUserId}: ${removeError.message}`);
+    }
+  }
+  const { error: deleteError } = await supabaseAdmin.from('beta_feedback').delete().eq('clerk_id', clerkUserId);
+  if (deleteError) {
+    throw new Error(`beta_feedback delete failed for user=${clerkUserId}: ${deleteError.message}`);
   }
 }
 

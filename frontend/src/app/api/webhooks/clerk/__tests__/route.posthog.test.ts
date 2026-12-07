@@ -14,6 +14,7 @@ function makeBuilder() {
   const chain: Record<string, unknown> = {
     select: () => chain,
     eq: () => chain,
+    delete: () => chain,
     in: () => chain,
     limit: () => chain,
     then(onFulfilled: (v: unknown) => unknown, onRejected?: (e: unknown) => unknown) {

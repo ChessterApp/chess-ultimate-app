@@ -33,6 +33,7 @@ const isPublicRoute = createRouteMatcher([
   '/terms',  // Linked from sign-up (Clerk legal consent) and the footer; Meta reviews it signed-out
   '/contact',  // Footer contact page; Meta business verification checks it signed-out
   '/delete-account',  // Google Play requires this URL reachable signed-out; deletion API still auth-checks server-side
+  '/beta-feedback',  // Google Play closed-test feedback URL; testers may not be signed in (POST /api/beta-feedback is covered by /api/(.*))
   '/g/(.*)',  // Shared-game short links — must be crawlable signed-out for OG previews; the game itself stays gated (PGN endpoint requires auth)
   '/api/(.*)',  // Allow all API routes without auth
 ])

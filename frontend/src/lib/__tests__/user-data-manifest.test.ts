@@ -90,7 +90,8 @@ function guardedDeletes(table: string, column: string): boolean {
 
 describe('user-data manifest ↔ latest delete_user_data migration', () => {
   it('every DELETE_TABLES entry is deleted by the SQL', () => {
-    for (const { table, columns, via } of DELETE_TABLES) {
+    for (const { table, columns, via, webhook } of DELETE_TABLES) {
+      if (webhook) continue;
       if (via) {
         expect(deleteSql, table).toContain(`delete from public.${table} where`);
         continue;
@@ -126,6 +127,14 @@ describe('user-data manifest ↔ latest delete_user_data migration', () => {
     }
     for (const { table } of KEEP_COLUMNS) {
       expect(deleteSql).not.toMatch(new RegExp(String.raw`(delete from|update) public\.${table}\b`));
+    }
+  });
+
+  it('webhook-deleted tables are deleted by the Clerk webhook, not the SQL', () => {
+    const webhookSrc = fs.readFileSync(path.resolve(__dirname, '../../app/api/webhooks/clerk/route.ts'), 'utf8');
+    for (const { table, columns } of DELETE_TABLES.filter((d) => d.webhook)) {
+      expect(deleteSql).not.toContain(`public.${table}`);
+      expect(webhookSrc).toContain(`.from('${table}').delete().eq('${columns[0]}'`);
     }
   });
 

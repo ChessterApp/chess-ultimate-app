@@ -22,6 +22,8 @@ export type DeleteTable = {
   alsoRemoves?: string[];
   /** Child table with no user column, deleted through its parent's rows. */
   via?: string;
+  /** Deleted by the Clerk `user.deleted` webhook (with its Storage objects), not by the RPC. */
+  webhook?: true;
 };
 
 export type ColumnDecision = { table: string; column: string; reason: string };
@@ -86,6 +88,8 @@ export const DELETE_TABLES: DeleteTable[] = [
   { table: 'subscriptions', columns: ['clerk_user_id'], alsoRemoves: ['whop_user_id'] },
   { table: 'user_onboarding', columns: ['clerk_user_id'] },
   { table: 'user_profiles', columns: ['user_id'] },
+  // Beta feedback (backend migration 059): rows + screenshots go in the webhook.
+  { table: 'beta_feedback', columns: ['clerk_id'], webhook: true },
 ];
 
 export const NULLIFY_COLUMNS: ColumnDecision[] = [

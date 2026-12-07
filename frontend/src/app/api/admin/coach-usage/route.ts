@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth, clerkClient, currentUser } from '@clerk/nextjs/server';
+import { clerkClient } from '@clerk/nextjs/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { superAdminDenied } from '@/lib/super-admin-auth';
 import {
   aggregateUsage,
   isStudentId,
@@ -38,16 +39,6 @@ const TOKEN_COLUMNS = [
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ error }, { status });
-}
-
-async function superAdminDenied(): Promise<NextResponse | null> {
-  const { userId } = await auth();
-  if (!userId) return jsonError('Unauthorized', 401);
-  const user = await currentUser();
-  const role = (user?.publicMetadata as Record<string, unknown> | null)?.platform_role;
-  if (role !== 'super_admin') return jsonError('Forbidden', 403);
-  if (user?.twoFactorEnabled !== true) return jsonError('2FA required', 403);
-  return null;
 }
 
 function missingColumn(error: { code?: string; message?: string }): boolean {

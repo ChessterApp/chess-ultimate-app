@@ -186,6 +186,11 @@ describe('middleware public routes (T0b)', () => {
     expect(res!.status).toBe(200);
   });
 
+  it('/beta-feedback and its API are reachable signed-out', async () => {
+    expect((await run('https://chesster.io/beta-feedback'))!.status).toBe(200);
+    expect((await run('https://chesster.io/api/beta-feedback'))!.status).toBe(200);
+  });
+
   it('/upgrade/success requires sign-in', async () => {
     const res = await run('https://chesster.io/upgrade/success');
     expect(res!.status).toBe(307);
