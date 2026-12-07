@@ -1405,6 +1405,30 @@ def _hint_safe(actions: list, session, board_id: Optional[str] = None) -> list:
     return kept
 
 
+_MARKS = ("draw_arrows", "highlight_squares")
+_SETS_POSITION = ("set_fen", "load_pgn", "set_puzzle", "clear_board", "game")
+
+
+def _no_marks_of_a_hidden_position(actions: list, state: dict) -> list:
+    """*actions* without arrows and highlights while the turn is about a position the student does not see (the hidden
+    board: a position written in the message while their own stays, an opening's or an endgame's typical position —
+    ``state["hidden"]``). The marks are of THAT position, and the page would draw them over another one: «поставь на
+    доску <FEN>» after a game drew the endgame's arrows over the finished game (stand 07.12). An action that puts a
+    position on the board ends it: what is marked after it is marked on what the student sees."""
+    if not state.get("hidden"):
+        return actions
+    kept = []
+    for action in actions or []:
+        kind = action.get("type") if isinstance(action, dict) else None
+        if kind in _SETS_POSITION:
+            state["hidden"] = False
+        if state.get("hidden") and kind in _MARKS:
+            state["dropped"] = int(state.get("dropped") or 0) + 1
+            continue
+        kept.append(action)
+    return kept
+
+
 def _student_side_note(ctx) -> str:
     """Whose side «ты» is, for the rewrite: the student's colour in a game, else
     the side to move (production, 2026-10-05: the rewrite told a student playing
@@ -2803,6 +2827,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             hidden_fen, hidden_what = _fens_from_pgn(famous["pgn"])[-1], f"the final position of {famous['name']}"
         except Exception:  # noqa: BLE001
             hidden_fen = hidden_what = None
+    # The marks of this turn are of that position, not of the board on the screen (_no_marks_of_a_hidden_position).
+    hidden_marks = {"hidden": bool(hidden_fen)}
     # The puzzle on the board, with its solution, on every turn it stays there: «Не знаю, дай подсказку» got a
     # hint toward Qe2 for a puzzle solved by Qxf1+ — the solution was only in the turn that set it (prod,
     # 2026-10-13).
@@ -3831,6 +3857,12 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                             for x in (note.get("lines") or [])) if ln]
                     except Exception:  # noqa: BLE001 — without them a rewrite names no move
                         logger.debug("engine lines for the rewrite failed", exc_info=True)
+                    try:  # the winning first moves of these lines: «a8=Q+ — лишь ничья» is judged by them (07.12)
+                        from src.win_claims import winning_firsts
+
+                        check_ctx.win_firsts = winning_firsts(note)
+                    except Exception:  # noqa: BLE001 — the check is a net, never a reason to lose the turn
+                        check_ctx.win_firsts = {}
                     check_ctx.engine_eval = _parse_white_eval((note.get("lines") or [{}])[0].get("eval"))
                     # The tablebase is exact where the engine is not (a +1.13 dead draw).
                     tb = note.get("tablebase")
@@ -4015,6 +4047,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             # …and so is a move of the solution of the puzzle the student is still solving: «Подскажи идею, не
             # называя ход» got the answer in words and the solution's arrow a1→a8 on the board (tester, 16.11).
             actions = _hint_safe(actions, session, active_board.id)
+            actions = _no_marks_of_a_hidden_position(actions, hidden_marks)
             if not actions:
                 return ""
             gate.board_changed()  # a promise to show it on the board («Покажу на доске.») is kept

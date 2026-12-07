@@ -585,6 +585,11 @@ DETECTOR_DEFAULTS = {
     # as a mistake, a blunder or a missed chance, or bettered by another move («главная упущенная возможность белых —
     # 9.Bg5», «вместо 10.Nxb5 было 10.Bxf6!», «9...b5??» — the Opera Game on the stand). Reads the scan's cache only.
     "review_unlisted": "on",
+    # 07.12 (src/win_claims.py): a first move of the turn's engine lines that wins for the side to move (a forced mate,
+    # five pawns and more) told as a draw, as not winning, as a mistake or as a move not to play — «если сразу a8=Q+,
+    # у белых останется лишь ничья» with «a8=Q+ (mate in 10 for White)» in the very facts of the turn (stand 07.12).
+    # Reads the turn's own lines: no search.
+    "win_called_draw": "on",
 }
 RELATION_DETECTORS = frozenset({
     "pin_escape", "pin_noun", "locked", "cover_cause", "idea_scope", "start_cue", "bare_pawn_line", "loaded_line",

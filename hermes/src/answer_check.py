@@ -475,6 +475,9 @@ class CheckContext:
     # …and the issues of those checks switched on that cut a sentence: a rewrite written for them alone has no board
     # word for src/rewrite_proof to prove (src/answer_check_db.only_db_issues; integration 04.11).
     db_cut: list = field(default_factory=list)
+    # The first moves of the turn's engine lines that win for the side to move, with their verdicts (src/server.py):
+    # one of them told as a draw, as not winning or as a move not to play is judged by them (src/win_claims.py, 07.12).
+    win_firsts: dict = field(default_factory=dict)
     # The game this turn is about — the one reviewed, or the finished game on the board (src/server.py): a move of it
     # called a mistake or bettered is judged against the scan of that game (src/review_claims.py, 03.12).
     review_pgn: Optional[str] = None
@@ -644,6 +647,16 @@ def _review_claim_issues(text: str, ctx) -> list:
     from src.review_claims import judge
 
     return judge(text, pgn)
+
+
+def _win_claim_issues(text: str, ctx) -> list:
+    """A winning first move of the turn's engine lines told as a draw (src/win_claims.py)."""
+    wins = getattr(ctx, "win_firsts", None)
+    if not wins:
+        return []
+    from src.win_claims import judge
+
+    return judge(text, wins)
 
 
 def _fail_open(fn, *args) -> list:
@@ -8328,6 +8341,8 @@ def _check_sentence(sentence: str, ctx: CheckContext) -> list[str]:
               + _detector("material_direction", ctx, _fail_open(_material_direction_issues, lowered, ctx))
               # a sound move of the reviewed game called a mistake, a blunder, a missed chance, or bettered (03.12)
               + _detector("review_unlisted", ctx, _fail_open(_review_claim_issues, text, ctx))
+              # a winning move of the turn's engine lines told as a draw, a mistake or a move not to play (07.12)
+              + _detector("win_called_draw", ctx, _fail_open(_win_claim_issues, text, ctx))
               + _asked_motif_issues(lowered, text, ctx) + _composition_issues(lowered, text, ctx)
               # ECO codes, variations named after a person, «usually X» — by the ECO book (prod check 29.10)
               + opening_book_issues(law_text, ctx))
