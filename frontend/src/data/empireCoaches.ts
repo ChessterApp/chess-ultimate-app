@@ -25,6 +25,7 @@ const COACH_AVATARS: Record<number, string> = {
   2: '/bots/ce-coach-02-full.webp',
   3: '/bots/ce-coach-03-full.webp',
   4: '/bots/ce-coach-04-full.webp',
+  5: '/bots/ce-coach-05-full.webp',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -33,6 +34,7 @@ const COACH_NAMES: Record<number, string> = {
   2: 'Nail Ildusovich',
   3: 'Eldar Kaldybekovich',
   4: 'Andrei Olegovich',
+  5: 'Vasily Mikhaylovich',
 }
 
 /** Full uncropped photos that fill the whole card tile. */
@@ -41,6 +43,7 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   2: '/bots/ce-coach-02-tile.webp',
   3: '/bots/ce-coach-03-tile.webp',
   4: '/bots/ce-coach-04-tile.webp',
+  5: '/bots/ce-coach-05-tile.webp',
 }
 
 /**
