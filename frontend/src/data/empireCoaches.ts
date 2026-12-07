@@ -28,6 +28,7 @@ const COACH_AVATARS: Record<number, string> = {
   5: '/bots/ce-coach-05-full.webp',
   6: '/bots/ce-coach-06-full.webp',
   7: '/bots/ce-coach-07-full.webp',
+  8: '/bots/ce-coach-08-full.webp',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -39,6 +40,7 @@ const COACH_NAMES: Record<number, string> = {
   5: 'Vasily Mikhaylovich',
   6: 'Azamat Alemkhanovich',
   7: 'Shokan Okenovich',
+  8: 'Tanibergen Aibekovich',
 }
 
 /** Full uncropped photos that fill the whole card tile. */
@@ -50,6 +52,7 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   5: '/bots/ce-coach-05-tile.webp',
   6: '/bots/ce-coach-06-tile.webp',
   7: '/bots/ce-coach-07-tile.webp',
+  8: '/bots/ce-coach-08-tile.webp',
 }
 
 /**
