@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 07.12 (партия с тренером начинается с позиции на доске: «давай сыграем с этой позиции» больше не запускает партию с начальной расстановки; репетитор урока не выдаёт ответ задачи, пока ученик не ошибся дважды; плюс три команды только на чтение для разбора скорости) — включает всё из версий 06.10 … 04.12
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 07.12-2 (позицию, написанную в сообщении, ставит на доску сервер, и партия начинается с неё; партия с тренером начинается с позиции на доске: «давай сыграем с этой позиции» больше не запускает партию с начальной расстановки; репетитор урока не выдаёт ответ задачи, пока ученик не ошибся дважды; плюс три команды только на чтение для разбора скорости) — включает всё из версий 06.10 … 04.12
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -12,6 +12,8 @@
 > chesster.io выводит ваш `deploy.sh` (проверочный набор на staging, потом перевод на прод). Шаг 0а запускает тот же
 > скрипт тем же способом; он выпустит и коммиты команды, которые уже в `main`, но ещё не на проде (после `ee75e8a2`).
 > Если их сейчас выпускать нельзя — не отправляйте этот файл, скажите Асану.
+>
+> **07.12-2 ставится поверх 07.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–109, и шаг 0а): только код Hermes, без переменных, пакетов и миграций; `.env` не трогается. Сайт для неё выкатывать не нужно — если `/api/version` уже не старее `0a853b29`, шаг 0а пропускается.
 >
 > **07.12 ставится поверх 04.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–108): только код Hermes, без переменных, пакетов и миграций; `.env` не трогается.
 >
@@ -101,6 +103,85 @@
   работают без него.
 
 ### Что изменится после обновления
+
+Новое в версии 07.12-2 (проверка приложения на стенде 07.12 по отчёту тестировщика; код — `hermes/src/message_position.py`,
+`hermes/src/server.py` и тест. Миграций, пакетов и переменных нет; подшаги 5а и 5б не выполняются, 5в — как в версии
+23.11 ниже. Если сервер на 07.12 — шаги 0, 1, 2, 3, 4, 8 и проверки 1, 3, 110; если раньше — все шаги и проверки
+104–110):
+- **Позицию, написанную в сообщении, ставит на доску сервер** (`src/message_position.py`: `fen_in`, `step`;
+  `src/server.py`). Страница и приложение сами читают ВСТАВЛЕННУЮ позицию; позиция, набранная текстом или присланная
+  вместе со словами, доходила до сервера только как текст, и что с ней делать, решала модель. Что увидели на стенде:
+  на одну строку FEN тренер рассказал про начальную позицию («из первых ходов движок предпочитает d4»), а карточка
+  движка под ответом показала линии позиции из FEN. Теперь сервер читает позицию из сообщения до всего остального:
+  ставит её на доску ученика, если доска «ничья» (начальная позиция, пример тренера) или ученик просит показать;
+  свою позицию ученика не подменяет — тогда ход идёт про написанную позицию на скрытой доске (правило 20.10); доску
+  партии с тренером не трогает никогда и честно говорит, что позиция встанет на доску после партии.
+- **Партия, о которой попросили в сообщении с позицией, начинается с этой позиции** (`src/server.py`:
+  `_game_prestep`, `written_fen`). Что увидели: FEN и «сыграем с этой позиции, я за белых» одним сообщением — сервер
+  начал партию с начальной позиции (той, что была у него на доске), а тренер описал эндшпиль из FEN как идущую
+  партию. Теперь партия стартует с написанной позиции, со словами «с этой позиции» или без них.
+- Проверка 110 (без модели, без сети и без базы; движок не запускает; ничего не пишет):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+import types
+
+import chess
+
+from src import game_mode, message_position as mp, server
+from src.tools import game_play
+
+FEN = "4k3/P7/8/8/8/8/8/4K3 w - - 0 1"
+OWN = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+read = (mp.fen_in(FEN + " lets play from this position, I am white") == FEN
+        and mp.fen_in("позиция 4k3/P7/8/8/8/8/8/4K3, что тут?") == FEN
+        and mp.fen_in("1. e4 e5 2. Nf3 Nc6") is None and mp.fen_in("8/8/8/8/8/8/8/8 w - - 0 1") is None)
+
+
+class S:
+    def __init__(self):
+        self.set = []
+
+    def set_board_state(self, fen, board_id=None):
+        self.set.append((fen, board_id))
+
+
+def board(fen=chess.STARTING_FEN, kind="study", state=None):
+    return types.SimpleNamespace(id="b1", kind=kind, fen=fen, game_state=state, source=None)
+
+
+s1, s2, s3 = S(), S(), S()
+up = mp.step(s1, board(), FEN)
+kept = mp.step(s2, board(OWN), "а что скажешь про " + FEN + "?")
+game = mp.step(s3, board(kind="game", state={"status": "playing"}), "поставь на доску " + FEN)
+placed = (up["shown"] and s1.set == [(FEN, "b1")] and not kept["shown"] and s2.set == [] and kept["fen"] == FEN
+          and not game["shown"] and s3.set == [] and "never put over a game" in game["block"])
+
+started = {}
+real_start, real_live = game_mode.start_game, game_play.live_game_board
+try:
+    game_mode.start_game = lambda session, color, elo, mode, start_fen=None, **kw: (
+        started.update(start_fen=start_fen),
+        (None, {"student_color": color, "engine_elo": elo, "start_fen": start_fen, "engine": None, "moves": []}))[1]
+    game_play.live_game_board = lambda session: None
+    session = types.SimpleNamespace(board_state=chess.STARTING_FEN, boards=[])
+    message = "давай сыграем, я за белых: " + FEN
+    server._game_prestep(session, board(), message, written_fen=mp.fen_in(message))
+    from_it = started.get("start_fen") == FEN
+    server._game_prestep(session, board(), "давай сыграем партию, я за белых", written_fen=None)
+    from_it = from_it and started.get("start_fen") is None
+finally:
+    game_mode.start_game, game_play.live_game_board = real_start, real_live
+
+ok = read and placed and from_it
+print("ОК" if ok else "ПРОВЕРЬ", "| 110a позиция из сообщения прочитана:", read, "| 110b доска: ничья / своя / партия:", placed,
+      "| 110c партия с написанной позиции:", from_it)
+EOF
+```
+
+  → `ОК | 110a позиция из сообщения прочитана: True | 110b доска: ничья / своя / партия: True | 110c партия с написанной позиции: True`.
+  До обновления команда падает с `ImportError: cannot import name 'message_position'`. Команда ничего не пишет в базу и
+  `.env` не меняет.
 
 Новое в версии 07.12 (отчёт тестировщика 04.12, вечер; код — `hermes/src/game_mode.py`, `hermes/src/game_intent.py`,
 `hermes/src/server.py`, `hermes/src/tools/game_play.py`, `hermes/src/intent.py`, `hermes/src/prior_game.py`,
@@ -4772,6 +4853,16 @@ grep -q "def spoken_so_far" chess-ultimate-app/hermes/src/prompt_builder.py \
 
 Если «НЕТ версии 04.12»: **СТОП** — версия 04.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
 
+Версия 07.12-2 в main:
+
+```bash
+grep -q "def fen_in" chess-ultimate-app/hermes/src/message_position.py \
+  && grep -q "written_fen" chess-ultimate-app/hermes/src/server.py \
+  && echo "версия 07.12-2 в main есть" || echo "НЕТ версии 07.12-2"
+```
+
+Если «НЕТ версии 07.12-2»: **СТОП** — версия 07.12-2 ещё не влита в `main`; напиши Александру, ничего не обновляй.
+
 Версия 07.12 в main:
 
 ```bash
@@ -5670,6 +5761,7 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   107 03.12 — 107a близкие варианты равны <True/False>; 107b разрыв сверен глубже <…>; 107c настоящий разрыв остаётся <…>
   108 04.12 — 108a ник после ссылки <True/False>; 108b брошенная задача закрыта <…>; 108c лучший ход не спасает <…>; 108d карточка по полному списку <…>
   109 07.12 — 109a просьба с позиции <True/False>; 109b партия с позиции <…>; 109c PGN со стартом <…>; 109d нумерация <…>; 109e невозможная позиция <…>; 109f ответ закрыт до двух ошибок <…>; 109g подсказка модели <…>; 109h ход вырезан <…>, подсказка сервера <…>
+  110 07.12-2 — 110a позиция из сообщения прочитана <True/False>; 110b доска: ничья / своя / партия <…>; 110c партия с написанной позиции <…>
 Разбор скорости: <вывод трёх команд из начала инструкции как есть>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>

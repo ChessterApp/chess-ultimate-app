@@ -737,7 +737,7 @@ def _after_the_game(session, active_board, last) -> bool:
 
 
 def _game_prestep(session, active_board, message: str, spoken: bool = False, view_ply: Optional[int] = None,
-                  view_line: Optional[list] = None) -> Optional[dict]:
+                  view_line: Optional[list] = None, written_fen: Optional[str] = None) -> Optional[dict]:
     """A game asked for, or the student's move written on its own in the game on the board
     (src/game_intent.py): started / played here, before the model answers — left to the model, it
     sometimes played by talking (stand, 2026-10-12). {"view", "block"} or None."""
@@ -783,7 +783,12 @@ def _game_prestep(session, active_board, message: str, spoken: bool = False, vie
                     )}
             return None
         start = None
-        if req.get("from_here"):
+        if written_fen:
+            # The message itself carries the position (src/message_position.py, 07.12): the game is asked for from it,
+            # with or without «с этой позиции» — the server had started from the board it held, the initial one, while
+            # the coach described the written endgame as the game on.
+            start = written_fen
+        elif req.get("from_here"):
             # «давай сыграем с этой позиции»: the position the student is looking at (tester 04.12 — a pasted endgame,
             # the game began from the initial position and the coach said so only when asked).
             start = (getattr(active_board, "fen", None) if active_board is not None else None) or session.board_state
@@ -2595,11 +2600,23 @@ async def coach_chat(body: CoachChatRequest, request: Request):
     if our_game is not None:
         session.set_active_board(our_game.id)
         active_board = our_game
+    # A position the student wrote in the message (src/message_position.py, 07.12): on their board, or the hidden
+    # board's, before anything of the turn looks at the board — it was the model's to notice.
+    position_step, written_fen = None, None
+    try:
+        from src import message_position
+
+        written_fen = message_position.fen_in(body.message)
+        if written_fen:
+            position_step = message_position.step(session, active_board, body.message)
+    except Exception:  # noqa: BLE001 — the turn goes on with the board it has
+        logger.debug("message position failed", exc_info=True)
+        position_step = None
     # A game asked for in words, or a move written on its own in the game: done here (src/game_intent.py).
     game_step = None
     if config.COACH_GAME_PRESTEP:
         try:
-            game_step = await asyncio.to_thread(_game_prestep, session, active_board, body.message, bool(body.speech), body.view_ply, body.view_line)
+            game_step = await asyncio.to_thread(_game_prestep, session, active_board, body.message, bool(body.speech), body.view_ply, body.view_line, written_fen)
         except Exception:  # noqa: BLE001 — the model can still use the tools
             logger.warning("game pre-step failed", exc_info=True)
             game_step = None
@@ -2773,7 +2790,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             endgame = None
     # The position on the hidden board this turn, and what it is (for the engine block).
     hidden_fen = hidden_what = None
-    if opening_plan is not None and opening_plan.hidden:
+    if position_step and not position_step["shown"] and not game_step:
+        hidden_fen, hidden_what = position_step["fen"], "the position the student wrote in their message"
+    elif opening_plan is not None and opening_plan.hidden:
         hidden_fen, hidden_what = opening_plan.final_fen, f"the final position of the {opening_plan.name} line"
     elif endgame and not endgame["shown"]:
         hidden_fen, hidden_what = endgame["fen"], f"a typical position of {endgame['title']}"
@@ -2906,8 +2925,11 @@ async def coach_chat(body: CoachChatRequest, request: Request):
     # «сыграй d4, на Nf6 — c4» about the puzzle just put up (stand, 2026-10-09).
     wants_puzzle = wants_new_puzzle(body.message or "")
     note_fen = hidden_fen or session.board_state  # the hidden board's position when the question is about it
+    # (in a game the board's own line is withheld — the coach hints there; a position the student WROTE is another
+    # position, and its line is the hidden board's as on any turn)
+    written_hidden = bool(position_step and not position_step["shown"] and hidden_fen == position_step["fen"])
     if (config.COACH_ENGINE_NOTE and (body.fen or opening_plan or endgame or hidden_fen) and note_fen
-            and not live_game and review_future is None and not wants_puzzle):
+            and (not live_game or written_hidden) and review_future is None and not wants_puzzle):
         engine_future = _engine_pool.submit(engine_note, note_fen, movetime_ms=note_movetime, explicit_rules=True)
         engine_future.add_done_callback(
             lambda f, sid=session.id, bid=active_board.id, fen=note_fen: _after_engine_line(f, sid, bid, fen))
@@ -3728,6 +3750,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     message = f"{message}\n\n{famous['block']}"
                 if game_step:
                     message = f"{message}\n\n{game_step['block']}"
+                elif position_step:
+                    message = f"{message}\n\n{position_step['block']}"
                 if link_step:
                     message = f"{message}\n\n{link_step['block']}"
                 if puzzle_step:
@@ -4449,6 +4473,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if puzzle_step and puzzle_step.get("actions"):
             # The puzzle asked for, put up by the pre-step: on the page before the first word.
             yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in puzzle_step["actions"]]})
+        if position_step and position_step.get("actions") and not (game_step and game_step.get("view")):
+            # The position the student wrote: on the page before the first word (a game started from it shows itself).
+            yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in position_step["actions"]]})
         if link_step and link_step.get("actions"):
             # The game behind the link the student gave: on the page before the first word.
             yield _sse({"board_actions": [{**a, "board_id": active_board.id} for a in link_step["actions"]]})
@@ -4464,7 +4491,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         if (review_pgn and review_future is not None and not review_from_board) or (famous and not famous.get("hidden")) \
                 or (endgame and endgame["shown"]) or (game_step and (game_step.get("view") or game_step.get("actions"))) \
                 or (puzzle_step and puzzle_step.get("actions")) or (solution_step and solution_step.get("actions")) \
-                or (link_step and link_step.get("actions")) or (opening_plan and opening_plan.load):
+                or (link_step and link_step.get("actions")) or (opening_plan and opening_plan.load) \
+                or (position_step and position_step.get("shown")):
             # The pre-step put a position up: «Покажу на доске» is about it — in the draft and in a rewrite of it alike
             # (review 30.10: only the draft's gate knew, the rewrite's dropped a kept promise).
             gate.board_changed()
