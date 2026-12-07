@@ -346,13 +346,19 @@ export const getRosterBotById = (roster: BotRoster, id: string): Bot | undefined
   getRosterBots(roster).find((bot) => bot.id === id)
 
 /**
- * The bot after `bot` in roster order, or null at the end of the roster or
- * when the next bot is weaker (e.g. the last coach before the Chesster tiers).
+ * The closest-rated stronger bot in `bot`'s own section (sections such as the
+ * coaches aren't sorted by rating; equal ratings only count when listed later).
+ * When the section has none, the bot after it in roster order if not weaker,
+ * else null (e.g. the strongest coach before the Chesster tiers).
  */
 export const getNextStrongerBot = (roster: BotRoster, bot: Bot): Bot | null => {
+  const section = roster.sections.find((s) => s.bots.some((b) => b.id === bot.id))
+  if (!section) return null
+  const idx = section.bots.findIndex((b) => b.id === bot.id)
+  const stronger = section.bots.filter((b, i) => b.rating > bot.rating || (b.rating === bot.rating && i > idx))
+  if (stronger.length > 0) return stronger.reduce((best, b) => (b.rating < best.rating ? b : best))
   const bots = getRosterBots(roster)
-  const idx = bots.findIndex((b) => b.id === bot.id)
-  const next = idx >= 0 ? bots[idx + 1] : undefined
+  const next = bots[bots.findIndex((b) => b.id === bot.id) + 1]
   return next && next.rating >= bot.rating ? next : null
 }
 

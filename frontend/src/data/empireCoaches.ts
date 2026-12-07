@@ -43,6 +43,18 @@ const COACH_NAMES: Record<number, string> = {
   8: 'Tanibergen Aibekovich',
 }
 
+/** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
+const COACH_RATINGS: Record<number, number> = {
+  1: 2100,
+  2: 1200,
+  3: 1400,
+  4: 1600,
+  5: 2200,
+  6: 1300,
+  7: 1700,
+  8: 1100,
+}
+
 /** Full uncropped photos that fill the whole card tile. */
 const COACH_CARD_PHOTOS: Record<number, string> = {
   1: '/bots/ce-coach-01-tile.webp',
@@ -61,7 +73,7 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
  */
 export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
   const n = i + 1
-  const rating = 400 + i * 200
+  const rating = COACH_RATINGS[n] ?? 400 + i * 200
   return {
     avatar: COACH_AVATARS[n],
     cardPhoto: COACH_CARD_PHOTOS[n],

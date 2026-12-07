@@ -53,14 +53,14 @@ describe('EMPIRE_ROSTER', () => {
     expect(bots).toHaveLength(26);
     expect(EMPIRE_ROSTER.sections[0].key).toBe('empireCoaches');
     expect(bots.slice(0, 10).map((b) => [b.id, b.name, b.rating])).toEqual([
-      ['ce-coach-01', 'C.B.', 400],
-      ['ce-coach-02', 'Nail Ildusovich', 600],
-      ['ce-coach-03', 'Eldar Kaldybekovich', 800],
-      ['ce-coach-04', 'Andrei Olegovich', 1000],
-      ['ce-coach-05', 'Vasily Mikhaylovich', 1200],
-      ['ce-coach-06', 'Azamat Alemkhanovich', 1400],
-      ['ce-coach-07', 'Shokan Okenovich', 1600],
-      ['ce-coach-08', 'Tanibergen Aibekovich', 1800],
+      ['ce-coach-01', 'C.B.', 2100],
+      ['ce-coach-02', 'Nail Ildusovich', 1200],
+      ['ce-coach-03', 'Eldar Kaldybekovich', 1400],
+      ['ce-coach-04', 'Andrei Olegovich', 1600],
+      ['ce-coach-05', 'Vasily Mikhaylovich', 2200],
+      ['ce-coach-06', 'Azamat Alemkhanovich', 1300],
+      ['ce-coach-07', 'Shokan Okenovich', 1700],
+      ['ce-coach-08', 'Tanibergen Aibekovich', 1100],
       ['ce-coach-09', 'Coach 9', 2000],
       ['ce-coach-10', 'Coach 10', 2200],
     ]);
@@ -70,9 +70,9 @@ describe('EMPIRE_ROSTER', () => {
 
   it('derives coach tiers from rating and themes every coach with the Empire world', () => {
     expect(EMPIRE_COACHES.map((b) => b.tier)).toEqual([
-      'beginner', 'beginner', 'beginner', 'beginner',
-      'intermediate', 'intermediate', 'intermediate',
-      'advanced', 'advanced', 'master',
+      'master', 'intermediate', 'intermediate', 'intermediate',
+      'master', 'intermediate', 'advanced', 'intermediate',
+      'advanced', 'master',
     ]);
     for (const coach of EMPIRE_COACHES) expect(coach.world).toBe(EMPIRE_COACH_WORLD);
   });
@@ -101,7 +101,7 @@ describe('EMPIRE_ROSTER', () => {
   });
 
   it('resolves bots by id only within the roster', () => {
-    expect(getRosterBotById(EMPIRE_ROSTER, 'ce-coach-03')?.rating).toBe(800);
+    expect(getRosterBotById(EMPIRE_ROSTER, 'ce-coach-03')?.rating).toBe(1400);
     expect(getRosterBotById(EMPIRE_ROSTER, 'luna-1100')?.name).toBe('Luna');
     expect(getRosterBotById(CHESSTER_ROSTER, 'ce-coach-03')).toBeUndefined();
   });
@@ -114,8 +114,13 @@ describe('getNextStrongerBot', () => {
     });
   });
 
-  it('walks coaches in order and stops at the last coach instead of dropping to Luna', () => {
-    expect(getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[0])?.id).toBe('ce-coach-02');
+  it('steps coaches up by rating and stops at the strongest instead of dropping to Luna', () => {
+    const next = (n: number) => getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[n - 1])?.id ?? null;
+    // Ratings: 1→2100 2→1200 3→1400 4→1600 5→2200 6→1300 7→1700 8→1100 9→2000 10→2200
+    expect([8, 2, 6, 3, 4, 7, 9, 1, 5].map(next)).toEqual([
+      'ce-coach-02', 'ce-coach-06', 'ce-coach-03', 'ce-coach-04', 'ce-coach-07',
+      'ce-coach-09', 'ce-coach-01', 'ce-coach-05', 'ce-coach-10',
+    ]);
     expect(getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[9])).toBeNull();
     expect(getNextStrongerBot(EMPIRE_ROSTER, BOTS[0])?.id).toBe('rex-1200');
   });
