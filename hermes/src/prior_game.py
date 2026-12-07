@@ -71,10 +71,10 @@ def moment(message: str, state: dict) -> Optional[dict]:
         return None
     student = chess.WHITE if state.get("student_color") == "white" else chess.BLACK
     try:
-        from src.game_mode import _pgn, _replay
+        from src.game_mode import _pgn, replay
         from src.past_move import past_position
 
-        found = past_position(message, _pgn(state, _replay(moves)))
+        found = past_position(message, _pgn(state, replay(state)))
         if found:
             return {**found, "prior": True}
     except Exception:  # noqa: BLE001 — the other readings still stand
@@ -82,7 +82,9 @@ def moment(message: str, state: dict) -> Optional[dict]:
     from src.prompt_builder import question_moves
 
     best_at = {int(a.get("ply") or 0): str(a.get("best") or "") for a in (state.get("annotations") or [])}
-    board = chess.Board()
+    from src.game_mode import ply_base, start_board
+
+    board = start_board(state)
     fits: list[dict] = []
     for i, san in enumerate(moves):
         ply = i + 1
@@ -112,19 +114,19 @@ def moment(message: str, state: dict) -> Optional[dict]:
     return {
         "fen": chosen["fen"], "number": chosen["number"], "color": chosen["color"], "played": chosen["played"],
         "prior": True,
-        "label": f"the PREVIOUS game, before {_label(chosen['ply'], chosen['played'])} ({side} — the student — to "
-                 f"move there; that game went {_label(chosen['ply'], chosen['played'])})",
+        "label": f"the PREVIOUS game, before {_label(ply_base(state) + chosen['ply'], chosen['played'])} ({side} — the student — to "
+                 f"move there; that game went {_label(ply_base(state) + chosen['ply'], chosen['played'])})",
     }
 
 
 MISTAKES = 5  # the student's latest mistakes told with their positions
 
 
-def _fen_before(moves: list, annotation: dict) -> str:
+def _fen_before(state: dict, annotation: dict) -> str:
     try:
-        from src.game_mode import _replay
+        from src.game_mode import replay
 
-        return _replay(moves[: max(0, int(annotation.get("ply") or 1) - 1)]).fen()
+        return replay(state, max(0, int(annotation.get("ply") or 1) - 1)).fen()
     except Exception:  # noqa: BLE001
         return "?"
 
@@ -135,7 +137,7 @@ def block(state: dict, at: Optional[dict] = None) -> str:
     moves = list(state.get("moves") or [])
     if not moves:
         return ""
-    from src.game_mode import _mistake_text, _moves_text, decisive_moment
+    from src.game_mode import _mistake_text, _moves_text, decisive_moment, ply_base
 
     lines = [
         HEADER,
@@ -143,12 +145,12 @@ def block(state: dict, at: Optional[dict] = None) -> str:
         "in front of them. They ask about it: answer from this record, never ask them for its moves or its position.",
         f"The student played {state.get('student_color')}. Result: {state.get('result')} ({state.get('termination')}), "
         f"winner: {state.get('winner') or 'nobody'}.",
-        f"The record, exact: {_moves_text(moves)}",
+        f"The record, exact: {_moves_text(moves, base=ply_base(state))}",
     ]
     bad = [a for a in (state.get("annotations") or []) if a.get("verdict") in ("mistake", "blunder")]
     if bad:
         lines.append("The student's mistakes in it, each with the position BEFORE the move (a FEN the engine tools "
-                     "take): " + "; ".join(f"{_mistake_text(a, with_cp=True)} [before it: {_fen_before(moves, a)}]"
+                     "take): " + "; ".join(f"{_mistake_text(a, with_cp=True, base=ply_base(state))} [before it: {_fen_before(state, a)}]"
                                            for a in bad[-MISTAKES:]))
     try:
         lines.append(decisive_moment(state))

@@ -98,9 +98,7 @@ export function positionAfter(actions: BoardAction[]): string | null {
       try {
         const game = new Chess();
         game.loadPgn(action.pgn);
-        const replay = new Chess();
-        for (const san of game.history()) replay.move(san);
-        fen = replay.fen();
+        fen = game.fen();  // the game's last position, from its FEN header when it has one (a game from a position)
       } catch {
         fen = null;
       }

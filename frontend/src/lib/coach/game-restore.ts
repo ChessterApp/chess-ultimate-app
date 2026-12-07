@@ -27,7 +27,10 @@ export function gameViewFromBoard(b: BoardRecord): GameStateView | null {
   if (b.kind !== 'game' || !gs || gs.status !== 'playing') return null;
   const moves = Array.isArray(gs.moves) ? (gs.moves as string[]) : [];
   const studentColor = gs.student_color === 'black' ? 'black' : 'white';
-  const whiteToMove = moves.length % 2 === 0;
+  // Whose move it is, from the position itself: a game from a set position may have begun with Black to move (04.12).
+  const startFen = typeof gs.start_fen === 'string' && gs.start_fen ? gs.start_fen : null;
+  const turn = (b.fen ?? '').split(' ')[1];
+  const whiteToMove = turn === 'w' || turn === 'b' ? turn === 'w' : moves.length % 2 === 0;
   return {
     board_id: b.id,
     student_color: studentColor,
@@ -39,6 +42,7 @@ export function gameViewFromBoard(b: BoardRecord): GameStateView | null {
     winner: null,
     fen: b.fen,
     pgn: b.pgn,
+    start_fen: startFen,
     ply: moves.length,
     moves,
     // A reload lost the kept side lines and the check notice until the next move (seam audit 28.10): both are

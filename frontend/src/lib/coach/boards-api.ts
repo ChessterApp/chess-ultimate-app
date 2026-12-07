@@ -58,6 +58,9 @@ export interface GameStateView {
   winner: 'student' | 'engine' | null;
   fen: string;
   pgn: string;
+  /** The position the game began in when it is not the initial one («давай сыграем с этой позиции», 04.12); `moves`
+   *  are played from it and the PGN carries it as a FEN header. Absent or null: the initial position. */
+  start_fen?: string | null;
   ply: number;
   moves: string[];
   /** Lines taken back and kept in the notation: the moves after `at_ply` plies of the main line (26.10). */

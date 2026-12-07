@@ -39,6 +39,9 @@ START_GAME_SCHEMA = {
             "color": {"type": "string", "enum": ["white", "black", "random"],
                       "description": "The student's colour (default white)."},
             "elo": {"type": "integer", "description": "Engine strength, 600-2500 (default 1200)."},
+            "from_current_position": {"type": "boolean", "description": (
+                "true when the student asks to play FROM the position on the board («давай сыграем с этой позиции», "
+                "«доиграем эту позицию»): the game starts there, not from the initial position.")},
             "said": {"type": "string", "description": "Leave empty (the site passes the student's words here)."},
         },
     },
@@ -133,7 +136,7 @@ def _already_played_reply(board_rec, text: str, parse) -> str:
 
     state = board_rec.game_state or {}
     student, engine = game_mode._just_played(state, text, parse=parse)
-    board = game_mode._replay(state.get("moves") or [])
+    board = game_mode.replay(state)
     view = game_mode._payload(board_rec, state, board, student=student, engine=engine)
     reply = (engine or {}).get("san")
     words = (engine or {}).get("words") or (game_mode.ply_words(state, len(state.get("moves") or [])) if reply else None)
@@ -196,7 +199,7 @@ def _handle_start_game(args: dict, **kwargs) -> str:
                     now = live_game_board(session)
                     if out.get("ok") and now is not None:
                         ns = now.game_state or {}
-                        engine = (ns.get("moves") or [None])[0] if ns.get("student_color") == "black" else None
+                        engine = (ns.get("moves") or [None])[0] if game_mode.engine_moves_first(ns) else None
                         out.update({"student_color": ns.get("student_color"), "engine_elo": ns.get("engine_elo"),
                                     "engine_first_move": engine,
                                     "engine_first_move_words": game_mode.ply_words(ns, 1) if engine else None})
@@ -212,6 +215,7 @@ def _handle_start_game(args: dict, **kwargs) -> str:
             return json.dumps({"error": "The student's words do not ask for a game."})
         color, elo = req["color"], req["elo"] or elo
         asked_color, asked_elo = req["color"], req["elo"]
+        from_here = bool(req.get("from_here"))
     else:
         # The model's own call: the colour and strength the student named win over its arguments (prod Live run
         # 28.10: «я белыми» came as color=black, and the site's call for the same words then restarted the game).
@@ -220,6 +224,17 @@ def _handle_start_game(args: dict, **kwargs) -> str:
         named = game_wish(heard)
         color, elo = named.get("color") or color, named.get("elo") or elo
         asked_color, asked_elo = named.get("color") or args.get("color"), named.get("elo") or args.get("elo")
+        from src.game_intent import game_request
+
+        heard_req = game_request(heard) if heard else None
+        from_here = bool(args.get("from_current_position")) or bool(heard_req and heard_req.get("from_here"))
+        if from_here and not named.get("color") and args.get("color") not in ("white", "black"):
+            color = None  # the side to move there
+    if live is not None and from_here:
+        # «давай сыграем с этой позиции» while a game is on: the position on the board is the game's — it goes on.
+        return json.dumps({"ok": True, "already_on": True, "note": (
+            "A game against the student is already on, and the position on the board is that game: nothing changed. "
+            "Say so in one sentence and ask for their move.")}, ensure_ascii=False)
     if live is not None:
         state = live.game_state or {}
         same_game = ((not asked_color or asked_color == "random" or asked_color == state.get("student_color"))
@@ -229,9 +244,9 @@ def _handle_start_game(args: dict, **kwargs) -> str:
         if fresh:
             # The game just started and nobody has moved: a second start for the same request (the site's
             # call and the model's, voice 2026-10-23) is the same game, not a restart.
-            board = game_mode._replay(state.get("moves") or [])
+            board = game_mode.replay(state)
             view = game_mode._payload(live, state, board)
-            engine = (state.get("moves") or [None])[0] if state.get("student_color") == "black" else None
+            engine = (state.get("moves") or [None])[0] if game_mode.engine_moves_first(state) else None
             return _reply(view, {
                 "ok": True, "already_started": True,
                 "student_color": view["student_color"], "engine_elo": view["engine_elo"], "engine_first_move": engine,
@@ -250,7 +265,8 @@ def _handle_start_game(args: dict, **kwargs) -> str:
         view = step["view"]
         _record_start(session, view, heard)
         engine = (view.get("engine") or {}).get("san")
-        new_state = {"moves": view.get("moves") or []}
+        new_state = {"moves": view.get("moves") or [], "start_fen": view.get("start_fen"),
+                     "student_color": view.get("student_color")}
         return _reply(view, {
             "ok": True, "restarted": True,
             "student_color": view["student_color"], "engine_elo": view["engine_elo"], "engine_first_move": engine,
@@ -260,14 +276,23 @@ def _handle_start_game(args: dict, **kwargs) -> str:
                        "for their move." if engine else "The student moves first: say the new game is on and ask for their move.")
                     + " " + game_mode.NO_MOVE_TIP,
         })
+    start = None
+    if from_here:
+        # the position the student is looking at (tester 04.12: the game began from the initial position)
+        active = session.active_board() if hasattr(session, "active_board") else None
+        start = (getattr(active, "fen", None) if active is not None else None) or getattr(session, "board_state", None)
     try:
-        _, view = game_mode.start_game(session, color, _strength(elo), "quiet")
+        _, view = game_mode.start_game(session, color, _strength(elo), "quiet", start_fen=start)
+    except game_mode.GameError as exc:
+        return json.dumps({"error": (f"No game was started: the position on the board cannot be played — {exc} Say so "
+                                     "plainly and offer a game from the initial position.")}, ensure_ascii=False)
     except Exception as exc:  # noqa: BLE001 — the engine may be down
         logger.warning("start_game failed: %s", exc)
         return json.dumps({"error": f"The game could not start: {exc}"})
     _record_start(session, view, heard)
     engine = (view.get("engine") or {}).get("san")
-    new_state = {"moves": view.get("moves") or []}
+    new_state = {"moves": view.get("moves") or [], "start_fen": view.get("start_fen"),
+                 "student_color": view.get("student_color")}
     return _reply(view, {
         "ok": True,
         "student_color": view["student_color"],
@@ -311,7 +336,7 @@ def _handle_make_game_move(args: dict, **kwargs) -> str:
         game_mode.repair_game(session, board_rec)  # a record broken before the lock (23.10): mended, never raised on
     except Exception:  # noqa: BLE001
         logger.warning("game repair failed", exc_info=True)
-    board = game_mode._replay(board_rec.game_state["moves"])
+    board = game_mode.replay(board_rec.game_state)
     student_message = str(kwargs.get("student_message") or kwargs.get("utterance") or "")
     if student_message and not args.get("said"):
         from src.game_intent import is_idea
@@ -491,12 +516,12 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
                 "kind sentence, without talking them out of it, and offer to review it or to play again."
             )}
         if command in UNDO_FAMILY and _just_taken_back(state, command, words):
-            board = game_mode._replay(state.get("moves") or [])
+            board = game_mode.replay(state)
             view = game_mode._payload(board_rec, state, board)
             view["already_done"] = True
             return {"view": view, "block": (
                 "## The takeback was already done a moment ago (this is the same request again)\n"
-                f"Nothing more was undone. The record: {game_mode._moves_text(view.get('moves') or []) or 'the start'}; "
+                f"Nothing more was undone. The record: {game_mode._moves_text(view.get('moves') or [], base=game_mode.ply_base(view)) or 'the start'}; "
                 f"the position is {view.get('fen')}; it is " + ("the student's move." if view.get("student_to_move") else "the engine's move.")
                 + " Say the position once and let them move."
             )}
@@ -505,14 +530,14 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
             # it undid the student's move and made the coach apologise for it). The engine's move is a real move of
             # the game; nothing is undone unless they ask «верни ход».
             moves = state.get("moves") or []
-            board_now = game_mode._replay(moves)
+            board_now = game_mode.replay(state)
             last_engine = None
-            if moves and not game_mode._student_to_move(state, game_mode._replay(moves[:-1])):
+            if moves and not game_mode._student_to_move(state, game_mode.replay(state, len(moves) - 1)):
                 last_engine = moves[-1]
             return {"view": None, "block": (
                 "## The student objects to the engine's (your) last move — nothing was changed\n"
                 f"The engine's last move was {last_engine or 'none yet'}; the record is "
-                f"{game_mode._moves_text(moves) or 'the start'}, FEN {board_now.fen()}. Say plainly which move you (the engine) "
+                f"{game_mode._moves_text(moves, base=game_mode.ply_base(state)) or 'the start'}, FEN {board_now.fen()}. Say plainly which move you (the engine) "
                 "made, on which squares, and that it is a legal move of the game; if they think it was a misreading of "
                 "THEIR move, offer «верни ход». Do not apologise for a move that was played correctly."
             )}
@@ -524,7 +549,7 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
             if not plies:
                 return {"view": None, "block": ("## The student corrects a move, but they have not moved yet — nothing to correct\n"
                                                 "Ask them to say the move they want to play.")}
-            before = game_mode._replay((state.get("moves") or [])[: int(plies[-1]) - 1])
+            before = game_mode.replay(state, int(plies[-1]) - 1)
             san = correction_move(words, before)
             if san is None:
                 return {"view": None, "block": (
@@ -560,11 +585,11 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
                     "Say so in one sentence and let the student move."
                 )}
             engine = (view.get("engine") or {}).get("san")
-            kept = game_mode._moves_text(view.get("moves") or []) or "the start"
+            kept = game_mode._moves_text(view.get("moves") or [], base=game_mode.ply_base(view)) or "the start"
             _remember_undo(session, board_rec, "takeback", words, view)
             return {"view": view, "block": (
                 "## The game was taken back (the system did it)\n"
-                f"Cut to {target['why']}. UNDONE, exactly these moves: {game_mode.numbered_from(gone, cut_at) or 'none'}. "
+                f"Cut to {target['why']}. UNDONE, exactly these moves: {game_mode.numbered_from(gone, game_mode.ply_base(state) + cut_at) or 'none'}. "
                 f"The record now: {kept}; the position is {view.get('fen')}"
                 + (f"; the engine then moved {engine}" if engine else "")
                 + ("; it is the student's move." if view.get("student_to_move") else ".")
@@ -593,7 +618,7 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
             engine = (view.get("engine") or {}).get("san")
             return {"view": view, "block": (
                 "## The game now continues from the SIDE LINE the student was looking at (the system made it the main line)\n"
-                f"The record now: {game_mode._moves_text(view.get('moves') or [])}; the old continuation is kept in the notation"
+                f"The record now: {game_mode._moves_text(view.get('moves') or [], base=game_mode.ply_base(view))}; the old continuation is kept in the notation"
                 + (f"; the engine moved {engine} from there — say this move aloud in words" if engine else "")
                 + ("; it is the student's move." if view.get("student_to_move") else ".")
                 + " Say it in one sentence and let them move."
@@ -606,7 +631,7 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
                 return {"view": None, "block": (
                     "## The student asks to continue from here, but the board already shows the game's latest position\n"
                     "Nothing changed. Say the game is at its current position and whose move it is"
-                    + (" (the student's)." if game_mode._student_to_move(state, game_mode._replay(moves)) else " (the engine's).")
+                    + (" (the student's)." if game_mode._student_to_move(state, game_mode.replay(state)) else " (the engine's).")
                 )}
             view = game_mode.truncate(session, board_rec, int(view_ply))
             engine = (view.get("engine") or {}).get("san")
@@ -626,7 +651,7 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
             if command == "view_live":
                 return {"view": None, "actions": [{"type": "game_view", "board_id": board_rec.id, "ply": None}], "block": (
                     "## The board shows the game's latest position again (the system did it)\n"
-                    f"Ply {len(moves)}; it is " + ("the student's move." if game_mode._student_to_move(state, game_mode._replay(moves))
+                    f"Ply {len(moves)}; it is " + ("the student's move." if game_mode._student_to_move(state, game_mode.replay(state))
                                                      else "the engine's move.") + " Say so in a few words."
                 )}
             target = view_target(words, state)
@@ -634,7 +659,7 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
             shown = game_mode.position_at(state, ply)
             return {"view": None, "actions": [{"type": "game_view", "board_id": board_rec.id, "ply": ply, "fen": shown.fen()}], "block": (
                 "## The board now shows an EARLIER position of the game (the system did it); the game itself goes on\n"
-                f"Shown: {target['why']} — the position after ply {ply} ({game_mode._moves_text(moves[:ply]) or 'the start'}), "
+                f"Shown: {target['why']} — the position after ply {ply} ({game_mode._moves_text(moves[:ply], base=game_mode.ply_base(state)) or 'the start'}), "
                 f"FEN {shown.fen()}, {'White' if shown.turn else 'Black'} to move there. The game stands at ply {len(moves)} and "
                 "continues from its live position unless the student says «продолжим отсюда». Describe or answer about the "
                 "shown position in a sentence or two; nothing is played by talking."
@@ -667,10 +692,10 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
                      and (not wish_now.get("color") or wish_now.get("color") in ("random", state.get("student_color")))
                      and (not wish_now.get("elo") or _strength(wish_now["elo"]) == state.get("engine_elo")))
             if fresh:
-                board_now = game_mode._replay(state.get("moves") or [])
+                board_now = game_mode.replay(state)
                 view = game_mode._payload(board_rec, state, board_now)
                 view["already_started"] = True
-                engine = (state.get("moves") or [None])[0] if state.get("student_color") == "black" else None
+                engine = (state.get("moves") or [None])[0] if game_mode.engine_moves_first(state) else None
                 return {"view": view, "block": (
                     "## The new game was already started a moment ago (this is the same request again)\n"
                     "It is already on; nothing changed now. "
@@ -686,9 +711,11 @@ def game_command_step(session, board_rec, command: str, words: str = "", wish: O
             if abandoned:
                 game_mode.resign(session, board_rec)
             wish = wish_now
+            # a game from a set position starts again from it (an endgame played again), the initial one otherwise
             new_board, view = game_mode.start_game(session, wish.get("color") or state.get("student_color") or "white",
                                                    _strength(wish.get("elo") or state.get("engine_elo") or 1200),
-                                                   state.get("comment_mode") or "quiet")
+                                                   state.get("comment_mode") or "quiet",
+                                                   start_fen=state.get("start_fen"))
             # what started it: the same words again a moment later are the same request (the dedupe above)
             if getattr(new_board, "game_state", None) is not None:
                 new_board.game_state["started_by"] = {"words": _norm_words(words), "at": time.time()}

@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 04.12 (ник после ссылки не переводит разговор на английский; решение брошенной задачи остаётся закрытым; комментарий знает, чего «лучший ход» не спасает; карточка «Разбор последней партии» — только по полному списку партий; инструмент сравнения вариантов называет близкие ходы равными; один совет на одну позицию: разбор партии с тренером называет тот же ход «лучше», что тренер назвал в партии; спорный «момент» разбора не показывается, пока движок не перепроверил его глубже; близкие по оценке ходы тренеру поданы как равные; «вилка» и «фигура поймана» говорятся только с доказательством, идея ученика сравнивается с ходом партии одним расчётом, нормальный ход партии, названный ошибкой, не показывается; язык, о котором попросили для одного объяснения, действует на один ответ; язык ответа: ник или одно-два слова латиницей не переводят разговор на английский; скорость: «рокировка», сказанная в партии словами, играется сервером сразу, без лишнего круга модели; каждый ответ тренера несёт время своих этапов на сервере — чтобы замер со страницы отделял дорогу от работы сервера; плюс одна просьба: прислать разбивку времени ходов из журнала) — включает всё из версий 06.10 … 30.11-2
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 07.12 (партия с тренером начинается с позиции на доске: «давай сыграем с этой позиции» больше не запускает партию с начальной расстановки; плюс три команды только на чтение для разбора скорости) — включает всё из версий 06.10 … 04.12
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -6,6 +6,8 @@
 > (тому же, что обновлял его в прошлый раз). Больше ничего писать не нужно. Это повторное
 > обновление: всё, что уже сделано в прошлый раз (миграции, база задач, переменные), Claude
 > проверит и пропустит, так что займёт 10–15 минут. В конце Claude пришлёт отчёт.
+>
+> **07.12 ставится поверх 04.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–108): только код Hermes, без переменных, пакетов и миграций; `.env` не трогается.
 >
 > **04.12 ставится поверх 03.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–107): только код Hermes, без пакетов и миграций; новая переменная необязательна.
 >
@@ -21,35 +23,55 @@
 > работает как раньше. **5в сейчас — главное, что осталось для скорости голоса** (по замеру прода 23.11 он снимает
 > около секунды с каждого голосового ответа): если человек согласен и запись DNS есть — выполни его.
 >
-> **Просьба сверх обновления — разбивка времени ходов из журнала (только чтение).** Сервер с октября пишет на каждый
-> ход строку `turn timings` в журнал pm2. Нам нужно понять, почему первая фраза ответа на проде приходит на ~1 с позже,
-> чем на стенде. Выполни в любой момент (перезапуск журнал не стирает) и приведи вывод в отчёте как есть:
+> **Просьба сверх обновления — три команды для разбора скорости (только чтение).** Сводка 01.12 показала: до вызова
+> модели на проде проходит ~0,8 с (на стенде 0,06 с), а модель начинает отвечать через ~1,6 с (на стенде ~1,0 с) —
+> около 1,3 с на каждом ответе тренера теряется на самом сервере. Нужно увидеть, на каком шаге. Ничего не меняй и не
+> перезапускай ради этого; выполни в любой момент и приведи вывод всех трёх команд в отчёте как есть (ключи они не
+> печатают). Не сработала команда — пришли её ошибку и выполни остальные.
 >
 > ```bash
-> grep -h "turn timings" /root/.pm2/logs/*hermes*.log 2>/dev/null | tail -400 | python3 -c '
+> # 1. шаги хода до модели: каждый шаг — сколько занял сам (медиана/p90, мс)
+> grep -h "turn timings" /root/.pm2/logs/*hermes*.log 2>/dev/null | tail -800 | python3 -c '
 > import sys, json, statistics as st
 > rows = []
 > for line in sys.stdin:
 >     try: rows.append(json.loads(line[line.index("{"):]))
 >     except Exception: pass
-> def col(k, rs): return sorted(r[k] for r in rs if isinstance(r.get(k), int))
+> ORDER = ["session", "opening", "profile", "prompt", "agent"]
+> def steps(r):
+>     out, prev = {}, 0
+>     for k in ORDER:
+>         v = r.get(k)
+>         if not isinstance(v, int): return None
+>         out[k] = v - prev; prev = v
+>     if isinstance(r.get("answer_first"), int): out["model_first"] = r["answer_first"] - prev
+>     return out
 > def show(name, rs):
->     if not rs: return
->     out = [name, "ходов", len(rs)]
->     for k in ("agent", "engine_ready", "answer_first", "answer_shown", "speech_head", "total"):
->         c = col(k, rs)
->         if c: out += [k, "медиана", int(st.median(c)), "p90", c[int(len(c) * 0.9) - 1]]
+>     ss = [x for x in map(steps, rs) if x]
+>     if not ss: print(name, "- нет строк"); return
+>     out = [name, "ходов", len(ss), "|"]
+>     for k in ORDER + ["model_first"]:
+>         c = sorted(x[k] for x in ss if k in x)
+>         if c: out.append("%s %d/%d" % (k, st.median(c), c[max(0, int(len(c) * 0.9) - 1)]))
 >     print(*out)
-> show("все", rows)
-> show("один круг модели", [r for r in rows if r.get("iterations") == 1])
-> show("два круга и больше", [r for r in rows if (r.get("iterations") or 0) > 1])
-> show("движок ждали дольше 500 мс", [r for r in rows if (r.get("engine_ready") or 0) > 500])
-> print("модели:", sorted({str(r.get("model")) for r in rows}))
+> one = [r for r in rows if r.get("iterations") == 1]
+> show("все", rows); show("один круг модели", one)
+> show("один круг, медленное начало (agent > 1500)", [r for r in one if (r.get("agent") or 0) > 1500])
+> print("всего строк:", len(rows))
 > '
+> # 2. машина
+> echo "ядер: $(nproc)"; uptime; free -m | head -2; df -h / | tail -1
+> ps -eo pcpu,pmem,etime,comm --sort=-pcpu | head -8
+> echo "регион: $(curl -s -m 2 http://169.254.169.254/metadata/v1/region || echo неизвестен)"
+> # 3. сеть от сервера (каждый адрес дважды: вторая строка — по уже открытому соединению)
+> SB=$(grep -E "^SUPABASE_URL=" /root/hermes-chess/.env | cut -d= -f2- | tr -d "\"'")
+> t() { curl -s -o /dev/null -o /dev/null -m 15 -w "$1: соединение %{time_connect} tls %{time_appconnect} первый байт %{time_starttransfer} всего %{time_total}\n" "$2" "$2"; }
+> t supabase "$SB/rest/v1/"; t openrouter https://openrouter.ai/api/v1/models; t elevenlabs https://api.elevenlabs.io/v1/models
 > ```
 >
-> Если файлов журнала по этому пути нет — найди их (`pm2 show <имя процесса Hermes>` → `out log path` / `error log
-> path`) и подставь путь; если строк `turn timings` нет вовсе — так и напиши. Команда ничего не меняет.
+> Если журналов по этому пути нет — найди их (`pm2 show <процесс Hermes>` → `out log path`) и подставь путь. Отдельно,
+> без удаления чего-либо: что занимает диск (`du -xh /root --max-depth=2 2>/dev/null | sort -h | tail -12`) — 04.12
+> было занято 99 %.
 
 ---
 
@@ -73,6 +95,80 @@
   работают без него.
 
 ### Что изменится после обновления
+
+Новое в версии 07.12 (отчёт тестировщика 04.12, вечер; код — `hermes/src/game_mode.py`, `hermes/src/game_intent.py`,
+`hermes/src/server.py`, `hermes/src/tools/game_play.py`, `hermes/src/intent.py`, `hermes/src/prior_game.py` и тесты.
+Миграций, пакетов и переменных нет; подшаги 5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на
+04.12 — шаги 0, 1, 2, 3, 4, 8 и проверки 1, 3, 109; если раньше — все шаги и проверки 104–109):
+- **Что увидели.** Тестировщик вставил позицию строкой FEN (белая пешка на a7, короли e1 и e8), тренер её понял, и на
+  «давай сыграем с этой позиции, я за белых» партия началась с обычной начальной расстановки; тренер сам написал
+  «Сейчас на доске начальная позиция, а не позиция с пешкой на a7», а на «почему?» — «точно сказать не могу».
+  Причина: партия с тренером умела начинаться только с начальной позиции — её запись всюду переигрывалась оттуда.
+- **Партия начинается с позиции на доске** (`src/game_mode.py`: `start_game(…, start_fen=…)`, `playable_start`,
+  `start_board`, `replay`, `ply_base`, `engine_moves_first`). Состояние партии хранит позицию, с которой она началась
+  (`start_fen`), запись ходов переигрывается от неё (взятие хода назад, «продолжим отсюда», просмотр прежней позиции,
+  разбор), ходы нумеруются так, как нумерует их эта позиция («3.Сb5», «1…Крd7» — если первыми ходят чёрные). PGN
+  партии несёт её как заголовок `[SetUp "1"] [FEN "…"]` с самого начала, ещё до первого хода: сайт и приложение
+  показывают партию оттуда. Новая партия «ещё раз» после неё начинается с той же позиции. Обычная партия — как была.
+- **Просьба узнаётся** (`src/game_intent.py`: `game_request` → `from_here`): «давай сыграем с этой позиции»,
+  «доиграем эту позицию», «сыграем отсюда», "play from this position", «осы позициядан ойнайық». Вопрос о позиции
+  («как играть в этой позиции?») — не просьба о партии. Цвет не назван — ученик играет за ту сторону, чей ход. Если
+  первый ход не его — движок ходит сразу. Инструмент модели `start_game` получил флаг `from_current_position`.
+- **Позицию, с которой партия невозможна, тренер называет честно**: мат, пат, слишком мало материала, незаконная
+  позиция — партия не запускается, тренер говорит почему и предлагает обычную партию.
+- **Во время партии те же слова её не перезапускают** (`src/server.py`, `src/intent.py`, `src/tools/game_play.py`):
+  позиция на доске — и есть партия; при просмотре прежней позиции это «продолжим отсюда».
+- **Проверка ответа**: проверки «по записи партии» (дебют, размены по записи) переигрывают её от начальной позиции,
+  поэтому партии с позиции записи не получают; проверки по текущей доске работают как всегда.
+- На стенде с настоящей моделью (Terra): позиция тестировщика — партия с неё, ход сыгран, комментарий и ответ «с
+  какой позиции мы играем?» верные; позиция с хода 3 — «3.Сb5»; чёрные первыми — движок сразу ответил 1…Крd7; мат на
+  доске — «партия окончена, сыграем с начальной?»; во время партии — «игра уже идёт»; обычная партия — с начала. На
+  сайте (стенд) — доска, нотация «1. Kd2 Kd7», номер хода, подсветка последнего хода.
+- Проверка 109 (без модели, без сети и без базы; ничего не пишет; Stockfish не нужен):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+import chess
+
+from src import game_mode
+from src.game_intent import game_request
+from src.server import _engine_moves, _game_prestep
+from src.sessions import Session
+
+ENDGAME = "4k3/P7/8/8/8/8/8/4K3 w - - 0 1"       # the tester's position (04.12): White to move, the pawn on a7
+LATER = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+# 109a  «давай сыграем с этой позиции» asks for a game from the board; a question about the position asks for none
+asked = (game_request("давай сыграем с этой позиции, я за белых") or {}).get("from_here") is True \
+    and game_request("доиграем эту позицию") is not None and game_request("как играть в этой позиции?") is None \
+    and (game_request("давай сыграем") or {}).get("from_here") is False
+# 109b  the game starts from the position on the board, not from the initial one
+s = Session(id="check-109", user_id="check")
+s.set_board_state(ENDGAME)
+step = _game_prestep(s, s.active_board(), "давай сыграем с этой позиции, я за белых")
+view = (step or {}).get("view") or {}
+started = view.get("start_fen") == ENDGAME and view.get("fen") == ENDGAME and view.get("student_to_move") is True
+# 109c  its PGN carries the start (the site and the app show the game from there), and the record replays from it
+rec = s.get_board(view.get("board_id"))
+pgn = bool(rec) and '[FEN "' + ENDGAME + '"]' in (rec.pgn or "") and game_mode.replay(rec.game_state).fen() == ENDGAME
+# 109d  the moves are numbered as the position numbers them; Black first — the engine's move, «1...»
+state = {"start_fen": LATER, "student_color": "white", "moves": ["Bb5", "a6"]}
+black = {"start_fen": "4k3/P7/8/8/8/8/8/4K3 b - - 0 1", "student_color": "white", "moves": ["Kd7"]}
+numbers = (game_mode.told_ply(state, 1) or "").startswith("3.Bb5") and (game_mode.told_ply(black, 1) or "").startswith("1...Kd7") \
+    and _engine_moves(black) == ["Kd7"]
+# 109e  a position no game can start from (mate, too little material): said, nothing starts
+s2 = Session(id="check-109e", user_id="check")
+s2.set_board_state("4k3/4Q3/4K3/8/8/8/8/8 b - - 0 1")
+step2 = _game_prestep(s2, s2.active_board(), "давай сыграем с этой позиции")
+refused = bool(step2) and step2.get("view") is None and "No game was started" in step2.get("block", "")
+ok = asked and started and pgn and numbers and refused
+print("ОК" if ok else "ПРОВЕРЬ", "| 109a просьба с позиции:", asked, "| 109b партия с позиции:", started,
+      "| 109c PGN со стартом:", pgn, "| 109d нумерация:", numbers, "| 109e невозможная позиция:", refused)
+EOF
+```
+
+  → `ОК | 109a просьба с позиции: True | 109b партия с позиции: True | 109c PGN со стартом: True | 109d нумерация:
+  True | 109e невозможная позиция: True`. До обновления — `ПРОВЕРЬ` (или ошибка импорта). Любое `ПРОВЕРЬ` после
+  обновления — пришли вывод человеку. Команда ничего не пишет в базу и `.env` не меняет.
 
 Новое в версии 04.12 (отчёт тестировщика 04.12; код — `hermes/src/prompt_builder.py`, `hermes/src/server.py`,
 `hermes/src/session_label.py`, `hermes/src/tasks.py`, `hermes/src/solution_guard.py`, `hermes/src/game_mode.py`,
@@ -4567,6 +4663,16 @@ grep -q "def spoken_so_far" chess-ultimate-app/hermes/src/prompt_builder.py \
 
 Если «НЕТ версии 04.12»: **СТОП** — версия 04.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
 
+Версия 07.12 в main:
+
+```bash
+grep -q "def playable_start" chess-ultimate-app/hermes/src/game_mode.py \
+  && grep -q "_FROM_HERE" chess-ultimate-app/hermes/src/game_intent.py \
+  && echo "версия 07.12 в main есть" || echo "НЕТ версии 07.12"
+```
+
+Если «НЕТ версии 07.12»: **СТОП** — версия 07.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
+
 Версия 03.12 в main:
 
 ```bash
@@ -5453,7 +5559,8 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   106 02.12 — 106a язык на один ответ <True/False>; 106b разбор называет ход из партии <…>; 106c непроверенный момент не показан <…>; 106d близкие линии равны <…>; 106e вилка и ловушка доказаны <…>; 106f идея против хода партии <…>; 106g нормальный ход не назван ошибкой <…>
   107 03.12 — 107a близкие варианты равны <True/False>; 107b разрыв сверен глубже <…>; 107c настоящий разрыв остаётся <…>
   108 04.12 — 108a ник после ссылки <True/False>; 108b брошенная задача закрыта <…>; 108c лучший ход не спасает <…>; 108d карточка по полному списку <…>
-Время ходов (turn timings): <вывод команды из начала инструкции как есть / строк нет>
+  109 07.12 — 109a просьба с позиции <True/False>; 109b партия с позиции <…>; 109c PGN со стартом <…>; 109d нумерация <…>; 109e невозможная позиция <…>
+Разбор скорости: <вывод трёх команд из начала инструкции как есть>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>
 Что нужно от людей: <список или «ничего»>

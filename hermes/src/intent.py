@@ -123,9 +123,11 @@ def read_intent(text: str, *, fen: Optional[str] = None, pgn: Optional[str] = No
     if not t:
         return {"kind": "none"}
     command = game_command(t)
-    if live_game and game_request(t):
+    asked = game_request(t) if live_game else None
+    if asked and not asked.get("from_here"):
         # A new game asked for while one is on («хочу сыграть с самым сильным ботом 2500», voice 2026-10-15):
-        # the game's «New game», with the named colour and strength — not a level change, not a refusal.
+        # the game's «New game», with the named colour and strength — not a level change, not a refusal. «Давай
+        # сыграем с этой позиции» during a game is no new game: the position on the board is the game's (04.12).
         command = "restart"
     from src.tools.game_play import POST_GAME_COMMANDS
 

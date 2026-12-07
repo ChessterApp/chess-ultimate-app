@@ -9,6 +9,7 @@
  * and the verified score of a famous game the student named.
  */
 import { Chess } from 'chess.js';
+import { gameStartBoard } from './game-origin';
 import type { BoardAction } from '@/types/coach';
 import type { GameStateView } from '@/lib/coach/boards-api';
 
@@ -192,7 +193,7 @@ export function browsingNote(view: GameStateView, viewPly: number | null, viewLi
  * [Game] lines say the game; as a plain board position it got the engine line with the best move, which the voice
  * coach announced as its own move (Alexander 27.10: «Мой ответ — конь на f6» while the engine played a6).
  */
-export function ownGamePosition(view: Pick<GameStateView, 'fen' | 'moves'>, fen: string): boolean {
+export function ownGamePosition(view: Pick<GameStateView, 'fen' | 'moves' | 'start_fen'>, fen: string): boolean {
   const placement = fen.split(' ')[0];
   try {
     const live = new Chess(view.fen);
@@ -200,7 +201,7 @@ export function ownGamePosition(view: Pick<GameStateView, 'fen' | 'moves'>, fen:
   } catch {
     /* a live FEN chess.js cannot read: the record still says */
   }
-  const replay = new Chess();
+  const replay = gameStartBoard(view.start_fen);
   if (replay.fen().split(' ')[0] === placement) return true;
   for (const san of view.moves ?? []) {
     try {

@@ -27,7 +27,20 @@ _PLAY = re.compile(
     r"|(?:обыгра\w*|побежу)\s+тебя"
     r"|let'?s\s+play|play\s+(?:a\s+game|with\s+me|against\s+you|me)|(?:want|wanna)\s+(?:to\s+)?play\s+(?:a\s+game|you|with\s+you)"
     r"|ойнайық|ойнайыкшы|ойна(?:йық)?\s+менімен"
+    # a position played out: «доиграем эту позицию», «сыграем с этой позиции», "play this position" (tester 04.12)
+    r"|(?:сыгра|доигра|разыгра|поигра)\w*\s+(?:(?:с|из|от)\s+)?(?:этой|эту|текущей|текущую|данной|данную)\s+позици\w*"
+    r"|(?:сыгра|доигра|разыгра|поигра)\w*\s+(?:отсюда|с\s+этого\s+места)"
+    r"|play\s+(?:out\s+)?(?:this|the\s+current)\s+position|play\s+(?:it\s+)?from\s+(?:here|this\s+position)"
+    r"|осы\s+(?:позицияны|позициядан|жерден)\s+ойна\w*"
     r")",
+    re.IGNORECASE,
+)
+# The game is asked for FROM the position on the board, not from the initial one: «давай сыграем с этой позиции, я за
+# белых» on a pasted endgame started the game from the initial position (tester 04.12).
+_FROM_HERE = re.compile(
+    r"(?<![\w-])(?:(?:с|из|от)\s+(?:этой|текущей|данной|этого|той)\s+(?:позиции|места|расстановки)|отсюда"
+    r"|(?:эту|данную|текущую)\s+позицию|from\s+(?:here|this\s+position|the\s+current\s+position)"
+    r"|(?:this|the\s+current)\s+position|осы\s+(?:позиция\w*|жерден))(?![\w-])",
     re.IGNORECASE,
 )
 _BLACK = re.compile(r"(?<![\w-])(?:за\s+ч[её]рн\w*|ч[её]рными|black|қаралар\w*мен|қарамен)(?![\w-])", re.IGNORECASE)
@@ -122,12 +135,15 @@ def game_wish(text: str, current_elo: Optional[int] = None) -> dict:
 
 
 def game_request(text: str) -> Optional[dict]:
-    """{"color", "elo"} when *text* asks the coach for a game, else None."""
+    """{"color", "elo", "from_here"} when *text* asks the coach for a game, else None. *from_here*: from the position on
+    the board («с этой позиции», «доиграем эту позицию»); its *color* is None when no colour is named — the student
+    then plays the side to move there."""
     t = (text or "").replace("ё", "е").replace("Ё", "Е")
     if not _PLAY.search(t):
         return None
-    color = "black" if _BLACK.search(t) else "white"
-    return {"color": color, "elo": strength_in_words(t)}
+    from_here = bool(_FROM_HERE.search(t))
+    color = "black" if _BLACK.search(t) else "white" if (_WHITE.search(t) or not from_here) else None
+    return {"color": color, "elo": strength_in_words(t), "from_here": from_here}
 
 
 # «конь f3», «ферзём h5», "knight f3": a piece word and a square, said as the move to play (the move

@@ -20,6 +20,7 @@ import type { OpenedGame } from '@/components/openings/GameViewerPanel';
 import { parseGamePgn } from '@/components/openings/GameViewerPanel';
 import CoachSessions from '@/components/coach/CoachSessions';
 import PlayStrip, { PlayActionBar, PlayCoachRow, PlayStudentRow, ViewingStrip, moveLabel } from '@/components/coach/PlayStrip';
+import { gamePlyBase, gameStartBoard } from '@/lib/coach/game-origin';
 import CoachShell from '@/components/coach/CoachShell';
 import ContextBar from '@/components/coach/ContextBar';
 import MoveStrip from '@/components/coach/MoveStrip';
@@ -58,7 +59,6 @@ import { sanMoves } from '@/lib/coach/move-strip';
 import { gameViewFromBoard, keepsLocalBoard } from '@/lib/coach/game-restore';
 import { coachErrorText } from '@/lib/coach/coach-errors';
 import type { Key } from 'chessground/types';
-import { Chess } from 'chess.js';
 import { startWithRetry } from '@/lib/coach/game-start';
 
 /** Rebuild an OpenedGame tab from a persisted master_game board, or a finished game against the coach. */
@@ -314,7 +314,7 @@ export default function CoachPage() {
   // The position last saved to the server's study board (the sync effect below) — or one the server already holds.
   const lastSyncedFenRef = useRef<string | null>(null);
   const handleBoardActions = useCallback(
-    (incoming: BoardAction[]) => {
+    (incoming: BoardAction[]): 'boardKeptGame' | void => {
       // The board shows another position of the game against the coach (game_view, 26.10): browsed, not played.
       for (const a of incoming) {
         if (a.type !== 'game_view') continue;
@@ -347,13 +347,21 @@ export default function CoachPage() {
         const allowed = live
           ? forStudy.filter((a) => a.type === 'draw_arrows' || a.type === 'highlight_squares' || a.type === 'flip_board')
           : forStudy;
-        if (!allowed.length) return;
+        // A game or a position the student brought (no board_id) while the game is on stays off its board: said
+        // over the board, where «Ход не принят» stands — in the chat alone a child took it for a failed upload, and
+        // the chat even said «Загрузил партию» (tester 04.12). The chat is told so it does not claim the load.
+        const kept: 'boardKeptGame' | undefined =
+          live && forStudy.some((a) => !a.board_id && (a.type === 'set_fen' || a.type === 'load_pgn'))
+            ? 'boardKeptGame'
+            : undefined;
+        if (kept) setGameError(t(kept));
+        if (!allowed.length) return kept;
         board.applyBoardActions(allowed);
         // A position the server already holds is not saved back to it (lib/coach/route-board-actions.positionAfter).
         const held = positionAfter(allowed);
         if (held && lastSyncedFenRef.current !== null) lastSyncedFenRef.current = held;
         setActiveGameId(null);
-        if (live) return;
+        if (live) return kept;
         // Another game on the board, or a position the student put there themselves (a photo, a pasted FEN — no
         // board_id): a step-by-step review that was on is over, its board and panel would hide what was just loaded
         // («Распознал позицию с фото и поставил на доску» under the review's own position, tester 26.11).
@@ -372,7 +380,7 @@ export default function CoachPage() {
         }
       }
     },
-    [board, openedGames, sessionId, studyBoardId, setActiveGameId]
+    [board, openedGames, sessionId, studyBoardId, setActiveGameId, t]
   );
 
   // The coach's actions may switch the active board server-side.
@@ -527,6 +535,8 @@ export default function CoachPage() {
         dispatchMode({ type: 'game_started' });
         board.resetBoard();
         if (liveGame.pgn) board.applyBoardAction({ type: 'load_pgn', pgn: liveGame.pgn });
+        // no moves yet: the game's own position — a game from a set position began there, not at the start (04.12)
+        else board.applyBoardAction({ type: 'set_fen', fen: liveGame.fen });
         board.setOrientation(liveGame.student_color);
         setActiveGameId(null);
       } else {
@@ -605,7 +615,7 @@ export default function CoachPage() {
           : newGame && total === 1 && view.engine ? 0
           : null;
         if (firstStep !== null) {
-          const replay = new Chess();
+          const replay = gameStartBoard(view.start_fen);
           try {
             for (const san of view.moves.slice(0, firstStep)) replay.move(san);
             setShownFen(replay.fen());
@@ -1096,7 +1106,7 @@ export default function CoachPage() {
     const ply = shownFen !== null ? board.fens.indexOf(shownFen) : board.moveIndex;
     if (ply <= 0 || ply > line.length) return null;
     try {
-      const replay = new Chess();
+      const replay = gameStartBoard(game.start_fen);
       let last = null as null | { from: string; to: string };
       for (const san of line.slice(0, ply)) last = replay.move(san);
       return last ? [last.from as Key, last.to as Key] : null;
@@ -1156,6 +1166,7 @@ export default function CoachPage() {
   const gameNotation = game ? (
     <GameNotation
       moves={game.moves}
+      plyBase={gamePlyBase(game.start_fen)}
       variations={game.variations}
       currentIndex={viewingVariation && variationCount > 0 ? null : board.moveIndex - 1}
       currentVariation={viewingVariation && variationCount > 0 ? { index: viewingVariation.index, count: variationCount } : null}
@@ -1183,13 +1194,13 @@ export default function CoachPage() {
     // An earlier position on the board: the line under it (it used to cover the first rank, 26.10).
     viewing: viewingVariation && variationLine ? {
       label: variationCount > 0
-        ? t('viewingLine', { line: variationLine.slice(variationAt, variationAt + variationCount).map((san, k) => moveLabel(variationAt + k + 1, san, k === 0)).join(' ') })
-        : board.moveIndex <= 0 ? t('viewingStart') : t('viewingPast', { move: moveLabel(board.moveIndex, variationLine[board.moveIndex - 1] ?? '') }),
+        ? t('viewingLine', { line: variationLine.slice(variationAt, variationAt + variationCount).map((san, k) => moveLabel(gamePlyBase(game.start_fen) + variationAt + k + 1, san, k === 0)).join(' ') })
+        : board.moveIndex <= 0 ? t('viewingStart') : t('viewingPast', { move: moveLabel(gamePlyBase(game.start_fen) + board.moveIndex, variationLine[board.moveIndex - 1] ?? '') }),
       busy: gameThinking,
       onContinue: () => void handleGameContinue(),
       onBack: backToMainLine,
     } : viewPly === null ? undefined : {
-      label: viewPly === 0 ? t('viewingStart') : t('viewingPast', { move: moveLabel(viewPly, game.moves[viewPly - 1] ?? '') }),
+      label: viewPly === 0 ? t('viewingStart') : t('viewingPast', { move: moveLabel(gamePlyBase(game.start_fen) + viewPly, game.moves[viewPly - 1] ?? '') }),
       busy: gameThinking,
       onContinue: () => void handleGameContinue(),
       onBack: board.lastMove,
@@ -1198,7 +1209,7 @@ export default function CoachPage() {
     nav: {
       index: Math.max(0, board.moveIndex),
       total: Math.max(0, board.fens.length - 1),
-      label: board.moveIndex > 0 ? moveLabel(board.moveIndex, (variationLine ?? game.moves)[board.moveIndex - 1] ?? '') : '—',
+      label: board.moveIndex > 0 ? moveLabel(gamePlyBase(game.start_fen) + board.moveIndex, (variationLine ?? game.moves)[board.moveIndex - 1] ?? '') : '—',
       onFirst: board.firstMove,
       onPrev: board.prevMove,
       onNext: board.nextMove,

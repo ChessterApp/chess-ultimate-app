@@ -8,6 +8,7 @@ import { eloLevel } from '@/lib/coach/play';
 import CoachAvatar from './CoachAvatar';
 import CoachDialog from './CoachDialog';
 import ResultCard from './ResultCard';
+import { gamePlyBase } from '@/lib/coach/game-origin';
 
 const LEVEL_KEY = {
   novice: 'levelNovice',
@@ -274,7 +275,7 @@ export function PlayStudentRow({ game, thinking }: Pick<PlayStripProps, 'game' |
         </span>
       )}
       <span className="ml-auto shrink-0 text-xs text-(--coach-muted)" data-testid="play-move-number">
-        {t('playMoveNumber', { number: Math.floor(game.ply / 2) + 1 })}
+        {t('playMoveNumber', { number: Math.floor((gamePlyBase(game.start_fen) + game.ply) / 2) + 1 })}
       </span>
     </div>
   );

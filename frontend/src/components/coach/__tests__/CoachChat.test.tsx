@@ -701,6 +701,28 @@ describe('CoachChat — pasted games go straight to the board', () => {
     expect(screen.getByText(coach.loadedPgn)).toBeTruthy();
   });
 
+  it('does not say it loaded a game the board kept off a game against the coach (tester 04.12)', async () => {
+    // The page keeps a pasted game off a game's board and says so over the board; the chat said «Loaded the game».
+    const onBoardActions = vi.fn(() => 'boardKeptGame' as const);
+    render(
+      <NextIntlClientProvider locale="en" messages={en as Record<string, unknown>}>
+        <CoachChat currentFen="fen" sessionId={null} onBoardActions={onBoardActions} />
+      </NextIntlClientProvider>,
+    );
+    const input = screen.getByPlaceholderText(coach.inputPlaceholder);
+    fireEvent.paste(input, { clipboardData: { getData: () => '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6' } });
+    expect(onBoardActions).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(coach.loadedPgn)).toBeNull();
+    // A link has a «loading» line of its own: it ends with the refusal, never «Loaded the game from the link».
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true, status: 200, json: async () => ({ pgn: '1. e4 e5 *', white: 'Hikaru', black: 'alexrustemov' }),
+    })));
+    fireEvent.paste(input, { clipboardData: { getData: () => 'https://www.chess.com/game/live/184239477800' } });
+    await vi.waitFor(() => expect(screen.getByText(coach.boardKeptGame)).toBeTruthy());
+    expect(screen.queryByText('Loaded the game from the link: Hikaru — alexrustemov.')).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
   it('says so when pasted moves cannot be read, and keeps the text', () => {
     // Production, 2026-09-29: an unreadable game was dropped while the chat said it was loaded.
     const onBoardActions = vi.fn();

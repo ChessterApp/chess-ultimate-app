@@ -72,16 +72,19 @@ class GameError(ValueError):
 # ── state ──────────────────────────────────────────────────────────────────
 
 
-def new_game_state(student_color: str, elo: int, comment_mode: str) -> dict:
+def new_game_state(student_color: str, elo: int, comment_mode: str, start_fen: Optional[str] = None) -> dict:
     return {
         "student_color": student_color,
+        # The position the game began in when it is not the initial one: «давай сыграем с этой позиции» on a pasted
+        # endgame started the game from the initial position (tester 04.12). None — the initial position.
+        "start_fen": start_fen or None,
         "engine_elo": clamp_elo(elo),
         "comment_mode": comment_mode if comment_mode in COMMENT_MODES else DEFAULT_COMMENT_MODE,
         "status": "playing",          # playing | finished
         "result": None,               # 1-0 | 0-1 | 1/2-1/2
         "termination": None,          # checkmate | stalemate | insufficient | repetition | fifty_moves | resign | move_limit
         "winner": None,               # student | engine | None
-        "moves": [],                  # SAN, from the start — the main line
+        "moves": [],                  # SAN, from the start position — the main line
         "variations": [],             # lines taken back and left in the notation: {at_ply, moves, at} (Alexander, 26.10)
         "annotations": [],            # one per student move: {ply, san, verdict, cp_loss, best, eval_after}
         "started_at": time.time(),
@@ -89,10 +92,25 @@ def new_game_state(student_color: str, elo: int, comment_mode: str) -> dict:
     }
 
 
-def _replay(moves: list[str]) -> chess.Board:
-    """The position after *moves* — up to the first move that cannot be played there: a game record broken
-    by two parallel calls (see board_lock) is read as far as it goes, never raised on."""
-    board = chess.Board()
+def start_board(state: Optional[dict]) -> chess.Board:
+    """The position *state*'s game began in: the initial position, or the one it was started from (start_fen)."""
+    fen = (state or {}).get("start_fen")
+    if fen:
+        try:
+            return chess.Board(fen)
+        except ValueError:
+            logger.warning("game start position unreadable (%r): read from the initial position", fen)
+    return chess.Board()
+
+
+def _replay(moves: list[str], start: Optional[str] = None) -> chess.Board:
+    """The position after *moves* played from *start* (a FEN; None — the initial position) — up to the first move
+    that cannot be played there: a game record broken by two parallel calls (see board_lock) is read as far as it
+    goes, never raised on. A game's own record is read with ``replay(state)``, which knows where the game began."""
+    try:
+        board = chess.Board(start) if start else chess.Board()
+    except ValueError:
+        board = chess.Board()
     for san in moves:
         try:
             board.push_san(san)
@@ -101,6 +119,29 @@ def _replay(moves: list[str]) -> chess.Board:
                            san, " ".join(moves[: len(board.move_stack)]) or "the start")
             break
     return board
+
+
+def replay(state: dict, plies: Optional[int] = None) -> chess.Board:
+    """The position of *state*'s game after its first *plies* moves (all of them when None), from where it began."""
+    moves = list(state.get("moves") or [])
+    if plies is not None:
+        moves = moves[: max(0, min(int(plies), len(moves)))]
+    return _replay(moves, state.get("start_fen"))
+
+
+def ply_base(state: Optional[dict]) -> int:
+    """Half-moves before the game's first move, counted as a game from the initial position counts them: 0 for such a
+    game; a game started from a position numbers its moves as that position does (its FEN's move number and side to
+    move), as the PGN with its FEN header shows them on the site and in the app."""
+    if not (state or {}).get("start_fen"):
+        return 0
+    board = start_board(state)
+    return (max(1, board.fullmove_number) - 1) * 2 + (0 if board.turn == chess.WHITE else 1)
+
+
+def engine_moves_first(state: Optional[dict]) -> bool:
+    """The engine made the game's first move: the side to move at the start is not the student's."""
+    return (start_board(state).turn == chess.WHITE) != ((state or {}).get("student_color") == "white")
 
 
 def _repair(state: dict, board: chess.Board) -> bool:
@@ -126,7 +167,7 @@ def _just_played(state: dict, move_str: str, parse=None) -> Optional[tuple[dict,
     moves = state.get("moves") or []
     if ply < 1 or ply > len(moves):
         return None
-    before = _replay(moves[: ply - 1])
+    before = replay(state, ply - 1)
     if len(before.move_stack) != ply - 1:
         return None
     try:
@@ -196,8 +237,8 @@ def variations_text(state: dict) -> str:
     out = []
     for v in state.get("variations") or []:
         at = int(v.get("at_ply", 0))
-        head = _moves_text((state.get("moves") or [])[:at]) if at else "the start"
-        out.append(f"after {head}: {numbered_from(list(v.get('moves') or []), at)}")
+        head = _moves_text((state.get("moves") or [])[:at], base=ply_base(state)) if at else "the start"
+        out.append(f"after {head}: {numbered_from(list(v.get('moves') or []), ply_base(state) + at)}")
     return "\n".join(out)
 
 
@@ -211,13 +252,16 @@ def _pgn(state: dict, board: chess.Board) -> str:
     game.headers["White"] = student if state["student_color"] == "white" else engine
     game.headers["Black"] = engine if state["student_color"] == "white" else student
     game.headers["Result"] = state.get("result") or "*"
+    first = start_board(state)
+    if state.get("start_fen"):
+        game.setup(first)  # [SetUp "1"] [FEN "…"]: the site and the app show the game from where it began
     node = game
-    replay = chess.Board()
+    walk = first
     nodes = [game]  # the node after each ply of the main line
     for san in state["moves"]:
-        move = replay.parse_san(san)
+        move = walk.parse_san(san)
         node = node.add_variation(move)
-        replay.push(move)
+        walk.push(move)
         nodes.append(node)
     # The lines taken back, as variations at the ply they left the main line (chess.js on the site keeps the
     # main line; src/hooks/useGameMoveTree.pgnToTree shows the variations).
@@ -273,7 +317,9 @@ def _finish(state: dict, board: chess.Board) -> bool:
 
 def _sync_board(board_rec: Board, state: dict, board: chess.Board) -> None:
     board_rec.game_state = state
-    board_rec.pgn = _pgn(state, board) if state["moves"] else ""
+    # A game from a set position has its PGN from the start (its FEN header): a client that loads the game's PGN shows
+    # where it began even before the first move (the site restored a game with no moves as the initial position).
+    board_rec.pgn = _pgn(state, board) if (state["moves"] or state.get("start_fen")) else ""
     board_rec.fen = board.fen()
     board_rec.ply = len(state["moves"])
     board_rec.annotations = {}
@@ -315,7 +361,7 @@ def _close_unfinished(session) -> None:
         state = rec.game_state or {}
         if rec.kind != "game" or state.get("status") != "playing":
             continue
-        opened_by_engine = 1 if state.get("student_color") == "black" else 0
+        opened_by_engine = 1 if engine_moves_first(state) else 0
         if len(state.get("moves") or []) <= opened_by_engine:
             session.remove_board(rec.id)
             continue
@@ -326,24 +372,52 @@ def _close_unfinished(session) -> None:
             logger.warning("game start: the unfinished game %s could not be closed", rec.id)
 
 
-def start_game(session, color: str = "white", elo: int = 1500,
-               comment_mode: str = DEFAULT_COMMENT_MODE, in_turn: bool = True) -> tuple[Board, dict]:
-    """Create the game board (active) and, if the student is Black, make the
-    engine's first move. Returns (board record, the reply payload).
+def playable_start(fen: Optional[str]) -> Optional[str]:
+    """*fen* as a game's start position (normalised), or None for the initial position. Raises GameError, in words the
+    coach can say, for a position no game can start from: not a legal position, or a game already over in it."""
+    if not fen or not str(fen).strip():
+        return None
+    try:
+        board = chess.Board(str(fen).strip())
+    except ValueError as exc:
+        raise GameError("This position cannot be read as a chess position.") from exc
+    if not board.is_valid():
+        raise GameError("This position is not a legal chess position, so no game can start from it.")
+    if board.is_checkmate():
+        raise GameError("It is already checkmate in this position: there is no game left to play.")
+    if board.is_stalemate():
+        raise GameError("It is already stalemate in this position: there is no game left to play.")
+    if board.is_insufficient_material():
+        raise GameError("Neither side can checkmate in this position (too little material): there is no game to play.")
+    if board.board_fen() == chess.STARTING_BOARD_FEN and board.turn == chess.WHITE:
+        return None  # the initial position: an ordinary game
+    return board.fen()
+
+
+def start_game(session, color: Optional[str] = "white", elo: int = 1500,
+               comment_mode: str = DEFAULT_COMMENT_MODE, in_turn: bool = True,
+               start_fen: Optional[str] = None) -> tuple[Board, dict]:
+    """Create the game board (active) and, when it is not the student's move at the start, make the engine's first
+    move. Returns (board record, the reply payload).
+
+    *start_fen*: the position the game starts from — «давай сыграем с этой позиции» (tester 04.12: an endgame pasted
+    on the board, the game began from the initial position); None — the initial position. A position no game can start
+    from raises GameError. *color* None: the student plays the side to move there.
 
     A warm-up on is paused here (src/warmup.left_for_game): *in_turn* — started from a chat turn, whose answer the
     server ends with the break; else (the site's button) the payload's ``warmup_paused`` is the screen's to say."""
-    color = (color or "white").lower()
+    start = playable_start(start_fen)
+    board = chess.Board(start) if start else chess.Board()
+    color = (color or ("white" if board.turn == chess.WHITE else "black")).lower()
     if color == "random":
         color = random.choice(("white", "black"))
     if color not in ("white", "black"):
         raise GameError("color must be white, black or random")
     _close_unfinished(session)
-    state = new_game_state(color, elo, comment_mode)
+    state = new_game_state(color, elo, comment_mode, start_fen=start)
     board_rec = session.add_board(activate=True, kind="game", title="", orientation=color)
-    board = chess.Board()
     engine_move = None
-    if color == "black":
+    if not _student_to_move(state, board):
         engine_move = _push_engine_move(state, board)
     _sync_board(board_rec, state, board)
     session.save_board(board_rec)
@@ -429,7 +503,7 @@ def ply_words(state: dict, ply: int) -> Optional[str]:
     moves = state.get("moves") or []
     if not 1 <= ply <= len(moves):
         return None
-    board = _replay(moves[: ply - 1])
+    board = replay(state, ply - 1)
     try:
         move = board.parse_san(moves[ply - 1])
     except ValueError:
@@ -445,7 +519,7 @@ def told_ply(state: dict, ply: int) -> Optional[str]:
     if not 1 <= ply <= len(moves):
         return None
     words = ply_words(state, ply)
-    return numbered_from([moves[ply - 1]], ply - 1) + (f" ({words})" if words else "")
+    return numbered_from([moves[ply - 1]], ply_base(state) + ply - 1) + (f" ({words})" if words else "")
 
 
 def _push_engine_move(state: dict, board: chess.Board) -> dict:
@@ -491,7 +565,7 @@ def repair_game(session, board_rec: Board) -> bool:
     if board_rec.kind != "game" or not state or state.get("status") != "playing":
         return False
     with board_lock(board_rec):
-        board = _replay(state["moves"])
+        board = replay(state)
         if not _repair(state, board):
             return False
         if not _student_to_move(state, board) and not _finish(state, board):
@@ -515,7 +589,7 @@ def _play_move_locked(session, board_rec: Board, move_str: str) -> dict:
         raise GameError("This board is not a game.")
     if state["status"] != "playing":
         raise GameError("The game is over.")
-    board = _replay(state["moves"])
+    board = replay(state)
     repaired = _repair(state, board)
     if repaired and not _student_to_move(state, board) and not _finish(state, board):
         # The record was cut after the student's move: the engine answers it now, as it should have.
@@ -580,7 +654,7 @@ def set_strength(session, board_rec: Board, elo: int) -> dict:
         if state["status"] != "playing":
             raise GameError("The game is over.")
         state["engine_elo"] = clamp_elo(elo)
-        board = _replay(state["moves"])
+        board = replay(state)
         _repair(state, board)
         _sync_board(board_rec, state, board)
         session.save_board(board_rec)
@@ -598,7 +672,7 @@ def _resign_locked(session, board_rec: Board) -> dict:
         raise GameError("This board is not a game.")
     if state["status"] != "playing":
         raise GameError("The game is over.")
-    board = _replay(state["moves"])
+    board = replay(state)
     _repair(state, board)
     state.update({
         "status": "finished",
@@ -619,7 +693,7 @@ DRAW_ENGINE_WORSE_CP = -150
 def draw_decision(board_rec: Board) -> tuple[bool, int]:
     """(accepted, the engine's evaluation in centipawns from its own side) for a draw the student offers."""
     state = board_rec.game_state
-    board = _replay(state["moves"])
+    board = replay(state)
     engine_color = chess.BLACK if state["student_color"] == "white" else chess.WHITE
     cp, _ = _evaluate(board.fen(), engine_color)
     accepted = cp <= DRAW_ENGINE_WORSE_CP or (len(state["moves"]) >= DRAW_MIN_PLIES and cp <= 30)
@@ -634,7 +708,7 @@ def agree_draw(session, board_rec: Board) -> dict:
             raise GameError("This board is not a game.")
         if state["status"] != "playing":
             raise GameError("The game is over.")
-        board = _replay(state["moves"])
+        board = replay(state)
         _repair(state, board)
         state.update({"status": "finished", "result": "1/2-1/2", "termination": "draw", "winner": None,
                       "finished_at": time.time()})
@@ -655,14 +729,14 @@ def _takeback_locked(session, board_rec: Board) -> dict:
         raise GameError("This board is not a game.")
     if state["status"] != "playing":
         raise GameError("The game is over.")
-    board = _replay(state["moves"])
+    board = replay(state)
     _repair(state, board)
     student_plies = [a["ply"] for a in state["annotations"]]
     if not student_plies:
         raise GameError("Nothing to take back.")
     last_student_ply = student_plies[-1]
     _cut(state, last_student_ply - 1)
-    board = _replay(state["moves"])
+    board = replay(state)
     _sync_board(board_rec, state, board)
     session.save_board(board_rec)
     return _payload(board_rec, state, board)
@@ -680,7 +754,7 @@ def _truncate_locked(session, board_rec: Board, ply: int) -> dict:
     state = board_rec.game_state
     if board_rec.kind != "game" or not state:
         raise GameError("This board is not a game.")
-    board = _replay(state["moves"])
+    board = replay(state)
     _repair(state, board)
     ply = max(0, min(int(ply), len(state["moves"])))
     if ply == len(state["moves"]) and state["status"] == "playing":
@@ -688,7 +762,7 @@ def _truncate_locked(session, board_rec: Board, ply: int) -> dict:
     _cut(state, ply)
     if state["status"] == "finished":
         state.update(status="playing", result=None, termination=None, winner=None, finished_at=None)
-    board = _replay(state["moves"])
+    board = replay(state)
     engine = None
     if not _student_to_move(state, board) and not _finish(state, board):
         engine = _push_engine_move(state, board)
@@ -707,7 +781,7 @@ def continue_from_line(session, board_rec: Board, line: list[str]) -> dict:
         state = board_rec.game_state
         if board_rec.kind != "game" or not state:
             raise GameError("This board is not a game.")
-        board = _replay(state["moves"])
+        board = replay(state)
         _repair(state, board)
         line = [str(m) for m in line or []]
         moves = state.get("moves") or []
@@ -717,10 +791,10 @@ def continue_from_line(session, board_rec: Board, line: list[str]) -> dict:
         tail = line[at:]
         if not tail:
             return _truncate_locked(session, board_rec, at)  # the line is the main line itself: a plain cut
-        replay = _replay(moves[:at])
+        line_board = replay(state, at)
         try:
             for san in tail:
-                replay.push_san(san)
+                line_board.push_san(san)
         except ValueError:
             raise GameError("The side line does not replay from the game's position.")
         _cut(state, at)
@@ -734,7 +808,7 @@ def continue_from_line(session, board_rec: Board, line: list[str]) -> dict:
                     variations.append({"at_ply": at + len(tail), "moves": vm[len(tail):], "at": v.get("at")})
         if state["status"] == "finished":
             state.update(status="playing", result=None, termination=None, winner=None, finished_at=None)
-        board = _replay(state["moves"])
+        board = replay(state)
         student_color = chess.WHITE if state["student_color"] == "white" else chess.BLACK
         for san in tail:
             mover = board.turn
@@ -767,8 +841,7 @@ def takeback_moves(session, board_rec: Board, count: int) -> dict:
 
 def position_at(state: dict, ply: int) -> chess.Board:
     """The position after *ply* plies of the game's record."""
-    moves = state.get("moves") or []
-    return _replay(moves[: max(0, min(int(ply), len(moves)))])
+    return replay(state, ply)
 
 
 def shown_game(session):
@@ -826,7 +899,7 @@ def belongs_to_game(state: dict, fen: str) -> bool:
     except (AttributeError, IndexError):
         return False
     moves = state.get("moves") or []
-    board = chess.Board()
+    board = start_board(state)
     if board.board_fen() == placement:
         return True
     for san in moves:
@@ -875,6 +948,8 @@ def _payload(board_rec: Board, state: dict, board: chess.Board, student: Optiona
         "winner": state["winner"],
         "fen": board.fen(),
         "pgn": board_rec.pgn,
+        # Where the game began when not at the initial position (its PGN carries it too, as a FEN header).
+        "start_fen": state.get("start_fen") or None,
         "ply": len(state["moves"]),
         "moves": list(state["moves"]),
         "variations": [{"at_ply": int(v.get("at_ply", 0)), "moves": list(v.get("moves") or [])} for v in state.get("variations") or []],
@@ -891,9 +966,10 @@ def _payload(board_rec: Board, state: dict, board: chess.Board, student: Optiona
 _LANG = {"ru": "Russian", "kz": "Kazakh", "kk": "Kazakh", "en": "English"}
 
 
-def _moves_text(moves: list[str], last_n: Optional[int] = None) -> str:
+def _moves_text(moves: list[str], last_n: Optional[int] = None, base: int = 0) -> str:
+    """«1.e4 e5 2.Nf3» — *base*: half-moves before the first of *moves* (ply_base of a game from a position)."""
     items = moves if last_n is None else moves[-last_n:]
-    start_ply = len(moves) - len(items)
+    start_ply = base + len(moves) - len(items)
     out = []
     for i, san in enumerate(items):
         ply = start_ply + i
@@ -913,8 +989,8 @@ def move_label(ply: int, san: str) -> str:
     return f"{number}.{san}" if ply % 2 == 1 else f"{number}...{san}"
 
 
-def _mistake_text(a: dict, with_cp: bool = False) -> str:
-    return (f"{move_label(a['ply'], a['san'])} ({a['verdict']}" + (f", -{a['cp_loss']} cp" if with_cp else "")
+def _mistake_text(a: dict, with_cp: bool = False, base: int = 0) -> str:
+    return (f"{move_label(base + int(a['ply']), a['san'])} ({a['verdict']}" + (f", -{a['cp_loss']} cp" if with_cp else "")
             + (f", better {a['best']}" if a.get("best") else "") + ")")
 
 
@@ -969,7 +1045,7 @@ def decisive_moment(state: dict) -> str:
     if bad:
         worst = max(bad, key=lambda a: int(a.get("cp_loss") or 0))
         tail = " Then the student resigned." if termination == "resign" else ""
-        return f"Decisive moment: {_mistake_text(worst)} — the student's costliest mistake in this game.{tail}"
+        return f"Decisive moment: {_mistake_text(worst, base=ply_base(state))} — the student's costliest mistake in this game.{tail}"
     last = annotations[-1] if annotations else None
     evaluation = (last or {}).get("eval_after")
     if termination == "resign":
@@ -994,12 +1070,13 @@ def game_context(board_rec: Board) -> str:
     state = board_rec.game_state or {}
     if board_rec.kind != "game" or not state:
         return ""
-    board = _replay(state.get("moves", []))
+    board = replay(state)
     who = "the student" if _student_to_move(state, board) else "you (the engine)"
     lines = [
         "## Live game (the student is playing against you)",
         f"Student plays {state['student_color']}; your moves are made by an engine at about {state['engine_elo']} Elo.",
-        f"Moves so far: {_moves_text(state.get('moves', [])) or '(none yet)'}",
+        *( [f"The game began from a set position, not the initial one: {state['start_fen']}"] if state.get("start_fen") else [] ),
+        f"Moves so far: {_moves_text(state.get('moves', []), base=ply_base(state)) or '(none yet)'}",
         *( [f"Lines taken back and kept in the notation (not the game's position now):\n{variations_text(state)}"]
            if state.get("variations") else [] ),
         f"Current FEN: {board.fen()}",
@@ -1020,7 +1097,7 @@ def game_context(board_rec: Board) -> str:
     annotations = state.get("annotations") or []
     bad = [a for a in annotations if a.get("verdict") in ("mistake", "blunder")]
     if bad:
-        lines.append("Student's mistakes so far: " + "; ".join(_mistake_text(a, with_cp=True) for a in bad[-5:]))
+        lines.append("Student's mistakes so far: " + "; ".join(_mistake_text(a, with_cp=True, base=ply_base(state)) for a in bad[-5:]))
     return "\n".join(lines)
 
 
@@ -1160,7 +1237,7 @@ def _better_words(state: dict, annotation: dict) -> str:
     было 8...Nxd5: конь сам берёт пешку на d5» — it took a knight; stand 25.11). "" when it cannot be read."""
     try:
         ply = int(annotation.get("ply") or 0)
-        before = _replay(list(state.get("moves") or [])[: ply - 1])
+        before = replay(state, ply - 1)
         return f" — {move_words(before, before.parse_san(str(annotation['best'])))}"
     except Exception:  # noqa: BLE001
         return ""
@@ -1180,7 +1257,7 @@ def better_line_facts(state: dict, annotation: dict) -> list[str]:
         ply = int(annotation.get("ply") or 0)
         if not annotation.get("best") or not 1 <= ply <= len(moves):
             return []
-        before = _replay(moves[: ply - 1])
+        before = replay(state, ply - 1)
         best = before.parse_san(str(annotation["best"]))
         student = before.turn
         after_best = before.copy(stack=False)
@@ -1208,7 +1285,7 @@ def better_line_facts(state: dict, annotation: dict) -> list[str]:
                         differs = (" The difference is the check: in the game the capture came with check, after the "
                                    "better move it comes without one, so the student gets a free move in return.")
                     out.append(f"The better move does NOT save the {piece}: after it "
-                               f"{move_label(ply + 1, after_best.san(same))} ({move_words(after_best, same)}) is still "
+                               f"{move_label(ply_base(state) + ply + 1, after_best.san(same))} ({move_words(after_best, same)}) is still "
                                f"possible. Never say or ask that the better move protects, saves or defends that "
                                f"piece.{differs}")
         try:  # where the engine's own line goes after the better move
@@ -1224,7 +1301,7 @@ def better_line_facts(state: dict, annotation: dict) -> list[str]:
                     move = chess.Move.from_uci(uci)
                     if move not in line.legal_moves:
                         break
-                    told.append(f"{move_label(ply + i, line.san(move))} ({move_words(line, move)})")
+                    told.append(f"{move_label(ply_base(state) + ply + i, line.san(move))} ({move_words(line, move)})")
                     line.push(move)
                 if told:
                     out.append(f"After the better move the engine's own line goes on: {' '.join(told)}.")
@@ -1254,14 +1331,14 @@ def move_facts(state: dict) -> list[str]:
         return []
     out: list[str] = []
     try:
-        before = _replay(moves[: ply - 1])
+        before = replay(state, ply - 1)
         move = before.parse_san(moves[ply - 1])
-        out.append(f"What the student's {move_label(ply, moves[ply - 1])} did, on the board right after it (before "
+        out.append(f"What the student's {move_label(ply_base(state) + ply, moves[ply - 1])} did, on the board right after it (before "
                    f"your reply): {_did(before, move)}.")
         if len(moves) > ply:
             before.push(move)
             reply = before.parse_san(moves[ply])
-            out.append(f"What your reply {move_label(ply + 1, moves[ply])} did: {_did(before, reply)}.")
+            out.append(f"What your reply {move_label(ply_base(state) + ply + 1, moves[ply])} did: {_did(before, reply)}.")
         out.append("These two lines keep you exact, they are not the comment: never say a move attacks, threatens, "
                    "takes, defends or is (castling, a check, a capture) anything they do not say, and do not recite "
                    "them — no «ничего не атакует», «не под боем», \"attacks nothing\". Say the idea of the move in a "
@@ -1280,7 +1357,7 @@ def comment_prompt(board_rec: Board, locale: Optional[str], event: str = "move",
     the student asked for, else the one they write in, else the interface
     language — so the comments follow the chat, not only the UI setting."""
     state = board_rec.game_state or {}
-    board = _replay(state.get("moves", []))
+    board = replay(state)
     from src.prompt_builder import kazakh_terms_note
 
     language = _LANG.get((locale or "ru").lower(), "the student's language")
@@ -1293,9 +1370,11 @@ def comment_prompt(board_rec: Board, locale: Optional[str], event: str = "move",
     if finished:
         # The whole record with its numbers: a finished game is told whole, and a move the comment names is one of
         # these (the last eight alone left the opening to the model's memory, numbers included).
-        facts.append(f"The game's moves (the whole record): {_moves_text(state.get('moves', [])) or '(none)'}")
+        facts.append(f"The game's moves (the whole record): {_moves_text(state.get('moves', []), base=ply_base(state)) or '(none)'}")
     else:
-        facts.append(f"Last moves: {_moves_text(state.get('moves', []), last_n=8) or '(none)'}")
+        facts.append(f"Last moves: {_moves_text(state.get('moves', []), last_n=8, base=ply_base(state)) or '(none)'}")
+    if state.get("start_fen"):
+        facts.append(f"The game began from a set position, not the initial one: {state['start_fen']}.")
     if not finished and last:
         facts.append(f"Student's move: {last.get('san')} — verdict {last.get('verdict')}, "
                      f"lost {last.get('cp_loss', 0)} centipawns; evaluation now {last.get('eval_after', 0) / 100:+.1f} "
@@ -1315,7 +1394,7 @@ def comment_prompt(board_rec: Board, locale: Optional[str], event: str = "move",
         facts.append(f"Result: {state.get('result')} ({state.get('termination')}), winner: {state.get('winner') or 'nobody'}.")
         bad = [a for a in (state.get("annotations") or []) if a.get("verdict") in ("mistake", "blunder")]
         if bad:
-            facts.append("Student's mistakes: " + "; ".join(_mistake_text(a) for a in bad[-5:]))
+            facts.append("Student's mistakes: " + "; ".join(_mistake_text(a, base=ply_base(state)) for a in bad[-5:]))
         facts.append(decisive_moment(state))
     facts.append(f"FEN: {board.fen()}")
     spoken_rule = ("\nThe student has just HEARD both moves read out by the system («…, отвечаю …»): do not restate them — "

@@ -225,13 +225,11 @@ export function useCoachBoard(): UseCoachBoardReturn {
           chess.loadPgn(action.pgn);
           const history = chess.history({ verbose: true });
 
-          // Build FEN list from PGN
-          const fenList: string[] = [DEFAULT_FEN];
-          const replay = new Chess();
-          for (const move of history) {
-            replay.move(move.san);
-            fenList.push(replay.fen());
-          }
+          // Build FEN list from PGN — from its FEN header when it has one: a game against the coach started from a
+          // position (04.12) failed on its first move replayed from the initial position, and the load was dropped.
+          const fenList: string[] = history.length
+            ? [history[0].before, ...history.map((move) => move.after)]
+            : [chess.fen()];
 
           setPgn(action.pgn);
           commitHistory(fenList, fenList.length - 1);

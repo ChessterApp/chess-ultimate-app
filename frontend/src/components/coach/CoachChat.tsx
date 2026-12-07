@@ -81,7 +81,9 @@ interface CoachChatProps {
   boardId?: string | null;
   /** Restore the session's message history from the server on mount / session switch. */
   restoreHistory?: boolean;
-  onBoardActions: (actions: BoardAction[]) => void;
+  /** Returns 'boardKeptGame' when a game against the coach is on and the board kept a game or a position the student
+   *  brought off it — the page says so over the board; the chat then does not say it loaded (tester 04.12). */
+  onBoardActions: (actions: BoardAction[]) => 'boardKeptGame' | void;
   onSessionCreated?: (id: string) => void;
   /** The server's active board after a turn (the coach may have opened one). */
   onActiveBoardChanged?: (boardId: string) => void;
@@ -708,8 +710,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
             : 'site' in failure ? t(failure.key, { site: failure.site }) : t(failure.key));
           return;
         }
-        onBoardActions([{ type: 'load_pgn', pgn: data.pgn }]);
-        replaceLocalLine(lineId, t('loadedFromUrl', { white: data.white ?? '?', black: data.black ?? '?' }));
+        const kept = onBoardActions([{ type: 'load_pgn', pgn: data.pgn }]);
+        replaceLocalLine(lineId, kept ? t(kept) : t('loadedFromUrl', { white: data.white ?? '?', black: data.black ?? '?' }));
       } catch (err: unknown) {
         // A thrown fetch is the connection, said in the student's language — not «…: Failed to fetch» (17.11).
         replaceLocalLine(lineId, t('urlFailed', { reason: thrownErrorText(t, err) }));
@@ -730,11 +732,10 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
           setInput((prev) => prev + trimmed);
           return;
         }
-        onBoardActions([{ type: 'load_pgn', pgn }]);
-        addLocalLine(t('loadedPgn'));
+        // Kept off a game's board: the page said so over the board — the chat says nothing rather than «Загрузил».
+        if (!onBoardActions([{ type: 'load_pgn', pgn }])) addLocalLine(t('loadedPgn'));
       } else if (kind === 'fen') {
-        onBoardActions([{ type: 'set_fen', fen: trimmed }]);
-        addLocalLine(t('loadedFen'));
+        if (!onBoardActions([{ type: 'set_fen', fen: trimmed }])) addLocalLine(t('loadedFen'));
       } else if (kind === 'url') {
         void loadGameFromUrl(trimmed);
       } else {
@@ -787,8 +788,10 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
               ? t('photoIllegal') : t('photoFailed', { reason: data.error || `HTTP ${res.status}` }));
             return;
           }
-          onBoardActions([{ type: 'set_fen', fen: data.fen }]);
-          if (data.doubt) {
+          const kept = onBoardActions([{ type: 'set_fen', fen: data.fen }]);
+          if (kept) {
+            replaceLocalLine(lineId, t(kept));
+          } else if (data.doubt) {
             // A piece may be misread (tester 20.11: the king read a square off, in check with the other side to move).
             photoTurnPendingRef.current = true;
             // …or a double check — rare in a game, the usual sign of a misread piece (tester 23.11).
@@ -810,8 +813,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
             replaceLocalLine(lineId, t('photoFailed', { reason: data.error || `HTTP ${res.status}` }));
             return;
           }
-          onBoardActions([{ type: 'load_pgn', pgn: data.pgn }]);
-          replaceLocalLine(lineId, t('loadedFromScoresheet'));
+          const kept = onBoardActions([{ type: 'load_pgn', pgn: data.pgn }]);
+          replaceLocalLine(lineId, kept ? t(kept) : t('loadedFromScoresheet'));
         }
       } catch (err: unknown) {
         replaceLocalLine(lineId, t('photoFailed', { reason: thrownErrorText(t, err) }));  // as above (17.11)

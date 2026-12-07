@@ -32,9 +32,9 @@ def test_strength_in_words(text, current, elo):
 
 
 def test_a_request_for_a_game_names_the_strength_in_words_or_numbers():
-    assert game_request("Я хочу сыграть партию с самым сильным ботом 2500.") == {"color": "white", "elo": 2500}
-    assert game_request("Давай сыграем, играй как гроссмейстер") == {"color": "white", "elo": 2500}
-    assert game_request("Сыграем партию? Я за белых, играй слабо") == {"color": "white", "elo": 800}
+    assert game_request("Я хочу сыграть партию с самым сильным ботом 2500.") == {"color": "white", "elo": 2500, "from_here": False}
+    assert game_request("Давай сыграем, играй как гроссмейстер") == {"color": "white", "elo": 2500, "from_here": False}
+    assert game_request("Сыграем партию? Я за белых, играй слабо") == {"color": "white", "elo": 800, "from_here": False}
     assert game_wish("сыграем ещё раз чёрными, посложнее", 1500) == {"color": "black", "elo": 1800}
 
 

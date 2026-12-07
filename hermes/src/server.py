@@ -769,24 +769,39 @@ def _game_prestep(session, active_board, message: str, spoken: bool = False, vie
 
             last = last_game_board(session)
             if last is not None and last.game_state and _after_the_game(session, active_board, last):
-                final = game_mode._replay(last.game_state.get("moves") or [])
+                final = game_mode.replay(last.game_state)
                 if bare_move(message, final) or move_attempt(message):
                     state = last.game_state
                     return {"view": None, "block": (
                         "## No game is on — nothing was played\n"
                         f"The last game is over ({state.get('result') or 'finished'}"
                         + (f", {state.get('termination')}" if state.get("termination") else "")
-                        + f"; record: {game_mode._moves_text(state.get('moves') or []) or 'no moves'}). The student wrote "
+                        + f"; record: {game_mode._moves_text(state.get('moves') or [], base=game_mode.ply_base(state)) or 'no moves'}). The student wrote "
                         f"«{message.strip()}» as a move, but there is no game to play it in: the board did not change and "
                         "the engine made no move. Say so plainly and offer a new game («давай ещё раз»); never answer "
                         "with a move of yours or as if a game went on."
                     )}
             return None
-        _, view = game_mode.start_game(session, req["color"], _strength(req["elo"]), "quiet")
+        start = None
+        if req.get("from_here"):
+            # «давай сыграем с этой позиции»: the position the student is looking at (tester 04.12 — a pasted endgame,
+            # the game began from the initial position and the coach said so only when asked).
+            start = (getattr(active_board, "fen", None) if active_board is not None else None) or session.board_state
+        try:
+            _, view = game_mode.start_game(session, req["color"], _strength(req["elo"]), "quiet", start_fen=start)
+        except game_mode.GameError as exc:
+            return {"view": None, "block": (
+                "## No game was started — the position on the board cannot be played\n"
+                f"The student asked to play from the position on the board ({start}): {exc} The board did not change "
+                "and no game is on. Say so plainly in a sentence or two and offer a game from the initial position "
+                "instead; never call start_game and never start a game from another position."
+            )}
         engine = (view.get("engine") or {}).get("san")
+        where = (f"from the position that was on the board ({view.get('start_fen')}), NOT from the initial position — "
+                 "say that the game goes on from this position" if view.get("start_fen") else "from the initial position")
         block = (
             "## The game has started on the board (the system started it)\n"
-            f"The student asked to play: the game is on — the student plays {view['student_color']}, the engine "
+            f"The student asked to play: the game is on, {where}. The student plays {view['student_color']}, the engine "
             f"about {view['engine_elo']} Elo. " + (f"The engine opened with {game_mode.told_ply(view, 1) or engine}: say this "
                                                    "move in words, naming exactly that piece and square, then that it is "
                                                    "their move. " if engine else "The student moves first. ")
@@ -796,17 +811,31 @@ def _game_prestep(session, active_board, message: str, spoken: bool = False, vie
         return {"view": view, "block": block}
     if live.id != active_board.id or not live.game_state:
         return None
-    if game_request(message):
+    asked = game_request(message)
+    if asked and asked.get("from_here"):
+        # «давай сыграем с этой позиции» while a game is on: the position on the board is the game's — «продолжим
+        # отсюда» from an earlier position the student looks at, else the game simply goes on (it is never restarted
+        # from the initial position for these words).
+        if command:
+            return game_command_step(session, live, command, message, view_ply=view_ply, view_line=view_line)
+        return {"view": None, "block": (
+            "## The game is already on from this position\n"
+            "The student asked to play from the position on the board, and that is the game against you already in "
+            "progress: nothing changed. Say so in one sentence and ask for their move (or wait for yours, if it is "
+            "the engine's turn — then the [Game] note has it)."
+        )}
+    if asked:
         # A new game asked for while one is on: resigned and restarted with the named colour and strength.
         return game_command_step(session, live, "restart", message)
     if command:
         return game_command_step(session, live, command, message, view_ply=view_ply, view_line=view_line)
-    board = game_mode._replay(live.game_state["moves"])
+    board = game_mode.replay(live.game_state)
     browsing_ply = view_ply is not None and int(view_ply) < len(live.game_state.get("moves") or [])
     if view_line or browsing_ply:
         # The board shows another position (a side line, or an earlier ply): a move named now is read on THAT board
         # and never played in the live game (audit 26.10: it was parsed on the live board first and played).
-        shown = game_mode._replay([str(m) for m in view_line]) if view_line else game_mode.position_at(live.game_state, int(view_ply))
+        shown = (game_mode._replay([str(m) for m in view_line], live.game_state.get("start_fen")) if view_line
+                 else game_mode.position_at(live.game_state, int(view_ply)))
         if bare_move(message, shown) or bare_move(message, board) or move_attempt(message):
             if view_line:
                 return {"view": None, "block": (
@@ -1091,7 +1120,9 @@ def _puzzle_block(board) -> str:
 
 def _engine_moves(game: dict) -> list:
     """The moves the engine made in a game (game_mode state or a game view): every other one."""
-    first = 0 if game.get("student_color") == "black" else 1
+    from src.game_mode import engine_moves_first
+
+    first = 0 if engine_moves_first(game) else 1
     return [m for i, m in enumerate(game.get("moves") or []) if i % 2 == first]
 
 
@@ -3099,7 +3130,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         # move is a fact — the model guessed another, illegal one on the long prod run (26.10: «слон c1 бьёт на h6»
         # through its own queen on d2).
         try:
-            from src.game_mode import _moves_text, position_at
+            from src.game_mode import _moves_text, ply_base, position_at
 
             st = active_board.game_state
             ann = (st.get("annotations") or [])
@@ -3111,7 +3142,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     "## The student asks what was better than their last move — the engine's verdict (facts)\n"
                     f"Their last move: {last.get('san')} (ply {last.get('ply')}), verdict {last.get('verdict')}, lost "
                     f"{last.get('cp_loss', 0)} centipawns; the position before it: FEN {before.fen()} "
-                    f"({_moves_text((st.get('moves') or [])[: int(last['ply']) - 1]) or 'the start'}). "
+                    f"({_moves_text((st.get('moves') or [])[: int(last['ply']) - 1], base=ply_base(st)) or 'the start'}). "
                     + (f"The engine's better move there: {better} — name exactly this move as the better one; it is legal there. "
                        if better else "The engine found no clearly better move: say their move was fine. ")
                     + "Never offer another move as «better» unless it is this one."
@@ -3123,14 +3154,14 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         # A side line kept after a takeback is on the board (26.10): the coach answers about it and knows it is not
         # the game's position.
         try:
-            from src.game_mode import _moves_text, _replay
+            from src.game_mode import _moves_text, _replay, ply_base
 
-            shown = _replay([str(m) for m in body.view_line])
             st = active_board.game_state
+            shown = _replay([str(m) for m in body.view_line], st.get("start_fen"))
             side_note = (
                 "## The student is looking at a SIDE LINE of the game (a line taken back and kept in the notation)\n"
-                f"Shown: {_moves_text([str(m) for m in body.view_line][: len(shown.move_stack)])}, FEN {shown.fen()}, "
-                f"{'White' if shown.turn else 'Black'} to move there. The game itself stands at {_moves_text(st.get('moves') or []) or 'the start'} "
+                f"Shown: {_moves_text([str(m) for m in body.view_line][: len(shown.move_stack)], base=ply_base(st))}, FEN {shown.fen()}, "
+                f"{'White' if shown.turn else 'Black'} to move there. The game itself stands at {_moves_text(st.get('moves') or [], base=ply_base(st)) or 'the start'} "
                 "and goes on from its live position. Answer about the shown line; nothing is played by talking."
             )
             turn_context = f"{turn_context}\n\n{side_note}" if turn_context else side_note
@@ -3140,7 +3171,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         # The student is looking at an earlier position of the game (the move panel, 26.10): the coach answers
         # about it and knows the game itself stands further on.
         try:
-            from src.game_mode import _moves_text, position_at
+            from src.game_mode import _moves_text, ply_base, position_at
 
             st = active_board.game_state
             n = len(st.get("moves") or [])
@@ -3148,7 +3179,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                 shown = position_at(st, int(body.view_ply))
                 viewed_note = (
                     "## The student is looking at an EARLIER position of the game, not the live one\n"
-                    f"Shown: the position after ply {int(body.view_ply)} ({_moves_text(st['moves'][: int(body.view_ply)]) or 'the start'}), "
+                    f"Shown: the position after ply {int(body.view_ply)} ({_moves_text(st['moves'][: int(body.view_ply)], base=ply_base(st)) or 'the start'}), "
                     f"FEN {shown.fen()}, {'White' if shown.turn else 'Black'} to move there. The game itself stands at ply {n} and goes "
                     "on from its live position unless the student says «продолжим отсюда». Answer about the shown position; "
                     "nothing is played by talking."
@@ -3435,7 +3466,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         # progress: nothing of it is scanned, and the coach gives hints there.
         if not (active_board.kind == "game" and (active_board.game_state or {}).get("status") == "playing"):
             check_ctx.review_pgn = review_pgn or (getattr(active_board, "pgn", None) or None)
-        if active_board.kind == "game" and active_board.game_state:
+        if active_board.kind == "game" and active_board.game_state and not active_board.game_state.get("start_fen"):
+            # (a game from a set position gives the checks no record: they read it from the initial position)
             check_ctx.game_engine_moves = _engine_moves(active_board.game_state)
             check_ctx.game_moves = list(active_board.game_state.get("moves") or [])
             # The pre-step played the student's move this turn (K3 02.11): «Можно, но сильнее d5» may be the move
@@ -3621,7 +3653,8 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     from src.board_truth import POSITION_ACTIONS, position_after
 
                     for action in actions:
-                        if isinstance(action, dict) and action.get("type") == GAME_ACTION and action.get("game"):
+                        if (isinstance(action, dict) and action.get("type") == GAME_ACTION and action.get("game")
+                                and not action["game"].get("start_fen")):
                             check_ctx.game_engine_moves = _engine_moves(action["game"])  # a move played mid-answer
                             check_ctx.game_moves = list(action["game"].get("moves") or [])
                             # The game started (or played on) mid-answer decides the student's colour, over the
@@ -5931,7 +5964,7 @@ async def coach_voice_check(body: VoiceCheckRequest, request: Request):
 
                 game_session = session_store.get(body.session_id, user_id)
                 live = live_game_board(game_session) if game_session is not None else None
-                if live is not None and live.game_state:
+                if live is not None and live.game_state and not live.game_state.get("start_fen"):
                     ctx.game_engine_moves = _engine_moves(live.game_state)
                     ctx.game_moves = list(live.game_state.get("moves") or [])
                     if live.pgn:
@@ -6612,7 +6645,7 @@ async def coach_game_comment(session_id: str, board_id: str, body: CoachGameComm
     # The game's own record, as the chat path gives it (fix 01.11): the game-record detectors (who took what, what
     # was given up, the material by the record) judge a comment against the moves of this game — without them every
     # one of them was silent here. Only a record that leads to the board's position: a comment is about that board.
-    moves = list(state.get("moves") or [])
+    moves = list(state.get("moves") or []) if not state.get("start_fen") else []  # a set position: no record to read
     # its own switch (review-wiring2 01.11): off, a comment's context is main's — no game record, so main's own checks
     # that read one (the opening identity) stay off on comments too
     if moves and _record_leads_to(moves, board.fen) and config.detector_mode("comment_record") != "off":
