@@ -4,8 +4,8 @@ Every feature we ship is a bet. Each bet gets one number that says whether it is
 working, a target, and a date when we decide to keep it, change it or remove it.
 Without a kill date, features pile up and nobody checks them.
 
-**Status: FIRST DRAFT (2026-12-07). Every metric, target and date below is a
-proposal. Alex decides. Nothing gets removed without Alex's OK.**
+**Status: APPROVED by Alex (2026-12-07). Bet 8 target still open. Nothing gets
+removed without Alex's OK.**
 
 **Rules**
 - New features add a row here in the same commit that ships them: metric, where the number comes from, target, review date.

@@ -10,7 +10,7 @@ re-test every entry instead of trusting the old "no".
 - If a test proves an entry wrong, move it to "Disproved" with the commit or evidence. Don't delete it: the list of things we were wrong about is the useful part.
 - New "we can't do X" claims made in chat or in a Ralph report go here, not into memory notes.
 
-Last full review: 2026-12-07 (first draft, from code and notes)
+Last full review: 2026-12-07 (approved by Alex)
 
 ---
 
