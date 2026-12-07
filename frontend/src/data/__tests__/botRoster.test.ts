@@ -60,7 +60,7 @@ describe('EMPIRE_ROSTER', () => {
       ['ce-coach-05', 'Vasily Mikhaylovich', 2200],
       ['ce-coach-06', 'Azamat Alemkhanovich', 1300],
       ['ce-coach-07', 'Shokan Okenovich', 1700],
-      ['ce-coach-08', 'Tanibergen Aibekovich', 1100],
+      ['ce-coach-08', 'Tanirbergen Aibekovich', 1100],
       ['ce-coach-09', 'Coach 9', 2000],
       ['ce-coach-10', 'Coach 10', 2200],
     ]);

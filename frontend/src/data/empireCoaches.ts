@@ -40,7 +40,7 @@ const COACH_NAMES: Record<number, string> = {
   5: 'Vasily Mikhaylovich',
   6: 'Azamat Alemkhanovich',
   7: 'Shokan Okenovich',
-  8: 'Tanibergen Aibekovich',
+  8: 'Tanirbergen Aibekovich',
 }
 
 /** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
