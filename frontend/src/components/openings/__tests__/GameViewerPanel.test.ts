@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { OpenedGame } from '../GameViewerPanel';
+import { parseGamePgn } from '../GameViewerPanel';
 
 /**
  * GameViewerPanel — Save to My Games bookmark button logic tests
@@ -153,5 +154,13 @@ describe('Save to My Games — Button state logic', () => {
     const state = getButtonState(true, true, true);
     expect(state.disabled).toBe(true);
     expect(state.icon).toBe('loading');
+  });
+});
+
+describe('parseGamePgn — manual fallback', () => {
+  it('keeps moves glued to their move numbers when loadPgn rejects the PGN', () => {
+    // The trailing illegal move makes chess.js loadPgn throw, forcing the fallback.
+    const { moves } = parseGamePgn('1.e4 e5 2.Nf3 Nc6 3.Qxh8');
+    expect(moves).toEqual(['e4', 'e5', 'Nf3', 'Nc6']);
   });
 });

@@ -86,7 +86,10 @@ export function parseGamePgn(pgn: string): { moves: string[]; fens: string[]; st
   } catch {
     // If loadPgn fails, try extracting moves manually
     const moveText = pgn.replace(/\[.*?\]\s*/g, '').replace(/\{.*?\}/g, '').trim();
-    const tokens = moveText.split(/\s+/).filter(t => !t.match(/^\d+\./) && !t.match(/^(1-0|0-1|1\/2-1\/2|\*)$/));
+    const tokens = moveText
+      .split(/\s+/)
+      .map(t => t.replace(/^\d+\.+/, ''))
+      .filter(t => t && !t.match(/^(1-0|0-1|1\/2-1\/2|\*)$/));
     const fresh = new Chess();
     const moves: string[] = [];
     const fens: string[] = [];

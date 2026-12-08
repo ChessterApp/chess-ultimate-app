@@ -48,8 +48,8 @@ function makeNode(overrides: Partial<OpeningNode> & { fen: string }): OpeningNod
 
 // ── PGN → Tree ──────────────────────────────────────────────
 
-export function pgnToTree(pgn: string): OpeningNode {
-  const root = makeNode({ fen: STARTING_FEN });
+export function pgnToTree(pgn: string, startFen: string = STARTING_FEN): OpeningNode {
+  const root = makeNode({ fen: startFen });
 
   // Remove headers
   const moveText = pgn.replace(/\[.*?\]\s*/g, '').trim();
@@ -57,7 +57,7 @@ export function pgnToTree(pgn: string): OpeningNode {
 
   // Tokenize: move numbers, moves, variations (parentheses), results, comments
   const tokens = tokenize(moveText);
-  buildTree(tokens, root, new Chess());
+  buildTree(tokens, root, new Chess(startFen));
   return root;
 }
 
@@ -103,10 +103,9 @@ function tokenize(text: string): string[] {
     // Skip results
     if (['1-0', '0-1', '1/2-1/2', '*'].includes(word)) continue;
 
-    // Skip move numbers (e.g. "1.", "1...", "12.")
-    if (/^\d+\.+$/.test(word)) continue;
-
-    tokens.push(word);
+    // Strip move numbers (e.g. "1.", "1...", "12.") — standalone or glued ("1.e4")
+    const move = word.replace(/^\d+\.+/, '');
+    if (move) tokens.push(move);
   }
   return tokens;
 }

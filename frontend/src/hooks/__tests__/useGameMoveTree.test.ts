@@ -108,6 +108,51 @@ describe('pgnToTree', () => {
   });
 });
 
+describe('pgnToTree — move numbers glued to moves', () => {
+  it('parses "1.e4 e5 2.Nf3 Nc6"', () => {
+    expect(mainLineMoves(pgnToTree('1.e4 e5 2.Nf3 Nc6'))).toEqual(['e4', 'e5', 'Nf3', 'Nc6']);
+  });
+
+  it('still parses spaced move numbers "1. e4 e5"', () => {
+    expect(mainLineMoves(pgnToTree('1. e4 e5'))).toEqual(['e4', 'e5']);
+  });
+
+  it('parses glued numbers inside a variation', () => {
+    const tree = pgnToTree('1.e4 e5 2.Nf3 (2.Bc4 Nf6) 2...Nc6');
+    expect(mainLineMoves(tree)).toEqual(['e4', 'e5', 'Nf3', 'Nc6']);
+    const e5Node = tree.children![0].children![0];
+    expect(childMoves(e5Node)).toEqual(['Nf3', 'Bc4']);
+    expect(mainLineMoves(e5Node.children![1])).toEqual(['Nf6']);
+  });
+
+  it('parses "1...e5" from a black-to-move FEN', () => {
+    const afterE4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+    const tree = pgnToTree('1...e5 2.Nf3', afterE4);
+    expect(tree.fen).toBe(afterE4);
+    expect(mainLineMoves(tree)).toEqual(['e5', 'Nf3']);
+    const e5 = tree.children![0];
+    expect(e5.move_number).toBe(1);
+    expect(e5.is_white_move).toBe(false);
+  });
+
+  it('parses a leading comment before "1.e4"', () => {
+    const tree = pgnToTree('{Start here} 1.e4 e5');
+    expect(tree.notes).toBe('Start here');
+    expect(mainLineMoves(tree)).toEqual(['e4', 'e5']);
+  });
+
+  it('skips result tokens', () => {
+    for (const result of ['1-0', '0-1', '1/2-1/2', '*']) {
+      expect(mainLineMoves(pgnToTree(`1.e4 e5 2.Nf3 ${result}`))).toEqual(['e4', 'e5', 'Nf3']);
+    }
+  });
+
+  it('keeps check and NAG suffixes on glued moves', () => {
+    const tree = pgnToTree('1.e4 e5 2.Qh5!? Nc6 3.Bc4 Nf6?? 4.Qxf7#');
+    expect(mainLineMoves(tree)).toEqual(['e4', 'e5', 'Qh5', 'Nc6', 'Bc4', 'Nf6', 'Qxf7#']);
+  });
+});
+
 describe('treeToPgn', () => {
   it('serializes a simple tree', () => {
     const tree = pgnToTree('1. e4 e5 2. Nf3 Nc6');
