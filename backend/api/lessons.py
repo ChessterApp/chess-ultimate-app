@@ -54,9 +54,15 @@ def localize_list(items, locale=None):
 
 
 def get_locale():
-    """Get locale from query param or Accept-Language header."""
+    """Get locale from query param or Accept-Language header.
+
+    A supported `locale` param (en/ru/kk; the site's `kz` means kk) always
+    wins — the header is only consulted when the param is missing or unknown.
+    """
     locale = request.args.get('locale', '').strip().lower()
-    if locale in ('ru', 'kk'):
+    if locale == 'kz':
+        locale = 'kk'
+    if locale in ('en', 'ru', 'kk'):
         return locale
     # Check Accept-Language header
     accept = request.headers.get('Accept-Language', '')
