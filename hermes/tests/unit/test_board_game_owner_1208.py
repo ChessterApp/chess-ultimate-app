@@ -321,9 +321,9 @@ def test_a_scan_that_does_not_fit_is_still_the_servers_with_a_longer_wait(monkey
     assert server._review_plan(GAME) == ("long", {"missing": 40, "estimate_ms": 9000})
     monkeypatch.setattr(server, "_board_review_fits", lambda pgn: (True, {"missing": 0, "estimate_ms": 0}))
     assert server._review_plan(GAME)[0] == "short"
-    # a scan that would not end in the long wait either is not started by the step
+    # a scan that would not end in the long wait either is the background's: the student is told when to ask again
     monkeypatch.setattr(server, "_board_review_fits", lambda pgn: (False, {"missing": 60, "estimate_ms": 30000}))
-    assert server._review_plan(GAME)[0] == "skip"
+    assert server._review_plan(GAME)[0] == "later"
     monkeypatch.setattr(server, "_board_review_fits", lambda pgn: (False, {"missing": 60, "estimate_ms": 24000}))
     assert server._review_plan(GAME)[0] == "long"
     # the switch, and a game that cannot be estimated: as before 08.12
@@ -408,3 +408,55 @@ def test_a_review_the_engine_could_not_give_is_not_written_from_memory(monkeypat
     # a short review that failed is told the same
     seen = _turn("Разбери эту партию", GAME, "owner-1208-failed-2", plan=("short", {}))
     assert server.REVIEW_NOT_READY_BLOCK in seen["message"]
+
+
+@pytest.mark.unit
+def test_a_game_too_long_for_one_answer_is_scanned_in_the_background_and_the_student_is_told_when(monkeypatch):
+    from src import engine_precompute
+
+    handed, scanned = [], []
+    monkeypatch.setattr(engine_precompute, "review_soon", lambda key, pgn: handed.append(pgn))
+    monkeypatch.setattr(server, "_review_scan", lambda *a, **k: scanned.append(1) or {"critical_moments": []})
+    seen = _turn("Разбери эту партию", GAME, "owner-1208-later", plan=("later", {"missing": 160, "estimate_ms": 40000}))
+    assert scanned == [] and handed == [GAME]
+    assert "takes longer than one answer" in seen["message"] and "about 90 seconds" in seen["message"]
+    assert server.REVIEW_NOT_READY_BLOCK not in seen["message"]
+    assert '"tool_call": "find_critical_moments"' not in seen["frames"]
+
+
+@pytest.mark.unit
+def test_when_the_background_will_be_done_is_told_in_round_words(monkeypatch):
+    monkeypatch.setattr(config, "STOCKFISH_POOL_SIZE", 2, raising=False)
+    assert server.review_later_when({"estimate_ms": 25000}) == "about 60 seconds"
+    assert server.review_later_when({"estimate_ms": 40000}) == "about 90 seconds"
+    assert server.review_later_when({"estimate_ms": 60000}) == "about 3 minutes"
+    assert server.review_later_when({}) == "about 20 seconds"
+    assert "ask for the review again" in server.review_later_block({"estimate_ms": 40000})
+
+
+@pytest.mark.unit
+def test_a_review_the_engine_refused_is_asked_again_while_the_wait_lasts(monkeypatch):
+    from src import engine_pool
+    from src.tools import critical_moments as cm
+
+    calls = []
+
+    def _scan(pgn, deadline=None, verify_budget_ms=None):
+        calls.append(1)
+        return {"error": server.ENGINE_REFUSED} if len(calls) < 3 else {"critical_moments": []}
+
+    monkeypatch.setattr(cm, "find_critical_moments", _scan)
+    monkeypatch.setattr(server, "REVIEW_RETRY_EVERY_S", 0.05)
+    job = engine_pool.Job("review step")
+    assert server._review_scan(GAME, job, 30000, engine_pool.PRIORITY_TOOL) == {"critical_moments": []} and len(calls) == 3
+    # not past the wait: with too little of it left the refusal is the answer
+    calls.clear()
+    assert "error" in server._review_scan(GAME, job, 5000, engine_pool.PRIORITY_TOOL) and len(calls) == 1
+    # the usual wait (COACH_REVIEW_LONG_WAIT_MS=0) asks once, as before; so does a cancelled job; another error is no refusal
+    calls.clear()
+    assert "error" in server._review_scan(GAME, job) and len(calls) == 1
+    calls.clear()
+    job.cancelled = True  # the turn stopped waiting (src/server._await_review)
+    assert "error" in server._review_scan(GAME, job, 30000, None) and len(calls) == 1
+    monkeypatch.setattr(cm, "find_critical_moments", lambda pgn, deadline=None, verify_budget_ms=None: {"error": "Could not parse PGN."})
+    assert server._review_scan(GAME, engine_pool.Job("review step"), 30000, None) == {"error": "Could not parse PGN."}

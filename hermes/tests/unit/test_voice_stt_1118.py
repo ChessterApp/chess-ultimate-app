@@ -153,7 +153,10 @@ def test_the_server_tells_the_page_who_hears(upstream, monkeypatch):
     """GET /api/coach/voice/mode: `stt` is "server" with the key — the page sends utterances here — and "google"
     without it or when the road is switched off (COACH_VOICE_STT=off): the page streams to Google as before."""
     get = lambda: TestClient(app).get("/api/coach/voice/mode", headers=H).json()
+    monkeypatch.setenv("COACH_VOICE_MODE", "live")   # Live only when named (08.12: the pipeline is the default)
     assert get() == {"mode": "live", "stt": "server"}
+    monkeypatch.delenv("COACH_VOICE_MODE")
+    assert get() == {"mode": "pipeline", "stt": "server"}
     monkeypatch.setenv("COACH_VOICE_MODE", "pipeline")
     assert get() == {"mode": "pipeline", "stt": "server"}
     monkeypatch.setenv("COACH_VOICE_STT", "off")

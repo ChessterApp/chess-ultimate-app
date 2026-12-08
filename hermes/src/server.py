@@ -1627,6 +1627,9 @@ REVIEW_BOARD_FIT = 0.5
 REVIEW_VERIFY_MS = 2500
 
 
+ENGINE_REFUSED = "Stockfish is not available."  # src/tools/critical_moments.find_critical_moments: no process answered
+REVIEW_RETRY_EVERY_S = 2.0
+REVIEW_RETRY_LEFT_S = 10.0
 REVIEW_NOT_READY_BLOCK = (
     "## The engine's review of this game is not ready\n"
     "The server's scan of the game did not finish in this turn. You may call find_critical_moments yourself. If that "
@@ -1652,12 +1655,55 @@ def _review_scan(pgn: str, job, wait_ms: Optional[int] = None, level: Optional[i
     deadline = time.monotonic() + (wait_ms or config.COACH_REVIEW_WAIT_MS) / 1000.0 - 0.5
     verify_ms = cm.VERIFY_BUDGET_MS if wait_ms else REVIEW_VERIFY_MS
     with engine_pool.priority(engine_pool.PRIORITY_LINE if level is None else level, job):
-        return cm.find_critical_moments(pgn, deadline=deadline, verify_budget_ms=verify_ms)
+        while True:
+            result = cm.find_critical_moments(pgn, deadline=deadline, verify_budget_ms=verify_ms)
+            # The engine refused (its processes are down: src/engine_pool brings them back in rounds, 08.12): a review
+            # the turn waits long for asks again, while enough of the wait is left for a scan.
+            if not (wait_ms and isinstance(result, dict) and result.get("error") == ENGINE_REFUSED
+                    and deadline - time.monotonic() > REVIEW_RETRY_LEFT_S and not getattr(job, "cancelled", False)):
+                return result
+            time.sleep(REVIEW_RETRY_EVERY_S)
 
 
 # The share of COACH_REVIEW_LONG_WAIT_MS a long review's scan may take by its estimate; the rest is for the moments'
 # deeper checks. A scan estimated longer is not started by the step: it would be cancelled at the end of the wait.
 REVIEW_LONG_FIT = 0.8
+
+
+REVIEW_LATER = "later"  # the «error» of a review step that was not started: the game is scanned in the background
+
+
+def _review_later_future(seen: dict):
+    """A review step already answered: not now (``_await_review`` reads it as a scan that gave no list)."""
+    from concurrent.futures import Future
+
+    future = Future()
+    future.set_result({"error": REVIEW_LATER, "seen": dict(seen or {})})
+    return future
+
+
+def review_later_when(seen: dict) -> str:
+    """When the background will have scanned the game, for the student: «about 40 seconds», «about 2 minutes». The
+    estimate is the answer-time one (two processes); the background has one, and checks the moments after."""
+    from src.tools import critical_moments as cm
+
+    procs = max(1, min(2, int(getattr(config, "STOCKFISH_POOL_SIZE", 2) or 1)))
+    seconds = float((seen or {}).get("estimate_ms") or 0) / 1000.0 * procs + cm.VERIFY_BUDGET_MS / 1000.0
+    if seconds <= 90:
+        return f"about {max(20, int(-(-seconds // 10) * 10))} seconds"
+    return f"about {int(-(-seconds // 60))} minutes"
+
+
+def review_later_block(seen: dict) -> str:
+    when = review_later_when(seen)
+    return (
+        "## The engine's review of this game takes longer than one answer\n"
+        f"The game is long (or the engine is busy now): scanning it takes {when}, and the server is doing it in the "
+        "background right now. Tell the student, in one or two sentences, that the game is long, that the engine's "
+        f"review with its «Моменты» card will be ready in {when}, and to ask for the review again then. From the "
+        "record you may tell what happened (the opening, who took what, how it ended). Call no move of the game a "
+        "mistake, a blunder, the best move or a missed chance: that is the engine's to say when its scan is done."
+    )
 
 
 def _review_plan(pgn: str) -> tuple[str, dict]:
@@ -1669,15 +1715,18 @@ def _review_plan(pgn: str) -> tuple[str, dict]:
     (before), the game was scanned just the same by its find_critical_moments call, one model round later — when it
     made the call and the call worked: the first «Разбери» of a new game came with no «Моменты» card and the model's
     own «ключевые моменты» (prod 24.11, 02.12; stand 08.12 with a slowed engine: the tool answered «Stockfish is not
-    available» and a review was written all the same). ``skip`` — COACH_REVIEW_LONG_WAIT_MS=0, the game cannot be
-    estimated, or its scan would not end in the long wait either (REVIEW_LONG_FIT of it: the rest is the checks'):
-    as before, the model and its tools, the scan finished in the background."""
+    available» and a review was written all the same). ``later`` — its scan would not end in the long wait either
+    (REVIEW_LONG_FIT of it: the rest is the checks'): the background scans it and the student is told when to ask
+    again (``review_later_block``) — the model's own call would hold the answer for as long, and past it.
+    ``skip`` — COACH_REVIEW_LONG_WAIT_MS=0, or the game cannot be estimated: as before, the model and its tools,
+    the scan finished in the background."""
     fits, seen = _board_review_fits(pgn)
     if fits:
         return "short", seen
-    if (config.COACH_REVIEW_LONG_WAIT_MS > 0 and int(seen.get("missing", -1)) >= 0
-            and float(seen.get("estimate_ms") or 0) <= config.COACH_REVIEW_LONG_WAIT_MS * REVIEW_LONG_FIT):
-        return "long", seen
+    if config.COACH_REVIEW_LONG_WAIT_MS > 0 and int(seen.get("missing", -1)) >= 0:
+        if float(seen.get("estimate_ms") or 0) <= config.COACH_REVIEW_LONG_WAIT_MS * REVIEW_LONG_FIT:
+            return "long", seen
+        return "later", seen
     return "skip", seen
 
 
@@ -2808,22 +2857,30 @@ async def coach_chat(body: CoachChatRequest, request: Request):
             # such a game go to the model and its tools, finished in the background for the next ask.
             review_how, seen = _review_plan(review_pgn)
             review_state["board_estimate"] = seen
-            if review_how == "skip":
+            if review_how in ("skip", "later"):
                 review_state["board_skipped"] = seen
                 engine_precompute.review_soon(f"{session_id}/{getattr(active_board, 'id', '')}#review", review_pgn)
-                review_pgn = None
+                if review_how == "skip":
+                    review_pgn = None
         review_from_board = bool(review_pgn)
     elif review_pgn:
         # A game pasted into the message or asked for by its id: the step always ran — and gave up after the usual
         # wait on a game not yet scanned; it gets the long wait as well.
         review_how, seen = _review_plan(review_pgn)
         review_state["estimate"] = seen
+        if review_how == "later":
+            engine_precompute.review_soon(f"{session_id}/review", review_pgn)
     # A review asked for is waited for (COACH_REVIEW_LONG_WAIT_MS, 08.12): the scan when it does not fit the usual wait
     # (``long``: at a tool call's level, shown as the tool at work), and the moments' deeper checks in any case.
     review_long = bool(review_pgn) and review_how == "long"
     review_wait_ms = config.COACH_REVIEW_LONG_WAIT_MS if (review_pgn and config.COACH_REVIEW_LONG_WAIT_MS > 0) else None
     review_job = None
-    if review_pgn:
+    review_later = None  # what was measured, when the game's scan is left to the background (``later``)
+    if review_pgn and review_how == "later":
+        review_later = dict(seen or {})
+        review_state["later"] = review_later
+        review_future = _review_later_future(review_later)
+    elif review_pgn:
         review_job = engine_pool.Job("review step")
         if review_wait_ms:
             review_state["long"] = review_long
@@ -4067,7 +4124,13 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     if review_long:
                         loop.call_soon_threadsafe(queue.put_nowait, ("tool_result", {
                             "tool": "find_critical_moments", "ok": False}))
-                    message = f"{message}\n\n{REVIEW_NOT_READY_BLOCK}"
+                    if review_later is not None:
+                        # The scan is the background's: the student is told when, and the model does not start it
+                        # again as a tool call that would hold the answer for as long.
+                        message = f"{message}\n\n{review_later_block(review_later)}"
+                        review_state["tools_dropped"] = _drop_tools(agent, REVIEW_SCAN_TOOLS, model)
+                    else:
+                        message = f"{message}\n\n{REVIEW_NOT_READY_BLOCK}"
                 if review:
                     # A game played with the coach is reviewed with the better moves its own record already told
                     # (02.12: «лучше было 6.Фf3» in the words, «6.g4» on the card), and the possible moments nobody
@@ -6141,10 +6204,10 @@ async def coach_voice_tts(body: VoiceTtsRequest, request: Request):
 
 @app.get("/api/coach/voice/mode")
 async def coach_voice_mode(request: Request):
-    """Which voice the site turns on for a student who has not chosen one: `live` (Gemini Live, the default) or
-    `pipeline` (words → the text coach → its answer read aloud by src/voice_tts.py). The server that holds the
-    coach's model and voice says it — COACH_VOICE_MODE in its .env — so the mode changes with this server's
-    settings and goes back without a site release (17.11)."""
+    """Which voice the site turns on for a student who has not chosen one: `pipeline` (words → the text coach →
+    its answer read aloud by src/voice_tts.py; the default since 08.12) or `live` (Gemini Live — only when
+    COACH_VOICE_MODE in this server's .env says so). The server that holds the coach's model and voice says it, so
+    the mode changes with this server's settings, without a site release (17.11)."""
     _get_user_id(request)
     from src import voice_http
     from src.voice_stt import stt_ready

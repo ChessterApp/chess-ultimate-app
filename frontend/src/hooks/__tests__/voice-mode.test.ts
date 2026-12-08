@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { chosenVoiceMode, fetchServerVoiceMode, readVoiceMode } from '../usePipelineVoice';
 
 /** 17.11: the voice mode is the student's choice when there is one (the address, an earlier visit, the build);
- *  otherwise the coach server names it, and the page is on Gemini Live until it has. */
+ *  otherwise the coach server names it. 08.12: until it has, the page is on the pipeline — the checked answer read
+ *  aloud — and Gemini Live is only what the address of this very page names. */
 afterEach(() => {
   window.localStorage.clear();
   window.history.replaceState(null, '', '/coach');
@@ -14,15 +15,31 @@ afterEach(() => {
 describe('the chosen voice mode', () => {
   it('is nobody’s until the address or an earlier visit says', () => {
     expect(chosenVoiceMode()).toBeNull();
-    expect(readVoiceMode()).toBe('live');
+    expect(readVoiceMode()).toBe('pipeline');     // no answer from the server yet, or ever: not Live
     window.history.replaceState(null, '', '/coach?voice=pipeline');
     expect(chosenVoiceMode()).toBe('pipeline');
     window.history.replaceState(null, '', '/coach');
     expect(chosenVoiceMode()).toBe('pipeline');   // remembered
+  });
+
+  it('is Live only for the page whose address names it', () => {
     window.history.replaceState(null, '', '/coach?voice=live');
     expect(readVoiceMode()).toBe('live');
     window.history.replaceState(null, '', '/coach');
-    expect(chosenVoiceMode()).toBe('live');       // Live chosen stays chosen: the server's default does not override it
+    expect(chosenVoiceMode()).toBeNull();         // not remembered: the next visit is the server's to say
+    expect(readVoiceMode()).toBe('pipeline');
+  });
+
+  it('drops a Live remembered by an older page', () => {
+    window.localStorage.setItem('coachVoiceMode', 'live');
+    expect(chosenVoiceMode()).toBeNull();
+    expect(window.localStorage.getItem('coachVoiceMode')).toBeNull();
+    // …and a pipeline once chosen is not undone by an address that names Live once
+    window.localStorage.setItem('coachVoiceMode', 'pipeline');
+    window.history.replaceState(null, '', '/coach?voice=live');
+    expect(chosenVoiceMode()).toBe('live');
+    window.history.replaceState(null, '', '/coach');
+    expect(chosenVoiceMode()).toBeNull();
   });
 
   it('is the build’s when the build names one', () => {

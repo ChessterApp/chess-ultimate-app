@@ -58,6 +58,7 @@ MAX_BACKGROUND = 1
 SHORT_BACKGROUND_MS = 400
 PING_INTERVAL_S = 30.0
 DOWN_RETRY_S = 60.0
+REVIVE_EVERY_S = 5.0   # the maintenance round: one lost process is started again per round
 START_TIMEOUT_S = 10.0
 READY_TIMEOUT_S = 5.0
 STOP_GRACE_S = 1.0
@@ -372,9 +373,10 @@ class EnginePool:
         self._down_error: Optional[str] = None
         self._starting = False
         self._maint: Optional[threading.Thread] = None
+        self._no_binary = False
         self._replacing: set = set()
         self.stats = {"searches": 0, "restarts": 0, "retries": 0, "preempted": 0, "cancelled": 0,
-                      "recycled": 0, "timeouts": 0, "no_time": 0, "started": 0}
+                      "recycled": 0, "timeouts": 0, "no_time": 0, "started": 0, "revived": 0}
         # How long an answer-time search waits for a process now (ms, a moving average): what a search asked now
         # should expect before it starts (src/tools/critical_moments.scan_estimate_ms, 10.11 load test).
         self.answer_wait_ms = 0.0
@@ -408,25 +410,41 @@ class EnginePool:
             t.start()
         for t in threads:
             t.join()
+        extra = []
         with self._cv:
             self._starting = False
             if workers:
-                self._workers = list(workers)
-                self._free = list(workers)
+                if self._closed:
+                    self._workers, self._free = [], []  # a pool started again after ``close``
+                # …beside the processes the maintenance brought back meanwhile (``_revive_one``), up to the size
+                for w in workers:
+                    if len(self._workers) < self.size:
+                        self._workers.append(w)
+                        self._free.append(w)
+                    else:
+                        extra.append(w)
                 self._started, self._closed = True, False
                 self._down_at = self._down_error = None
-                self.stats["started"] += len(workers)
-                if self._maint is None or not self._maint.is_alive():
-                    self._maint = threading.Thread(target=self._maintain, daemon=True, name="stockfish-pool")
-                    self._maint.start()
+                self._no_binary = False
+                self.stats["started"] += len(workers) - len(extra)
             else:
+                self._closed = False
                 self._down_at = time.monotonic()
                 exc = errors[0] if errors else None
                 self._down_error = (f"Stockfish not found at {self.path}." if isinstance(exc, FileNotFoundError)
                                     else f"Stockfish could not start ({exc}).")
+                self._no_binary = isinstance(exc, FileNotFoundError)  # nothing to bring back: not tried in rounds
                 logger.warning("engine pool down: %s", self._down_error)
+            # The maintenance runs for a pool that could not start as well: it is what brings the processes back
+            # (08.12) — a search asked meanwhile is refused at once, never made to wait for a start.
+            if self._maint is None or not self._maint.is_alive():
+                self._maint = threading.Thread(target=self._maintain, daemon=True, name="stockfish-pool")
+                self._maint.start()
             self._cv.notify_all()
-            return bool(workers)
+        for w in extra:
+            w.quit()
+        with self._cv:
+            return self._started
 
     def close(self) -> None:
         with self._cv:
@@ -582,10 +600,51 @@ class EnginePool:
                 w.quit()
             self._cv.notify_all()
 
+    def _revive_one(self) -> bool:
+        """Start one process in place of one the pool lost — its restart failed (``_replace_one``), or the pool could
+        not start at all. 08.12: a process that did not answer in time on a host short of CPU was killed, its
+        replacement did not start in time either, and it was never started again: the pool ran on what was left —
+        or, with none left, refused every search for DOWN_RETRY_S («Stockfish is not available» from the review's
+        scan, at once, eight calls of eight on a slowed stand) and came back only when a search asked. Now the
+        maintenance brings the pool back to its size on its own, one process a round."""
+        w = _Worker(self.path, self.hash_mb)
+        try:
+            w.start()
+        except (OSError, EngineDied, EngineTimeout) as exc:
+            w.kill()
+            logger.debug("engine pool: a process did not come back (%s)", exc)
+            return False
+        with self._cv:
+            if self._closed or self._starting or len(self._workers) >= self.size:
+                keep = False
+            else:
+                keep = True
+                self._workers.append(w)
+                self._free.append(w)
+                was_down = not self._started
+                self._started = True
+                self._down_at = self._down_error = None
+                self.stats["revived"] += 1
+                self._cv.notify_all()
+        if not keep:
+            w.quit()
+            return False
+        logger.warning("engine pool: a process is back (%s of %s)%s", len(self._workers), self.size,
+                       " — the pool was down" if was_down else "")
+        return True
+
     def _maintain(self) -> None:
-        """Ping the processes idle for PING_INTERVAL_S; a silent one is replaced."""
+        """Ping the processes idle for PING_INTERVAL_S; a silent one is replaced. A process the pool lost is started
+        again (``_revive_one``)."""
         while True:
-            time.sleep(min(PING_INTERVAL_S, 5.0))
+            time.sleep(min(PING_INTERVAL_S, REVIVE_EVERY_S))
+            with self._cv:
+                if self._closed:
+                    return
+                short = (not self._starting and not self._no_binary
+                         and len(self._workers) + len(self._replacing) < self.size)
+            if short:
+                self._revive_one()
             with self._cv:
                 if self._closed:
                     return

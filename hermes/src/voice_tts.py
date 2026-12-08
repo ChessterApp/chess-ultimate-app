@@ -43,8 +43,14 @@ _direct_down_until = 0.0
 
 
 def voice_mode() -> str:
-    """`pipeline` when COACH_VOICE_MODE says so, else `live` — the site's default voice (GET /api/coach/voice/mode)."""
-    return "pipeline" if os.environ.get("COACH_VOICE_MODE", "").strip().lower() == "pipeline" else "live"
+    """The site's default voice (GET /api/coach/voice/mode): `pipeline` — the student's words go to the text coach
+    and its checked answer is read aloud — unless COACH_VOICE_MODE says `live`.
+
+    08.12: the default was Gemini Live, and the pipeline was what the setting turned on (17.11). Live speaks to the
+    student by itself: nothing of what it says passes the answer check. A server whose .env lost the line, or a
+    new one set up without it, put every student back into Live — with no credit left at Google since 18.11. Live
+    is now only what somebody names in so many words."""
+    return "live" if os.environ.get("COACH_VOICE_MODE", "").strip().lower() == "live" else "pipeline"
 
 
 def model_and_voice(locale: Optional[str]) -> tuple[str, str]:

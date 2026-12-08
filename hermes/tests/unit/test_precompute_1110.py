@@ -298,9 +298,19 @@ def test_a_board_game_whose_scan_does_not_fit_goes_as_on_main_and_is_finished_in
     bid = client.post(f"/api/coach/sessions/{sid}/boards", json={"kind": "master_game", "pgn": GAME},
                       headers=H).json()["id"]
     _say(client, sid, "Разбери эту партию")
-    assert scans == [] and "Critical moments" not in seen["message"]       # no 6 s wait for a scan that cannot end
-    assert "find_critical_moments" in seen["tools"]                         # the model's tools, as on main
+    assert scans == [] and "Critical moments" not in seen["message"]       # no wait for a scan that cannot end
+    # 08.12: such a game is the background's, and the student is told when to ask again — the model does not start
+    # the scan as its own tool call, which held the answer for as long (before: «the model's tools, as on main»)
+    assert "find_critical_moments" not in seen["tools"]
+    assert "takes longer than one answer" in seen["message"] and "about 70 seconds" in seen["message"]
     assert later == [(f"{sid}/{bid}#review", GAME)]
+    # COACH_REVIEW_LONG_WAIT_MS=0: exactly as on main
+    monkeypatch.setattr(config, "COACH_REVIEW_LONG_WAIT_MS", 0)
+    later.clear()
+    _say(client, sid, "Разбери эту партию")
+    assert scans == [] and "find_critical_moments" in seen["tools"] and "takes longer" not in seen["message"]
+    assert later == [(f"{sid}/{bid}#review", GAME)]
+    monkeypatch.setattr(config, "COACH_REVIEW_LONG_WAIT_MS", 30000)
     monkeypatch.setattr(cm, "scan_estimate_ms", lambda pgn: (0, 0.0))      # the background has done it
     _say(client, sid, "Разбери эту партию")
     assert scans == [GAME] and "Critical moments of the student's game" in seen["message"]

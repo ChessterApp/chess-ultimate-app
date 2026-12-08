@@ -25,18 +25,28 @@ import { getMicrophone } from '@/lib/audio-session';
 
 export type VoiceMode = 'live' | 'pipeline';
 
-/** The mode someone chose: `?voice=pipeline|live` in the address (remembered), else localStorage `coachVoiceMode`,
- *  else the build's NEXT_PUBLIC_COACH_VOICE_MODE. Null when nobody chose — then the coach server says (below). */
+/** The mode someone chose: `?voice=pipeline|live` in the address, else localStorage `coachVoiceMode`, else the
+ *  build's NEXT_PUBLIC_COACH_VOICE_MODE. Null when nobody chose — then the coach server says (below).
+ *
+ *  08.12: Gemini Live is chosen only for the page whose address names it. It speaks to the student by itself —
+ *  nothing it says passes the coach's answer check — so it is not remembered: a browser that once opened
+ *  `?voice=live` stayed in Live on every later visit, whatever the server said. `pipeline` is remembered as before,
+ *  and a `live` stored by an older page is dropped. */
 export function chosenVoiceMode(): VoiceMode | null {
   if (typeof window === 'undefined') return null;
   try {
     const q = new URLSearchParams(window.location.search).get('voice');
-    if (q === 'pipeline' || q === 'live') {
+    if (q === 'live') {
+      try { window.localStorage.removeItem('coachVoiceMode'); } catch { /* storage may be blocked */ }
+      return q;
+    }
+    if (q === 'pipeline') {
       try { window.localStorage.setItem('coachVoiceMode', q); } catch { /* storage may be blocked */ }
       return q;
     }
     const stored = window.localStorage.getItem('coachVoiceMode');
-    if (stored === 'pipeline' || stored === 'live') return stored;
+    if (stored === 'pipeline') return stored;
+    if (stored === 'live') window.localStorage.removeItem('coachVoiceMode');
   } catch {
     /* storage may be blocked */
   }
@@ -44,9 +54,11 @@ export function chosenVoiceMode(): VoiceMode | null {
   return built === 'pipeline' || built === 'live' ? built : null;
 }
 
-/** The mode the page starts in: the chosen one, else Gemini Live until the server has answered. */
+/** The mode the page starts in: the chosen one, else the pipeline — the coach's checked answer read aloud. Before
+ *  08.12 it was Gemini Live until the server had answered: a server that answered late, or not at all, left the
+ *  student in Live. Live now starts only when the address, the build or the coach server names it. */
 export function readVoiceMode(): VoiceMode {
-  return chosenVoiceMode() ?? 'live';
+  return chosenVoiceMode() ?? 'pipeline';
 }
 
 /** The coach server's default mode (Hermes GET /api/coach/voice/mode, COACH_VOICE_MODE in its .env): the server

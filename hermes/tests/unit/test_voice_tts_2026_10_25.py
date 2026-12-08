@@ -188,14 +188,16 @@ def test_the_language_named_to_the_provider(locale, language):
 
 
 def test_the_server_names_the_default_voice_mode(monkeypatch):
-    """17.11: the site asks which voice to turn on by default; COACH_VOICE_MODE=pipeline switches it, anything
-    else (and nothing) is Gemini Live."""
+    """17.11: the site asks which voice to turn on by default. 08.12: it is the pipeline — the checked answer read
+    aloud — with nothing set and with anything unknown set; Gemini Live only when COACH_VOICE_MODE names it."""
     get = lambda: TestClient(app).get("/api/coach/voice/mode", headers={"X-User-Id": "tts-user"})
     monkeypatch.delenv("COACH_VOICE_MODE", raising=False)
-    assert get().json()["mode"] == "live"
+    assert get().json()["mode"] == "pipeline"
     monkeypatch.setenv("COACH_VOICE_MODE", " Pipeline ")
     assert get().json()["mode"] == "pipeline"
     monkeypatch.setenv("COACH_VOICE_MODE", "something")
+    assert get().json()["mode"] == "pipeline"
+    monkeypatch.setenv("COACH_VOICE_MODE", " Live ")
     assert get().json()["mode"] == "live"
     assert TestClient(app).get("/api/coach/voice/mode").status_code == 401
 

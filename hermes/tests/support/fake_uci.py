@@ -4,7 +4,8 @@ Speaks enough UCI for src/engine_pool.py and src/tools/stockfish._analyze_positi
   FAKE_UCI_LOG    file: every command received is appended as "<pid> <command>", and "<pid> START" at start-up
   FAKE_UCI_MODE   normal (default) | die_on_go (exit at the first `go`) | die_once (exit at the first `go` of the first
                   process only, marker FAKE_UCI_LOG + ".died") | hang (a search ends only on `stop`) |
-                  deaf (a search never ends, `stop` ignored)
+                  deaf (a search never ends, `stop` ignored) | mute (never answers `uci`: a process that does not
+                  start in time, as on a host short of CPU)
   FAKE_UCI_PLY_MS ms per depth step of a depth search (default 1)
 A search to depth D prints one `info` line per depth and line (score cp 10*line, depth d), then `bestmove e2e4`;
 `go movetime M` searches M ms (a `depth` with it ends at whichever comes first); `stop` ends a search at once.
@@ -49,6 +50,8 @@ def main():
             log("QUIT" if cmd else "EOF")
             return
         log(cmd)
+        if cmd == "uci" and MODE == "mute":
+            continue
         if cmd == "uci":
             out("id name FakeUCI")
             out("uciok")
