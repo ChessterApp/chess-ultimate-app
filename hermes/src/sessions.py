@@ -124,6 +124,9 @@ class Session(BaseModel):
     # A Chess.com game link the site did not give by itself: {"url", "turn"} — the student is being asked for the
     # username of one of its players (src/tools/game_url.remember_link, src/server._link_prestep).
     _pending_link: Optional[dict] = PrivateAttr(default=None)
+    # What the chat settled about a finished game on the board, by the game's moves: the side the student said they
+    # played, and that the coach was invited to ask it (src/board_game_owner.py, 08.12).
+    _board_game_sides: dict = PrivateAttr(default_factory=dict)
     # The state last written to the database (``persist_state``), as JSON: written again only when it changed.
     _state_saved: Optional[str] = PrivateAttr(default=None)
     # The number of the student's messages when a database tool (search_master_games, get_game_pgn,

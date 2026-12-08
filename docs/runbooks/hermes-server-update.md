@@ -1,4 +1,4 @@
-# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 07.12-2 (позицию, написанную в сообщении, ставит на доску сервер, и партия начинается с неё; выигрывающий ход, названный ничьей, не показывается; партия с тренером начинается с позиции на доске: «давай сыграем с этой позиции» больше не запускает партию с начальной расстановки; репетитор урока не выдаёт ответ задачи, пока ученик не ошибся дважды; плюс три команды только на чтение для разбора скорости) — включает всё из версий 06.10 … 04.12
+# Обновление Hermes (ИИ-тренер Chesster) на сервере — версия 08.12 (первый «Разбери» новой партии приходит с карточкой моментов: партию досчитывает сервер, а не вызов модели; о партии, про которую неизвестно, играл ли в ней ученик, тренер не говорит «ты», «твой», «соперник»; позицию, написанную в сообщении, ставит на доску сервер, и партия начинается с неё; выигрывающий ход, названный ничьей, не показывается; репетитор урока не выдаёт ответ задачи, пока ученик не ошибся дважды) — включает всё из версий 06.10 … 07.12-2
 
 > Эта инструкция лежит в репозитории: `docs/runbooks/hermes-server-update.md`. Актуальная версия — всегда в `main`; после шага 1 она есть и в клоне `/root/hermes-update/chess-ultimate-app/`.
 
@@ -12,6 +12,8 @@
 > chesster.io выводит ваш `deploy.sh` (проверочный набор на staging, потом перевод на прод). Шаг 0а запускает тот же
 > скрипт тем же способом; он выпустит и коммиты команды, которые уже в `main`, но ещё не на проде (после `ee75e8a2`).
 > Если их сейчас выпускать нельзя — не отправляйте этот файл, скажите Асану.
+>
+> **08.12 ставится поверх 07.12-2** (или сразу поверх более ранней — тогда выполняются и проверки 104–110, и шаг 0а): только код Hermes, без пакетов и миграций; `.env` не трогается, новая переменная необязательна. Сайт для неё выкатывать не нужно — если `/api/version` уже не старее `0a853b29`, шаг 0а пропускается.
 >
 > **07.12-2 ставится поверх 07.12** (или сразу поверх более ранней — тогда выполняются и проверки 104–109, и шаг 0а): только код Hermes, без переменных, пакетов и миграций; `.env` не трогается. Сайт для неё выкатывать не нужно — если `/api/version` уже не старее `0a853b29`, шаг 0а пропускается.
 >
@@ -31,55 +33,21 @@
 > работает как раньше. **5в сейчас — главное, что осталось для скорости голоса** (по замеру прода 23.11 он снимает
 > около секунды с каждого голосового ответа): если человек согласен и запись DNS есть — выполни его.
 >
-> **Просьба сверх обновления — три команды для разбора скорости (только чтение).** Сводка 01.12 показала: до вызова
-> модели на проде проходит ~0,8 с (на стенде 0,06 с), а модель начинает отвечать через ~1,6 с (на стенде ~1,0 с) —
-> около 1,3 с на каждом ответе тренера теряется на самом сервере. Нужно увидеть, на каком шаге. Ничего не меняй и не
-> перезапускай ради этого; выполни в любой момент и приведи вывод всех трёх команд в отчёте как есть (ключи они не
-> печатают). Не сработала команда — пришли её ошибку и выполни остальные.
+> **Просьба сверх обновления — одна команда про движок (только чтение).** Три команды разбора скорости из прошлой
+> инструкции больше не нужны (вывод получен 08.12, спасибо). Теперь нужно понять, не теряет ли сервис процессы
+> Stockfish под нагрузкой: на стенде с замедленным движком инструмент разбора партии несколько раз ответил модели
+> «Stockfish is not available», и повторить это потом не удалось. Ничего не меняй и не перезапускай ради этого;
+> приведи вывод в отчёте как есть (ключей он не печатает). Не сработала — пришли её ошибку.
 >
 > ```bash
-> # 1. шаги хода до модели: каждый шаг — сколько занял сам (медиана/p90, мс)
-> grep -h "turn timings" /root/.pm2/logs/*hermes*.log 2>/dev/null | tail -800 | python3 -c '
-> import sys, json, statistics as st
-> rows = []
-> for line in sys.stdin:
->     try: rows.append(json.loads(line[line.index("{"):]))
->     except Exception: pass
-> ORDER = ["session", "opening", "profile", "prompt", "agent"]
-> def steps(r):
->     out, prev = {}, 0
->     for k in ORDER:
->         v = r.get(k)
->         if not isinstance(v, int): return None
->         out[k] = v - prev; prev = v
->     if isinstance(r.get("answer_first"), int): out["model_first"] = r["answer_first"] - prev
->     return out
-> def show(name, rs):
->     ss = [x for x in map(steps, rs) if x]
->     if not ss: print(name, "- нет строк"); return
->     out = [name, "ходов", len(ss), "|"]
->     for k in ORDER + ["model_first"]:
->         c = sorted(x[k] for x in ss if k in x)
->         if c: out.append("%s %d/%d" % (k, st.median(c), c[max(0, int(len(c) * 0.9) - 1)]))
->     print(*out)
-> one = [r for r in rows if r.get("iterations") == 1]
-> show("все", rows); show("один круг модели", one)
-> show("один круг, медленное начало (agent > 1500)", [r for r in one if (r.get("agent") or 0) > 1500])
-> print("всего строк:", len(rows))
-> '
-> # 2. машина
-> echo "ядер: $(nproc)"; uptime; free -m | head -2; df -h / | tail -1
-> ps -eo pcpu,pmem,etime,comm --sort=-pcpu | head -8
-> echo "регион: $(curl -s -m 2 http://169.254.169.254/metadata/v1/region || echo неизвестен)"
-> # 3. сеть от сервера (каждый адрес дважды: вторая строка — по уже открытому соединению)
-> SB=$(grep -E "^SUPABASE_URL=" /root/hermes-chess/.env | cut -d= -f2- | tr -d "\"'")
-> t() { curl -s -o /dev/null -o /dev/null -m 15 -w "$1: соединение %{time_connect} tls %{time_appconnect} первый байт %{time_starttransfer} всего %{time_total}\n" "$2" "$2"; }
-> t supabase "$SB/rest/v1/"; t openrouter https://openrouter.ai/api/v1/models; t elevenlabs https://api.elevenlabs.io/v1/models
+> # сколько раз пул движка перезапускал процесс и когда в последний раз; что сейчас с процессором
+> grep -h "engine pool" /root/.pm2/logs/*hermes*.log 2>/dev/null | wc -l
+> grep -h "engine pool" /root/.pm2/logs/*hermes*.log 2>/dev/null | tail -5
+> curl -s -m 5 http://127.0.0.1:8642/health | python3 -c 'import sys, json; print(json.load(sys.stdin).get("stockfish"))'
+> echo "ядер: $(nproc)"; uptime; ps -eo pcpu,etime,comm --sort=-pcpu | head -6
 > ```
 >
-> Если журналов по этому пути нет — найди их (`pm2 show <процесс Hermes>` → `out log path`) и подставь путь. Отдельно,
-> без удаления чего-либо: что занимает диск (`du -xh /root --max-depth=2 2>/dev/null | sort -h | tail -12`) — 04.12
-> было занято 99 %.
+> Если журналов по этому пути нет — найди их (`pm2 show <процесс Hermes>` → `out log path`) и подставь путь.
 
 ---
 
@@ -103,6 +71,122 @@
   работают без него.
 
 ### Что изменится после обновления
+
+Новое в версии 08.12 (два старых остатка по тренеру, найденных нашими же проверками прода 24.11 и 02.12; код —
+`hermes/src/board_game_owner.py`, `hermes/src/side_claims.py`, `hermes/src/server.py`, `hermes/src/answer_check.py`,
+`hermes/src/sessions.py`, `hermes/src/config.py` и тесты. Миграций и пакетов нет, новая переменная необязательна;
+подшаги 5а и 5б не выполняются, 5в — как в версии 23.11 ниже. Если сервер на 07.12-2 — шаги 0, 1, 2, 3, 4, 8 и
+проверки 1, 3, 111; если раньше — все шаги и проверки 104–111):
+- **Первый «Разбери» новой партии приходит с карточкой моментов** (`src/server.py`: `_review_plan`, `_review_scan`,
+  `_await_review`; `src/config.py`: `COACH_REVIEW_LONG_WAIT_MS`). Разбор партии строит шаг сервера: считает партию
+  движком и отдаёт странице карточку «Моменты». Но шаг работал, только когда расчёт укладывался в обычное ожидание
+  хода (половина от 6 с) — то есть когда партию уже успел посчитать фон. Партию, которая пришла вместе с просьбой,
+  шаг пропускал и оставлял модели: она должна была сама вызвать инструмент расчёта. Что увидели на стенде с движком,
+  замедленным до скорости сервера: модель вызывает инструмент — ответ через 18–55 с; инструмент отвечает отказом —
+  карточки нет, а разбор всё равно написан, уже от себя; момент найден, но не успел перепровериться — «проверка ещё
+  идёт, спросите позже», карточки нет. Со второго раза карточка была (фон досчитал) — это и видели на проде.
+  Теперь разбор, о котором попросили, сервер досчитывает сам и ждёт его до 30 с: и расчёт партии, когда он не
+  укладывается в обычное ожидание (на уровне инструмента — ответы других учеников идут вперёд между его расчётами;
+  страница в это время показывает работу инструмента), и перепроверку найденных моментов (ей даётся то же время,
+  что давал инструмент, — 6 с вместо 2,5). На том же стенде: 9–16 с вместо 18–55, один вызов модели вместо двух,
+  карточка есть всегда, когда в партии есть моменты. Если расчёт всё же не успел или движок отказал, модель получает
+  прямое указание: сказать одной фразой, что разбор движка сейчас недоступен, и не называть ходы ошибками по памяти.
+  Партия, расчёт которой по оценке не уложится и в это ожидание (больше 24 с), идёт как раньше: модель и её
+  инструменты, фон досчитывает. Вернуть прежнее поведение целиком без выкатки: `COACH_REVIEW_LONG_WAIT_MS=0` в
+  `.env` и перезапуск.
+- **О партии, про которую неизвестно, играл ли в ней ученик, тренер не говорит «ты», «твой», «соперник»**
+  (`src/board_game_owner.py`; проверка ответа `side_of_unknown_game` в `src/side_claims.py`). Партию, которую ученик
+  вставил, загрузил файлом или ссылкой, тренер рассказывал от той стороны, которую выбрала модель: «твоя пешка» о
+  партии двух посторонних игроков, «ты позволил» об «Оперной партии», «ход ладьёй позволил тебе зацепиться» (стенд
+  08.12). Для сохранённой партии с карточки это решено ещё 18.11 (`src/game_owner.py`), для партии на доске решения
+  не было. Теперь сервер решает сам: партия ученика и за кого он играл — если один из игроков записи совпал с его
+  привязанным аккаунтом Lichess / Chess.com, если он сам сказал сторону («я играл белыми», «я сыграл Qb6») или уже
+  говорил её в этом чате про эту же партию; чужая — если это партия с этих сайтов и ни один игрок не его; иначе —
+  неизвестно. Когда неизвестно, стороны называются по цвету и по именам игроков, а тренер один раз на партию
+  спрашивает: «Кстати, ты сам играл в этой партии? За кого?» — ответ «чёрными» запоминается до конца чата.
+  Предложение, которое всё-таки приписывает ученику сторону такой партии, останавливается и переписывается; то же
+  теперь для партии из базы мастеров и чужой сохранённой партии. Что сказано самому ученику («хочешь, разберём»,
+  «посмотри на 23-й ход», «в своих партиях следи за…»), не трогается. Решение принимается только о настоящей
+  партии: от начальной позиции, от 10 полуходов, законченной или присланной на разбор — линия дебюта, этюд,
+  показанная ловушка под него не попадают. Привязанные аккаунты читаются один раз за чат (до 0,7 с).
+  Выключить проверку без выкатки: `COACH_DETECTORS_OFF=side_of_unknown_game`.
+- Проверка 111 (без модели, без сети и без базы; движок не запускает; ничего не пишет):
+
+```bash
+cd /root/hermes-chess && SUPABASE_URL= .venv/bin/python - <<'EOF'
+import time
+import types
+from concurrent.futures import ThreadPoolExecutor
+
+import chess
+
+from src import board_game_owner as bgo, config, server, side_claims
+from src.answer_check import CheckContext, check_sentence
+from src.student_side import StudentSide
+
+GAME = ('[White "Ivanov, Petr"]\n[Black "Sokolov, Oleg"]\n[Result "0-1"]\n\n'
+        "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1")
+FINAL = "r1b1kbnr/pppp1Npp/8/8/4q3/5n2/PPPPBP1P/RNBQKR2 w Qkq - 2 8"
+NONE = StudentSide(None, "none")
+s = types.SimpleNamespace(_board_game_sides={})
+first = bgo.decide(s, GAME, set(), NONE, "Разбери мою партию")
+bgo.note_asked(s, bgo.game_key(GAME))
+told = bgo.decide(s, GAME, set(), NONE, "чёрными")
+later = bgo.decide(s, GAME, set(), NONE, "А что на 5-м ходу?")
+owner = (first.verdict == "saved" and first.color is None and told.verdict == "own" and told.color == chess.BLACK
+         and later.color == chess.BLACK and "NOT known whether" in bgo.block(GAME, first, ask=True)
+         and "The student played Black" in bgo.block(GAME, told))
+
+games = (bgo.is_game(GAME) and not bgo.is_game("1. e4 e5 2. Nf3 Nc6 3. Bc4")
+         and not bgo.is_game('[SetUp "1"]\n[FEN "5rk1/5p1p/5PpQ/8/8/8/8/6K1 w - - 0 1"]\n\n1. Qg7#')
+         and bgo.coach_put(GAME).foreign and bgo.coach_put("1. e4 e5 2. Nf3 Nc6").verdict == "unknown")
+
+ctx = CheckContext.from_fens([FINAL], [GAME], question="Разбери эту партию")
+ctx.neutral_game = {"White": "Ivanov, Petr", "Black": "Sokolov, Oleg", "foreign": False}
+own = CheckContext.from_fens([FINAL], [GAME], question="Разбери эту партию")
+stopped = (any("ты отдал" in i for i in check_sentence("После этого ты отдал качество.", ctx))
+           and not any("ты отдал" in i for i in check_sentence("После этого ты отдал качество.", own))
+           and bool(side_claims.gives_a_side("Ход ладьёй позволил тебе зацепиться за шансы."))
+           and bool(side_claims.gives_a_side("Это неточность соперника."))
+           and side_claims.gives_a_side("Кстати, ты сам играл в этой партии? За кого?") is None
+           and side_claims.gives_a_side("Хочешь разобрать этот момент на доске подробнее?") is None
+           and side_claims.gives_a_side("Соперники долго вели равную борьбу.") is None
+           and "never «ты», «твой»" in server._student_side_note(ctx))
+
+real_fits, real_long = server._board_review_fits, config.COACH_REVIEW_LONG_WAIT_MS
+try:
+    server._board_review_fits = lambda pgn: (False, {"missing": 40, "estimate_ms": 9000})
+    config.COACH_REVIEW_LONG_WAIT_MS = 30000
+    plan = server._review_plan(GAME)[0] == "long"
+    config.COACH_REVIEW_LONG_WAIT_MS = 0
+    plan = plan and server._review_plan(GAME)[0] == "skip"
+    config.COACH_REVIEW_LONG_WAIT_MS = 30000
+    server._board_review_fits = lambda pgn: (True, {"missing": 0, "estimate_ms": 0})
+    plan = plan and server._review_plan(GAME)[0] == "short"
+finally:
+    server._board_review_fits, config.COACH_REVIEW_LONG_WAIT_MS = real_fits, real_long
+
+with ThreadPoolExecutor(1) as ex:
+    state = {}
+    slow = ex.submit(lambda: (time.sleep(0.3), {"critical_moments": [{"move": "Qg5"}]})[1])
+    waited = bool(server._await_review(slow, time.monotonic(), state, wait_ms=3000)) and state.get("moments") == 1
+    state = {}
+    failed = ex.submit(lambda: {"error": "Stockfish is not available."})
+    waited = (waited and server._await_review(failed, time.monotonic(), state, wait_ms=3000) is None
+              and state.get("failed") == "Stockfish is not available." and not state.get("late")
+              and "not ready" in server.REVIEW_NOT_READY_BLOCK)
+
+ok = owner and games and stopped and plan and waited
+print("ОК" if ok else "ПРОВЕРЬ", "| 111a чья партия на доске:", owner, "| 111b партия, а не линия:", games,
+      "| 111c сторона не приписана ученику:", stopped, "| 111d разбор считает сервер:", plan,
+      "| 111e долгое ожидание и отказ движка:", waited, "| ожидание разбора, мс:", config.COACH_REVIEW_LONG_WAIT_MS)
+EOF
+```
+
+  → `ОК | 111a чья партия на доске: True | 111b партия, а не линия: True | 111c сторона не приписана ученику: True | 111d разбор считает сервер: True | 111e долгое ожидание и отказ движка: True | ожидание разбора, мс: 30000`.
+  До обновления команда падает с `ImportError: cannot import name 'board_game_owner'`. Число в конце — действующее
+  ожидание: `0` значит, что в `.env` стоит `COACH_REVIEW_LONG_WAIT_MS=0` и новое поведение выключено — напиши об
+  этом в отчёте, не меняй. Команда ничего не пишет в базу и `.env` не меняет.
 
 Новое в версии 07.12-2 (проверка приложения на стенде 07.12 по отчёту тестировщика; код — `hermes/src/message_position.py`,
 `hermes/src/win_claims.py`, `hermes/src/server.py`, `hermes/src/answer_check.py`, `hermes/src/config.py` и тесты. Миграций, пакетов и переменных нет; подшаги 5а и 5б не выполняются, 5в — как в версии
@@ -4897,6 +4981,17 @@ grep -q "def spoken_so_far" chess-ultimate-app/hermes/src/prompt_builder.py \
 
 Если «НЕТ версии 04.12»: **СТОП** — версия 04.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
 
+Версия 08.12 в main:
+
+```bash
+grep -q "def is_game" chess-ultimate-app/hermes/src/board_game_owner.py \
+  && grep -q "def _review_plan" chess-ultimate-app/hermes/src/server.py \
+  && grep -q '"side_of_unknown_game"' chess-ultimate-app/hermes/src/config.py \
+  && echo "версия 08.12 в main есть" || echo "НЕТ версии 08.12"
+```
+
+Если «НЕТ версии 08.12»: **СТОП** — версия 08.12 ещё не влита в `main`; напиши Александру, ничего не обновляй.
+
 Версия 07.12-2 в main:
 
 ```bash
@@ -5807,7 +5902,8 @@ COACH_REASONING_MANDATORY, COACH_REASONING_EFFORT, COACH_LESSON_LINK=<значе
   108 04.12 — 108a ник после ссылки <True/False>; 108b брошенная задача закрыта <…>; 108c лучший ход не спасает <…>; 108d карточка по полному списку <…>
   109 07.12 — 109a просьба с позиции <True/False>; 109b партия с позиции <…>; 109c PGN со стартом <…>; 109d нумерация <…>; 109e невозможная позиция <…>; 109f ответ закрыт до двух ошибок <…>; 109g подсказка модели <…>; 109h ход вырезан <…>, подсказка сервера <…>
   110 07.12-2 — 110a позиция из сообщения прочитана <True/False>; 110b доска: ничья / своя / партия <…>; 110c партия с написанной позиции <…>; 110d выигрывающий ход не назван ничьей <…>; 110e стрелки скрытой позиции <…>
-Разбор скорости: <вывод трёх команд из начала инструкции как есть>
+  111 08.12 — 111a чья партия на доске <True/False>; 111b партия, а не линия <…>; 111c сторона не приписана ученику <…>; 111d разбор считает сервер <…>; 111e долгое ожидание и отказ движка <…>; ожидание разбора <мс>
+Движок: <вывод команды из начала инструкции как есть>
 5б: <голос заменён на Will / не выполнялся — почему>
 Бэкенд (фото доски): <обновлён, коммит …, grep double_check = …, grep PHOTO_FEN_ATTEMPTS = … / не обновлён — почему>
 Сайт (шаг 0а): <уже был новее 0a853b29 (sha …) / выкачен, chesster.io и chess-empire отдают … / СТОП — почему>

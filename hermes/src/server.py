@@ -1429,11 +1429,42 @@ def _no_marks_of_a_hidden_position(actions: list, state: dict) -> list:
     return kept
 
 
+LINKED_NAMES_WAIT_S = 0.7
+
+
+async def _linked_names_once(session, user_id: Optional[str]) -> Optional[set]:
+    """The student's linked Lichess / Chess.com usernames, read once per session (src/game_owner.linked_names): None
+    when they could not be read in LINKED_NAMES_WAIT_S — nothing is decided by names then, and the next turn asks
+    again."""
+    from src import board_game_owner as bgo
+
+    kept = bgo.kept_names(session)
+    if kept is not None:
+        return kept
+    try:
+        from src.game_owner import linked_names
+
+        names = await asyncio.wait_for(asyncio.to_thread(linked_names, user_id), LINKED_NAMES_WAIT_S)
+    except Exception:  # noqa: BLE001 — a late or failed read
+        return None
+    if names is not None:
+        bgo.keep_names(session, names)
+    return names
+
+
 def _student_side_note(ctx) -> str:
     """Whose side «ты» is, for the rewrite: the student's colour in a game, else
     the side to move (production, 2026-10-05: the rewrite told a student playing
     Black «у тебя лишняя ладья» about White's rook). A master game the coach loaded
     is nobody's: «У тебя ферзь и конь…» about Carlsen's game (review 03.11)."""
+    neutral = getattr(ctx, "neutral_game", None)
+    if neutral:
+        # A game whose owner the server does not know, or someone else's (src/side_claims.py, 08.12).
+        return (f"The game this turn is about (White {neutral.get('White') or 'not named'}, Black "
+                f"{neutral.get('Black') or 'not named'}) is "
+                + ("not the student's own" if neutral.get("foreign") else "not known to be the student's own")
+                + ": neither side is the student — never «ты», «твой», «у тебя», «тебе», «соперник», \"you\", "
+                "\"your\" for a side of it; name the colours («белые», «чёрные») or the players.")
     if getattr(ctx, "master_game", None) and getattr(ctx, "student_color", None) is None:
         from src.answer_check_db import master_game_side_note
 
@@ -1596,15 +1627,58 @@ REVIEW_BOARD_FIT = 0.5
 REVIEW_VERIFY_MS = 2500
 
 
-def _review_scan(pgn: str, job):
-    """The turn's review step: the scan at an answer's level, as one job — the turn cancels it if it stops waiting."""
+REVIEW_NOT_READY_BLOCK = (
+    "## The engine's review of this game is not ready\n"
+    "The server's scan of the game did not finish in this turn. You may call find_critical_moments yourself. If that "
+    "call fails or returns no list either, say in one sentence that the engine's review is not available right now and "
+    "that asking again in a minute will give it — and from the record tell only what happened (who took what, how the "
+    "game ended). Call no move of the game a mistake, a blunder, the best move or a missed chance without the "
+    "engine's list: such a verdict from memory is not shown to the student."
+)
+
+
+def _review_scan(pgn: str, job, wait_ms: Optional[int] = None, level: Optional[int] = None):
+    """The turn's review step: the scan at an answer's level, as one job — the turn cancels it if it stops waiting.
+    A review the turn waits longer for (*wait_ms*: COACH_REVIEW_LONG_WAIT_MS, 08.12) gives the moments' deeper checks
+    the time the model's own call of the scan gave them; a long one (``_review_plan``) runs at *level* — a tool
+    call's: the other students' engine lines go ahead of it between its searches."""
     from src.tools import critical_moments as cm
 
     # The moments' deeper checks (23.11) end before the turn stops waiting, and take at most REVIEW_VERIFY_MS of it: the
     # biggest claim is checked first, the background usually checked them all already (the answer reads its cache).
-    deadline = time.monotonic() + config.COACH_REVIEW_WAIT_MS / 1000.0 - 0.5
-    with engine_pool.priority(engine_pool.PRIORITY_LINE, job):
-        return cm.find_critical_moments(pgn, deadline=deadline, verify_budget_ms=REVIEW_VERIFY_MS)
+    # With the long wait they get the tool's own budget: a moment found and not yet checked is no moment to the card
+    # (critical_moments.UNCHECKED_KEEP), and the first «Review this game» of a new game was answered «the deeper check
+    # is still running — ask again» with no card (stand 08.12; the second ask had it — the background's verdicts).
+    deadline = time.monotonic() + (wait_ms or config.COACH_REVIEW_WAIT_MS) / 1000.0 - 0.5
+    verify_ms = cm.VERIFY_BUDGET_MS if wait_ms else REVIEW_VERIFY_MS
+    with engine_pool.priority(engine_pool.PRIORITY_LINE if level is None else level, job):
+        return cm.find_critical_moments(pgn, deadline=deadline, verify_budget_ms=verify_ms)
+
+
+# The share of COACH_REVIEW_LONG_WAIT_MS a long review's scan may take by its estimate; the rest is for the moments'
+# deeper checks. A scan estimated longer is not started by the step: it would be cancelled at the end of the wait.
+REVIEW_LONG_FIT = 0.8
+
+
+def _review_plan(pgn: str) -> tuple[str, dict]:
+    """How the server's step reviews *pgn* now: ("short" | "long" | "skip", what was measured).
+
+    ``short`` — its scan fits in the turn's usual wait (``_board_review_fits``; mostly the background's cache): at an
+    answer's level, COACH_REVIEW_WAIT_MS. ``long`` (08.12) — it does not fit, and the student ASKED for the review:
+    the step still scans it, at a tool call's level, and the turn waits COACH_REVIEW_LONG_WAIT_MS. Left to the model
+    (before), the game was scanned just the same by its find_critical_moments call, one model round later — when it
+    made the call and the call worked: the first «Разбери» of a new game came with no «Моменты» card and the model's
+    own «ключевые моменты» (prod 24.11, 02.12; stand 08.12 with a slowed engine: the tool answered «Stockfish is not
+    available» and a review was written all the same). ``skip`` — COACH_REVIEW_LONG_WAIT_MS=0, the game cannot be
+    estimated, or its scan would not end in the long wait either (REVIEW_LONG_FIT of it: the rest is the checks'):
+    as before, the model and its tools, the scan finished in the background."""
+    fits, seen = _board_review_fits(pgn)
+    if fits:
+        return "short", seen
+    if (config.COACH_REVIEW_LONG_WAIT_MS > 0 and int(seen.get("missing", -1)) >= 0
+            and float(seen.get("estimate_ms") or 0) <= config.COACH_REVIEW_LONG_WAIT_MS * REVIEW_LONG_FIT):
+        return "long", seen
+    return "skip", seen
 
 
 def _board_review_fits(pgn: str) -> tuple[bool, dict]:
@@ -1625,8 +1699,9 @@ def _board_review_fits(pgn: str) -> tuple[bool, dict]:
     return missing >= 0 and est <= config.COACH_REVIEW_WAIT_MS * REVIEW_BOARD_FIT, seen
 
 
-def _await_review(future, started: float, state: dict, job=None, on_late=None) -> Optional[dict]:
-    """The game's critical moments, waiting at most COACH_REVIEW_WAIT_MS from *started*.
+def _await_review(future, started: float, state: dict, job=None, on_late=None,
+                  wait_ms: Optional[int] = None) -> Optional[dict]:
+    """The game's critical moments, waiting at most *wait_ms* (default COACH_REVIEW_WAIT_MS) from *started*.
 
     A late or failed scan leaves the review to the model's own tools. A late one gives the engine back: its *job* is
     cancelled (left running at an answer's level it held both processes for seconds — every other student's answer
@@ -1635,7 +1710,7 @@ def _await_review(future, started: float, state: dict, job=None, on_late=None) -
     """
     if future is None:
         return None
-    budget = config.COACH_REVIEW_WAIT_MS / 1000.0 - (time.monotonic() - started)
+    budget = (wait_ms or config.COACH_REVIEW_WAIT_MS) / 1000.0 - (time.monotonic() - started)
     try:
         result = future.result(timeout=max(0.0, budget))
     except FutureTimeout:
@@ -1652,6 +1727,7 @@ def _await_review(future, started: float, state: dict, job=None, on_late=None) -
         logger.debug("review pre-step failed", exc_info=True)
         return None
     if not isinstance(result, dict) or "error" in result:
+        state["failed"] = str((result or {}).get("error") if isinstance(result, dict) else "no result")[:120]
         return None
     state["used"] = True
     state["ms"] = int((time.monotonic() - started) * 1000)
@@ -2722,23 +2798,39 @@ async def coach_chat(body: CoachChatRequest, request: Request):
     # deciding to scan it, and the scan the precompute had already done waited in the cache for that call. A game in
     # progress never: the coach gives hints there, not the engine's verdicts.
     review_from_board = False
+    review_how = "short"   # short | long | skip (``_review_plan``)
     review_state = {"used": False, "ms": None, "moments": None}
     if review_pgn is None and config.COACH_REVIEW_PRESTEP and config.COACH_REVIEW_BOARD and not body.review_game_id:
         review_pgn = _board_review_pgn(active_board, body.message, session)
         if review_pgn:
-            # Only when its scan fits in the wait (mostly the background's cache): a game with most of it still to
-            # search goes as on main — the model and its tools — and is finished in the background for the next ask.
-            fits, seen = _board_review_fits(review_pgn)
+            # A scan that fits in the wait (mostly the background's cache) runs as before; one that does not is still
+            # the server's, with a longer wait (``_review_plan``, 08.12). Only with COACH_REVIEW_LONG_WAIT_MS=0 does
+            # such a game go to the model and its tools, finished in the background for the next ask.
+            review_how, seen = _review_plan(review_pgn)
             review_state["board_estimate"] = seen
-            if not fits:
+            if review_how == "skip":
                 review_state["board_skipped"] = seen
                 engine_precompute.review_soon(f"{session_id}/{getattr(active_board, 'id', '')}#review", review_pgn)
                 review_pgn = None
         review_from_board = bool(review_pgn)
+    elif review_pgn:
+        # A game pasted into the message or asked for by its id: the step always ran — and gave up after the usual
+        # wait on a game not yet scanned; it gets the long wait as well.
+        review_how, seen = _review_plan(review_pgn)
+        review_state["estimate"] = seen
+    # A review asked for is waited for (COACH_REVIEW_LONG_WAIT_MS, 08.12): the scan when it does not fit the usual wait
+    # (``long``: at a tool call's level, shown as the tool at work), and the moments' deeper checks in any case.
+    review_long = bool(review_pgn) and review_how == "long"
+    review_wait_ms = config.COACH_REVIEW_LONG_WAIT_MS if (review_pgn and config.COACH_REVIEW_LONG_WAIT_MS > 0) else None
     review_job = None
     if review_pgn:
         review_job = engine_pool.Job("review step")
-        review_future = _engine_pool.submit(_review_scan, review_pgn, review_job)
+        if review_wait_ms:
+            review_state["long"] = review_long
+            review_future = _engine_pool.submit(_review_scan, review_pgn, review_job, review_wait_ms,
+                                                engine_pool.PRIORITY_TOOL if review_long else None)
+        else:
+            review_future = _engine_pool.submit(_review_scan, review_pgn, review_job)
     # …and the engine line of the game's final position, as the analyze_position tool asks it (depth 16, 3 lines):
     # read from what the precompute did while the game was on the board, else searched beside the scan.
     review_note_future = None
@@ -3070,6 +3162,7 @@ async def coach_chat(body: CoachChatRequest, request: Request):
     side_legacy = _side.legacy_color(named_moves, session.board_state)  # the 04.11 pin (2026-10-08)
     student_side = (_side.StudentSide(side_legacy, "legacy") if side_legacy is not None
                     else _side.StudentSide(None, "none"))
+    side_decided = None
     try:
         side_decided = _side.decide(body.message, session.board_state, pgn=active_board.pgn,
                                     game_state=active_board.game_state if live_game else None,
@@ -3082,6 +3175,39 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                       payload=_side.log_payload(side_decided, student_side, side_legacy, pinned_moves=side_pinned))
     except Exception:  # noqa: BLE001 — the 04.11 pin stands
         logger.debug("student side failed", exc_info=True)
+
+    # Whose game the finished game of this turn is — on the study board (a pasted PGN, a file, a link) or pasted into
+    # the message (src/board_game_owner.py, 08.12): the student's and from which side, someone else's, or not known.
+    # «Твоя пешка», «ты позволил», «ход позволил тебе зацепиться» were told of games of two other players: the side
+    # was the model's guess. A game with the coach, a database game and a saved game asked for by its id are decided
+    # elsewhere (the game's state, src/answer_check_db.note_board_game, src/game_owner.py).
+    page_pgn, page_who, page_ask = None, None, False
+    try:
+        if (not live_game and review_who is None and active_board.kind not in ("game", "puzzle")
+                and not (active_board.source or {}).get("twic_game_id")):
+            from src import board_game_owner as _bgo
+
+            page_cand = review_pgn if (review_pgn and not review_from_board) else (active_board.pgn or "")
+            # A game somebody played — not a line, a study from a set-up position, an opening's first moves…
+            if page_cand.strip() and _bgo.is_game(page_cand, asked_review=bool(review_pgn)):
+                if (active_board.source or {}).get("coach") and not (review_pgn and not review_from_board):
+                    # …that the coach put up itself: a famous game is someone else's, an example line is nobody's game
+                    page_who = _bgo.coach_put(page_cand)
+                else:
+                    page_who = _bgo.decide(session, page_cand, await _linked_names_once(session, user_id),
+                                           side_decided, body.message)
+                page_pgn = page_cand
+                if page_who.verdict == "unknown":
+                    page_pgn, page_who = None, None
+                elif page_who.verdict == "saved" and _bgo.may_ask(session, page_cand):
+                    from src.intent import asks_game_review
+
+                    if review_pgn or asks_game_review(body.message, page_cand):
+                        page_ask = True  # asked once per game, with its review
+                        _bgo.note_asked(session, _bgo.game_key(page_cand))
+    except Exception:  # noqa: BLE001 — not decided: the turn goes as before
+        logger.debug("board game owner failed", exc_info=True)
+        page_pgn, page_who, page_ask = None, None, False
 
     # The agent does not depend on the prompt (it only stores it), so it is
     # built while the profile arrives and the prompt is assembled.
@@ -3447,6 +3573,24 @@ async def coach_chat(body: CoachChatRequest, request: Request):
         # What the database said on the conversation's earlier turns: «в прошлый раз поиск ничего не нашёл» is judged
         # against it (verification 04.11).
         check_ctx.db_results_earlier = session.earlier_db_results()
+        # A game no side of which is the student's to the coach — a database game, someone else's saved game, a game
+        # on the board whose owner is not known: a sentence that gives them a side of it is not shown, and the rewrite
+        # is told so (src/side_claims.py, 08.12).
+        try:
+            from src.board_game_owner import players as _game_players
+
+            neutral_pgn, neutral_foreign = None, True
+            if (active_board.source or {}).get("twic_game_id") and active_board.pgn:
+                neutral_pgn = active_board.pgn
+            elif review_who is not None and review_who.neutral and review_pgn:
+                neutral_pgn, neutral_foreign = review_pgn, review_who.foreign
+            elif page_who is not None and page_who.neutral and page_pgn:
+                neutral_pgn, neutral_foreign = page_pgn, page_who.foreign
+            if neutral_pgn:
+                n_white, n_black = _game_players(neutral_pgn)
+                check_ctx.neutral_game = {"White": n_white, "Black": n_black, "foreign": bool(neutral_foreign)}
+        except Exception:  # noqa: BLE001 — bookkeeping never breaks a turn
+            logger.debug("neutral game note failed", exc_info=True)
         try:
             if (active_board.source or {}).get("twic_game_id") and active_board.pgn:
                 from src.answer_check_db import note_board_game
@@ -3909,9 +4053,21 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     verdict_rules = ""
                 if verdict_rules:
                     message = f"{message}\n\n{verdict_rules}"
+                if review_long and review_future is not None:
+                    # A long scan is the student's wait: the page shows it as the tool at work, as it did when the
+                    # model made the call itself.
+                    loop.call_soon_threadsafe(queue.put_nowait, ("tool_call", "find_critical_moments"))
                 review = _await_review(
                     review_future, engine_started, review_state, job=review_job,
-                    on_late=lambda: engine_precompute.review_soon(f"{session_id}/review", review_pgn))
+                    on_late=lambda: engine_precompute.review_soon(f"{session_id}/review", review_pgn),
+                    wait_ms=review_wait_ms)
+                if review_future is not None and not review:
+                    # The step has no list of moments (the scan was late or failed). The model may still make the call
+                    # itself; whatever comes of it, the game's mistakes are the engine's to name.
+                    if review_long:
+                        loop.call_soon_threadsafe(queue.put_nowait, ("tool_result", {
+                            "tool": "find_critical_moments", "ok": False}))
+                    message = f"{message}\n\n{REVIEW_NOT_READY_BLOCK}"
                 if review:
                     # A game played with the coach is reviewed with the better moves its own record already told
                     # (02.12: «лучше было 6.Фf3» in the words, «6.g4» on the card), and the possible moments nobody
@@ -3949,6 +4105,9 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     if summary:
                         loop.call_soon_threadsafe(queue.put_nowait, ("tool_result", {
                             "tool": "find_critical_moments", "ok": True, "summary": summary}))
+                    elif review_long:  # the tool-at-work mark of a long scan is closed, card or none
+                        loop.call_soon_threadsafe(queue.put_nowait, ("tool_result", {
+                            "tool": "find_critical_moments", "ok": True}))
                 # Whose game the saved game under review is (src/game_owner.py, 18.11): someone else's game the student
                 # saved from the Database section is not told as theirs — the card's review said «твоего ферзя» of
                 # DrNykterstein – Night-King96.
@@ -3958,6 +4117,13 @@ async def coach_chat(body: CoachChatRequest, request: Request):
                     owner_note = owner_block(review_row, review_who)
                     if owner_note:
                         message = f"{message}\n\n{owner_note}"
+                # …and whose the finished game on the board (or pasted) is (src/board_game_owner.py, 08.12).
+                if page_who is not None and page_pgn:
+                    from src.board_game_owner import block as page_owner_block
+
+                    page_note = page_owner_block(page_pgn, page_who, ask=page_ask)
+                    if page_note:
+                        message = f"{message}\n\n{page_note}"
                 # A review names the game's opening only as the ECO book does — whichever way the game came (pasted,
                 # loaded on the board, played with the coach) and with or without the scan above
                 # (src/opening_knowledge.game_opening_note, 18.11: the Blackburne Shilling trap was «гамбит Блэкберна —

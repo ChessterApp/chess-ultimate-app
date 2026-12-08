@@ -483,6 +483,10 @@ class CheckContext:
     # The game this turn is about — the one reviewed, or the finished game on the board (src/server.py): a move of it
     # called a mistake or bettered is judged against the scan of that game (src/review_claims.py, 03.12).
     review_pgn: Optional[str] = None
+    # The turn's game is someone else's, or nothing tells whether the student played it (src/board_game_owner.py,
+    # src/game_owner.py): {"White", "Black", "foreign"} — a sentence that gives the student a side of it is not shown
+    # (src/side_claims.py, 08.12). None: the student's own game, or no finished game.
+    neutral_game: Optional[dict] = None
     # The facts the model was given this turn (src/turn_facts.Fact; plan 31.10, filled by P8's providers): a detector
     # may quote the one it relied on («(you were given: …)»). Empty until a provider fills it.
     facts: list = field(default_factory=list)
@@ -649,6 +653,16 @@ def _review_claim_issues(text: str, ctx) -> list:
     from src.review_claims import judge
 
     return judge(text, pgn)
+
+
+def _side_claim_issues(text: str, ctx) -> list:
+    """A side of a game that is not known to be the student's, told as theirs (src/side_claims.py)."""
+    game = getattr(ctx, "neutral_game", None)
+    if not game:
+        return []
+    from src.side_claims import judge
+
+    return judge(text, game)
 
 
 def _win_claim_issues(text: str, ctx) -> list:
@@ -8348,6 +8362,8 @@ def _check_sentence(sentence: str, ctx: CheckContext) -> list[str]:
               + _detector("review_unlisted", ctx, _fail_open(_review_claim_issues, text, ctx))
               # a winning move of the turn's engine lines told as a draw, a mistake or a move not to play (07.12)
               + _detector("win_called_draw", ctx, _fail_open(_win_claim_issues, text, ctx))
+              # «твой король», «ты забрал», «соперник» of a game whose owner the server does not know (08.12)
+              + _detector("side_of_unknown_game", ctx, _fail_open(_side_claim_issues, text, ctx))
               + _asked_motif_issues(lowered, text, ctx) + _composition_issues(lowered, text, ctx)
               # ECO codes, variations named after a person, «usually X» — by the ECO book (prod check 29.10)
               + opening_book_issues(law_text, ctx))

@@ -300,6 +300,13 @@ COACH_REVIEW_WAIT_MS = int(os.environ.get("COACH_REVIEW_WAIT_MS", "6000"))
 #                              review_game tools: the model cannot spend a call scanning the same game again
 #                              (default ON; off = the prompt's «do not call find_critical_moments» only, as before).
 COACH_REVIEW_BOARD = _env_flag("COACH_REVIEW_BOARD", True)
+#   COACH_REVIEW_LONG_WAIT_MS — a review ASKED FOR of a game whose scan does not fit in COACH_REVIEW_WAIT_MS (a game
+#                              nobody scanned yet, on a busy or slow host) is still scanned by the server's step, at a
+#                              tool call's level, and the turn waits this long for it (default 30000 ms; 0 = as before
+#                              08.12: such a game is left to the model's own find_critical_moments call). Before, the
+#                              first «Разбери» of a new game came without the «Моменты» card whenever the model did
+#                              not call the tool or the call failed, and the moments told were the model's own.
+COACH_REVIEW_LONG_WAIT_MS = int(os.environ.get("COACH_REVIEW_LONG_WAIT_MS", "30000"))
 COACH_REVIEW_NO_RESCAN = _env_flag("COACH_REVIEW_NO_RESCAN", True)
 
 # Threads of the event loop's default executor (2026-09-30): every turn holds
@@ -590,6 +597,11 @@ DETECTOR_DEFAULTS = {
     # у белых останется лишь ничья» with «a8=Q+ (mate in 10 for White)» in the very facts of the turn (stand 07.12).
     # Reads the turn's own lines: no search.
     "win_called_draw": "on",
+    # 08.12 (src/side_claims.py): the turn's game is someone else's, or nothing tells whether the student played it
+    # (src/board_game_owner.py) — a sentence that gives them a side of it («твой король», «ты забрал пешку», «ход
+    # позволил тебе зацепиться», «неточность соперника» — stand 08.12, of a pasted game of two other players) is
+    # rewritten with the sides named by colour. By the words alone: no search.
+    "side_of_unknown_game": "on",
 }
 RELATION_DETECTORS = frozenset({
     "pin_escape", "pin_noun", "locked", "cover_cause", "idea_scope", "start_cue", "bare_pawn_line", "loaded_line",
