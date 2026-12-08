@@ -122,7 +122,7 @@ const rows: Row[] = [
     hermes: 'PATCH /api/coach/sessions/{session_id}/boards/{board_id}', hermesUrl: /\/api\/coach\/sessions\/s1\/boards\/b1$/,
     hermesOnly: { game_state: 'the page only reads it (coach/page.tsx:59); the game endpoints write it' } },
   { name: 'game (start)', route: 'sessions/[id]/game', method: 'POST', client: 'lib/coach/boards-api.ts:231-235', params: { id: 's1' },
-    body: { color: 'black', elo: 1200, comment_mode: 'every' }, hermes: 'POST /api/coach/sessions/{session_id}/game', hermesUrl: /\/api\/coach\/sessions\/s1\/game$/ },
+    body: { color: 'black', elo: 1200, comment_mode: 'every', start_fen: FEN }, hermes: 'POST /api/coach/sessions/{session_id}/game', hermesUrl: /\/api\/coach\/sessions\/s1\/game$/ },
   ...(
     [
       ['move', 'lib/coach/boards-api.ts:237-241', { move: 'e5' }],

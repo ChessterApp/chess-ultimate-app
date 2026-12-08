@@ -265,7 +265,7 @@ export const coachApi = {
   // ── Game against the coach ──────────────────────────────────────────────
   // Every game action throws CoachApiError with Hermes's reason: start / resign / takeback answered null and the
   // page showed «start» or nothing at all (seam audit 28.10).
-  startGame: (sessionId: string, body: { color: 'white' | 'black' | 'random'; elo: number; comment_mode?: GameCommentMode }) =>
+  startGame: (sessionId: string, body: { color: 'white' | 'black' | 'random'; elo: number; comment_mode?: GameCommentMode; start_fen?: string }) =>
     callWithError<GameStateView>(`/api/coach/sessions/${encodeURIComponent(sessionId)}/game`, {
       method: 'POST',
       body: JSON.stringify(body),

@@ -99,7 +99,8 @@
   "fields": [
    "color",
    "elo",
-   "comment_mode"
+   "comment_mode",
+   "start_fen"
   ]
  },
  "POST /api/coach/sessions/{session_id}/game/{board_id}/comment": {

@@ -11,6 +11,8 @@ export interface GameStartOptions {
   color: 'white' | 'black' | 'random';
   elo: number;
   comment_mode: GameCommentMode;
+  /** The position the game starts from (a rematch of a game from a set position); absent: the initial one. */
+  start_fen?: string;
 }
 
 export type EloLevel = 'novice' | 'amateur' | 'club' | 'expert' | 'master';
@@ -62,10 +64,18 @@ export function moveVerdict(student: GameStateView['student']): MoveVerdict | nu
   return null;
 }
 
-/** «Реванш»: the settings of the last start, else what the finished game shows. */
+/**
+ * «Реванш»: the settings of the last start, else what the finished game shows. A game that began from a set
+ * position («давай сыграем с этой позиции») is played again from that position, with the side and the strength
+ * it had — the chat started it, so the last start's settings are another game's (tester 08.12: the rematch of
+ * «король и пешка — король» began from the initial position). An ordinary game never takes a position from the
+ * settings of an earlier rematch.
+ */
 export function rematchOptions(game: GameStateView, last: GameStartOptions | null): GameStartOptions {
-  if (last) return last;
-  return { color: game.student_color, elo: game.engine_elo, comment_mode: game.comment_mode };
+  const shown = { color: game.student_color, elo: game.engine_elo, comment_mode: game.comment_mode };
+  if (game.start_fen) return { ...shown, start_fen: game.start_fen };
+  if (!last) return shown;
+  return { color: last.color, elo: last.elo, comment_mode: last.comment_mode };
 }
 
 /**

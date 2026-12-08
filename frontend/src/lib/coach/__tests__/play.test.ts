@@ -48,6 +48,17 @@ describe('rematchOptions', () => {
   it('falls back to the finished game', () => {
     expect(rematchOptions(game, null)).toEqual({ color: 'black', elo: 1800, comment_mode: 'every' });
   });
+  it('plays a game from a set position again from that position (tester 08.12)', () => {
+    const KPK = '4k3/P7/8/8/8/8/8/4K3 w - - 0 1';
+    const fromPosition = { student_color: 'white', engine_elo: 1200, comment_mode: 'quiet', start_fen: KPK } as GameStateView;
+    // the chat started it: the last start's settings are an earlier game's
+    const earlier = { color: 'black', elo: 1500, comment_mode: 'every' } as const;
+    expect(rematchOptions(fromPosition, earlier)).toEqual({ color: 'white', elo: 1200, comment_mode: 'quiet', start_fen: KPK });
+    expect(rematchOptions(fromPosition, null)).toEqual({ color: 'white', elo: 1200, comment_mode: 'quiet', start_fen: KPK });
+    // …and an ordinary game never takes the position of an earlier rematch
+    const rematched = { color: 'white', elo: 1200, comment_mode: 'quiet', start_fen: KPK } as const;
+    expect(rematchOptions(game, rematched)).toEqual({ color: 'white', elo: 1200, comment_mode: 'quiet' });
+  });
 });
 
 describe('coachRemark', () => {

@@ -2292,6 +2292,9 @@ class CoachGameStartRequest(CoachRequest):
     color: str = "white"          # white | black | random
     elo: int = 1500
     comment_mode: str = "mistakes"  # quiet | mistakes | every
+    # The position the game starts from — «Реванш» of a game that began from a set position (tester 08.12: the
+    # rematch of «король и пешка — король» began from the initial position); None: the initial position.
+    start_fen: Optional[str] = Field(default=None, max_length=120)
 
 
 class CoachGameMoveRequest(CoachRequest):
@@ -6913,7 +6916,8 @@ async def coach_game_start(session_id: str, body: CoachGameStartRequest, request
     loop = asyncio.get_event_loop()
     try:
         _, payload = await loop.run_in_executor(
-            None, lambda: game_mode.start_game(session, body.color, body.elo, body.comment_mode, in_turn=False))
+            None, lambda: game_mode.start_game(session, body.color, body.elo, body.comment_mode, in_turn=False,
+                                               start_fen=(body.start_fen or "").strip() or None))
     except game_mode.GameError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     except Exception as exc:  # noqa: BLE001 — engine failure
