@@ -18,6 +18,8 @@ import { boardSlotSx, boardFrameSx, snapBoardPx } from '@/components/play/boardF
 import { MAX_DEFAULT_BOARD_SIZE } from '@/lib/setting/helper'
 import { outcomeFromPosition, type GameOutcome } from '@/lib/gameOutcome'
 import { useMaia } from '@/hooks/useMaia'
+import { ladderEntry } from '@/lib/maia/ladderConfig'
+import { choose, selectMove } from '@/lib/maia/mistakeLayer'
 import { useStockfishPlay } from '@/hooks/useStockfishPlay'
 import { usePhaseHistory, type RestoreMeta } from '@/hooks/usePhaseHistory'
 import { useLeaveGameGuard } from '@/hooks/useLeaveGameGuard'
@@ -42,28 +44,6 @@ type PlayerColor = 'white' | 'black' | 'random'
 interface PlayPhaseState {
   phase: GamePhase
   bot: string | null
-}
-
-// Temperature-based move selection
-function selectMove(
-  moveProbs: Record<string, number>,
-  temperature: number = 1.0,
-): string {
-  const moves = Object.keys(moveProbs)
-  const probs = moves.map((m) => moveProbs[m])
-
-  // Apply temperature
-  const scaled = probs.map((p) => Math.pow(p, 1 / temperature))
-  const sum = scaled.reduce((a, b) => a + b, 0)
-  const normalized = scaled.map((p) => p / sum)
-
-  // Weighted random selection
-  let r = Math.random()
-  for (let i = 0; i < moves.length; i++) {
-    r -= normalized[i]
-    if (r <= 0) return moves[i]
-  }
-  return moves[moves.length - 1]
 }
 
 export default function PlayPage() {
@@ -318,7 +298,10 @@ export default function PlayPage() {
 
         // elo_oppo mirrors elo_self: the model plays most naturally when it
         // believes the matchup is symmetric, especially at low ratings.
-        const evaluation = await evaluatePosition(currentFen, selectedBot.rating, selectedBot.rating)
+        // Ladder ratings use their calibrated Maia input + mistake layer.
+        const ladder = ladderEntry(selectedBot.rating)
+        const maiaElo = ladder?.maiaInput ?? selectedBot.rating
+        const evaluation = await evaluatePosition(currentFen, maiaElo, maiaElo)
 
         if (!evaluation || !evaluation.policy) {
           console.error('No evaluation returned')
@@ -326,8 +309,9 @@ export default function PlayPage() {
           return
         }
 
-        // Select move with temperature sampling
-        selectedMove = selectMove(evaluation.policy, 1.0)
+        selectedMove = ladder
+          ? choose(currentFen, evaluation.policy, ladder.mistakeParams ?? {})
+          : selectMove(evaluation.policy, 1.0)
       } else {
         // Stockfish (ELO 2100-2600). Never waits on Maia; the engine
         // self-initializes if a move is requested before it's ready.
