@@ -478,6 +478,8 @@ class CheckContext:
     # The first moves of the turn's engine lines that win for the side to move, with their verdicts (src/server.py):
     # one of them told as a draw, as not winning or as a move not to play is judged by them (src/win_claims.py, 07.12).
     win_firsts: dict = field(default_factory=dict)
+    # …and the one of them the sentence before named alone: «Тогда будет ничья.» is about it (win_claims.named_alone).
+    win_last: Optional[str] = None
     # The game this turn is about — the one reviewed, or the finished game on the board (src/server.py): a move of it
     # called a mistake or bettered is judged against the scan of that game (src/review_claims.py, 03.12).
     review_pgn: Optional[str] = None
@@ -654,9 +656,12 @@ def _win_claim_issues(text: str, ctx) -> list:
     wins = getattr(ctx, "win_firsts", None)
     if not wins:
         return []
-    from src.win_claims import judge
+    from src.win_claims import judge, named_alone
 
-    return judge(text, wins)
+    issues = judge(text, wins, getattr(ctx, "win_last", None))
+    # what the NEXT sentence's «тогда…» is about: the winning move this one names alone — a sentence stopped names none
+    ctx.win_last = None if issues else named_alone(text, wins)
+    return issues
 
 
 def _fail_open(fn, *args) -> list:

@@ -26,6 +26,8 @@ FLAGGED = [
     "If you play a8=Q+ right away, it is only a draw.",
     "Сразу Ke2 упускает выигрыш.",
     "После a8=Q+ получается пат.",
+    # a square where a piece stands is not a move (stand 08.12: this one went out)
+    "Ключ в том, что пешка на a7 не проходит сразу: если 1.a8=Q+, чёрный король на e8 не мешает, но потом его не выгнать из угла, и получится ничья.",
 ]
 PASSED = [
     "Самое простое и надёжное — сразу a8=Q+, превращаем пешку в ферзя с шахом.",
@@ -38,6 +40,9 @@ PASSED = [
     "Без поддержки короля ферзь один мат не поставит.",
     "Kf2 Ke7 Ke3 Kd6 a8=Q — и дальше мат.",
     "Чтобы избежать пата, после a8=Q+ не ставь ферзя на c7.",
+    "После a8=Q+ нельзя ставить ферзя на c7 — пат.",                    # the stalemate is the placement's
+    "После a8=Q+ не ставь ферзя на c7, иначе будет ничья.",             # …and so is a draw after a piece is told to go
+    "После a8=Q+ Kd7 Qc7 была бы ничья.",                               # the verdict is another move's
 ]
 
 
@@ -79,6 +84,53 @@ def test_the_answer_check_cuts_it_and_the_switch_turns_it_off(monkeypatch):
     ctx = CheckContext.from_fens(FEN)
     ctx.win_firsts = dict(WINS)
     assert not any("wins here" in i for i in check_sentence("После a8=Q+ получается ничья.", ctx))
+
+
+# ── 08.12: the verdict in the next sentence, and the win denied with no move named ───────────────────────────────
+
+def _told(sentences):
+    """Which of *sentences*, checked in a row as an answer is, are stopped by this check."""
+    ctx = CheckContext.from_fens(FEN)
+    ctx.win_firsts = dict(WINS)
+    return [any("wins" in i and ("here" in i or "this position" in i) for i in check_sentence(s, ctx)) for s in sentences]
+
+
+@pytest.mark.parametrize("sentences", [
+    ["Не спеши с a8=Q+.", "Тогда будет ничья."],
+    ["Можно сыграть a8=Q+.", "После шаха чёрный король успевает подойти, и может возникнуть ничья."],
+    ["Сразу a8=Q+ — заманчиво.", "Но так белые упускают выигрыш."],
+    ["Белым здесь не выиграть."],
+    ["Выиграть тут нельзя: король слишком далеко."],
+    ["White cannot win this."],
+])
+def test_the_verdict_after_the_move_and_the_win_denied(sentences):
+    assert _told(sentences)[-1], sentences
+
+
+@pytest.mark.parametrize("sentences", [
+    ["Можно сыграть a8=Q+.", "Но если потом поставить ферзя на c7, будет пат."],       # another move, a condition
+    ["Сыграй a8=Q+.", "Только следи, чтобы не получился пат на c7."],                  # a square of its own
+    ["Сыграй a8=Q+.", "Тогда ничьей уже не будет."],                                   # denied
+    ["Сыграй a8=Q+.", "Ничья получится только при грубой ошибке."],                    # a condition
+    ["Сильно a8=Q+ или Ke2.", "Тогда будет ничья."],                                   # two moves: not one's verdict
+    ["Чёрным здесь не выиграть."],                                                     # the other side: true
+    ["Если зевнуть ферзя, выиграть не получится."],
+    ["Это ещё не победа: нужно аккуратно довести."],
+    ["Без поддержки короля ферзь один мат не поставит."],
+    ["Сыграй a8=Q+.", "Чёрный король уйдёт, и дальше ты ставишь мат."],
+    ["Хорошо Kd2.", "Тогда будет ничья."],                                             # Kd2 is not among the lines
+])
+def test_true_sentences_in_a_row_are_left_alone(sentences):
+    assert not any(_told(sentences)), sentences
+
+
+def test_a_stopped_sentence_leaves_no_move_for_the_next():
+    ctx = CheckContext.from_fens(FEN)
+    ctx.win_firsts = dict(WINS)
+    assert check_sentence("После a8=Q+ получается ничья.", ctx)        # stopped: the student never sees it
+    assert ctx.win_last is None
+    assert wc.named_alone("Можно сыграть a8=Q+.", WINS) == "a8=Q"
+    assert wc.winning_side(WINS) == "White"
 
 
 ARROWS = {"type": "draw_arrows", "arrows": [{"from": "e1", "to": "d2"}]}

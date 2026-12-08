@@ -12,6 +12,15 @@ the coach still told the student «если сразу a8=Q+, король чё�
 
 No search is made here: the lines are the ones the turn already has. Only what the wording decides — the verdict is
 bound to the move nearest to it in the sentence, and a denied one («это не ничья») is not a claim.
+
+Two more readings (08.12 — «а почему это проверка не может словить?»):
+
+* the verdict in the sentence AFTER the move: «Можно сыграть a8=Q+. После шаха чёрный король успевает подойти, и
+  может возникнуть ничья.» — the move the sentence before named alone (``named_alone``) is what a draw told next is
+  about, unless that sentence names a move or a square of its own or sets a condition («если потом поставить ферзя
+  на c7, будет пат» is about another move);
+* the win itself denied with no move named: «белым здесь не выиграть», «выиграть тут нельзя» — false whenever a
+  line of the turn wins for that side (a sentence about the OTHER side — «чёрным не выиграть» — is true).
 """
 
 from __future__ import annotations
@@ -47,6 +56,53 @@ _CUE = re.compile(r"ничь|ничей|вничью|пат|draw|stalemate|вы�
                   r"|не\s+ходи|нельзя|не\s+надо|win|mistake|blunder|premature|nothing|don't|do\s+not", re.IGNORECASE)
 
 
+_BARE = re.compile(r"^[a-h][1-8]$")
+# a piece told to go to a square: the verdict after it is that placement's
+_PLACES = re.compile(_W + r"(?:став\w+|постав\w+|пойд\w+|пойти|сыгра\w+|ход\w+|уйд\w+|отвед\w+|put\w*|plac\w+|play\w*|mov\w+|go(?:es)?)" + _E,
+                     re.IGNORECASE)
+_SQUARE = re.compile(r"(?<![a-z0-9=])[a-h][1-8](?![0-9a-z])")
+_CONDITION = re.compile(_W + r"(?:если|коли|когда|пока|вдруг|(?:только|лишь)\s+при|при\s+(?:[а-я]+\s+)?ошибк\w+|в\s+случае"
+                        r"|if|unless|when|in\s+case|only\s+(?:if|after|with))" + _E, re.IGNORECASE)
+# The win denied outright (not «ещё не победа» — "not won yet" is a coach's fair word for a game still to be played).
+_CANT_WIN = re.compile(
+    _W + r"(?:не\s+выиграть|выиграть\s+(?:здесь\s+|тут\s+|уже\s+)?(?:нельзя|невозможно|не\s+получится|не\s+удастся|не\s+выйдет)"
+    r"|(?:нельзя|невозможно|не\s+получится|не\s+удастся)\s+выиграть|выигрыша\s+(?:здесь\s+|тут\s+)?нет|нет\s+выигрыша"
+    r"|can(?:not|'t)\s+win|no\s+way\s+to\s+win|there\s+is\s+no\s+win)" + _E, re.IGNORECASE)
+_SIDE_WORD = {"White": re.compile(_W + r"(?:бел\w+|white)" + _E, re.IGNORECASE),
+              "Black": re.compile(_W + r"(?:ч[её]рн\w+|black)" + _E, re.IGNORECASE)}
+
+
+def winning_side(wins: Optional[dict]) -> Optional[str]:
+    """"White" / "Black": whose win the verdicts of *wins* are."""
+    for verdict in (wins or {}).values():
+        text = str(verdict)
+        if text.startswith("mate"):
+            return "White" if text.endswith("White") else "Black"
+        try:
+            return "White" if float(text) > 0 else "Black"
+        except ValueError:
+            continue
+    return None
+
+
+def _to_san(sentence: str) -> str:
+    try:
+        from src.notation import russian_to_san
+
+        return russian_to_san(sentence.replace("ё", "е"))
+    except Exception:  # noqa: BLE001
+        return sentence.replace("ё", "е")
+
+
+def named_alone(sentence: str, wins: Optional[dict]) -> Optional[str]:
+    """The winning first move *sentence* names when it names no other move — what a verdict in the next sentence
+    («Тогда будет ничья.») is about. None otherwise."""
+    if not sentence or not wins:
+        return None
+    named = {_norm(m["san"]) for m in _MOVE.finditer(_to_san(sentence))}
+    return next(iter(named)) if len(named) == 1 and next(iter(named)) in wins else None
+
+
 def _norm(san: str) -> str:
     return re.sub(r"[+#!?]", "", san or "").replace("0-0-0", "O-O-O").replace("0-0", "O-O")
 
@@ -80,17 +136,42 @@ def winning_firsts(note: Optional[dict]) -> dict:
     return out
 
 
-def judge(sentence: str, wins: Optional[dict]) -> list[str]:
-    """The issues of *sentence* about the winning first moves *wins* (see the module's text); [] when there are none."""
+def _no_move_issues(text: str, wins: dict, previous: Optional[str]) -> list[str]:
+    """A sentence that names no move: the draw told of the move the sentence before named, and the win denied."""
+    issues = []
+    plain = not _SQUARE.search(text) and not _CONDITION.search(text)
+    if previous in wins and plain:
+        for m in _DRAW.finditer(text):
+            if _DENIED_BEFORE.search(text[:m.start()]) or _DENIED_AFTER.match(text[m.end():]):
+                continue
+            issues.append(f"{previous} (the move the sentence before named) wins here: the engine's line after it is "
+                          f"{wins[previous]}. Do not say a draw comes of it or that it does not win; say it wins.")
+            break
+    if not issues:
+        side = winning_side(wins)
+        other = "Black" if side == "White" else "White"
+        m = _CANT_WIN.search(text)
+        if (m and side and not _SIDE_WORD[other].search(text) and not _CONDITION.search(text)
+                and not _DENIED_BEFORE.search(text[:m.start()])):
+            move, verdict = next(iter(wins.items()))
+            issues.append(f"{side} wins this position: the engine's line {move} is {verdict}. Do not say {side} cannot "
+                          f"win or that there is no win here.")
+    return issues
+
+
+def judge(sentence: str, wins: Optional[dict], previous: Optional[str] = None) -> list[str]:
+    """The issues of *sentence* about the winning first moves *wins* (see the module's text); [] when there are none.
+    *previous*: the winning move the sentence before named alone (``named_alone``)."""
     if not sentence or not wins or not _CUE.search(sentence):
         return []
-    try:
-        from src.notation import russian_to_san
-
-        text = russian_to_san(sentence.replace("ё", "е"))
-    except Exception:  # noqa: BLE001
-        text = sentence.replace("ё", "е")
-    mentions = [(m.start("san"), m.end("san"), _norm(m["san"])) for m in _MOVE.finditer(text)]
+    text = _to_san(sentence)
+    # A bare square is a move only when it is written as one — numbered («1.e4») or one of the winning moves: «король
+    # на e8», «пешка на a7» are where things stand. Read as moves, they took the verdict away from the move it was
+    # about: «если 1.a8=Q+, чёрный король на e8 не мешает, …, и получится ничья» went out (stand 08.12).
+    mentions = [(m.start("san"), m.end("san"), _norm(m["san"])) for m in _MOVE.finditer(text)
+                if not _BARE.match(_norm(m["san"])) or _norm(m["san"]) in wins or m.group(0)[:1].isdigit()]
+    if not mentions:
+        return _no_move_issues(text, wins, previous)
     if not any(san in wins for _, _, san in mentions):
         return []
     issues, seen = [], set()
@@ -103,6 +184,20 @@ def judge(sentence: str, wins: Optional[dict]) -> list[str]:
         after = [m for m in mentions if m[0] >= at]
         return after[0][2] if after else None
 
+    def _told_of(at: int, end: int, stalemate: bool) -> Optional[str]:
+        """The move the verdict at *at* is about, or None when what stands between them makes it another move's: a
+        stalemate is always a particular placement's («после a8=Q+ не ставь ферзя на c7 — пат»), and so is any
+        verdict after a piece is told to go to a square of its own («…если поставить ферзя на c7, будет ничья»)."""
+        san = _nearest(at)
+        if san not in wins:
+            return san
+        before = [m for m in mentions if m[1] <= at]
+        span = text[before[-1][1]:at] if before else text[end:next(m[0] for m in mentions if m[0] >= at)]
+        squares = list(_SQUARE.finditer(span))
+        if squares and (stalemate or any(_PLACES.search(span[:sq.start()][-40:]) for sq in squares)):
+            return None
+        return san
+
     def _add(san: Optional[str], what: str) -> None:
         if san in wins and san not in seen:
             seen.add(san)
@@ -113,7 +208,8 @@ def judge(sentence: str, wins: Optional[dict]) -> list[str]:
     for m in _DRAW.finditer(text):
         if _DENIED_BEFORE.search(text[:m.start()]) or _DENIED_AFTER.match(text[m.end():]):
             continue
-        _add(_nearest(m.start()), "leads to a draw, does not win or gives nothing")
+        stalemate = bool(re.match(r"пат|stalemate", m.group(0), re.IGNORECASE))
+        _add(_told_of(m.start(), m.end(), stalemate), "leads to a draw, does not win or gives nothing")
     for m in _BAD.finditer(text):
         if _NOT_BAD.search(text[:m.start()]):
             continue
