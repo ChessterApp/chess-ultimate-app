@@ -87,21 +87,21 @@ describe('EMPIRE_ROSTER', () => {
   });
 
   it('gives coaches 1-8 real photos while the others keep the silhouette', () => {
-    expect(EMPIRE_COACHES[0].avatar).toBe('/bots/ce-coach-01-full.webp');
+    expect(EMPIRE_COACHES[0].avatar).toBe('/bots/ce-coach-01-avatar.webp');
     expect(EMPIRE_COACHES[0].cardPhoto).toBe('/bots/ce-coach-01-tile.webp');
-    expect(EMPIRE_COACHES[1].avatar).toBe('/bots/ce-coach-02-full.webp');
+    expect(EMPIRE_COACHES[1].avatar).toBe('/bots/ce-coach-02-avatar.webp');
     expect(EMPIRE_COACHES[1].cardPhoto).toBe('/bots/ce-coach-02-tile.webp');
-    expect(EMPIRE_COACHES[2].avatar).toBe('/bots/ce-coach-03-full.webp');
+    expect(EMPIRE_COACHES[2].avatar).toBe('/bots/ce-coach-03-avatar.webp');
     expect(EMPIRE_COACHES[2].cardPhoto).toBe('/bots/ce-coach-03-tile.webp');
-    expect(EMPIRE_COACHES[3].avatar).toBe('/bots/ce-coach-04-full.webp');
+    expect(EMPIRE_COACHES[3].avatar).toBe('/bots/ce-coach-04-avatar.webp');
     expect(EMPIRE_COACHES[3].cardPhoto).toBe('/bots/ce-coach-04-tile.webp');
-    expect(EMPIRE_COACHES[4].avatar).toBe('/bots/ce-coach-05-full.webp');
+    expect(EMPIRE_COACHES[4].avatar).toBe('/bots/ce-coach-05-avatar.webp');
     expect(EMPIRE_COACHES[4].cardPhoto).toBe('/bots/ce-coach-05-tile.webp');
-    expect(EMPIRE_COACHES[5].avatar).toBe('/bots/ce-coach-06-full.webp');
+    expect(EMPIRE_COACHES[5].avatar).toBe('/bots/ce-coach-06-avatar.webp');
     expect(EMPIRE_COACHES[5].cardPhoto).toBe('/bots/ce-coach-06-tile.webp');
-    expect(EMPIRE_COACHES[6].avatar).toBe('/bots/ce-coach-07-full.webp');
+    expect(EMPIRE_COACHES[6].avatar).toBe('/bots/ce-coach-07-avatar.webp');
     expect(EMPIRE_COACHES[6].cardPhoto).toBe('/bots/ce-coach-07-tile.webp');
-    expect(EMPIRE_COACHES[7].avatar).toBe('/bots/ce-coach-08-full.webp');
+    expect(EMPIRE_COACHES[7].avatar).toBe('/bots/ce-coach-08-avatar.webp');
     expect(EMPIRE_COACHES[7].cardPhoto).toBe('/bots/ce-coach-08-tile.webp');
     for (const coach of EMPIRE_COACHES.filter((_, i) => i > 7)) {
       expect(coach.avatar).toBeUndefined();

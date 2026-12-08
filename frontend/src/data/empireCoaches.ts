@@ -21,14 +21,14 @@ const tierForRating = (rating: number): BotTier => {
 
 /** Real coach photos by coach number; the rest keep the person silhouette. */
 const COACH_AVATARS: Record<number, string> = {
-  1: '/bots/ce-coach-01-full.webp',
-  2: '/bots/ce-coach-02-full.webp',
-  3: '/bots/ce-coach-03-full.webp',
-  4: '/bots/ce-coach-04-full.webp',
-  5: '/bots/ce-coach-05-full.webp',
-  6: '/bots/ce-coach-06-full.webp',
-  7: '/bots/ce-coach-07-full.webp',
-  8: '/bots/ce-coach-08-full.webp',
+  1: '/bots/ce-coach-01-avatar.webp',
+  2: '/bots/ce-coach-02-avatar.webp',
+  3: '/bots/ce-coach-03-avatar.webp',
+  4: '/bots/ce-coach-04-avatar.webp',
+  5: '/bots/ce-coach-05-avatar.webp',
+  6: '/bots/ce-coach-06-avatar.webp',
+  7: '/bots/ce-coach-07-avatar.webp',
+  8: '/bots/ce-coach-08-avatar.webp',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
