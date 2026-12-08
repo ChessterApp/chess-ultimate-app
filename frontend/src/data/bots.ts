@@ -139,14 +139,13 @@ export const TIER_WORLDS: Record<BotTier, TierWorld> = {
 export const tierWorld = (tier: BotTier): TierWorld => TIER_WORLDS[tier]
 
 export const BOTS: Bot[] = [
-  // Beginner tier (300-1000). Ratings feed the Maia engine directly as
-  // elo_self, so the displayed number IS the playing strength. Values below
-  // Maia3's 1100 training floor are extrapolation: the model still weakens
-  // monotonically down to ~200, but is not calibrated to human Elo there.
+  // Beginner tier (50-300). Ratings 50..1000 are the calibrated low-Elo ladder
+  // (chesster-bots phase 4, c765369): the engine looks each one up in
+  // lib/maia/ladderConfig, so the displayed number is the tuned strength.
   {
     id: 'luna-1100',
     name: 'Luna',
-    rating: 300,
+    rating: 50,
     tier: 'beginner',
     description: 'Friendly and encouraging, perfect for your first games',
     playStyle: 'Patient',
@@ -157,7 +156,7 @@ export const BOTS: Bot[] = [
   {
     id: 'rex-1200',
     name: 'Rex',
-    rating: 500,
+    rating: 100,
     tier: 'beginner',
     description: 'Straightforward player learning the basics',
     playStyle: 'Solid',
@@ -168,7 +167,7 @@ export const BOTS: Bot[] = [
   {
     id: 'milo-1300',
     name: 'Milo',
-    rating: 750,
+    rating: 200,
     tier: 'beginner',
     description: 'Casual player who loves a good game',
     playStyle: 'Relaxed',
@@ -179,7 +178,7 @@ export const BOTS: Bot[] = [
   {
     id: 'zara-1300',
     name: 'Zara',
-    rating: 1000,
+    rating: 300,
     tier: 'beginner',
     description: 'Enthusiastic learner eager to improve',
     playStyle: 'Eager',
@@ -188,11 +187,11 @@ export const BOTS: Bot[] = [
     colors: { main: '#C084FC', deep: '#7E22CE', tint: '#F9F1FF' },
   },
 
-  // Intermediate tier (1400-1600)
+  // Intermediate tier (400-700)
   {
     id: 'sven-1400',
     name: 'Sven',
-    rating: 1400,
+    rating: 400,
     tier: 'intermediate',
     description: 'Strategic thinker with solid fundamentals',
     playStyle: 'Strategic',
@@ -202,7 +201,7 @@ export const BOTS: Bot[] = [
   {
     id: 'nina-1500',
     name: 'Nina',
-    rating: 1500,
+    rating: 500,
     tier: 'intermediate',
     description: 'Balanced player with good positional sense',
     playStyle: 'Positional',
@@ -212,7 +211,7 @@ export const BOTS: Bot[] = [
   {
     id: 'oscar-1500',
     name: 'Oscar',
-    rating: 1500,
+    rating: 600,
     tier: 'intermediate',
     description: 'Tactical player who loves combinations',
     playStyle: 'Tactical',
@@ -222,7 +221,7 @@ export const BOTS: Bot[] = [
   {
     id: 'kristy-1600',
     name: 'Kristy',
-    rating: 1600,
+    rating: 700,
     tier: 'intermediate',
     description: 'Precise and methodical in her approach',
     playStyle: 'Precise',
@@ -230,11 +229,11 @@ export const BOTS: Bot[] = [
     emoji: '🎯',
   },
 
-  // Advanced tier (1700-2000)
+  // Advanced tier (800-1000, plus Ember at 2000)
   {
     id: 'viktor-1700',
     name: 'Kai',
-    rating: 1700,
+    rating: 800,
     tier: 'advanced',
     description: 'Aggressive attacker seeking sharp positions',
     playStyle: 'Aggressive',
@@ -244,7 +243,7 @@ export const BOTS: Bot[] = [
   {
     id: 'elena-1800',
     name: 'Blaze',
-    rating: 1800,
+    rating: 900,
     tier: 'advanced',
     description: 'Creative player with deep calculation skills',
     playStyle: 'Creative',
@@ -254,7 +253,7 @@ export const BOTS: Bot[] = [
   {
     id: 'kenji-1900',
     name: 'Vulcan',
-    rating: 1900,
+    rating: 1000,
     tier: 'advanced',
     description: 'Disciplined and patient, grinds out wins',
     playStyle: 'Endgame',

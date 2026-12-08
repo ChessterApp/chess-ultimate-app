@@ -38,6 +38,15 @@ describe('CHESSTER_ROSTER', () => {
     expect(bots).toEqual(BOTS);
   });
 
+  it('puts the 11 weakest bots on the calibrated ladder ratings, keeping Ember and the masters', () => {
+    expect(getRosterBots(CHESSTER_ROSTER).map((b) => [b.name, b.rating])).toEqual([
+      ['Luna', 50], ['Rex', 100], ['Milo', 200], ['Zara', 300],
+      ['Sven', 400], ['Nina', 500], ['Oscar', 600], ['Kristy', 700],
+      ['Kai', 800], ['Blaze', 900], ['Vulcan', 1000], ['Ember', 2000],
+      ['Capa', 2100], ['Magician', 2300], ['Kaspar', 2400], ['Magnus', 2600],
+    ]);
+  });
+
   it('has the four tier sections in order with their tier worlds', () => {
     expect(CHESSTER_ROSTER.sections.map((s) => s.key)).toEqual(['beginner', 'intermediate', 'advanced', 'master']);
     for (const s of CHESSTER_ROSTER.sections) {
