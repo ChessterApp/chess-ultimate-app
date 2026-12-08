@@ -28,7 +28,7 @@ import { useChromeVisibility } from '@/components/ChromeVisibilityContext'
 import { botName, playText } from '@/lib/botI18n'
 import { fredoka } from '@/lib/fonts'
 import type { Bot } from '@/data/bots'
-import { gameTheme, getRosterBotById } from '@/data/bots'
+import { botEngine, gameTheme, getRosterBotById } from '@/data/bots'
 import { useBotRoster } from '@/hooks/useBotRoster'
 import type { Key } from 'chessground/types'
 
@@ -284,8 +284,9 @@ export default function PlayPage() {
       const currentFen = chess.fen()
       let selectedMove: string
 
-      if (selectedBot.rating <= 2000) {
-        // Maia (ELO 300-2000). evaluatePosition transparently uses the server
+      const engine = botEngine(selectedBot)
+      if (engine.kind === 'maia') {
+        // Maia (bots <= 2000 + pinned coaches). evaluatePosition transparently uses the server
         // fallback when the local model isn't ready, so a move always comes back.
         if (status !== 'ready' && !engineWaitTracked.current) {
           engineWaitTracked.current = true
@@ -299,8 +300,8 @@ export default function PlayPage() {
         // elo_oppo mirrors elo_self: the model plays most naturally when it
         // believes the matchup is symmetric, especially at low ratings.
         // Ladder ratings use their calibrated Maia input + mistake layer.
-        const ladder = ladderEntry(selectedBot.rating)
-        const maiaElo = ladder?.maiaInput ?? selectedBot.rating
+        const ladder = selectedBot.engine ? null : ladderEntry(selectedBot.rating)
+        const maiaElo = ladder?.maiaInput ?? engine.maiaInput
         const evaluation = await evaluatePosition(currentFen, maiaElo, maiaElo)
 
         if (!evaluation || !evaluation.policy) {
@@ -313,7 +314,7 @@ export default function PlayPage() {
           ? choose(currentFen, evaluation.policy, ladder.mistakeParams ?? {})
           : selectMove(evaluation.policy, 1.0)
       } else {
-        // Stockfish (ELO 2100-2600). Never waits on Maia; the engine
+        // Stockfish (bots > 2000 + pinned coaches). Never waits on Maia; the engine
         // self-initializes if a move is requested before it's ready.
         if (stockfishPlay.status !== 'ready' && !engineWaitTracked.current) {
           engineWaitTracked.current = true
@@ -324,7 +325,7 @@ export default function PlayPage() {
           })
         }
 
-        const move = await stockfishPlay.getMove(currentFen, selectedBot.rating)
+        const move = await stockfishPlay.getMove(currentFen, engine.uciElo)
         if (!move) {
           console.error('No move returned from Stockfish')
           setThinking(false)

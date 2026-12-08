@@ -28,7 +28,20 @@ export interface Bot {
   portrait?: 'person'
   /** Full-bleed photo filling the whole card tile (uncropped, name overlaid, no body text). */
   cardPhoto?: string
+  /**
+   * Engine pinned for this bot, overriding the rating rule (Maia <= 2000, else
+   * Stockfish at the rating). Used by FIDE-calibrated coach bots.
+   */
+  engine?: BotEngine
 }
+
+/** Maia at `maiaInput` (elo_self = elo_oppo), or Stockfish at UCI_Elo `uciElo`. */
+export type BotEngine = { kind: 'maia'; maiaInput: number } | { kind: 'stockfish'; uciElo: number }
+
+/** The engine a bot plays on: its pinned engine, else Maia up to 2000 and Stockfish above. */
+export const botEngine = (bot: Bot): BotEngine =>
+  bot.engine ??
+  (bot.rating <= 2000 ? { kind: 'maia', maiaInput: bot.rating } : { kind: 'stockfish', uciElo: bot.rating })
 
 export const TIER_COLORS: Record<BotTier, string> = {
   beginner: '#6B7280',

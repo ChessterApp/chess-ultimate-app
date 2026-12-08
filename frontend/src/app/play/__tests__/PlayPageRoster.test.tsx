@@ -165,4 +165,27 @@ describe('PlayPage — roster-aware ?bot= restore', () => {
     const started = trackMock.mock.calls.find((c) => c[0] === 'bot_game_started');
     expect(started?.[1]).toMatchObject({ bot_id: 'luna-1100', roster: 'chesster' });
   });
+
+  it.each([
+    ['ce-coach-06', { stockfish: 1450 }],
+    ['ce-coach-01', { stockfish: 2400 }],
+    ['ce-coach-08', { maia: 2600 }],
+  ])('%s plays on its FIDE-calibrated engine', async (botId, want: { stockfish?: number; maia?: number }) => {
+    vi.useFakeTimers();
+    evaluatePositionMock.mockReset().mockResolvedValue({ policy: { e2e4: 1 } });
+    getMoveMock.mockReset().mockResolvedValue('e2e4');
+    orgState.slug = 'chess-empire';
+    const { getByTestId } = openAt(`?phase=setup&bot=${botId}`);
+    act(() => { fireEvent.click(getByTestId('color-black')); });
+    act(() => { fireEvent.click(getByTestId('play')); });
+    await act(async () => { vi.advanceTimersByTime(1000); });
+    vi.useRealTimers();
+    if (want.stockfish) {
+      expect(getMoveMock).toHaveBeenCalledWith(expect.any(String), want.stockfish);
+      expect(evaluatePositionMock).not.toHaveBeenCalled();
+    } else {
+      expect(evaluatePositionMock).toHaveBeenCalledWith(expect.any(String), want.maia, want.maia);
+      expect(getMoveMock).not.toHaveBeenCalled();
+    }
+  });
 });

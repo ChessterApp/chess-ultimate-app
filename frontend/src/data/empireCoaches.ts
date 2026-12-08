@@ -1,4 +1,4 @@
-import { CHESSTER_ROSTER, type Bot, type BotRoster, type BotTier, type TierWorld } from './bots'
+import { CHESSTER_ROSTER, type Bot, type BotEngine, type BotRoster, type BotTier, type TierWorld } from './bots'
 
 /** Chess Empire branded world (royal purple + gold) for the coach section. */
 export const EMPIRE_COACH_WORLD: TierWorld = {
@@ -55,6 +55,23 @@ const COACH_RATINGS: Record<number, number> = {
   8: 1100,
 }
 
+/**
+ * Engines calibrated against ~4,000 TWIC FIDE classical games (chesster-bots/fide,
+ * 2026-12-08), matched on average centipawn loss + blunder rate. Maia at its
+ * strongest input is the closest fit for 1100/1200; Stockfish (UCI_Elo, depth 12)
+ * for the rest. FIDE ratings need a higher UCI_Elo at the top (2100 -> 2400).
+ */
+const COACH_ENGINES: Record<number, BotEngine> = {
+  1: { kind: 'stockfish', uciElo: 2400 },
+  2: { kind: 'maia', maiaInput: 2600 },
+  3: { kind: 'stockfish', uciElo: 1500 },
+  4: { kind: 'stockfish', uciElo: 1600 },
+  5: { kind: 'stockfish', uciElo: 2450 },
+  6: { kind: 'stockfish', uciElo: 1450 },
+  7: { kind: 'stockfish', uciElo: 1800 },
+  8: { kind: 'maia', maiaInput: 2600 },
+}
+
 /** Full uncropped photos that fill the whole card tile. */
 const COACH_CARD_PHOTOS: Record<number, string> = {
   1: '/bots/ce-coach-01-tile.webp',
@@ -86,6 +103,7 @@ export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
     emoji: '🎓',
     world: EMPIRE_COACH_WORLD,
     portrait: 'person',
+    engine: COACH_ENGINES[n],
   }
 })
 
