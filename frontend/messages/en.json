@@ -3358,7 +3358,10 @@
     "paused": {
       "frozenBody": "Your school has paused your Chesster membership. Everything is on hold until it is active again — your progress is saved.",
       "checkAgain": "Check again",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "deleteAccount": "Delete account",
+      "privacy": "Privacy",
+      "terms": "Terms"
     }
   },
   "companion": {

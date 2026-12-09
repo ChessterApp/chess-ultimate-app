@@ -4,7 +4,7 @@
  * A `frozen` (school paused) or `expired` (online trial ended) membership is
  * fully paused: every page shows the "membership paused" screen (`/paused`,
  * rendered in place by `MembershipGate`), and only sign-in/sign-up, the paused
- * screen and the audience-specific upgrade page stay open. A personal
+ * screen, the upgrade pages, account deletion and the legal pages stay open. A personal
  * subscription lifts the pause. This module is the single source of truth for
  * that policy — a pure, React-free module so both client (gate, nav locks) and
  * server (route guard) layers share the exact same rules.
@@ -32,14 +32,18 @@ export const PAUSED_PATH = '/paused';
 
 /**
  * Routes a restricted member keeps: the paused screen, the upgrade funnel
- * (a personal plan lifts the pause) and sign-in/sign-up. Prefix-matched, so
- * `/upgrade/expired` and `/sign-in/factor-one` are allowed.
+ * (a personal plan lifts the pause), sign-in/sign-up, and the account-deletion
+ * and legal pages (app stores require in-app deletion to stay reachable).
+ * Prefix-matched, so `/upgrade/expired` and `/sign-in/factor-one` are allowed.
  */
 export const ALLOWED_RESTRICTED_ROUTES = [
   PAUSED_PATH,
   '/upgrade',
   '/sign-in',
   '/sign-up',
+  '/delete-account',
+  '/privacy',
+  '/terms',
 ] as const;
 
 /**

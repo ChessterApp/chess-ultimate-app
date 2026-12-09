@@ -95,6 +95,14 @@ describe('isRouteAllowed', () => {
     }
   });
 
+  it('restricted keeps account deletion and the legal pages open', () => {
+    for (const policy of [restricted, getAccessPolicy('expired')]) {
+      for (const path of ['/delete-account', '/privacy', '/terms']) {
+        expect(isRouteAllowed(policy, path)).toBe(true);
+      }
+    }
+  });
+
   it('restricted allows nested allowed routes (prefix match)', () => {
     expect(isRouteAllowed(restricted, '/upgrade/expired')).toBe(true);
     expect(isRouteAllowed(restricted, '/sign-in/factor-one')).toBe(true);

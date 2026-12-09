@@ -6,8 +6,8 @@
  * server guards redirect). It keeps the ways out: continue with a personal
  * plan (`policy.upgradePath` — a personal subscription lifts the pause), check
  * again once the school reactivates them (re-reads the membership, which is
- * never cached while paused, so access returns on that very request), and
- * sign out.
+ * never cached while paused, so access returns on that very request), sign
+ * out, and delete the account (app stores require it to stay reachable).
  */
 import { useTransition } from 'react';
 import Link from 'next/link';
@@ -66,6 +66,17 @@ export default function MembershipPaused() {
       >
         {t('paused.signOut')}
       </button>
+      <nav className="flex gap-4 text-xs text-gray-400 dark:text-gray-500">
+        <Link href="/delete-account" className="underline hover:text-gray-600">
+          {t('paused.deleteAccount')}
+        </Link>
+        <Link href="/privacy" className="underline hover:text-gray-600">
+          {t('paused.privacy')}
+        </Link>
+        <Link href="/terms" className="underline hover:text-gray-600">
+          {t('paused.terms')}
+        </Link>
+      </nav>
     </main>
   );
 }
