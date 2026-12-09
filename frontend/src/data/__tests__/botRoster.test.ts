@@ -71,7 +71,7 @@ describe('EMPIRE_ROSTER', () => {
       ['ce-coach-07', 'Shokan Okenovich', 1700],
       ['ce-coach-08', 'Tanirbergen Aibekovich', 1100],
       ['ce-coach-09', 'Zakir Anvarovich', 1400],
-      ['ce-coach-10', 'Coach 10', 2200],
+      ['ce-coach-10', 'Ali Alibekovich', 1500],
     ]);
     expect(bots.slice(10).map((b) => b.id)).toEqual(LEGACY_IDS);
     expect(EMPIRE_ROSTER.sections.slice(1)).toEqual(CHESSTER_ROSTER.sections);
@@ -81,7 +81,7 @@ describe('EMPIRE_ROSTER', () => {
     expect(EMPIRE_COACHES.map((b) => b.tier)).toEqual([
       'master', 'intermediate', 'intermediate', 'intermediate',
       'master', 'intermediate', 'advanced', 'intermediate',
-      'intermediate', 'master',
+      'intermediate', 'intermediate',
     ]);
     for (const coach of EMPIRE_COACHES) expect(coach.world).toBe(EMPIRE_COACH_WORLD);
   });
@@ -125,12 +125,12 @@ describe('getNextStrongerBot', () => {
 
   it('steps coaches up by rating and stops at the strongest instead of dropping to Luna', () => {
     const next = (n: number) => getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[n - 1])?.id ?? null;
-    // Ratings: 1→2100 2→1200 3→1400 4→1600 5→2200 6→1300 7→1700 8→1100 9→1400 10→2200
-    expect([8, 2, 6, 3, 9, 4, 7, 1, 5].map(next)).toEqual([
-      'ce-coach-02', 'ce-coach-06', 'ce-coach-03', 'ce-coach-09', 'ce-coach-04',
-      'ce-coach-07', 'ce-coach-01', 'ce-coach-05', 'ce-coach-10',
+    // Ratings: 1→2100 2→1200 3→1400 4→1600 5→2200 6→1300 7→1700 8→1100 9→1400 10→1500
+    expect([8, 2, 6, 3, 9, 10, 4, 7, 1].map(next)).toEqual([
+      'ce-coach-02', 'ce-coach-06', 'ce-coach-03', 'ce-coach-09', 'ce-coach-10',
+      'ce-coach-04', 'ce-coach-07', 'ce-coach-01', 'ce-coach-05',
     ]);
-    expect(getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[9])).toBeNull();
+    expect(getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[4])).toBeNull();
     expect(getNextStrongerBot(EMPIRE_ROSTER, BOTS[0])?.id).toBe('rex-1200');
   });
 

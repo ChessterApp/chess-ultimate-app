@@ -44,6 +44,7 @@ const COACH_NAMES: Record<number, string> = {
   7: 'Shokan Okenovich',
   8: 'Tanirbergen Aibekovich',
   9: 'Zakir Anvarovich',
+  10: 'Ali Alibekovich',
 }
 
 /** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
@@ -57,6 +58,7 @@ const COACH_RATINGS: Record<number, number> = {
   7: 1700,
   8: 1100,
   9: 1400,
+  10: 1500,
 }
 
 /**
@@ -75,6 +77,9 @@ const COACH_ENGINES: Record<number, BotEngine> = {
   7: { kind: 'stockfish', uciElo: 1800 },
   8: { kind: 'maia', maiaInput: 2600 },
   9: { kind: 'stockfish', uciElo: 1500 },
+  // No 1500 band was sampled; FIDE 1500 sits midway between the 1400 and 1600
+  // bands (ACPL ~33.0), which Stockfish hits midway between UCI_Elo 1500 and 1600.
+  10: { kind: 'stockfish', uciElo: 1550 },
 }
 
 /** Full uncropped photos that fill the whole card tile. */
