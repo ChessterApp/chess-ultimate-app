@@ -54,6 +54,7 @@ const COACH_RATINGS: Record<number, number> = {
   6: 1300,
   7: 1700,
   8: 1100,
+  9: 1400,
 }
 
 /**
@@ -71,6 +72,7 @@ const COACH_ENGINES: Record<number, BotEngine> = {
   6: { kind: 'stockfish', uciElo: 1450 },
   7: { kind: 'stockfish', uciElo: 1800 },
   8: { kind: 'maia', maiaInput: 2600 },
+  9: { kind: 'stockfish', uciElo: 1500 },
 }
 
 /** Full uncropped photos that fill the whole card tile. */
