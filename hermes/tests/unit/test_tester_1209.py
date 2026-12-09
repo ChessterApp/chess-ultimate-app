@@ -176,3 +176,25 @@ def test_a_pasted_game_is_judged_by_its_record():
     line = ac.CheckContext.from_fens([chess.STARTING_FEN], ["1. e4 e5 2. Nf3"], question="что тут?")
     line.language = "ru"
     assert p1.run_answer(["Чёрная ладья заняла открытую линию."], line)[-1][1] == []
+
+
+# The rewrite of «открытая линия» said the same by a verb (stand 09.12, the third run: three reviews of twelve).
+@pytest.mark.parametrize("sentence, part", [
+    ("Ты отдал преимущество двух слонов и открыл сопернику линию «b» для ладьи.", "b-file was not opened"),
+    ("Ты просто подарил сопернику преимущество двух слонов и открыл его ладье линию «b».", "b-file was not opened"),
+    ("Ты бесплатно помог ладье соперника выйти на открывающуюся вертикаль.", "no file was opened"),
+    ("После 5...Rxb8 линия b открылась для чёрной ладьи.", "b-file was not opened"),
+    ("Ход 5. Bxb8 вскрыл линию b.", "b-file was not opened"),
+])
+def test_a_line_that_no_pawn_left_was_not_opened(sentence, part):
+    issues = _issues(GAME, sentence)
+    assert issues and any(part in i for i in issues), issues
+
+
+def test_a_line_a_pawn_left_was_opened_and_a_diagonal_is_no_file():
+    for sentence in ("Ты открыл линию для слона c8.", "Чтобы открыть линию для ладьи, чёрным нужно разменять пешки.",
+                     "Ты не открыл сопернику ни одной линии.", "Чёрная ладья после этого только активизировалась по линии «b»."):
+        assert _issues(GAME, sentence) == [], sentence
+    for sentence in ("Размен 3...cxd4 открыл чёрным линию c.", "Ты открыл сопернику линию c для ладьи."):
+        assert _issues(SICILIAN, sentence) == [], sentence
+    assert "h-file was not opened" in _issues(SICILIAN, "Ты открыл сопернику линию h.")[0]

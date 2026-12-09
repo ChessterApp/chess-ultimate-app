@@ -14,6 +14,9 @@ What is judged here, by the board alone (no search):
     came to is not one;
   * a line named by its letter: called open in a sentence that wrote a move — on the board after that move; else, and
     for a half-open one — false when the file was so in no position of the turn's games.
+  * a line told as opened by a verb («открыл сопернику линию «b»», «линия b открылась», «вскрыл линию») — false
+    when pawns of both sides stood on it in every one of those positions: a line opens when a pawn leaves it. The
+    rewrite of «открытая линия» said exactly this on the stand, until it was judged too.
 
 The board the sentence is about is the one after the move it wrote: the move of the game's record when it is written
 with its number («после 11...Re8» is the 22nd half-move, though Re8 was legal on a dozen boards before), every place
@@ -49,6 +52,22 @@ _OPEN = [
                r"(?:\s+[*«\"']*(?P<f>[a-h])[*»\"']*(?![a-zа-я0-9]))?", re.IGNORECASE),
     re.compile(_W + r"(?P<k>half-open|semi-open|open)\s+(?:[*\"']*(?P<f>[a-h])[*\"']*-)?files?" + _E, re.IGNORECASE),
 ]
+# The same thing said by a verb: «открыл сопернику линию «b» для ладьи», «вскрыл линию b», «линия b открылась»,
+# «выйти на открывающуюся вертикаль», "opened the b-file" — what the rewrite of «открытая линия» turned into on the
+# stand (09.12, three reviews of twelve). A line is opened by a pawn leaving it: one that kept both sides' pawns in
+# every position was not.
+_OPENED_VERB = (r"(?:открыл[аи]?|открывает|открывают|открываешь|вскрыл[аи]?|вскрывает|вскрывают|вскрываешь|открыв|вскрыв|"
+                r"открывающ\w+|открывш\w+|вскрывш\w+)")
+_LINE_RU = r"(?:лини\w+|вертикал\w+)(?:\s+[*«\"']*(?P<f>[a-h])[*»\"']*(?![a-zа-я0-9]))?"
+_OPENED = [
+    re.compile(_W + r"(?P<k>" + _OPENED_VERB + r")" + _E + r"(?:\s+(?!лини|вертикал)[а-яa-z]+){0,3}?\s+" + _LINE_RU, re.IGNORECASE),
+    re.compile(_W + _LINE_RU + r"\s+(?P<k>открылась|открылись|вскрылась|вскрылись|открыта|вскрыта)" + _E, re.IGNORECASE),
+    re.compile(_W + r"(?P<k>opened|opens|opening)\s+(?:up\s+)?(?:the|a|an)?\s*(?:[*\"']*(?P<f>[a-h])[*\"']*-)?files?" + _E,
+               re.IGNORECASE),
+]
+# «Открыл линию для слона» is a diagonal.
+_DIAGONAL = re.compile(_W + r"(?:для\s+(?:[а-я]+\s+)?слон\w+|слону|слонам|диагонал\w+|for\s+(?:the\s+|your\s+|his\s+)?bishop\w*|"
+                       r"diagonal\w*)" + _E, re.IGNORECASE)
 # The piece the line is told of, in the same stretch of the sentence: «ладье занять открытую линию», «открытую
 # линию «b» для ладьи».
 _PIECE_BEFORE = re.compile(_W + _PIECE + _E + r"[^.!?;:()]{0,70}$", re.IGNORECASE)
@@ -249,6 +268,30 @@ def judge(text: str, ctx) -> list[str]:
     # The boards a claim must be false on. A move of the record: the boards after it. A move of a line the sentence
     # wrote: those and every position of the games (the claim may be about either). No move: see below.
     stood = [board for board, _ in scenes] + ([] if played else record)
+
+    # A line told as opened by a verb: it must have lost a pawn — be open or half-open — somewhere on the boards the
+    # sentence stands on (with no move written: in some position of the turn's games).
+    anchored = bool(scenes or now or _GAME_TALK.search(text))
+    for rx in _OPENED:
+        for m in rx.finditer(text):
+            if not anchored or denied_before(text, m.start("k"), window=18):
+                continue
+            clause = _clause(text, m.start(), m.end())
+            if _RULE.search(clause) or _DIAGONAL.search(text[m.start():m.end() + 28]):
+                continue
+            boards = stood if scenes else ([current] if now else record)
+            if not boards:
+                continue
+            if m["f"]:
+                f = "abcdefgh".index(m["f"].lower())
+                if all(file_kind(b, f) == "closed" for b in boards) and ("opened", f) not in seen:
+                    seen.add(("opened", f))
+                    issues.append(f"the {m['f'].lower()}-file was not opened: pawns of both sides stand on it — "
+                                  f"{_pawns(boards[-1], f)} (a file opens when a pawn leaves it)")
+            elif all(file_kind(b, f) == "closed" for b in boards for f in range(8)) and ("opened", None) not in seen:
+                seen.add(("opened", None))
+                issues.append("no file was opened: pawns of both sides stand on every file "
+                              "(a file opens when a pawn leaves it)")
 
     for rx in _OPEN:
         for m in rx.finditer(text):

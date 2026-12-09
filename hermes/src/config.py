@@ -605,8 +605,8 @@ DETECTOR_DEFAULTS = {
     # 09.12 (src/open_line_claims.py): an open or half-open line that the board the sentence is about does not have —
     # «после 5...Лxb8 … позволил чёрной ладье занять открытую линию» with pawns on b2 and b7 and on every other file
     # (tester 09.12, the review of a game against the coach); «подарил ладье чёрных открытую линию «b»», «полуоткрытую
-    # линию «b» для ладьи» (stand 09.12, six reviews of that game out of ten). By the boards of the game's record: no
-    # search.
+    # линию «b» для ладьи» (stand 09.12, six reviews of that game out of ten); «открыл сопернику линию «b»» — the
+    # same by a verb. By the boards of the game's record: no search.
     "open_line_absent": "on",
 }
 RELATION_DETECTORS = frozenset({
