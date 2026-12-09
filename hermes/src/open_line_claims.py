@@ -5,21 +5,28 @@ game where pawns stood on b2 and b7, and on every other file too. ``answer_check
 named by its letter, and only when the student asked about files or the sentence says «сейчас»; a review tells the
 same thing after a move of the game and with no letter at all. A child remembers the word by such a sentence.
 
+The same game on the stand (09.12): six reviews out of ten said it, in other words each time — «подарил сопернику
+полуоткрытую линию «b» для ладьи», «подарил ладье чёрных открытую линию «b»», «открытую линию для ладьи».
+
 What is judged here, by the board alone (no search):
-  * a rook or a queen said to stand on, take or be given an open (half-open) line, the line not named — false when
-    the board the sentence is about has no such file at all, and, when the move the sentence wrote is that piece's
-    own and the sentence tells it as done, when the file the piece came to is not one;
-  * a line named by its letter and called open in a sentence that wrote a move — judged on the board after it.
+  * an open (half-open) line with no letter — false when the board the sentence is about has no such file at all;
+    and, when a rook or a queen is told to have taken it by the very move the sentence wrote, when the file the piece
+    came to is not one;
+  * a line named by its letter: called open in a sentence that wrote a move — on the board after that move; else, and
+    for a half-open one — false when the file was so in no position of the turn's games.
 
-The board the sentence is about is the one after the move it wrote (``CheckContext.scene`` of this very sentence),
-else the board now. Without a written move «no such file» is said only when no position of the turn's games had
-one (the game against the coach, a pasted or loaded game — by their records): a file open ten moves ago may have been
-closed by a capture since.
+The board the sentence is about is the one after the move it wrote: the move of the game's record when it is written
+with its number («после 11...Re8» is the 22nd half-move, though Re8 was legal on a dozen boards before), every place
+of the record that has the move when it is not, else the board the answer check walked to (``CheckContext.scene``).
+With no move and no «сейчас», «no such file» is said only when no position of the turn's games had one — the game
+against the coach, a pasted or loaded game, by their records: a file open ten moves ago may have been closed by a
+capture since.
 
-Not judged: a rule («ладьи любят открытые линии», «ладью ставят на открытую линию»), advice and plans, a condition
-or a future other than the sentence's own «после <ход>», another game, a denial («открытой линии нет»). A half-open
-line named by its letter stays with ``_file_issues``: opening theory says «чёрные получают полуоткрытую линию c»
-right after 1...c5, long before the exchange that makes it one.
+Not judged: a sentence that is about no board («ладья сильна на открытой линии», «открытая линия — это линия без
+пешек» — nothing in it names a side, the student or a move), a rule, advice and a plan, a condition or a future
+other than the sentence's own «после <ход>», another game, a denial («открытой линии нет»). A half-open line named
+by its letter is never judged on one board: opening theory says «чёрные получают полуоткрытую линию c» right after
+1...c5, long before the exchange that makes it one.
 """
 
 from __future__ import annotations
@@ -30,34 +37,42 @@ from typing import Optional
 import chess
 
 from src.board_rules import file_kind
-from src.claim_scope import CONDITIONAL, NOW, denied_before
+from src.claim_scope import NOW, denied_before
 
 _W = r"(?<![а-яa-zәғқңөұүһі])"
 _E = r"(?![а-яa-zәғқңөұүһі])"
 
 _PIECE = (r"(?P<p>лад(?:ья|ьи|ье|ью|ьей|ьею|ей|ьям|ьями|ьях)|ферз(?:ь|я|ю|ем|е|и|ей|ям|ями)|rooks?|queens?)")
-_OPEN_RU = (r"(?P<k>(?:полу)?открыт(?:ая|ой|ую|ою|ые|ых|ым|ыми))\s+(?:лини\w+|вертикал\w+)"
-            r"(?:\s+[*«\"']*(?P<f>[a-h])[*»\"']*(?![a-zа-я0-9]))?")
-_OPEN_EN = r"(?P<k>half-open|semi-open|open)\s+(?:[*\"']*(?P<f>[a-h])[*\"']*-)?files?"
-_GAP = r"[^.!?;:()]{0,70}?"
-# The piece and then the line («ладье занять открытую линию», "the rook on the open file"), or the line and then
-# the piece («открытую линию заняла ладья»).
-_PAIRS = [
-    re.compile(_W + _PIECE + _E + _GAP + _W + _OPEN_RU, re.IGNORECASE),
-    re.compile(_W + _OPEN_RU + _GAP + _W + _PIECE + _E, re.IGNORECASE),
-    re.compile(_W + _PIECE + _E + _GAP + _W + _OPEN_EN + _E, re.IGNORECASE),
-    re.compile(_W + _OPEN_EN + _E + _GAP + _W + _PIECE + _E, re.IGNORECASE),
+# «открытую линию», «полуоткрытая линия «b»», «открытые линии»; "the open file", "a half-open b-file".
+_OPEN = [
+    re.compile(_W + r"(?P<k>(?:полу)?открыт(?:ая|ой|ую|ою|ые|ых|ым|ыми))\s+(?:лини\w+|вертикал\w+)"
+               r"(?:\s+[*«\"']*(?P<f>[a-h])[*»\"']*(?![a-zа-я0-9]))?", re.IGNORECASE),
+    re.compile(_W + r"(?P<k>half-open|semi-open|open)\s+(?:[*\"']*(?P<f>[a-h])[*\"']*-)?files?" + _E, re.IGNORECASE),
 ]
-# A line named by its letter, with no piece: «у чёрных открытая линия b», "the open b-file".
-_NAMED = [
-    re.compile(_W + r"(?P<k>открыт(?:ая|ой|ую|ою))\s+(?:лини\w+|вертикал\w+)\s+[*«\"']*(?P<f>[a-h])[*»\"']*(?![a-zа-я0-9])",
-               re.IGNORECASE),
-    re.compile(_W + r"(?P<k>open)\s+[*\"']*(?P<f>[a-h])[*\"']*-file" + _E, re.IGNORECASE),
-]
+# The piece the line is told of, in the same stretch of the sentence: «ладье занять открытую линию», «открытую
+# линию «b» для ладьи».
+_PIECE_BEFORE = re.compile(_W + _PIECE + _E + r"[^.!?;:()]{0,70}$", re.IGNORECASE)
+_PIECE_AFTER = re.compile(r"^[^.!?;:()]{0,40}?" + _W + _PIECE + _E, re.IGNORECASE)
+# The sentence is about the game in front of the student — their move, the opponent's, a side: «ты подарил
+# сопернику открытую линию», «у чёрных полуоткрытая линия b». «Ладья сильна на открытой линии» is about no board.
+_GAME_TALK = re.compile(
+    _W + r"(?:ты|тебе|тебя|тобой|тво[яеюйи]\w*|вы|вам|вас|ваш\w*|соперник\w*|противник\w*|бел\w+|ч[её]рн\w+|"
+    r"you|your|opponent\w*|white|black)" + _E, re.IGNORECASE)
+# A condition, a future or a habit — not what stands on the board: «если разменять пешки, ладья займёт открытую
+# линию», «после размена откроется линия». Narrower than src/claim_scope.CONDITIONAL: «коня, который пока ничего не
+# делал», «даже ладья…» are no conditions (stand 09.12 — «пока» let «подарил чёрным полуоткрытую линию «b»» through).
+_CONDITION = re.compile(
+    _W + r"(?:после|если|когда|тогда|будет|будут|будешь|бы|сможе\w+|смогу\w+|займ[её]т|займут|займ[её]шь|получит|получат|"
+    r"получишь|встанет|встанут|станет|окажется|получится|выйдет|откроется|откроют\w*|вскроет\w*|вскроют\w*|"
+    r"представь\w*|допустим|скажем|обычно|всегда|никогда|в\s+общем|по\s+правилам|"
+    r"after|if|when|once|then|would|will|could|should|can|may|might|were|instead|imagine|suppose|unless|usually|"
+    r"always|never|in\s+general)" + _E, re.IGNORECASE)
 # A rule, advice or a plan — not a statement of what stands on this board.
 _RULE = re.compile(
     _W + r"(?:надо|нужно|следует|лучше|стоит\s+(?:по)?став\w+|любят|любит|должн\w+|важно|старай\w+|стрем\w+|правил\w+|"
-    r"принцип\w*|ставят|ставь\w*|ставить|поставить|поставь\w*|займи\w*|план\w*|иде[яюи]\w*|цел[ьи]\w*|чтобы|"
+    r"принцип\w*|ставят|ставь\w*|ставить|поставить|поставь\w*|займи\w*|план\w*|цел[ьи]\w*|чтобы|"
+    # «Идея — занять линию», «основная идея чёрных…», not «размен — не лучшая идея: к тому же ладья заняла…»
+    r"(?:основн\w+|главн\w+|тво[яюей]\w*|ваш\w+|их|его|е[её])\s+иде[яюи]\w*|(?<=^)\W*иде[яюи]\w*|"
     r"хочет|хотят|хочешь|собира\w+|мог(?:ла|ли|ут)?\s+бы|"
     r"should|ought|belongs?|loves?|likes?|rule|principle|plan\w*|idea|aim\w*|want\w*|in\s+order\s+to)" + _E,
     re.IGNORECASE)
@@ -174,8 +189,10 @@ def _records(ctx) -> list:
     return walks
 
 
-def _scenes(text: str, ctx, walks: list) -> list:
-    """The boards the sentence may stand on, each with the move that led to it: [(board, move)].
+def _scenes(text: str, ctx, walks: list) -> tuple:
+    """The boards the sentence may stand on, each with the move that led to it — [(board, move)] — and whether they
+    are positions of the games' records (True) or of a line the sentence wrote («лучше было 5.c3, а так ты подарил
+    открытую линию»: the claim may be about the game, not about the board after c3).
 
     A move written with its number that a record has at that place is that move of the game — «после 11...Re8»
     is the board after the 22nd half-move, though Re8 was legal on a dozen boards before it. A move of a record
@@ -187,21 +204,29 @@ def _scenes(text: str, ctx, walks: list) -> list:
         numbered += [(walk[ply][1], walk[ply][2]) for walk in walks
                      if 0 <= ply < len(walk) and walk[ply][0] == _plain_san(m["san"])]
     if numbered:
-        return numbered
+        return numbered, True
     scene = getattr(ctx, "scene", None)
     if scene is None or getattr(ctx, "scene_age", 9) != 0:
-        return []
+        return [], False
     san = _plain_san(getattr(ctx, "scene_san", "") or "")
     played = [(board, move) for walk in walks for told, board, move in walk if told == san]
     if played:
-        return played
+        return played, True
     trail = getattr(ctx, "scene_trail", None) or []
-    return [(scene, trail[-1][2] if trail else None)]
+    return [(scene, trail[-1][2] if trail else None)], False
 
 
 # «Открытой линии для ладьи здесь нет», "there is no open file for the rook": a denial after the words.
 _DENIED_AFTER = re.compile(r"^[^.!?;]{0,40}?" + _W + r"(?:нет|не\s+было|отсутству\w+|не\s+существует|isn'?t\s+there|does\s+not\s+exist)" + _E,
                            re.IGNORECASE)
+
+
+def _clause(text: str, start: int, end: int) -> str:
+    """The stretch of the sentence the claim stands in, between commas, colons and semicolons: a rule word of
+    another clause («отдавать слона не стоило, лучше было c3: теперь у чёрных открытая линия») says nothing of it."""
+    left = max(text.rfind(ch, 0, start) for ch in ",;:")
+    rights = [i for i in (text.find(ch, end) for ch in ",;:") if i != -1]
+    return text[left + 1:min(rights) if rights else len(text)]
 
 
 def judge(text: str, ctx) -> list[str]:
@@ -213,52 +238,71 @@ def judge(text: str, ctx) -> list[str]:
     if _OTHER_GAME.search(text):
         return []
     walks = _records(ctx)
-    scenes = _scenes(text, ctx, walks)
+    scenes, played = _scenes(text, ctx, walks)
     plain = _AFTER_MOVE.sub(" ", text, count=1) if scenes else text
-    if CONDITIONAL.search(plain) or _RULE.search(plain):
+    if _CONDITION.search(plain):
         return []
     issues: list[str] = []
     seen: set = set()
+    now = bool(NOW.search(text))
+    record = [board for walk in walks for _, board, _ in walk]
+    # The boards a claim must be false on. A move of the record: the boards after it. A move of a line the sentence
+    # wrote: those and every position of the games (the claim may be about either). No move: see below.
+    stood = [board for board, _ in scenes] + ([] if played else record)
 
-    def denied(m, group: str) -> bool:
-        return bool(denied_before(text, m.start(group), window=18) or _DENIED_AFTER.match(text[m.end():]))
-
-    # A line named by its letter, in a sentence standing on a move it wrote.
-    if scenes:
-        for rx in _NAMED:
-            for m in rx.finditer(text):
-                if denied(m, "k"):
-                    continue
-                f = "abcdefgh".index(m["f"].lower())
-                if any(file_kind(board, f) == "open" for board, _ in scenes) or ("named", f) in seen:
-                    continue
-                seen.add(("named", f))
-                board = scenes[-1][0]
-                issues.append(f"the {m['f'].lower()}-file is {file_kind(board, f)}, not open — pawns stand on it: {_pawns(board, f)}")
-
-    for rx in _PAIRS:
+    for rx in _OPEN:
         for m in rx.finditer(text):
-            if m["f"]:
-                continue  # named: judged above, or by answer_check_rules._file_issues
-            if denied(m, "k") or denied_before(text, m.start("p"), window=18):
+            if denied_before(text, m.start("k"), window=18) or _DENIED_AFTER.match(text[m.end():]):
                 continue
-            piece = PIECES.get(m["p"].lower()[:3])
-            if piece is None:
-                continue
+            if _RULE.search(_clause(text, m.start(), m.end())):
+                continue  # «ладью нужно ставить на открытую линию», «план чёрных — занять открытую линию»
             half = _half(m["k"].lower())
-            colour = _colour(text, m.start("p"), m.end("p"), ctx)
-            now = bool(NOW.search(text))
-            if not (scenes or now or colour is not None or _ON_SQUARE.match(text, m.end("p"))):
-                continue  # «ладья сильна на открытой линии»: nothing ties it to this board
             word = "half-open" if half else "open"
+            before = _PIECE_BEFORE.search(text[:m.start()])
+            after = None if before else _PIECE_AFTER.match(text[m.end():])
+            told = before or after
+            piece = PIECES.get(told["p"].lower()[:3]) if told else None
+            colour = None
+            on_square = False
+            if told:
+                start = told.start("p") if before else m.end() + told.start("p")
+                end = told.end("p") if before else m.end() + told.end("p")
+                if denied_before(text, start, window=18):
+                    continue
+                colour = _colour(text, start, end, ctx)
+                on_square = bool(_ON_SQUARE.match(text, end))
+            if not (scenes or now or colour is not None or on_square or _GAME_TALK.search(text)):
+                continue  # «ладья сильна на открытой линии»: nothing ties it to this board
+
+            if m["f"]:
+                # A line named by its letter. Called open in a sentence standing on a move it wrote: the board after
+                # that move. Else, and for a half-open one (opening talk says «чёрные получают полуоткрытую линию c»
+                # right after 1...c5): false only when no position of the turn's games had the file so. With «сейчас»
+                # and no move it is answer_check_rules._file_issues' to judge.
+                f = "abcdefgh".index(m["f"].lower())
+                if scenes and not half:
+                    boards = stood
+                elif record and not now:
+                    boards = record
+                else:
+                    continue
+                if any(_fits(b, f, half, colour) for b in boards) or ("named", f, half) in seen:
+                    continue
+                seen.add(("named", f, half))
+                board = boards[-1]
+                issues.append(f"the {m['f'].lower()}-file is {file_kind(board, f)}, not {word} — pawns stand on it: "
+                              f"{_pawns(board, f)}" + ("" if scenes and played and not half else
+                                                      f" (it was {word} in no position of this game)"))
+                continue
+
             # 1. No such file at all — on the boards the sentence stands on; with no move written and no «сейчас»,
-            # on no board of the game's record (the sentence may be about any moment of it).
+            # on no board of the turn's games (the sentence may be about any moment of them).
             if scenes:
-                boards = [board for board, _ in scenes]
+                boards = stood
             elif now:
                 boards = [current]
             else:
-                boards = [board for walk in walks for _, board, _ in walk]
+                boards = record
             if not boards:
                 continue
             if not any(_fits(b, f, half, colour) for b in boards for f in range(8)):
@@ -270,7 +314,7 @@ def judge(text: str, ctx) -> list[str]:
                                   f"(an open file has no pawns at all, a half-open one has none of the side's own)")
                 continue
             # 2. The sentence's own move is this piece's, and it is told as done: the file it came to.
-            if not scenes or not _DONE.search(text):
+            if piece is None or not scenes or not (played or not record) or not _DONE.search(text):
                 continue
             wrong = []
             for board, move in scenes:

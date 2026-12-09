@@ -40,10 +40,53 @@ def test_an_open_line_the_board_does_not_have_is_not_told(sentence, part):
     assert issues and any(part in i for i in issues), issues
 
 
+# What the model said of the same game on the stand, 6 reviews out of 10 (09.12): the line by its letter, half-open,
+# the rook after it, no rook at all.
+@pytest.mark.parametrize("sentence, part", [
+    ("Bxb8 отдал активного развитого слона за коня, подарив сопернику преимущество двух слонов и полуоткрытую линию "
+     "«b» для ладьи.", "b-file is closed, not half-open"),
+    ("В лондонской системе чернопольный слон — твоя гордость, и отдавать его за коня без конкретной выгоды не стоит: "
+     "ты просто подарил сопернику преимущество двух слонов и открытую линию для ладьи.", "no open file"),
+    ("Ты без вынужденной причины отдал своего активного чернопольного слона за коня и заодно бесплатно подарил ладье "
+     "черных открытую линию «b».", "b-file is closed, not open"),
+    ("Размен на b8 — не лучшая идея: к тому же ладья чёрных бесплатно заняла полуоткрытую линию «b».",
+     "b-file is closed, not half-open"),
+    ("Теперь у чёрных преимущество двух слонов и полуоткрытая линия «b» для ладьи.", "b-file is closed, not half-open"),
+    ("Ты подарил сопернику открытую линию.", "no open file"),
+    # a word of advice in another clause does not make the claim a rule
+    ("Лучше было сыграть 5.c3, а так ты подарил чёрным открытую линию для ладьи.", "no open file"),
+    # «пока» here is no condition (the second stand run: the sentence passed)
+    ("Ты сам отдал сильного активного чернопольного слона за коня, который пока ничего не делал, и подарил чёрным "
+     "полуоткрытую линию «b» для ладьи.", "b-file is closed, not half-open"),
+])
+def test_the_stand_sentences_are_not_told(sentence, part):
+    issues = _issues(GAME, sentence)
+    assert issues and any(part in i for i in issues), issues
+
+
+# 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6: the c-file is half-open for Black, the d-file for White.
+SICILIAN = "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6"
+
+
+def test_a_line_that_is_what_it_is_called_stays():
+    for sentence in ("У чёрных полуоткрытая линия c для ладьи.", "У тебя полуоткрытая линия d.",
+                     "После 3...cxd4 чёрные получили полуоткрытую линию c."):
+        assert _issues(SICILIAN, sentence) == [], sentence
+    assert "c-file" in _issues(SICILIAN, "Чёрные получили открытую линию c.")[0]
+    assert "e-file is closed, not half-open" in _issues(SICILIAN, "У чёрных полуоткрытая линия e.")[0]
+
+
 @pytest.mark.parametrize("sentence", [
+    "Ладья сильна на открытой линии.",
+    "Запомни: открытая линия — это линия без пешек.",
+    "Открытых линий в этой позиции пока нет, так что ладьям некуда спешить.",
+    "У тебя пока нет открытой линии для ладьи.",
+    "Идея — занять ладьёй открытую линию.",
     "Ладьи любят открытые линии.",
     "Ладью нужно ставить на открытую линию.",
     "Если разменять пешки на d5, чёрная ладья займёт открытую линию.",
+    "После размена на d5 у чёрных будет открытая линия для ладьи.",
+    "Когда пешки исчезнут, твоя ладья получит открытую линию.",
     "Открытой линии для ладьи здесь нет.",
     "Чёрная ладья пока не заняла открытую линию.",
     "В партии Морфи белая ладья заняла открытую линию.",
