@@ -1058,16 +1058,24 @@ export default function CoachPage() {
     setGameDialogOpen(false);
     setGameError(null);
   }, []);
+  /** Bumped by every finished answer: the session's name may have changed with it (see the title below). */
+  const [answers, countAnswer] = useReducer((n: number) => n + 1, 0);
   const handleAssistantReply = useCallback((text: string) => {
     if (gameRef.current) setCoachLine(coachRemark(text) || null);
+    countAnswer();
   }, []);
 
   // The study board's moves for the mobile move strip (the hook keeps positions).
   const studyMoves = useMemo(() => sanMoves(board.fens), [board.fens]);
 
   // The mobile context bar's title: the session's name, or its first question.
-  // Re-read when the sessions sheet closes (it may have been renamed there).
+  // Re-read when the sessions sheet closes (it may have been renamed there), after every answer and when a game
+  // begins or ends: the server names the session by what is in it now — the first question once there is one, the
+  // latest game against the coach. Read once, the bar kept «Позиция: король и пешка — король» of the pasted
+  // position through three games (tester 09.12).
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
+  /** A game is named by its moves: it has a name of its own from the first one. */
+  const gameBegun = (game?.moves?.length ?? 0) > 0;
   useEffect(() => {
     if (isDesktop || sessionsOpen) return;
     if (!sessionId) {
@@ -1082,7 +1090,7 @@ export default function CoachPage() {
     return () => {
       cancelled = true;
     };
-  }, [isDesktop, sessionId, sessionsOpen]);
+  }, [isDesktop, sessionId, sessionsOpen, answers, game?.board_id, game?.status, gameBegun]);
 
   if (!isLoaded || subscription.loading) {
     return <LoadingScreen isVisible={true} />;

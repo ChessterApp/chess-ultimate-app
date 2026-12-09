@@ -283,6 +283,7 @@ PLAN_NAMES = {
     "review_unlisted",  # 03.12 (src/review_claims.py)
     "win_called_draw",  # 07.12 (src/win_claims.py)
     "side_of_unknown_game",  # 08.12 (src/side_claims.py)
+    "open_line_absent",  # 09.12 (src/open_line_claims.py)
 }
 
 

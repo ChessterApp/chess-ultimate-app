@@ -98,15 +98,36 @@ def _game_boards(session) -> list:
             and (getattr(b, "pgn", None) or "").strip()]
 
 
-def game_label(session) -> str:
-    """«1.e4 e5 2.Nf3 Nc6 … 1-0» of the session's latest game against the coach, or ""."""
+def game_label(session, lang: Optional[str] = None) -> str:
+    """The session's latest game against the coach as its name, or "": «1.e4 e5 2.Nf3 Nc6 … 1-0» for a game from the
+    initial position; «Позиция: король и пешка — король · 1-0» for one started from a set position — its first
+    moves («1.a8=Q+ Kd7 …») tell a child nothing, the position does (tester 09.12)."""
     games = _game_boards(session)
     if not games:
         return ""
     from src.coach_games import title
 
     board = max(games, key=lambda b: getattr(b, "updated_at", 0) or 0)
-    return title(board.pgn, (getattr(board, "game_state", None) or {}).get("result"))[:LABEL_CHARS]
+    state = getattr(board, "game_state", None) or {}
+    result = state.get("result")
+    start = state.get("start_fen")
+    if start:
+        words = position_words(start, lang or _language(session))
+        if words:
+            return (words + (f" · {result}" if result and result != "*" else ""))[:LABEL_CHARS]
+    return title(board.pgn, result)[:LABEL_CHARS]
+
+
+def _asked_for_the_game(users: list, asked, began) -> bool:
+    """The game began as the answer to the message *asked*: nothing else was said between it and the game's start.
+    «Давай сыграем с этой позиции, я за белых» is how the session became a game, like the page's own button — it
+    names the session no more than the button would (tester 09.12: three games later the session still bore the
+    request, and the phone's bar the position pasted before it)."""
+    when = getattr(asked, "timestamp", None)
+    if began is None or not isinstance(when, (int, float)) or when > began:
+        return False
+    later = [getattr(m, "timestamp", None) for m in users if m is not asked]
+    return not any(isinstance(t, (int, float)) and when < t <= began for t in later)
 
 
 def label(session) -> str:
@@ -126,7 +147,7 @@ def label(session) -> str:
         began = min([t for t in began if isinstance(t, (int, float)) and t > 0], default=None)
         when = getattr(worded[0], "timestamp", None) if worded else None
         during = began is not None and isinstance(when, (int, float)) and when >= began
-        if worded is None or during:
+        if worded is None or during or _asked_for_the_game(users, worded[0], began):
             return game
     if worded is not None:
         linked = _game_link_in(worded[1])

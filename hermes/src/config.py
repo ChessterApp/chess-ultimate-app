@@ -602,6 +602,11 @@ DETECTOR_DEFAULTS = {
     # позволил тебе зацепиться», «неточность соперника» — stand 08.12, of a pasted game of two other players) is
     # rewritten with the sides named by colour. By the words alone: no search.
     "side_of_unknown_game": "on",
+    # 09.12 (src/open_line_claims.py): a rook or a queen said to stand on / take an open line that the board the
+    # sentence is about does not have — «после 5...Лxb8 … позволил чёрной ладье занять открытую линию» with pawns on
+    # b2 and b7 and on every other file (tester 09.12, the review of a game against the coach); a line named by its
+    # letter and called open in a sentence standing on a move it wrote. By the board alone: no search.
+    "open_line_absent": "on",
 }
 RELATION_DETECTORS = frozenset({
     "pin_escape", "pin_noun", "locked", "cover_cause", "idea_scope", "start_cue", "bare_pawn_line", "loaded_line",

@@ -190,7 +190,12 @@ def test_a_service_text_does_not_name_the_session():
 def test_a_game_session_is_not_named_by_the_hint_button():
     hint = _user("Подскажи, на что обратить внимание в этой позиции (без лучшего хода).", at=5.0)
     assert session_label.label(_session([hint, _coach("…")], [GAME_BOARD])) == "1.e4 c5 2.Nf3 d6 0-1"
-    assert session_label.label(_session([_user("давай сыграем", at=1.0)], [GAME_BOARD])) == "давай сыграем"
+    # The request that began the game is the button in words (09.12, tests/unit/test_tester_1209.py): until then
+    # the session kept «давай сыграем» for every game played in it. What was asked before, about something else,
+    # still names it.
+    assert session_label.label(_session([_user("давай сыграем", at=1.0)], [GAME_BOARD])) == "1.e4 c5 2.Nf3 d6 0-1"
+    asked = [_user("как ходит конь?", at=0.2), _coach("…", 0.4), _user("а слон?", at=0.6), _user("давай сыграем", at=1.0)]
+    assert session_label.label(_session(asked, [GAME_BOARD])) == "как ходит конь?"
 
 
 def test_a_pasted_position_names_the_session_only_when_nothing_was_said():

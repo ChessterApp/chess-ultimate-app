@@ -665,6 +665,13 @@ def _side_claim_issues(text: str, ctx) -> list:
     return judge(text, game)
 
 
+def _open_line_issues(text: str, ctx) -> list:
+    """An open line the board the sentence is about does not have (src/open_line_claims.py)."""
+    from src.open_line_claims import judge
+
+    return judge(text, ctx)
+
+
 def _win_claim_issues(text: str, ctx) -> list:
     """A winning first move of the turn's engine lines told as a draw (src/win_claims.py)."""
     wins = getattr(ctx, "win_firsts", None)
@@ -8364,6 +8371,8 @@ def _check_sentence(sentence: str, ctx: CheckContext) -> list[str]:
               + _detector("win_called_draw", ctx, _fail_open(_win_claim_issues, text, ctx))
               # «твой король», «ты забрал», «соперник» of a game whose owner the server does not know (08.12)
               + _detector("side_of_unknown_game", ctx, _fail_open(_side_claim_issues, text, ctx))
+              # «ладья заняла открытую линию» with pawns on every file (tester 09.12)
+              + _detector("open_line_absent", ctx, _fail_open(_open_line_issues, text, ctx))
               + _asked_motif_issues(lowered, text, ctx) + _composition_issues(lowered, text, ctx)
               # ECO codes, variations named after a person, «usually X» — by the ECO book (prod check 29.10)
               + opening_book_issues(law_text, ctx))
