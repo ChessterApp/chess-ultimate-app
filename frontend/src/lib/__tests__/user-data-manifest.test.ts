@@ -17,7 +17,7 @@ import {
 
 const MIGRATIONS_DIR = path.resolve(__dirname, '../../../../supabase/migrations');
 /** Latest migration that (re)creates `public.delete_user_data`. */
-const DELETE_MIGRATION = '20261016_056_move_voice_notes.sql';
+const DELETE_MIGRATION = '20261209_060_school_access.sql';
 
 /** Lower-cased SQL with `--` comments removed and whitespace collapsed. */
 function normalize(sql: string): string {

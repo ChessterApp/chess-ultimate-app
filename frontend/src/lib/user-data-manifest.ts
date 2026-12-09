@@ -2,7 +2,7 @@
  * Account-deletion manifest — the single, reviewable decision for every column
  * that holds a Clerk user id. `public.delete_user_data` (created in
  * `supabase/migrations/20261013_053_delete_user_data.sql`, last re-created in
- * `20261016_056_move_voice_notes.sql`) implements exactly this; the manifest test keeps
+ * `20261209_060_school_access.sql`) implements exactly this; the manifest test keeps
  * the two in sync and fails when a migration adds a user-id column that has no
  * decision here.
  *
@@ -51,6 +51,7 @@ export const DELETE_TABLES: DeleteTable[] = [
   { table: 'coach_memory_audit', columns: ['user_id'] },
   { table: 'token_usage', columns: ['user_id'] },
   { table: 'voice_usage', columns: ['user_id'] },
+  { table: 'coach_text_usage', columns: ['user_id'] },
   // Companion (task_attempt before task_assignment).
   { table: 'task_attempt', columns: ['owner_user_id'] },
   { table: 'task_assignment', columns: ['owner_user_id'] },
@@ -70,6 +71,7 @@ export const DELETE_TABLES: DeleteTable[] = [
   { table: 'puzzle_rush_bests', columns: ['user_id'] },
   { table: 'puzzle_rush_runs', columns: ['user_id'] },
   { table: 'puzzle_rush_school_pick', columns: ['user_id'] },
+  { table: 'game_daily_starts', columns: ['user_id'] },
   { table: 'tournament_registrations', columns: ['user_id'] },
   { table: 'tournament_standings', columns: ['user_id'] },
   { table: 'user_progress', columns: ['user_id'] },
