@@ -104,6 +104,7 @@ from src.voice_metrics import (
     sanitize_metric,
 )
 from src.voice_quota import voice_quota_ledger
+from src.text_quota import text_quota_ledger
 from src.voice_engine_note import engine_note
 from src.transcript_sweep import delete_session_files
 from src.board_markup import MarkupFilter, strip_markup, prune_board_actions
@@ -2650,6 +2651,31 @@ async def _small_talk_stream(body, session, user_id: str, turn_id: str, prompt_v
                 "active_board_id": session.active_board_id})
 
 
+async def _enforce_text_quota(user_id: str, tier: str) -> None:
+    """Refuse a text turn once the month's text time is used up (429 ``text_quota_exceeded``), else book it."""
+    exhausted = await asyncio.to_thread(text_quota_ledger.check_exhausted, user_id, tier)
+    if exhausted is not None:
+        log_event(
+            "quota_exhausted",
+            severity="warn",
+            surface="text",
+            user_id=user_id,
+            ok=False,
+            error_code="text_quota_exceeded",
+            payload={k: exhausted[k] for k in ("used_seconds", "limit_seconds", "month_key")},
+        )
+        raise HTTPException(
+            status_code=429,
+            detail={
+                "error": "text_quota_exceeded",
+                "message": "Monthly coach chat time is used up.",
+                "tier": tier,
+                **{k: exhausted[k] for k in ("used_seconds", "limit_seconds", "month_key")},
+            },
+        )
+    await asyncio.to_thread(text_quota_ledger.record_message, user_id)
+
+
 @app.post("/api/coach/chat")
 async def coach_chat(body: CoachChatRequest, request: Request):
     """Coach chat endpoint — streams the agent's reply as SSE token events.
@@ -2674,6 +2700,12 @@ async def coach_chat(body: CoachChatRequest, request: Request):
 
     # Rate limiting
     await enforce_rate_limit(request)
+
+    # Monthly text-chat time (src/text_quota.py): only limited tiers (a Chess Empire school student) are read and
+    # booked; a spoken turn is voice, metered by its minutes instead.
+    tier = get_user_tier(request)
+    if not body.speech and text_quota_ledger.is_limited(tier):
+        await _enforce_text_quota(user_id, tier)
 
     # Analytics
     analytics_tracker.track_chat(user_id, body.session_id or "")
