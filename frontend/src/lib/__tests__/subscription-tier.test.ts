@@ -160,3 +160,46 @@ describe('resolveUserTier — Chess Empire school plan', () => {
     expect(await resolveUserTier('user_none')).toBe('free');
   });
 });
+
+describe('resolveUserTier — Chess Empire coaches are unlimited', () => {
+  const CE_COACH = { state: 'verified', source: 'chess_empire', role: 'coach', relationship: 'self' };
+  const CE_STUDENT = { state: 'verified', source: 'chess_empire', role: 'student', relationship: 'self' };
+  const ONLINE_COACH = { state: 'verified', source: 'online', role: 'coach', relationship: 'self' };
+
+  beforeEach(() => {
+    delete process.env.COACH_DEFAULT_TIER;
+    resetTierCache();
+    getPersonalSubscription.mockReset();
+    getPersonalSubscription.mockResolvedValue(NO_SUB);
+    getVerifiedMembersForUser.mockReset();
+  });
+
+  it('a CE coach with no plan gets pro, not school', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([CE_COACH]);
+    expect(await resolveUserTier('user_coach')).toBe('pro');
+  });
+
+  it('a CE coach on a manual (or any non-vip) plan still gets pro', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([CE_COACH]);
+    for (const plan of ['manual', 'monthly', 'vip']) {
+      resetTierCache();
+      getPersonalSubscription.mockResolvedValue({
+        active: true, plan, status: 'active', currentPeriodEnd: null,
+      });
+      expect(await resolveUserTier('user_coach_paid')).toBe('pro');
+    }
+  });
+
+  it('a coach row beside a student row (family account) gets pro', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([CE_STUDENT, CE_COACH]);
+    expect(await resolveUserTier('user_family_coach')).toBe('pro');
+  });
+
+  it('an online-trial coach row or a frozen coach (no verified link) is not unlimited', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([ONLINE_COACH]);
+    expect(await resolveUserTier('user_online_coach')).toBe('free');
+    resetTierCache();
+    getVerifiedMembersForUser.mockResolvedValue([]);
+    expect(await resolveUserTier('user_frozen_coach')).toBe('free');
+  });
+});

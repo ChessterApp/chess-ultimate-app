@@ -76,9 +76,9 @@ class FakeDb:
         return Call()
 
 
-def ce_member(link_status='verified', source='chess_empire', expires=None):
+def ce_member(link_status='verified', source='chess_empire', expires=None, role='student'):
     return {'external_student_id': 'stu-1', 'link_status': link_status,
-            'access_expires_at': expires, 'external_source': source}
+            'access_expires_at': expires, 'external_source': source, 'role': role}
 
 
 def sub(plan='monthly', status='active'):
@@ -127,6 +127,15 @@ def test_vip_or_personal_subscription_wins_over_school(db, plan):
     db.subs['u1'] = sub(plan)
     assert starts('u1', 'tug_of_war', 5) == [1, 2, 3, 4, 5]
     assert claim_start('u1', 'tug_of_war', NOON)['plan'] == 'standard'
+
+
+def test_ce_coach_is_never_on_the_school_plan(db):
+    db.members['coach'] = [ce_member(role='coach')]
+    assert game_tickets.resolve_plan(db, 'coach') == {'restricted': False, 'reason': None, 'school': False}
+    assert starts('coach', 'puzzle_rush', 5) == [1, 2, 3, 4, 5]
+    # a coach row beside a student row on one account still wins
+    db.members['fam'] = [ce_member(), ce_member(role='coach')]
+    assert game_tickets.resolve_plan(db, 'fam')['school'] is False
 
 
 def test_no_link_and_online_trial_are_unlimited(db):

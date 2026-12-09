@@ -6,7 +6,9 @@
  * caller's tier server-side through THIS one helper and forwards it to Hermes as
  * the `x-subscription-tier` header, so tier logic lives in exactly one place.
  *
- * Users with an active `vip` personal subscription (`subscriptions.plan_type`,
+ * A verified Chess Empire coach (`role = 'coach'` on a verified, unexpired
+ * `chess_empire` link) always gets the `pro` tier, whatever their personal plan
+ * — every CE coach is unlimited (Alex, 2026-12-09). Users with an active `vip` personal subscription (`subscriptions.plan_type`,
  * granted manually by ops) get the `pro` tier — Hermes pairs it with
  * `VOICE_MINUTES_PRO=unlimited` for unrestricted coaching. Any other active
  * personal plan keeps the default tier. Without a personal plan, a student with
@@ -43,16 +45,20 @@ function defaultTier(): SubscriptionTier {
 }
 
 /**
- * Whether the user holds a verified (unexpired) Chess Empire branch link —
- * `chess_empire` source, not an online trial. A failed lookup is "no".
+ * The user's verified (unexpired) Chess Empire branch link — `chess_empire`
+ * source, not an online trial: `coach` when any such link is a coach row,
+ * `student` for any other, null without one. A failed lookup is null.
  */
-async function hasSchoolLink(userId: string): Promise<boolean> {
+async function schoolLink(userId: string): Promise<'coach' | 'student' | null> {
   try {
-    const members = await getVerifiedMembersForUser(userId);
-    return members.some((m) => m.source === 'chess_empire');
+    const members = (await getVerifiedMembersForUser(userId)).filter(
+      (m) => m.source === 'chess_empire',
+    );
+    if (members.some((m) => m.role === 'coach')) return 'coach';
+    return members.length ? 'student' : null;
   } catch (err) {
     console.error('[subscription-tier] school link lookup failed', err);
-    return false;
+    return null;
   }
 }
 
@@ -72,11 +78,12 @@ export async function resolveUserTier(
   try {
     // getPersonalSubscription constructs its Supabase client lazily and never
     // throws (errors resolve to inactive → default tier).
-    const sub = await getPersonalSubscription(userId);
+    const [sub, link] = await Promise.all([getPersonalSubscription(userId), schoolLink(userId)]);
     // TODO(billing): map paid Whop plans to tiers once billing tiers are defined.
     let tier: SubscriptionTier;
-    if (sub.active) tier = sub.plan?.toLowerCase() === VIP_PLAN ? 'pro' : defaultTier();
-    else tier = (await hasSchoolLink(userId)) ? 'school' : defaultTier();
+    if (link === 'coach') tier = 'pro';
+    else if (sub.active) tier = sub.plan?.toLowerCase() === VIP_PLAN ? 'pro' : defaultTier();
+    else tier = link === 'student' ? 'school' : defaultTier();
     if (tierCache.size >= TIER_CACHE_MAX) tierCache.clear();
     tierCache.set(userId, { tier, until: now + TIER_TTL_MS });
     return tier;

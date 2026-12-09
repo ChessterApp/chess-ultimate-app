@@ -11,7 +11,9 @@ personal subscription is refused, like every other gated route.
 
 Plan resolution mirrors the frontend (`subscription-tier.ts`): a user is on
 the school plan when they hold a verified, unexpired `chess_empire` link and NO
-active personal subscription — VIP or any paid plan wins over school.
+active personal subscription — VIP or any paid plan wins over school. A
+verified Chess Empire coach (`role = 'coach'`) is never on the school plan:
+every CE coach is unlimited (Alex, 2026-12-09).
 
 The plan and membership are read fresh on every ticket (never cached): a ticket
 is one request per game, and a thaw must apply at once. Counters are never
@@ -64,7 +66,7 @@ def resolve_plan(supabase, user_id: str) -> dict:
     """{'restricted': bool, 'reason': str|None, 'school': bool} for a user, read fresh."""
     res = (
         supabase.table('organization_members')
-        .select('external_student_id, link_status, access_expires_at, external_source')
+        .select('external_student_id, link_status, access_expires_at, external_source, role')
         .eq('user_id', user_id)
         .in_('external_source', list(_MEMBER_SOURCES))
         .order('id', desc=False)
@@ -75,10 +77,10 @@ def resolve_plan(supabase, user_id: str) -> dict:
     primary = _pick_primary_membership_state(states) if rows else 'no_link'
     sub_active = _has_active_personal_subscription(supabase, user_id)
     restricted = primary in ('frozen', 'expired') and not sub_active
-    school = not sub_active and any(
-        state == 'verified' and row.get('external_source') == 'chess_empire'
-        for state, row in zip(states, rows)
-    )
+    ce_links = [row for state, row in zip(states, rows)
+                if state == 'verified' and row.get('external_source') == 'chess_empire']
+    coach = any(row.get('role') == 'coach' for row in ce_links)
+    school = bool(ce_links) and not sub_active and not coach
     return {'restricted': restricted, 'reason': primary if restricted else None, 'school': school}
 
 
