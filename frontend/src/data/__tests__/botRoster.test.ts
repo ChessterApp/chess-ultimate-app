@@ -103,7 +103,9 @@ describe('EMPIRE_ROSTER', () => {
     expect(EMPIRE_COACHES[6].cardPhoto).toBe('/bots/ce-coach-07-tile.webp');
     expect(EMPIRE_COACHES[7].avatar).toBe('/bots/ce-coach-08-avatar.webp');
     expect(EMPIRE_COACHES[7].cardPhoto).toBe('/bots/ce-coach-08-tile.webp');
-    for (const coach of EMPIRE_COACHES.filter((_, i) => i > 7)) {
+    expect(EMPIRE_COACHES[8].avatar).toBe('/bots/ce-coach-09-avatar.webp');
+    expect(EMPIRE_COACHES[8].cardPhoto).toBe('/bots/ce-coach-09-tile.webp');
+    for (const coach of EMPIRE_COACHES.filter((_, i) => i > 8)) {
       expect(coach.avatar).toBeUndefined();
       expect(coach.portrait).toBe('person');
     }
