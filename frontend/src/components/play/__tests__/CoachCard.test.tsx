@@ -32,8 +32,9 @@ import BotAvatar from '../BotAvatar';
 import { BOTS } from '@/data/bots';
 import { EMPIRE_COACHES } from '@/data/empireCoaches';
 
-// A coach without a photo yet, so the person silhouette shows.
-const coach = EMPIRE_COACHES.find((c) => !c.avatar)!;
+// A coach whose photo has not landed yet (all shipped coaches have photos), so
+// the person silhouette shows. Coach 11's Russian name differs from the raw one.
+const coach = { ...EMPIRE_COACHES[10], avatar: undefined, cardPhoto: undefined };
 const ruName = (ru.bots as Record<string, { name: string }>)[coach.id].name;
 // Chesster bot whose art has not landed yet (all shipped bots have avatars).
 const apexBot = { ...BOTS[0], avatar: undefined };
