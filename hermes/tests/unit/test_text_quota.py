@@ -1,13 +1,13 @@
 """Coach text-chat time ledger (src/text_quota.py) and its enforcement on
-/api/coach/chat: active time from gaps between messages (idle gaps over the cap
-don't count), 300 min/month for the school tier, other tiers unlimited, spoken
-turns not metered."""
+/api/coach/chat: active time from gaps between messages, the first message of
+the month or after an idle pause counts a fixed minimum, 300 min/month for the
+school tier, other tiers unlimited, spoken turns not metered."""
 
 import pytest
 from fastapi.testclient import TestClient
 
 from src import server, text_quota
-from src.text_quota import IDLE_CAP_SECONDS, TextQuotaLedger, tier_limit_seconds
+from src.text_quota import IDLE_CAP_SECONDS, MIN_MESSAGE_SECONDS, TextQuotaLedger, tier_limit_seconds
 
 
 @pytest.fixture(autouse=True)
@@ -51,19 +51,42 @@ class TestActiveTime:
         for gap in (0, 30, 60, 120):
             clock.now += gap
             led.record_message("u1")
-        assert led.get_quota("u1", "school")["used_seconds"] == 210
+        assert led.get_quota("u1", "school")["used_seconds"] == MIN_MESSAGE_SECONDS + 210
 
-    def test_idle_gaps_over_the_cap_do_not_count(self):
+    def test_idle_gaps_count_the_minimum_not_the_gap(self):
         clock = Clock()
         led = TextQuotaLedger(clock=clock)
         led.record_message("u1")
         clock.now += IDLE_CAP_SECONDS
         led.record_message("u1")  # exactly the cap: counted
         clock.now += IDLE_CAP_SECONDS + 1
-        led.record_message("u1")  # idle: not counted
+        led.record_message("u1")  # idle: the minimum, not the gap
         clock.now += 40
         led.record_message("u1")
-        assert led.get_quota("u1", "school")["used_seconds"] == IDLE_CAP_SECONDS + 40
+        assert led.get_quota("u1", "school")["used_seconds"] == 2 * MIN_MESSAGE_SECONDS + IDLE_CAP_SECONDS + 40
+
+    def test_first_message_of_the_month_counts_the_minimum(self):
+        led = TextQuotaLedger(clock=Clock())
+        led.record_message("u1")
+        assert led.get_quota("u1", "school")["used_seconds"] == MIN_MESSAGE_SECONDS == 60
+
+    def test_short_gaps_count_the_real_gap(self):
+        clock = Clock()
+        led = TextQuotaLedger(clock=clock)
+        led.record_message("u1")
+        clock.now += 5
+        led.record_message("u1")
+        assert led.get_quota("u1", "school")["used_seconds"] == MIN_MESSAGE_SECONDS + 5
+
+    def test_one_message_every_six_minutes_uses_up_the_month(self):
+        clock = Clock()
+        led = TextQuotaLedger(clock=clock)
+        for _ in range(299):
+            led.record_message("u1")
+            clock.now += 6 * 60
+        assert led.check_exhausted("u1", "school") is None
+        led.record_message("u1")  # 300th message: 300 x 60 s = 300 min
+        assert led.check_exhausted("u1", "school") is not None
 
     def test_users_are_separate(self):
         clock = Clock()
@@ -72,17 +95,51 @@ class TestActiveTime:
         led.record_message("u2")
         clock.now += 50
         led.record_message("u1")
-        assert led.get_quota("u1", "school")["used_seconds"] == 50
-        assert led.get_quota("u2", "school")["used_seconds"] == 0
+        assert led.get_quota("u1", "school")["used_seconds"] == MIN_MESSAGE_SECONDS + 50
+        assert led.get_quota("u2", "school")["used_seconds"] == MIN_MESSAGE_SECONDS
 
 
 def _use_up(led: TextQuotaLedger, clock: Clock, seconds: int) -> None:
     led.record_message("u1")
+    seconds -= MIN_MESSAGE_SECONDS
     while seconds > 0:
         step = min(seconds, IDLE_CAP_SECONDS)
         clock.now += step
         led.record_message("u1")
         seconds -= step
+
+
+@pytest.mark.unit
+class TestSupabaseCall:
+    def test_rpc_sends_the_minimum(self, monkeypatch):
+        sent = {}
+
+        class Resp:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return 60
+
+        class Client:
+            def __init__(self, *a, **k):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def post(self, url, json, headers):
+                sent.update(url=url, json=json)
+                return Resp()
+
+        monkeypatch.setattr(text_quota.httpx, "Client", Client)
+        TextQuotaLedger()._sb_record("https://sb", "k", "u1", "2026-12")
+        assert sent["url"].endswith("/rest/v1/rpc/record_coach_text_activity")
+        assert sent["json"]["p_min_seconds"] == MIN_MESSAGE_SECONDS
+        assert sent["json"]["p_idle_cap_seconds"] == IDLE_CAP_SECONDS
 
 
 @pytest.mark.unit
@@ -148,7 +205,7 @@ class TestChatEnforcement:
         assert post("school") == "passed"
         clock.now += 20
         assert post("school") == "passed"
-        assert led.get_quota("u1", "school")["used_seconds"] == 20
+        assert led.get_quota("u1", "school")["used_seconds"] == MIN_MESSAGE_SECONDS + 20
 
     def test_spoken_turns_are_not_text_metered(self, chat):
         led, clock, post = chat

@@ -2,8 +2,9 @@
 
 Text chat is metered by ACTIVE time, counted from the gaps between a
 student's messages: each user message adds the time since their previous one,
-but only when that gap is at most ``IDLE_CAP_SECONDS`` — a longer pause is idle
-time and adds nothing. Spoken turns (``speech``) are voice and are metered by
+but only when that gap is at most ``IDLE_CAP_SECONDS``. The first message of
+the month and the first message after a longer (idle) pause add a fixed
+``MIN_MESSAGE_SECONDS`` instead, so occasional messages are still metered. Spoken turns (``speech``) are voice and are metered by
 ``src/voice_quota.py`` instead.
 
 Only the ``school`` tier (Chess Empire branch students) has a limit by default:
@@ -11,7 +12,7 @@ Only the ``school`` tier (Chess Empire branch students) has a limit by default:
 without a deploy via ``TEXT_MINUTES_<TIER>`` (``0``/``unlimited`` = no cap).
 
 Storage is Supabase (``coach_text_usage`` table + ``record_coach_text_activity``
-RPC, chesster migration 060): one row per ``(user_id, month_key)``; the RPC adds
+RPC, chesster migrations 060 + 061): one row per ``(user_id, month_key)``; the RPC adds
 the gap atomically. Fail-open like the voice ledger: if Supabase is
 unconfigured or a call fails, an in-process ledger is used and the failure
 logged, so an outage never blocks the coach.
@@ -31,6 +32,9 @@ logger = logging.getLogger("hermes.text_quota")
 
 # A pause between two messages longer than this is idle and not counted.
 IDLE_CAP_SECONDS = 300
+
+# What the first message of the month, or the first after an idle pause, adds.
+MIN_MESSAGE_SECONDS = 60
 
 # Default monthly allowance, in minutes, per tier; a tier not listed is unlimited.
 _DEFAULT_MINUTES = {"school": 300}
@@ -79,10 +83,11 @@ class TextQuotaLedger:
         now = self._clock()
         with self._lock:
             entry = self._mem.setdefault((user_id, mk), {"seconds": 0, "last": None})
-            if entry["last"] is not None:
-                gap = now - entry["last"]
-                if 0 < gap <= IDLE_CAP_SECONDS:
-                    entry["seconds"] += int(gap)
+            gap = None if entry["last"] is None else now - entry["last"]
+            if gap is not None and 0 <= gap <= IDLE_CAP_SECONDS:
+                entry["seconds"] += int(gap)
+            else:
+                entry["seconds"] += MIN_MESSAGE_SECONDS
             entry["last"] = now
             return entry["seconds"]
 
@@ -95,7 +100,8 @@ class TextQuotaLedger:
         with httpx.Client(timeout=_HTTP_TIMEOUT) as client:
             resp = client.post(
                 f"{url}/rest/v1/rpc/{_RPC}",
-                json={"p_user_id": user_id, "p_month_key": mk, "p_idle_cap_seconds": IDLE_CAP_SECONDS},
+                json={"p_user_id": user_id, "p_month_key": mk, "p_idle_cap_seconds": IDLE_CAP_SECONDS,
+                      "p_min_seconds": MIN_MESSAGE_SECONDS},
                 headers=_headers(key),
             )
             resp.raise_for_status()
@@ -113,7 +119,7 @@ class TextQuotaLedger:
 
     # ── Public API ────────────────────────────────────────────────────────
     def record_message(self, user_id: str) -> None:
-        """Book one user text message (adds the gap since the previous one). Never raises."""
+        """Book one user text message (the gap since the previous one, or the minimum after a pause). Never raises."""
         mk = month_key()
         creds = _supabase_creds()
         if creds is None:
