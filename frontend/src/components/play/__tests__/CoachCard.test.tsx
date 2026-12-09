@@ -32,7 +32,9 @@ import BotAvatar from '../BotAvatar';
 import { BOTS } from '@/data/bots';
 import { EMPIRE_COACHES } from '@/data/empireCoaches';
 
-const coach = EMPIRE_COACHES[2];
+// A coach without a photo yet, so the person silhouette shows.
+const coach = EMPIRE_COACHES.find((c) => !c.avatar)!;
+const ruName = (ru.bots as Record<string, { name: string }>)[coach.id].name;
 // Chesster bot whose art has not landed yet (all shipped bots have avatars).
 const apexBot = { ...BOTS[0], avatar: undefined };
 
@@ -42,8 +44,8 @@ describe('Coach card', () => {
   it('renders the person avatar and the translated coach name', () => {
     render(<BotCard bot={coach} onClick={() => {}} />);
     expect(screen.getByTestId('person-silhouette')).toBeTruthy();
-    expect(screen.getByText('Тренер 3')).toBeTruthy();
-    expect(screen.queryByText('Coach 3')).toBeNull();
+    expect(screen.getByText(ruName)).toBeTruthy();
+    expect(screen.queryByText(coach.name)).toBeNull();
     expect(screen.queryByTestId('bot-placeholder')).toBeNull();
   });
 

@@ -45,20 +45,22 @@ const COACH_NAMES: Record<number, string> = {
   8: 'Tanirbergen Aibekovich',
   9: 'Zakir Anvarovich',
   10: 'Ali Alibekovich',
+  11: 'Emir Maksatovich',
 }
 
 /** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
 const COACH_RATINGS: Record<number, number> = {
   1: 2100,
   2: 1200,
-  3: 1400,
+  3: 1720,
   4: 1600,
   5: 2200,
-  6: 1300,
+  6: 1460,
   7: 1700,
   8: 1100,
-  9: 1400,
+  9: 1600,
   10: 1500,
+  11: 1600,
 }
 
 /**
@@ -70,16 +72,21 @@ const COACH_RATINGS: Record<number, number> = {
 const COACH_ENGINES: Record<number, BotEngine> = {
   1: { kind: 'stockfish', uciElo: 2400 },
   2: { kind: 'maia', maiaInput: 2600 },
-  3: { kind: 'stockfish', uciElo: 1500 },
+  // No 1720 band was sampled; interpolated between the 1700 (SF 1800) and 2100
+  // (SF 2400) bands.
+  3: { kind: 'stockfish', uciElo: 1830 },
   4: { kind: 'stockfish', uciElo: 1600 },
   5: { kind: 'stockfish', uciElo: 2450 },
-  6: { kind: 'stockfish', uciElo: 1450 },
+  // No 1460 band was sampled; interpolated between the 1400 (SF 1500) and 1600
+  // (SF 1600) bands.
+  6: { kind: 'stockfish', uciElo: 1530 },
   7: { kind: 'stockfish', uciElo: 1800 },
   8: { kind: 'maia', maiaInput: 2600 },
-  9: { kind: 'stockfish', uciElo: 1500 },
+  9: { kind: 'stockfish', uciElo: 1600 },
   // No 1500 band was sampled; FIDE 1500 sits midway between the 1400 and 1600
   // bands (ACPL ~33.0), which Stockfish hits midway between UCI_Elo 1500 and 1600.
   10: { kind: 'stockfish', uciElo: 1550 },
+  11: { kind: 'stockfish', uciElo: 1600 },
 }
 
 /** Full uncropped photos that fill the whole card tile. */
@@ -100,7 +107,7 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
  * Placeholder Chess Empire coaches: ids are stable and name-independent so
  * real names/photos can replace these later without breaking URLs or analytics.
  */
-export const EMPIRE_COACHES: Bot[] = Array.from({ length: 10 }, (_, i) => {
+export const EMPIRE_COACHES: Bot[] = Array.from({ length: 11 }, (_, i) => {
   const n = i + 1
   const rating = COACH_RATINGS[n] ?? 400 + i * 200
   return {

@@ -2643,6 +2643,11 @@
       "description": "Тренер Chess Empire",
       "playStyle": "Тренер"
     },
+    "ce-coach-11": {
+      "name": "Эмир Максатович",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
     "tiers": {
       "beginner": "Начинающий",

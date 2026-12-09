@@ -227,10 +227,12 @@ describe('GameEndModal next bot follows the active roster', () => {
 
   it('chess-empire: climbs by rating, ties go to the next coach', () => {
     orgState.slug = 'chess-empire'
-    // Coach 3 and coach 9 are both 1400; coach 10 is the next rating up (1500).
-    expect(tryStronger(EMPIRE_COACHES[2])).toBe(EMPIRE_COACHES[8])
+    // Coaches 4, 9 and 11 are all 1600; coach 7 is the next rating up (1700).
+    expect(tryStronger(EMPIRE_COACHES[3])).toBe(EMPIRE_COACHES[8])
     cleanup()
-    expect(tryStronger(EMPIRE_COACHES[8])).toBe(EMPIRE_COACHES[9])
+    expect(tryStronger(EMPIRE_COACHES[8])).toBe(EMPIRE_COACHES[10])
+    cleanup()
+    expect(tryStronger(EMPIRE_COACHES[10])).toBe(EMPIRE_COACHES[6])
   })
 
   it('chess-empire: no weaker "stronger" bot after the top coach', () => {
