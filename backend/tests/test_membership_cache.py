@@ -1,6 +1,7 @@
 """Nav speed P3: cross-request membership cache behind require_active_membership
-(allowed, denied, expiry after TTL, user isolation, invalidation, failures not
-cached) and the backend write paths that invalidate it."""
+(allowed, denied never cached so a thaw is immediate, expiry after TTL, user
+isolation, invalidation, failures not cached) and the backend write paths that
+invalidate it."""
 
 from unittest.mock import patch
 
@@ -95,10 +96,19 @@ def test_allowed_member_is_looked_up_once_across_requests(client, db):
     assert db.lookups == 1
 
 
-def test_denied_member_stays_denied_from_cache(client, db):
+def test_denied_member_stays_denied_and_is_never_cached(client, db):
     db.rows['u1'] = member('u1', 'frozen')
     assert [call(client, 'u1') for _ in range(2)] == [403, 403]
-    assert db.lookups == 1
+    assert db.lookups == 2
+
+
+def test_thawed_member_is_allowed_on_the_very_next_request(client, db):
+    # No clock change and no invalidate call: whichever worker or path thawed
+    # the student, the next request already sees Active.
+    db.rows['u1'] = member('u1', 'frozen')
+    assert call(client, 'u1') == 403
+    db.rows['u1'] = member('u1', 'verified')
+    assert call(client, 'u1') == 200
 
 
 def test_frozen_after_ttl_is_denied(client, db):

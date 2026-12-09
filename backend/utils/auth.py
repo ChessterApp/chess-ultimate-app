@@ -292,11 +292,15 @@ _MEMBER_SOURCES = ('chess_empire', 'online')
 _ACTIVE_SUB_STATUSES = ('active', 'trialing')
 
 # Cross-request cache of resolve_membership_restriction results, per worker
-# process: user_id -> (monotonic expiry, result). Only successful lookups are
-# stored (a fail-open answer never is). Every route this gates is a read or a
-# stateless compute call (Maia move), so none needs a fresh check; writes that
-# change a member's link call invalidate_membership_cache. Writes made by the
-# frontend, the CE sync or another worker are bounded by the TTL.
+# process: user_id -> (monotonic expiry, result). Only successful lookups that
+# ALLOW are stored (a fail-open answer never is, nor a restriction): a frozen
+# student is re-read on every request, so a thaw made anywhere — the CE
+# freeze-thaw route, the admin freeze route, the hourly reconcile, any of the
+# gunicorn workers — is seen on their very next request. Every route this gates
+# is a read or a stateless compute call (Maia move), so an allowed answer needs
+# no fresh check; writes that change a member's link call
+# invalidate_membership_cache. A freeze made by the frontend, the CE sync or
+# another worker is bounded by the TTL.
 MEMBERSHIP_CACHE_TTL_SECONDS = 60
 _MEMBERSHIP_CACHE_MAX = 10000
 _membership_cache: dict = {}
@@ -422,8 +426,9 @@ def resolve_membership_restriction(user_id: str) -> dict:
     Resolve whether `user_id` is a restricted member (frozen/expired without an
     active personal subscription). Returns {'restricted': bool, 'reason': str|None}.
 
-    Cached per request on `flask.g` and for MEMBERSHIP_CACHE_TTL_SECONDS per
-    process. FAILS OPEN (restricted=False) on any Supabase error so an outage
+    Cached per request on `flask.g`; an allowed answer also for
+    MEMBERSHIP_CACHE_TTL_SECONDS per process (a restriction never is, so a thaw
+    applies on the next request). FAILS OPEN (restricted=False) on any Supabase error so an outage
     never locks everyone out — only a successful lookup that actually finds a
     restricted state returns restricted=True. A failed lookup is not cached.
     """
@@ -449,7 +454,8 @@ def resolve_membership_restriction(user_id: str) -> dict:
         if state in ('frozen', 'expired'):
             if not _has_active_personal_subscription(supabase, user_id):
                 result = {'restricted': True, 'reason': state}
-        _store_membership(user_id, result)
+        if not result['restricted']:
+            _store_membership(user_id, result)
     except Exception as exc:  # connectivity / client error → fail open
         logger.warning('[access] membership restriction check failed (fail-open): %s', exc)
         result = {'restricted': False, 'reason': None}

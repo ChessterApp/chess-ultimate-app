@@ -147,6 +147,13 @@ except ImportError as e:
     logger.warning(f"⚠️  Could not import tug of war API: {e}")
 
 try:
+    from api.game_tickets import game_tickets_bp
+    app.register_blueprint(game_tickets_bp)
+    logger.info("✅ Game start tickets API registered")
+except ImportError as e:
+    logger.warning(f"⚠️  Could not import game tickets API: {e}")
+
+try:
     from api.opponent_analysis import opponent_bp
     app.register_blueprint(opponent_bp)
     logger.info("✅ Opponent Analysis API registered (TWIC database search)")
