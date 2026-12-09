@@ -1,12 +1,13 @@
 /**
  * Access policy for Chess Empire members in a restricted state.
  *
- * A `frozen` (school paused) or `expired` (online trial ended) membership keeps
- * the user in the app but limited to Home + Learn + their account pages. Every
- * other feature is visibly locked and routed to an audience-specific upgrade
- * page. This module is the single source of truth for that policy — a pure,
- * React-free module so both client (nav locks, modal) and server (route guard)
- * layers share the exact same rules.
+ * A `frozen` (school paused) or `expired` (online trial ended) membership is
+ * fully paused: every page shows the "membership paused" screen (`/paused`,
+ * rendered in place by `MembershipGate`), and only sign-in/sign-up, the paused
+ * screen and the audience-specific upgrade page stay open. A personal
+ * subscription lifts the pause. This module is the single source of truth for
+ * that policy — a pure, React-free module so both client (gate, nav locks) and
+ * server (route guard) layers share the exact same rules.
  *
  * Route/feature data is derived from the nav arrays in
  * `src/components/ui/DesktopSidebar.tsx` and
@@ -26,17 +27,19 @@ export interface AccessPolicy {
   allowedRoutes: string[];
 }
 
+/** The "membership paused" screen. */
+export const PAUSED_PATH = '/paused';
+
 /**
- * Routes a restricted member keeps: Home (dashboard), Learn, and their own
- * account surfaces, plus the upgrade funnel itself. Prefix-matched, so
- * `/learn/anything` and `/upgrade/expired` are allowed.
+ * Routes a restricted member keeps: the paused screen, the upgrade funnel
+ * (a personal plan lifts the pause) and sign-in/sign-up. Prefix-matched, so
+ * `/upgrade/expired` and `/sign-in/factor-one` are allowed.
  */
 export const ALLOWED_RESTRICTED_ROUTES = [
-  '/dashboard',
-  '/learn',
-  '/settings',
-  '/profile',
+  PAUSED_PATH,
   '/upgrade',
+  '/sign-in',
+  '/sign-up',
 ] as const;
 
 /**
@@ -105,13 +108,9 @@ function matchesPrefix(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
-/**
- * Whether a restricted user may open `pathname`. Always true under full access.
- * The root `/` renders the dashboard/home, so it counts as allowed.
- */
+/** Whether a restricted user may open `pathname`. Always true under full access. */
 export function isRouteAllowed(policy: AccessPolicy, pathname: string): boolean {
   if (policy.mode === 'full') return true;
-  if (pathname === '/') return true;
   return policy.allowedRoutes.some((route) => matchesPrefix(pathname, route));
 }
 

@@ -142,7 +142,9 @@ describe('CoachChat voice mode', () => {
       (live.options as { onQuotaExhausted?: () => void })?.onQuotaExhausted?.();
     });
     const banner = screen.getByTestId('voice-quota-pill');
-    expect(banner.textContent).toContain('text chat is unlimited');
+    expect(banner.textContent).toContain('Voice minutes used up for this month');
+    // Text chat is metered on the school plan (hermes/src/text_quota.py): the banner no longer promises it unlimited.
+    expect(banner.textContent).not.toContain('unlimited');
   });
 
   // The live state is a wide banner with «Стоп» now, not a small pill (tester, 19.11: «не видно, включён он или нет»).

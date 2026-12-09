@@ -2,8 +2,8 @@
  * Server-side ceiling guard for a restricted (frozen/expired) member. Covers
  * both the course overview (`[courseSlug]/page.tsx`) and every lesson beneath it
  * (`[courseSlug]/[lessonSlug]/page.tsx`). If the requested course sits ABOVE the
- * member's current-level ceiling, bounce back to `/learn?locked=level` where the
- * global `LockedRedirectListener` opens the contextual upgrade modal. Never
+ * member's current-level ceiling, bounce back to `/learn?locked=level` (which
+ * the root `MembershipGate` shows as the membership-paused screen). Never
  * trust client state — the LessonPath lock is cosmetic; this is the real gate.
  *
  * Full-access members pass straight through with no backend round-trip.

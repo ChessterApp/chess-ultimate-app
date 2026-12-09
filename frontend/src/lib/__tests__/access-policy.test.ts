@@ -89,25 +89,23 @@ describe('isRouteAllowed', () => {
     }
   });
 
-  it('restricted allows home, learn, settings, profile, upgrade', () => {
-    for (const path of [
-      '/dashboard',
-      '/learn',
-      '/settings',
-      '/profile',
-      '/upgrade',
-    ]) {
+  it('restricted allows only the paused screen, upgrade and sign-in/up', () => {
+    for (const path of ['/paused', '/upgrade', '/sign-in', '/sign-up']) {
       expect(isRouteAllowed(restricted, path)).toBe(true);
     }
   });
 
   it('restricted allows nested allowed routes (prefix match)', () => {
-    expect(isRouteAllowed(restricted, '/learn/openings/italian')).toBe(true);
     expect(isRouteAllowed(restricted, '/upgrade/expired')).toBe(true);
+    expect(isRouteAllowed(restricted, '/sign-in/factor-one')).toBe(true);
   });
 
-  it('restricted allows the root path (renders home)', () => {
-    expect(isRouteAllowed(restricted, '/')).toBe(true);
+  it('restricted pauses every other page, home and Learn included', () => {
+    for (const path of ['/', '/dashboard', '/learn', '/learn/openings/italian', '/settings',
+      '/profile', '/leaderboard', '/shop', '/games/puzzlerush', '/games/tug-of-war']) {
+      expect(isRouteAllowed(restricted, path)).toBe(false);
+    }
+    expect(isRouteAllowed(getAccessPolicy('expired'), '/dashboard')).toBe(false);
   });
 
   it('restricted blocks locked features', () => {
@@ -118,8 +116,8 @@ describe('isRouteAllowed', () => {
   });
 
   it('does not allow a route that merely shares a name prefix', () => {
-    // `/learning` must NOT be treated as under `/learn`.
-    expect(isRouteAllowed(restricted, '/learning')).toBe(false);
+    // `/upgraded` must NOT be treated as under `/upgrade`.
+    expect(isRouteAllowed(restricted, '/upgraded')).toBe(false);
   });
 });
 

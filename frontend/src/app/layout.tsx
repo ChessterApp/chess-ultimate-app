@@ -20,6 +20,7 @@ import { loadOrgFromHeaders } from "@/lib/org-from-headers";
 import { buildClerkLocalization } from "@/lib/clerk-localization";
 import { resolveMembershipContext } from "@/lib/access-membership";
 import { MembershipProvider } from "@/components/providers/MembershipProvider";
+import MembershipGate from "@/components/access/MembershipGate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,7 +56,7 @@ export default async function RootLayout({
   const clerkLocalization = buildClerkLocalization(locale, org?.name || 'Chesster');
 
   // Resolve the signed-in user's membership so restricted (frozen/expired)
-  // members get honest nav locks everywhere. Best-effort: null → full access.
+  // members see the paused screen everywhere (MembershipGate). Best-effort: null → full access.
   // The personal-subscription override lifts the restriction for self-payers.
   const { state: membershipState, personalSubActive } =
     await resolveMembershipContext();
@@ -90,9 +91,11 @@ export default async function RootLayout({
                   state={membershipState}
                   personalSubActive={personalSubActive}
                 >
-                  <ClientShell>
-                    {children}
-                  </ClientShell>
+                  <MembershipGate>
+                    <ClientShell>
+                      {children}
+                    </ClientShell>
+                  </MembershipGate>
                 </MembershipProvider>
               </PowerSyncProvider>
             </LocaleProvider>

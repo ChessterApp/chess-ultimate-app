@@ -1,6 +1,6 @@
 /**
  * Unit tests for the requireAccess server guard: restricted members are
- * redirected to /dashboard?locked=<feature> for gated routes, allowed routes
+ * redirected to the /paused screen from every gated route, allowed routes
  * pass through, and full-access members are never redirected.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -24,21 +24,28 @@ beforeEach(() => {
 });
 
 describe('requireAccess', () => {
-  it('redirects a frozen member off a locked route with the feature key', async () => {
+  it('redirects a frozen member off a gated route to the paused screen', async () => {
     resolveAccessPolicyMock.mockResolvedValue(getAccessPolicy('frozen'));
     await requireAccess('/play');
-    expect(redirectMock).toHaveBeenCalledWith('/dashboard?locked=play');
+    expect(redirectMock).toHaveBeenCalledWith('/paused');
+  });
+
+  it('pauses Learn and the coach for a frozen member too', async () => {
+    resolveAccessPolicyMock.mockResolvedValue(getAccessPolicy('frozen'));
+    await requireAccess('/learn');
+    await requireAccess('/coach');
+    expect(redirectMock.mock.calls).toEqual([['/paused'], ['/paused']]);
   });
 
   it('redirects an expired member off a locked route', async () => {
     resolveAccessPolicyMock.mockResolvedValue(getAccessPolicy('expired'));
     await requireAccess('/database');
-    expect(redirectMock).toHaveBeenCalledWith('/dashboard?locked=database');
+    expect(redirectMock).toHaveBeenCalledWith('/paused');
   });
 
   it('does not redirect a restricted member on an allowed route', async () => {
     resolveAccessPolicyMock.mockResolvedValue(getAccessPolicy('frozen'));
-    await requireAccess('/learn');
+    await requireAccess('/upgrade/continue');
     expect(redirectMock).not.toHaveBeenCalled();
   });
 

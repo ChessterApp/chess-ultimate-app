@@ -5,6 +5,11 @@ vi.mock('@/lib/personal-subscription', () => ({
   getPersonalSubscription: (...args: unknown[]) => getPersonalSubscription(...args),
 }));
 
+const getVerifiedMembersForUser = vi.fn();
+vi.mock('@/lib/chess-empire-member', () => ({
+  getVerifiedMembersForUser: (...args: unknown[]) => getVerifiedMembersForUser(...args),
+}));
+
 import { resetTierCache, resolveUserTier } from '../subscription-tier';
 
 const NO_SUB = { active: false, plan: null, status: 'none', currentPeriodEnd: null };
@@ -16,6 +21,8 @@ describe('resolveUserTier', () => {
     resetTierCache();
     getPersonalSubscription.mockReset();
     getPersonalSubscription.mockResolvedValue(NO_SUB);
+    getVerifiedMembersForUser.mockReset();
+    getVerifiedMembersForUser.mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -90,5 +97,66 @@ describe('resolveUserTier keeps a tier for a minute (20.11: a round trip on ever
     await resolveUserTier('user_cached');
     await resolveUserTier('user_cached');
     expect(getPersonalSubscription).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('resolveUserTier — Chess Empire school plan', () => {
+  const CE_STUDENT = { state: 'verified', source: 'chess_empire', relationship: 'self' };
+  const ONLINE_TRIAL = { state: 'verified', source: 'online', relationship: 'self' };
+
+  beforeEach(() => {
+    delete process.env.COACH_DEFAULT_TIER;
+    resetTierCache();
+    getPersonalSubscription.mockReset();
+    getPersonalSubscription.mockResolvedValue(NO_SUB);
+    getVerifiedMembersForUser.mockReset();
+  });
+
+  it('gives an active CE branch student the school tier', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([CE_STUDENT]);
+    expect(await resolveUserTier('user_ce')).toBe('school');
+    expect(getVerifiedMembersForUser).toHaveBeenCalledWith('user_ce');
+  });
+
+  it('VIP wins over school', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([CE_STUDENT]);
+    getPersonalSubscription.mockResolvedValue({
+      active: true, plan: 'vip', status: 'active', currentPeriodEnd: null,
+    });
+    expect(await resolveUserTier('user_ce_vip')).toBe('pro');
+  });
+
+  it('a personal paid subscription wins over school', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([CE_STUDENT]);
+    getPersonalSubscription.mockResolvedValue({
+      active: true, plan: 'monthly', status: 'active', currentPeriodEnd: null,
+    });
+    expect(await resolveUserTier('user_ce_paid')).toBe('free');
+  });
+
+  it('leaves users with no CE link (or only an online trial) unchanged', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([]);
+    expect(await resolveUserTier('user_none')).toBe('free');
+    getVerifiedMembersForUser.mockResolvedValue([ONLINE_TRIAL]);
+    expect(await resolveUserTier('user_online')).toBe('free');
+    process.env.COACH_DEFAULT_TIER = 'premium';
+    resetTierCache();
+    expect(await resolveUserTier('user_none')).toBe('premium');
+  });
+
+  it('a frozen student (no verified link) is not on the school plan', async () => {
+    getVerifiedMembersForUser.mockResolvedValue([]);
+    expect(await resolveUserTier('user_frozen')).toBe('free');
+  });
+
+  it('a failed link lookup keeps the default tier', async () => {
+    getVerifiedMembersForUser.mockRejectedValue(new Error('db down'));
+    expect(await resolveUserTier('user_ce')).toBe('free');
+  });
+
+  it('school is never accepted as COACH_DEFAULT_TIER', async () => {
+    process.env.COACH_DEFAULT_TIER = 'school';
+    getVerifiedMembersForUser.mockResolvedValue([]);
+    expect(await resolveUserTier('user_none')).toBe('free');
   });
 });

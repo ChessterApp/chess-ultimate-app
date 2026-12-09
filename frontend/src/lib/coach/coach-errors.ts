@@ -16,7 +16,8 @@ export type CoachErrorCode =
   | 'unauthorized'
   | 'illegal_move'
   | 'unreadable_move'
-  | 'rejected';
+  | 'rejected'
+  | 'text_quota_exceeded';
 
 export interface CoachErrorFrame {
   error: string;
@@ -27,7 +28,7 @@ export interface CoachErrorFrame {
 
 const CODES: ReadonlySet<string> = new Set<CoachErrorCode>([
   'rate_limited', 'engine_unavailable', 'not_found', 'game_over', 'nothing_to_take_back', 'not_your_move',
-  'unreachable', 'server', 'unauthorized', 'illegal_move', 'unreadable_move', 'rejected',
+  'unreachable', 'server', 'unauthorized', 'illegal_move', 'unreadable_move', 'rejected', 'text_quota_exceeded',
 ]);
 
 /**
@@ -54,7 +55,7 @@ export function isCoachErrorCode(value: unknown): value is CoachErrorCode {
 }
 
 /** Hermes's `detail` text and fields, through the proxy's `{ error, detail }` wrapper if there is one. */
-function unwrap(body: unknown): { text: string; retryAfter?: number } {
+function unwrap(body: unknown): { text: string; retryAfter?: number; error?: string } {
   let d: unknown = body;
   // proxyToHermes: { error, detail: <Hermes body> }; Hermes: { detail: string | { message, retry_after } }
   for (let i = 0; i < 3 && d && typeof d === 'object' && 'detail' in (d as object); i++) {
@@ -64,7 +65,11 @@ function unwrap(body: unknown): { text: string; retryAfter?: number } {
   if (d && typeof d === 'object') {
     const o = d as Record<string, unknown>;
     const text = (typeof o.message === 'string' && o.message) || (typeof o.error === 'string' && o.error) || '';
-    return { text, retryAfter: typeof o.retry_after === 'number' ? o.retry_after : undefined };
+    return {
+      text,
+      retryAfter: typeof o.retry_after === 'number' ? o.retry_after : undefined,
+      error: typeof o.error === 'string' ? o.error : undefined,
+    };
   }
   if (body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string') {
     return { text: (body as { error: string }).error };
@@ -77,8 +82,10 @@ export function classifyHermesError(
   status: number,
   body: unknown,
 ): { code: CoachErrorCode; message: string; retryAfter?: number } {
-  const { text, retryAfter } = unwrap(body);
+  const { text, retryAfter, error } = unwrap(body);
   const message = text || `Hermes error: ${status}`;
+  // The month's coach chat time is used up (hermes/src/text_quota.py, the school plan): not a «wait N s».
+  if (status === 429 && error === 'text_quota_exceeded') return { code: 'text_quota_exceeded', message };
   if (status === 429) return { code: 'rate_limited', message, ...(retryAfter !== undefined ? { retryAfter } : {}) };
   // The proxies' own «Unauthorized»: the Clerk session is gone (it reached the student as that word, 28.10).
   if (status === 401) return { code: 'unauthorized', message };
@@ -136,6 +143,7 @@ const KEYS: Record<Exclude<CoachErrorCode, 'rate_limited' | 'rejected' | 'illega
   unreachable: 'errorCoachUnreachable',
   server: 'errorServer',
   unauthorized: 'errorUnauthorized',
+  text_quota_exceeded: 'errorTextQuotaExceeded',
 };
 
 /** The student-facing text for a coach failure, in the `coach` namespace's language. */

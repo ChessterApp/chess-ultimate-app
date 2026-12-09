@@ -85,13 +85,20 @@ describe('per-user access cache', () => {
     expect(memberLookup).toHaveBeenCalledTimes(1);
   });
 
-  it('denied: a frozen member is redirected, also when served from cache', async () => {
+  it('denied: a frozen member is redirected every time and never cached', async () => {
     memberStates.user_a = 'frozen';
     await requireAccess('/play');
     await requireAccess('/play');
     expect(redirectMock).toHaveBeenCalledTimes(2);
-    expect(redirectMock).toHaveBeenCalledWith('/dashboard?locked=play');
-    expect(memberLookup).toHaveBeenCalledTimes(1);
+    expect(redirectMock).toHaveBeenCalledWith('/paused');
+    expect(memberLookup).toHaveBeenCalledTimes(2);
+  });
+
+  it('thaw written anywhere (e.g. the hourly reconcile) applies on the very next request', async () => {
+    memberStates.user_a = 'frozen';
+    expect((await resolveAccessPolicy()).mode).toBe('restricted');
+    memberStates.user_a = 'verified'; // no invalidate call, no clock change
+    expect((await resolveAccessPolicy()).mode).toBe('full');
   });
 
   it('expired membership is denied once the TTL elapses (stale entry never served)', async () => {

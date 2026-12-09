@@ -12,6 +12,7 @@ vi.mock('next-intl', () => {
   return { useTranslations: () => t, useLocale: () => 'en' };
 });
 vi.mock('@/components/LanguageSwitcher', () => ({ default: () => null }));
+vi.mock('@clerk/nextjs', () => ({ useAuth: () => ({ isSignedIn: false, getToken: async () => null }) }));
 vi.mock('../TugBoard', () => ({ default: () => <div data-testid="tug-board" /> }));
 vi.mock('../RopeScene', () => ({ default: () => null }));
 vi.mock('../BotBoard', () => ({ default: () => null }));

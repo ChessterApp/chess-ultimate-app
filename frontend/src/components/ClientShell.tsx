@@ -20,7 +20,6 @@ import KeyboardShortcutsHelp from "@/components/KeyboardShortcutsHelp"
 import SyncBoundary from "@/components/SyncBoundary"
 import SyncIndicator from "@/components/SyncIndicator"
 import { ChromeVisibilityProvider } from "@/components/ChromeVisibilityContext"
-import LockedRedirectListener from "@/components/access/LockedRedirectListener"
 import PremiumCelebrationGate from "@/components/premium/PremiumCelebrationGate"
 import MuiProvider from "@/components/providers/MuiProvider"
 import { CacheAuthSync } from "@/lib/cache/CacheAuthSync"
@@ -136,7 +135,6 @@ export default function ClientShell({ children }: { children: ReactNode }) {
           </div>
           <KeyboardShortcutsHelp open={showHelp} onClose={() => setShowHelp(false)} />
           <SyncIndicator />
-          <LockedRedirectListener />
           {/* One-time premium welcome ceremony — only inside the signed-in app
               chrome, never on landing/auth/public pages. */}
           {!hideNav && !isLanding && <PremiumCelebrationGate />}

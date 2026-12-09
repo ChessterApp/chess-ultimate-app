@@ -260,8 +260,12 @@ export default function PuzzleRush() {
                 {t('start')} →
               </button>
               {state.error && (
-                <p className={styles.errorNote} role="alert">
-                  {t('errors.start')}
+                <p className={styles.errorNote} role="alert" data-testid="rush-start-error">
+                  {rush.refusal?.reason === 'daily_limit'
+                    ? t('errors.dailyLimit', { used: rush.refusal.used, limit: rush.refusal.limit })
+                    : rush.refusal?.reason === 'paused'
+                      ? t('errors.paused')
+                      : t('errors.start')}
                 </p>
               )}
               <div className={styles.guestNote}>

@@ -22,7 +22,6 @@ vi.mock('@/components/UnhandledErrorBoundary', () => ({ default: () => null }))
 vi.mock('@/components/SyncBoundary', () => ({ default: Pass }))
 vi.mock('@/components/SyncIndicator', () => ({ default: () => null }))
 vi.mock('@/components/KeyboardShortcutsHelp', () => ({ default: () => null }))
-vi.mock('@/components/access/LockedRedirectListener', () => ({ default: () => null }))
 vi.mock('@/components/premium/PremiumCelebrationGate', () => ({ default: () => null }))
 vi.mock('@/hooks/useDarkMode', () => ({ useDarkMode: () => ({ isDark: false }) }))
 vi.mock('@/hooks/useKeyboardShortcuts', () => ({

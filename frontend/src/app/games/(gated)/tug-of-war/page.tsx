@@ -4,7 +4,8 @@
  * Each match deals 30 puzzles per team from one backend pack (real Lichess
  * puzzles) and refills both queues, excluding everything already dealt, before
  * either runs low — so nothing repeats. The bundled TUG_PUZZLES set is the
- * offline fallback when the backend is unreachable. No auth.
+ * offline fallback when the backend is unreachable. No sign-in needed; a
+ * signed-in player takes a start ticket per match (school plan: 3 a day).
  * Modes: Team vs Team (two humans) or You vs Chesster (side B is a zebra bot;
  * both sides draw puzzles within ±150 of the bot's rating — or, in Adaptive
  * mode, from small rating-targeted batches that follow the player).
@@ -14,6 +15,7 @@
 
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useAuth } from '@clerk/nextjs';
 import SetupScreen, { type StartConfig } from '@/components/tug-of-war/SetupScreen';
 import MatchScreen from '@/components/tug-of-war/MatchScreen';
 import BackButton from '@/components/tug-of-war/BackButton';
@@ -33,9 +35,11 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { botLevel, type BotLevelId } from '@/lib/tug-of-war/bot';
 import { initialAdaptive, loadAdaptive, targetRating } from '@/lib/tug-of-war/adaptive';
 import { useAdaptiveBot, type AdaptiveSession } from '@/lib/tug-of-war/useAdaptiveBot';
+import { requestStartTicket, type TicketRefusal } from '@/lib/game-tickets';
 
 export default function TugOfWarPage() {
   const t = useTranslations('tugOfWar');
+  const { getToken, isSignedIn } = useAuth();
   const [state, dispatch] = useReducer(
     gameReducer,
     undefined,
@@ -44,6 +48,8 @@ export default function TugOfWarPage() {
   const [loading, setLoading] = useState(false);
   const [offline, setOffline] = useState(false);
   const [themesUnavailable, setThemesUnavailable] = useState(false);
+  // Why the last start was refused by its ticket (school plan: 3 games a day; paused membership).
+  const [refusal, setRefusal] = useState<TicketRefusal | null>(null);
   // Zebra rank of the current (or last) You vs Chesster match; null = teams.
   const [bot, setBot] = useState<BotLevelId | null>(null);
   // Set while an Adaptive match (or its end screen) is on.
@@ -70,6 +76,8 @@ export default function TugOfWarPage() {
     setLoading(true);
     setOffline(false);
     setThemesUnavailable(false);
+    setRefusal(null);
+    const id = matchId.current;
     try {
       // Adaptive: start from the saved estimate (a rematch picks up where the last match ended).
       const next: AdaptiveSession | null = adaptive ? { saved: loadAdaptive() } : null;
@@ -80,6 +88,16 @@ export default function TugOfWarPage() {
         : rating !== null
           ? await prefetchBot({ rating })
           : await prefetchPuzzles({ level, themes });
+      // The day's start ticket, once the puzzles are in hand.
+      const ticket = await requestStartTicket('tug_of_war', async () => (isSignedIn ? getToken() : null));
+      if (id !== matchId.current) return;
+      if (!ticket.ok) {
+        setRefusal(ticket);
+        // A refused rematch or retry goes back to the lobby, where the reason is shown.
+        setSession(null);
+        dispatch({ type: 'REMATCH' });
+        return;
+      }
       if (!usedFallback) live.current = next ? 'adaptive' : rating !== null ? { rating } : { level, themes };
       setOffline(usedFallback);
       setThemesUnavailable(themesMissing);
@@ -157,6 +175,17 @@ export default function TugOfWarPage() {
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
       {state.phase === 'setup' && <BackButton className="absolute left-4 top-4 z-50" />}
+      {state.phase === 'setup' && refusal && (
+        <p
+          role="alert"
+          data-testid="tug-start-refused"
+          className="absolute left-1/2 top-4 z-50 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-2 text-center text-sm font-bold text-slate-900 shadow-lg"
+        >
+          {refusal.reason === 'daily_limit'
+            ? t('dailyLimit', { used: refusal.used, limit: refusal.limit })
+            : t('paused')}
+        </p>
+      )}
       {state.phase === 'setup' ? (
         <SetupScreen
           initialTeamA={state.teamAName}

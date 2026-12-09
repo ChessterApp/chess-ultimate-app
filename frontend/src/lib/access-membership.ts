@@ -47,14 +47,20 @@ async function loadMembershipContext(userId: string): Promise<MembershipContext>
   return { state, personalSubActive: sub.active };
 }
 
+const isPausedState = (state: MembershipState | null) =>
+  state === 'frozen' || state === 'expired';
+
+/** A paused member's context is never cached, so a thaw applies on their next request. */
 const loadCachedMembershipContext = cachedPerUser(
   'membership-context',
   loadMembershipContext,
+  (ctx) => !isPausedState(ctx.state) || ctx.personalSubActive,
 );
 
 /**
  * Org-scoped membership row state through the per-user access cache (≤60 s,
- * dropped by the same invalidation points as the layout guards). For READ
+ * dropped by the same invalidation points as the layout guards; a paused
+ * state is never cached). For READ
  * paths only (dashboard routing, gamification GETs); mutations keep the fresh
  * `getMembershipState`. A failed lookup throws and is never cached.
  */
@@ -62,8 +68,10 @@ export function getMembershipStateCached(
   orgId: string,
   userId: string,
 ): Promise<MembershipStateResult> {
-  return cachedPerUser(`membership-state:${orgId}`, (uid) =>
-    getMembershipState({ orgId, clerkUserId: uid }),
+  return cachedPerUser(
+    `membership-state:${orgId}`,
+    (uid) => getMembershipState({ orgId, clerkUserId: uid }),
+    (result) => !isPausedState(result.state),
   )(userId);
 }
 

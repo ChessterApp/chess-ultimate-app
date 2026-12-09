@@ -2187,7 +2187,7 @@
     "voiceRetryHint": "Tap the mic to retry",
     "voiceUnsupported": "Voice mode is not supported in this browser",
     "voiceMinutesLeft": "{minutes} min left",
-    "voiceQuotaExhausted": "Voice minutes used up for this month — text chat is unlimited",
+    "voiceQuotaExhausted": "Voice minutes used up for this month",
     "resetBoard": "Reset board",
     "firstMove": "First move",
     "previousMove": "Previous move",
@@ -2507,7 +2507,8 @@
     "puzzleShowSolution": "Show the solution",
     "puzzleShowSolutionMessage": "I give up — show me the solution of this puzzle.",
     "newSessionDuringGame": "The game is still on",
-    "newSessionDuringGameText": "Start a new session? This game will end."
+    "newSessionDuringGameText": "Start a new session? This game will end.",
+    "errorTextQuotaExceeded": "Your coach chat time for this month is used up. It renews on the 1st of next month."
   },
   "gameEnd": {
     "winTitle": "Checkmate! You win!",
@@ -3278,7 +3279,9 @@
         "peak": "peak zebra beaten: {rank}",
         "noPeak": "none yet"
       }
-    }
+    },
+    "dailyLimit": "{used}/{limit} games today — come back tomorrow!",
+    "paused": "Your membership is paused."
   },
   "family": {
     "title": "Family",
@@ -3351,6 +3354,11 @@
       "nextUp": "Up next",
       "nextLevel": "Level {level}: {title}",
       "backToLearn": "Back to Learn"
+    },
+    "paused": {
+      "frozenBody": "Your school has paused your Chesster membership. Everything is on hold until it is active again — your progress is saved.",
+      "checkAgain": "Check again",
+      "signOut": "Sign out"
     }
   },
   "companion": {
@@ -3589,7 +3597,9 @@
       "student": "Student"
     },
     "errors": {
-      "start": "Couldn't start a rush. Try again."
+      "start": "Couldn't start a rush. Try again.",
+      "dailyLimit": "{used}/{limit} rushes today — come back tomorrow!",
+      "paused": "Your membership is paused."
     },
     "retry": {
       "findWhite": "Find the best move for White",

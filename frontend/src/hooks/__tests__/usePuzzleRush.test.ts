@@ -68,6 +68,48 @@ async function nextPuzzle() {
   await tick(TIMINGS.BOARD_CLEAR + TIMINGS.FADE_IN);
 }
 
+describe('usePuzzleRush — start ticket (school plan: 3 rushes a day)', () => {
+  const signIn = () => Object.assign(clerk, { isSignedIn: true, userId: 'u1', getToken: async () => 'clerk-jwt' });
+
+  it('a signed-in start takes a ticket after the pack, then the run starts', async () => {
+    signIn();
+    respond(200, packOf(FIRST));
+    const { result } = renderHook(() => usePuzzleRush('3min'));
+    await act(async () => {});
+    respond(200, { allowed: true, plan: 'school', used: 1, limit: 3, remaining: 2 });
+    respond(200, packOf(matePack(40)));
+    await act(async () => { await result.current.start('3min'); });
+    expect(urls()[1]).toBe('/api/puzzles/start-ticket');
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1].body))).toEqual({ game: 'puzzle_rush' });
+    expect(result.current.state.phase).toBe('countdown');
+    expect(result.current.refusal).toBeNull();
+  });
+
+  it('the 4th rush of the day is refused and stays on the mode select with 3/3', async () => {
+    signIn();
+    trackMock.mockClear();
+    respond(200, packOf(FIRST));
+    const { result } = renderHook(() => usePuzzleRush('3min'));
+    await act(async () => {});
+    respond(429, { error: 'daily_limit_reached', game: 'puzzle_rush', used: 3, limit: 3, resets_at: '2026-10-12T19:00:00Z' });
+    await act(async () => { await result.current.start('3min'); });
+    expect(result.current.state.phase).toBe('idle');
+    expect(result.current.state.error).toBe('ticket');
+    expect(result.current.refusal).toEqual({
+      ok: false, reason: 'daily_limit', used: 3, limit: 3, resetsAt: '2026-10-12T19:00:00Z',
+    });
+    expect(trackMock).not.toHaveBeenCalled();
+
+    // Next day: the unplayed pack is reused and the run starts.
+    respond(200, { allowed: true, plan: 'school', used: 1, limit: 3, remaining: 2 });
+    respond(200, packOf(matePack(40)));
+    await act(async () => { await result.current.start('3min'); });
+    expect(result.current.state.phase).toBe('countdown');
+    expect(result.current.refusal).toBeNull();
+    expect(urls().filter((u) => u.includes('/pack'))).toHaveLength(2); // mount + the Play Again prefetch
+  });
+});
+
 describe('usePuzzleRush', () => {
   it('prefetches the pack on mount; start needs no request; 3-2-1-Go! then the board unlocks', async () => {
     respond(200, packOf(FIRST));

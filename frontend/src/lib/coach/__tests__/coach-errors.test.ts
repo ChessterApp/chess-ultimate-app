@@ -21,6 +21,22 @@ describe('classifyHermesError', () => {
     expect(c).toEqual({ code: 'rate_limited', message: 'Rate limit exceeded for free tier.', retryAfter: 12 });
   });
 
+  it("reads Hermes's text-quota refusal (school plan) as its own code, in every language", async () => {
+    const body = { detail: { error: 'text_quota_exceeded', message: 'Monthly coach chat time is used up.',
+      tier: 'school', used_seconds: 18000, limit_seconds: 18000, month_key: '2026-12' } };
+    expect(classifyHermesError(429, body)).toEqual({
+      code: 'text_quota_exceeded', message: 'Monthly coach chat time is used up.',
+    });
+    const frame = await hermesErrorFrame(new Response(JSON.stringify(body), { status: 429 }));
+    expect(frame).toEqual({ error: 'Monthly coach chat time is used up.', error_code: 'text_quota_exceeded' });
+    expect(coachErrorText(translator(en), 'text_quota_exceeded')).toMatch(/chat time for this month is used up/);
+    for (const messages of [ru, kz]) {
+      expect(coachErrorText(translator(messages), 'text_quota_exceeded')).not.toBe(
+        coachErrorText(translator(en), 'text_quota_exceeded'),
+      );
+    }
+  });
+
   it('reads a string detail and the known game refusals', () => {
     expect(classifyHermesError(404, { detail: 'Game not found' }).code).toBe('not_found');
     expect(classifyHermesError(400, { detail: 'It is not your move.' }).code).toBe('not_your_move');

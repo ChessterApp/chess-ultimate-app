@@ -8,9 +8,13 @@
  *
  * Users with an active `vip` personal subscription (`subscriptions.plan_type`,
  * granted manually by ops) get the `pro` tier — Hermes pairs it with
- * `VOICE_MINUTES_PRO=unlimited` for unrestricted coaching. Everyone else gets the
- * env `COACH_DEFAULT_TIER` (default `'free'`) so ops can flip behavior without a
- * code change. Mapping paid Whop plans to tiers slots in here later (see the
+ * `VOICE_MINUTES_PRO=unlimited` for unrestricted coaching. Any other active
+ * personal plan keeps the default tier. Without a personal plan, a student with
+ * a verified Chess Empire branch link gets the `school` tier (Hermes: 15 voice
+ * min + 300 text-chat min a month; the backend caps Puzzle Rush/Tug of War at
+ * 3 starts a day — backend/services/game_tickets.py mirrors this rule).
+ * Everyone else gets the env `COACH_DEFAULT_TIER` (default `'free'`) so ops can
+ * flip behavior without a code change. Mapping paid Whop plans to tiers slots in here later (see the
  * TODO), without touching any of the callers.
  *
  * IMPORTANT: never initialize a Supabase (or any other) client at module scope.
@@ -20,9 +24,11 @@
  */
 
 import { getPersonalSubscription } from '@/lib/personal-subscription';
+import { getVerifiedMembersForUser } from '@/lib/chess-empire-member';
 
-export type SubscriptionTier = 'free' | 'premium' | 'pro';
+export type SubscriptionTier = 'free' | 'premium' | 'pro' | 'school';
 
+/** Tiers ops may set as `COACH_DEFAULT_TIER`; `school` is only ever resolved from a branch link. */
 const VALID_TIERS: readonly SubscriptionTier[] = ['free', 'premium', 'pro'];
 
 /** Manually granted plan that unlocks the top coach tier. */
@@ -34,6 +40,20 @@ function defaultTier(): SubscriptionTier {
   return (VALID_TIERS as readonly string[]).includes(raw)
     ? (raw as SubscriptionTier)
     : 'free';
+}
+
+/**
+ * Whether the user holds a verified (unexpired) Chess Empire branch link —
+ * `chess_empire` source, not an online trial. A failed lookup is "no".
+ */
+async function hasSchoolLink(userId: string): Promise<boolean> {
+  try {
+    const members = await getVerifiedMembersForUser(userId);
+    return members.some((m) => m.source === 'chess_empire');
+  } catch (err) {
+    console.error('[subscription-tier] school link lookup failed', err);
+    return false;
+  }
 }
 
 /**
@@ -54,7 +74,9 @@ export async function resolveUserTier(
     // throws (errors resolve to inactive → default tier).
     const sub = await getPersonalSubscription(userId);
     // TODO(billing): map paid Whop plans to tiers once billing tiers are defined.
-    const tier: SubscriptionTier = sub.active && sub.plan?.toLowerCase() === VIP_PLAN ? 'pro' : defaultTier();
+    let tier: SubscriptionTier;
+    if (sub.active) tier = sub.plan?.toLowerCase() === VIP_PLAN ? 'pro' : defaultTier();
+    else tier = (await hasSchoolLink(userId)) ? 'school' : defaultTier();
     if (tierCache.size >= TIER_CACHE_MAX) tierCache.clear();
     tierCache.set(userId, { tier, until: now + TIER_TTL_MS });
     return tier;

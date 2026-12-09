@@ -19,6 +19,7 @@ import { applyGuestScore, loadGuestBests, localStore, recordGuestScore, saveLast
 import type { ModeBests, RushMode, RushPuzzle } from '@/lib/puzzle-rush/types';
 import { useSoundEffects } from '@/hooks/useSoundEffects';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { requestStartTicket, type TicketRefusal } from '@/lib/game-tickets';
 
 // §3 implementation targets.
 export const TIMINGS = {
@@ -60,6 +61,8 @@ export function usePuzzleRush(initialMode: RushMode) {
   // Run id once it is recorded (server for signed-in, localStorage for guests).
   const [recordedRun, setRecordedRun] = useState<string | null>(null);
   const [finishFailed, setFinishFailed] = useState(false);
+  // Why the last start was refused (daily limit / paused membership), if it was.
+  const [refusal, setRefusal] = useState<TicketRefusal | null>(null);
 
   const stateRef = useRef(state);
   useLayoutEffect(() => {
@@ -116,6 +119,7 @@ export function usePuzzleRush(initialMode: RushMode) {
     setResultsClosed(false);
     setGuestBefore(loadGuestBests());
     setFinishFailed(false);
+    setRefusal(null);
     setCountdown(null);
     saveLastMode(mode);
     dispatch({ type: 'START_REQUESTED', mode });
@@ -135,6 +139,15 @@ export function usePuzzleRush(initialMode: RushMode) {
       dispatch({ type: 'START_FAILED', error: 'network' });
       return;
     }
+    // The day's start ticket (school plan: 3 runs a day), once the pack is in hand.
+    const ticket = await requestStartTicket('puzzle_rush', auth().getToken);
+    if (gen !== genRef.current) return;
+    if (!ticket.ok) {
+      nextPackRef.current = pack; // not played: the next start uses it
+      setRefusal(ticket);
+      dispatch({ type: 'START_FAILED', error: 'ticket' });
+      return;
+    }
     dispatch({ type: 'RUN_STARTED', runId: newRunId(), seed: pack.seed, puzzles });
     track(ANALYTICS_EVENTS.PUZZLE_RUSH_STARTED, { mode });
     // Play Again's pack, fetched during the countdown (never mid-run).
@@ -152,7 +165,7 @@ export function usePuzzleRush(initialMode: RushMode) {
       play('move');
     });
     later(t0 + 3 * step + TIMINGS.GO_VISIBLE, () => setCountdown(null));
-  }, [clearTimers, later, play]);
+  }, [auth, clearTimers, later, play]);
 
   const onMove = useCallback((from: Key, to: Key, promotion?: string) => {
     dispatch({ type: 'USER_MOVED', uci: `${from}${to}${promotion ?? ''}`, now: now() });
@@ -300,6 +313,8 @@ export function usePuzzleRush(initialMode: RushMode) {
     ranksPending: !isGuest && over && recordedRun !== state.runId && !finishFailed,
     /** The finished run is on the server (signed-in) / on the device (guest). */
     recorded: over && recordedRun === state.runId,
+    /** Why the last start was refused by its ticket (daily limit / paused), else null. */
+    refusal,
     start,
     onMove,
     quit,

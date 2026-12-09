@@ -57,30 +57,25 @@ beforeEach(() => {
 });
 
 describe('DesktopSidebar access locks', () => {
-  it('renders lock icons on gated items and keeps home/learn active when restricted', () => {
+  it('locks every nav item when paused — Home and Learn included (school plan: frozen = full pause)', () => {
     const { container, getAllByTestId } = render(<DesktopSidebar />);
     // Locked features are buttons, not links.
-    expect(container.querySelector('a[href="/play"]')).toBeNull();
-    expect(container.querySelector('a[href="/coach"]')).toBeNull();
-    expect(container.querySelector('a[href="/database"]')).toBeNull();
-    // Home + Learn stay as real links.
-    expect(container.querySelector('a[href="/dashboard"]')).toBeTruthy();
-    expect(container.querySelector('a[href="/learn"]')).toBeTruthy();
-    expect(container.querySelector('a[href="/settings"]')).toBeTruthy();
-    // Lock badges present.
+    for (const href of ['/play', '/coach', '/database', '/dashboard', '/learn']) {
+      expect(container.querySelector(`a[href="${href}"]`)).toBeNull();
+    }
     expect(getAllByTestId('nav-lock').length).toBeGreaterThan(0);
   });
 
   it('opens the locked-feature modal (not navigation) when a locked item is clicked', () => {
     const { container, getByTestId, queryByTestId } = render(<DesktopSidebar />);
     expect(queryByTestId('locked-modal')).toBeNull();
-    const playButton = container.querySelector(
+    const firstLocked = container.querySelector(
       'button[aria-disabled="true"]',
     ) as HTMLButtonElement;
-    expect(playButton).toBeTruthy();
-    // The first gated nav item in order is /play.
-    fireEvent.click(playButton);
-    expect(getByTestId('locked-modal').getAttribute('data-feature')).toBe('play');
+    expect(firstLocked).toBeTruthy();
+    // The first nav item in order is Home (/dashboard), now locked too.
+    fireEvent.click(firstLocked);
+    expect(getByTestId('locked-modal').getAttribute('data-feature')).toBe('dashboard');
   });
 
   it('renders no locks when access is full', () => {
