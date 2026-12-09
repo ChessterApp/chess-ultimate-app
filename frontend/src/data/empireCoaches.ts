@@ -30,6 +30,7 @@ const COACH_AVATARS: Record<number, string> = {
   7: '/bots/ce-coach-07-avatar.webp',
   8: '/bots/ce-coach-08-avatar.webp',
   9: '/bots/ce-coach-09-avatar.webp',
+  10: '/bots/ce-coach-10-avatar.webp',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -87,6 +88,7 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   7: '/bots/ce-coach-07-tile.webp',
   8: '/bots/ce-coach-08-tile.webp',
   9: '/bots/ce-coach-09-tile.webp',
+  10: '/bots/ce-coach-10-tile.webp',
 }
 
 /**

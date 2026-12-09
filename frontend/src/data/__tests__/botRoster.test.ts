@@ -105,10 +105,8 @@ describe('EMPIRE_ROSTER', () => {
     expect(EMPIRE_COACHES[7].cardPhoto).toBe('/bots/ce-coach-08-tile.webp');
     expect(EMPIRE_COACHES[8].avatar).toBe('/bots/ce-coach-09-avatar.webp');
     expect(EMPIRE_COACHES[8].cardPhoto).toBe('/bots/ce-coach-09-tile.webp');
-    for (const coach of EMPIRE_COACHES.filter((_, i) => i > 8)) {
-      expect(coach.avatar).toBeUndefined();
-      expect(coach.portrait).toBe('person');
-    }
+    expect(EMPIRE_COACHES[9].avatar).toBe('/bots/ce-coach-10-avatar.webp');
+    expect(EMPIRE_COACHES[9].cardPhoto).toBe('/bots/ce-coach-10-tile.webp');
   });
 
   it('resolves bots by id only within the roster', () => {
