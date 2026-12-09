@@ -2648,6 +2648,11 @@
       "description": "Chess Empire coach",
       "playStyle": "Coach"
     },
+    "ce-coach-12": {
+      "name": "Assylkhan Agbaevich",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
     "collectSubtitle": "Collect a win against every character!",
     "tiers": {
       "beginner": "Beginner",

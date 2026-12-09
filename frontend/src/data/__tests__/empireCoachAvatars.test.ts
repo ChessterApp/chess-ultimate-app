@@ -30,7 +30,7 @@ describe('Empire coach avatar files', () => {
   const coachesWithPhotos = EMPIRE_COACHES.filter((c) => c.avatar);
 
   it('covers every coach with a photo', () => {
-    expect(coachesWithPhotos.length).toBe(10);
+    expect(coachesWithPhotos.length).toBe(11);
   });
 
   it.each(coachesWithPhotos.map((c) => [c.id, c.avatar!]))(

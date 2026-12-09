@@ -27,6 +27,7 @@ describe('botEngine', () => {
     expect(botEngine(coach(7))).toEqual({ kind: 'stockfish', uciElo: 1800 })
     expect(botEngine(coach(3))).toEqual({ kind: 'stockfish', uciElo: 1830 })
     expect(botEngine(coach(1))).toEqual({ kind: 'stockfish', uciElo: 2400 })
+    expect(botEngine(coach(12))).toEqual({ kind: 'stockfish', uciElo: 2425 })
     expect(botEngine(coach(5))).toEqual({ kind: 'stockfish', uciElo: 2450 })
   })
 

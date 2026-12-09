@@ -31,6 +31,7 @@ const COACH_AVATARS: Record<number, string> = {
   8: '/bots/ce-coach-08-avatar.webp',
   9: '/bots/ce-coach-09-avatar.webp',
   10: '/bots/ce-coach-10-avatar.webp',
+  12: '/bots/ce-coach-12-avatar.webp',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -46,6 +47,7 @@ const COACH_NAMES: Record<number, string> = {
   9: 'Zakir Anvarovich',
   10: 'Ali Alibekovich',
   11: 'Emir Maksatovich',
+  12: 'Assylkhan Agbaevich',
 }
 
 /** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
@@ -61,6 +63,7 @@ const COACH_RATINGS: Record<number, number> = {
   9: 1600,
   10: 1500,
   11: 1600,
+  12: 2150,
 }
 
 /**
@@ -87,6 +90,9 @@ const COACH_ENGINES: Record<number, BotEngine> = {
   // bands (ACPL ~33.0), which Stockfish hits midway between UCI_Elo 1500 and 1600.
   10: { kind: 'stockfish', uciElo: 1550 },
   11: { kind: 'stockfish', uciElo: 1600 },
+  // No 2150 band was sampled; interpolated between the 2100 (SF 2400) and 2200
+  // (SF 2450) bands.
+  12: { kind: 'stockfish', uciElo: 2425 },
 }
 
 /** Full uncropped photos that fill the whole card tile. */
@@ -101,13 +107,14 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   8: '/bots/ce-coach-08-tile.webp',
   9: '/bots/ce-coach-09-tile.webp',
   10: '/bots/ce-coach-10-tile.webp',
+  12: '/bots/ce-coach-12-tile.webp',
 }
 
 /**
  * Placeholder Chess Empire coaches: ids are stable and name-independent so
  * real names/photos can replace these later without breaking URLs or analytics.
  */
-export const EMPIRE_COACHES: Bot[] = Array.from({ length: 11 }, (_, i) => {
+export const EMPIRE_COACHES: Bot[] = Array.from({ length: 12 }, (_, i) => {
   const n = i + 1
   const rating = COACH_RATINGS[n] ?? 400 + i * 200
   return {

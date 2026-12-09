@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * BotGrid renders the active tenant's roster: chesster.io keeps the legacy 16
- * bots in tier order; Chess Empire puts its 11 coaches on top of the same 16.
+ * bots in tier order; Chess Empire puts its 12 coaches on top of the same 16.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import React from 'react';
@@ -68,11 +68,11 @@ describe('BotGrid roster', () => {
     expect(renderedIds(container)).toEqual(LEGACY_IDS);
   });
 
-  it('chess-empire: renders the 11 coaches first, then the 16 Chesster bots', () => {
+  it('chess-empire: renders the 12 coaches first, then the 16 Chesster bots', () => {
     orgState.slug = 'chess-empire';
     const { container } = render(<BotGrid selectedBotId={null} onSelectBot={() => {}} />);
     expect(renderedIds(container)).toEqual([...COACH_IDS, ...LEGACY_IDS]);
-    expect(COACH_IDS).toHaveLength(11);
+    expect(COACH_IDS).toHaveLength(12);
     expect(sectionKeys(container)).toEqual([
       'empireCoaches', 'beginner', 'intermediate', 'advanced', 'master',
     ]);
