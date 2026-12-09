@@ -54,8 +54,8 @@ Each "before" run used the stashed tree (the test was added first, the source ch
 
 ## Open questions for Alex (not guessed)
 
-- **Expired online trials are paused too.** The brief says "Frozen (or expired)", so `expired` gets the same full pause. They still reach `/upgrade/expired` from the paused screen. Confirm this is wanted; before this change, expired trials kept Home + Learn.
-- **Pages open while paused**: only sign-in/up, `/paused` and `/upgrade/*`. `/delete-account`, `/privacy` and `/terms` are paused as well. Should account deletion and the legal pages stay reachable?
+- ~~**Expired online trials are paused too.**~~ **Confirmed by Alex 2026-12-09:** expired trials get the same full pause as frozen students (shipped in `a7ccd223`). They still reach `/upgrade/expired` from the paused screen.
+- ~~**Pages open while paused**~~ Resolved in `beab9467`: `/delete-account`, `/privacy` and `/terms` stay open while paused.
 - **Guests are uncapped.** A CE student who signs out can play Puzzle Rush / Tug as a guest without limits. The packs stay public; making them require a ticket would break Puzzle Rush's immutable CDN caching.
 - **Text-time edge**: the first message after an idle gap (or the first of the month) adds 0 s. A student who sends one message every 6 minutes is never metered. Should there be a per-message minimum?
 - **Restricted-only leftovers now unreachable**: the nav lock modal, the Learn level ceiling for restricted members, and the dashboard frozen hub. They are harmless but can be removed in a follow-up.
