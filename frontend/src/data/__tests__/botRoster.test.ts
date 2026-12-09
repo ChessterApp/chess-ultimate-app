@@ -70,7 +70,7 @@ describe('EMPIRE_ROSTER', () => {
       ['ce-coach-06', 'Azamat Alemkhanovich', 1300],
       ['ce-coach-07', 'Shokan Okenovich', 1700],
       ['ce-coach-08', 'Tanirbergen Aibekovich', 1100],
-      ['ce-coach-09', 'Coach 9', 1400],
+      ['ce-coach-09', 'Zakir Anvarovich', 1400],
       ['ce-coach-10', 'Coach 10', 2200],
     ]);
     expect(bots.slice(10).map((b) => b.id)).toEqual(LEGACY_IDS);
