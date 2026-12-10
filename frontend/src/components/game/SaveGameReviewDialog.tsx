@@ -16,12 +16,9 @@ import {
   Chip,
   Alert,
 } from "@mui/material";
-import {
-  Delete as DeleteIcon,
-  Visibility as ViewIcon,
-} from "@mui/icons-material";
 import { MoveAnalysis } from "@/hooks/useGameReview";
 import { useLocalStorage } from "usehooks-ts";
+import { Trash2, Eye } from 'lucide-react';
 
 export interface SavedGameReview {
   id: string;
@@ -234,7 +231,7 @@ const [saveTitle, setSaveTitle] = useState("");
                           },
                         }}
                       >
-                        <ViewIcon />
+                        <Eye />
                       </IconButton>
                       <IconButton
                         onClick={() => deleteFromHistory(savedGame.id)}
@@ -245,7 +242,7 @@ const [saveTitle, setSaveTitle] = useState("");
                           },
                         }}
                       >
-                        <DeleteIcon />
+                        <Trash2 />
                       </IconButton>
                     </Stack>
                   }

@@ -23,11 +23,11 @@ import {
   useTheme,
   Slider,
 } from '@mui/material';
-import { ChevronLeft, ChevronRight, Refresh, Search, FilterList, MyLocation } from '@mui/icons-material';
 import { useChessComExplorer, STARTING_FEN, fenKey } from '@/hooks/useChessComExplorer';
 import type { GameSearchResult } from '@/hooks/useMasterGames';
 import GameTable from './GameTable';
 import EmptyState from './EmptyState';
+import { ChevronLeft, ChevronRight, RefreshCw, Search, ListFilter, LocateFixed } from 'lucide-react';
 
 interface ChessComExplorerTabProps {
   fen: string;
@@ -170,7 +170,7 @@ export default function ChessComExplorerTab({
         <Button
           size="small"
           variant="contained"
-          startIcon={<Search sx={{ fontSize: 14 }} />}
+          startIcon={<Search size={14} />}
           onClick={handleSearch}
           disabled={loading}
           sx={{
@@ -258,7 +258,7 @@ export default function ChessComExplorerTab({
           {isMobile && (
             <Button
               size="small"
-              startIcon={<FilterList sx={{ fontSize: 14 }} />}
+              startIcon={<ListFilter size={14} />}
               onClick={() => setFiltersOpen(!filtersOpen)}
               sx={{
                 fontSize: 11,
@@ -360,7 +360,7 @@ export default function ChessComExplorerTab({
           </Typography>
           <Button
             size="small"
-            startIcon={<Refresh sx={{ fontSize: 14 }} />}
+            startIcon={<RefreshCw size={14} />}
             onClick={retry}
             sx={{ fontSize: 10, textTransform: 'none', color: '#ef4444', minHeight: 0, py: 0.3 }}
           >
@@ -373,7 +373,7 @@ export default function ChessComExplorerTab({
       {searchUsername && !error && positionFilterActive && (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
           <Chip
-            icon={<MyLocation sx={{ fontSize: 12, '&&': { color: 'var(--accent-primary)' } }} />}
+            icon={<LocateFixed size={12} style={{ color: 'var(--accent-primary)' }} />}
             label={t('explorer.chesscom.filteredByPosition')}
             size="small"
             sx={{
@@ -414,7 +414,7 @@ export default function ChessComExplorerTab({
                 onClick={() => setGamesPage((p) => p - 1)}
                 sx={{ color: 'text.secondary', p: 0.3 }}
               >
-                <ChevronLeft sx={{ fontSize: 18 }} />
+                <ChevronLeft size={18} />
               </IconButton>
               <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                 {gamesPage + 1} / {totalPages}
@@ -425,7 +425,7 @@ export default function ChessComExplorerTab({
                 onClick={() => setGamesPage((p) => p + 1)}
                 sx={{ color: 'text.secondary', p: 0.3 }}
               >
-                <ChevronRight sx={{ fontSize: 18 }} />
+                <ChevronRight size={18} />
               </IconButton>
             </Box>
           )}

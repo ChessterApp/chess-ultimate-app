@@ -11,8 +11,8 @@ import {
   ListItemIcon,
   ListItemText,
 } from '@mui/material';
-import { ChatBubble, ChatBubbleOutline, Delete, AddComment, ModeComment } from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
+import { MessageSquare, Trash2, MessageSquarePlus } from 'lucide-react';
 
 interface MyGamesMoveListProps {
   moves: string[];
@@ -165,10 +165,12 @@ export default function MyGamesMoveList({
               </Typography>
               {hasComment && (
                 <Tooltip title={comments[moveIdx]} arrow placement="top">
-                  <ChatBubble
+                  <Box
+                    component={MessageSquare}
+                    size={10}
+                    fill="currentColor"
                     onClick={(e) => { e.stopPropagation(); handleCommentClick(moveIdx); }}
                     sx={{
-                      fontSize: 10,
                       color: 'primary.main',
                       cursor: 'pointer',
                       opacity: 0.7,
@@ -180,10 +182,11 @@ export default function MyGamesMoveList({
                 </Tooltip>
               )}
               {!hasComment && isActive && (
-                <ChatBubbleOutline
+                <Box
+                  component={MessageSquare}
+                  size={10}
                   onClick={(e) => { e.stopPropagation(); handleCommentClick(moveIdx); }}
                   sx={{
-                    fontSize: 10,
                     color: 'text.secondary',
                     cursor: 'pointer',
                     opacity: 0.4,
@@ -220,7 +223,7 @@ export default function MyGamesMoveList({
           }}
           sx={{ fontSize: 13, minHeight: 44 }}
         >
-          <ListItemIcon><Delete fontSize="small" sx={{ color: 'error.main' }} /></ListItemIcon>
+          <ListItemIcon><Box component={Trash2} size={20} sx={{ color: 'error.main' }} /></ListItemIcon>
           <ListItemText primaryTypographyProps={{ fontSize: 13 }}>{t('myGames.moveEdit.deleteMove')}</ListItemText>
         </MenuItem>
         <MenuItem
@@ -232,8 +235,8 @@ export default function MyGamesMoveList({
         >
           <ListItemIcon>
             {menu && comments[menu.moveIndex]
-              ? <ModeComment fontSize="small" sx={{ color: 'primary.main' }} />
-              : <AddComment fontSize="small" sx={{ color: 'primary.main' }} />}
+              ? <Box component={MessageSquare} size={20} fill="currentColor" sx={{ color: 'primary.main' }} />
+              : <Box component={MessageSquarePlus} size={20} sx={{ color: 'primary.main' }} />}
           </ListItemIcon>
           <ListItemText primaryTypographyProps={{ fontSize: 13 }}>
             {menu && comments[menu.moveIndex] ? t('myGames.moveEdit.editComment') : t('myGames.moveEdit.addComment')}

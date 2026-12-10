@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocalStorage } from "usehooks-ts";
 import { useFormatter, useTranslations } from "next-intl";
+import { Zap, Timer, Rocket, History, CalendarDays } from 'lucide-react';
 import {
   ChessDotComGame,
   fetchUserRecentGames,
@@ -18,11 +19,6 @@ import {
   Typography,
   Chip,
 } from "@mui/material";
-import FlashOnIcon from "@mui/icons-material/FlashOn";
-import TimerIcon from "@mui/icons-material/Timer";
-import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import HistoryIcon from "@mui/icons-material/History";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 interface UserGameProp {
   loadPGN: (pgn: string) => void;
@@ -60,17 +56,17 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
   const getSpeedIcon = (timeClass: string) => {
     switch (timeClass) {
       case "bullet":
-        return <FlashOnIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Zap} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "blitz":
-        return <TimerIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Timer} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "rapid":
-        return <RocketLaunchIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Rocket} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "classical":
-        return <HistoryIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={History} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "daily":
-        return <CalendarMonthIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={CalendarDays} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       default:
-        return <TimerIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Timer} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
     }
   };
 

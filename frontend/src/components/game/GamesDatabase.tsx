@@ -16,7 +16,7 @@ import {
   IconButton,
 } from "@mui/material";
 import { debounce } from "lodash";
-import { Info as InfoIcon } from "@mui/icons-material";
+import { Info } from 'lucide-react';
 
 export interface GameMetadata {
   index: number;
@@ -199,7 +199,7 @@ const GamesDatabase: React.FC<GamesDatabaseProps> = ({ games, onGameSelect }) =>
         </Typography>
         <Tooltip title="Performance optimized: Uses pagination and debounced filtering for smooth browsing of large game collections">
           <IconButton size="small">
-            <InfoIcon sx={{ color: 'primary.light', fontSize: 20 }} />
+            <Box component={Info} size={20} sx={{ color: 'primary.light' }} />
           </IconButton>
         </Tooltip>
         <Typography

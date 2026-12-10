@@ -3,7 +3,7 @@
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, IconButton, Popover, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import SettingsIcon from '@mui/icons-material/Settings';
+import { Settings } from 'lucide-react';
 import {
   ENGINE_DEPTH_OPTIONS,
   ENGINE_LINES_OPTIONS,
@@ -63,7 +63,7 @@ export default function EngineSettingsMenu({ extra }: EngineSettingsMenuProps) {
   return (
     <>
       <IconButton size="small" aria-label={t('settings')} onClick={open}>
-        <SettingsIcon fontSize="small" />
+        <Settings size={20} />
       </IconButton>
       <Popover
         open={anchorEl !== null}

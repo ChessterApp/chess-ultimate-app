@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Box, Typography, TextField, Button } from "@mui/material";
-import { Analytics } from "@mui/icons-material";
 import { parsePgnChapters } from "@/lib/game/helper";
 import { apiFetch, ApiError } from '@/lib/api';
 import { useToast } from '@/components/ToastProvider';
+import { ChartColumn } from 'lucide-react';
 
 export interface Chapter {
     title: string;
@@ -31,7 +31,7 @@ function LoadStudy({setChapters, setInputsVisible}: GameLoaderProp) {
           alignItems: "center",
         }}
       >
-        <Analytics sx={{ mr: 1 }} />
+        <ChartColumn style={{ marginRight: 8 }} />
         Lichess Study
       </Typography>
       <TextField

@@ -12,7 +12,6 @@ import {
   Switch,
   Tooltip,
 } from "@mui/material";
-import { Refresh as RefreshIcon, Save as SaveIcon, Speed as SpeedIcon } from "@mui/icons-material";
 import type { Chess } from "chess.js";
 import dynamic from "next/dynamic";
 import useChesster from "@/hooks/useChesster";
@@ -40,6 +39,7 @@ import LoadPGNGame from "@/components/game/LoadPGNGame";
 import ChessterAnalysisView from "@/components/analysis/ChessterAnalysisView";
 import ChatSidebar from "@/components/ChatSidebar";
 import { useChatSessions } from "@/hooks/useChatSessions";
+import { RefreshCw, SaveIcon, Gauge } from 'lucide-react';
 
 // Dynamic import to avoid SSR issues with chess.js
 const AiChessboardPanel = dynamic(() => import("@/components/analysis/AiChessboard"), {
@@ -923,7 +923,7 @@ export default function PGNUploaderPage() {
                     setGame(reset);
                     setFen(reset.fen());
                   }}
-                  startIcon={<RefreshIcon />}
+                  startIcon={<RefreshCw />}
                   sx={{
                     borderColor: 'var(--border-default)',
                     color: 'var(--text-primary)',
@@ -958,7 +958,7 @@ export default function PGNUploaderPage() {
                     }
                     label={
                       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                        <SpeedIcon sx={{ fontSize: 18, color: 'var(--text-secondary)' }} />
+                        <Gauge size={18} style={{ color: 'var(--text-secondary)' }} />
                         <Typography variant="body2" sx={{ color: 'var(--text-secondary)' }}>
                           Auto-Analyze
                         </Typography>

@@ -90,7 +90,7 @@ import type { SquareBadge } from '@/components/openings/DebutBoard';
 import { NAGS, moveQualityNag, nagBadgeColor } from '@/lib/nags';
 import { getForkOptions, rememberPath, followRememberedLine, forkArrowShapes, type ForkMemory } from '@/lib/variationFork';
 import VariationForkPicker from '@/components/openings/VariationForkPicker';
-import { Close } from '@mui/icons-material';
+import { X } from 'lucide-react';
 
 const STARTING_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -1491,7 +1491,7 @@ export default function DebutPage() {
               label={g.title && isVariationGame(g) ? `♟\uFE0E ${g.title}` : g.isDraft ? `♟\uFE0E ${t('myGames.newVariationTab')}` : `♟\uFE0E ${g.white.split(',')[0]} vs ${g.black.split(',')[0]}`}
               onClick={() => setActiveTab(g.id)}
               onDelete={() => handleCloseGame(g.id)}
-              deleteIcon={<Close sx={{ fontSize: 14 }} />}
+              deleteIcon={<X size={14} />}
               sx={{
                 height: 28, fontSize: 11, maxWidth: 200,
                 borderRadius: '9999px',

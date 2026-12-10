@@ -11,8 +11,8 @@
 import React, { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { IconButton, Tooltip, Snackbar, Alert } from '@mui/material';
-import { IosShare } from '@mui/icons-material';
 import { encodeGameSlug, type GameSource } from '@/lib/gameSlug';
+import { Share } from 'lucide-react';
 
 /** Build the shareable `/g/<slug>` short link for a game. The `/g/` route
  * renders OG previews and bounces to `/database?g=<slug>`. */
@@ -94,7 +94,7 @@ export default function ShareGameButton({
           aria-label={t('shareGame')}
           sx={{ p: 0.5, color: 'text.secondary', ...sx }}
         >
-          <IosShare sx={{ fontSize: 18 }} />
+          <Share size={18} />
         </IconButton>
       </Tooltip>
       <Snackbar

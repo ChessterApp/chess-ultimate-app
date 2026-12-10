@@ -17,13 +17,13 @@ import {
     Select,
     MenuItem,
 } from "@mui/material";
-import { Settings as SettingsIcon } from "@mui/icons-material";
 import { LineEval, PositionEval } from "@/stockfish/engine/engine";
 import { UciEngine } from "@/stockfish/engine/UciEngine";
 import Slider from "../stockfish/Slider";
 import { EngineName } from "@/stockfish/engine/engine";
 import { useLocalStorage } from "usehooks-ts";
 import { useTranslations } from "next-intl";
+import { SettingsIcon } from 'lucide-react';
 
 export interface StockfishAnalysisProps {
     stockfishAnalysisResult: PositionEval | null;
@@ -198,7 +198,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                             sx={{ color: "text.primary", p: 0.5 }}
                             size="small"
                         >
-                            <SettingsIcon fontSize="small" />
+                            <SettingsIcon size={20} />
                         </IconButton>
                     </Stack>
                 </Paper>
@@ -381,7 +381,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                         sx={{ color: "grey.400", p: 0.5 }}
                         size="small"
                     >
-                        <SettingsIcon fontSize="small" />
+                        <SettingsIcon size={20} />
                     </IconButton>
                 </Stack>
 
@@ -551,7 +551,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                         sx={{ color: "text.primary", p: 0.5 }}
                         size="small"
                     >
-                        <SettingsIcon fontSize="small" />
+                        <SettingsIcon size={20} />
                     </IconButton>
                 </Stack>
 

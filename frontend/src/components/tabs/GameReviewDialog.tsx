@@ -16,20 +16,12 @@ import {
   Alert,
   Button,
 } from "@mui/material";
-import {
-  Close as CloseIcon,
-  TrendingUp,
-  TrendingDown,
-  EmojiEvents,
-  Warning,
-  Flag,
-  Analytics,
-} from "@mui/icons-material";
 import { BarChart, LineChart, RadarChart } from "@mui/x-charts";
 import { MoveAnalysis } from "@/hooks/useGameReview";
 import { PositionRadarAnalysis } from "./PositionRadarAnalysis";
 import { GameReviewTheme, getThemeLabelColor, themeColors } from "@/lib/themes/helper";
 import { ThemeScore } from "@/lib/themes/helper";
+import { X, TrendingUp, TrendingDown, Trophy, TriangleAlert, Flag, ChartColumn } from 'lucide-react';
 
 
 interface GameReviewDialogProps {
@@ -176,12 +168,12 @@ export const GameReviewDialog: React.FC<GameReviewDialogProps> = ({
     <Box>
       <Stack direction="row" spacing={1} sx={{ mb: 3 }}>
         <Chip
-          icon={<EmojiEvents />}
+          icon={<Trophy />}
           label={`Best: ${formatThemeName(bestTheme)}`}
           color="success"
         />
         <Chip
-          icon={<Warning />}
+          icon={<TriangleAlert />}
           label={`Worst: ${formatThemeName(worstTheme)}`}
           color="error"
         />
@@ -248,7 +240,7 @@ export const GameReviewDialog: React.FC<GameReviewDialogProps> = ({
     <>
       <Button
         variant="contained"
-        startIcon={<Analytics />}
+        startIcon={<ChartColumn />}
         onClick={handleOpen}
       >
         Game Theme Analysis
@@ -265,7 +257,7 @@ export const GameReviewDialog: React.FC<GameReviewDialogProps> = ({
           >
             <Typography variant="h5">Game Theme Analysis</Typography>
             <IconButton onClick={handleClose}>
-              <CloseIcon />
+              <X />
             </IconButton>
           </Box>
         </DialogTitle>

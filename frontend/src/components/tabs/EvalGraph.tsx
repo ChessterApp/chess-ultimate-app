@@ -9,10 +9,9 @@ import {
   Tooltip,
   Button,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import { ShowChart } from "@mui/icons-material";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { MoveAnalysis } from "@/hooks/useGameReview";
+import { X, ChartLine } from 'lucide-react';
 
 interface EvalGraphProps {
   moves: MoveAnalysis[];
@@ -57,7 +56,7 @@ const EvalGraph: React.FC<EvalGraphProps> = ({ moves }) => {
             size="small"
             sx={{ minWidth: "auto", color: "primary.main" }}
           >
-            <ShowChart />
+            <ChartLine />
             <Typography sx={{ ml: 0.5 }}>Eval Graph</Typography>
           </Button>
         </Tooltip>
@@ -82,7 +81,7 @@ const EvalGraph: React.FC<EvalGraphProps> = ({ moves }) => {
                 color: (theme) => theme.palette.grey[500],
               }}
             >
-              <CloseIcon />
+              <X />
             </IconButton>
           </Box>
         </DialogTitle>

@@ -1,5 +1,5 @@
 import { Box, Typography, Button, TextField } from "@mui/material";
-import { Upload } from "@mui/icons-material";
+import { Upload } from 'lucide-react';
 
 interface LoadPGNProp {
     pgnText: string;
@@ -22,7 +22,7 @@ function LoadPGNGame({pgnText, setPgnText, loadPGN, setInputsVisible}: LoadPGNPr
           alignItems: "center",
         }}
       >
-        <Upload sx={{ mr: 1 }} />
+        <Upload style={{ marginRight: 8 }} />
         Direct PGN Input
       </Typography>
       <TextField

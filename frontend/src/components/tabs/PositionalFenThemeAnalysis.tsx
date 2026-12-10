@@ -10,20 +10,11 @@ import {
   CircularProgress,
   Button,
 } from "@mui/material";
-import {
-  MonetizationOn,
-  DirectionsRun,
-  GridOn,
-  Place,
-  Shield,
-  Bolt,
-  Refresh,
-  Square,
-} from "@mui/icons-material";
 import { RadarChart } from "@mui/x-charts";
 import { useThemeScore } from "@/hooks/useThemeScore";
 import { Color } from "chess.js";
 import { getThemeLabelColor, ThemeScore } from "@/lib/themes/helper";
+import { Coins, Footprints, Grid3x3, MapPin, Shield, Zap, RefreshCw, Square } from 'lucide-react';
 
 interface PositionFenThemeAnalysisProps {
   fen: string;
@@ -40,14 +31,14 @@ const formatThemeName = (theme: string) =>
 
 const getThemeIcon = (theme: keyof ThemeScore) => {
   switch (theme) {
-    case 'material': return <MonetizationOn />;
-    case 'mobility': return <DirectionsRun />;
-    case 'space': return <GridOn />;
-    case 'positional': return <Place />;
+    case 'material': return <Coins />;
+    case 'mobility': return <Footprints />;
+    case 'space': return <Grid3x3 />;
+    case 'positional': return <MapPin />;
     case 'kingSafety': return <Shield />;
-    case 'tactical': return <Bolt />;
-    case 'darksqaureControl': return <Square/>
-    case 'lightsqaureControl': return <Square/>
+    case 'tactical': return <Zap />;
+    case 'darksqaureControl': return <Square />
+    case 'lightsqaureControl': return <Square />
     default: return null;
   }
 };
@@ -79,7 +70,7 @@ export const PositionFenThemeAnalysis: React.FC<PositionFenThemeAnalysisProps> =
       <Alert 
         severity="error" 
         action={
-          <Button color="inherit" size="small" onClick={refetch} startIcon={<Refresh />}>
+          <Button color="inherit" size="small" onClick={refetch} startIcon={<RefreshCw />}>
             Retry
           </Button>
         }
@@ -138,7 +129,7 @@ export const PositionFenThemeAnalysis: React.FC<PositionFenThemeAnalysisProps> =
             <Button 
               size="small" 
               onClick={refetch} 
-              startIcon={<Refresh />}
+              startIcon={<RefreshCw />}
               variant="outlined"
             >
               Refresh

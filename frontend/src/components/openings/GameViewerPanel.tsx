@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import {
   Box, Typography, Chip, IconButton, Tooltip, CircularProgress, Button, TextField,
 } from '@mui/material';
-import { ChevronLeft, ChevronRight, FirstPage, LastPage, BookmarkBorder, Bookmark, Edit, Save, Star, StarBorder, Delete } from '@mui/icons-material';
 import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from '@mui/material';
 import { Chess } from 'chess.js';
 import SourceBadge, { GameSource } from './SourceBadge';
@@ -13,6 +12,7 @@ import ShareGameButton from './ShareGameButton';
 import type { OpeningNode } from '@/types/openingNode';
 import type { MoveContextMenuActions, VoiceNotePlayback } from './MoveNotation';
 import type { SaveStatus } from './useAutoSave';
+import { ChevronLeft, ChevronRight, ChevronFirst, ChevronLast, Bookmark, Pencil, SaveIcon, Star, Trash2 } from 'lucide-react';
 
 
 export interface OpenedGame {
@@ -260,7 +260,7 @@ export default function GameViewerPanel({
                     aria-label={t('myGames.editTitle')}
                     sx={{ p: 0.5, ml: 0.5 }}
                   >
-                    <Edit sx={{ fontSize: 16, color: 'text.secondary' }} />
+                    <Pencil size={16} style={{ color: 'var(--text-secondary)' }} />
                   </IconButton>
                 </Tooltip>
               )}
@@ -282,8 +282,8 @@ export default function GameViewerPanel({
                   sx={{ p: 0.5, ml: 0.5 }}
                 >
                   {isFavorite
-                    ? <Star sx={{ fontSize: 18, color: '#f59e0b' }} />
-                    : <StarBorder sx={{ fontSize: 18, color: 'text.secondary' }} />
+                    ? <Star size={18} fill="currentColor" style={{ color: '#f59e0b' }} />
+                    : <Star size={18} style={{ color: 'var(--text-secondary)' }} />
                   }
                 </IconButton>
               </Tooltip>
@@ -296,7 +296,7 @@ export default function GameViewerPanel({
                   aria-label={t('explorer.actions.editGame')}
                   sx={{ p: 0.5, ml: 0.5 }}
                 >
-                  <Edit sx={{ fontSize: 18, color: 'text.secondary' }} />
+                  <Pencil size={18} style={{ color: 'var(--text-secondary)' }} />
                 </IconButton>
               </Tooltip>
             )}
@@ -308,7 +308,7 @@ export default function GameViewerPanel({
                   aria-label={t('explorer.actions.deleteGame')}
                   sx={{ p: 0.5, ml: 0.5 }}
                 >
-                  <Delete sx={{ fontSize: 18, color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
+                  <Box component={Trash2} size={18} sx={{ color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
                 </IconButton>
               </Tooltip>
             )}
@@ -325,9 +325,9 @@ export default function GameViewerPanel({
                     {saving ? (
                       <CircularProgress size={16} />
                     ) : saved ? (
-                      <Bookmark sx={{ fontSize: 18, color: 'primary.main' }} />
+                      <Box component={Bookmark} size={18} fill="currentColor" sx={{ color: 'primary.main' }} />
                     ) : (
-                      <BookmarkBorder sx={{ fontSize: 18, color: 'text.secondary' }} />
+                      <Bookmark size={18} style={{ color: 'var(--text-secondary)' }} />
                     )}
                   </IconButton>
                 </span>
@@ -460,7 +460,7 @@ export default function GameViewerPanel({
           <Button
             variant="contained"
             size="small"
-            startIcon={<Save sx={{ fontSize: 16 }} />}
+            startIcon={<SaveIcon size={16} />}
             onClick={onEditSave}
             fullWidth
             sx={{
@@ -491,12 +491,12 @@ export default function GameViewerPanel({
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 0.5, p: 0.5, borderTop: 1, borderColor: 'divider' }}>
           <Tooltip title={t('navStart')}>
             <IconButton size="small" onClick={() => onMoveIndexChange(-1)} disabled={currentMoveIndex === -1} sx={{ color: 'text.secondary' }}>
-              <FirstPage fontSize="small" />
+              <ChevronFirst size={20} />
             </IconButton>
           </Tooltip>
           <Tooltip title={t('navPrevious')}>
             <IconButton size="small" onClick={() => onMoveIndexChange(Math.max(-1, currentMoveIndex - 1))} disabled={currentMoveIndex === -1} sx={{ color: 'text.secondary' }}>
-              <ChevronLeft fontSize="small" />
+              <ChevronLeft size={20} />
             </IconButton>
           </Tooltip>
           <Typography variant="caption" sx={{ color: 'text.disabled', alignSelf: 'center', minWidth: 50, textAlign: 'center' }}>
@@ -504,12 +504,12 @@ export default function GameViewerPanel({
           </Typography>
           <Tooltip title={t('navNext')}>
             <IconButton size="small" onClick={() => onMoveIndexChange(Math.min(game.moves.length - 1, currentMoveIndex + 1))} disabled={currentMoveIndex >= game.moves.length - 1} sx={{ color: 'text.secondary' }}>
-              <ChevronRight fontSize="small" />
+              <ChevronRight size={20} />
             </IconButton>
           </Tooltip>
           <Tooltip title={t('navEnd')}>
             <IconButton size="small" onClick={() => onMoveIndexChange(game.moves.length - 1)} disabled={currentMoveIndex >= game.moves.length - 1} sx={{ color: 'text.secondary' }}>
-              <LastPage fontSize="small" />
+              <ChevronLast size={20} />
             </IconButton>
           </Tooltip>
         </Box>

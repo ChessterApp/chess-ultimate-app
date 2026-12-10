@@ -3,7 +3,6 @@
 import { Box, Typography, Button, TextField } from "@mui/material";
 import { useState } from "react";
 import { CircularProgress } from "@mui/material";
-import { Gamepad } from "@mui/icons-material";
 import {
   getValidGameId,
   fetchLichessGame,
@@ -13,6 +12,7 @@ import {
 import { Chess } from "chess.js";
 import { MoveAnalysis } from "@/hooks/useGameReview";
 import { useTranslations } from "next-intl";
+import { Gamepad2 } from 'lucide-react';
 
 export interface ParsedComment {
   move: string;
@@ -120,7 +120,7 @@ function LoadLichessGameUrl({
           alignItems: "center",
         }}
       >
-        <Gamepad sx={{ mr: 1 }} />
+        <Gamepad2 style={{ marginRight: 8 }} />
         Lichess Game
       </Typography>
       <TextField

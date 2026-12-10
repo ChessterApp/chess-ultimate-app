@@ -19,17 +19,8 @@ import {
   ListItemSecondaryAction,
   Divider,
 } from '@mui/material';
-import {
-  Upload,
-  Close,
-  ContentCopy,
-  Download,
-  Check,
-  Warning,
-  Delete,
-  PlayArrow,
-} from '@mui/icons-material';
 import { apiFetch, ApiError } from '@/lib/api';
+import { UploadIcon, X, CopyIcon, DownloadIcon, Check, TriangleAlert, Trash2, Play } from 'lucide-react';
 
 interface ScoresheetScannerProps {
   onGameLoaded?: (pgn: string, fen: string) => void;
@@ -273,7 +264,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
                             onClick={() => handleLoadSavedGame(game)}
                             sx={{ mr: 1 }}
                           >
-                            <PlayArrow />
+                            <Play />
                           </IconButton>
                         </Tooltip>
                         <Tooltip title={t('deleteGame')}>
@@ -282,7 +273,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
                             size="small"
                             onClick={() => handleDeleteSavedGame(game.id)}
                           >
-                            <Delete />
+                            <Trash2 />
                           </IconButton>
                         </Tooltip>
                       </ListItemSecondaryAction>
@@ -319,7 +310,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
               hidden
               onChange={handleFileUpload}
             />
-            <Upload sx={{ fontSize: 48, color: 'text.secondary', mb: 2 }} />
+            <UploadIcon size={48} style={{ color: 'var(--text-secondary)', marginBottom: 16 }} />
             <Typography variant="h6" gutterBottom>
               {t('uploadTitle')}
             </Typography>
@@ -354,7 +345,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
                 </Box>
               ))}
               <IconButton onClick={handleClear} sx={{ alignSelf: 'flex-start' }}>
-                <Close />
+                <X />
               </IconButton>
             </Stack>
           </Box>
@@ -446,7 +437,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
               />
               {result.moves_corrected > 0 && (
                 <Chip
-                  icon={<Warning />}
+                  icon={<TriangleAlert />}
                   label={`${result.moves_corrected} ${t('corrected')}`}
                   color="warning"
                   size="small"
@@ -511,7 +502,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
               <Tooltip title={copied ? t('copied') : t('copyPGN')}>
                 <Button
                   variant="outlined"
-                  startIcon={copied ? <Check /> : <ContentCopy />}
+                  startIcon={copied ? <Check /> : <CopyIcon />}
                   onClick={handleCopyPGN}
                   fullWidth
                 >
@@ -520,7 +511,7 @@ export default function ScoresheetScanner({ onGameLoaded }: ScoresheetScannerPro
               </Tooltip>
               <Button
                 variant="outlined"
-                startIcon={<Download />}
+                startIcon={<DownloadIcon />}
                 onClick={handleDownloadPGN}
                 fullWidth
               >

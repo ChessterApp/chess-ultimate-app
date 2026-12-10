@@ -9,7 +9,7 @@ import {
   Stack,
 } from "@mui/material";
 import UserChessDotComGames from "./UserChessDotComGames";
-import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
+import { Gamepad2 } from 'lucide-react';
 
 interface UserGameSelectProps {
   loadPGN: (pgn: string) => void;
@@ -28,7 +28,7 @@ const UserChessDotComGameSelect: React.FC<UserGameSelectProps> = ({ loadPGN }) =
         <Button
           variant="contained"
           onClick={handleOpen}
-          startIcon={<SportsEsportsIcon />}
+          startIcon={<Gamepad2 />}
           sx={{
             backgroundColor: "#7fa650", // Chess.com green color
             color: "#ffffff",

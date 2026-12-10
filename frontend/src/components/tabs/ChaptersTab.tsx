@@ -1,8 +1,8 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Stack, Card, CardContent, Typography, Chip, Box, } from '@mui/material';
-import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import { useLocalStorage } from 'usehooks-ts';
 import { DEFAULT_CHAPTER_DIMENIONS } from '@/lib/setting/helper';
+import { Maximize2 } from 'lucide-react';
 
 interface ResizableChapterSelectorProps {
   chapters: { title: string; url: string; pgn: string }[];
@@ -168,13 +168,7 @@ const ResizableChapterSelector: React.FC<ResizableChapterSelectorProps> = ({
           },
         }}
       >
-        <OpenInFullIcon
-          sx={{
-            fontSize: '10px',
-            color: "text.primary",
-            transform: 'rotate(180deg)'
-          }}
-        />
+        <Maximize2 size={10} style={{ color: 'var(--text-primary)', transform: 'rotate(180deg)' }} />
       </Box>
 
 

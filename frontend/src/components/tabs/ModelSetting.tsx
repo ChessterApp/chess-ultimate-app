@@ -18,16 +18,9 @@ import {
   Checkbox,
   FormControlLabel,
 } from '@mui/material';
-import {
-  Save as SaveIcon,
-  Visibility,
-  VisibilityOff,
-  Info as InfoIcon,
-  Language as LanguageIcon,
-  SwapHoriz as SwapHorizIcon,
-} from '@mui/icons-material';
 import { useLocalStorage } from 'usehooks-ts';
 import { LANGUAGES, PROVIDERS } from '@/lib/docs/helper';
+import { SaveIcon, Eye, EyeOff, Info, Globe, ArrowLeftRight } from 'lucide-react';
 
 
 export interface ApiSettings {
@@ -316,7 +309,7 @@ const ModelSetting: React.FC = () => {
                 }
                 label={
                   <Box display="flex" alignItems="center" gap={1}>
-                    <SwapHorizIcon fontSize="small" sx={{ color: 'primary.main' }} />
+                    <Box component={ArrowLeftRight} size={20} sx={{ color: 'primary.main' }} />
                     <Typography sx={{ color: 'text.primary' }}>
                       Use OpenRouter
                     </Typography>
@@ -358,7 +351,7 @@ const ModelSetting: React.FC = () => {
       >
         <CardContent>
           <Box display="flex" alignItems="center" gap={1} mb={2}>
-            <LanguageIcon sx={{ color: 'primary.main' }} />
+            <Box component={Globe} sx={{ color: 'primary.main' }} />
             <Typography 
               variant="h6"
               sx={{ color: 'primary.main' }}
@@ -517,7 +510,7 @@ const ModelSetting: React.FC = () => {
                     edge="end"
                     sx={{ color: 'text.secondary' }}
                   >
-                    {showApiKey ? <VisibilityOff /> : <Visibility />}
+                    {showApiKey ? <EyeOff /> : <Eye />}
                   </IconButton>
                 ),
               }}
@@ -538,7 +531,7 @@ const ModelSetting: React.FC = () => {
                   }
                 }}
               >
-                <InfoIcon fontSize="small" />
+                <Info size={20} />
                 Get your {currentProviderConfig.name} API key
               </Link>
             </Box>
@@ -559,7 +552,7 @@ const ModelSetting: React.FC = () => {
         >
           <CardContent>
             <Box display="flex" alignItems="center" gap={1} mb={2}>
-              <SwapHorizIcon sx={{ color: 'primary.main' }} />
+              <Box component={ArrowLeftRight} sx={{ color: 'primary.main' }} />
               <Typography 
                 variant="h6"
                 sx={{ color: 'primary.main' }}
@@ -616,7 +609,7 @@ const ModelSetting: React.FC = () => {
                     edge="end"
                     sx={{ color: 'text.secondary' }}
                   >
-                    {showOpenRouterKey ? <VisibilityOff /> : <Visibility />}
+                    {showOpenRouterKey ? <EyeOff /> : <Eye />}
                   </IconButton>
                 ),
               }}
@@ -637,7 +630,7 @@ const ModelSetting: React.FC = () => {
                   }
                 }}
               >
-                <InfoIcon fontSize="small" />
+                <Info size={20} />
                 Get your OpenRouter API key
               </Link>
             </Box>
@@ -736,7 +729,7 @@ const ModelSetting: React.FC = () => {
                   }
                 }}
               >
-                <InfoIcon fontSize="small" />
+                <Info size={20} />
                 Read the docs to start the ngrok server to connect to local LLM 
               </Link>
             </Box>

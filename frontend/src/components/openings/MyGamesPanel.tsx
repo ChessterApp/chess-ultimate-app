@@ -23,17 +23,6 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import {
-  Search,
-  Star,
-  StarBorder,
-  Delete,
-  FolderOpen,
-  Add,
-  Edit,
-  ContentCopy,
-  GridOn,
-} from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@clerk/nextjs';
 import { apiFetch } from '@/lib/api';
@@ -44,6 +33,7 @@ import EditGameModal from './EditGameModal';
 import ShareMyGameButton from './ShareMyGameButton';
 import ShareMyGamesButton from './ShareMyGamesButton';
 import AnalysisSection, { SectionHeader } from './AnalysisSection';
+import { SearchIcon, Star, Trash2, FolderOpen, Plus, Pencil, CopyIcon, Grid3x3 } from 'lucide-react';
 
 type ResultFilter = '' | '1-0' | '0-1' | '1/2-1/2';
 
@@ -408,7 +398,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
           textAlign: 'center',
         }}
       >
-        <FolderOpen sx={{ fontSize: 48, color: 'text.secondary', opacity: 0.3, mb: 1.5 }} />
+        <FolderOpen size={48} style={{ color: 'var(--text-secondary)', opacity: 0.3, marginBottom: 12 }} />
         <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500 }}>
           {t('myGames.sharedUnavailable')}
         </Typography>
@@ -452,7 +442,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
           <Button
             variant="contained"
             size="small"
-            startIcon={<ContentCopy sx={{ fontSize: 16 }} />}
+            startIcon={<CopyIcon size={16} />}
             onClick={handleCopyShared}
             disabled={copying}
             sx={{
@@ -482,7 +472,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Search sx={{ fontSize: 18, color: 'text.secondary' }} />
+                    <SearchIcon size={18} style={{ color: 'var(--text-secondary)' }} />
                   </InputAdornment>
                 ),
               },
@@ -521,7 +511,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
       )}
 
       <SectionHeader
-        icon={<GridOn sx={{ fontSize: 18, color: 'text.secondary' }} />}
+        icon={<Grid3x3 size={18} style={{ color: 'var(--text-secondary)' }} />}
         label={t('myGames.games')}
         count={displayTotal}
         open={gamesOpen}
@@ -530,7 +520,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
           <Button
             variant="outlined"
             size="small"
-            startIcon={<Add />}
+            startIcon={<Plus />}
             onClick={() => setAddModalOpen(true)}
             sx={{
               fontSize: 12,
@@ -567,7 +557,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
             />
           ))}
           <Chip
-            icon={<Star sx={{ fontSize: 14 }} />}
+            icon={<Star size={14} fill="currentColor" />}
             label={t('myGames.filterFavorites')}
             size="small"
             onClick={() => setFavoriteFilter(!favoriteFilter)}
@@ -612,7 +602,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
             textAlign: 'center',
           }}
         >
-          <FolderOpen sx={{ fontSize: 48, color: 'text.secondary', opacity: 0.3, mb: 1.5 }} />
+          <FolderOpen size={48} style={{ color: 'var(--text-secondary)', opacity: 0.3, marginBottom: 12 }} />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500 }}>
             {isShared ? t('myGames.sharedEmpty') : t('myGames.noGames')}
           </Typography>
@@ -654,7 +644,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                 >
                   {/* Favorite indicator */}
                   <TableCell sx={{ ...tdSx, width: 24, px: 0.5 }}>
-                    {game.is_favorite && <Star sx={{ fontSize: 14, color: '#f59e0b' }} />}
+                    {game.is_favorite && <Star size={14} fill="currentColor" style={{ color: '#f59e0b' }} />}
                   </TableCell>
                   {/* Year */}
                   <TableCell sx={tdSx}>
@@ -707,8 +697,8 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                           aria-label={t('explorer.actions.toggleFavorite')}
                         >
                           {game.is_favorite
-                            ? <Star sx={{ fontSize: 16, color: '#f59e0b' }} />
-                            : <StarBorder sx={{ fontSize: 16, color: 'text.secondary' }} />
+                            ? <Star size={16} fill="currentColor" style={{ color: '#f59e0b' }} />
+                            : <Star size={16} style={{ color: 'var(--text-secondary)' }} />
                           }
                         </IconButton>
                         <IconButton
@@ -717,7 +707,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                           sx={{ p: 0.5 }}
                           aria-label={t('explorer.actions.editGame')}
                         >
-                          <Edit sx={{ fontSize: 14, color: 'text.secondary' }} />
+                          <Pencil size={14} style={{ color: 'var(--text-secondary)' }} />
                         </IconButton>
                         <ShareMyGameButton
                           gameId={game.id}
@@ -730,7 +720,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                           sx={{ p: 0.5 }}
                           aria-label={t('explorer.actions.deleteGame')}
                         >
-                          <Delete sx={{ fontSize: 14, color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
+                          <Box component={Trash2} size={14} sx={{ color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
                         </IconButton>
                       </Box>
                     </TableCell>

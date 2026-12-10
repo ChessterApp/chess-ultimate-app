@@ -5,9 +5,6 @@ import { useTranslations } from 'next-intl';
 import {
   Box, Typography, Chip, IconButton, LinearProgress,
 } from '@mui/material';
-import {
-  Storage, ChevronLeft, ChevronRight,
-} from '@mui/icons-material';
 import type { GameSearchResult } from '@/hooks/useMasterGames';
 import { apiFetch } from '@/lib/api';
 import MasterGamesFilter, { MasterGamesFilterState } from './MasterGamesFilter';
@@ -16,6 +13,7 @@ import LichessExplorerTab from './LichessExplorerTab';
 import ChessComExplorerTab from './ChessComExplorerTab';
 import GameTable from './GameTable';
 import EmptyState from './EmptyState';
+import { Database, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface MasterGamesPanelProps {
   /** Board position the games and explorer tabs are shown for. */
@@ -80,7 +78,7 @@ export default function MasterGamesPanel({
       {/* Master Games (auto-fetched from TWIC) */}
       <Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.25 }}>
-          <Storage sx={{ fontSize: 14, color: 'var(--accent-primary)' }} />
+          <Database size={14} style={{ color: 'var(--accent-primary)' }} />
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', fontSize: 11 }}>
             {t('masterGames')}
           </Typography>
@@ -147,7 +145,7 @@ export default function MasterGamesPanel({
                   onClick={() => setGamesPage(p => p - 1)}
                   sx={{ color: 'text.secondary', p: 0.3 }}
                 >
-                  <ChevronLeft sx={{ fontSize: 18 }} />
+                  <ChevronLeft size={18} />
                 </IconButton>
                 <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                   {gamesPage + 1} / {Math.ceil(masterGames.length / GAMES_PER_PAGE)}
@@ -158,7 +156,7 @@ export default function MasterGamesPanel({
                   onClick={() => setGamesPage(p => p + 1)}
                   sx={{ color: 'text.secondary', p: 0.3 }}
                 >
-                  <ChevronRight sx={{ fontSize: 18 }} />
+                  <ChevronRight size={18} />
                 </IconButton>
               </Box>
             )}

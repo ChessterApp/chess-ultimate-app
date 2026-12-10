@@ -9,7 +9,7 @@ import {
   Stack,
 } from "@mui/material";
 import UserLichessGames from "./UserLichessGames";
-import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
+import { Gamepad2 } from 'lucide-react';
 
 interface UserGameSelectProps {
   loadPGN: (pgn: string) => void;
@@ -28,7 +28,7 @@ const UserGameSelect: React.FC<UserGameSelectProps> = ({ loadPGN }) => {
         <Button
           variant="contained"
           onClick={handleOpen}
-          startIcon={<SportsEsportsIcon />}
+          startIcon={<Gamepad2 />}
           sx={{
             backgroundColor: "primary.main",
             color: "text.primary",

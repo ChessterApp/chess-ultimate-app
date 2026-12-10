@@ -27,12 +27,12 @@ import {
   Collapse,
   CircularProgress,
 } from '@mui/material';
-import { ChevronLeft, ChevronRight, Refresh, Search, FilterList } from '@mui/icons-material';
 import { useLichessExplorer, LichessExplorerResponse, LichessMove, LichessTopGame } from '@/hooks/useLichessExplorer';
 import { lookupLichessPlayer, type LichessLookupStatus } from '@/components/lichess/LichessTypes';
 import type { GameSearchResult } from '@/hooks/useMasterGames';
 import GameTable from './GameTable';
 import EmptyState from './EmptyState';
+import { ChevronLeft, ChevronRight, RefreshCw, Search, ListFilter } from 'lucide-react';
 
 interface LichessExplorerTabProps {
   fen: string;
@@ -303,7 +303,7 @@ export default function LichessExplorerTab({
               onClick={() => setPage(page - 1)}
               sx={{ color: 'text.secondary', p: 0.3 }}
             >
-              <ChevronLeft sx={{ fontSize: 18 }} />
+              <ChevronLeft size={18} />
             </IconButton>
             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
               {page + 1} / {totalPages}
@@ -314,7 +314,7 @@ export default function LichessExplorerTab({
               onClick={() => setPage(page + 1)}
               sx={{ color: 'text.secondary', p: 0.3 }}
             >
-              <ChevronRight sx={{ fontSize: 18 }} />
+              <ChevronRight size={18} />
             </IconButton>
           </Box>
         )}
@@ -396,7 +396,7 @@ export default function LichessExplorerTab({
               startIcon={
                 searching
                   ? <CircularProgress size={12} sx={{ color: 'inherit' }} />
-                  : <Search sx={{ fontSize: 14 }} />
+                  : <Search size={14} />
               }
               onClick={handleSearch}
               disabled={searching}
@@ -480,7 +480,7 @@ export default function LichessExplorerTab({
           {isMobile && (
             <Button
               size="small"
-              startIcon={<FilterList sx={{ fontSize: 14 }} />}
+              startIcon={<ListFilter size={14} />}
               onClick={() => setFiltersOpen(!filtersOpen)}
               sx={{
                 fontSize: 11,
@@ -629,7 +629,7 @@ export default function LichessExplorerTab({
           </Typography>
           <Button
             size="small"
-            startIcon={<Refresh sx={{ fontSize: 14 }} />}
+            startIcon={<RefreshCw size={14} />}
             onClick={retryAggregate}
             sx={{ fontSize: 10, textTransform: 'none', color: '#ef4444', minHeight: 0, py: 0.3 }}
           >
@@ -770,7 +770,7 @@ export default function LichessExplorerTab({
               </Typography>
               <Button
                 size="small"
-                startIcon={<Refresh sx={{ fontSize: 14 }} />}
+                startIcon={<RefreshCw size={14} />}
                 onClick={retryPlayer}
                 sx={{ fontSize: 10, textTransform: 'none', color: '#ef4444', minHeight: 0, py: 0.3 }}
               >

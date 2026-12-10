@@ -27,13 +27,13 @@ import {
   InputLabel,
   CircularProgress,
 } from '@mui/material';
-import { Close, CameraAlt, Description, SportsEsports, Undo, RestartAlt } from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
 import { Chess } from 'chess.js';
 import type { Key } from 'chessground/types';
 import type { PromotionRole } from '@/lib/chess/promotion';
 import ChessgroundBoard from '@/components/chess/ChessgroundBoard';
 import { buildPgnFromSanMoves, detectResult } from '@/lib/chess/boardEntry';
+import { X, Camera, FileText, Gamepad2, Undo2, RotateCcw } from 'lucide-react';
 
 type InputMethod = 'scoresheet' | 'pgn' | 'board';
 
@@ -262,9 +262,9 @@ export default function AddGameModal({ open, onClose, onSave, boardPgn, boardHas
   }, [useBoardPgn, boardPgn, method, pgn, scoresheetPgn, boardEntryPgn, form, onSave, onBoardReset, handleClose, t]);
 
   const methods: { key: InputMethod; label: string; icon: React.ReactNode }[] = [
-    { key: 'board', label: t('myGames.addModal.boardEntry'), icon: <SportsEsports sx={{ fontSize: 16 }} /> },
-    { key: 'scoresheet', label: t('myGames.addModal.uploadScoresheet'), icon: <CameraAlt sx={{ fontSize: 16 }} /> },
-    { key: 'pgn', label: t('myGames.addModal.importPgn'), icon: <Description sx={{ fontSize: 16 }} /> },
+    { key: 'board', label: t('myGames.addModal.boardEntry'), icon: <Gamepad2 size={16} /> },
+    { key: 'scoresheet', label: t('myGames.addModal.uploadScoresheet'), icon: <Camera size={16} /> },
+    { key: 'pgn', label: t('myGames.addModal.importPgn'), icon: <FileText size={16} /> },
   ];
 
   return (
@@ -296,7 +296,7 @@ export default function AddGameModal({ open, onClose, onSave, boardPgn, boardHas
           {t('myGames.addGame')}
         </Typography>
         <IconButton onClick={handleClose} size="small" sx={{ color: 'text.secondary' }}>
-          <Close fontSize="small" />
+          <X size={20} />
         </IconButton>
       </DialogTitle>
 
@@ -638,7 +638,7 @@ function ScoresheetTab({ scoresheetPgn, onResult, t }: ScoresheetTabProps) {
               }}
             >
               <input type="file" accept="image/*" multiple hidden onChange={handleFileUpload} />
-              <CameraAlt sx={{ fontSize: 36, color: 'text.secondary', mb: 1 }} />
+              <Camera size={36} style={{ color: 'var(--text-secondary)', marginBottom: 8 }} />
               <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
                 {t('myGames.addModal.uploadPrompt')}
               </Typography>
@@ -776,7 +776,7 @@ function BoardEntryTab({ onChange, t }: BoardEntryTabProps) {
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
         <Button
           size="small"
-          startIcon={<Undo sx={{ fontSize: 14 }} />}
+          startIcon={<Undo2 size={14} />}
           onClick={handleTakeback}
           disabled={sanMoves.length === 0}
           sx={{ fontSize: 11, textTransform: 'none', color: 'text.secondary', '&:hover': { bgcolor: 'action.hover' } }}
@@ -785,7 +785,7 @@ function BoardEntryTab({ onChange, t }: BoardEntryTabProps) {
         </Button>
         <Button
           size="small"
-          startIcon={<RestartAlt sx={{ fontSize: 14 }} />}
+          startIcon={<RotateCcw size={14} />}
           onClick={handleClear}
           disabled={sanMoves.length === 0}
           sx={{ fontSize: 11, textTransform: 'none', color: 'text.secondary', '&:hover': { bgcolor: 'action.hover' } }}

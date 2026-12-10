@@ -18,8 +18,8 @@ import {
   ToggleButtonGroup,
   useTheme,
 } from "@mui/material";
-import { Settings as SettingsIcon, TrendingUp } from "@mui/icons-material";
 import { MasterGames, Moves } from "../../lib/openingdatabase/helper";
+import { SettingsIcon, TrendingUp } from 'lucide-react';
 
 type ExplorerType = 'master' | 'lichess';
 
@@ -110,7 +110,7 @@ export const OpeningExplorer: React.FC<OpeningExplorerProps> = ({
             sx={{ color: "grey.400", p: 0.5 }}
             size="small"
           >
-            <SettingsIcon fontSize="small" />
+            <SettingsIcon size={20} />
           </IconButton>
         </Stack>
 
@@ -233,7 +233,7 @@ export const OpeningExplorer: React.FC<OpeningExplorerProps> = ({
               sx={{ color: "text.primary", p: 0.5 }}
               size="small"
             >
-              <SettingsIcon fontSize="small" />
+              <SettingsIcon size={20} />
             </IconButton>
           </Stack>
         </Paper>
@@ -371,7 +371,7 @@ export const OpeningExplorer: React.FC<OpeningExplorerProps> = ({
               sx={{ color: "text.primary", p: 0.5 }}
               size="small"
             >
-              <SettingsIcon fontSize="small" />
+              <SettingsIcon size={20} />
             </IconButton>
           </Stack>
         </Paper>
@@ -493,7 +493,7 @@ export const OpeningExplorer: React.FC<OpeningExplorerProps> = ({
             sx={{ color: "text.primary", p: 0.5 }}
             size="small"
           >
-            <SettingsIcon fontSize="small" />
+            <SettingsIcon size={20} />
           </IconButton>
         </Stack>
 
@@ -727,7 +727,7 @@ export const OpeningExplorer: React.FC<OpeningExplorerProps> = ({
           }}
         >
           <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
-            <TrendingUp fontSize="small" sx={{ color: "success.main" }} />
+            <Box component={TrendingUp} size={20} sx={{ color: "success.main" }} />
             <Typography variant="subtitle2" sx={{ color: "text.primary", fontWeight: 600 }}>
               Notable Games
             </Typography>

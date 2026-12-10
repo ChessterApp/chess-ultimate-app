@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocalStorage } from "usehooks-ts";
 import { useFormatter, useTranslations } from "next-intl";
+import { Zap, Timer, Rocket, History, Dices, CalendarDays } from 'lucide-react';
 import {
   UserGame,
   LichessLookupStatus,
@@ -19,12 +20,6 @@ import {
   Typography,
   Chip,
 } from "@mui/material";
-import FlashOnIcon from "@mui/icons-material/FlashOn";
-import TimerIcon from "@mui/icons-material/Timer";
-import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import HistoryIcon from "@mui/icons-material/History";
-import CasinoIcon from "@mui/icons-material/Casino";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 interface UserGameProp {
   loadPGN: (pgn: string) => void;
@@ -71,17 +66,17 @@ export default function UserLichessGames({ loadPGN, setOpen }: UserGameProp) {
     switch (speed) {
       case "bullet":
       case "ultrabullet":
-        return <FlashOnIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Zap} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "blitz":
-        return <TimerIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Timer} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "rapid":
-        return <RocketLaunchIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Rocket} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "classical":
-        return <HistoryIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={History} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       case "correspondence":
-        return <CalendarMonthIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={CalendarDays} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
       default:
-        return <CasinoIcon fontSize="small" sx={{ mr: 1, color: "primary.main" }} />;
+        return <Box component={Dices} size={20} style={{ marginRight: 8 }} sx={{ color: "primary.main" }} />;
     }
   };
 

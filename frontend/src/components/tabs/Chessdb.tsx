@@ -14,10 +14,10 @@ import {
   Button,
   Chip,
 } from "@mui/material";
-import { Settings as SettingsIcon, Storage, Refresh, Queue } from "@mui/icons-material";
 import { validateFen } from "chess.js";
 import { useLocalStorage } from "usehooks-ts";
 import { apiFetch } from '@/lib/api';
+import { SettingsIcon, DatabaseIcon, RefreshCw, ListPlus } from 'lucide-react';
 
 // Use the Next.js rewrite proxy (/api/openings -> localhost:5001/api/openings)
 // instead of calling the backend directly from the browser
@@ -294,7 +294,7 @@ export function ChessDBDisplay({
             sx={{ color: "grey.400", p: 0.5 }}
             size="small"
           >
-            <SettingsIcon fontSize="small" />
+            <SettingsIcon size={20} />
           </IconButton>
         </Stack>
 
@@ -411,7 +411,7 @@ export function ChessDBDisplay({
               sx={{ color: "text.primary", p: 0.5 }}
               size="small"
             >
-              <SettingsIcon fontSize="small" />
+              <SettingsIcon size={20} />
             </IconButton>
           </Stack>
         </Paper>
@@ -543,7 +543,7 @@ export function ChessDBDisplay({
               sx={{ color: "text.primary", p: 0.5 }}
               size="small"
             >
-              <SettingsIcon fontSize="small" />
+              <SettingsIcon size={20} />
             </IconButton>
           </Stack>
         </Paper>
@@ -564,7 +564,7 @@ export function ChessDBDisplay({
           <Stack direction="row" spacing={2} justifyContent="center">
             <Button
               variant="outlined"
-              startIcon={queueing ? <CircularProgress size={16} /> : <Queue />}
+              startIcon={queueing ? <CircularProgress size={16} /> : <ListPlus />}
               onClick={onRequestAnalysis}
               disabled={queueing}
               sx={{
@@ -585,7 +585,7 @@ export function ChessDBDisplay({
             
             <Button
               variant="contained"
-              startIcon={<Refresh />}
+              startIcon={<RefreshCw />}
               onClick={onRefresh}
               sx={{
                 backgroundColor: "secondary.main",
@@ -651,14 +651,14 @@ export function ChessDBDisplay({
             size="small"
             title="Refresh data"
           >
-            <Refresh fontSize="small" />
+            <RefreshCw size={20} />
           </IconButton>
           <IconButton
             onClick={() => setSettingsOpen(true)}
             sx={{ color: "text.primary", p: 0.5 }}
             size="small"
           >
-            <SettingsIcon fontSize="small" />
+            <SettingsIcon size={20} />
           </IconButton>
         </Stack>
 
@@ -815,7 +815,7 @@ export function ChessDBDisplay({
       >
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Storage fontSize="small" sx={{ color: "secondary.main" }} />
+            <Box component={DatabaseIcon} size={20} sx={{ color: "secondary.main" }} />
             <Typography variant="caption" sx={{ color: "grey.400" }}>
               Data from ChessDB
             </Typography>

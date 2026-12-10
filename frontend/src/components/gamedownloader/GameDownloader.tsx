@@ -18,7 +18,6 @@ import {
   LinearProgress,
   Alert,
 } from "@mui/material";
-import DownloadIcon from "@mui/icons-material/Download";
 import {
   GameFilters,
   DEFAULT_FILTERS,
@@ -31,6 +30,7 @@ import {
 import { fetchUserArchives } from "../chessdotcom/ChessDotComTypes";
 import { apiFetch, ApiError } from '@/lib/api';
 import { useToast } from '@/components/ToastProvider';
+import { DownloadIcon } from 'lucide-react';
 
 interface GameDownloaderProps {
   onGamesLoaded?: (pgn: string) => void;

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { SettingsIcon, Gavel } from 'lucide-react';
 import {
   Box,
   Typography,
@@ -14,7 +15,6 @@ import {
   Chip,
   useTheme,
 } from "@mui/material";
-import { Settings as SettingsIcon, Gavel} from "@mui/icons-material";
 
 export interface LegalMoveTabProps {
   legalMoves: string[];
@@ -131,7 +131,7 @@ export function LegalMoveTab({
             sx={{ color: "grey.400", p: 0.5 }}
             size="small"
           >
-            <SettingsIcon fontSize="small" />
+            <SettingsIcon size={20} />
           </IconButton>
         </Stack>
 
@@ -228,7 +228,7 @@ export function LegalMoveTab({
               sx={{ color: "text.primary", p: 0.5 }}
               size="small"
             >
-              <SettingsIcon fontSize="small" />
+              <SettingsIcon size={20} />
             </IconButton>
           </Stack>
         </Paper>
@@ -286,7 +286,7 @@ export function LegalMoveTab({
             sx={{ color: "text.primary", p: 0.5 }}
             size="small"
           >
-            <SettingsIcon fontSize="small" />
+            <SettingsIcon size={20} />
           </IconButton>
         </Stack>
 
@@ -423,7 +423,7 @@ export function LegalMoveTab({
       >
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Gavel fontSize="small" sx={{ color: "success.main" }} />
+            <Box component={Gavel} size={20} sx={{ color: "success.main" }} />
             <Typography variant="caption" sx={{ color: "grey.400" }}>
               Legal Moves Available
             </Typography>

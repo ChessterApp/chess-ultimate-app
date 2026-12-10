@@ -2,7 +2,6 @@
 
 import React, { useMemo, useRef, useEffect, useState, useCallback } from 'react';
 import { Box, Typography, IconButton, Button, Tooltip, Menu, MenuItem, ListItemIcon, ListItemText, InputBase, Divider, Popover, Dialog, DialogTitle, DialogContent, useMediaQuery, useTheme } from '@mui/material';
-import { Delete, TrendingUp, Star, AddComment, ModeComment, MoreHoriz, Mic, MicOff } from '@mui/icons-material';
 import type { OpeningNode } from '@/types/openingNode';
 import type { VoiceRecording } from '@/hooks/useVoiceRecorder';
 import { MOVE_QUALITY_COLORS, getNag, suffixToNag } from '@/lib/nags';
@@ -12,6 +11,7 @@ import NagPalette, { type NagPaletteLabels } from './NagPalette';
 import MoveActionSheet, { type MoveAction, type MoveSheetView } from './MoveActionSheet';
 import VoiceNoteRecorder, { type VoiceNoteRecorderLabels } from './VoiceNoteRecorder';
 import VoiceNoteButton from './VoiceNoteButton';
+import { Trash2, TrendingUp, Star, MessageSquarePlus, MessageSquare, Ellipsis, Mic, MicOff } from 'lucide-react';
 
 export interface MoveContextMenuActions {
   /** Removes the move and everything after it in its line. */
@@ -757,7 +757,7 @@ export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loadi
       actions.push({
         key: 'comment',
         label: commentLabel(node),
-        icon: node.notes ? <ModeComment fontSize="small" /> : <AddComment fontSize="small" />,
+        icon: node.notes ? <MessageSquare size={20} fill="currentColor" /> : <MessageSquarePlus size={20} />,
         color: 'primary.main',
       });
     }
@@ -769,24 +769,24 @@ export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loadi
       actions.push({
         key: 'voiceNote',
         label: voiceNoted ? labels.rerecordVoiceNote || 'Re-record voice note' : labels.voiceNote || 'Voice note',
-        icon: <Mic fontSize="small" />,
+        icon: <Mic size={20} />,
         color: 'primary.main',
       });
     }
     if (contextMenuActions.onVoiceNoteDelete && voiceNoted) {
-      actions.push({ key: 'deleteVoiceNote', label: labels.deleteVoiceNote || 'Delete voice note', icon: <MicOff fontSize="small" />, color: 'error.main' });
+      actions.push({ key: 'deleteVoiceNote', label: labels.deleteVoiceNote || 'Delete voice note', icon: <MicOff size={20} />, color: 'error.main' });
     }
     if (contextMenuActions.onMakeMainLine && variation) {
-      actions.push({ key: 'makeMainLine', label: labels.makeMainLine || 'Make main line', icon: <Star fontSize="small" />, color: 'success.main' });
+      actions.push({ key: 'makeMainLine', label: labels.makeMainLine || 'Make main line', icon: <Star size={20} fill="currentColor" />, color: 'success.main' });
     }
     if (contextMenuActions.onPromoteVariation && variation) {
-      actions.push({ key: 'promoteVariation', label: labels.promoteVariation || 'Promote variation', icon: <TrendingUp fontSize="small" />, color: 'info.main' });
+      actions.push({ key: 'promoteVariation', label: labels.promoteVariation || 'Promote variation', icon: <TrendingUp size={20} />, color: 'info.main' });
     }
     if (contextMenuActions.onDeleteVariation && variation) {
-      actions.push({ key: 'deleteVariation', label: labels.deleteVariation || 'Delete variation', icon: <Delete fontSize="small" />, color: 'warning.main' });
+      actions.push({ key: 'deleteVariation', label: labels.deleteVariation || 'Delete variation', icon: <Trash2 size={20} />, color: 'warning.main' });
     }
     if (contextMenuActions.onDeleteMove) {
-      actions.push({ key: 'deleteMove', label: labels.deleteMove || 'Delete move', icon: <Delete fontSize="small" />, color: 'error.main' });
+      actions.push({ key: 'deleteMove', label: labels.deleteMove || 'Delete move', icon: <Trash2 size={20} />, color: 'error.main' });
     }
     return actions;
   };
@@ -900,7 +900,7 @@ export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loadi
               disabled={!selectedMoveNode}
               onClick={() => selectedMoveNode && editComment(selectedMoveNode)}
             >
-              {selectedMoveNode?.notes ? <ModeComment sx={{ fontSize: 18 }} /> : <AddComment sx={{ fontSize: 18 }} />}
+              {selectedMoveNode?.notes ? <MessageSquare size={18} fill="currentColor" /> : <MessageSquarePlus size={18} />}
             </ActionBarButton>
           )}
           {onNagToggle && (
@@ -924,7 +924,7 @@ export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loadi
               disabled={!selectedMoveNode}
               onClick={() => selectedMoveNode && recordVoiceNote(selectedMoveNode)}
             >
-              <Mic sx={{ fontSize: 18 }} />
+              <Mic size={18} />
             </ActionBarButton>
           )}
           <ActionBarButton
@@ -933,7 +933,7 @@ export default function MoveNotation({ tree, selectedNodeId, onNodeSelect, loadi
             disabled={!selectedMoveNode}
             onClick={openMore}
           >
-            <MoreHoriz sx={{ fontSize: 18 }} />
+            <Ellipsis size={18} />
           </ActionBarButton>
         </Box>
       )}

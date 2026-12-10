@@ -8,10 +8,10 @@
 
 import React, { useMemo, useState } from 'react';
 import { Box, Typography, IconButton, Button, ButtonBase, CircularProgress, Pagination } from '@mui/material';
-import { ArrowDropDown, AccountTree, Edit, Delete } from '@mui/icons-material';
 import { useLocale, useTranslations } from 'next-intl';
 import { Chess } from 'chess.js';
 import type { UserGame } from '@/hooks/useUserGames';
+import { ChevronDown, GitBranch, Pencil, Trash2 } from 'lucide-react';
 
 const PREVIEW_ROWS = 3;
 const PREVIEW_PLIES = 10;
@@ -44,14 +44,7 @@ export function SectionHeader({ icon, label, count, open, onToggle, actions }: S
           '&.Mui-focusVisible': { outline: `2px solid ${ACCENT}`, outlineOffset: 2 },
         }}
       >
-        <ArrowDropDown
-          sx={{
-            fontSize: 20,
-            color: 'text.secondary',
-            transform: open ? 'none' : 'rotate(-90deg)',
-            transition: 'transform 0.15s',
-          }}
-        />
+        <ChevronDown size={20} style={{ color: 'var(--text-secondary)', transform: open ? 'none' : 'rotate(-90deg)', transition: 'transform 0.15s' }} />
         {icon}
         <Typography component="span" sx={{ fontSize: 14, fontWeight: 700, color: 'text.primary' }}>
           {label}
@@ -151,7 +144,7 @@ export default function AnalysisSection({
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
       <SectionHeader
-        icon={<AccountTree sx={{ fontSize: 18, color: 'text.secondary' }} />}
+        icon={<GitBranch size={18} style={{ color: 'var(--text-secondary)' }} />}
         label={t('myGames.analysis')}
         count={total}
         open={open}
@@ -171,7 +164,7 @@ export default function AnalysisSection({
               <Button
                 variant="outlined"
                 size="small"
-                startIcon={<AccountTree />}
+                startIcon={<GitBranch />}
                 onClick={onAddVariation}
                 sx={{
                   fontSize: 12,
@@ -257,12 +250,12 @@ export default function AnalysisSection({
                   >
                     {onEdit && (
                       <IconButton size="small" onClick={(e) => { e.stopPropagation(); onEdit(e, game); }} sx={{ p: 0.5 }} aria-label={t('explorer.actions.editGame')}>
-                        <Edit sx={{ fontSize: 14, color: 'text.secondary' }} />
+                        <Pencil size={14} style={{ color: 'var(--text-secondary)' }} />
                       </IconButton>
                     )}
                     {onDelete && (
                       <IconButton size="small" onClick={(e) => { e.stopPropagation(); onDelete(e, game); }} sx={{ p: 0.5 }} aria-label={t('explorer.actions.deleteGame')}>
-                        <Delete sx={{ fontSize: 14, color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
+                        <Box component={Trash2} size={14} sx={{ color: 'text.secondary', '&:hover': { color: 'error.main' } }} />
                       </IconButton>
                     )}
                   </Box>

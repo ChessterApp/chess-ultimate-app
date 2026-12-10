@@ -14,9 +14,9 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Box, Typography, InputBase, Popover, Button, TextField } from '@mui/material';
-import { FolderOpen, Add, Edit, DeleteOutline, Restore, IosShare, ContentCopy, LinkOff } from '@mui/icons-material';
 import { cachedDeletedDatabases, useDatabases, type UserDatabase, type DeletedDatabase } from '@/hooks/useDatabases';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import { FolderOpen, Plus, Pencil, Trash2, ArchiveRestore, ShareIcon, Copy, Unlink } from 'lucide-react';
 
 /** Build the per-database share link consumed by the ?sdb= deep-link handler. */
 export function buildDatabaseShareUrl(origin: string, token: string): string {
@@ -288,7 +288,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 '& .db-action': { opacity: active ? 1 : 0 },
               }}
             >
-              {db.is_default && <FolderOpen sx={{ fontSize: 13 }} />}
+              {db.is_default && <FolderOpen size={13} />}
               <span>{db.name}</span>
               <Typography component="span" sx={countSx(active)}>{db.game_count}</Typography>
               <Box
@@ -309,7 +309,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                   '&:focus-visible': { outline: '2px solid', outlineColor: active ? '#fff' : 'primary.main', outlineOffset: 1, borderRadius: '4px' },
                 }}
               >
-                <Edit sx={{ fontSize: 13 }} />
+                <Pencil size={13} />
               </Box>
               {/* Share — per-database link. Hidden for the default db (never shareable). */}
               {!db.is_default && (
@@ -331,7 +331,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                     '&:focus-visible': { outline: '2px solid', outlineColor: active ? '#fff' : 'primary.main', outlineOffset: 1, borderRadius: '4px' },
                   }}
                 >
-                  <IosShare sx={{ fontSize: 13 }} />
+                  <ShareIcon size={13} />
                 </Box>
               )}
               {/* Delete — hidden for the built-in default "My Games" db (backend also guards). */}
@@ -354,7 +354,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                     '&:focus-visible': { outline: '2px solid', outlineColor: active ? '#fff' : 'error.main', outlineOffset: 1, borderRadius: '4px' },
                   }}
                 >
-                  <DeleteOutline sx={{ fontSize: 13 }} />
+                  <Trash2 size={13} />
                 </Box>
               )}
             </Box>
@@ -384,7 +384,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                 '& .db-action': { opacity: active ? 1 : 0 },
               }}
             >
-              <FolderOpen sx={{ fontSize: 13 }} />
+              <FolderOpen size={13} />
               <span>{label}</span>
               {s.available && (
                 <Typography component="span" sx={countSx(active)}>{s.game_count}</Typography>
@@ -408,7 +408,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
                   '&:focus-visible': { outline: '2px solid', outlineColor: active ? '#fff' : 'error.main', outlineOffset: 1, borderRadius: '4px' },
                 }}
               >
-                <DeleteOutline sx={{ fontSize: 13 }} />
+                <Trash2 size={13} />
               </Box>
             </Box>
           );
@@ -417,7 +417,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
         {/* + New — opens an inline input in place */}
         {creating ? (
           <Box sx={{ ...pillSx(false), cursor: 'text' }}>
-            <Add sx={{ fontSize: 14 }} />
+            <Plus size={14} />
             <InputBase
               key={createSeq}
               inputRef={newInputRef}
@@ -442,7 +442,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
             aria-label={t('newDatabase')}
             sx={{ ...pillSx(false), fontFamily: 'inherit', appearance: 'none', color: 'var(--text-tertiary)' }}
           >
-            <Add sx={{ fontSize: 14 }} />
+            <Plus size={14} />
             <span>{t('new')}</span>
           </Box>
         )}
@@ -463,7 +463,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
               border: 'none',
             }}
           >
-            <Restore sx={{ fontSize: 14 }} />
+            <ArchiveRestore size={14} />
             <span>{t('recentlyDeleted')}</span>
             <Typography component="span" sx={countSx(false)}>{deleted.length}</Typography>
           </Box>
@@ -504,7 +504,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
             </Box>
             <Button
               size="small"
-              startIcon={<Restore sx={{ fontSize: 14 }} />}
+              startIcon={<ArchiveRestore size={14} />}
               onClick={() => handleRestore(d.id)}
               sx={{ fontSize: 11, textTransform: 'none', flexShrink: 0 }}
             >
@@ -545,7 +545,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
               <Button
                 size="small"
                 variant="contained"
-                startIcon={<ContentCopy sx={{ fontSize: 15 }} />}
+                startIcon={<Copy size={15} />}
                 onClick={copyShareLink}
                 sx={{ textTransform: 'none', fontSize: 12, flex: 1 }}
               >
@@ -554,7 +554,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
               <Button
                 size="small"
                 color="error"
-                startIcon={<LinkOff sx={{ fontSize: 15 }} />}
+                startIcon={<Unlink size={15} />}
                 onClick={revokeShareLink}
                 sx={{ textTransform: 'none', fontSize: 12 }}
               >

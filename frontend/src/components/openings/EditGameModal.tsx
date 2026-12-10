@@ -21,9 +21,9 @@ import {
   InputLabel,
   CircularProgress,
 } from '@mui/material';
-import { Close } from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
 import type { UserGame } from '@/hooks/useUserGames';
+import { X } from 'lucide-react';
 
 interface GameFormData {
   title: string;
@@ -170,7 +170,7 @@ export default function EditGameModal({ open, onClose, game, onSave }: EditGameM
           {t('myGames.editModal.title')}
         </Typography>
         <IconButton onClick={handleClose} size="small" sx={{ color: 'text.secondary' }}>
-          <Close fontSize="small" />
+          <X size={20} />
         </IconButton>
       </DialogTitle>
 

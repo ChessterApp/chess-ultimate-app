@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
+import { Search, SlidersHorizontal, Link } from 'lucide-react';
 import {
   Box, TextField, InputAdornment, Select, MenuItem, FormControl, Chip, Collapse, Slider, Typography, Tooltip,
 } from '@mui/material';
-import { Search, TuneRounded, LinkRounded } from '@mui/icons-material';
 
 type ColorValue = '' | 'white' | 'black';
 
@@ -301,7 +301,7 @@ export default function MasterGamesFilter({ filters, onFilterChange }: MasterGam
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <Search sx={{ fontSize: 18, color: 'primary.light' }} />
+                <Box component={Search} size={18} sx={{ color: 'primary.light' }} />
               </InputAdornment>
             ),
             endAdornment: (
@@ -353,7 +353,7 @@ export default function MasterGamesFilter({ filters, onFilterChange }: MasterGam
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <Search sx={{ fontSize: 18, color: 'text.secondary' }} />
+                <Search size={18} style={{ color: 'var(--text-secondary)' }} />
               </InputAdornment>
             ),
             endAdornment: (
@@ -398,7 +398,7 @@ export default function MasterGamesFilter({ filters, onFilterChange }: MasterGam
       {/* Linked-colors hint — shown while a color is active on either toggle */}
       {colorSetBy !== null && playerColor !== '' && (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: 'primary.main', fontSize: 11, px: 0.25 }}>
-          <LinkRounded sx={{ fontSize: 14 }} />
+          <Link size={14} />
           {t('colorsLinked')}
         </Box>
       )}
@@ -442,7 +442,7 @@ export default function MasterGamesFilter({ filters, onFilterChange }: MasterGam
       <Box sx={{ mt: 0.5 }}>
         <Box sx={{ position: 'relative', display: 'inline-block' }}>
           <Chip
-            icon={<TuneRounded sx={{ fontSize: 16 }} />}
+            icon={<SlidersHorizontal size={16} />}
             label={t('rating')}
             onClick={() => setRatingExpanded(!ratingExpanded)}
             sx={{
@@ -540,7 +540,7 @@ export default function MasterGamesFilter({ filters, onFilterChange }: MasterGam
       <Box sx={{ mt: 0.5 }}>
         <Box sx={{ position: 'relative', display: 'inline-block' }}>
           <Chip
-            icon={<TuneRounded sx={{ fontSize: 16 }} />}
+            icon={<SlidersHorizontal size={16} />}
             label={t('masterGamesAdvanced') || 'Advanced Filters'}
             onClick={() => setAdvancedExpanded(!advancedExpanded)}
             sx={{

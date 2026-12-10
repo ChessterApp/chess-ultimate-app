@@ -7,7 +7,7 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
-import { Search, Info, SportsEsports } from '@mui/icons-material';
+import { Search, Info, Gamepad2 } from 'lucide-react';
 
 export type EmptyStateType = 'no-games' | 'no-search' | 'no-results' | 'position-search-unavailable';
 
@@ -19,22 +19,22 @@ interface EmptyStateProps {
 
 const EMPTY_STATE_CONFIG: Record<EmptyStateType, { icon: React.ReactNode; defaultMessage: string; defaultHint: string }> = {
   'no-games': {
-    icon: <SportsEsports sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
+    icon: <Gamepad2 size={40} style={{ color: 'var(--text-secondary)', opacity: 0.4 }} />,
     defaultMessage: 'empty.noGames',
     defaultHint: 'empty.noGamesHint',
   },
   'no-search': {
-    icon: <Search sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
+    icon: <Search size={40} style={{ color: 'var(--text-secondary)', opacity: 0.4 }} />,
     defaultMessage: 'empty.noSearch',
     defaultHint: 'empty.noSearchHint',
   },
   'no-results': {
-    icon: <Search sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
+    icon: <Search size={40} style={{ color: 'var(--text-secondary)', opacity: 0.4 }} />,
     defaultMessage: 'empty.noResults',
     defaultHint: 'empty.noResultsHint',
   },
   'position-search-unavailable': {
-    icon: <Info sx={{ fontSize: 40, color: 'text.secondary', opacity: 0.4 }} />,
+    icon: <Info size={40} style={{ color: 'var(--text-secondary)', opacity: 0.4 }} />,
     defaultMessage: 'empty.unavailable',
     defaultHint: 'empty.unavailableHint',
   },

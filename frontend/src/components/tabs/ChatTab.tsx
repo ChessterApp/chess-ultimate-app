@@ -2,10 +2,6 @@ import React, { useEffect, useRef, useState, useCallback, useMemo } from "react"
 import { useLocale, useTranslations } from "next-intl";
 import { formatDate } from "@/lib/formatDate";
 import { useBranding } from "@/contexts/OrganizationContext";
-import { Send, MenuBook, Close, ContentCopy, History, Stop, Settings as SettingsIcon, VolumeUp, VolumeOff, Visibility, DeleteOutline, Mic, Stop as StopIcon } from "@mui/icons-material";
-import OpenInFullIcon from '@mui/icons-material/OpenInFull';
-import { BookmarkAdd } from "@mui/icons-material";
-import { Bookmark } from "@mui/icons-material";
 import ReactMarkdown from "react-markdown";
 import ChessgroundBoard from "@/components/chess/ChessgroundBoard";
 import {
@@ -49,6 +45,7 @@ import CoachToggle from "../coach/CoachToggle";
 import { calculateChatPrice } from "@/lib/docs/helper";
 import { useLocalStorage } from "usehooks-ts";
 import { DEFAULT_CHAT_AUTOSCROLL, DEFAULT_CHAT_COMPACT_VIEW, DEFAULT_CHAT_FONT_SIZE, DEFAULT_CHAT_DIMENSIONS, DEFAULT_CHAT_SHOW_TIMESTAMP, DEFAULT_CHAT_SPEECH_PITCH, DEFAULT_CHAT_SPEECH_RATE, DEFAULT_CHAT_SPEECH_VOICE, DEFAULT_CHAT_SPEECH_VOLUME, DEFAULT_CHAT_TECHNICAL_INFO } from "@/lib/setting/helper";
+import { Send, BookOpen, X, CopyIcon, History, Square, SettingsIcon, Volume2, VolumeX, EyeIcon, Trash2, Mic, Maximize2, BookmarkPlus, Bookmark } from 'lucide-react';
 
 export interface ChatTabProps {
   sessionMode: boolean;
@@ -569,7 +566,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
           sx={{ color: "text.primary" }}
           size="small"
         >
-          <Close />
+          <X />
         </IconButton>
       </Box>
       
@@ -756,7 +753,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                       "&:hover": { color: "text.primary" }
                     }}
                   >
-                    <Visibility fontSize="small" />
+                    <EyeIcon size={20} />
                   </IconButton>
                   
                   <IconButton
@@ -770,7 +767,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                       "&:hover": { color: "text.primary" }
                     }}
                   >
-                    <ContentCopy fontSize="small" />
+                    <CopyIcon size={20} />
                   </IconButton>
                   
                   <IconButton
@@ -784,7 +781,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                       "&:hover": { color: "error.main" }
                     }}
                   >
-                    <DeleteOutline fontSize="small" />
+                    <Trash2 size={20} />
                   </IconButton>
                 </Box>
               </Box>
@@ -869,7 +866,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                 sx={{ color: "text.primary", p: 0.5 }}
                 size="small"
               >
-                <MenuBook fontSize="small" />
+                <BookOpen size={20} />
               </IconButton>
             </Tooltip>
 
@@ -883,7 +880,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                 }}
                 size="small"
               >
-                <Bookmark fontSize="small" />
+                <Bookmark size={20} fill="currentColor" />
                 {savedPositions.length > 0 && (
                   <Box
                     sx={{
@@ -915,7 +912,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                   sx={{ color: "text.primary", p: 0.5 }}
                   size="small"
                 >
-                  <History fontSize="small" />
+                  <History size={20} />
                 </IconButton>
               </Tooltip>
             )}
@@ -927,7 +924,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                   sx={{ color: "error.main", p: 0.5 }}
                   size="small"
                 >
-                  <VolumeOff fontSize="small" />
+                  <VolumeX size={20} />
                 </IconButton>
               </Tooltip>
             )}
@@ -943,7 +940,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                 sx={{ color: "text.primary", p: 0.5 }}
                 size="small"
               >
-                <SettingsIcon fontSize="small" />
+                <SettingsIcon size={20} />
               </IconButton>
             </Tooltip>
           </Stack>
@@ -1165,7 +1162,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                             }}
                             size="small"
                           >
-                            <BookmarkAdd fontSize="inherit" />
+                            <BookmarkPlus size="1em" />
                           </IconButton>
                         </Tooltip>
                       )}
@@ -1185,7 +1182,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                             }}
                             size="small"
                           >
-                            <Visibility fontSize="inherit" />
+                            <EyeIcon size="1em" />
                           </IconButton>
                         </Tooltip>
                       )}
@@ -1205,9 +1202,9 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                             size="small"
                           >
                             {currentSpeakingId === message.id && isSpeaking ? (
-                              <VolumeOff fontSize="inherit" />
+                              <VolumeX size="1em" />
                             ) : (
-                              <VolumeUp fontSize="inherit" />
+                              <Volume2 size="1em" />
                             )}
                           </IconButton>
                         </Tooltip>
@@ -1225,7 +1222,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                           }}
                           size="small"
                         >
-                          <ContentCopy fontSize="inherit" />
+                          <CopyIcon size="1em" />
                         </IconButton>
                       </Tooltip>
                     </Box>
@@ -1403,7 +1400,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                           },
                         }}
                       >
-                        <Stop fontSize="small" />
+                        <Square size={20} fill="currentColor" />
                       </IconButton>
                     </Tooltip>
                   )}
@@ -1453,14 +1450,14 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                 size="small"
                 sx={{ color: "error.main", '&:hover': { backgroundColor: 'rgba(244,67,54,0.1)' } }}
               >
-                <StopIcon fontSize="small" />
+                <Square size={20} fill="currentColor" />
               </IconButton>
               <IconButton
                 onClick={cancelRecording}
                 size="small"
                 sx={{ color: 'grey.500', '&:hover': { backgroundColor: 'rgba(255,255,255,0.05)' } }}
               >
-                <Close fontSize="small" />
+                <X size={20} />
               </IconButton>
             </>
           ) : isTranscribing ? (
@@ -1527,7 +1524,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                     '&:disabled': { color: 'rgba(255,255,255,0.2)' },
                   }}
                 >
-                  <Mic fontSize="small" />
+                  <Mic size={20} />
                 </IconButton>
               )}
               <Button
@@ -1548,7 +1545,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                   }
                 }}
               >
-                <Send fontSize="small" />
+                <Send size={20} />
               </Button>
             </>
           )}
@@ -1577,13 +1574,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
           },
         }}
       >
-        <OpenInFullIcon
-          sx={{
-            fontSize: '10px',
-            color: 'text.secondary',
-            transform: 'rotate(180deg)'
-          }} 
-        />
+        <Maximize2 size={10} style={{ color: 'var(--text-secondary)', transform: 'rotate(180deg)' }} />
       </Box>
 
       {/* Library Modal */}
@@ -1643,7 +1634,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
             Position View
           </Typography>
           <IconButton onClick={closeChessboardModal} sx={{ color: "text.primary" }}>
-            <Close />
+            <X />
           </IconButton>
         </DialogTitle>
         <DialogContent sx={{ p: 2 }}>
@@ -2047,7 +2038,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
         }}
       >
         <MenuItem onClick={copyEntireChat}>
-          <ContentCopy sx={{ mr: 1 }} fontSize="small" />
+          <CopyIcon size={20} style={{ marginRight: 8 }} />
           {t("copyEntireChat")}
         </MenuItem>
       </Menu>

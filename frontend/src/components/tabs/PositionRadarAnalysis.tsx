@@ -9,18 +9,11 @@ import {
   Stack,
   Alert,
 } from "@mui/material";
-import {
-  MonetizationOn,
-  DirectionsRun,
-  GridOn,
-  Place,
-  Shield,
-  Bolt,
-} from "@mui/icons-material";
 import { RadarChart } from "@mui/x-charts";
 import { MoveAnalysis, MoveQuality } from "@/hooks/useGameReview";
 import { getMoveClassificationStyle } from "./GameReviewTab";
 import { ThemeScore, GameReviewTheme, getThemeLabelColor } from "@/lib/themes/helper";
+import { Coins, Footprints, Grid3x3, MapPin, Shield, Zap } from 'lucide-react';
 
 
 interface CurrentPositionAnalysisProps {
@@ -46,12 +39,12 @@ const formatThemeName = (theme: string) =>
 
 const getThemeIcon = (theme: keyof ThemeScore) => {
   switch (theme) {
-    case 'material': return <MonetizationOn />;
-    case 'mobility': return <DirectionsRun />;
-    case 'space': return <GridOn />;
-    case 'positional': return <Place />;
+    case 'material': return <Coins />;
+    case 'mobility': return <Footprints />;
+    case 'space': return <Grid3x3 />;
+    case 'positional': return <MapPin />;
     case 'kingSafety': return <Shield />;
-    case 'tactical': return <Bolt />;
+    case 'tactical': return <Zap />;
     default: return null;
   }
 };

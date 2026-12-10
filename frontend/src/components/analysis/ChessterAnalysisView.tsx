@@ -11,12 +11,6 @@ import {
   Typography,
   Divider,
 } from "@mui/material";
-import {
-  ExpandMore as ExpandMoreIcon,
-  Analytics as AnalyticsIcon,
-  Chat as ChatIcon,
-  Storage as StorageIcon,
-} from "@mui/icons-material";
 import { useTranslations } from "next-intl";
 
 import StockfishAnalysisTab from "../tabs/StockfishTab";
@@ -39,6 +33,7 @@ import { GameReviewTheme } from "@/lib/themes/helper";
 import { PositionRadarAnalysis } from "../tabs/PositionRadarAnalysis";
 import { PositionFenThemeAnalysis } from "../tabs/PositionalFenThemeAnalysis";
 import GamesDatabase, { GameMetadata } from "../game/GamesDatabase";
+import { ChevronDown, ChartColumn, MessageSquare, DatabaseIcon } from 'lucide-react';
 
 
 // Base interface for common analysis view props
@@ -262,14 +257,14 @@ function ChessterAnalysisView({
             },
           }}
         >
-          <Tab icon={<ChatIcon />} iconPosition="start" label={t("tabs.aiChat")} />
+          <Tab icon={<MessageSquare />} iconPosition="start" label={t("tabs.aiChat")} />
           <Tab
-            icon={<AnalyticsIcon />}
+            icon={<ChartColumn />}
             iconPosition="start"
             label={t("tabs.analysis")}
           />
           {isGameReviewMode && allGames && allGames.length > 1 && (
-            <Tab icon={<StorageIcon />} iconPosition="start" label={t("tabs.gamesDatabase")} />
+            <Tab icon={<DatabaseIcon />} iconPosition="start" label={t("tabs.gamesDatabase")} />
           )}
         </Tabs>
       </Box>
@@ -304,7 +299,7 @@ function ChessterAnalysisView({
               >
                 <AccordionSummary
                   expandIcon={
-                    <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                    <ChevronDown style={{ color: 'var(--text-primary)' }} />
                   }
                   sx={{
                     backgroundColor: 'background.paper',
@@ -361,7 +356,7 @@ function ChessterAnalysisView({
                 }}
               >
                 <AccordionSummary
-                  expandIcon={<ExpandMoreIcon />}
+                  expandIcon={<ChevronDown />}
                 >
                   <Typography
                     variant="h6"
@@ -399,7 +394,7 @@ function ChessterAnalysisView({
                 }}
               >
                 <AccordionSummary
-                  expandIcon={<ExpandMoreIcon />}
+                  expandIcon={<ChevronDown />}
                 >
                   <Typography
                     variant="h6"
@@ -439,7 +434,7 @@ function ChessterAnalysisView({
             >
               <AccordionSummary
                 expandIcon={
-                  <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                  <ChevronDown style={{ color: 'var(--text-primary)' }} />
                 }
                 sx={{
                   backgroundColor: 'background.paper',
@@ -501,7 +496,7 @@ function ChessterAnalysisView({
             >
               <AccordionSummary
                 expandIcon={
-                  <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                  <ChevronDown style={{ color: 'var(--text-primary)' }} />
                 }
                 sx={{
                   backgroundColor: 'background.paper',
@@ -552,7 +547,7 @@ function ChessterAnalysisView({
               >
                 <AccordionSummary
                   expandIcon={
-                    <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                    <ChevronDown style={{ color: 'var(--text-primary)' }} />
                   }
                   sx={{
                     backgroundColor: 'background.paper',
@@ -598,7 +593,7 @@ function ChessterAnalysisView({
             >
               <AccordionSummary
                 expandIcon={
-                  <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                  <ChevronDown style={{ color: 'var(--text-primary)' }} />
                 }
                 sx={{
                   backgroundColor: 'background.paper',
@@ -650,7 +645,7 @@ function ChessterAnalysisView({
               >
                 <AccordionSummary
                   expandIcon={
-                    <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                    <ChevronDown style={{ color: 'var(--text-primary)' }} />
                   }
                   sx={{
                     backgroundColor: 'background.paper',
@@ -702,7 +697,7 @@ function ChessterAnalysisView({
             >
               <AccordionSummary
                 expandIcon={
-                  <ExpandMoreIcon sx={{ color: 'text.primary' }} />
+                  <ChevronDown style={{ color: 'var(--text-primary)' }} />
                 }
                 sx={{
                   backgroundColor: 'background.paper',

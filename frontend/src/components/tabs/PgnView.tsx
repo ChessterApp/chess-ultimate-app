@@ -17,17 +17,12 @@ import {
   ToggleButtonGroup,
   Tooltip
 } from '@mui/material';
-import OpenInFullIcon from '@mui/icons-material/OpenInFull';
-import DownloadIcon from '@mui/icons-material/Download';
-import CommentIcon from '@mui/icons-material/Comment';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import ViewListIcon from '@mui/icons-material/ViewList';
-import NotesIcon from '@mui/icons-material/Notes';
 import { MoveQuality, MoveAnalysis, } from '../../hooks/useGameReview';
 import { getMoveClassificationStyle } from './GameReviewTab';
 import { AgentMessage } from '../../hooks/useChesster';
 import { useLocalStorage } from 'usehooks-ts';
 import { DEFAULT_PGN_PANEL_DIMENSIONS } from '@/lib/setting/helper';
+import { Maximize2, DownloadIcon, MessageSquareText, Sparkles, ListIcon, NotebookText } from 'lucide-react';
 
 export interface Move {
   from: string;
@@ -605,10 +600,10 @@ const PGNView: React.FC<PGNViewProps> = ({
           {/* Comments indicator */}
           <Box sx={{ display: 'flex', gap: 0.5, ml: 1 }}>
             {hasWhiteComment && (
-              <CommentIcon sx={{ fontSize: '12px', color: '#4FC3F7' }} />
+              <MessageSquareText size={12} style={{ color: '#4FC3F7' }} />
             )}
             {hasBlackComment && (
-              <CommentIcon sx={{ fontSize: '12px', color: '#4FC3F7' }} />
+              <MessageSquareText size={12} style={{ color: '#4FC3F7' }} />
             )}
           </Box>
         </Box>
@@ -679,12 +674,12 @@ const PGNView: React.FC<PGNViewProps> = ({
         >
           <ToggleButton value="pgn" aria-label="PGN view">
             <Tooltip title="PGN Format">
-              <NotesIcon fontSize="small" />
+              <NotebookText size={20} />
             </Tooltip>
           </ToggleButton>
           <ToggleButton value="movelist" aria-label="Move list view">
             <Tooltip title="Move List">
-              <ViewListIcon fontSize="small" />
+              <ListIcon size={20} />
             </Tooltip>
           </ToggleButton>
         </ToggleButtonGroup>
@@ -793,13 +788,7 @@ const PGNView: React.FC<PGNViewProps> = ({
             },
           }}
         >
-          <OpenInFullIcon 
-            sx={{ 
-              fontSize: '10px', 
-              color: 'text.secondary',
-              transform: 'rotate(180deg)'
-            }} 
-          />
+          <Maximize2 size={10} style={{ color: 'var(--text-secondary)', transform: 'rotate(180deg)' }} />
         </Box>
       </Box>
 
@@ -822,7 +811,7 @@ const PGNView: React.FC<PGNViewProps> = ({
       >
         <MenuItem onClick={() => contextMenu && handleOpenCommentDialog(contextMenu.moveIndex)}>
           <ListItemIcon>
-            <CommentIcon fontSize="small" sx={{ color: 'text.secondary' }} />
+            <MessageSquareText size={20} style={{ color: 'var(--text-secondary)' }} />
           </ListItemIcon>
           <ListItemText>Comment & Annotate</ListItemText>
         </MenuItem>
@@ -916,7 +905,7 @@ const PGNView: React.FC<PGNViewProps> = ({
           <Button
             onClick={handleAnnotateWithAI}
             disabled={isAnnotating || selectedMoveIndex === null || !getMoveAnalysis(selectedMoveIndex)}
-            startIcon={isAnnotating ? <CircularProgress size={16} /> : <AutoAwesomeIcon />}
+            startIcon={isAnnotating ? <CircularProgress size={16} /> : <Sparkles />}
             sx={{ color: '#4FC3F7' }}
           >
             {isAnnotating ? 'Analyzing...' : 'Add AI Analysis'}

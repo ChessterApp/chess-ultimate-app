@@ -16,11 +16,11 @@ import React, { useCallback, useState } from 'react';
 import {
   IconButton, Tooltip, Menu, MenuItem, ListItemIcon, ListItemText, Snackbar, Alert,
 } from '@mui/material';
-import { IosShare, LinkOff } from '@mui/icons-material';
 import { useAuth } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
 import { apiFetch } from '@/lib/api';
 import { shareOrCopyGame } from './ShareGameButton';
+import { ShareIcon, Unlink } from 'lucide-react';
 
 /** Build the shareable `/g/u/<token>` short link for an owned game. */
 export function buildMyGameShareUrl(origin: string, token: string): string {
@@ -99,7 +99,7 @@ export default function ShareMyGameButton({
           aria-label={t('myGameShareTooltip')}
           sx={{ p: 0.5, color: 'text.secondary', ...sx }}
         >
-          <IosShare sx={{ fontSize: 16 }} />
+          <ShareIcon size={16} />
         </IconButton>
       </Tooltip>
       <Menu
@@ -109,11 +109,11 @@ export default function ShareMyGameButton({
         onClick={(e) => e.stopPropagation()}
       >
         <MenuItem onClick={handleShare}>
-          <ListItemIcon><IosShare fontSize="small" /></ListItemIcon>
+          <ListItemIcon><ShareIcon size={20} /></ListItemIcon>
           <ListItemText>{t('copyShareLink')}</ListItemText>
         </MenuItem>
         <MenuItem onClick={handleDisable}>
-          <ListItemIcon><LinkOff fontSize="small" /></ListItemIcon>
+          <ListItemIcon><Unlink size={20} /></ListItemIcon>
           <ListItemText>{t('disableLink')}</ListItemText>
         </MenuItem>
       </Menu>

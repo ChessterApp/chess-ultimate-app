@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
+import { FileUp } from 'lucide-react';
 import {
     Button,
     Typography,
@@ -8,7 +9,6 @@ import {
     Box,
     Alert
 } from "@mui/material";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
 
 interface PGNUploaderProps {
     loadPGN: (pgn: string) => void;
@@ -99,7 +99,7 @@ const UserPGNUploader: React.FC<PGNUploaderProps> = ({ loadPGN }) => {
                 <Button
                     variant="contained"
                     component="label"
-                    startIcon={<UploadFileIcon />}
+                    startIcon={<FileUp />}
                     sx={{
                         backgroundColor: "primary.main",
                         color: "text.primary",

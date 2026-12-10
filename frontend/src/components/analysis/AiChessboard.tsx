@@ -22,16 +22,6 @@ import {
   Select,
   MenuItem,
 } from "@mui/material";
-import {
-  Settings as SettingsIcon,
-  // NavigateBefore, NavigateNext removed — using ChessBase SVG icons
-  RotateLeft,
-  Upload,
-  CameraAlt,
-  Close,
-  // SkipPrevious, SkipNext, Replay, SwapVert removed — using ChessBase SVG icons
-} from "@mui/icons-material";
-import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import ChessgroundBoard from "@/components/chess/ChessgroundBoard";
 import { UciEngine } from "@/stockfish/engine/UciEngine";
 import {
@@ -72,6 +62,7 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useHaptic } from "@/hooks/useHaptic";
 import { coachArrowsFor, type CoachArrowsOnBoard } from "@/lib/coach/click-analysis";
 import { fitAnalysisBoard } from "@/lib/analysisBoardFit";
+import { SettingsIcon, RotateCcw, Upload, Camera, X, Maximize2 } from 'lucide-react';
 
 // The mode chips above the board: a full 44px touch target, readable label.
 const MODE_CHIP_SX = {
@@ -993,7 +984,7 @@ export default function AiChessboardPanel({
               sx={{ color: "text.primary", width: 44, height: 44, flexShrink: 0 }}
               aria-label={tBoard("settingsTitle")}
             >
-              <SettingsIcon fontSize="small" />
+              <SettingsIcon size={20} />
             </IconButton>
           </Stack>
 
@@ -1342,13 +1333,7 @@ export default function AiChessboardPanel({
             },
           }}
         >
-          <OpenInFullIcon
-            sx={{
-              fontSize: "10px",
-              color: "text.secondary",
-              transform: "rotate(180deg)",
-            }}
-          />
+          <Maximize2 size={10} style={{ color: 'var(--text-secondary)', transform: "rotate(180deg)" }} />
         </Box>
       )}
 
@@ -1676,7 +1661,7 @@ export default function AiChessboardPanel({
                     <Button
                       variant="outlined"
                       onClick={flipBoard}
-                      startIcon={<RotateLeft />}
+                      startIcon={<RotateCcw />}
                       fullWidth
                       sx={{
                         color: "secondary.main",
@@ -1752,7 +1737,7 @@ export default function AiChessboardPanel({
                     <Button
                       variant="outlined"
                       component="label"
-                      startIcon={<CameraAlt />}
+                      startIcon={<Camera />}
                       fullWidth
                       disabled={photoLoading}
                       sx={{
@@ -1798,7 +1783,7 @@ export default function AiChessboardPanel({
                             "&:hover": { backgroundColor: "rgba(0,0,0,0.8)" },
                           }}
                         >
-                          <Close sx={{ color: "white", fontSize: 16 }} />
+                          <X size={16} style={{ color: 'white' }} />
                         </IconButton>
                         {photoLoading && (
                           <Box

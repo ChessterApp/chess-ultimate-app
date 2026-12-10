@@ -7,9 +7,9 @@
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box, Button, ButtonBase, CircularProgress, Typography } from '@mui/material';
-import { Mic, Stop } from '@mui/icons-material';
 import useVoiceRecorder, { type VoiceRecorderErrorCode, type VoiceRecording } from '@/hooks/useVoiceRecorder';
 import { VOICE_NOTE_MAX_SEC, formatDuration } from '@/lib/voiceNotes';
+import { Mic, Square } from 'lucide-react';
 
 export interface VoiceNoteRecorderLabels {
   record: string;
@@ -89,7 +89,7 @@ export default function VoiceNoteRecorder({ onSave, onCancel, labels }: VoiceNot
               '&.Mui-focusVisible': { outline: '3px solid', outlineColor: 'primary.light', outlineOffset: 2 },
             }}
           >
-            {isRecording ? <Stop sx={{ fontSize: 30 }} /> : <Mic sx={{ fontSize: 30 }} />}
+            {isRecording ? <Square size={30} fill="currentColor" /> : <Mic size={30} />}
           </ButtonBase>
           <Typography
             role="timer"

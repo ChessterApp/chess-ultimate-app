@@ -1,7 +1,7 @@
 import { Box, Typography, Button, Divider } from "@mui/material";
-import { History as HistoryIcon } from "@mui/icons-material";
 import { SavedGameReview } from "./SaveGameReviewDialog";
 import { useLocalStorage } from "usehooks-ts";
+import { HistoryIcon } from 'lucide-react';
 
 interface GameReviewHistoryProp {
   setHistoryDialogOpen: (save: boolean) => void;
@@ -27,7 +27,7 @@ function GamereviewHistory({ setHistoryDialogOpen }: GameReviewHistoryProp) {
                 alignItems: "center",
               }}
             >
-              <HistoryIcon sx={{ mr: 1 }} />
+              <HistoryIcon style={{ marginRight: 8 }} />
               Saved Game Reviews
             </Typography>
             <Button

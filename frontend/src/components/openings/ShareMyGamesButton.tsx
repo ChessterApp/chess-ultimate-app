@@ -19,11 +19,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   Button, Popover, Box, Typography, TextField, CircularProgress, Snackbar, Alert,
 } from '@mui/material';
-import { IosShare, ContentCopy, LinkOff, Refresh } from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
 import { useDatabases } from '@/hooks/useDatabases';
 import { shareOrCopyGame } from './ShareGameButton';
 import { buildDatabaseShareUrl } from './DatabasePillRow';
+import { ShareIcon, CopyIcon, Unlink, RefreshCw } from 'lucide-react';
 
 interface ShareMyGamesButtonProps {
   databaseId: string;
@@ -108,7 +108,7 @@ export default function ShareMyGamesButton({ databaseId }: ShareMyGamesButtonPro
       <Button
         variant="outlined"
         size="small"
-        startIcon={<IosShare sx={{ fontSize: 16 }} />}
+        startIcon={<ShareIcon size={16} />}
         onClick={handleOpen}
         sx={{
           height: 40,
@@ -156,7 +156,7 @@ export default function ShareMyGamesButton({ databaseId }: ShareMyGamesButtonPro
               </Typography>
               <Button
                 size="small"
-                startIcon={<Refresh sx={{ fontSize: 16 }} />}
+                startIcon={<RefreshCw size={16} />}
                 onClick={mint}
                 sx={{ textTransform: 'none', fontSize: 12, alignSelf: 'flex-start' }}
               >
@@ -172,7 +172,7 @@ export default function ShareMyGamesButton({ databaseId }: ShareMyGamesButtonPro
               </Typography>
               <Button
                 size="small"
-                startIcon={<Refresh sx={{ fontSize: 16 }} />}
+                startIcon={<RefreshCw size={16} />}
                 onClick={mint}
                 sx={{ textTransform: 'none', fontSize: 12, alignSelf: 'flex-start' }}
               >
@@ -197,7 +197,7 @@ export default function ShareMyGamesButton({ databaseId }: ShareMyGamesButtonPro
                 <Button
                   size="small"
                   variant="contained"
-                  startIcon={<ContentCopy sx={{ fontSize: 16 }} />}
+                  startIcon={<CopyIcon size={16} />}
                   onClick={handleCopy}
                   sx={{ textTransform: 'none', fontSize: 12, flex: 1 }}
                 >
@@ -206,7 +206,7 @@ export default function ShareMyGamesButton({ databaseId }: ShareMyGamesButtonPro
                 <Button
                   size="small"
                   color="error"
-                  startIcon={<LinkOff sx={{ fontSize: 16 }} />}
+                  startIcon={<Unlink size={16} />}
                   onClick={handleRevoke}
                   sx={{ textTransform: 'none', fontSize: 12 }}
                 >

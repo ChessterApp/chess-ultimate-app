@@ -27,14 +27,9 @@ import {
   useTheme,
   alpha,
 } from "@mui/material";
-import {
-  ExpandMore as ExpandMoreIcon,
-  ExpandLess as ExpandLessIcon,
-  Storage as StorageIcon,
-  Person as PersonIcon,
-} from "@mui/icons-material";
 import { useTwicCandidates } from "@/hooks/useTwicCandidates";
 import { useTwicGames } from "@/hooks/useTwicGames";
+import { ChevronDown, ChevronUp, DatabaseIcon, User } from 'lucide-react';
 
 interface TwicExplorerProps {
   fen: string;
@@ -110,7 +105,7 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
         }}
       >
         <Stack direction="row" alignItems="center" spacing={1}>
-          <StorageIcon sx={{ color: "primary.main" }} />
+          <Box component={DatabaseIcon} sx={{ color: "primary.main" }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
             {t('twic.positionStats')}
           </Typography>
@@ -249,7 +244,7 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
             {gamesData && t('twic.totalSuffix', { count: gamesData.total })}
           </Typography>
           <IconButton size="small">
-            {showGames ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+            {showGames ? <ChevronUp /> : <ChevronDown />}
           </IconButton>
         </Box>
 
@@ -263,7 +258,7 @@ export const TwicExplorer: React.FC<TwicExplorerProps> = ({
                 value={playerSearch}
                 onChange={(e) => setPlayerSearch(e.target.value)}
                 InputProps={{
-                  startAdornment: <PersonIcon sx={{ mr: 1, color: "text.secondary" }} />,
+                  startAdornment: <User style={{ marginRight: 8, color: 'var(--text-secondary)' }} />,
                 }}
               />
 
