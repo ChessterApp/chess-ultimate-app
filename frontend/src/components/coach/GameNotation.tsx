@@ -50,7 +50,7 @@ export default function GameNotation({ moves, plyBase = 0, variations = [], curr
       aria-current={active}
       // The scroll margin: a move brought into view comes with its row's own room, so the phone's 36 px box shows
       // that row whole and the empty edge of its neighbours — not the lower half of the row before (tester 25.11).
-      className={`h-6 shrink-0 scroll-mt-1.5 scroll-mb-[5px] rounded-[6px] px-[5px] text-[13px] tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-(--coach-accent) ${
+      className={`h-6 shrink-0 scroll-mt-1.5 scroll-mb-[5px] rounded-control px-[5px] text-[13px] tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-(--coach-accent) ${
         active ? 'bg-(--coach-surface-2) font-semibold text-(--coach-text)' : 'text-(--coach-muted) hover:text-(--coach-text)'
       }`}
     >

@@ -94,7 +94,7 @@ export default function CoachSessions({ currentSessionId, onSelect, onNew, onClo
     <div
       className={
         sheet
-          ? 'animate-fade-in relative flex max-h-[80dvh] w-full flex-col rounded-t-[22px] border-t border-(--coach-border) bg-(--coach-surface) pb-[env(safe-area-inset-bottom)] shadow-(--coach-shadow)'
+          ? 'animate-fade-in relative flex max-h-[80dvh] w-full flex-col rounded-t-card border-t border-(--coach-border) bg-(--coach-surface) pb-[env(safe-area-inset-bottom)] shadow-(--coach-shadow)'
           : 'absolute right-0 top-full z-30 mt-1 max-h-[70vh] w-80 overflow-y-auto rounded-xl border border-(--coach-border) bg-(--coach-surface) shadow-xl'
       }
       role="dialog"

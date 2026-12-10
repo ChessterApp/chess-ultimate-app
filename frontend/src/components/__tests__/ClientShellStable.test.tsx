@@ -84,8 +84,8 @@ describe('ClientShell stable tree', () => {
     for (const p of ['/play', '/coach', '/learn', '/puzzle']) {
       pathname = p
       render(<ClientShell><ThemedPage label={p} /></ClientShell>)
-      // chessterLightTheme sets shape.borderRadius = 12 (MUI default is 4)
-      expect(screen.getByText(`${p}:12`)).toBeTruthy()
+      // chessterLightTheme sets shape.borderRadius = 10 — the control radius (MUI default is 4)
+      expect(screen.getByText(`${p}:10`)).toBeTruthy()
       cleanup()
     }
   })

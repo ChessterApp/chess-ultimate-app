@@ -45,7 +45,7 @@ export default function MoveStrip({ moves, currentIndex, onJump, onPrev, onNext,
               type="button"
               onClick={() => { if (!locked) onJump(i); }}
               aria-current={i === currentIndex}
-              className={`h-7 shrink-0 rounded-[7px] px-[7px] text-sm tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-(--coach-accent) ${
+              className={`h-7 shrink-0 rounded-control px-[7px] text-sm tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-(--coach-accent) ${
                 i === currentIndex ? 'bg-(--coach-surface-2) font-semibold text-(--coach-text)' : 'text-(--coach-muted) hover:text-(--coach-text)'
               }`}
             >

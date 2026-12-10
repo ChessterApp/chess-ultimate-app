@@ -173,7 +173,7 @@ export default function CoachShell({
       <section
         ref={sheetRef}
         aria-label={t('coachLabel')}
-        className={`relative z-10 flex shrink-0 flex-col overflow-hidden rounded-t-[22px] border-t border-(--coach-border) bg-(--coach-surface) pb-[env(safe-area-inset-bottom)] shadow-(--coach-shadow) ${
+        className={`relative z-10 flex shrink-0 flex-col overflow-hidden rounded-t-card border-t border-(--coach-border) bg-(--coach-surface) pb-[env(safe-area-inset-bottom)] shadow-(--coach-shadow) ${
           dragHeight === null ? 'coach-sheet-glide' : ''
         }`}
         style={{

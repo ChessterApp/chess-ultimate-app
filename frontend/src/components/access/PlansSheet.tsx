@@ -40,7 +40,7 @@ export default function PlansSheet({ title, subtitle, closeLabel, footnote, onCl
         role="dialog"
         aria-modal="true"
         aria-labelledby="plans-sheet-title"
-        className="relative w-full max-w-md rounded-t-[28px] bg-white px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-2.5 shadow-2xl"
+        className="relative w-full max-w-md rounded-t-card bg-white px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-2.5 shadow-2xl"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-gray-300" />
         <div className="mb-5 flex items-start gap-3">

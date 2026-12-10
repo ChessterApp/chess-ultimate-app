@@ -49,7 +49,7 @@ export default function AttachSheet({ open, onClose, onPick }: AttachSheetProps)
         role="menu"
         aria-label={t('attachMenu')}
         data-testid="attach-sheet"
-        className="animate-fade-in relative w-full rounded-t-[22px] border-t border-(--coach-border) bg-(--coach-surface) px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-(--coach-shadow) lg:w-72 lg:rounded-2xl lg:border lg:pb-2"
+        className="animate-fade-in relative w-full rounded-t-card border-t border-(--coach-border) bg-(--coach-surface) px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-(--coach-shadow) lg:w-72 lg:rounded-2xl lg:border lg:pb-2"
       >
         <div className="mx-auto mb-2 h-[5px] w-[38px] rounded-full bg-(--coach-grabber) lg:hidden" aria-hidden />
         {ITEMS.map(({ kind, icon: Icon, label }) => (

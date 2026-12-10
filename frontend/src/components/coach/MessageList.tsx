@@ -150,7 +150,7 @@ export default function MessageList({
             <div
               className={
                 msg.role === 'user'
-                  ? 'max-w-[85%] rounded-[18px] rounded-br-[4px] bg-(--coach-accent) px-3.5 py-2 text-white'
+                  ? 'max-w-[85%] rounded-card rounded-br-none bg-(--coach-accent) px-3.5 py-2 text-white'
                   : 'min-w-0 flex-1 text-(--coach-text)'
               }
             >
