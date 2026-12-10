@@ -7,7 +7,7 @@ export const chessterLightTheme = createTheme({
     primary: {
       main: '#1f2937',
       dark: '#111827',
-      light: '#14b8a6',
+      light: '#9333ea',
     },
     secondary: {
       main: '#AB47BC',
@@ -25,16 +25,16 @@ export const chessterLightTheme = createTheme({
     warning: { main: '#F59E0B' },
     divider: '#e5e7eb',
   },
-  shape: { borderRadius: 12 },
+  shape: { borderRadius: 10 },
   components: {
     MuiCard: {
       styleOverrides: {
-        root: { borderRadius: 32 },
+        root: { borderRadius: 16 },
       },
     },
     MuiPaper: {
       styleOverrides: {
-        root: { borderRadius: 24 },
+        root: { borderRadius: 16 },
       },
     },
     MuiButton: {
@@ -44,12 +44,12 @@ export const chessterLightTheme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { borderRadius: 9999 },
+        root: { borderRadius: 10 },
       },
     },
     MuiDialog: {
       styleOverrides: {
-        paper: { borderRadius: 24 },
+        paper: { borderRadius: 16 },
       },
     },
     MuiMenu: {
@@ -90,9 +90,9 @@ export const chessterDarkTheme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#14b8a6',
-      dark: '#0d9488',
-      light: '#2dd4bf',
+      main: '#a855f7',
+      dark: '#9333ea',
+      light: '#c084fc',
     },
     secondary: {
       main: '#CE93D8',
@@ -110,16 +110,16 @@ export const chessterDarkTheme = createTheme({
     warning: { main: '#FBBF24' },
     divider: '#2a2a2a',
   },
-  shape: { borderRadius: 12 },
+  shape: { borderRadius: 10 },
   components: {
     MuiCard: {
       styleOverrides: {
-        root: { borderRadius: 32 },
+        root: { borderRadius: 16 },
       },
     },
     MuiPaper: {
       styleOverrides: {
-        root: { borderRadius: 24 },
+        root: { borderRadius: 16 },
       },
     },
     MuiButton: {
@@ -129,12 +129,12 @@ export const chessterDarkTheme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { borderRadius: 9999 },
+        root: { borderRadius: 10 },
       },
     },
     MuiDialog: {
       styleOverrides: {
-        paper: { borderRadius: 24 },
+        paper: { borderRadius: 16 },
       },
     },
     MuiMenu: {

@@ -1,5 +1,5 @@
 /* Hallmark · studied-DNA: Chesster Native v2 (puzzlerush-mockups/native.html, approved)
- * paper #fafaf9 / #0f0f0f · accent teal #14b8a6 · display Literata 800 (Fraunces in the mockup; no Cyrillic) + body Geist
+ * paper #fafaf9 / #0f0f0f · accent purple #9333ea (the app's one accent) · display Literata 800 (Fraunces in the mockup; no Cyrillic) + body Geist
  * Every colour below is a token from spec §4; components reference tokens only.
  */
 
@@ -12,13 +12,13 @@
   --tt: #a1a1aa;
   --border: #e5e7eb;
   --border-strong: #d4d4d8;
-  --accent: #14b8a6;
-  --accent-d: #0d9488;
-  --accent-dd: #0f766e;
-  --accent-soft: rgba(20, 184, 166, 0.08);
+  --accent: #9333ea;
+  --accent-d: #7e22ce;
+  --accent-dd: #6b21a8;
+  --accent-soft: rgba(147, 51, 234, 0.08);
   --accent-text: var(--accent-d);
-  --amber: #f59e0b;
-  --amber-soft: #fef3c7;
+  --retry: var(--accent-d);
+  --retry-soft: var(--accent-soft);
   --green: #22c55e;
   --green-soft: #dcfce7;
   --red: #ef4444;
@@ -28,7 +28,7 @@
   --scrim: rgba(15, 15, 15, 0.45);
   --board-l: #ebebeb;
   --board-d: #d3d3d3;
-  --last: rgba(20, 184, 166, 0.38);
+  --last: rgba(147, 51, 234, 0.3);
   --board-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
   --on-accent: #ffffff;
   --logo-disc: #ffffff;
@@ -37,7 +37,7 @@
   --gold: #f59e0b;
   --silver: #a1a1aa;
   --bronze: #b45309;
-  --focus: #0f766e;
+  --focus: #6b21a8;
 
   --font-display: var(--font-rush-display), Georgia, serif;
   --font-body: var(--font-geist-sans), -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -48,10 +48,10 @@
   --dur-fade: 170ms;
   --dur-modal: 200ms;
 
-  --radius-sm: 5px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 28px;
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
   --radius-pill: 9999px;
 
   font-family: var(--font-body);
@@ -71,10 +71,11 @@
   --tt: #666666;
   --border: #2a2a2a;
   --border-strong: #333333;
-  --accent-soft: rgba(20, 184, 166, 0.14);
-  --accent-text: var(--accent);
-  --amber: #fbbf24;
-  --amber-soft: rgba(245, 158, 11, 0.15);
+  --accent: #a855f7;
+  --accent-soft: rgba(168, 85, 247, 0.16);
+  --accent-text: #c084fc;
+  --retry: #c084fc;
+  --retry-soft: rgba(168, 85, 247, 0.16);
   --green: #4ade80;
   --green-soft: rgba(34, 197, 94, 0.15);
   --red: #f87171;
@@ -82,11 +83,11 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   --shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.5);
   --scrim: rgba(0, 0, 0, 0.6);
-  --last: rgba(20, 184, 166, 0.42);
+  --last: rgba(168, 85, 247, 0.4);
   --gold: #fbbf24;
   --silver: #a0a0a0;
   --bronze: #d97706;
-  --focus: #2dd4bf;
+  --focus: #c084fc;
 }
 
 .root *:focus-visible {
@@ -251,7 +252,7 @@
   flex-shrink: 0;
 }
 .iconAmber {
-  background: var(--amber-soft);
+  background: var(--retry-soft);
 }
 .iconGreen {
   background: var(--green-soft);
@@ -290,7 +291,7 @@
   color: var(--accent-text);
   background: var(--accent-soft);
   padding: 4px 11px;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 .todayLine {
@@ -307,7 +308,7 @@
   margin-top: 22px;
   width: 100%;
   border: none;
-  background: linear-gradient(135deg, var(--accent), var(--accent-d));
+  background: var(--accent);
   color: var(--on-accent);
   font: inherit;
   font-weight: 800;
@@ -362,7 +363,7 @@
   font-weight: 600;
   color: var(--ts);
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -598,7 +599,7 @@
   min-width: 0;
 }
 .tileScore {
-  background: linear-gradient(135deg, var(--accent), var(--accent-d));
+  background: var(--accent);
   color: var(--on-accent);
 }
 .tileScoreNum {
@@ -687,7 +688,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   min-width: 0;
 }
 button.cell {
@@ -728,17 +729,17 @@ button.cell:hover {
 .cellFail .cellRating {
   color: var(--red);
 }
-/* A ✕ solved in Retry mode: amber ↻✓, plus a dot when a hint / the solution was used. */
+/* A ✕ solved in Retry mode: accent ↻✓, plus a dot when a hint / the solution was used. */
 .cellRetry {
   position: relative;
 }
 .cellRetry .cellMark {
-  background: var(--amber);
+  background: var(--retry);
   font-size: 9px;
   letter-spacing: -0.5px;
 }
 .cellRetry .cellRating {
-  color: var(--amber);
+  color: var(--retry);
 }
 /* A ✕ whose solution was viewed in Retry mode: reviewed, still a miss. */
 .cellRevealed {
@@ -770,7 +771,7 @@ button.cell:hover {
   gap: 11px;
   background: var(--accent-soft);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 11px 13px;
   animation: coachIn var(--dur-modal) var(--ease-out);
 }
@@ -877,7 +878,7 @@ button.cell:hover {
   font-size: 11px;
   font-weight: 800;
   padding: 3px 9px;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   white-space: nowrap;
 }
 .tagOk {
@@ -889,8 +890,8 @@ button.cell:hover {
   background: var(--red-soft);
 }
 .tagRetry {
-  color: var(--amber);
-  background: var(--amber-soft);
+  color: var(--retry);
+  background: var(--retry-soft);
 }
 .drawerLine {
   font-size: 13px;
@@ -907,7 +908,7 @@ button.cell:hover {
   font-size: 13px;
   font-weight: 700;
   padding: 4px 9px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--card);
   border: 1px solid var(--border);
   color: var(--ts);
@@ -928,7 +929,7 @@ button.cell:hover {
   appearance: none;
   width: 44px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--tp);
@@ -1034,7 +1035,7 @@ button.cell:hover {
   align-items: center;
   gap: 3px;
   padding: 9px 4px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--tp);
@@ -1117,7 +1118,7 @@ button.cell:hover {
     padding: 6px 2px;
     gap: 2px;
     font-size: 10.5px;
-    border-radius: 10px;
+    border-radius: var(--radius-pill);
     white-space: nowrap;
   }
   .retryAction > span[aria-hidden] {
@@ -1205,7 +1206,7 @@ button.cell:hover {
   min-width: 30px;
   height: 26px;
   padding: 0 4px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1379,7 +1380,7 @@ button.cell:hover {
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 }
 .resultHeadPb {
-  background: linear-gradient(135deg, var(--accent), var(--accent-d));
+  background: var(--accent);
 }
 .resultHeadLow {
   background: var(--red);
@@ -1652,7 +1653,7 @@ button.cell:hover {
   }
   .panel {
     padding: 18px;
-    border-radius: 22px;
+    border-radius: var(--radius-lg);
   }
   .brandTitle {
     font-size: 26px;
@@ -1681,7 +1682,7 @@ button.cell:hover {
   }
   .runTiles .tile {
     padding: 10px 12px;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
   .tileScoreNum {
     font-size: 30px;
