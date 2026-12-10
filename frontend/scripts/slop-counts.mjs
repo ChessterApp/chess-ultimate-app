@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Design-slop counters for the apex app's chrome (appllama audit items 13/14/16).
+// Design-slop counters for the apex app's chrome (appllama audit items 13/14/15/16).
 //   node scripts/slop-counts.mjs          → report
 //   node scripts/slop-counts.mjs --check  → also exit 1 when a target is missed
 //
 // Targets: accent hue families = purple + semantic green/red only; bg-gradient-* outside the
-// allowlist = 0; arbitrary rounded-[…] values = 0 (no allowlist for radii).
+// allowlist = 0; arbitrary rounded-[…] values = 0 (no allowlist for radii); files importing
+// @mui/icons-material = 0 (lucide-react is the one icon family); icon-like emoji outside the
+// emoji allowlist = 0.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,6 +32,25 @@ export const CONTENT_ALLOWLIST = {
   'src/components/companion/WatchtowerBoard.tsx': 'board squares',
   'src/app/coins/page.tsx': 'Kaspi payment-provider brand red (payments)',
 };
+
+// Files where emoji are content (chat/coach prose, bot personas, user input, tenant surfaces),
+// not icons. Same path rules as CONTENT_ALLOWLIST.
+export const EMOJI_ALLOWLIST = {
+  'src/data/bots.ts': 'bot persona content (names, greetings, taunts)',
+  'src/lib/wheel/': 'Wheel game segment presets (game content)',
+  'src/components/wheel/ConfigEditor.tsx': 'placeholder for the user-entered segment emoji (user input)',
+  'src/server/mastra/': 'coach LLM prompts (message prose)',
+  'src/lib/coach/play.ts': 'move-verdict notation glyph (★ best move) in coach content',
+  'src/components/mascot/': 'mascot mood faces + speech-bubble prose (character art)',
+  'src/components/empire/': 'Chess Empire tenant surfaces (tenant branding, out of scope)',
+  'src/data/empireCoaches.ts': 'Chess Empire coach roster (tenant)',
+  'src/app/api/gamification/coins/instructions/route.ts': 'Kaspi payment-instruction message text (payments)',
+};
+
+// Extended_Pictographic minus ©®™; chess pieces count only in emoji presentation (U+FE0F) —
+// as text glyphs they are notation, not icons.
+const EMOJI_RE = /(?:(?![©®™\u2654-\u265F])\p{Extended_Pictographic}|[\u2654-\u265F]\uFE0F)/gu;
+const COMMENT_LINE_RE = /^\s*(?:\/\/|\/\*|\*|\{\/\*)/;
 
 const HUES = [
   'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky',
@@ -71,12 +92,15 @@ const sourceFiles = () =>
     .split('\n')
     .filter((f) => !f.includes('__tests__/') && !/\.(test|spec)\.[jt]sx?$/.test(f));
 
-const allowed = (rel) =>
-  Object.keys(CONTENT_ALLOWLIST).some((k) => (k.endsWith('/') ? rel.startsWith(k) : rel === k));
+const inList = (list, rel) =>
+  Object.keys(list).some((k) => (k.endsWith('/') ? rel.startsWith(k) : rel === k));
+const allowed = (rel) => inList(CONTENT_ALLOWLIST, rel);
 
 const families = new Map(); // family → { count, files: Map<rel, n> }
 const gradients = [];
 const radii = [];
+const muiIconFiles = [];
+const emoji = [];
 const bump = (fam, rel) => {
   const f = families.get(fam) ?? { count: 0, files: new Map() };
   f.count++;
@@ -87,6 +111,13 @@ const bump = (fam, rel) => {
 for (const rel of sourceFiles()) {
   const text = readFileSync(join(ROOT, rel), 'utf8');
   for (const m of text.matchAll(RADIUS_RE)) radii.push(`${rel}: ${m[0]}`);
+  if (text.includes('@mui/icons-material')) muiIconFiles.push(rel);
+  if (!inList(EMOJI_ALLOWLIST, rel)) {
+    text.split('\n').forEach((line, i) => {
+      if (COMMENT_LINE_RE.test(line)) return;
+      for (const m of line.matchAll(EMOJI_RE)) emoji.push(`${rel}:${i + 1}: ${m[0]}`);
+    });
+  }
   if (allowed(rel)) continue;
   for (const m of text.matchAll(PALETTE_RE)) bump(m[1], rel);
   for (const m of text.matchAll(HEX_RE)) {
@@ -111,8 +142,20 @@ console.log(`bg-gradient-* outside allowlist: ${gradients.length}`);
 for (const g of gradients.slice(0, 20)) console.log(`  ${g}`);
 console.log(`Arbitrary rounded-[…] values: ${radii.length}`);
 for (const r of radii.slice(0, 20)) console.log(`  ${r}`);
-
-const ok = offTarget.length === 0 && gradients.length === 0 && radii.length === 0;
 console.log('');
-console.log(`Targets (purple+green+red / 0 / 0): ${ok ? 'MET' : 'NOT MET'}`);
+console.log(`Emoji allowlist (${Object.keys(EMOJI_ALLOWLIST).length}):`);
+for (const [k, why] of Object.entries(EMOJI_ALLOWLIST)) console.log(`  ${k} — ${why}`);
+console.log(`Files importing @mui/icons-material: ${muiIconFiles.length}`);
+for (const f of muiIconFiles.slice(0, 20)) console.log(`  ${f}`);
+console.log(`Icon-like emoji outside allowlist: ${emoji.length}`);
+for (const e of emoji.slice(0, 20)) console.log(`  ${e}`);
+
+const ok =
+  offTarget.length === 0 &&
+  gradients.length === 0 &&
+  radii.length === 0 &&
+  muiIconFiles.length === 0 &&
+  emoji.length === 0;
+console.log('');
+console.log(`Targets (purple+green+red / 0 / 0 / 0 / 0): ${ok ? 'MET' : 'NOT MET'}`);
 if (process.argv.includes('--check') && !ok) process.exit(1);
