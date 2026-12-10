@@ -92,15 +92,18 @@ export const LEVEL_EVERY_MS = 100;
 export const LEVEL_FULL_RMS = 0.12;
 
 /** The coach server's voice settings: the default mode and who hears. Null — an older server, no answer, a failure. */
-export async function fetchServerVoice(): Promise<{ mode: VoiceMode | null; stt: SttTransport } | null> {
+export async function fetchServerVoice(): Promise<{ mode: VoiceMode | null; stt: SttTransport; tokenTurns: boolean } | null> {
   try {
     const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(5000) : undefined;
     const res = await fetch('/api/coach/voice/mode', { signal });
     if (!res.ok) return null;
-    const body = (await res.json()) as { mode?: unknown; stt?: unknown };
+    const body = (await res.json()) as { mode?: unknown; stt?: unknown; turn?: unknown; turn_via?: unknown };
     return {
       mode: body?.mode === 'pipeline' || body?.mode === 'live' ? body.mode : null,
       stt: body?.stt === 'server' ? 'server' : 'google',
+      // A spoken question may go by its phrase's token, ahead of its words (10.12): the coach server says
+      // `turn: 'token'`, and the site's own proxy — which must pass the token on — adds `turn_via: 'site'`.
+      tokenTurns: body?.stt === 'server' && body?.turn === 'token' && body?.turn_via === 'site',
     };
   } catch {
     return null;
@@ -125,11 +128,36 @@ export interface PipelineFrame {
   speech?: { id: number; text: string };
   speech_audio?: { id: number; pcm: string };
   speech_done?: { id: number; ok: boolean };
+  /** The words of the phrase the question was asked by (a turn sent by its token, 10.12 — Hermes src/voice_turns.py). */
+  heard?: string;
+  voice_turn?: string;
+}
+
+/**
+ * A phrase whose question goes to the coach before its words are known (10.12): the audio was sent to be heard
+ * with `token`, and the chat names the same token — the coach server waits for the words itself, instead of the
+ * page waiting for them here and sending them back across the ocean. `heard` resolves with the words once the
+ * audio's own answer brings them; with null when there are none to ask (a noise, a refusal, the phrase asked the
+ * old way after all) — the page then takes back the question it showed. `lost`: the page's word that its question
+ * by token came to nothing (an older server on the way, a restart): the phrase is asked the old way.
+ */
+export type PendingUtterance = { token: string; heard: Promise<string | null>; lost: () => void };
+
+/** A token for a phrase (Hermes `voice_turns.TOKEN`: 8–64 of [A-Za-z0-9_-]). */
+export function newTurnToken(now: number = Date.now(), random: () => number = Math.random): string {
+  const tail = Math.floor(random() * 36 ** 8).toString(36).padStart(8, '0');
+  return `v${Math.floor(now).toString(36)}${tail}`;
 }
 
 export interface UsePipelineVoiceOptions {
   /** The student's utterance, final: the page sends it to the text coach. */
   onUtterance: (text: string) => void;
+  /**
+   * The student has finished a phrase whose words are still on their way (see `PendingUtterance`): the page asks the
+   * coach by the token now. True — it will; false or absent — the phrase waits for its words and goes through
+   * `onUtterance`, as before.
+   */
+  onPendingUtterance?: (pending: PendingUtterance) => boolean;
   /** The interface language, the fallback when the words do not tell. */
   locale?: () => string;
   /** A game against the coach is on the screen: the wait is filled rarely and briefly («Так…»), 30.11. */
@@ -177,6 +205,7 @@ interface Turn {
   spoke?: PipelineLocale;  // the language of the student's words that opened the turn (turnLocale)
   serverPiece?: Piece;     // the first sentence the coach server reads (PipelineFrame.speech)
   skip?: number;           // characters of the answer still to come that the server reads: not read here again
+  pending?: boolean;       // asked by the phrase's token: its words are not known here yet (PendingUtterance)
 }
 
 interface LiveSessionLike {
@@ -414,10 +443,14 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
 
   // A frame belongs to the turn it was asked for: a comment still streaming after the student spoke again, or a chat
   // answer still streaming after a hand move, is not read into the new turn (audit 26.10).
+  // The words of a turn asked by its phrase's token (defined with the student's words, below).
+  const wordsKnownRef = useRef<(turn: Turn, text: string) => void>(() => {});
   const feedFrame = useCallback((frame: PipelineFrame, turnId?: number) => {
     const turn = turnRef.current;
     if (!turn || turn.controller.signal.aborted) return;
     if (turnId !== undefined && turn.id !== turnId) return;
+    // The words of a phrase asked by its token: whichever brings them first, the audio's answer or this frame.
+    if (typeof frame.heard === 'string' && frame.heard.trim()) wordsKnownRef.current(turn, frame.heard.trim());
     if (frame.stage === 'quick') turn.quiet = true;
     else if (frame.stage === 'answer') turn.quiet = false;
     // The first sentence read by the coach server (20.11): a piece of its own, its sound from the stream; its text
@@ -562,8 +595,8 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
   const currentTurnId = useCallback(() => turnRef.current?.id, []);
 
   // ── the student's words ───────────────────────────────────────────────────
-  const sendUtterance = useCallback((text: string) => {
-    const turn = newTurn();
+  /** What the words of a turn decide, once they are known: the time they took, the language, the wait's filler. */
+  const wordsOf = useCallback((turn: Turn, text: string) => {
     const end = speechEndAtRef.current;
     setTimings({ sttMs: end !== null ? Math.round(performance.now() - end) : null, firstSoundMs: null, firstAnswerMs: null });
     const locale = turnLocale(text, (optionsRef.current.locale?.() as PipelineLocale) || 'ru', talkLocaleRef.current);
@@ -573,15 +606,83 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
     restage();
     // No «сейчас посмотрю» before a silence (the TTS is down) nor before a move: its own phrase comes within a second.
     if (performance.now() >= ttsBlockedUntilRef.current && !looksLikeMove(text)) void playFiller(turn, locale);
+  }, [playFiller, restage]);
+
+  const sendUtterance = useCallback((text: string) => {
+    const turn = newTurn();
+    wordsOf(turn, text);
     try {
       optionsRef.current.onUtterance(text);
     } catch (err) {
       console.error('[pipeline] onUtterance failed', err);
     }
-  }, [playFiller, newTurn, restage]);
+  }, [newTurn, wordsOf]);
 
   const sendUtteranceRef = useRef(sendUtterance);
   sendUtteranceRef.current = sendUtterance;
+
+  /** The words of a turn asked by its phrase's token have come (the audio's answer, or the stream's `heard`). */
+  wordsKnownRef.current = (turn: Turn, text: string) => {
+    if (!turn.pending || turnRef.current !== turn || turn.controller.signal.aborted) return;
+    turn.pending = false;
+    wordsOf(turn, text);
+  };
+
+  // The coach server and the site take a question by its phrase's token (fetchServerVoice().tokenTurns, read when
+  // the conversation opens); and the page's word that one such question came to nothing — the rest of the
+  // conversation waits for its words.
+  const tokenTurnsRef = useRef(false);
+  const tokenTurnsRefusedRef = useRef(false);
+
+  /**
+   * The question of a phrase goes by its token, ahead of its words (10.12). The turn opens now — whatever was being
+   * read stops, as it would when the words came. Null: the page does not ask this way.
+   */
+  const askAhead = useCallback((token: string): { turn: Turn; settle: (text: string | null) => void; lost: () => boolean } | null => {
+    const ask = optionsRef.current.onPendingUtterance;
+    if (!ask) return null;
+    let resolve!: (text: string | null) => void;
+    const heardWords = new Promise<string | null>((r) => (resolve = r));
+    let lost = false;
+    let words: string | null = null;
+    const turn = newTurn();
+    turn.pending = true;
+    setTimings({ sttMs: null, firstSoundMs: null, firstAnswerMs: null });
+    const pending: PendingUtterance = {
+      token,
+      heard: heardWords,
+      lost: () => {
+        if (lost) return;
+        lost = true;
+        tokenTurnsRefusedRef.current = true;
+        console.warn('[pipeline] the question by token was lost; asking with the words');
+        // The words are here already: asked now, the old way. Not yet: `hear` asks when they come.
+        if (words !== null && turnRef.current === turn) sendUtteranceRef.current(words);
+      },
+    };
+    let taken = false;
+    try {
+      taken = ask(pending) === true;
+    } catch (err) {
+      console.error('[pipeline] onPendingUtterance failed', err);
+    }
+    if (!taken) {
+      resolve(null);
+      return null;
+    }
+    let settled = false;
+    return {
+      turn,
+      lost: () => lost,
+      // Once: the words, or null. A second call (the `finally` of `hear`) changes nothing.
+      settle: (text) => {
+        if (settled) return;
+        settled = true;
+        words = text;
+        resolve(text);
+      },
+    };
+  }, [newTurn]);
 
   const tick = useCallback(() => {
     const now = performance.now();
@@ -743,9 +844,11 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
     let failures = 0;
     let queue: Promise<void> = Promise.resolve();
     type Heard = { ok: boolean; status: number; text: string };
-    const askStt = async (pcm: Int16Array): Promise<Heard> => {
+    const askStt = async (pcm: Int16Array, token?: string): Promise<Heard> => {
       const locale = talkLocaleRef.current ?? ((optionsRef.current.locale?.() as PipelineLocale) || 'ru');
-      const init = { method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Voice-Locale': locale }, body: wavBytes(pcm) };
+      // `X-Voice-Turn`: the phrase's token, when its question will be asked by it (10.12).
+      const headers: Record<string, string> = { 'Content-Type': 'audio/wav', 'X-Voice-Locale': locale, ...(token ? { 'X-Voice-Turn': token } : {}) };
+      const init = { method: 'POST', headers, body: wavBytes(pcm) };
       // Straight to the coach server when the direct path is on (23.11), else — and on any failure — the site's.
       const res = (await directPost('voice/stt', init)) ?? (await fetch('/api/coach/voice/stt', { ...init, credentials: 'include' }));
       const text = res.ok ? String(((await res.json().catch(() => ({}))) as { text?: unknown })?.text ?? '').trim() : '';
@@ -753,26 +856,50 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
     };
     // The phrase heard ahead after a short quiet (UtteranceCutter's early send, 20.11): its answer is the phrase's
     // when nothing was said after it — a refusal included; one that never came back (the network) is asked again.
-    const ahead = new Map<number, Promise<Heard | null>>();
-    const hear = async (pcm: Int16Array, early?: Promise<Heard | null>) => {
+    const ahead = new Map<number, { answer: Promise<Heard | null>; token?: string }>();
+    const hearAhead = (pcm: Int16Array) => {
+      // The phrase's token, when its question may go ahead of its words (10.12): the coach server keeps the words
+      // for the question that names it.
+      const token =
+        optionsRef.current.onPendingUtterance && tokenTurnsRef.current && !tokenTurnsRefusedRef.current ? newTurnToken() : undefined;
+      return { token, answer: askStt(pcm, token).catch(() => null) };
+    };
+    const hear = async (pcm: Int16Array, early?: { answer: Promise<Heard | null>; token?: string }) => {
       if (closed) return;
       sttPendingRef.current += 1;
       restage();
+      // The student has finished and the phrase is already at the transcriber under a token: the question goes now.
+      const asked = early?.token && !tokenTurnsRefusedRef.current ? askAhead(early.token) : null;
       try {
-        const known = early ? await early : null;
+        const known = early ? await early.answer : null;
         if (closed) return;
+        // The audio never came back (the network): the question asked by its token is taken back at once — the
+        // phrase is heard again below and asked with its words.
+        if (asked && !known) asked.settle(null);
         const answer = known ?? (await askStt(pcm));
         if (closed) return;
         if (!answer.ok) throw new Error(`stt ${answer.status}`);
         failures = 0;
         const text = answer.text;
+        if (asked && known && text && !asked.lost()) {
+          // Asked by its token: the words only fill in what the page shows; the stream is already on its way.
+          asked.settle(text);
+          wordsKnownRef.current(asked.turn, text);
+          return;
+        }
+        // Not asked ahead, or that question came to nothing: the words go to the coach themselves.
+        asked?.settle(null);
         if (text && !closed) sendUtteranceRef.current(text);
+        else if (asked && turnRef.current === asked.turn) endTurn();
       } catch (err) {
+        asked?.settle(null);
+        if (asked && turnRef.current === asked.turn) endTurn();
         if (closed) return;
         failures += 1;
         console.warn('[pipeline] the utterance was not heard', err);
         if (failures >= STT_FAILURES_MAX || /stt 402/.test(String(err))) failRef.current('Распознавание речи сейчас недоступно — продолжайте текстом.');
       } finally {
+        asked?.settle(null); // whatever way this ended without the words: the page takes its question back
         sttPendingRef.current = Math.max(0, sttPendingRef.current - 1);
         if (!closed) restage();
       }
@@ -791,7 +918,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
         if (step.started && statusRef.current === 'speaking') endTurn();
         if (step.early) {
           if (ahead.size > 4) ahead.clear(); // the ones a student talked past
-          ahead.set(step.early.id, askStt(step.early.pcm).catch(() => null));
+          ahead.set(step.early.id, hearAhead(step.early.pcm));
         }
         if (step.utterance) {
           const pcm = step.utterance;
@@ -803,7 +930,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
       sendRealtimeInput: () => { /* the frames come through push */ },
       close: () => { closed = true; cutter.reset(); },
     };
-  }, [endTurn, restage]);
+  }, [endTurn, restage, askAhead]);
 
   // A fresh connection takes over before this one's lifetime ends: opened first, swapped in, the old one
   // closed. «hard» (overdue, the student still talking): the words heard so far go to the coach first.
@@ -872,7 +999,10 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
       // No answer about who hears (slow, failed): the server — Google is the way back only when the server says so
       // (COACH_VOICE_STT=off). Defaulting to Google sent a slow answer into a Google that has no credit: «Голосовой
       // режим сейчас недоступен» on the first tap (tester, 19.11).
-      const transport = chosenSttTransport() ?? (await fetchServerVoice())?.stt ?? 'server';
+      const server = await fetchServerVoice();
+      tokenTurnsRef.current = server?.tokenTurns === true;
+      tokenTurnsRefusedRef.current = false;
+      const transport = chosenSttTransport() ?? server?.stt ?? 'server';
       sessionRef.current = transport === 'server' ? openServerStt() : await openStt();
       console.info('[pipeline] hearing through', transport);
 

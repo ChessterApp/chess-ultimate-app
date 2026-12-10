@@ -18,6 +18,8 @@ const HERMES_URL = process.env.HERMES_URL || 'http://localhost:8642';
 // mid-sentence with an error. 120 s is what the explorer proxy already runs with.
 export const maxDuration = 120;
 const HERMES_TIMEOUT_MS = 115_000;
+/** The token a page gives a phrase (Hermes `voice_turns.TOKEN`). */
+const VOICE_TURN = /^[A-Za-z0-9_-]{8,64}$/;
 
 /**
  * POST /api/coach/chat — SSE proxy to Hermes chess coach backend.
@@ -48,6 +50,7 @@ export async function POST(request: NextRequest) {
     view_line?: string[];
     board_pgn?: string;
     screen?: unknown;
+    voice_turn?: string;
   };
   try {
     body = await request.json();
@@ -58,7 +61,14 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  if (!body.message || typeof body.message !== 'string') {
+  // A spoken question may name the phrase the page has just sent to be heard instead of carrying its words
+  // (Hermes src/voice_turns.py, 10.12): the coach server waits for them itself — the page does not wait for the
+  // text to come back and travel here again.
+  const voiceTurn =
+    typeof body.voice_turn === 'string' && VOICE_TURN.test(body.voice_turn)
+      ? body.voice_turn
+      : undefined;
+  if (!voiceTurn && (!body.message || typeof body.message !== 'string')) {
     return new Response(JSON.stringify({ error: 'Missing message' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' },
@@ -94,7 +104,9 @@ export async function POST(request: NextRequest) {
             ...learnFloorHeader(learnFloor),
           },
           body: JSON.stringify({
-            message: body.message,
+            // With a phrase's token the coach server takes the phrase's words for the message, whatever is here.
+            message: typeof body.message === 'string' ? body.message : '',
+            voice_turn: voiceTurn,
             fen: body.fen,
             session_id: body.session_id,
             locale,

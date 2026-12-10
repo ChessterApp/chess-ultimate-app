@@ -154,11 +154,16 @@ def test_the_server_tells_the_page_who_hears(upstream, monkeypatch):
     without it or when the road is switched off (COACH_VOICE_STT=off): the page streams to Google as before."""
     get = lambda: TestClient(app).get("/api/coach/voice/mode", headers=H).json()
     monkeypatch.setenv("COACH_VOICE_MODE", "live")   # Live only when named (08.12: the pipeline is the default)
-    assert get() == {"mode": "live", "stt": "server"}
+    # `turn: "token"` (10.12, src/voice_turns.py): a spoken question may be asked by its phrase's token — only
+    # where the server hears, and not with COACH_VOICE_TURN=off.
+    assert get() == {"mode": "live", "stt": "server", "turn": "token"}
     monkeypatch.delenv("COACH_VOICE_MODE")
+    assert get() == {"mode": "pipeline", "stt": "server", "turn": "token"}
+    monkeypatch.setenv("COACH_VOICE_TURN", "off")
     assert get() == {"mode": "pipeline", "stt": "server"}
+    monkeypatch.delenv("COACH_VOICE_TURN")
     monkeypatch.setenv("COACH_VOICE_MODE", "pipeline")
-    assert get() == {"mode": "pipeline", "stt": "server"}
+    assert get() == {"mode": "pipeline", "stt": "server", "turn": "token"}
     monkeypatch.setenv("COACH_VOICE_STT", "off")
     assert get() == {"mode": "pipeline", "stt": "google"}
     monkeypatch.delenv("COACH_VOICE_STT")

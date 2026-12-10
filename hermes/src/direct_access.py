@@ -123,7 +123,7 @@ class DirectAccess:
             # The browser's preflight: the page's origin may send these headers.
             await send({"type": "http.response.start", "status": 204, "headers": [
                 *cors, (b"access-control-allow-methods", b"POST"),
-                (b"access-control-allow-headers", b"authorization, content-type, x-voice-locale"),
+                (b"access-control-allow-headers", b"authorization, content-type, x-voice-locale, x-voice-turn"),
                 (b"access-control-max-age", b"600")]})
             return await send({"type": "http.response.body", "body": b""})
         auth = headers.get(b"authorization", b"").decode("latin-1")

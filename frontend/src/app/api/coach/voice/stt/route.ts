@@ -30,6 +30,9 @@ export async function POST(request: Request) {
   if (!audio.byteLength) return Response.json({ error: 'Missing audio' }, { status: 400 });
   if (audio.byteLength > MAX_BYTES) return Response.json({ error: 'Audio too long' }, { status: 413 });
   const locale = (request.headers.get('x-voice-locale') || '').slice(0, 8);
+  // The phrase's token, when the page will ask its question by it (Hermes src/voice_turns.py, 10.12).
+  const turn = request.headers.get('x-voice-turn') || '';
+  const voiceTurn = /^[A-Za-z0-9_-]{8,64}$/.test(turn) ? turn : '';
 
   let upstream: Response;
   try {
@@ -41,6 +44,7 @@ export async function POST(request: Request) {
         'X-User-Id': userId,
         'x-subscription-tier': tier,
         ...(locale ? { 'X-Voice-Locale': locale } : {}),
+        ...(voiceTurn ? { 'X-Voice-Turn': voiceTurn } : {}),
       },
       body: audio,
     }, { timeoutMs: TIMEOUT_MS });

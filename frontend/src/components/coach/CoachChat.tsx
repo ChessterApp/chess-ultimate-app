@@ -13,7 +13,7 @@ import { useTranslations } from 'next-intl';
 import { Chess } from 'chess.js';
 import { russianToSan } from '@/lib/russianNotation';
 import useGeminiLive from '@/hooks/useGeminiLive';
-import usePipelineVoice, { chosenVoiceMode, fetchServerVoiceMode, readVoiceMode } from '@/hooks/usePipelineVoice';
+import usePipelineVoice, { chosenVoiceMode, fetchServerVoiceMode, readVoiceMode, type PendingUtterance } from '@/hooks/usePipelineVoice';
 import { shownText } from '@/lib/coach/voice-notes';
 import { movePhrase, type PipelineLocale } from '@/lib/coach/voice-pipeline';
 import type { CoachMessage, BoardAction, GameResult } from '@/types/coach';
@@ -513,11 +513,21 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
   // go through the ordinary text turn below (sendMessage), and its streamed answer is read aloud.
   const [voiceMode, setVoiceMode] = useState(() => readVoiceMode());
   const sendMessageRef = useRef<(text: string) => void>(() => {});
+  const sendPendingRef = useRef<(pending: PendingUtterance) => void>(() => {});
   const abortForVoiceRef = useRef<() => void>(() => {});
   const pipeline = usePipelineVoice({
     onUtterance: (text) => {
       abortForVoiceRef.current();  // the student talks over an answer still streaming: that turn ends
       setTimeout(() => sendMessageRef.current(text), 120);
+    },
+    // The same turn asked ahead of its words (10.12, usePipelineVoice `PendingUtterance`): the question goes to the
+    // coach by the phrase's token while the phrase is still being heard; the words fill the bubble in when they come.
+    onPendingUtterance: (pending) => {
+      // «ход чёрных» after a photo with no visible turn is the board's own matter: it needs the words first.
+      if (photoTurnPendingRef.current) return false;
+      abortForVoiceRef.current();
+      setTimeout(() => sendPendingRef.current(pending), 120);
+      return true;
     },
     locale: () => (typeof document !== 'undefined' ? document.documentElement.lang || 'ru' : 'ru'),
     inGame: () => screenRef.current?.mode === 'play',  // a game on the screen: the wait is filled rarely and briefly
@@ -825,14 +835,16 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     [addLocalLine, replaceLocalLine, onBoardActions, t],
   );
 
-  const sendMessage = useCallback(async (overrideText?: string, options?: { reviewGameId?: string }) => {
+  const sendMessage = useCallback(async (overrideText?: string, options?: { reviewGameId?: string; spoken?: PendingUtterance }) => {
+    // `spoken`: a phrase asked by its token, ahead of its words (10.12) — the question goes now with no text.
+    const spoken = options?.spoken;
     const source = typeof overrideText === 'string' ? overrideText : input;
     const trimmed = source.trim();
-    if (!trimmed || isStreaming) return;
+    if ((!trimmed && !spoken) || isStreaming) return;
 
     // «ход чёрных» right after a photo with no visible turn: switch the side to
     // move on the board, locally — not a question for the coach.
-    if (photoTurnPendingRef.current) {
+    if (photoTurnPendingRef.current && !spoken) {
       const side = sideToMoveCommand(trimmed);
       photoTurnPendingRef.current = false;
       if (side) {
@@ -852,7 +864,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     const userMessage: CoachMessage = {
       id: crypto.randomUUID(),
       role: 'user',
-      content: trimmed,
+      content: spoken ? '…' : trimmed,
       fen: currentFen,
       timestamp: new Date(),
     };
@@ -872,14 +884,38 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     const controller = new AbortController();
     abortRef.current = controller;
 
+    // A question asked ahead of its words: they come from the audio's own answer or the stream's first frame,
+    // whichever is first; with none to ask (a noise, a refusal, the phrase asked the old way) it is taken back.
+    let wordsShown = false;
+    let askedNothing: string | null = null;
+    const showWords = (words: string) => {
+      if (wordsShown) return;
+      wordsShown = true;
+      setMessages((prev) => prev.map((m) => (m.id === userMessage.id ? { ...m, content: words } : m)));
+    };
+    const takeBack = () => {
+      setMessages((prev) => prev.filter((m) => m.id !== userMessage.id && m.id !== assistantId));
+    };
+    if (spoken) {
+      void spoken.heard.then((words) => {
+        if (words !== null) showWords(words);
+        else if (!wordsShown) {
+          controller.abort();
+          takeBack();
+        }
+      });
+    }
+
     try {
       // The pipeline's turn this answer is read into (frames of another turn are dropped).
       const voiceTurn = pipelineRef.current.isActive ? pipelineRef.current.currentTurnId() : undefined;
-      const spoken = pipelineRef.current.isActive && pipelineRef.current.ttsState === 'ok';
+      const read = pipelineRef.current.isActive && pipelineRef.current.ttsState === 'ok';
       const payload = {
         // The visible bubble shows `trimmed`; the coach receives the grounding
         // preamble (if any) prepended so the answer is scoped to the position.
-        message: trimmed,
+        message: spoken ? '' : trimmed,
+        // The phrase's token in place of its words: the coach server waits for them itself (src/voice_turns.py).
+        voice_turn: spoken?.token,
         // Grounding travels apart from the question so Hermes routes, selects
         // tools and stores history on what the student actually asked.
         context_note: contextNote || undefined,
@@ -890,9 +926,9 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
         review_game_id: options?.reviewGameId,
         // The answer will be read aloud (the voice pipeline): the server keeps it short and does not
         // restate a move the system already said.
-        speech: spoken ? true : undefined,
+        speech: read ? true : undefined,
         // …and its first sentence's sound may come down this stream, read by the coach server (20.11).
-        speech_audio: spoken ? true : undefined,
+        speech_audio: read ? true : undefined,
         // The earlier position of the game on the board, when the student browsed back (26.10).
         view_ply: viewPlyRef.current ?? undefined,
         view_line: viewLineRef.current ?? undefined,
@@ -904,7 +940,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
       const request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal };
       // A spoken turn goes straight to the coach server when the direct path is on (23.11): the language the site's
       // proxy would add travels in the body; any failure before the answer starts goes through the site as before.
-      const direct = spoken
+      const direct = read
         ? await directPost('chat', {
           ...request,
           body: JSON.stringify({ ...payload, locale: (typeof document !== 'undefined' && document.documentElement.lang) || undefined }),
@@ -914,6 +950,12 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
       const response = direct ?? (await fetch('/api/coach/chat', { ...request, body: JSON.stringify(payload) }));
 
       if (!response.ok) {
+        if (spoken && !wordsShown && [400, 404, 405, 422].includes(response.status)) {
+          // A server on the way that does not take a question by token: the phrase is asked with its words.
+          takeBack();
+          spoken.lost();
+          return;
+        }
         if (await handleRestrictedResponse(response)) return;
         // The proxy's own refusal («Unauthorized») reached the bubble as «HTTP 401» (site review 28.10).
         const c = await classifyResponse(response);
@@ -943,6 +985,8 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
           try {
             const data = JSON.parse(line.slice(6));
 
+            if (spoken && typeof data.heard === 'string' && data.heard.trim()) showWords(data.heard.trim());
+            if (spoken && typeof data.voice_turn === 'string') askedNothing = data.voice_turn;
             // The message's own data (text, stages, cards, board actions, turn id).
             setMessages((prev) => prev.map((m) => (m.id === assistantId ? applyStreamFrame(m, data) : m)));
             if (data.delta) fullContent += data.delta;
@@ -985,6 +1029,12 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
             // Non-JSON line, skip
           }
         }
+      }
+      if (spoken && askedNothing) {
+        // No words, a refusal, or a phrase the server never got under this token: nothing was asked.
+        takeBack();
+        if (askedNothing === 'unknown') spoken.lost();
+        return;
       }
       if (fullContent) onAssistantReplyRef.current?.(fullContent);
     } catch (err: unknown) {
@@ -1122,6 +1172,7 @@ const CoachChat = forwardRef<CoachChatHandle, CoachChatProps>(function CoachChat
     commentAbortRef.current?.abort();
   }, []);
   sendMessageRef.current = (text: string) => { void sendMessage(text); };
+  sendPendingRef.current = (pending: PendingUtterance) => { void sendMessage('', { spoken: pending }); };
   abortForVoiceRef.current = handleAbort;
 
   // «Paste PGN/FEN» and «Link» in the attach sheet: read the clipboard when the

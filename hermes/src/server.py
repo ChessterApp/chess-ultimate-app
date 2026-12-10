@@ -2199,7 +2199,7 @@ _ASKS_BETTER_MOVE = re.compile(
 
 
 class CoachChatRequest(CoachRequest):
-    message: str
+    message: str = ""
     fen: SiteFen = None
     session_id: Optional[str] = None
     locale: Optional[str] = None
@@ -2235,6 +2235,10 @@ class CoachChatRequest(CoachRequest):
     # server the puzzle was still being solved and «дальше» skipped it (tester 28.11). Read by src/tasks.reconcile;
     # a client that sends none is read as before, from its board alone.
     screen: Optional[dict] = None
+    # The question is the phrase the page has just sent to be heard (src/voice_turns.py, 10.12): the token it gave
+    # that audio (``X-Voice-Turn`` on /api/coach/voice/stt). ``message`` is then empty — the server waits for the
+    # words here instead of the page waiting for them there and sending them back.
+    voice_turn: Optional[str] = Field(default=None, max_length=64)
 
 
 class CoachSessionCreateRequest(CoachRequest):
@@ -2676,8 +2680,50 @@ async def _enforce_text_quota(user_id: str, tier: str) -> None:
     await asyncio.to_thread(text_quota_ledger.record_message, user_id)
 
 
+async def _heard_stream(frames: list):
+    for frame in frames:
+        yield _sse(frame)
+
+
 @app.post("/api/coach/chat")
 async def coach_chat(body: CoachChatRequest, request: Request):
+    """The coach's chat. A question that names a phrase still being heard (``voice_turn``, src/voice_turns.py) waits
+    for its words first and then is the same turn as a question sent with them; its stream opens with
+    ``{"heard": <the words>}``. No words (a noise), a refusal of the transcriber, an audio that never came: the
+    stream is ``{"heard": "", "voice_turn": "silent" | "failed" | "unknown"}`` and ``{"done": true}`` — nothing is
+    asked, nothing is written to the session."""
+    token = (body.voice_turn or "").strip()
+    if not token:
+        return await _coach_chat_turn(body, request)
+    from src import voice_turns
+
+    user_id = _get_user_id(request)
+    if not voice_turns.valid(token):
+        raise HTTPException(status_code=400, detail="Bad voice_turn")
+    heard = await voice_turns.words(user_id, token)
+    timing = {"waited": heard.waited_ms, "stt": heard.stt_ms}
+    if heard.outcome != voice_turns.HEARD:
+        logger.info("voice turn %s: %s (status %s, waited %s ms)", token[:8], heard.outcome, heard.status, heard.waited_ms)
+        frames = [{"heard": "", "voice_turn": heard.outcome, "status": heard.status, "heard_ms": timing},
+                  {"done": True, "session_id": body.session_id}]
+        return StreamingResponse(_heard_stream(frames), media_type="text/event-stream")
+    body.message = heard.text
+    body.voice_turn = None
+    response = await _coach_chat_turn(body, request)
+    inner = getattr(response, "body_iterator", None)
+    if inner is None:
+        return response
+
+    async def _with_heard():
+        yield _sse({"heard": heard.text, "heard_ms": timing})
+        async for chunk in inner:
+            yield chunk
+
+    response.body_iterator = _with_heard()
+    return response
+
+
+async def _coach_chat_turn(body: CoachChatRequest, request: Request):
     """Coach chat endpoint — streams the agent's reply as SSE token events.
 
     Emits, in order: one `{"delta": ...}` frame per streamed text chunk, then
@@ -6255,7 +6301,13 @@ async def coach_voice_mode(request: Request):
     # `stt`: who turns the student's words into text in the pipeline — "server" (the page sends each utterance
     # to POST /api/coach/voice/stt, src/voice_stt.py, 18.11) or "google" (the page streams to Google's
     # transcription with a token of the site, as before; an older page reads no `stt` and does the same).
-    return {"mode": voice_mode(), "stt": "server" if stt_ready() else "google"}
+    # `turn`: the page may ask its question by the phrase's token while the phrase is still being heard
+    # (src/voice_turns.py, 10.12). COACH_VOICE_TURN=off takes it back without a deploy: the page then waits for
+    # the words and sends them, as before.
+    answer = {"mode": voice_mode(), "stt": "server" if stt_ready() else "google"}
+    if stt_ready() and (os.environ.get("COACH_VOICE_TURN") or "").strip().lower() not in ("off", "0", "false"):
+        answer["turn"] = "token"
+    return answer
 
 
 @app.post("/api/coach/voice/stt")
@@ -6271,7 +6323,27 @@ async def coach_voice_stt(request: Request):
     if declared and declared.isdigit() and int(declared) > MAX_BYTES:
         raise HTTPException(status_code=413, detail="Audio too long")
     audio = await request.body()
-    return await transcribe(audio, request.headers.get("content-type"), request.headers.get("x-voice-locale"))
+    # The phrase's token, when the page will ask its question by it (src/voice_turns.py): the words are kept here
+    # for that question as well as sent back.
+    from src import voice_turns
+
+    token = (request.headers.get("x-voice-turn") or "").strip()
+    if not voice_turns.valid(token):
+        return await transcribe(audio, request.headers.get("content-type"), request.headers.get("x-voice-locale"))
+    user_id = _get_user_id(request)
+    voice_turns.arrived(user_id, token)
+    status, text, ms = 502, "", None
+    try:
+        response = await transcribe(audio, request.headers.get("content-type"), request.headers.get("x-voice-locale"))
+        status = response.status_code
+        try:
+            payload = json.loads(response.body or b"{}")
+            text, ms = str(payload.get("text") or ""), payload.get("ms")
+        except Exception:  # noqa: BLE001 — an answer that is not JSON is no words
+            text = ""
+        return response
+    finally:
+        voice_turns.settle(user_id, token, status, text, ms if isinstance(ms, int) else None)
 
 
 @app.post("/api/coach/voice/check")
