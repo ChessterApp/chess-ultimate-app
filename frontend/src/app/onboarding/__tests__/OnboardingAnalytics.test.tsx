@@ -78,7 +78,7 @@ describe('Onboarding analytics', () => {
     const { getByText } = render(<OnboardingPage />);
     flushAnimation();
 
-    fireEvent.click(getByText('welcome.getStarted'));
+    fireEvent.click(getByText('start'));
     expect(calls('onboarding_started')).toEqual([{ entry: 'direct' }]);
     flushAnimation();
     expect(calls('onboarding_step_completed')).toEqual([{ step_index: 1, step_name: 'welcome' }]);

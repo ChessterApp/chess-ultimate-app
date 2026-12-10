@@ -71,7 +71,6 @@ const REQUIRED_KEYS = [
   'hatch.title',
   'hatch.reward',
   'hatch.starter',
-  'hatch.continue',
   'hatch.foxAlt',
   'hatch.nameRequired',
   'hatch.notReady',
@@ -107,7 +106,6 @@ const REQUIRED_KEYS = [
   'goal.keepGoing',
   // Phase 5 — quest strip strings.
   'quest.title',
-  'quest.start',
   'quest.active',
   'quest.completed',
   'quest.progress',

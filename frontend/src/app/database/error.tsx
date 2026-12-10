@@ -12,6 +12,7 @@ export default function Error({
   reset: () => void;
 }) {
   const t = useTranslations('routeError');
+  const tAction = useTranslations('actions');
 
   useEffect(() => {
     console.error('Database error:', error);
@@ -37,7 +38,7 @@ export default function Error({
             href="/dashboard"
             className="block w-full px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors"
           >
-            {t('goToDashboard')}
+            {tAction('home')}
           </a>
         </div>
       </div>

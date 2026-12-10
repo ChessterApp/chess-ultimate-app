@@ -107,7 +107,7 @@ describe('FoxReveal — replay', () => {
         en.companion.hatch.reward.replace('{xp}', '50').replace('{coins}', '20'),
       ),
     ).toBeNull();
-    fireEvent.click(screen.getByText(en.companion.hatch.continue));
+    fireEvent.click(screen.getByText(en.actions.continue));
     expect(onClose).toHaveBeenCalled();
   });
 });

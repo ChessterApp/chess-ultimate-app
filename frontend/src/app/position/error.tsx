@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { reportError } from '@/lib/errorReporter';
 
 export default function Error({
@@ -10,6 +11,8 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const tAction = useTranslations('actions');
+
   useEffect(() => {
     console.error('Position error:', error);
     reportError(error, 'component', { page: 'position', digest: error.digest });
@@ -34,7 +37,7 @@ export default function Error({
             href="/dashboard"
             className="block w-full px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors"
           >
-            Go to Dashboard
+            {tAction('home')}
           </a>
         </div>
       </div>

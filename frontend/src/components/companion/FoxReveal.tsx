@@ -42,6 +42,7 @@ type Phase = 'naming' | 'hatching' | 'revealed';
  */
 export default function FoxReveal({ mode, initialName, onHatch, onClose }: FoxRevealProps) {
   const t = useTranslations('companion');
+  const tAction = useTranslations('actions');
   const [phase, setPhase] = useState<Phase>(mode === 'replay' ? 'hatching' : 'naming');
   const [name, setName] = useState(initialName ?? '');
   const [committedName, setCommittedName] = useState(initialName ?? '');
@@ -164,7 +165,7 @@ export default function FoxReveal({ mode, initialName, onHatch, onClose }: FoxRe
               onClick={onClose}
               className="mt-6 w-full rounded-xl bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700"
             >
-              {t('hatch.continue')}
+              {tAction('continue')}
             </button>
           </>
         )}

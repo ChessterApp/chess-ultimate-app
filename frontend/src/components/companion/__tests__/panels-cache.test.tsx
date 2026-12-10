@@ -46,7 +46,7 @@ describe('companion panels × client data cache', () => {
       '/api/gamification/companion/quests/q1/start': () => ({ body: { ...quest, state: 'active' } }),
     }
     render(<QuestStrip />)
-    fireEvent.click(await screen.findByText('quest.start'))
+    fireEvent.click(await screen.findByText('start'))
     await waitFor(() => expect(stale('gamification/profile')).toBe(true))
     expect(stale('gamification/companion')).toBe(true)
   })

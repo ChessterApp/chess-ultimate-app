@@ -14,6 +14,7 @@ const PIECE_KEYS = Object.keys(PIECE_STYLE_TYPES) as (keyof typeof PIECE_STYLE_T
 export default function SettingsPage() {
   const router = useRouter()
   const t = useTranslations('settingsPage')
+  const tAction = useTranslations('actions')
 
   // Board settings — same localStorage keys as AiChessboard/DebutBoard
   const [boardTheme, setBoardTheme] = useLocalStorage<string>('board_theme', 'chessbase')
@@ -39,7 +40,7 @@ export default function SettingsPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
-              aria-label={t('back')}
+              aria-label={tAction('back')}
               className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

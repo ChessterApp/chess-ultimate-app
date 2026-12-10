@@ -6,6 +6,7 @@ import { loadOrgFromHeaders } from '@/lib/org-from-headers';
 export default async function NotFound() {
   const org = await loadOrgFromHeaders();
   const t = await getTranslations('notFound');
+  const tAction = await getTranslations('actions');
   const logoSrc = org?.logoUrl || '/static/images/chesster-logo-v3.png';
   const brandName = org?.name || 'Chesster';
   return (
@@ -39,7 +40,7 @@ export default async function NotFound() {
             href="/dashboard"
             className="inline-flex items-center justify-center px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 active:scale-95"
           >
-            {t('dashboard')}
+            {tAction('home')}
           </Link>
           <Link
             href="/puzzle"

@@ -83,6 +83,7 @@ const INITIAL_FORM: GameFormData = {
 
 export default function AddGameModal({ open, onClose, onSave, boardPgn, boardHasMoves, onBoardReset }: AddGameModalProps) {
   const t = useTranslations('debut');
+  const tAction = useTranslations('actions');
   const [method, setMethod] = useState<InputMethod>('pgn');
   const [form, setForm] = useState<GameFormData>(INITIAL_FORM);
   const [pgn, setPgn] = useState('');
@@ -342,7 +343,7 @@ export default function AddGameModal({ open, onClose, onSave, boardPgn, boardHas
                   {t('myGames.cancelBtn')}
                 </Button>
                 <Button size="small" onClick={handleReplaceConfirm} sx={{ fontSize: 11, textTransform: 'none', fontWeight: 600 }}>
-                  {t('myGames.continueBtn')}
+                  {tAction('continue')}
                 </Button>
               </Box>
             }

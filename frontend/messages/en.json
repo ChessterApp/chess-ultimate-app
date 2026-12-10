@@ -2,7 +2,6 @@
   "common": {
     "chesster": "{appName}",
     "chessPlayer": "Chess player",
-    "getStarted": "GET STARTED",
     "signIn": "SIGN IN",
     "signUp": "SIGN UP",
     "dashboard": "Dashboard",
@@ -14,6 +13,14 @@
     "page": "Page {current} of {total}",
     "delete": "Delete",
     "cancel": "Cancel"
+  },
+  "actions": {
+    "start": "Get started",
+    "continue": "Continue",
+    "dismiss": "Got it",
+    "upgrade": "See plans",
+    "back": "Back",
+    "home": "Go to dashboard"
   },
   "landing": {
     "mascot": "Mascot",
@@ -163,7 +170,6 @@
     "solvePuzzles": "Solve 3 puzzles",
     "sharpenTactics": "Sharpen your tactics",
     "lessonsCompleted": "lessons completed",
-    "continue": "Continue",
     "progressLoadError": "Couldn't load your progress. Please try again.",
     "retry": "Retry"
   },
@@ -470,7 +476,6 @@
       "puzzle": "Puzzle"
     },
     "review": "Review",
-    "start": "Start",
     "completePreviousToUnlock": "Complete previous lesson to unlock",
     "noModules": "No modules available yet"
   },
@@ -1091,7 +1096,6 @@
       },
       "movesFromBoard": "Moves from board",
       "replaceWarning": "This will replace the moves you entered on the board. Continue?",
-      "continueBtn": "Continue",
       "cancelBtn": "Cancel",
       "commentPlaceholder": "Add a comment for this move...",
       "moveEdit": {
@@ -1365,7 +1369,6 @@
     }
   },
   "onboarding": {
-    "continue": "Continue",
     "complete": {
       "title": "Setting up your account…",
       "subtitle": "Personalizing your training plan."
@@ -1373,7 +1376,6 @@
     "welcome": {
       "title": "Your Personal Chess Coach",
       "subtitle": "Join 10,000+ chess learners worldwide",
-      "getStarted": "Get Started",
       "signIn": "Already have an account? Sign in"
     },
     "attribution": {
@@ -1603,15 +1605,13 @@
       "found": "Found you!",
       "notFound": "Username not found",
       "error": "Couldn't check right now — try again",
-      "rating": "Rating: {rating}",
-      "continue": "Continue"
+      "rating": "Rating: {rating}"
     }
   },
   "upgradePrompt": {
     "title": "Unlock Full Access",
     "description": "{feature} is a premium feature. Upgrade to unlock it and get unlimited access to all {appName} tools.",
     "descriptionGeneric": "Get unlimited access to all lessons, analysis, puzzles, and more.",
-    "viewPlans": "View Plans",
     "maybeLater": "Maybe later",
     "plansSubtitle": "All lessons, puzzles, analysis and the coach — no limits",
     "plansClose": "Close",
@@ -2397,7 +2397,6 @@
     "stepAsk": "Ask",
     "momentsTitle": "Game review",
     "momentsCardTitle": "Game review · {count, plural, one {# moment} other {# moments}}",
-    "momentsStart": "Start",
     "momentsWhite": "White",
     "momentsBlack": "Black",
     "momentsStepOf": "Moment {n} of {total}",
@@ -3408,7 +3407,6 @@
       "title": "Meet {name}!",
       "reward": "You earned {xp} XP and {coins} coins!",
       "starter": "You unlocked a starter accessory!",
-      "continue": "Continue",
       "foxAlt": "{name} the fox",
       "nameRequired": "Please enter a name.",
       "notReady": "Keep practicing — your egg isn't ready to hatch yet.",
@@ -3448,7 +3446,6 @@
     },
     "quest": {
       "title": "Quests",
-      "start": "Start",
       "active": "In progress",
       "completed": "Completed",
       "progress": "{done} of {total} done",
@@ -3493,7 +3490,6 @@
       "r1": "Solve as many puzzles as you can",
       "r2": "Puzzles start easy and get harder",
       "r3": "Miss three puzzles and your Rush is over",
-      "ok": "Got it",
       "close": "Close"
     },
     "guest": {
@@ -3804,7 +3800,6 @@
   "settingsPage": {
     "title": "Settings",
     "subtitle": "Customize your chess experience",
-    "back": "Back",
     "appearance": "Appearance",
     "appearanceDesc": "Choose your display mode",
     "modes": {
@@ -3908,7 +3903,6 @@
   },
   "routeError": {
     "tryAgain": "Try Again",
-    "goToDashboard": "Go to Dashboard",
     "backToProfile": "Back to Profile",
     "settingsTitle": "Settings error",
     "settingsBody": "Couldn't load your settings. Let's try that again.",
@@ -3945,7 +3939,6 @@
   "notFound": {
     "title": "Page not found",
     "body": "Looks like this move isn't on the board. Let's get you back to the game!",
-    "dashboard": "Go to Dashboard",
     "puzzles": "Try Puzzles",
     "home": "← Back to Home"
   }

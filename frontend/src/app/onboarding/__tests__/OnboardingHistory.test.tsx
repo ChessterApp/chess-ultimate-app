@@ -65,7 +65,7 @@ describe('Onboarding wizard URL history sync', () => {
     flushAnimation(); // mount restore normalizes the base entry
 
     // Step 1 → Next
-    fireEvent.click(getByText('welcome.getStarted'));
+    fireEvent.click(getByText('start'));
     expect(window.location.search).toBe('?step=2');
     flushAnimation();
     expect(queryByText('attribution.title')).toBeTruthy();
@@ -76,7 +76,7 @@ describe('Onboarding wizard URL history sync', () => {
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
     flushAnimation();
-    expect(queryByText('welcome.getStarted')).toBeTruthy();
+    expect(queryByText('start')).toBeTruthy();
   });
 
   it('normalizes the base entry to ?step=1 on a clean mount', () => {
@@ -151,7 +151,7 @@ describe('Onboarding wizard URL history sync', () => {
     const { queryByText } = render(<OnboardingPage />);
     flushAnimation();
     expect(window.location.search).toBe('?step=16');
-    expect(queryByText('welcome.getStarted')).toBeNull();
+    expect(queryByText('start')).toBeNull();
     expect(routerReplace).not.toHaveBeenCalled();
   });
 
@@ -160,6 +160,6 @@ describe('Onboarding wizard URL history sync', () => {
     const { queryByText } = render(<OnboardingPage />);
     flushAnimation();
     expect(window.location.search).toBe('?step=1');
-    expect(queryByText('welcome.getStarted')).toBeTruthy();
+    expect(queryByText('start')).toBeTruthy();
   });
 });

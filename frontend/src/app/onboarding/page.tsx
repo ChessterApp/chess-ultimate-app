@@ -338,6 +338,7 @@ export default function OnboardingPage() {
 /* ─── Step Components ─── */
 
 function StepWelcome({ t, onNext }: { t: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   return (
     <div className="flex-1 flex flex-col items-center justify-center text-center gap-6">
       <div className="w-40 h-40 rounded-full bg-white overflow-hidden flex items-center justify-center p-3 shadow-xl">
@@ -346,7 +347,7 @@ function StepWelcome({ t, onNext }: { t: any; onNext: () => void }) {
       <h1 className="text-3xl font-bold text-white">{t("welcome.title")}</h1>
       <p className="text-white/70 text-lg">{t("welcome.subtitle")}</p>
       <button onClick={onNext} className="mt-4 bg-white text-purple-700 font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:scale-105 transition-transform active:scale-95">
-        {t("welcome.getStarted")}
+        {tAction("start")}
       </button>
       <p className="text-white/80 text-sm mt-4"><a href="/sign-in" className="text-white underline hover:text-white/90">{t("welcome.signIn")}</a></p>
     </div>
@@ -452,6 +453,7 @@ function StepPlatform({ t, onSelect }: { t: any; onSelect: (v: "chessdotcom" | "
 }
 
 function StepUsername({ t, answers, setAnswers, onNext }: { t: any; answers: any; setAnswers: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const [username, setUsername] = useState(answers.platformUsername || "");
   const [status, setStatus] = useState<"idle" | "checking" | "found" | "notfound" | "error">("idle");
   const [foundRating, setFoundRating] = useState<number | null>(null);
@@ -534,13 +536,14 @@ function StepUsername({ t, answers, setAnswers, onNext }: { t: any; answers: any
         disabled={status !== "found"}
         className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:scale-100"
       >
-        {t("username.continue")}
+        {tAction("continue")}
       </button>
     </div>
   );
 }
 
 function StepRating({ t, answers, setAnswers, onNext }: { t: any; answers: any; setAnswers: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const getRatingLabel = (v: number) => {
     if (v < 400) return t("rating.unrated");
     if (v < 800) return t("rating.beginner");
@@ -587,13 +590,14 @@ function StepRating({ t, answers, setAnswers, onNext }: { t: any; answers: any; 
         </label>
       </div>
       <button onClick={onNext} className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
-        {t("continue")}
+        {tAction("continue")}
       </button>
     </div>
   );
 }
 
 function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: any; setAnswers: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const areas = [
     { key: "tactics", emoji: "♞" },
     { key: "openings", emoji: "♗" },
@@ -632,7 +636,7 @@ function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: a
         disabled={answers.focusAreas.length === 0}
         className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:scale-100"
       >
-        {t("continue")}
+        {tAction("continue")}
       </button>
     </div>
   );
@@ -746,6 +750,7 @@ function puzzleQuery(theme: PuzzleTheme, answers: any): { theme: string; from: n
 }
 
 function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const { puzzleTheme } = deriveTier(answers);
   const [status, setStatus] = useState<"loading" | "ready" | "solved" | "error">("loading");
   const [fen, setFen] = useState<string | null>(null);
@@ -802,7 +807,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
             onClick={onNext}
             className="bg-purple-600 text-white font-bold py-3 px-8 rounded-full shadow hover:scale-105 active:scale-95 transition-transform"
           >
-            {t("continue")}
+            {tAction("continue")}
           </button>
         </div>
       )}
@@ -830,7 +835,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
           onClick={onNext}
           className="bg-white text-purple-700 font-bold text-lg py-4 px-10 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform"
         >
-          {t("continue")}
+          {tAction("continue")}
         </button>
       )}
 
@@ -844,6 +849,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
 }
 
 function StepSkillProfile({ t, answers, onNext }: { t: any; answers: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const gameData = (answers as any).gameData || null;
   const stats = gameData?.stats;
 
@@ -955,13 +961,14 @@ function StepSkillProfile({ t, answers, onNext }: { t: any; answers: any; onNext
         </div>
       </div>
       <button onClick={onNext} className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
-        {t("continue")}
+        {tAction("continue")}
       </button>
     </div>
   );
 }
 
 function StepOpeningDNAGate({ t, answers, isLoading, onNext }: { t: any; answers: any; isLoading: boolean; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const hasData = !!answers.gameData?.stats && (answers.gameData?.games?.length > 0);
 
   // If no platform selected, skip immediately
@@ -991,7 +998,7 @@ function StepOpeningDNAGate({ t, answers, isLoading, onNext }: { t: any; answers
         {t("openingDNA.fallback") || "We couldn't fetch your games, but don't worry — we'll personalize your experience as you play!"}
       </p>
       <button onClick={onNext} className="w-full bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
-        {t("continue")}
+        {tAction("continue")}
       </button>
     </div>
   );
@@ -1006,6 +1013,7 @@ function AutoAdvance({ onNext }: { onNext: () => void }) {
 }
 
 function StepOpeningDNA({ t, answers, onNext }: { t: any; answers: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const locale = useLocale();
   const gameData = answers.gameData;
   const stats = gameData?.stats;
@@ -1106,7 +1114,7 @@ function StepOpeningDNA({ t, answers, onNext }: { t: any; answers: any; onNext: 
       {renderSection(t("openingDNA.asBlack"), "♚", blackOpenings, bestBlack, worstBlack, whiteOpenings.length, phase >= 2)}
       <div className={`transition-all duration-700 ${phase >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
         <button onClick={onNext} className="w-full bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
-          {t("continue")}
+          {tAction("continue")}
         </button>
       </div>
     </div>
@@ -1311,6 +1319,7 @@ function StepPaywall1({ t, onNext }: { t: any; onNext: () => void }) {
 }
 
 function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
+  const tAction = useTranslations("actions");
   const days = [
     { key: "day1", emoji: "✅" },
     { key: "day2", emoji: "🔔" },
@@ -1332,7 +1341,7 @@ function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
       </div>
       <p className="text-center text-white/70 text-sm">{t("paywall2.noCharge")}</p>
       <button onClick={onNext} className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
-        {t("continue")}
+        {tAction("continue")}
       </button>
     </div>
   );

@@ -356,7 +356,7 @@ export default function ChessterDashboard({
                     {currentCourseProgress.completed} / {currentCourseProgress.total} {t('dashboard.lessonsCompleted')}
                   </span>
                   <span className="text-purple-600 font-semibold flex items-center gap-1">
-                    {t('dashboard.continue')} →
+                    {t('actions.continue')} →
                   </span>
                 </div>
               </Link>

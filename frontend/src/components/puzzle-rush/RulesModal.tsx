@@ -9,6 +9,7 @@ import styles from './PuzzleRush.module.css';
 /** S2: first-visit rules card. */
 export default function RulesModal({ onClose }: { onClose: () => void }) {
   const t = useTranslations('puzzleRush.rules');
+  const tAction = useTranslations('actions');
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -46,7 +47,7 @@ export default function RulesModal({ onClose }: { onClose: () => void }) {
             ))}
           </ol>
           <button type="button" className={styles.cta} onClick={onClose} autoFocus>
-            {t('ok')}
+            {tAction('dismiss')}
           </button>
         </div>
       </div>

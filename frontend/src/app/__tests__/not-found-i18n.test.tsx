@@ -33,6 +33,6 @@ describe('404 page i18n', () => {
     Object.assign(locale, { name: 'en', messages: en });
     render(await NotFound());
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Page not found');
-    expect(screen.getByRole('link', { name: 'Go to Dashboard' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to dashboard' })).toBeTruthy();
   });
 });

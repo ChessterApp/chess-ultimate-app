@@ -19,6 +19,7 @@ export default function UpgradePrompt({ feature, children }: { feature?: string;
   const { isSignedIn } = useAuth();
   const router = useRouter();
   const t = useTranslations('upgradePrompt');
+  const tAction = useTranslations('actions');
   const [showPlans, setShowPlans] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -53,7 +54,7 @@ export default function UpgradePrompt({ feature, children }: { feature?: string;
           onClick={() => (isSignedIn ? setShowPlans(true) : router.push('/onboarding'))}
           className="w-full bg-purple-600 text-white font-bold py-3 rounded-full hover:bg-purple-700 transition-colors"
         >
-          {t('viewPlans')}
+          {tAction('upgrade')}
         </button>
         <button
           onClick={() => (children ? setDismissed(true) : window.history.back())}

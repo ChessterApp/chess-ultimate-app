@@ -36,6 +36,7 @@ function pick(copy: { en: string; ru: string; kk: string }, locale: string): str
 
 export default function QuestStrip() {
   const t = useTranslations('companion');
+  const tAction = useTranslations('actions');
   const locale = useLocale();
   const [quests, setQuests] = useState<Quest[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -145,7 +146,7 @@ export default function QuestStrip() {
                   disabled={busy === q.id}
                   className="shrink-0 rounded-full bg-purple-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-purple-700 disabled:opacity-50"
                 >
-                  {t('quest.start')}
+                  {tAction('start')}
                 </button>
               )}
             </li>

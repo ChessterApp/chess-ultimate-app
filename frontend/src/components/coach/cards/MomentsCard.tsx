@@ -16,6 +16,7 @@ interface MomentsCardProps {
 /** A game review as «Моменты»: how many, whose game, and «Начать». */
 export default function MomentsCard({ summary, onStart, disabled }: MomentsCardProps) {
   const t = useTranslations('coach');
+  const tAction = useTranslations('actions');
   const { game, moments } = summary;
   const players = `${game.white === '?' ? t('momentsWhite') : game.white} – ${game.black === '?' ? t('momentsBlack') : game.black}`;
   return (
@@ -43,7 +44,7 @@ export default function MomentsCard({ summary, onStart, disabled }: MomentsCardP
           data-testid="card-moments-start"
           className="mt-3 min-h-11 w-full rounded-full bg-(--coach-accent) px-5 text-sm font-semibold text-white transition hover:brightness-110 active:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--coach-accent) disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
         >
-          {t('momentsStart')}
+          {tAction('start')}
         </button>
       )}
     </section>

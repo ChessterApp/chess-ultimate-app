@@ -260,7 +260,7 @@ export default function CoursePage() {
                         {...warmHandlers(lessonHref(lesson))}
                         className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full transition-colors"
                       >
-                        {isCompleted ? t('course.review') : t('course.start')}
+                        {isCompleted ? t('course.review') : t('actions.start')}
                       </Link>
                     ) : (
                       <span className="text-gray-500 text-sm">

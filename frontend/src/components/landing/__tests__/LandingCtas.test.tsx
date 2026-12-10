@@ -25,7 +25,7 @@ afterEach(() => {
 describe('landing_cta_clicked', () => {
   it('hero sign-up / sign-in buttons track location=hero then navigate', () => {
     render(<HeroButtons />);
-    fireEvent.click(screen.getByText('common.getStarted'));
+    fireEvent.click(screen.getByText('actions.start'));
     expect(trackMock).toHaveBeenCalledWith('landing_cta_clicked', { location: 'hero', target: 'sign_up' });
     expect(push).toHaveBeenCalledWith('/sign-up');
     fireEvent.click(screen.getByText('landing.alreadyHaveAccount'));
