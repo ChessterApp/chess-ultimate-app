@@ -34,7 +34,7 @@ export default function MiniBoard({ fen, size, orientation, label }: MiniBoardPr
     <div
       role="img"
       aria-label={label}
-      className="grid shrink-0 grid-cols-8 overflow-hidden rounded-md"
+      className="grid shrink-0 grid-cols-8 grid-rows-8 overflow-hidden rounded-md"
       style={{ width: size, height: size }}
       data-testid="mini-board"
     >

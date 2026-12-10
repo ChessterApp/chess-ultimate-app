@@ -15,6 +15,7 @@ import CoachDialog from '@/components/coach/CoachDialog';
 import CoachChat, { type CoachChatHandle } from '@/components/coach/CoachChat';
 import LoadingScreen from '@/components/LoadingScreen';
 import UpgradePrompt from '@/components/UpgradePrompt';
+import CoachPaywallPreview from '@/components/coach/CoachPaywallPreview';
 import type { BoardAction, GameResult } from '@/types/coach';
 import type { OpenedGame } from '@/components/openings/GameViewerPanel';
 import { parseGamePgn } from '@/components/openings/GameViewerPanel';
@@ -1101,7 +1102,11 @@ export default function CoachPage() {
   }
 
   if (!subscription.active) {
-    return <UpgradePrompt feature={t('feature')} />;
+    return (
+      <UpgradePrompt feature={t('feature')}>
+        <CoachPaywallPreview />
+      </UpgradePrompt>
+    );
   }
 
   const viewerAnnotations = (activeGameId && tabAnnotations[activeGameId]) || EMPTY_ANNOTATIONS;
