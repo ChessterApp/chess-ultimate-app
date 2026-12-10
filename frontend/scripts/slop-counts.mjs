@@ -5,11 +5,11 @@
 //
 // Targets: accent hue families = purple + semantic green/red only; bg-gradient-* outside the
 // allowlist = 0; arbitrary rounded-[…] values = 0 (no allowlist for radii).
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const SRC = join(ROOT, 'src');
 
 // Files whose colours / gradients are content, not chrome. Paths are relative to frontend/.
 // A trailing "/" allowlists a whole directory.
@@ -27,6 +27,7 @@ export const CONTENT_ALLOWLIST = {
   'src/components/school-onboarding/BrandPreviewPanel.tsx': "preview of a school's own brand colours",
   'src/app/super-admin/usage/page.tsx': 'chart series colours (data viz)',
   'src/components/opponent/ReplayEvalBar.tsx': 'eval bar',
+  'src/components/companion/WatchtowerBoard.tsx': 'board squares',
   'src/app/coins/page.tsx': 'Kaspi payment-provider brand red (payments)',
 };
 
@@ -62,17 +63,13 @@ function hexFamily(hex) {
   return 'purple';
 }
 
-function walk(dir, out = []) {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) {
-      if (e.name !== '__tests__' && e.name !== 'node_modules') walk(p, out);
-    } else if (/\.(tsx?|jsx?)$/.test(e.name) && !/\.(test|spec)\.[jt]sx?$/.test(e.name)) {
-      out.push(p);
-    }
-  }
-  return out;
-}
+// Committed source only (untracked WIP isn't the app); tests aren't chrome.
+const sourceFiles = () =>
+  execSync("git ls-files 'src/*.ts' 'src/*.tsx' 'src/*.js' 'src/*.jsx'", { cwd: ROOT })
+    .toString()
+    .trim()
+    .split('\n')
+    .filter((f) => !f.includes('__tests__/') && !/\.(test|spec)\.[jt]sx?$/.test(f));
 
 const allowed = (rel) =>
   Object.keys(CONTENT_ALLOWLIST).some((k) => (k.endsWith('/') ? rel.startsWith(k) : rel === k));
@@ -87,9 +84,8 @@ const bump = (fam, rel) => {
   families.set(fam, f);
 };
 
-for (const file of walk(SRC)) {
-  const rel = relative(ROOT, file);
-  const text = readFileSync(file, 'utf8');
+for (const rel of sourceFiles()) {
+  const text = readFileSync(join(ROOT, rel), 'utf8');
   for (const m of text.matchAll(RADIUS_RE)) radii.push(`${rel}: ${m[0]}`);
   if (allowed(rel)) continue;
   for (const m of text.matchAll(PALETTE_RE)) bump(m[1], rel);
