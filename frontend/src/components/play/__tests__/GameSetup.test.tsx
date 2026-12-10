@@ -18,7 +18,7 @@ vi.mock('next-intl', () => ({
 }));
 
 vi.mock('next/font/google', () => ({
-  Fredoka: () => ({ style: { fontFamily: 'Fredoka' }, variable: 'fredoka', className: 'fredoka' }),
+  Rubik: () => ({ style: { fontFamily: 'Rubik' }, variable: 'rubik', className: 'rubik' }),
   Nunito: () => ({ style: { fontFamily: 'Nunito' }, variable: 'nunito', className: 'nunito' }),
 }));
 

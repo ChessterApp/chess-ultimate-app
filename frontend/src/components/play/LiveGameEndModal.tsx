@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Box } from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import { LIVE_PLAY_THEME } from '@/lib/livePlayTheme'
 import GameEndModalBase from './GameEndModalBase'
 import type { GameOutcome } from '@/lib/gameOutcome'
@@ -47,7 +47,7 @@ function InitialAvatar({ name }: { name: string }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: fredoka.style.fontFamily,
+        fontFamily: displayFont.style.fontFamily,
         fontWeight: 700,
         fontSize: 38,
         lineHeight: 1,

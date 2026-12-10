@@ -4,7 +4,7 @@ import React, { useEffect } from 'react'
 import { Box, Typography } from '@mui/material'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import LottieCelebration from '@/components/chess/LottieCelebration'
 import type { GameOutcome } from '@/lib/gameOutcome'
@@ -258,7 +258,7 @@ export default function GameEndModalBase({
             data-testid="game-end-title"
             component="h2"
             sx={{
-              fontFamily: fredoka.style.fontFamily,
+              fontFamily: displayFont.style.fontFamily,
               fontWeight: 700,
               fontSize: outcome === 'draw' ? '24px' : '22px',
               color: INK,

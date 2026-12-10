@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { Box, Typography } from '@mui/material'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import { LIVE_PLAY_THEME, LIVE_INK, LIVE_INK_SOFT } from '@/lib/livePlayTheme'
 
 interface LiveGameHeaderProps {
@@ -59,7 +59,7 @@ export default function LiveGameHeader({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: fredoka.style.fontFamily,
+          fontFamily: displayFont.style.fontFamily,
           fontWeight: 700,
           fontSize: 24,
           flexShrink: 0,
@@ -71,7 +71,7 @@ export default function LiveGameHeader({
         <Typography
           component="div"
           sx={{
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 700,
             fontSize: '18px',
             color: LIVE_INK,

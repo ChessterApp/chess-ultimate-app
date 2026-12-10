@@ -26,7 +26,7 @@ import { useLeaveGameGuard } from '@/hooks/useLeaveGameGuard'
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { useChromeVisibility } from '@/components/ChromeVisibilityContext'
 import { botName, playText } from '@/lib/botI18n'
-import { fredoka } from '@/lib/fonts'
+import { displayFont } from '@/lib/fonts'
 import type { Bot } from '@/data/bots'
 import { botEngine, gameTheme, getRosterBotById } from '@/data/bots'
 import { useBotRoster } from '@/hooks/useBotRoster'
@@ -778,7 +778,7 @@ export default function PlayPage() {
   )
 }
 
-/** Fredoka section heading for the two /play sections (bots / friend). */
+/** Display-font section heading for the two /play sections (bots / friend). */
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <Box
@@ -787,7 +787,7 @@ function SectionHeading({ id, children }: { id: string; children: React.ReactNod
       sx={{
         m: 0,
         mb: { xs: 1.5, sm: 2 },
-        fontFamily: fredoka.style.fontFamily,
+        fontFamily: displayFont.style.fontFamily,
         fontWeight: 700,
         fontSize: { xs: '22px', sm: '26px' },
         color: '#1E2A44',

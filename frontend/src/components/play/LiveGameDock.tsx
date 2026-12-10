@@ -10,7 +10,7 @@ import {
   DialogContentText,
   DialogActions,
 } from '@mui/material'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import { LIVE_PLAY_THEME, LIVE_INK, LIVE_INK_SOFT } from '@/lib/livePlayTheme'
 
 interface LiveGameDockProps {
@@ -234,7 +234,7 @@ export default function LiveGameDock({
         PaperProps={{ sx: { borderRadius: '20px', p: 1 } }}
       >
         <DialogTitle
-          sx={{ fontFamily: fredoka.style.fontFamily, fontWeight: 700, color: LIVE_INK }}
+          sx={{ fontFamily: displayFont.style.fontFamily, fontWeight: 700, color: LIVE_INK }}
         >
           Give up this game?
         </DialogTitle>

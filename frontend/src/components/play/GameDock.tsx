@@ -13,7 +13,7 @@ import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { gameTheme } from '@/data/bots'
 import { botName, playText } from '@/lib/botI18n'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 
 interface GameDockProps {
   bot: Bot
@@ -350,7 +350,7 @@ export default function GameDock({
         PaperProps={{ sx: { borderRadius: '20px', p: 1 } }}
       >
         <DialogTitle
-          sx={{ fontFamily: fredoka.style.fontFamily, fontWeight: 700, color: INK }}
+          sx={{ fontFamily: displayFont.style.fontFamily, fontWeight: 700, color: INK }}
         >
           {playText(t, 'resignConfirmTitle', 'Give up this game?')}
         </DialogTitle>

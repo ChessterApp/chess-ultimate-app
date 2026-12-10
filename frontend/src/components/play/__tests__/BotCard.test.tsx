@@ -22,7 +22,7 @@ vi.mock('next-intl', () => ({
 // next/font/google is compiled by Next's SWC plugin and can't run under Vitest,
 // so stub the font loaders to return the shape the component reads (`style.fontFamily`).
 vi.mock('next/font/google', () => ({
-  Fredoka: () => ({ style: { fontFamily: 'Fredoka' }, variable: 'fredoka', className: 'fredoka' }),
+  Rubik: () => ({ style: { fontFamily: 'Rubik' }, variable: 'rubik', className: 'rubik' }),
   Nunito: () => ({ style: { fontFamily: 'Nunito' }, variable: 'nunito', className: 'nunito' }),
 }));
 

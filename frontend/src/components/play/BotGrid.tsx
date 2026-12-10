@@ -6,7 +6,7 @@ import type { Bot, BotTier } from '@/data/bots'
 import { TIER_LABELS } from '@/data/bots'
 import { useBotRoster } from '@/hooks/useBotRoster'
 import { tierLabel, worldName } from '@/lib/botI18n'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 
 interface BotGridProps {
   selectedBotId: string | null
@@ -43,7 +43,7 @@ export default function BotGrid({ selectedBotId, onSelectBot }: BotGridProps) {
               <Typography
                 component="h2"
                 sx={{
-                  fontFamily: fredoka.style.fontFamily,
+                  fontFamily: displayFont.style.fontFamily,
                   fontWeight: 700,
                   fontSize: { xs: '26px', sm: '32px' },
                   lineHeight: 1.1,

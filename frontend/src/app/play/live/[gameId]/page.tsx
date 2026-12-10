@@ -28,7 +28,7 @@ import LiveGameDock from '@/components/play/LiveGameDock';
 import LiveGameEndModal from '@/components/play/LiveGameEndModal';
 import { useLiveGame } from '@/hooks/useLiveGame';
 import { liveOutcome } from '@/lib/liveOutcome';
-import { fredoka, nunito } from '@/lib/fonts';
+import { displayFont, nunito } from '@/lib/fonts';
 import { LIVE_PLAY_THEME, LIVE_INK, LIVE_INK_SOFT } from '@/lib/livePlayTheme';
 import { ONLINE_PLAY_ENABLED } from '@/lib/feature-flags';
 import LiveGameGuard from './LiveGameGuard';
@@ -106,13 +106,13 @@ function CenterCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Fredoka heading used across the lobby / accept / status cards. */
+/** Display-font heading used across the lobby / accept / status cards. */
 function CardTitle({ children }: { children: React.ReactNode }) {
   return (
     <Typography
       component="h1"
       sx={{
-        fontFamily: fredoka.style.fontFamily,
+        fontFamily: displayFont.style.fontFamily,
         fontWeight: 700,
         fontSize: { xs: 22, sm: 26 },
         color: LIVE_INK,

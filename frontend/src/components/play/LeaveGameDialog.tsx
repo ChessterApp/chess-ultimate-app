@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { gameTheme } from '@/data/bots'
 import { playText } from '@/lib/botI18n'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 
 const INK = '#28324E'
 const INK_SOFT = '#5C6784'
@@ -39,7 +39,7 @@ export default function LeaveGameDialog({ bot, open, onLeave, onStay }: LeaveGam
       data-testid="leave-game-dialog"
       PaperProps={{ sx: { borderRadius: '20px', p: 1 } }}
     >
-      <DialogTitle sx={{ fontFamily: fredoka.style.fontFamily, fontWeight: 700, color: INK }}>
+      <DialogTitle sx={{ fontFamily: displayFont.style.fontFamily, fontWeight: 700, color: INK }}>
         {playText(t, 'leaveConfirmTitle', 'Leave the game?')}
       </DialogTitle>
       <DialogContent>

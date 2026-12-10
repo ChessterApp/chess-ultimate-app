@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { tierWorld } from '@/data/bots'
 import { botDescription, botName, botPlayStyle } from '@/lib/botI18n'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import PersonSilhouette from './PersonSilhouette'
 import WorldScenery from './WorldScenery'
 
@@ -195,7 +195,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
           <Typography
             component="div"
             sx={{
-              fontFamily: fredoka.style.fontFamily,
+              fontFamily: displayFont.style.fontFamily,
               fontWeight: 700,
               fontSize: '32px',
               lineHeight: 1.1,

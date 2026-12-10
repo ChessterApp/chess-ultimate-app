@@ -17,7 +17,7 @@
 import React, { useEffect } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { Box, Typography } from '@mui/material';
-import { fredoka, nunito } from '@/lib/fonts';
+import { displayFont, nunito } from '@/lib/fonts';
 import { LIVE_INK, LIVE_INK_SOFT } from '@/lib/livePlayTheme';
 import { canonicalHost } from '@/lib/staging-hosts';
 
@@ -58,7 +58,7 @@ export default function LiveGameGuard({ children }: { children: React.ReactNode 
         <Typography
           component="p"
           sx={{
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 700,
             fontSize: 20,
             color: LIVE_INK,

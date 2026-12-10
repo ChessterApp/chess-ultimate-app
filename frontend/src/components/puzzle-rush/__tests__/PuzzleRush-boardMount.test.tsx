@@ -27,7 +27,7 @@ vi.mock('next/dynamic', () => ({
   },
 }));
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }));
-vi.mock('../fonts', () => ({ fraunces: { variable: 'font-fraunces' } }));
+vi.mock('../fonts', () => ({ rushDisplay: { variable: 'font-rush-display' } }));
 
 const MENU = initialRunState('5min');
 const auth = async () => null;

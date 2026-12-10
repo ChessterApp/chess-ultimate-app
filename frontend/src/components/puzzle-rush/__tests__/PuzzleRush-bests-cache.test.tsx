@@ -16,7 +16,7 @@ vi.mock('@clerk/nextjs', () => ({
 }));
 vi.mock('next/dynamic', () => ({ default: () => () => <div data-testid="cg-board" /> }));
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }));
-vi.mock('../fonts', () => ({ fraunces: { variable: 'font-fraunces' } }));
+vi.mock('../fonts', () => ({ rushDisplay: { variable: 'font-rush-display' } }));
 vi.mock('../ModeSelect', () => ({
   default: ({ bests }: { bests: unknown }) => <pre data-testid="bests">{JSON.stringify(bests)}</pre>,
 }));

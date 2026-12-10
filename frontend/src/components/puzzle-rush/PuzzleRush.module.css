@@ -1,5 +1,5 @@
 /* Hallmark · studied-DNA: Chesster Native v2 (puzzlerush-mockups/native.html, approved)
- * paper #fafaf9 / #0f0f0f · accent teal #14b8a6 · display Fraunces 800 + body Geist
+ * paper #fafaf9 / #0f0f0f · accent teal #14b8a6 · display Literata 800 (Fraunces in the mockup; no Cyrillic) + body Geist
  * Every colour below is a token from spec §4; components reference tokens only.
  */
 
@@ -39,7 +39,7 @@
   --bronze: #b45309;
   --focus: #0f766e;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-rush-display), Georgia, serif;
   --font-body: var(--font-geist-sans), -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

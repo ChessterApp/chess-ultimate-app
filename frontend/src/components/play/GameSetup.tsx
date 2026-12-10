@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { tierWorld } from '@/data/bots'
 import { botDescription, botName, playText, tierLabel, worldName } from '@/lib/botI18n'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import BotAvatar from './BotAvatar'
 
 type PlayerColor = 'white' | 'black' | 'random'
@@ -132,7 +132,7 @@ export default function GameSetup({
         <Typography
           component="h2"
           sx={{
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 700,
             fontSize: '36px',
             lineHeight: 1.1,
@@ -181,7 +181,7 @@ export default function GameSetup({
         <Typography
           component="div"
           sx={{
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 600,
             fontSize: '16px',
             color: INK,
@@ -244,7 +244,7 @@ export default function GameSetup({
             width: '100%',
             border: 'none',
             cursor: disabled ? 'default' : 'pointer',
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 700,
             fontSize: '22px',
             color: '#fff',

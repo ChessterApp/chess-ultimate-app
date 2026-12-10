@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
 import { gameTheme } from '@/data/bots'
 import { botName, playText, worldName } from '@/lib/botI18n'
-import { fredoka, nunito } from '@/lib/fonts'
+import { displayFont, nunito } from '@/lib/fonts'
 import BotAvatar from './BotAvatar'
 
 interface GameHeaderProps {
@@ -158,7 +158,7 @@ export default function GameHeader({
         <Typography
           component="h2"
           sx={{
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 700,
             fontSize: { xs: '22px', sm: '24px' },
             color: deep,

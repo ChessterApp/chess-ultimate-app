@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Box } from '@mui/material'
 import type { SxProps, Theme } from '@mui/material'
 import type { Bot } from '@/data/bots'
-import { fredoka } from '@/lib/fonts'
+import { displayFont } from '@/lib/fonts'
 import PersonSilhouette from './PersonSilhouette'
 
 interface BotAvatarProps {
@@ -93,7 +93,7 @@ export default function BotAvatar({
           component="span"
           aria-hidden="true"
           sx={{
-            fontFamily: fredoka.style.fontFamily,
+            fontFamily: displayFont.style.fontFamily,
             fontWeight: 700,
             fontSize: size * 0.42,
             lineHeight: 1,

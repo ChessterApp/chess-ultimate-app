@@ -959,7 +959,7 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
 
 /* Dark theme — proto3 Midnight Glass */
 .review-root[data-theme='dark'] {
-  --review-font-heading: var(--font-review-heading, 'Space Grotesk'), sans-serif;
+  --review-font-heading: var(--font-review-heading, 'Manrope'), sans-serif;
   --review-bg: radial-gradient(1200px 700px at 70% -10%, #1E2A4A 0%, #0B1120 55%, #080D18 100%);
   --review-card: rgba(255, 255, 255, 0.05);
   --review-card-solid: #1E293B;
