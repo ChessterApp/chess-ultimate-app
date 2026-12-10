@@ -4,6 +4,7 @@
  * Render + checkout tests for the shared upgrade page body and plan picker:
  *   - expired audience shows the trial headline, no contact-school block
  *   - continue audience shows the paused headline + contact-school block
+ *   - plans audience (bare /upgrade) shows the generic upgrade copy
  *   - subscribing POSTs the selected plan to /api/whop/checkout and redirects
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
@@ -35,6 +36,15 @@ describe('UpgradeContent', () => {
     render(<UpgradeContent audience="continue" />);
     expect(screen.getByText('upgrade.continueHeadline')).toBeTruthy();
     expect(screen.getByText('upgrade.contactSchoolTitle')).toBeTruthy();
+  });
+
+  it('plans audience (bare /upgrade): generic upgrade copy + plan picker, no contact-school block', () => {
+    render(<UpgradeContent audience="plans" />);
+    expect(screen.getByText('title')).toBeTruthy();
+    expect(screen.getByText('plansSubtitle')).toBeTruthy();
+    expect(screen.getByText('upgrade.startYearly')).toBeTruthy();
+    expect(screen.queryByText('upgrade.expiredHeadline')).toBeNull();
+    expect(screen.queryByText('upgrade.contactSchoolTitle')).toBeNull();
   });
 });
 
