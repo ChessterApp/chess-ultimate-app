@@ -1198,7 +1198,7 @@ export default function AdminGamificationPage() {
                         ? 'bg-green-100 text-green-700'
                         : season.status === 'closed'
                           ? 'bg-gray-200 text-gray-600'
-                          : 'bg-amber-100 text-amber-700'
+                          : 'bg-purple-100 text-purple-700'
                     }`}
                   >
                     {season.status}
@@ -1273,7 +1273,7 @@ export default function AdminGamificationPage() {
                       <button
                         onClick={() => closeSeason(season)}
                         disabled={saving}
-                        className="rounded-lg bg-amber-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
+                        className="rounded-lg bg-purple-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
                       >
                         {t('seasons.closeAward')}
                       </button>
@@ -1496,9 +1496,9 @@ export default function AdminGamificationPage() {
                               p.status === 'paid'
                                 ? 'bg-green-100 text-green-700'
                                 : p.status === 'pending'
-                                  ? 'bg-amber-100 text-amber-700'
+                                  ? 'bg-purple-100 text-purple-700'
                                   : p.status === 'refunded'
-                                    ? 'bg-blue-100 text-blue-700'
+                                    ? 'bg-purple-100 text-purple-700'
                                     : 'bg-gray-200 text-gray-600'
                             }`}
                           >

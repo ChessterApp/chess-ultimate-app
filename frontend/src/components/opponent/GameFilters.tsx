@@ -71,7 +71,7 @@ export default function GameFilters({ filters, onChange }: GameFiltersProps) {
               onClick={() => handleChange('result', value)}
               className={`px-3 py-1 text-sm ${
                 filters.result === value
-                  ? 'bg-orange-500 text-white'
+                  ? 'bg-purple-500 text-white'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
               }`}
             >
@@ -88,7 +88,7 @@ export default function GameFilters({ filters, onChange }: GameFiltersProps) {
               onClick={() => handleChange('color', value)}
               className={`px-3 py-1 text-sm flex items-center gap-1 ${
                 filters.color === value
-                  ? 'bg-orange-500 text-white'
+                  ? 'bg-purple-500 text-white'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
               }`}
             >

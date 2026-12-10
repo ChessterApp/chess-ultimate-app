@@ -120,7 +120,7 @@ export default function TeamSettingsPage() {
             type="button"
             onClick={createInvite}
             disabled={busy || !inviteEmail}
-            className="rounded bg-blue-600 px-4 py-2 text-white font-semibold disabled:opacity-50"
+            className="rounded-full bg-purple-600 px-4 py-2 text-white font-semibold disabled:opacity-50"
           >
             {t('sendInvite')}
           </button>
@@ -161,7 +161,7 @@ export default function TeamSettingsPage() {
                       type="button"
                       onClick={() => actOn(tr.id, 'confirm')}
                       disabled={busy}
-                      className="text-sm rounded bg-green-600 text-white px-2 py-1 hover:bg-green-700"
+                      className="text-sm rounded-full bg-green-600 text-white px-2 py-1 hover:bg-green-700"
                     >
                       {t('confirmTransfer')}
                     </button>

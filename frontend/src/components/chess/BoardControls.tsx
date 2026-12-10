@@ -41,8 +41,8 @@ export default function BoardControls({
         className="
           px-4
           py-2
-          bg-yellow-500
-          hover:bg-yellow-600
+          bg-purple-500
+          hover:bg-purple-600
           text-white
           font-semibold
           rounded

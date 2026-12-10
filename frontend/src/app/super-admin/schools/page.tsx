@@ -128,7 +128,7 @@ export default function SuperAdminSchoolsPage() {
               }}
               className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
                 statusFilter === f.key
-                  ? 'bg-blue-600 text-white border-blue-600'
+                  ? 'bg-purple-600 text-white border-purple-600'
                   : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
               }`}
             >
@@ -200,7 +200,7 @@ export default function SuperAdminSchoolsPage() {
                 <Td>
                   <Link
                     href={`/super-admin/schools/${row.id}`}
-                    className="text-blue-600 hover:underline"
+                    className="text-purple-600 hover:underline"
                   >
                     Open →
                   </Link>
@@ -257,7 +257,7 @@ function StatusBadge({ status }: { status: string }) {
     status === 'suspended'
       ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-200'
       : status === 'trial'
-      ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-200'
+      ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-200'
       : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200';
   return (
     <span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${tone}`}>

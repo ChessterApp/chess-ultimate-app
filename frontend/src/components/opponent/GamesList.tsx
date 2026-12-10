@@ -137,7 +137,7 @@ export default function GamesList({
                   return (
                     <tr
                       key={game.id}
-                      className={`${isSelected ? 'bg-orange-50 dark:bg-orange-900/20' : ''} ${onSelectGame ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50' : ''}`}
+                      className={`${isSelected ? 'bg-purple-50 dark:bg-purple-900/20' : ''} ${onSelectGame ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50' : ''}`}
                       onClick={() => onSelectGame && handleReplayGame(game)}
                     >
                       <td className="px-4 py-3">
@@ -183,8 +183,8 @@ export default function GamesList({
                             disabled={isLoading}
                             className={`flex items-center gap-1 text-sm font-medium ${
                               isSelected
-                                ? 'text-orange-700 dark:text-orange-300'
-                                : 'text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300'
+                                ? 'text-purple-700 dark:text-purple-300'
+                                : 'text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300'
                             }`}
                           >
                             {isLoading ? (

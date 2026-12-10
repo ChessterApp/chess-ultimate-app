@@ -52,7 +52,7 @@ export default function StepSchool() {
             value={payload.school_name || ''}
             onChange={e => update({ school_name: e.target.value })}
             placeholder={t('namePlaceholder')}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none"
           />
         </label>
 
@@ -84,7 +84,7 @@ export default function StepSchool() {
                   onClick={() => update({ school_kind: id })}
                   className={`rounded-full px-3 py-1.5 text-sm border ${
                     selected
-                      ? 'bg-blue-600 text-white border-blue-600'
+                      ? 'bg-purple-600 text-white border-purple-600'
                       : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'
                   }`}
                 >
@@ -117,7 +117,7 @@ export default function StepSchool() {
             value={payload.logo_url || ''}
             onChange={e => update({ logo_url: e.target.value })}
             placeholder={t('logoUrlPlaceholder')}
-            className="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none"
           />
         </div>
       </div>

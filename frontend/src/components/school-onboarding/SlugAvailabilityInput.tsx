@@ -77,12 +77,12 @@ export function SlugAvailabilityInput({ value, onChange, onAvailabilityChange }:
       : state === 'bad'
       ? 'bg-red-500'
       : state === 'checking'
-      ? 'bg-yellow-400'
+      ? 'bg-purple-400'
       : 'bg-gray-300';
 
   return (
     <div>
-      <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+      <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:border-purple-500 focus-within:ring-2 focus-within:ring-purple-100">
         <input
           type="text"
           value={value}

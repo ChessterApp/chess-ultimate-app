@@ -129,12 +129,12 @@ export default function CoursePage() {
             {t('course.signInRequired')}
           </div>
           <SignInButton mode="modal">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors">
+            <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full transition-colors">
               {t('common.signIn')}
             </button>
           </SignInButton>
           <div className="mt-4">
-            <Link href="/learn" className="text-blue-600 hover:underline">
+            <Link href="/learn" className="text-purple-600 hover:underline">
               ← {t('course.backToDashboard')}
             </Link>
           </div>
@@ -154,11 +154,11 @@ export default function CoursePage() {
           </div>
           <button
             onClick={() => refetch()}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors mr-4"
+            className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full transition-colors mr-4"
           >
             {t('course.retry')}
           </button>
-          <Link href="/learn" className="text-blue-600 hover:underline">
+          <Link href="/learn" className="text-purple-600 hover:underline">
             ← {t('course.backToDashboard')}
           </Link>
         </div>
@@ -171,7 +171,7 @@ export default function CoursePage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="text-xl text-red-500 mb-4">{t('course.notFound')}</div>
-          <Link href="/learn" className="text-blue-600 hover:underline">
+          <Link href="/learn" className="text-purple-600 hover:underline">
             ← {t('course.backToDashboard')}
           </Link>
         </div>
@@ -204,20 +204,14 @@ export default function CoursePage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <Breadcrumbs />
-      <Link href="/learn" className="text-blue-600 hover:underline mb-4 inline-block">
+      <Link href="/learn" className="text-purple-600 hover:underline mb-4 inline-block">
         ← {t('course.backToDashboard')}
       </Link>
 
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">{course.title}</h1>
         <p className="text-gray-600 dark:text-gray-300 mb-4">{course.description}</p>
-        <span className={`px-3 py-1 rounded-full text-sm ${
-          course.level === 'beginner' ? 'bg-green-100 text-green-800' :
-          course.level === 'intermediate' ? 'bg-yellow-100 text-yellow-800' :
-          course.level === 'master' ? 'bg-purple-100 text-purple-800' :
-          course.level === 'expert' ? 'bg-amber-100 text-amber-800' :
-          'bg-red-100 text-red-800'
-        }`}>
+        <span className="px-3 py-1 rounded-full text-sm bg-purple-100 text-purple-800">
           {getLevelLabel(course.level)}
         </span>
       </div>
@@ -254,13 +248,7 @@ export default function CoursePage() {
                       )}
                       <div>
                         <h3 className="font-semibold">{lesson.title}</h3>
-                        <span className={`text-sm px-2 py-1 rounded ${
-                          lesson.lesson_type === 'theory'
-                            ? 'bg-blue-100 text-blue-800'
-                            : lesson.lesson_type === 'exercise'
-                            ? 'bg-yellow-100 text-yellow-800'
-                            : 'bg-purple-100 text-purple-800'
-                        }`}>
+                        <span className="text-sm px-2 py-1 rounded bg-purple-100 text-purple-800">
                           {getLessonTypeLabel(lesson.lesson_type)}
                         </span>
                       </div>
@@ -270,7 +258,7 @@ export default function CoursePage() {
                       <Link
                         href={lessonHref(lesson)}
                         {...warmHandlers(lessonHref(lesson))}
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors"
+                        className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full transition-colors"
                       >
                         {isCompleted ? t('course.review') : t('course.start')}
                       </Link>

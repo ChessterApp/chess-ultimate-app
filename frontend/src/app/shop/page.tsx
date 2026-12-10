@@ -23,9 +23,9 @@ interface ShopData {
 
 const RARITY_RING: Record<string, string> = {
   common: 'ring-slate-300',
-  rare: 'ring-blue-400',
-  epic: 'ring-purple-400',
-  legendary: 'ring-amber-400',
+  rare: 'ring-purple-300',
+  epic: 'ring-purple-500',
+  legendary: 'ring-purple-700',
 };
 
 export default function ShopPage() {
@@ -90,7 +90,7 @@ export default function ShopPage() {
           <p className="text-sm text-gray-500">{t('shop.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="rounded-full bg-amber-50 text-amber-700 px-4 py-2 font-semibold">
+          <div className="rounded-full bg-purple-50 text-purple-700 px-4 py-2 font-semibold">
             🪙 {data?.balance ?? 0}
           </div>
           <Link href="/avatar" className="rounded-lg bg-purple-600 text-white px-4 py-2 text-sm font-medium">
@@ -141,7 +141,7 @@ export default function ShopPage() {
                   // Insufficient balance deep-links to the coin-purchase page (§10).
                   <Link
                     href="/coins"
-                    className="w-full text-center rounded-lg px-3 py-1.5 text-sm font-medium bg-amber-100 text-amber-700 hover:bg-amber-200"
+                    className="w-full text-center rounded-lg px-3 py-1.5 text-sm font-medium bg-purple-100 text-purple-700 hover:bg-purple-200"
                   >
                     {t('shop.getCoins')}
                   </Link>

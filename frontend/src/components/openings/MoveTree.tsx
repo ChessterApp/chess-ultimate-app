@@ -88,7 +88,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
       sx={{
         fontSize: 10,
         fontWeight: 600,
-        color: sortField === field ? '#14b8a6' : 'var(--text-tertiary)',
+        color: sortField === field ? 'var(--accent-primary)' : 'var(--text-tertiary)',
         textTransform: 'uppercase' as const,
         letterSpacing: '0.5px',
         cursor: 'pointer',
@@ -98,7 +98,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
         px: 0.5,
         minWidth: minW,
         whiteSpace: 'nowrap' as const,
-        '&:hover': { color: '#2dd4bf' },
+        '&:hover': { color: 'var(--accent-primary-text)' },
       }}
     >
       {label}
@@ -109,7 +109,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
   return (
     <Box sx={{ overflow: 'auto', position: 'relative' }}>
       {loading && (
-        <LinearProgress sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, '& .MuiLinearProgress-bar': { bgcolor: '#14b8a6' }, bgcolor: 'transparent' }} />
+        <LinearProgress sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' }, bgcolor: 'transparent' }} />
       )}
 
       {/* Source toggle dropdown */}
@@ -125,8 +125,8 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
               height: 24,
               '& .MuiSelect-select': { py: 0.3, px: 1 },
               '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border-subtle)' },
-              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#14b8a6' },
-              '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#14b8a6' },
+              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent-primary)' },
+              '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent-primary)' },
             }}
           >
             <MenuItem value="twic" sx={{ fontSize: 11 }}>{t('masterGames')}</MenuItem>
@@ -174,7 +174,7 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
                     sx={{
                       fontSize: 12,
                       fontWeight: 700,
-                      color: idx === 0 ? '#0d9488' : 'var(--text-primary)',
+                      color: idx === 0 ? 'var(--accent-primary-strong)' : 'var(--text-primary)',
                       fontFamily: 'monospace',
                     }}
                   >
@@ -276,8 +276,8 @@ export default function MoveTree({ moves, totalGames, loading, onMoveClick, fen,
             sx={{
               fontSize: 11,
               fontWeight: 600,
-              color: '#14b8a6',
-              '&:hover': { color: '#2dd4bf' },
+              color: 'var(--accent-primary)',
+              '&:hover': { color: 'var(--accent-primary-text)' },
             }}
           >
             {expanded ? t('moveTree.showLess') : t('moveTree.more', { count: sortedMoves.length - DEFAULT_VISIBLE })}

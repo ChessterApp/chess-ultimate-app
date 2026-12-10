@@ -77,7 +77,7 @@ export default function FamilyJoinPage({
         </p>
         <Link
           href={`/sign-in?redirect_url=${encodeURIComponent(redirect)}`}
-          className="inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-block rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700"
         >
           Sign in
         </Link>
@@ -108,7 +108,7 @@ export default function FamilyJoinPage({
           type="button"
           onClick={() => act('accept')}
           disabled={phase === 'working'}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700 disabled:opacity-50"
         >
           {phase === 'working' ? 'Working…' : 'Join family'}
         </button>

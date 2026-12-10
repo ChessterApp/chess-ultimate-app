@@ -12,7 +12,7 @@ type FeedbackItem = BetaFeedbackRow & { screenshot_urls: string[] };
 
 const TYPE_BADGES: Record<string, string> = {
   bug: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
-  idea: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+  idea: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
   general: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200',
 };
 
@@ -138,10 +138,10 @@ export default function SuperAdminFeedbackPage() {
               <span className={`rounded px-2 py-0.5 text-xs font-semibold ${TYPE_BADGES[item.type] ?? ''}`}>
                 {item.type}
               </span>
-              {item.rating && <span className="text-amber-500">{'★'.repeat(item.rating)}</span>}
+              {item.rating && <span className="text-purple-500">{'★'.repeat(item.rating)}</span>}
               <span className="text-gray-500">{when(item.created_at)}</span>
               {item.email && (
-                <a href={`mailto:${item.email}`} className="text-blue-600 dark:text-blue-400 underline">
+                <a href={`mailto:${item.email}`} className="text-purple-600 dark:text-purple-400 underline">
                   {item.email}
                 </a>
               )}

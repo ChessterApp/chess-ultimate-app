@@ -131,11 +131,11 @@ export default function QuestStrip() {
                 </p>
               </div>
               {done ? (
-                <span className="shrink-0 text-xs font-semibold text-emerald-600">
+                <span className="shrink-0 text-xs font-semibold text-green-600">
                   {t('quest.completed')}
                 </span>
               ) : q.state === 'active' || q.state === 'objectives_complete' ? (
-                <span className="shrink-0 text-xs font-medium text-indigo-500">
+                <span className="shrink-0 text-xs font-medium text-purple-500">
                   {t('quest.active')}
                 </span>
               ) : (
@@ -143,7 +143,7 @@ export default function QuestStrip() {
                   type="button"
                   onClick={() => start(q)}
                   disabled={busy === q.id}
-                  className="shrink-0 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-50"
+                  className="shrink-0 rounded-full bg-purple-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-purple-700 disabled:opacity-50"
                 >
                   {t('quest.start')}
                 </button>

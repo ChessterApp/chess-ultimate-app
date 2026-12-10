@@ -248,7 +248,7 @@ export default function AdminTournamentPairingsPage() {
           <button
             type="button"
             onClick={addPairing}
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-sm text-purple-600 dark:text-purple-400 hover:underline"
           >
             + Add pairing
           </button>

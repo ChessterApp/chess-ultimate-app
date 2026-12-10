@@ -245,7 +245,7 @@ export default function LichessExplorerTab({
                 }}
               >
                 <Box component="td" sx={{ py: 0.4, px: 0.5 }}>
-                  <Typography component="span" sx={{ fontSize: 12, fontWeight: 700, color: idx === 0 ? '#0d9488' : 'var(--text-primary)', fontFamily: 'monospace' }}>
+                  <Typography component="span" sx={{ fontSize: 12, fontWeight: 700, color: idx === 0 ? 'var(--accent-primary-strong)' : 'var(--text-primary)', fontFamily: 'monospace' }}>
                     {stat.san}
                   </Typography>
                 </Box>
@@ -343,9 +343,9 @@ export default function LichessExplorerTab({
               py: 0.5,
               color: 'text.secondary',
               '&.Mui-selected': {
-                bgcolor: '#14b8a6',
+                bgcolor: 'var(--accent-primary)',
                 color: '#fff',
-                '&:hover': { bgcolor: '#0d9488' },
+                '&:hover': { bgcolor: 'var(--accent-primary-strong)' },
               },
             },
           }}
@@ -406,9 +406,9 @@ export default function LichessExplorerTab({
                 fontSize: 11,
                 fontWeight: 600,
                 textTransform: 'none',
-                bgcolor: '#14b8a6',
+                bgcolor: 'var(--accent-primary)',
                 color: '#fff',
-                '&:hover': { bgcolor: '#0d9488' },
+                '&:hover': { bgcolor: 'var(--accent-primary-strong)' },
                 '&:disabled': { bgcolor: 'rgba(20, 184, 166, 0.3)' },
                 px: 1.5,
               }}
@@ -580,7 +580,7 @@ export default function LichessExplorerTab({
                         sx={{
                           height: 18,
                           fontSize: 9,
-                          bgcolor: selectedSpeeds.includes(speed) ? '#14b8a6' : 'rgba(255,255,255,0.08)',
+                          bgcolor: selectedSpeeds.includes(speed) ? 'var(--accent-primary)' : 'rgba(255,255,255,0.08)',
                           color: selectedSpeeds.includes(speed) ? '#fff' : 'text.secondary',
                         }}
                       />
@@ -606,7 +606,7 @@ export default function LichessExplorerTab({
         <LinearProgress
           sx={{
             height: 2,
-            '& .MuiLinearProgress-bar': { bgcolor: '#14b8a6' },
+            '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' },
             bgcolor: 'rgba(20, 184, 166, 0.1)',
           }}
         />
@@ -684,7 +684,7 @@ export default function LichessExplorerTab({
                         sx={{
                           height: 18,
                           fontSize: 9,
-                          bgcolor: playerSpeeds.includes(speed) ? '#14b8a6' : 'rgba(255,255,255,0.08)',
+                          bgcolor: playerSpeeds.includes(speed) ? 'var(--accent-primary)' : 'rgba(255,255,255,0.08)',
                           color: playerSpeeds.includes(speed) ? '#fff' : 'text.secondary',
                         }}
                       />
@@ -747,7 +747,7 @@ export default function LichessExplorerTab({
             <LinearProgress
               sx={{
                 height: 2,
-                '& .MuiLinearProgress-bar': { bgcolor: '#14b8a6' },
+                '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' },
                 bgcolor: 'rgba(20, 184, 166, 0.1)',
               }}
             />

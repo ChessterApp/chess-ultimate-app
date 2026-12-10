@@ -39,13 +39,13 @@ function renderHtml(inviterName: string, acceptUrl: string): string {
       </p>
       <p style="margin:24px 0">
         <a href="${acceptUrl}"
-           style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;
+           style="display:inline-block;background:#9333ea;color:#fff;text-decoration:none;
                   padding:12px 20px;border-radius:8px;font-weight:600">
           Join family
         </a>
       </p>
       <p style="font-size:13px;color:#64748b">If the button doesn't work, copy this link:<br/>
-        <a href="${acceptUrl}" style="color:#2563eb;word-break:break-all">${acceptUrl}</a></p>
+        <a href="${acceptUrl}" style="color:#9333ea;word-break:break-all">${acceptUrl}</a></p>
       <p style="font-size:13px;color:#94a3b8">If you didn't expect this, you can safely ignore this email.</p>
     </td></tr>
   </table>

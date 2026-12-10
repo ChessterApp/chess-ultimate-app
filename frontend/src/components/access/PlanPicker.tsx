@@ -71,7 +71,7 @@ export default function PlanPicker() {
               }`}
             >
               {isYearly && (
-                <span className="absolute -top-2.5 right-4 rounded-full bg-green-500 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="absolute -top-2.5 right-4 rounded-full bg-purple-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
                   {t('upgrade.bestValue')}
                 </span>
               )}
@@ -80,7 +80,7 @@ export default function PlanPicker() {
                   {t(`upgrade.${key}`)}
                 </div>
                 {isYearly && (
-                  <div className="mt-0.5 text-xs font-medium text-green-600">
+                  <div className="mt-0.5 text-xs font-medium text-purple-600">
                     {t('upgrade.perMonth')}
                   </div>
                 )}

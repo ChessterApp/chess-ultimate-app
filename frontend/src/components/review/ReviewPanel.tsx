@@ -89,7 +89,7 @@ export default function ReviewPanel({
               fontWeight: 800,
               borderRadius: 999,
               color: '#ffffff',
-              background: '#14b8a6',
+              background: 'var(--accent-primary)',
               border: 'none',
               cursor: 'pointer',
             }}

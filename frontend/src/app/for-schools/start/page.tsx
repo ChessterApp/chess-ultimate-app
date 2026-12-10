@@ -34,7 +34,7 @@ export default function StepAccount() {
       >
         <div className="flex flex-col gap-3">
           <SignUpButton mode="modal">
-            <button className="rounded-lg bg-blue-600 px-4 py-2.5 text-white font-medium hover:bg-blue-700">
+            <button className="rounded-lg bg-purple-600 px-4 py-2.5 text-white font-medium hover:bg-purple-700">
               {t('signUpButton')}
             </button>
           </SignUpButton>
@@ -70,7 +70,7 @@ export default function StepAccount() {
             value={payload.full_name || ''}
             onChange={e => update({ full_name: e.target.value })}
             placeholder={t('fullNamePlaceholder')}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none"
           />
         </label>
         <label className="block">
@@ -82,7 +82,7 @@ export default function StepAccount() {
             value={payload.phone || ''}
             onChange={e => update({ phone: e.target.value })}
             placeholder={t('phonePlaceholder')}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none"
           />
           <p className="mt-1 text-xs text-gray-500">{t('phoneHelp')}</p>
         </label>

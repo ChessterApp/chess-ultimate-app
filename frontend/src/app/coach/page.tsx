@@ -1474,7 +1474,7 @@ export default function CoachPage() {
           </Link>
           <h1 className="text-base sm:text-lg font-semibold text-white whitespace-nowrap">{t('title')}</h1>
           {board.puzzleMode && (
-            <span className="text-xs px-2 py-0.5 bg-yellow-500/20 text-yellow-400 rounded">
+            <span className="text-xs px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded">
               {t('puzzleMode')}
             </span>
           )}

@@ -134,7 +134,7 @@ export default function BetaFeedbackForm() {
         <button
           type="button"
           onClick={reset}
-          className="mt-8 rounded-xl bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700"
+          className="mt-8 rounded-full bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700"
         >
           {t('sendAnother')}
         </button>
@@ -176,7 +176,7 @@ export default function BetaFeedbackForm() {
                 aria-label={t('ratingStar', { count: n })}
                 aria-pressed={rating === n}
                 onClick={() => setRating(rating === n ? null : n)}
-                className={`text-3xl leading-none ${rating && n <= rating ? 'text-amber-400' : 'text-gray-300'}`}
+                className={`text-3xl leading-none ${rating && n <= rating ? 'text-purple-400' : 'text-gray-300'}`}
               >
                 ★
               </button>
@@ -270,7 +270,7 @@ export default function BetaFeedbackForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="w-full rounded-xl bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
+          className="w-full rounded-full bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
         >
           {status === 'sending' ? t('submitting') : t('submit')}
         </button>

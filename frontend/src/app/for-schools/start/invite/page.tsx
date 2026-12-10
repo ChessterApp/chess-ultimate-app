@@ -213,7 +213,7 @@ export default function StepInvite() {
             onChange={e => setBulkText(e.target.value)}
             placeholder={t('pasteEmailsPlaceholder')}
             rows={3}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none"
           />
           <button
             type="button"
@@ -232,7 +232,7 @@ export default function StepInvite() {
             <button
               type="button"
               onClick={appendOne}
-              className="text-xs text-blue-600 hover:underline"
+              className="text-xs text-purple-600 hover:underline"
             >
               {t('addAnother')}
             </button>
@@ -248,7 +248,7 @@ export default function StepInvite() {
                   value={row.email}
                   placeholder={t('emailPlaceholder')}
                   onChange={e => patchRow(i, { email: e.target.value })}
-                  className="col-span-2 sm:col-span-1 min-w-0 rounded border border-gray-300 px-2 py-1.5 text-sm outline-none focus:border-blue-500"
+                  className="col-span-2 sm:col-span-1 min-w-0 rounded border border-gray-300 px-2 py-1.5 text-sm outline-none focus:border-purple-500"
                 />
                 <select
                   value={row.role}
@@ -280,13 +280,13 @@ export default function StepInvite() {
           type="button"
           onClick={sendInvites}
           disabled={!payload.organization_id || rows.length === 0 || sending}
-          className="rounded-lg bg-blue-600 px-4 py-2.5 text-white font-medium hover:bg-blue-700 disabled:bg-gray-300"
+          className="rounded-lg bg-purple-600 px-4 py-2.5 text-white font-medium hover:bg-purple-700 disabled:bg-gray-300"
         >
           {sending ? t('sending') : t('sendInvites', { count: rows.length })}
         </button>
 
         {tierError && (
-          <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="rounded-lg border border-purple-300 bg-purple-50 p-3 text-sm text-purple-900">
             {tierError}{' '}
             <a
               href="/admin/billing"

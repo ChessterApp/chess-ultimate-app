@@ -118,7 +118,7 @@ export default function PlayerSearch({ onSelect }: PlayerSearchProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('searchPlaceholder')}
-            className="w-full px-4 py-3 pl-12 pr-24 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full px-4 py-3 pl-12 pr-24 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           />
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
             <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@ export default function PlayerSearch({ onSelect }: PlayerSearchProps) {
           </div>
           <button
             type="submit"
-            className="absolute inset-y-0 right-0 px-4 flex items-center bg-orange-500 hover:bg-orange-600 text-white rounded-r-lg transition-colors"
+            className="absolute inset-y-0 right-0 px-4 flex items-center bg-purple-500 hover:bg-purple-600 text-white rounded-r-lg transition-colors"
           >
             {loading ? (
               <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
@@ -157,7 +157,7 @@ export default function PlayerSearch({ onSelect }: PlayerSearchProps) {
               <div>
                 <div className="flex items-center gap-2">
                   {player.title && (
-                    <span className="text-orange-600 dark:text-orange-400 font-semibold text-sm">
+                    <span className="text-purple-600 dark:text-purple-400 font-semibold text-sm">
                       {player.title}
                     </span>
                   )}

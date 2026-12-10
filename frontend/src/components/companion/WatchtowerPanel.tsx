@@ -130,7 +130,7 @@ export default function WatchtowerPanel() {
           {feedback && (
             <p
               className={`mt-3 text-center text-sm font-medium ${
-                feedback === 'correct' ? 'text-green-600' : 'text-amber-600'
+                feedback === 'correct' ? 'text-green-600' : 'text-purple-600'
               }`}
             >
               {feedback === 'correct' ? t('watchtower.correct') : t('watchtower.incorrect')}
@@ -166,7 +166,7 @@ export default function WatchtowerPanel() {
                   setActive(n);
                   setFeedback(null);
                 }}
-                className="shrink-0 rounded-full bg-green-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-green-700"
+                className="shrink-0 rounded-full bg-purple-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-purple-700"
               >
                 {n.completed ? t('watchtower.replay') : t('watchtower.play')}
               </button>

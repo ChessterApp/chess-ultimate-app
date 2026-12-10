@@ -178,9 +178,9 @@ export default function ChessComExplorerTab({
             fontSize: 11,
             fontWeight: 600,
             textTransform: 'none',
-            bgcolor: '#14b8a6',
+            bgcolor: 'var(--accent-primary)',
             color: '#fff',
-            '&:hover': { bgcolor: '#0d9488' },
+            '&:hover': { bgcolor: 'var(--accent-primary-strong)' },
             '&:disabled': { bgcolor: 'rgba(20, 184, 166, 0.3)' },
             px: 1.5,
           }}
@@ -340,7 +340,7 @@ export default function ChessComExplorerTab({
           <LinearProgress
             sx={{
               height: 2,
-              '& .MuiLinearProgress-bar': { bgcolor: '#14b8a6' },
+              '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' },
               bgcolor: 'rgba(20, 184, 166, 0.1)',
             }}
           />
@@ -373,14 +373,14 @@ export default function ChessComExplorerTab({
       {searchUsername && !error && positionFilterActive && (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
           <Chip
-            icon={<MyLocation sx={{ fontSize: 12, '&&': { color: '#14b8a6' } }} />}
+            icon={<MyLocation sx={{ fontSize: 12, '&&': { color: 'var(--accent-primary)' } }} />}
             label={t('explorer.chesscom.filteredByPosition')}
             size="small"
             sx={{
               height: 20,
               fontSize: 11,
               bgcolor: 'rgba(20, 184, 166, 0.15)',
-              color: '#14b8a6',
+              color: 'var(--accent-primary)',
               border: '1px solid rgba(20, 184, 166, 0.3)',
               '& .MuiChip-icon': { ml: 0.5, mr: -0.25 },
             }}

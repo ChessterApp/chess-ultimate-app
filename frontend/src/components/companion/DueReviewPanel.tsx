@@ -143,7 +143,7 @@ export default function DueReviewPanel() {
           {feedback && (
             <p
               className={`mt-3 text-center text-sm font-medium ${
-                feedback === 'correct' ? 'text-green-600' : 'text-amber-600'
+                feedback === 'correct' ? 'text-green-600' : 'text-purple-600'
               }`}
             >
               {feedback === 'correct' ? t('review.correct') : t('review.incorrect')}
@@ -185,7 +185,7 @@ export default function DueReviewPanel() {
                 type="button"
                 onClick={() => start(it.competency)}
                 disabled={busy}
-                className="shrink-0 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-50"
+                className="shrink-0 rounded-full bg-purple-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-purple-700 disabled:opacity-50"
               >
                 {t('review.start')}
               </button>

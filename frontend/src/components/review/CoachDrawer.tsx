@@ -224,7 +224,7 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
             borderBottom: '1px solid var(--review-card-border, rgba(148,163,184,0.12))',
           }}
         >
-          <span className="review-heading" style={{ fontWeight: 800, fontSize: 15, color: '#14b8a6' }}>
+          <span className="review-heading" style={{ fontWeight: 800, fontSize: 15, color: 'var(--accent-primary)' }}>
             ♞ {t('coach.drawer.title')}
           </span>
           <button
@@ -250,7 +250,7 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
                 borderRadius: 999,
                 fontSize: 12.5,
                 fontWeight: 700,
-                color: '#14b8a6',
+                color: 'var(--accent-primary)',
                 background: 'rgba(20, 184, 166, 0.12)',
                 border: '1px solid rgba(20, 184, 166, 0.35)',
               }}

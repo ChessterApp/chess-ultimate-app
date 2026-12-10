@@ -23,7 +23,7 @@ export default async function ForSchoolsLanding() {
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
             href="/for-schools/start"
-            className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-white font-semibold hover:bg-blue-700"
+            className="inline-flex items-center justify-center rounded-lg bg-purple-600 px-5 py-3 text-white font-semibold hover:bg-purple-700"
           >
             {t('ctaPrimary')}
           </Link>

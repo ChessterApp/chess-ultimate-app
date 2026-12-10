@@ -195,7 +195,7 @@ export default function Composer({
       {/* A game tool refused what was said: shown here, so a refusal never looks like a board that does not move. */}
       {voice.notice && (
         <div className="mb-2 flex justify-center">
-          <span data-testid="voice-notice-pill" className="rounded-full bg-amber-500/10 px-3 py-1 text-center text-xs text-amber-300">
+          <span data-testid="voice-notice-pill" className="rounded-full bg-(--coach-accent-soft) px-3 py-1 text-center text-xs text-(--coach-accent-text)">
             {voice.notice}
           </span>
         </div>
@@ -203,7 +203,7 @@ export default function Composer({
       {/* Monthly voice minutes ran out — text chat stays unlimited. */}
       {voice.quotaExhausted && (
         <div className="mb-2 flex justify-center">
-          <span data-testid="voice-quota-pill" className="rounded-full bg-amber-500/10 px-3 py-1 text-center text-xs text-amber-300">
+          <span data-testid="voice-quota-pill" className="rounded-full bg-(--coach-accent-soft) px-3 py-1 text-center text-xs text-(--coach-accent-text)">
             {t('voiceQuotaExhausted')}
           </span>
         </div>
@@ -214,7 +214,7 @@ export default function Composer({
           <span
             data-testid="voice-minutes-left"
             className={`rounded-full px-3 py-1 text-xs ${
-              voice.remainingSeconds <= 5 * 60 ? 'bg-amber-500/10 text-amber-300' : 'bg-(--coach-surface-2) text-(--coach-text)'
+              voice.remainingSeconds <= 5 * 60 ? 'bg-(--coach-accent-soft) text-(--coach-accent-text)' : 'bg-(--coach-surface-2) text-(--coach-text)'
             }`}
           >
             {t('voiceMinutesLeft', { minutes: Math.ceil(voice.remainingSeconds / 60) })}
@@ -222,7 +222,7 @@ export default function Composer({
         </div>
       )}
 
-      <div className="relative flex items-end gap-1 rounded-[26px] border border-(--coach-border) bg-(--coach-surface-2) p-1 transition-colors focus-within:border-(--coach-accent)">
+      <div className="relative flex items-end gap-1 rounded-control border border-(--coach-border) bg-(--coach-surface-2) p-1 transition-colors focus-within:border-(--coach-accent)">
         <button
           type="button"
           onClick={() => onAttachOpenChange(!attachOpen)}

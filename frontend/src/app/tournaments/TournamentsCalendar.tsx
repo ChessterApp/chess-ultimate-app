@@ -20,9 +20,9 @@ interface Tournament {
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    upcoming: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+    upcoming: 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300',
     registration_open: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-    in_progress: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300',
+    in_progress: 'bg-purple-600 text-white',
     completed: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300',
   };
 
@@ -204,7 +204,7 @@ export default function TournamentsCalendar() {
                 <Link
                   key={t.id}
                   href={`/tournaments/${t.id}`}
-                  className="block rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-blue-300 dark:hover:border-blue-600 transition-colors"
+                  className="block rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-purple-300 dark:hover:border-purple-600 transition-colors"
                 >
                   <div className="flex items-start justify-between">
                     <div>

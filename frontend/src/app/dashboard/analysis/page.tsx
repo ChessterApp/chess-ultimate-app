@@ -111,7 +111,7 @@ function RatingChart({ data }: { data: { date: number; rating: number }[] }) {
 // ─── Opening Bar ─────────────────────────────────────────────────────────────
 
 function OpeningBar({ opening }: { opening: OpeningStat }) {
-  const color = opening.winRate > 60 ? 'bg-green-500' : opening.winRate >= 40 ? 'bg-yellow-500' : 'bg-red-500';
+  const color = opening.winRate > 60 ? 'bg-green-500' : opening.winRate >= 40 ? 'bg-gray-400' : 'bg-red-500';
   return (
     <div className="mb-3">
       <div className="flex justify-between text-sm mb-1">

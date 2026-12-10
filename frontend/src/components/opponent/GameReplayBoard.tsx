@@ -314,7 +314,7 @@ export default function GameReplayBoard({
                 onClick={toggleAutoPlay}
                 className={`p-2 rounded-lg transition-colors ${
                   isAutoPlaying
-                    ? 'bg-orange-500 text-white hover:bg-orange-600'
+                    ? 'bg-purple-500 text-white hover:bg-purple-600'
                     : 'bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
                 title={t('replay.autoPlay')}
@@ -407,7 +407,7 @@ export default function GameReplayBoard({
                     onClick={() => goToMove(pair.whiteIndex)}
                     className={`px-1.5 py-0.5 rounded ${
                       currentMoveIndex === pair.whiteIndex
-                        ? 'bg-orange-500 text-white'
+                        ? 'bg-purple-500 text-white'
                         : 'hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white'
                     }`}
                   >
@@ -419,7 +419,7 @@ export default function GameReplayBoard({
                     onClick={() => goToMove(pair.blackIndex!)}
                     className={`px-1.5 py-0.5 rounded ml-1 ${
                       currentMoveIndex === pair.blackIndex
-                        ? 'bg-orange-500 text-white'
+                        ? 'bg-purple-500 text-white'
                         : 'hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white'
                     }`}
                   >

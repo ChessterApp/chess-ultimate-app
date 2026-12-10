@@ -95,7 +95,7 @@ export default function WeeklyGoalPanel() {
         aria-valuemax={goal.target}
       >
         <div
-          className="h-full rounded-full bg-emerald-500 transition-all"
+          className="h-full rounded-full bg-green-500 transition-all"
           style={{ width: `${pct}%` }}
         />
       </div>

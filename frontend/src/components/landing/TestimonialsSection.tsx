@@ -51,7 +51,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                   <p className="text-gray-600 italic">&quot;{testimonial.quote}&quot;</p>
                   <div className="mt-4 flex gap-1">
                     {[...Array(5)].map((_, i) => (
-                      <span key={i} className="text-yellow-400">★</span>
+                      <span key={i} className="text-purple-400">★</span>
                     ))}
                   </div>
                 </div>
@@ -88,7 +88,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
               <p className="text-gray-600 italic">&quot;{testimonial.quote}&quot;</p>
               <div className="mt-4 flex gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">★</span>
+                  <span key={i} className="text-purple-400">★</span>
                 ))}
               </div>
             </div>

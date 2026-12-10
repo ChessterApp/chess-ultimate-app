@@ -96,7 +96,7 @@ export default async function TournamentDetailPage({ params }: { params: Promise
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <Link href="/tournaments" className="text-sm text-blue-600 dark:text-blue-400 hover:underline mb-4 inline-block">
+      <Link href="/tournaments" className="text-sm text-purple-600 dark:text-purple-400 hover:underline mb-4 inline-block">
         &larr; All Tournaments
       </Link>
 

@@ -112,7 +112,7 @@ export default function StepBrand() {
                     })
                   }
                   className={`rounded-lg border p-2 text-left ${
-                    selected ? 'border-blue-600 ring-2 ring-blue-100' : 'border-gray-200'
+                    selected ? 'border-purple-600 ring-2 ring-purple-100' : 'border-gray-200'
                   }`}
                 >
                   <div className="flex gap-1 mb-1">
@@ -239,7 +239,7 @@ export default function StepBrand() {
             }
             onChange={e => update({ hero_headline: e.target.value })}
             placeholder={t('heroPlaceholder')}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none"
           />
         </label>
 

@@ -38,7 +38,7 @@ export default function CoachToggle({ isCoachMode, onToggle }: CoachToggleProps)
         onClick={() => onToggle(!isCoachMode)}
         className={`flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors ${
           isCoachMode
-            ? 'bg-indigo-600/30 text-indigo-300 border border-indigo-500/30'
+            ? 'bg-purple-600/30 text-purple-300 border border-purple-500/30'
             : 'bg-gray-700/50 text-gray-400 hover:bg-gray-700 hover:text-gray-300'
         }`}
         title={isCoachMode ? t('switchToRegular') : t('switchToCoach')}
@@ -49,7 +49,7 @@ export default function CoachToggle({ isCoachMode, onToggle }: CoachToggleProps)
       {isCoachMode && (
         <Link
           href="/coach"
-          className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+          className="text-xs text-purple-400 hover:text-purple-300 transition-colors"
           title={t('fullPageTooltip')}
         >
           {t('fullPage')}

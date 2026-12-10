@@ -134,7 +134,7 @@ function shortId(id: string | null): string {
 function StatusBadge({ status, label }: { status: LinkStatus; label: string }) {
   const cls: Record<string, string> = {
     verified: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-    pending: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+    pending: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
     frozen: 'bg-slate-200 text-slate-700 dark:bg-slate-700/40 dark:text-slate-300',
     revoked: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
   };
@@ -1039,7 +1039,7 @@ export default function ChessEmpirePanel() {
       {selected.size > 0 && (
         <div
           data-testid="bulk-actions"
-          className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-sm"
+          className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-sm"
         >
           <span className="text-gray-700 dark:text-gray-200">
             {t('bulkSelected', { count: selected.size })}
@@ -1079,7 +1079,7 @@ export default function ChessEmpirePanel() {
       {(data?.warnings?.length ?? 0) > 0 && (
         <div
           data-testid="roster-warnings"
-          className="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-300"
+          className="mb-3 rounded-lg border border-purple-300 bg-purple-50 px-3 py-2 text-sm text-purple-800 dark:border-purple-900/40 dark:bg-purple-900/20 dark:text-purple-300"
         >
           <div className="font-medium">{t('warningsTitle')}</div>
           <ul className="mt-1 list-disc pl-5">
@@ -1246,7 +1246,7 @@ export default function ChessEmpirePanel() {
                               href={`https://chess-empire.chessempire.kz/students/${row.externalStudentId}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-xs text-blue-600 hover:underline dark:text-blue-400"
+                              className="text-xs text-purple-600 hover:underline dark:text-purple-400"
                             >
                               {t('viewProfile')}
                             </a>

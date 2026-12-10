@@ -98,7 +98,7 @@ export default function TournamentRegisterPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-8">
-      <Link href={`/tournaments/${tournamentId}`} className="text-sm text-blue-600 dark:text-blue-400 hover:underline mb-4 inline-block">
+      <Link href={`/tournaments/${tournamentId}`} className="text-sm text-purple-600 dark:text-purple-400 hover:underline mb-4 inline-block">
         &larr; Back to Tournament
       </Link>
 
@@ -110,7 +110,7 @@ export default function TournamentRegisterPage() {
         {levelBlock && (
           <div
             role="alert"
-            className="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 p-3 text-sm text-amber-800 dark:text-amber-200"
+            className="rounded-lg border border-purple-300 bg-purple-50 dark:bg-purple-900/20 dark:border-purple-700 p-3 text-sm text-purple-800 dark:text-purple-200"
           >
             {levelBlock}
           </div>

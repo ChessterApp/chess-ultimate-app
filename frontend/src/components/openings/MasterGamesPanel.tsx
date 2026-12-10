@@ -80,7 +80,7 @@ export default function MasterGamesPanel({
       {/* Master Games (auto-fetched from TWIC) */}
       <Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.25 }}>
-          <Storage sx={{ fontSize: 14, color: '#14b8a6' }} />
+          <Storage sx={{ fontSize: 14, color: 'var(--accent-primary)' }} />
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', fontSize: 11 }}>
             {t('masterGames')}
           </Typography>
@@ -100,10 +100,10 @@ export default function MasterGamesPanel({
                 height: 20,
                 fontSize: 10,
                 bgcolor: 'rgba(20,184,166,0.14)',
-                color: '#14b8a6',
+                color: 'var(--accent-primary)',
                 border: '1px solid rgba(20,184,166,0.35)',
                 ml: masterGamesTotal > 0 ? 0.5 : 'auto',
-                '& .MuiChip-deleteIcon': { color: '#14b8a6', fontSize: 14, '&:hover': { color: '#0d9488' } },
+                '& .MuiChip-deleteIcon': { color: 'var(--accent-primary)', fontSize: 14, '&:hover': { color: 'var(--accent-primary-strong)' } },
               }}
             />
           )}
@@ -124,7 +124,7 @@ export default function MasterGamesPanel({
         {masterGames.length > 0 || masterGamesLoading ? (
           <Box sx={{ position: 'relative' }}>
             {masterGamesLoading && (
-              <LinearProgress sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, '& .MuiLinearProgress-bar': { bgcolor: '#14b8a6' }, bgcolor: 'transparent', zIndex: 1 }} />
+              <LinearProgress sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' }, bgcolor: 'transparent', zIndex: 1 }} />
             )}
             {masterGames.length === 0 && masterGamesLoading ? (
               <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, opacity: 0.5, py: 0.5, display: 'block' }}>

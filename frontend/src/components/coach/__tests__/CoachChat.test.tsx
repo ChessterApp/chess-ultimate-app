@@ -116,15 +116,15 @@ describe('CoachChat voice mode', () => {
     const label = screen.getByTestId('voice-minutes-left');
     expect(label.textContent).toContain('27 min left');
     // Above the 5-min threshold → not the warning styling.
-    expect(label.className).not.toContain('amber');
+    expect(label.className).not.toContain('coach-accent-soft');
   });
 
-  it('warns (amber) when ≤5 minutes remain', () => {
+  it('warns (accent tint) when ≤5 minutes remain', () => {
     live.ret = makeReturn({ status: 'listening', isActive: true, remainingSeconds: 180 });
     renderChat();
     const label = screen.getByTestId('voice-minutes-left');
     expect(label.textContent).toContain('3 min left');
-    expect(label.className).toContain('amber');
+    expect(label.className).toContain('coach-accent-soft');
   });
 
   it('does not show the minutes label when remaining is unknown (null)', () => {

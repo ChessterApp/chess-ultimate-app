@@ -164,7 +164,7 @@ export default function SuperAdminUsersPage() {
                 <Td>
                   <Link
                     href={`/super-admin/users/${u.clerk_id}`}
-                    className="text-blue-600 hover:underline"
+                    className="text-purple-600 hover:underline"
                   >
                     Open →
                   </Link>

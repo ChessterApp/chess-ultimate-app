@@ -74,14 +74,14 @@ export default function StepPlan() {
               onChange={e =>
                 update({ student_count_estimate: Number(e.target.value) })
               }
-              className="flex-1 accent-blue-600"
+              className="flex-1 accent-purple-600"
             />
             <span className="w-16 text-right font-semibold tabular-nums">
               {t('studentsSuffix', { count: studentEstimate })}
             </span>
           </div>
           {recommended && (
-            <p className="mt-2 text-xs text-blue-700">
+            <p className="mt-2 text-xs text-purple-700">
               {t.rich('recommended', {
                 tier: tiers?.[recommended].display_name ?? '',
                 b: chunks => <strong>{chunks}</strong>,
@@ -111,7 +111,7 @@ export default function StepPlan() {
                 : 'bg-white text-gray-700 border-gray-300'
             }`}
           >
-            {t('annual')} <span className="ml-1 text-green-500">{t('annualDiscount')}</span>
+            {t('annual')} <span className="ml-1 text-purple-500">{t('annualDiscount')}</span>
           </button>
         </div>
 
@@ -138,16 +138,16 @@ export default function StepPlan() {
                   }}
                   className={`text-left rounded-xl border p-4 transition-colors ${
                     isSelected
-                      ? 'border-blue-600 ring-2 ring-blue-200 bg-blue-50/30'
+                      ? 'border-purple-600 ring-2 ring-purple-200 bg-purple-50/30'
                       : isRecommended
-                      ? 'border-blue-300'
+                      ? 'border-purple-300'
                       : 'border-gray-200'
                   } hover:border-gray-400`}
                 >
                   <div className="flex items-baseline justify-between">
                     <span className="font-semibold">{tier.display_name}</span>
                     {isRecommended && (
-                      <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-blue-600 text-white">
+                      <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-purple-600 text-white">
                         {t('mostPopular')}
                       </span>
                     )}
@@ -179,7 +179,7 @@ export default function StepPlan() {
                           onChange={e =>
                             update({ sso_enabled: e.target.checked })
                           }
-                          className="h-3 w-3 accent-blue-600"
+                          className="h-3 w-3 accent-purple-600"
                           data-testid="sso-enabled-toggle"
                         />
                         {t('ssoToggle')}
@@ -189,7 +189,7 @@ export default function StepPlan() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={e => e.stopPropagation()}
-                        className="block text-xs text-blue-600 hover:underline"
+                        className="block text-xs text-purple-600 hover:underline"
                       >
                         {t('talkToSales')}
                       </a>

@@ -91,7 +91,7 @@ export default async function TournamentResultsPage({ params }: { params: Promis
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <Link href={`/tournaments/${id}`} className="text-sm text-blue-600 dark:text-blue-400 hover:underline mb-4 inline-block">
+      <Link href={`/tournaments/${id}`} className="text-sm text-purple-600 dark:text-purple-400 hover:underline mb-4 inline-block">
         &larr; Back to Tournament
       </Link>
 
@@ -120,7 +120,7 @@ export default async function TournamentResultsPage({ params }: { params: Promis
               </thead>
               <tbody>
                 {standings.map((s, i) => (
-                  <tr key={s.user_id} className={`border-b border-gray-100 dark:border-gray-700 last:border-0 ${i < 3 ? 'bg-yellow-50/50 dark:bg-yellow-900/10' : ''}`}>
+                  <tr key={s.user_id} className={`border-b border-gray-100 dark:border-gray-700 last:border-0 ${i < 3 ? 'bg-purple-50/50 dark:bg-purple-900/10' : ''}`}>
                     <td className="px-4 py-3 font-medium text-gray-900 dark:text-gray-100">{s.rank}</td>
                     <td className="px-4 py-3 text-gray-900 dark:text-gray-100">{s.user_id}</td>
                     <td className="px-4 py-3 text-center font-semibold text-gray-900 dark:text-gray-100">{s.score}</td>

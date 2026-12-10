@@ -43,7 +43,7 @@ export default function OpeningAnalysis({ openings }: OpeningAnalysisProps) {
           onClick={() => setActiveTab('white')}
           className={`flex-1 px-4 py-2 text-sm font-medium flex items-center justify-center gap-2 ${
             activeTab === 'white'
-              ? 'border-b-2 border-orange-500 text-orange-600 dark:text-orange-400'
+              ? 'border-b-2 border-purple-500 text-purple-600 dark:text-purple-400'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
           }`}
         >
@@ -54,7 +54,7 @@ export default function OpeningAnalysis({ openings }: OpeningAnalysisProps) {
           onClick={() => setActiveTab('black')}
           className={`flex-1 px-4 py-2 text-sm font-medium flex items-center justify-center gap-2 ${
             activeTab === 'black'
-              ? 'border-b-2 border-orange-500 text-orange-600 dark:text-orange-400'
+              ? 'border-b-2 border-purple-500 text-purple-600 dark:text-purple-400'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
           }`}
         >

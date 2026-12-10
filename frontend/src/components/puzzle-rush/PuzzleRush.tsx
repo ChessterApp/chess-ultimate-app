@@ -24,7 +24,7 @@ import { CoachToast, LOGO_SRC, ResultsGrid, ScoreTile, StrikesTile, TimerTile } 
 import styles from './PuzzleRush.module.css';
 
 const SIGN_IN_HREF = '/sign-in?redirect_url=/games/puzzlerush';
-const CONFETTI_COLORS = ['#14b8a6', '#0d9488', '#2dd4bf', '#f59e0b', '#ffffff'];
+const CONFETTI_COLORS = ['#9333ea', '#7e22ce', '#c084fc', '#e9d5ff', '#ffffff'];
 
 async function firePbConfetti() {
   const confetti = (await import('canvas-confetti')).default;

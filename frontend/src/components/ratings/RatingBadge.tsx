@@ -11,9 +11,9 @@ interface RatingBadgeProps {
 
 const LEAGUE_COLORS: Record<string, { bg: string; text: string }> = {
   C: { bg: 'bg-gray-100 dark:bg-gray-700', text: 'text-gray-700 dark:text-gray-300' },
-  B: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-700 dark:text-blue-300' },
-  A: { bg: 'bg-purple-100 dark:bg-purple-900/30', text: 'text-purple-700 dark:text-purple-300' },
-  Master: { bg: 'bg-yellow-100 dark:bg-yellow-900/30', text: 'text-yellow-700 dark:text-yellow-300' },
+  B: { bg: 'bg-purple-50 dark:bg-purple-900/20', text: 'text-purple-700 dark:text-purple-300' },
+  A: { bg: 'bg-purple-200 dark:bg-purple-800/50', text: 'text-purple-800 dark:text-purple-200' },
+  Master: { bg: 'bg-purple-600', text: 'text-white' },
 };
 
 const LEAGUE_ICONS: Record<string, string> = {

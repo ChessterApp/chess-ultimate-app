@@ -152,7 +152,7 @@ export default function FoxReveal({ mode, initialName, onHatch, onClose }: FoxRe
             <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">{t('hatch.subtitle')}</p>
             <CompanionAnimation state="greet" label={foxLabel} size={200} />
             {mode === 'hatch' && outcome?.reward_granted && (
-              <p className="mt-4 inline-block rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+              <p className="mt-4 inline-block rounded-full bg-purple-100 px-4 py-2 text-sm font-semibold text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
                 {t('hatch.reward', { xp: outcome.xp ?? 0, coins: outcome.coins ?? 0 })}
               </p>
             )}
