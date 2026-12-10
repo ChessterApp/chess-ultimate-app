@@ -196,7 +196,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
       {/* ≥ lg: a rail while collapsed — or while there is no chat yet, so an
           empty list never takes 320px from the board and the chat column. */}
       {(isCollapsed || sessions.length === 0) && (
-        <div className="w-16 h-full bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden lg:flex" data-testid="chat-sidebar-rail">
+        <div className="w-16 h-full bg-white backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden lg:flex" data-testid="chat-sidebar-rail">
           <div className="p-3">
             <button
               onClick={sessions.length === 0 ? onNewChat : onToggleCollapse}
@@ -214,7 +214,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
 
       {/* ≥ lg: expanded column */}
       {!isCollapsed && sessions.length > 0 && (
-        <div className="w-64 bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col h-full shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden lg:flex" data-testid="chat-sidebar-column">
+        <div className="w-64 bg-white backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col h-full shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden lg:flex" data-testid="chat-sidebar-column">
           {/* Header with New Chat and Collapse buttons */}
           <div className="p-4 border-b border-gray-200 dark:border-purple-500/20 space-y-2">
             <button
@@ -271,7 +271,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
       <aside
         aria-label="Chat sessions"
         aria-hidden={!mobileOpen}
-        className={`lg:hidden fixed inset-y-0 left-0 z-[60] w-80 max-w-[85vw] flex flex-col bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 shadow-xl transform transition-transform duration-200 ease-in-out ${
+        className={`lg:hidden fixed inset-y-0 left-0 z-[60] w-80 max-w-[85vw] flex flex-col bg-white backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 shadow-xl transform transition-transform duration-200 ease-in-out ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

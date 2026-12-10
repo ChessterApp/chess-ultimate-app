@@ -92,13 +92,13 @@ export default function ProfilePage() {
       {linked && <IdlePrefetch hrefs={LINKED_DESTINATIONS} />}
 
       {/* Profile Header */}
-      <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white">
-        <div className="container mx-auto px-4 py-8">
+      <div>
+        <div className="container mx-auto px-4 pt-6">
           <div className="flex items-center gap-4">
             {linked ? (
               <Avatar equipped={equipped} photoUrl={user.imageUrl} size={80} className="shrink-0" />
             ) : (
-              <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+              <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
                 {user.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={user.imageUrl} alt={displayName} className="w-full h-full object-cover" />
@@ -108,22 +108,22 @@ export default function ProfilePage() {
               </div>
             )}
             <div className="flex-1">
-              <h1 className="text-2xl font-bold">{displayName}</h1>
-              <p className="text-purple-200">{user.emailAddresses[0]?.emailAddress}</p>
+              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{displayName}</h1>
+              <p className="text-gray-500">{user.emailAddresses[0]?.emailAddress}</p>
               {linked && profile && (
                 <div className="flex items-center gap-3 mt-2 flex-wrap">
                   <XPDisplay xp={profile.xp} size="sm" />
                   {profile.rank && (
                     <>
-                      <span className="text-purple-200">•</span>
-                      <span className="text-sm text-purple-100">
+                      <span className="text-gray-300">•</span>
+                      <span className="text-sm text-gray-600">
                         {t('gamification.rankLabel')}: {rankName(profile.rank, locale)}
                       </span>
                     </>
                   )}
-                  <span className="text-purple-200">•</span>
-                  <span className="flex items-center gap-1 text-sm">
-                    <span className="text-yellow-300">🪙</span>
+                  <span className="text-gray-300">•</span>
+                  <span className="flex items-center gap-1 text-sm text-gray-600">
+                    <span>🪙</span>
                     <span>{profile.coins}</span>
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="h-3 w-full rounded-full bg-gray-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-purple-500 to-amber-400 transition-all"
+                    className="h-full rounded-full bg-purple-600 transition-all"
                     style={{ width: `${profile.rank_progress.pct}%` }}
                   />
                 </div>
@@ -195,12 +195,12 @@ export default function ProfilePage() {
                   <div className="text-3xl font-bold text-purple-600">{profile.stats.tournaments_played}</div>
                   <div className="text-sm text-gray-600">{t('gamification.tournaments')}</div>
                 </div>
-                <div className="bg-green-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-green-600">{profile.stats.wins_total}</div>
+                <div className="bg-purple-50 rounded-xl p-4 text-center">
+                  <div className="text-3xl font-bold text-purple-600">{profile.stats.wins_total}</div>
                   <div className="text-sm text-gray-600">{t('gamification.wins')}</div>
                 </div>
-                <div className="bg-yellow-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-yellow-600">{profile.coins}</div>
+                <div className="bg-purple-50 rounded-xl p-4 text-center">
+                  <div className="text-3xl font-bold text-purple-600">{profile.coins}</div>
                   <div className="text-sm text-gray-600">{t('gamification.coins')}</div>
                 </div>
               </div>
@@ -263,7 +263,7 @@ export default function ProfilePage() {
                   {profile.trophies.map((tr) => (
                     <div
                       key={tr.item_id}
-                      className="rounded-xl border border-amber-200 bg-amber-50 p-3 flex flex-col items-center text-center"
+                      className="rounded-xl border border-purple-200 bg-purple-50 p-3 flex flex-col items-center text-center"
                     >
                       {tr.art_url && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -273,7 +273,7 @@ export default function ProfilePage() {
                         {locale === 'ru' ? tr.name_ru : locale === 'kz' ? tr.name_kk : tr.name_en}
                       </div>
                       {tr.acquisition_note && (
-                        <div className="text-xs text-amber-700 mt-1">{tr.acquisition_note}</div>
+                        <div className="text-xs text-purple-700 mt-1">{tr.acquisition_note}</div>
                       )}
                     </div>
                   ))}

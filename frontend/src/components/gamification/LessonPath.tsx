@@ -35,63 +35,13 @@ interface LessonPathProps {
   onCeilingLockClick?: () => void;
 }
 
-const levelColors: Record<string, { bg: string; border: string; text: string; light: string; glow: string; gradient: string }> = {
-  beginner: {
-    bg: 'bg-green-500',
-    border: 'border-green-500',
-    text: 'text-green-600',
-    light: 'bg-green-100',
-    glow: 'shadow-green-400/50',
-    gradient: 'from-green-400 to-green-600',
-  },
-  intermediate: {
-    bg: 'bg-amber-500',
-    border: 'border-amber-500',
-    text: 'text-amber-600',
-    light: 'bg-amber-100',
-    glow: 'shadow-amber-400/50',
-    gradient: 'from-amber-400 to-amber-600',
-  },
-  advanced: {
-    bg: 'bg-red-500',
-    border: 'border-red-500',
-    text: 'text-red-600',
-    light: 'bg-red-100',
-    glow: 'shadow-red-400/50',
-    gradient: 'from-red-400 to-red-600',
-  },
-  master: {
-    bg: 'bg-purple-500',
-    border: 'border-purple-500',
-    text: 'text-purple-600',
-    light: 'bg-purple-100',
-    glow: 'shadow-purple-400/50',
-    gradient: 'from-purple-400 to-purple-600',
-  },
-  expert: {
-    bg: 'bg-amber-500',
-    border: 'border-amber-500',
-    text: 'text-amber-600',
-    light: 'bg-amber-100',
-    glow: 'shadow-amber-400/50',
-    gradient: 'from-amber-400 to-amber-600',
-  },
-  legendary: {
-    bg: 'bg-rose-500',
-    border: 'border-rose-500',
-    text: 'text-rose-600',
-    light: 'bg-rose-100',
-    glow: 'shadow-rose-400/50',
-    gradient: 'from-rose-400 to-rose-600',
-  },
-  grandmaster: {
-    bg: 'bg-indigo-500',
-    border: 'border-indigo-500',
-    text: 'text-indigo-600',
-    light: 'bg-indigo-100',
-    glow: 'shadow-indigo-400/50',
-    gradient: 'from-indigo-400 to-indigo-600',
-  },
+// One accent for every level — the level reads from its label and icon, not a hue.
+const pathColors = {
+  bg: 'bg-purple-600',
+  border: 'border-purple-500',
+  text: 'text-purple-600',
+  light: 'bg-purple-100',
+  glow: 'shadow-purple-400/50',
 };
 
 const levelIcons: Record<string, string> = {
@@ -145,7 +95,7 @@ export function LessonPath({ courses, courseSlug, ceilingHint, onCeilingLockClic
           {/* Section divider */}
           <div className="flex items-center gap-3 w-full max-w-xs mb-6 mt-2">
             <div className="flex-1 h-px bg-gray-200" />
-            <span className={`text-xs font-bold uppercase tracking-wider ${levelColors[group.level]?.text || 'text-gray-500'}`}>
+            <span className={`text-xs font-bold uppercase tracking-wider ${pathColors.text}`}>
               {levelIcons[group.level]} {t(group.level as any)}
             </span>
             <div className="flex-1 h-px bg-gray-200" />
@@ -213,7 +163,7 @@ interface CourseNodeProps {
 
 function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingHint, onCeilingLockClick }: CourseNodeProps) {
   const t = useTranslations('learn');
-  const colors = levelColors[course.level] || levelColors.beginner;
+  const colors = pathColors;
   const isCompleted = course.progress === 100;
   const icon = levelIcons[course.level] || '\u265F\uFE0E';
   const isCeilingLocked = !!course.isCeilingLocked;
@@ -234,7 +184,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
               ? 'bg-purple-50 cursor-pointer border-4 border-purple-200 hover:scale-105 active:scale-95'
               : 'bg-gray-200 cursor-not-allowed border-4 border-gray-300'
             : isCompleted
-            ? `bg-gradient-to-br ${colors.gradient} border-4 border-white shadow-lg`
+            ? `${colors.bg} border-4 border-white shadow-lg`
             : isCurrentActive
             ? `${colors.light} border-4 ${colors.border} shadow-lg ${colors.glow} animate-pulse`
             : `bg-white border-4 ${colors.border} hover:scale-105 active:scale-95 shadow-md`
@@ -299,7 +249,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
         <Link
           href={`/learn/${course.slug}`}
           {...warmHandlers(`/learn/${course.slug}`)}
-          className={`mt-2 px-5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r ${colors.gradient} shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all`}
+          className={`mt-2 px-5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white ${colors.bg} shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all`}
         >
           {course.progress > 0 ? t('continue') : t('start')}
         </Link>
@@ -326,7 +276,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
 interface LessonNodeProps {
   lesson: Lesson;
   courseSlug: string;
-  colors: typeof levelColors.beginner;
+  colors: typeof pathColors;
 }
 
 function LessonNode({ lesson, courseSlug, colors }: LessonNodeProps) {
@@ -380,7 +330,7 @@ interface HorizontalLessonPathProps {
 }
 
 export function HorizontalLessonPath({ lessons, courseSlug, level }: HorizontalLessonPathProps) {
-  const colors = levelColors[level] || levelColors.beginner;
+  const colors = pathColors;
 
   return (
     <div className="flex items-center gap-2 overflow-x-auto pb-2 px-4 -mx-4">

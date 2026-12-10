@@ -7,7 +7,7 @@ export default function OnboardingLayout({
 }) {
   return (
     <GameDataProvider>
-      <div className="min-h-screen bg-gradient-to-b from-purple-600 to-purple-800 safe-area-inset">
+      <div className="min-h-screen bg-purple-800 safe-area-inset">
         {children}
       </div>
     </GameDataProvider>

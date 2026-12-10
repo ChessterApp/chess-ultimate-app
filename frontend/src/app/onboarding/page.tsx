@@ -526,7 +526,7 @@ function StepUsername({ t, answers, setAnswers, onNext }: { t: any; answers: any
           <p className="text-red-500 text-sm font-medium">{t("username.notFound")}</p>
         )}
         {status === "error" && (
-          <p className="text-amber-600 text-sm font-medium">{t("username.error")}</p>
+          <p className="text-purple-600 text-sm font-medium">{t("username.error")}</p>
         )}
       </div>
       <button
@@ -1049,7 +1049,7 @@ function StepOpeningDNA({ t, answers, onNext }: { t: any; answers: any; onNext: 
   }, [phase, whiteOpenings.length, allOpenings]);
 
   const winRateColor = (wr: number) =>
-    wr > 60 ? 'text-green-600' : wr >= 40 ? 'text-amber-500' : 'text-red-500';
+    wr > 60 ? 'text-green-600' : wr >= 40 ? 'text-gray-500' : 'text-red-500';
 
   const renderSection = (
     title: string,
@@ -1406,8 +1406,8 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
               className={`relative rounded-2xl p-4 text-left transition-all border-2 ${
                 isYearly
                   ? isSelected
-                    ? "bg-gradient-to-br from-purple-900/80 to-purple-800/60 border-purple-400 scale-[1.02]"
-                    : "bg-gradient-to-br from-purple-900/60 to-purple-800/40 border-purple-500/50"
+                    ? "bg-purple-900/70 border-purple-400 scale-[1.02]"
+                    : "bg-purple-900/50 border-purple-500/50"
                   : isSelected
                     ? "bg-white/10 border-purple-400"
                     : "bg-white/5 border-white/10 opacity-75"
@@ -1415,7 +1415,7 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
             >
               {/* Best value badge */}
               {isYearly && (
-                <span className="absolute -top-2.5 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                <span className="absolute -top-2.5 right-3 bg-purple-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                   {t("paywall.bestValue")}
                 </span>
               )}
@@ -1433,10 +1433,10 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
                     )}
                   </div>
                   {isYearly && (
-                    <p className="text-green-300 text-xs mt-0.5">{t("paywall.perMonth")}</p>
+                    <p className="text-purple-200 text-xs mt-0.5">{t("paywall.perMonth")}</p>
                   )}
                   {isYearly && (
-                    <span className="inline-block mt-1 bg-green-500/20 text-green-300 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="inline-block mt-1 bg-white/10 text-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {t("paywall.freeTrial")}
                     </span>
                   )}

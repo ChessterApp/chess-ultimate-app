@@ -478,7 +478,7 @@ function SearchStep({
             onClick={onTrial}
             disabled={trialLoading}
             data-testid="welcome-trial-cta"
-            className="w-full rounded-2xl p-4 text-left bg-gradient-to-b from-purple-600 to-purple-700 text-white border-b-4 border-purple-800 hover:from-purple-500 hover:to-purple-600 active:border-b-2 active:translate-y-0.5 disabled:from-gray-300 disabled:to-gray-400 disabled:border-gray-400 disabled:active:border-b-4 disabled:active:translate-y-0 transition-all focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2"
+            className="w-full rounded-2xl p-4 text-left bg-purple-600 text-white border-b-4 border-purple-800 hover:bg-purple-500 active:border-b-2 active:translate-y-0.5 disabled:bg-gray-300 disabled:border-gray-400 disabled:active:border-b-4 disabled:active:translate-y-0 transition-all focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2"
           >
             <span className="flex items-center justify-between gap-3">
               <span className="font-bold uppercase tracking-wide whitespace-nowrap text-[clamp(0.75rem,3.8vw,1rem)]">

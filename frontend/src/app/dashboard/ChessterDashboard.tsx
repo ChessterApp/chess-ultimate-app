@@ -184,32 +184,28 @@ export default function ChessterDashboard({
       title: t('gamesHub.title'),
       description: t('gamesHub.subtitle'),
       icon: '♞',
-      href: '/games',
-      gradient: 'from-blue-500 to-blue-600'
+      href: '/games'
     },
     {
       id: 'coach',
       title: t('dashboard.coach'),
       description: t('dashboard.coachDesc'),
       icon: '🎓',
-      href: '/coach',
-      gradient: 'from-indigo-500 to-indigo-600'
+      href: '/coach'
     },
     {
       id: 'database',
       title: t('dashboard.database'),
       description: t('dashboard.databaseDesc'),
       icon: '📖',
-      href: '/database',
-      gradient: 'from-orange-500 to-orange-600'
+      href: '/database'
     },
     {
       id: 'play',
       title: t('dashboard.playBots'),
       description: t('dashboard.playBotsDesc'),
       icon: '🤖',
-      href: '/play',
-      gradient: 'from-green-500 to-green-600'
+      href: '/play'
     }
   ]
 
@@ -251,8 +247,8 @@ export default function ChessterDashboard({
   return (
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Header with streak and XP */}
-      <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white">
-        <div className="container mx-auto px-4 py-6">
+      <div>
+        <div className="container mx-auto px-4 pt-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
               <StreakMini streakDays={streakCount} />
@@ -260,8 +256,8 @@ export default function ChessterDashboard({
             </div>
           </div>
 
-          <h1 className="text-2xl font-bold">{greeting}</h1>
-          <p className="text-purple-200 mt-1">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{greeting}</h1>
+          <p className="text-gray-500 mt-1">
             {userXP.toLocaleString()} {t('gamification.xp')}
           </p>
         </div>
@@ -275,8 +271,8 @@ export default function ChessterDashboard({
 
       <div className="container mx-auto px-4 py-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:items-start">
         {backendHealthy === false && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-center md:col-span-2 lg:col-span-3">
-            <p className="text-amber-700 text-sm">
+          <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 mb-4 text-center md:col-span-2 lg:col-span-3">
+            <p className="text-purple-700 text-sm">
               ♞ Some features may be temporarily unavailable. We&apos;re working on it!
             </p>
           </div>
@@ -322,7 +318,7 @@ export default function ChessterDashboard({
                 <button
                   type="button"
                   onClick={refetchProgress}
-                  className="mt-3 px-4 py-2 rounded-lg bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition-colors active:scale-95"
+                  className="mt-3 px-4 py-2 rounded-full bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition-colors active:scale-95"
                 >
                   {t('dashboard.retry')}
                 </button>
@@ -336,12 +332,7 @@ export default function ChessterDashboard({
                   <span className="text-sm font-medium text-purple-600 uppercase tracking-wide">
                     {t('dashboard.continueLearning')}
                   </span>
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                    currentCourse.level === 'beginner' ? 'bg-green-100 text-green-700' :
-                    currentCourse.level === 'intermediate' ? 'bg-amber-100 text-amber-700' :
-                    currentCourse.level === 'master' ? 'bg-purple-100 text-purple-700' :
-                    'bg-red-100 text-red-700'
-                  }`}>
+                  <span className="px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-700">
                     {getLevelTranslation(currentCourse.level)}
                   </span>
                 </div>
@@ -351,7 +342,7 @@ export default function ChessterDashboard({
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-purple-500 to-purple-600 rounded-full transition-all duration-500"
+                      className="h-full bg-purple-600 rounded-full transition-all duration-500"
                       style={{ width: `${currentCourseProgress.pct}%` }}
                     />
                   </div>
@@ -390,9 +381,9 @@ export default function ChessterDashboard({
               <Link
                 key={tool.id}
                 href={tool.href}
-                className={`bg-gradient-to-br ${tool.gradient} text-white rounded-xl p-4 text-center hover:opacity-90 transition-opacity active:scale-95`}
+                className="bg-white border border-gray-200 text-gray-900 rounded-card p-4 text-center hover:border-purple-300 transition-colors active:scale-95"
               >
-                <div className="text-3xl mb-2">{tool.icon}</div>
+                <div className="text-3xl mb-2 text-purple-600">{tool.icon}</div>
                 <div className="text-sm font-medium leading-tight">{tool.title}</div>
               </Link>
             ))}
@@ -427,7 +418,7 @@ export default function ChessterDashboard({
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
                   {streakCount > 0 ? '✅' : '⏳'}
                 </div>
                 <div>
@@ -435,7 +426,7 @@ export default function ChessterDashboard({
                   <div className="text-sm text-gray-500">{t('dashboard.keepStreakAlive')}</div>
                 </div>
               </div>
-              <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+              <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
                 +5 {t('gamification.xp')}
               </span>
             </div>
@@ -457,7 +448,7 @@ export default function ChessterDashboard({
 
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
                   🧩
                 </div>
                 <div>
@@ -465,7 +456,7 @@ export default function ChessterDashboard({
                   <div className="text-sm text-gray-500">{t('dashboard.sharpenTactics')}</div>
                 </div>
               </div>
-              <span className="text-xs font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded-full">
+              <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
                 +15 {t('gamification.xp')}
               </span>
             </div>

@@ -9,7 +9,7 @@ export default async function NotFound() {
   const logoSrc = org?.logoUrl || '/static/images/chesster-logo-v3.png';
   const brandName = org?.name || 'Chesster';
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-indigo-50">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center px-4 max-w-lg">
         <div className="mb-8 flex justify-center">
           <div className="relative">
@@ -37,7 +37,7 @@ export default async function NotFound() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center justify-center px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 active:scale-95"
           >
             {t('dashboard')}
           </Link>

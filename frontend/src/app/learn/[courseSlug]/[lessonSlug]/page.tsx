@@ -538,12 +538,12 @@ export default function LessonPage() {
             {t(error ?? 'lesson.signInRequired')}
           </div>
           <SignInButton mode="modal">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition-colors">
+            <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded transition-colors">
               {t('common.signIn')}
             </button>
           </SignInButton>
           <div className="mt-4">
-            <Link href={`/learn/${courseSlug}`} className="text-blue-600 hover:underline">
+            <Link href={`/learn/${courseSlug}`} className="text-purple-600 hover:underline">
               ← {t('lesson.backToCourse')}
             </Link>
           </div>
@@ -557,7 +557,7 @@ export default function LessonPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="text-xl text-red-500 mb-4">{t('lesson.notFound')}</div>
-          <Link href={`/learn/${courseSlug}`} className="text-blue-600 hover:underline">
+          <Link href={`/learn/${courseSlug}`} className="text-purple-600 hover:underline">
             ← {t('lesson.backToCourse')}
           </Link>
         </div>
@@ -570,7 +570,7 @@ export default function LessonPage() {
       <Breadcrumbs />
       <Link
         href={`/learn/${courseSlug}`}
-        className="inline-block text-blue-600 hover:underline mb-4"
+        className="inline-block text-purple-600 hover:underline mb-4"
       >
         ← {t('lesson.backTo', { course: lesson.course_title || t('lesson.course') })}
       </Link>
@@ -580,13 +580,7 @@ export default function LessonPage() {
         <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
           <h1 className="text-3xl font-bold mb-4">{lesson.title}</h1>
 
-          <span className={`inline-block px-3 py-1 rounded-full text-sm mb-6 ${
-            lesson.lesson_type === 'theory'
-              ? 'bg-blue-100 text-blue-800'
-              : lesson.lesson_type === 'exercise'
-              ? 'bg-yellow-100 text-yellow-800'
-              : 'bg-purple-100 text-purple-800'
-          }`}>
+          <span className="inline-block px-3 py-1 rounded-full text-sm mb-6 bg-purple-100 text-purple-800">
             {t(`course.lessonTypes.${lesson.lesson_type}`)}
           </span>
 
@@ -648,7 +642,7 @@ export default function LessonPage() {
           <button
             onClick={completeLessonAndRedirect}
             disabled={completingLesson || !canComplete}
-            className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-4 px-6 rounded-xl transition-all shadow-lg hover:shadow-xl active:scale-98 disabled:opacity-50 flex items-center justify-center gap-3"
+            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-full transition-all shadow-lg hover:shadow-xl active:scale-98 disabled:opacity-50 flex items-center justify-center gap-3"
           >
             {completingLesson ? (
               <>
@@ -677,10 +671,10 @@ export default function LessonPage() {
             onClick={() => setIsChatExpanded(!isChatExpanded)}
           >
             <div className="flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-blue-600" />
+              <MessageCircle className="w-5 h-5 text-purple-600" />
               <h2 className="text-xl font-bold">{t('lesson.aiTutor')}</h2>
               {!isChatExpanded && messages.length > 0 && (
-                <span className="bg-blue-100 text-blue-600 text-xs font-medium px-2 py-0.5 rounded-full">
+                <span className="bg-purple-100 text-purple-600 text-xs font-medium px-2 py-0.5 rounded-full">
                   {messages.length}
                 </span>
               )}
@@ -718,7 +712,7 @@ export default function LessonPage() {
                       key={idx}
                       className={`p-3 rounded-lg ${
                         msg.role === 'user'
-                          ? 'bg-blue-100 dark:bg-blue-900 ml-8'
+                          ? 'bg-purple-100 dark:bg-purple-900 ml-8'
                           : 'bg-gray-100 dark:bg-gray-700 mr-8'
                       }`}
                     >
@@ -757,13 +751,13 @@ export default function LessonPage() {
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
               placeholder={t('lesson.askQuestion')}
               enterKeyHint="send"
-              className="flex-1 min-w-0 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600"
+              className="flex-1 min-w-0 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:border-gray-600"
               disabled={sendingMessage}
             />
             <button
               onClick={sendMessage}
               disabled={sendingMessage || !inputMessage.trim()}
-              className="shrink-0 bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-6 py-2 rounded-lg transition-colors disabled:opacity-50"
+              className="shrink-0 bg-purple-600 hover:bg-purple-700 text-white px-4 md:px-6 py-2 rounded-lg transition-colors disabled:opacity-50"
             >
               {t('lesson.send')}
             </button>

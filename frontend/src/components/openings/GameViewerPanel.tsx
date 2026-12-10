@@ -467,8 +467,8 @@ export default function GameViewerPanel({
               textTransform: 'none',
               fontSize: 12,
               fontWeight: 600,
-              background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
-              '&:hover': { background: 'linear-gradient(135deg, #6d28d9, #5b21b6)' },
+              background: 'var(--accent-primary)',
+              '&:hover': { background: 'var(--accent-primary-strong)' },
             }}
           >
             {t('myGames.autoSave.saveNow')}

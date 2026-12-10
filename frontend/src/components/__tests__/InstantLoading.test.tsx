@@ -157,13 +157,13 @@ describe('Layout stability', () => {
     expect(containerStyle).toBe('min-h-screen');
   });
 
-  it('loading pages preserve background gradient', () => {
-    const bgClasses = 'bg-gradient-to-b from-purple-50 to-white dark:from-[#141414] dark:to-[#141414]';
-    expect(bgClasses).toContain('bg-gradient-to-b');
-    expect(bgClasses).toContain('dark:from-[#141414]');
+  it('loading pages keep the flat page background', () => {
+    const bgClasses = 'bg-gray-50 dark:bg-[#141414]';
+    expect(bgClasses).toContain('bg-gray-50');
+    expect(bgClasses).toContain('dark:bg-[#141414]');
   });
 
-  it('settings loading preserves gradient header height', () => {
+  it('settings loading preserves header height', () => {
     const headerHeight = 'h-[76px]';
     expect(headerHeight).toBe('h-[76px]');
   });

@@ -746,10 +746,6 @@ export default function PGNUploaderPage() {
                   color: 'var(--text-primary)',
                   fontWeight: 700,
                   fontSize: { xs: "1.5rem", sm: "2rem", md: "2.5rem", lg: "3rem" },
-                  background: 'linear-gradient(45deg, #8B5CF6, #A78BFA)',
-                  backgroundClip: "text",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
                 }}
               >
                 Chess Analysis with Chesster

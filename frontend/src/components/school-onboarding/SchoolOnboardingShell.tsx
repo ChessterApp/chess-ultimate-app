@@ -136,7 +136,7 @@ export function SchoolOnboardingShell({
         </section>
 
         {!hidePreview && (
-          <aside className="bg-gradient-to-br from-slate-50 to-slate-100 p-6 sm:p-10 hidden lg:block">
+          <aside className="bg-slate-50 p-6 sm:p-10 hidden lg:block">
             <div className="sticky top-6">{preview}</div>
           </aside>
         )}
@@ -158,7 +158,7 @@ export function SchoolOnboardingShell({
           type="button"
           disabled={!canAdvance}
           onClick={handleNext}
-          className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-white font-semibold hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed min-h-[44px]"
+          className="inline-flex items-center justify-center rounded-lg bg-purple-600 px-5 py-3 text-white font-semibold hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed min-h-[44px]"
         >
           {resolvedNextLabel}
         </button>

@@ -74,10 +74,10 @@ export default function CupPage() {
         </div>
       ) : (
         <>
-          <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white rounded-2xl p-5 mb-6">
+          <div className="bg-purple-700 text-white rounded-2xl p-5 mb-6">
             <div className="text-lg font-bold">{season.name}</div>
             {season.frozen ? (
-              <div className="text-sm text-amber-200 mt-1">❄️ {t('cup.frozen')}</div>
+              <div className="text-sm text-purple-200 mt-1">❄️ {t('cup.frozen')}</div>
             ) : (
               <div className="text-sm text-purple-100 mt-1">
                 {t('legion.season')}: {daysLeft(season.ends_at)}d
@@ -97,7 +97,7 @@ export default function CupPage() {
               <div
                 key={row.legion.id}
                 className={`flex items-center gap-3 bg-white rounded-xl border p-3 ${
-                  row.place === 1 ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'
+                  row.place === 1 ? 'border-purple-300 ring-1 ring-purple-200' : 'border-gray-200'
                 }`}
               >
                 <div className="w-7 text-center font-bold text-gray-400">{row.place}</div>
@@ -133,7 +133,7 @@ export default function CupPage() {
               <div key={s.id} className="flex items-center gap-3 bg-white rounded-xl border border-gray-200 p-3">
                 <div className="flex-1 text-sm font-medium text-gray-800">{s.name}</div>
                 {s.winner ? (
-                  <div className="flex items-center gap-2 text-sm text-amber-700">
+                  <div className="flex items-center gap-2 text-sm text-purple-700">
                     {s.winner.crest_url && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={s.winner.crest_url} alt="" className="w-6 h-6" />

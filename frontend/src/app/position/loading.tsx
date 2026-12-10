@@ -2,11 +2,11 @@ import { INSTANT_LOADING } from '@/lib/feature-flags';
 
 export default function Loading() {
   if (INSTANT_LOADING) {
-    return <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white dark:from-[#141414] dark:to-[#141414] p-4 pb-20" />;
+    return <div className="min-h-screen bg-gray-50 dark:bg-[#141414] p-4 pb-20" />;
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white p-4 pb-20">
+    <div className="min-h-screen bg-gray-50 p-4 pb-20">
       <div className="animate-pulse flex flex-col lg:flex-row gap-4">
         {/* Board skeleton */}
         <div className="flex-shrink-0">

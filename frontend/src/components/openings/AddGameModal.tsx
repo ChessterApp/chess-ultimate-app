@@ -462,8 +462,8 @@ export default function AddGameModal({ open, onClose, onSave, boardPgn, boardHas
               fontSize: 12,
               textTransform: 'none',
               px: 3,
-              background: 'linear-gradient(135deg, #7c3aed, #6366f1)',
-              '&:hover': { background: 'linear-gradient(135deg, #6d28d9, #4f46e5)' },
+              background: 'var(--accent-primary)',
+              '&:hover': { background: 'var(--accent-primary-strong)' },
             }}
           >
             {saving ? <CircularProgress size={16} sx={{ color: '#fff' }} /> : t('myGames.save')}

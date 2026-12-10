@@ -94,15 +94,15 @@ export default function StartReviewButton({
   const skin: React.CSSProperties =
     variant === 'primary'
       ? {
-          background: 'linear-gradient(135deg,#14B8A6,#0d9488)',
+          background: 'var(--accent-primary)',
           color: '#fff',
           border: 'none',
-          boxShadow: allowed ? '0 4px 12px rgba(13,148,136,0.35)' : 'none',
+          boxShadow: allowed ? '0 4px 12px rgba(147,51,234,0.3)' : 'none',
         }
       : {
           background: 'transparent',
-          color: '#0d9488',
-          border: '2px solid #0d9488',
+          color: 'var(--accent-primary-text)',
+          border: '2px solid var(--accent-primary-text)',
         };
 
   return (

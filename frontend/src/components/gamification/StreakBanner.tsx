@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Flame } from 'lucide-react';
 
 interface StreakBannerProps {
   streakDays: number;
@@ -30,14 +31,14 @@ export function StreakBanner({
   // Tournament-week streak variant (CE surface / profile): weeks + next reward.
   if (unit === 'weeks') {
     return (
-      <div className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl p-4 text-white shadow-lg">
+      <div className="bg-white border border-gray-200 rounded-card p-4 text-gray-900">
         <div className="flex items-center gap-3">
-          <div className={`text-3xl ${streakDays > 0 ? 'animate-pulse' : 'opacity-50'}`}>🔥</div>
+          <StreakFlame active={streakDays > 0} />
           <div className="text-left">
             <div className="text-2xl font-bold">
               {streakDays} {t('weekStreak')}!
             </div>
-            <div className="text-sm text-orange-100">
+            <div className="text-sm text-gray-500">
               {nextMilestone
                 ? t('nextReward', { weeks: nextMilestone.weeks })
                 : streakDays > 0
@@ -72,25 +73,23 @@ export function StreakBanner({
   };
 
   return (
-    <div className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl p-4 text-white shadow-lg">
+    <div className="bg-white border border-gray-200 rounded-card p-4 text-gray-900">
       <button
         onClick={() => showCalendar && setIsExpanded(!isExpanded)}
         className="w-full flex items-center justify-between"
       >
         <div className="flex items-center gap-3">
-          <div className={`text-3xl ${streakDays > 0 ? 'animate-pulse' : 'opacity-50'}`}>
-            🔥
-          </div>
+          <StreakFlame active={streakDays > 0} />
           <div className="text-left">
             <div className="text-2xl font-bold">{streakDays} {t('dayStreak')}!</div>
-            <div className="text-sm text-orange-100">
+            <div className="text-sm text-gray-500">
               {isActiveToday ? t('streakProtected') : t('practiceToKeepStreak')}
             </div>
           </div>
         </div>
         {showCalendar && (
           <svg
-            className={`w-6 h-6 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+            className={`w-6 h-6 text-gray-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -101,19 +100,19 @@ export function StreakBanner({
       </button>
 
       {isExpanded && showCalendar && (
-        <div className="mt-4 pt-4 border-t border-orange-400">
-          <div className="text-sm text-orange-100 mb-2">{t('thisWeek')}</div>
+        <div className="mt-4 pt-4 border-t border-gray-100">
+          <div className="text-sm text-gray-500 mb-2">{t('thisWeek')}</div>
           <div className="flex justify-between">
             {getWeekDays().map((day, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
-                <span className="text-xs text-orange-200">{day.label}</span>
+                <span className="text-xs text-gray-500">{day.label}</span>
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                     day.isCompleted
-                      ? 'bg-white text-orange-500'
+                      ? 'bg-purple-600 text-white'
                       : day.isToday
-                      ? 'bg-orange-400 text-white ring-2 ring-white'
-                      : 'bg-orange-600/50 text-orange-200'
+                      ? 'bg-white text-gray-900 ring-2 ring-purple-500'
+                      : 'bg-gray-100 text-gray-500'
                   }`}
                 >
                   {day.isCompleted ? '✓' : day.date.getDate()}
@@ -127,10 +126,22 @@ export function StreakBanner({
   );
 }
 
+function StreakFlame({ active }: { active: boolean }) {
+  return (
+    <div
+      className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${
+        active ? 'bg-purple-100 text-purple-600' : 'bg-gray-100 text-gray-400'
+      }`}
+    >
+      <Flame className="w-6 h-6" aria-hidden />
+    </div>
+  );
+}
+
 export function StreakMini({ streakDays }: { streakDays: number }) {
   return (
-    <div className="flex items-center gap-1.5 text-orange-500 font-semibold">
-      <span className={streakDays > 0 ? '' : 'grayscale opacity-50'}>🔥</span>
+    <div className={`flex items-center gap-1.5 font-semibold ${streakDays > 0 ? 'text-purple-600' : 'text-gray-400'}`}>
+      <Flame className="w-5 h-5" aria-hidden />
       <span>{streakDays}</span>
     </div>
   );

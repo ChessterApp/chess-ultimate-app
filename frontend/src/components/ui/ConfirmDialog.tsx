@@ -30,22 +30,22 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         return {
           iconBg: 'bg-red-500/20',
           iconColor: 'text-red-400',
-          confirmBg: 'from-red-600 to-red-800 hover:from-red-500 hover:to-red-700',
+          confirmBg: 'bg-red-600 hover:bg-red-500',
           confirmShadow: 'shadow-red-900/50 hover:shadow-red-600/50',
         };
       case 'warning':
         return {
-          iconBg: 'bg-amber-500/20',
-          iconColor: 'text-amber-400',
-          confirmBg: 'from-amber-600 to-amber-800 hover:from-amber-500 hover:to-amber-700',
-          confirmShadow: 'shadow-amber-900/50 hover:shadow-amber-600/50',
+          iconBg: 'bg-purple-500/20',
+          iconColor: 'text-purple-400',
+          confirmBg: 'bg-purple-600 hover:bg-purple-500',
+          confirmShadow: 'shadow-purple-900/50 hover:shadow-purple-600/50',
         };
       case 'info':
       default:
         return {
           iconBg: 'bg-purple-500/20',
           iconColor: 'text-purple-400',
-          confirmBg: 'from-purple-600 to-purple-800 hover:from-purple-500 hover:to-purple-700',
+          confirmBg: 'bg-purple-600 hover:bg-purple-500',
           confirmShadow: 'shadow-purple-900/50 hover:shadow-purple-600/50',
         };
     }
@@ -100,7 +100,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         },
       }}
     >
-      <div className="bg-gradient-to-b from-purple-950/95 to-slate-900/95 backdrop-blur-xl border-2 border-purple-500/30 rounded-2xl shadow-2xl shadow-purple-900/50 overflow-hidden">
+      <div className="bg-slate-900/95 backdrop-blur-xl border border-purple-500/30 rounded-card shadow-2xl shadow-purple-900/50 overflow-hidden">
         {/* Header */}
         <div className="p-6 pb-4">
           <div className="flex items-start space-x-4">
@@ -125,13 +125,13 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <div className="px-6 pb-6 flex items-center justify-end space-x-3">
           <button
             onClick={onCancel}
-            className="px-5 py-2.5 rounded-lg bg-slate-800/50 hover:bg-slate-700/60 text-slate-300 hover:text-white text-sm font-medium transition-all duration-200 border border-purple-500/20 hover:border-purple-500/40"
+            className="px-5 py-2.5 rounded-full bg-slate-800/50 hover:bg-slate-700/60 text-slate-300 hover:text-white text-sm font-medium transition-all duration-200 border border-purple-500/20 hover:border-purple-500/40"
           >
             {cancelText}
           </button>
           <button
             onClick={onConfirm}
-            className={`px-5 py-2.5 rounded-lg bg-gradient-to-r ${styles.confirmBg} text-white text-sm font-medium transition-all duration-200 shadow-lg ${styles.confirmShadow} hover:scale-[1.02]`}
+            className={`px-5 py-2.5 rounded-full ${styles.confirmBg} text-white text-sm font-medium transition-all duration-200 shadow-lg ${styles.confirmShadow} hover:scale-[1.02]`}
           >
             {confirmText}
           </button>

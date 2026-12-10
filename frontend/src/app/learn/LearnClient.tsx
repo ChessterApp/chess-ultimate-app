@@ -115,7 +115,7 @@ export default function LearnClient({
             {t('learn.signInPrompt')}
           </p>
           <SignInButton mode="modal">
-            <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors">
+            <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-full transition-colors">
               {t('learn.signInToLearn')}
             </button>
           </SignInButton>
@@ -127,10 +127,10 @@ export default function LearnClient({
   return (
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Header */}
-      <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white">
-        <div className="max-w-[600px] mx-auto px-4 py-6">
-          <h1 className="text-2xl font-bold">{t('learn.title')}</h1>
-          <p className="text-purple-200 mt-1">{t('learn.subtitle')}</p>
+      <div>
+        <div className="max-w-[600px] mx-auto px-4 pt-6">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('learn.title')}</h1>
+          <p className="text-gray-500 mt-1">{t('learn.subtitle')}</p>
         </div>
       </div>
 

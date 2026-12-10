@@ -11,11 +11,11 @@ const BLOCK = 'bg-gray-200 dark:bg-gray-700';
  */
 export default function SectionSkeleton({ variant = 'list' }: { variant?: SectionSkeletonVariant }) {
   if (INSTANT_LOADING) {
-    return <div data-testid="section-skeleton" className="min-h-screen bg-gradient-to-b from-purple-50 to-white dark:from-[#141414] dark:to-[#141414] p-4 pb-20" />;
+    return <div data-testid="section-skeleton" className="min-h-screen bg-gray-50 dark:bg-[#141414] p-4 pb-20" />;
   }
 
   return (
-    <div data-testid="section-skeleton" className="min-h-screen bg-gradient-to-b from-purple-50 to-white dark:from-[#141414] dark:to-[#141414] p-4 pb-20">
+    <div data-testid="section-skeleton" className="min-h-screen bg-gray-50 dark:bg-[#141414] p-4 pb-20">
       {variant === 'board' ? (
         <div className="animate-pulse flex flex-col lg:flex-row items-center lg:items-start gap-4">
           <div className={`aspect-square w-full max-w-[480px] ${BLOCK} rounded-xl`} />

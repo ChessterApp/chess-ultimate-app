@@ -34,7 +34,7 @@ export function Avatar({ equipped, photoUrl, size = 160, className = '' }: Avata
   const hasBackground = !!equipped.background?.art_url;
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200 ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-slate-100 ${className}`}
       style={{ width: size, height: size }}
       data-testid="gamification-avatar"
     >

@@ -62,27 +62,27 @@ export function CelebrationOverlay({
 
   const typeConfig: Record<CelebrationType, { bg: string; iconDefault: string; mascotMood: 'celebrating' | 'happy' }> = {
     levelUp: {
-      bg: 'from-purple-500 to-purple-700',
+      bg: 'bg-purple-700',
       iconDefault: '🎉',
       mascotMood: 'celebrating',
     },
     achievement: {
-      bg: 'from-amber-500 to-orange-600',
+      bg: 'bg-purple-700',
       iconDefault: '🏆',
       mascotMood: 'celebrating',
     },
     streak: {
-      bg: 'from-orange-500 to-red-500',
+      bg: 'bg-purple-700',
       iconDefault: '🔥',
       mascotMood: 'celebrating',
     },
     lessonComplete: {
-      bg: 'from-green-500 to-emerald-600',
+      bg: 'bg-green-600',
       iconDefault: '✅',
       mascotMood: 'happy',
     },
     courseComplete: {
-      bg: 'from-blue-500 to-indigo-600',
+      bg: 'bg-purple-700',
       iconDefault: '🎓',
       mascotMood: 'celebrating',
     },
@@ -119,7 +119,7 @@ export function CelebrationOverlay({
 
       {/* Content */}
       <div
-        className={`relative bg-gradient-to-br ${config.bg} rounded-3xl p-8 mx-4 max-w-sm w-full text-center text-white shadow-2xl transform transition-all duration-300 ${
+        className={`relative ${config.bg} rounded-card p-8 mx-4 max-w-sm w-full text-center text-white shadow-2xl transform transition-all duration-300 ${
           isVisible ? 'scale-100 translate-y-0' : 'scale-90 translate-y-4'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -146,7 +146,7 @@ export function CelebrationOverlay({
         {/* XP Gained */}
         {xpGained && xpGained > 0 && (
           <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-4">
-            <svg className="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="w-5 h-5 text-purple-300" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
             </svg>
             <span className="font-bold">+{xpGained} {t('xp')}</span>
@@ -197,7 +197,7 @@ export function QuickCelebration({ message, icon = '🎉', xp, onComplete }: Qui
         <span className="text-2xl">{icon}</span>
         <span className="font-medium text-gray-800">{message}</span>
         {xp && xp > 0 && (
-          <span className="flex items-center gap-1 text-amber-500 font-bold">
+          <span className="flex items-center gap-1 text-purple-500 font-bold">
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
             </svg>

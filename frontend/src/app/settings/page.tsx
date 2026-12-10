@@ -34,21 +34,21 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Header */}
-      <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white">
-        <div className="container mx-auto px-4 py-6">
+      <div>
+        <div className="container mx-auto px-4 pt-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
               aria-label={t('back')}
-              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
+              className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <div>
-              <h1 className="text-2xl font-bold">{t('title')}</h1>
-              <p className="text-purple-200 text-sm">{t('subtitle')}</p>
+              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
+              <p className="text-gray-500 text-sm">{t('subtitle')}</p>
             </div>
           </div>
         </div>

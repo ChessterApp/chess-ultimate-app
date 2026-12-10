@@ -4,20 +4,20 @@ export default function Loading() {
   if (INSTANT_LOADING) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-[#141414] pb-24">
-        <div className="bg-gradient-to-br from-purple-600 to-purple-800 h-[76px]" />
+        <div className="h-[76px]" />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
-      <div className="bg-gradient-to-br from-purple-600 to-purple-800 text-white">
-        <div className="container mx-auto px-4 py-6">
+      <div>
+        <div className="container mx-auto px-4 pt-6">
           <div className="animate-pulse flex items-center gap-3">
-            <div className="w-9 h-9 bg-white/20 rounded-xl" />
+            <div className="w-9 h-9 bg-gray-200 rounded-full" />
             <div>
-              <div className="h-7 bg-white/20 rounded w-32 mb-1" />
-              <div className="h-4 bg-white/10 rounded w-48" />
+              <div className="h-9 bg-gray-200 rounded w-40 mb-1" />
+              <div className="h-4 bg-gray-200 rounded w-48" />
             </div>
           </div>
         </div>

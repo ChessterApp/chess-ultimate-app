@@ -34,7 +34,7 @@ const MascotPlaceholder = ({ size = 'lg', className = '', label = 'Mascot' }: { 
 
   return (
     <div className={`${sizes[size]} ${className} relative`}>
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-400/30 to-indigo-500/30 rounded-3xl border-4 border-dashed border-purple-300/50 flex items-center justify-center backdrop-blur-sm">
+      <div className="absolute inset-0 bg-purple-500/30 rounded-3xl border-4 border-dashed border-purple-300/50 flex items-center justify-center backdrop-blur-sm">
         <div className="text-center">
           <Image src="/static/images/chesster-logo-v3.png" alt="Chesster" width={64} height={64} className="w-12 h-12 md:w-16 md:h-16 mx-auto" />
           <p className="text-xs text-purple-200 mt-1 font-medium">{label}</p>
@@ -147,8 +147,8 @@ function ApexHomePage() {
         </div>
       </header>
 
-      {/* ===== HERO SECTION (Redesigned — gradient bg, prominent mascot, subtle animation) ===== */}
-      <section className="pt-20 min-h-[100dvh] lg:min-h-[90vh] flex items-center relative overflow-hidden bg-purple-600 lg:bg-gradient-to-br lg:from-purple-700 lg:via-indigo-600 lg:to-violet-800">
+      {/* ===== HERO SECTION (flat brand surface, prominent mascot, subtle animation) ===== */}
+      <section className="pt-20 min-h-[100dvh] lg:min-h-[90vh] flex items-center relative overflow-hidden bg-purple-700">
         {/* Animated background shapes */}
         <HeroAnimatedBackground />
 
@@ -158,7 +158,6 @@ function ApexHomePage() {
             {/* Mascot */}
             <div className="flex-shrink-0 flex justify-center lg:flex-1 lg:justify-end pt-4 lg:pt-0 lg:order-1">
               <div className="relative">
-                <div className="absolute inset-0 -m-8 bg-gradient-to-br from-purple-400/30 to-indigo-300/20 rounded-full blur-2xl" />
                 <div className="animate-bounce-slow relative">
                   <div className="bg-white rounded-full p-5 lg:p-6 shadow-xl">
                     <Image
@@ -179,9 +178,7 @@ function ApexHomePage() {
             {/* Text + CTAs */}
             <div className="flex-1 text-center lg:text-left lg:order-2 max-w-xl flex flex-col items-center lg:items-start">
               <h1 className="text-3xl sm:text-4xl lg:text-7xl font-extrabold text-white mb-3 lg:mb-6 leading-[1.1] lowercase tracking-tight">
-                <span className="bg-gradient-to-r from-white via-purple-100 to-indigo-200 bg-clip-text text-transparent">
-                  {t('landing.heroTitle')}
-                </span>
+                {t('landing.heroTitle')}
               </h1>
 
               <p className="text-base md:text-xl text-purple-100/90 mb-6 lg:mb-8 leading-relaxed">
@@ -326,7 +323,7 @@ function ApexHomePage() {
         </div>
       </section>
 
-      {/* ===== PRODUCT CARDS (Duolingo-style colorful grid) ===== */}
+      {/* ===== PRODUCT CARDS ===== */}
       <section className="py-20 bg-white hidden lg:block">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 text-center lowercase mb-12">
@@ -338,28 +335,28 @@ function ApexHomePage() {
               icon="📚"
               title={t('landing.explore.coursesTitle')}
               description={t('landing.explore.coursesDesc')}
-              color="bg-gradient-to-br from-purple-500 to-purple-700"
+              color="bg-purple-600"
               href="/learn"
             />
             <ProductCard
               icon="🧩"
               title={t('landing.explore.puzzlesTitle')}
               description={t('landing.explore.puzzlesDesc')}
-              color="bg-gradient-to-br from-indigo-500 to-indigo-700"
+              color="bg-purple-600"
               href="/puzzle"
             />
             <ProductCard
               icon="🔬"
               title={t('landing.explore.analysisTitle')}
               description={t('landing.explore.analysisDesc')}
-              color="bg-gradient-to-br from-violet-500 to-violet-700"
+              color="bg-purple-600"
               href="/position"
             />
             <ProductCard
               icon="🎯"
               title={t('landing.explore.gameReviewTitle')}
               description={t('landing.explore.gameReviewDesc')}
-              color="bg-gradient-to-br from-fuchsia-500 to-fuchsia-700"
+              color="bg-purple-600"
               href="/game"
             />
           </div>
@@ -370,7 +367,7 @@ function ApexHomePage() {
       <TestimonialsSection testimonials={testimonials} />
 
       {/* ===== FINAL CTA (Duolingo-style with mascot) ===== */}
-      <section className="py-20 bg-gradient-to-br from-purple-600 to-indigo-700 text-white relative overflow-hidden">
+      <section className="py-20 bg-purple-700 text-white relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute inset-0 opacity-10 hidden lg:block">
           <div className="absolute top-10 left-10"><Image src="/static/images/chesster-logo-v3.png" alt="" width={96} height={96} className="w-24 h-24 opacity-20" loading="lazy" /></div>

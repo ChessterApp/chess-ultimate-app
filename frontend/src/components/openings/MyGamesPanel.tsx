@@ -459,8 +459,8 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
               fontSize: 12,
               textTransform: 'none',
               py: 0.75,
-              background: 'linear-gradient(135deg, #7c3aed, #6366f1)',
-              '&:hover': { background: 'linear-gradient(135deg, #6d28d9, #4f46e5)' },
+              background: 'var(--accent-primary)',
+              '&:hover': { background: 'var(--accent-primary-strong)' },
             }}
           >
             {copying ? t('myGames.copyingShared') : t('myGames.copyShared')}

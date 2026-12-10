@@ -233,7 +233,7 @@ export default function AnalysisSection({
                   '&:focus-visible': { outline: `2px solid ${ACCENT}`, outlineOffset: -2 },
                 }}
               >
-                <Box sx={{ width: 3, alignSelf: 'stretch', borderRadius: 3, background: 'linear-gradient(#7c3aed, #6366f1)' }} />
+                <Box sx={{ width: 3, alignSelf: 'stretch', borderRadius: 3, background: 'var(--accent-primary)' }} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography
                     noWrap

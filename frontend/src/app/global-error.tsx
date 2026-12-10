@@ -31,7 +31,7 @@ export default function GlobalError({
   return (
     <html>
       <body>
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'system-ui, sans-serif', padding: '1rem', background: 'linear-gradient(to bottom, var(--primary-light, #EDE9FE), var(--surface-card, #FFFFFF))' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'system-ui, sans-serif', padding: '1rem', background: 'var(--surface-page, #fafaf9)' }}>
           <div style={{ textAlign: 'center', maxWidth: '400px' }}>
             <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>♞</div>
             <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--text-primary, #18181B)', marginBottom: '0.5rem' }}>Something went wrong</h2>

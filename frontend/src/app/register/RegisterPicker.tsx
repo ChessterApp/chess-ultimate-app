@@ -125,7 +125,7 @@ export default function RegisterPicker({ branches, online }: RegisterPickerProps
                 href={`/welcome/${encodeURIComponent(online.token)}`}
                 onClick={(e) => handleSelect(e, online.token)}
                 aria-pressed={selectedToken === online.token}
-                className={`block w-full rounded-2xl p-4 text-left bg-gradient-to-b from-purple-600 to-purple-700 text-white border-b-4 border-purple-800 hover:from-purple-500 hover:to-purple-600 active:border-b-2 active:translate-y-0.5 transition-all ${
+                className={`block w-full rounded-2xl p-4 text-left bg-purple-600 text-white border-b-4 border-purple-800 hover:bg-purple-500 active:border-b-2 active:translate-y-0.5 transition-all ${
                   selectedToken === online.token
                     ? 'ring-2 ring-purple-600 ring-offset-2'
                     : ''
