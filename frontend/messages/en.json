@@ -3921,5 +3921,32 @@
     "noGames": "No games found for this user",
     "userNotFound": "User not found",
     "fetchFailed": "Failed to fetch games"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "allLeagues": "All Leagues",
+    "filterC": "League C (under 1400)",
+    "filterB": "League B (1400–1799)",
+    "filterA": "League A (1800–2199)",
+    "filterMaster": "Master (2200+)",
+    "includeProvisional": "Include provisional",
+    "empty": "No rated players yet.",
+    "loading": "Loading…",
+    "player": "Player",
+    "league": "League",
+    "rating": "Rating",
+    "games": "Games",
+    "peak": "Peak",
+    "leagueC": "League C",
+    "leagueB": "League B",
+    "leagueA": "League A",
+    "leagueMaster": "Master"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "Looks like this move isn't on the board. Let's get you back to the game!",
+    "dashboard": "Go to Dashboard",
+    "puzzles": "Try Puzzles",
+    "home": "← Back to Home"
   }
 }

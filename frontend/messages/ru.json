@@ -605,7 +605,7 @@
   "analysis": {
     "tabs": {
       "analysis": "Анализ",
-      "aiChat": "AI Чат",
+      "aiChat": "ИИ-чат",
       "gamesDatabase": "База игр"
     },
     "sections": {
@@ -3921,5 +3921,32 @@
     "noGames": "У этого игрока не нашлось партий",
     "userNotFound": "Игрок не найден",
     "fetchFailed": "Не удалось загрузить партии"
+  },
+  "leaderboard": {
+    "title": "Рейтинг игроков",
+    "allLeagues": "Все лиги",
+    "filterC": "Лига C (до 1400)",
+    "filterB": "Лига B (1400–1799)",
+    "filterA": "Лига A (1800–2199)",
+    "filterMaster": "Мастер (2200+)",
+    "includeProvisional": "Показывать предварительный рейтинг",
+    "empty": "Пока нет игроков с рейтингом.",
+    "loading": "Загрузка…",
+    "player": "Игрок",
+    "league": "Лига",
+    "rating": "Рейтинг",
+    "games": "Партии",
+    "peak": "Лучший",
+    "leagueC": "Лига C",
+    "leagueB": "Лига B",
+    "leagueA": "Лига A",
+    "leagueMaster": "Мастер"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "body": "Такого хода на доске нет. Давайте вернёмся к игре!",
+    "dashboard": "На главную",
+    "puzzles": "Решать задачи",
+    "home": "← На стартовую страницу"
   }
 }

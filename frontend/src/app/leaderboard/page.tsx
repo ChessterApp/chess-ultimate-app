@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import Leaderboard from '@/components/ratings/Leaderboard';
 import { leaderboardQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
@@ -16,6 +17,7 @@ interface LeaderboardEntry {
 }
 
 export default function LeaderboardPage() {
+  const t = useTranslations('leaderboard');
   const [league, setLeague] = useState('');
   const [includeProvisional, setIncludeProvisional] = useState(false);
   const { data, isLoading: loading } = useQueryDef(
@@ -26,7 +28,7 @@ export default function LeaderboardPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Leaderboard</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('title')}</h1>
 
       {/* Filters */}
       <div className="flex items-center gap-4 mb-6">
@@ -35,11 +37,11 @@ export default function LeaderboardPage() {
           onChange={e => setLeague(e.target.value)}
           className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm"
         >
-          <option value="">All Leagues</option>
-          <option value="C">League C (&lt;1400)</option>
-          <option value="B">League B (1400-1799)</option>
-          <option value="A">League A (1800-2199)</option>
-          <option value="Master">Master (2200+)</option>
+          <option value="">{t('allLeagues')}</option>
+          <option value="C">{t('filterC')}</option>
+          <option value="B">{t('filterB')}</option>
+          <option value="A">{t('filterA')}</option>
+          <option value="Master">{t('filterMaster')}</option>
         </select>
 
         <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
@@ -49,7 +51,7 @@ export default function LeaderboardPage() {
             onChange={e => setIncludeProvisional(e.target.checked)}
             className="rounded border-gray-300 dark:border-gray-600"
           />
-          Include provisional
+          {t('includeProvisional')}
         </label>
       </div>
 

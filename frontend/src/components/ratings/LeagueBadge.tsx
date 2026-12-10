@@ -1,32 +1,34 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 interface LeagueBadgeProps {
   league: string;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
-const LEAGUE_CONFIG: Record<string, { label: string; color: string; bg: string; icon: string }> = {
+const LEAGUE_CONFIG: Record<string, { labelKey: string; color: string; bg: string; icon: string }> = {
   C: {
-    label: 'League C',
+    labelKey: 'leagueC',
     color: 'text-gray-700 dark:text-gray-300',
     bg: 'bg-gray-100 dark:bg-gray-700',
     icon: '\u2659',
   },
   B: {
-    label: 'League B',
+    labelKey: 'leagueB',
     color: 'text-blue-700 dark:text-blue-300',
     bg: 'bg-blue-100 dark:bg-blue-900/30',
     icon: '\u2658',
   },
   A: {
-    label: 'League A',
+    labelKey: 'leagueA',
     color: 'text-purple-700 dark:text-purple-300',
     bg: 'bg-purple-100 dark:bg-purple-900/30',
     icon: '\u2657',
   },
   Master: {
-    label: 'Master',
+    labelKey: 'leagueMaster',
     color: 'text-yellow-700 dark:text-yellow-300',
     bg: 'bg-yellow-100 dark:bg-yellow-900/30',
     icon: '\u2655',
@@ -40,13 +42,14 @@ const SIZES = {
 };
 
 export default function LeagueBadge({ league, size = 'sm', className = '' }: LeagueBadgeProps) {
+  const t = useTranslations('leaderboard');
   const config = LEAGUE_CONFIG[league] || LEAGUE_CONFIG.C;
   const sizeClass = SIZES[size];
 
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full font-medium ${config.bg} ${config.color} ${sizeClass} ${className}`}>
       <span>{config.icon}</span>
-      <span>{config.label}</span>
+      <span>{t(config.labelKey)}</span>
     </span>
   );
 }

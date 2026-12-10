@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 
 import { loadOrgFromHeaders } from '@/lib/org-from-headers';
 
 export default async function NotFound() {
   const org = await loadOrgFromHeaders();
+  const t = await getTranslations('notFound');
   const logoSrc = org?.logoUrl || '/static/images/chesster-logo-v3.png';
   const brandName = org?.name || 'Chesster';
   return (
@@ -25,10 +27,10 @@ export default async function NotFound() {
 
         {/* Message */}
         <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-          Page not found
+          {t('title')}
         </h1>
         <p className="text-gray-500 text-lg mb-10">
-          Looks like this move isn&apos;t on the board. Let&apos;s get you back to the game!
+          {t('body')}
         </p>
 
         {/* Navigation links */}
@@ -37,19 +39,19 @@ export default async function NotFound() {
             href="/dashboard"
             className="inline-flex items-center justify-center px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 active:scale-95"
           >
-            Go to Dashboard
+            {t('dashboard')}
           </Link>
           <Link
             href="/puzzle"
             className="inline-flex items-center justify-center px-8 py-3 bg-white border-2 border-purple-200 hover:border-purple-400 text-purple-600 font-semibold rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 transform hover:scale-105 active:scale-95"
           >
-            🧩 Try Puzzles
+            🧩 {t('puzzles')}
           </Link>
           <Link
             href="/"
             className="inline-flex items-center justify-center px-8 py-3 text-gray-600 hover:text-purple-600 font-medium rounded-2xl transition-colors duration-200"
           >
-            ← Back to Home
+            {t('home')}
           </Link>
         </div>
       </div>
