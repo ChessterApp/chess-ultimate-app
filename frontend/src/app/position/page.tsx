@@ -263,12 +263,15 @@ export default function PositionPage() {
       }}
     >
       <Box sx={{ px: { xs: 1, sm: 2 }, pt: 1 }}><Breadcrumbs /></Box>
-      <Box sx={{ display: "flex", flex: 1, position: "relative" }}>
+      {/* Below lg the chat list is a drawer behind a button above the board;
+          from lg it is a column (a rail while empty or collapsed). */}
+      <Box sx={{ display: "flex", flexDirection: { xs: "column", lg: "row" }, flex: 1, position: "relative" }}>
       {/* Chat Sidebar */}
       <Box
         sx={{
           flexShrink: 0,
-          transition: "all 0.3s ease",
+          px: { xs: 1, sm: 2, md: 3, lg: 0 },
+          pt: { xs: 1, lg: 0 },
         }}
       >
         <ChatSidebar
@@ -294,8 +297,9 @@ export default function PositionPage() {
         }}
       >
         <Stack direction={{ xs: "column", lg: "row" }} spacing={{ xs: 2, sm: 3, lg: 4 }}>
-        {/* Chessboard Section */}
-        <Box sx={{ flex: "0 0 auto", width: { xs: "100%", lg: "auto" }, display: "flex", justifyContent: "center" }}>
+        {/* Chessboard Section — gives way (the board is fitted to it) so the
+            chat column beside it keeps its minimum (audit 10.12: 180px). */}
+        <Box sx={{ flex: { xs: "0 0 auto", lg: "0 1 auto" }, minWidth: 0, width: { xs: "100%", lg: "auto" }, display: "flex", justifyContent: "center" }}>
           <AiChessboardPanel
             coachArrows={coachArrows}
             game={game}
@@ -320,7 +324,9 @@ export default function PositionPage() {
           />
         </Box>
 
-        <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
+        {/* 464px: the chat card's padding and mic/send buttons take ~164px, so
+            its input stays ≥ 300px wide (the placeholder no longer wraps). */}
+        <Box sx={{ flex: 1, minWidth: { xs: 0, lg: 464 }, width: "100%" }}>
           {editorMode && editorState ? (
             <EditorControls
               turn={editorState.turn}

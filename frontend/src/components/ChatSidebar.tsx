@@ -36,7 +36,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
   const [sessionToDelete, setSessionToDelete] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Lock body scroll while the mobile drawer is open
+  // Lock body scroll while the drawer is open
   useEffect(() => {
     if (!mobileOpen || typeof document === 'undefined') return;
     const prev = document.body.style.overflow;
@@ -64,7 +64,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
     setEditingTitle('');
   };
 
-  // On mobile, selecting or creating a chat should close the drawer
+  // Selecting or creating a chat in the drawer closes it
   const handleSelectSession = (sessionId: string) => {
     onSelectSession(sessionId);
     setMobileOpen(false);
@@ -139,7 +139,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
                     </div>
 
                     {/* Action buttons (always tappable on mobile, hover on desktop) */}
-                    <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 flex items-center space-x-1 ml-2 transition-opacity">
+                    <div className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 flex items-center space-x-1 ml-2 transition-opacity">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -193,14 +193,16 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
 
   return (
     <>
-      {/* Desktop: collapsed rail */}
-      {isCollapsed && (
-        <div className="w-16 bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden md:flex">
+      {/* ≥ lg: a rail while collapsed — or while there is no chat yet, so an
+          empty list never takes 320px from the board and the chat column. */}
+      {(isCollapsed || sessions.length === 0) && (
+        <div className="w-16 h-full bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden lg:flex" data-testid="chat-sidebar-rail">
           <div className="p-3">
             <button
-              onClick={onToggleCollapse}
+              onClick={sessions.length === 0 ? onNewChat : onToggleCollapse}
               className="w-full aspect-square flex items-center justify-center rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-all duration-300 shadow-lg hover:scale-105"
-              title="Expand Session Panel"
+              title={sessions.length === 0 ? t('analysis.newChat') : 'Expand Session Panel'}
+              aria-label={sessions.length === 0 ? t('analysis.newChat') : 'Expand Session Panel'}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -210,9 +212,9 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
         </div>
       )}
 
-      {/* Desktop: expanded sidebar */}
-      {!isCollapsed && (
-        <div className="w-80 bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col h-full shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden md:flex">
+      {/* ≥ lg: expanded column */}
+      {!isCollapsed && sessions.length > 0 && (
+        <div className="w-64 bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 flex-col h-full shadow-sm dark:shadow-2xl dark:shadow-purple-900/50 hidden lg:flex" data-testid="chat-sidebar-column">
           {/* Header with New Chat and Collapse buttons */}
           <div className="p-4 border-b border-gray-200 dark:border-purple-500/20 space-y-2">
             <button
@@ -241,33 +243,35 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
         </div>
       )}
 
-      {/* Mobile: floating trigger (44px+ touch target) */}
+      {/* Phones and tablets: an inline button in the page's flow (a floating
+          one sat on top of the analysis panel) opens the list as a drawer. */}
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
         aria-label="Open chat sessions"
         aria-expanded={mobileOpen}
-        className="md:hidden fixed bottom-20 left-4 z-40 h-12 w-12 flex items-center justify-center rounded-full bg-purple-600 hover:bg-purple-500 text-white shadow-lg"
+        className="lg:hidden min-h-11 px-4 inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium shadow-sm"
       >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
         </svg>
+        <span>{t('analysis.chatCount', { count: sessions.length })}</span>
       </button>
 
-      {/* Mobile: backdrop */}
+      {/* Drawer backdrop */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 z-[55] bg-black/50"
+          className="lg:hidden fixed inset-0 z-[55] bg-black/50"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Mobile: slide-in drawer */}
+      {/* Slide-in drawer */}
       <aside
         aria-label="Chat sessions"
         aria-hidden={!mobileOpen}
-        className={`md:hidden fixed inset-y-0 left-0 z-[60] w-80 max-w-[85vw] flex flex-col bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 shadow-xl transform transition-transform duration-200 ease-in-out ${
+        className={`lg:hidden fixed inset-y-0 left-0 z-[60] w-80 max-w-[85vw] flex flex-col bg-white dark:bg-gradient-to-b dark:from-purple-950/40 dark:to-slate-900/40 backdrop-blur-xl border-r border-gray-200 dark:border-purple-500/20 shadow-xl transform transition-transform duration-200 ease-in-out ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

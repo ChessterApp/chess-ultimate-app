@@ -71,6 +71,17 @@ import BoardEditor from "@/components/editor/BoardEditor";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useHaptic } from "@/hooks/useHaptic";
 import { coachArrowsFor, type CoachArrowsOnBoard } from "@/lib/coach/click-analysis";
+import { fitAnalysisBoard } from "@/lib/analysisBoardFit";
+
+// The mode chips above the board: a full 44px touch target, readable label.
+const MODE_CHIP_SX = {
+  height: 44,
+  borderRadius: 22,
+  fontSize: "0.8125rem",
+  fontWeight: 600,
+  cursor: "pointer",
+  "& .MuiChip-label": { px: 1.5 },
+} as const;
 
 interface AiChessboardPanelProps {
   fen: string;
@@ -175,7 +186,7 @@ export default function AiChessboardPanel({
   // Calculate responsive board size based on window width
   // Snap to nearest multiple of 8 so chessground's pixel-snapping doesn't create gaps
   const snapTo8 = (size: number) => Math.floor(size / 8) * 8;
-  const responsiveBoardSize = useMemo(() => {
+  const wantedBoardSize = useMemo(() => {
     if (windowWidth < 400) return snapTo8(windowWidth - 8); // Very small phones — full width
     if (windowWidth < 600) return snapTo8(windowWidth - 12); // Small phones — near full width
     if (windowWidth < 768) return snapTo8(Math.min(windowWidth - 24, 440)); // Large phones
@@ -216,6 +227,16 @@ export default function AiChessboardPanel({
     "board_ui_show_eval_bar",
     true
   );
+
+  // The width the panel's container really has (beside the app sidebar, the
+  // chat list and the chat column): the board is capped to it.
+  const [availableWidth, setAvailableWidth] = useState<number | null>(null);
+  const responsiveBoardSize = fitAnalysisBoard(wantedBoardSize, availableWidth, {
+    padding: windowWidth < 600 ? 4 : 16,
+    evalBar: showEvalBar && !puzzleMode,
+    // A fixed-height desktop panel scrolls: room for its 6px scrollbar.
+    scrollbar: windowWidth >= 1024 ? 6 : 0,
+  });
 
   const [showFen, setShowFen] = useLocalStorage<boolean>(
     "board_ui_show_fen",
@@ -385,6 +406,14 @@ export default function AiChessboardPanel({
 
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  useEffect(() => {
+    const parent = containerRef.current?.parentElement;
+    if (!parent || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => setAvailableWidth(parent.clientWidth));
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, [mounted]);
 
   // Effect to update game state when moves change
   useEffect(() => {
@@ -859,6 +888,7 @@ export default function AiChessboardPanel({
   return (
     <Box
       ref={containerRef}
+      data-testid="analysis-board-panel"
       sx={{
         width: typeof responsivePanelDimensions.width === 'number'
           ? `${responsivePanelDimensions.width}px`
@@ -913,19 +943,19 @@ export default function AiChessboardPanel({
             spacing={2}
             sx={{ mb: 1.5 }}
           >
-            {/* Mode tabs — show Analysis/Editor toggle only in default analysis mode */}
+            {/* Mode tabs — show Analysis/Editor toggle only in default analysis mode.
+                44px tall, 13px text: thumb-sized on phones (audit 10.12). */}
             {!puzzleMode && !playMode && !gameReviewMode ? (
-              <Stack direction="row" spacing={0.5}>
+              <Stack direction="row" spacing={0.5} sx={{ minWidth: 0, flexWrap: "wrap", rowGap: 0.5 }}>
                 <Chip
                   label={tEditor("analysisMode")}
-                  size="small"
                   onClick={() => onEditorModeChange?.(false)}
+                  aria-pressed={!editorMode}
+                  data-testid="mode-chip-analysis"
                   sx={{
+                    ...MODE_CHIP_SX,
                     backgroundColor: !editorMode ? `${modeInfo.color}20` : "transparent",
-                    color: !editorMode ? modeInfo.color : "text.disabled",
-                    fontSize: "0.65rem",
-                    fontWeight: 600,
-                    cursor: "pointer",
+                    color: !editorMode ? modeInfo.color : "text.secondary",
                     border: editorMode ? 1 : "none",
                     borderColor: editorMode ? "divider" : undefined,
                     "&:hover": { backgroundColor: !editorMode ? `${modeInfo.color}30` : "action.hover" },
@@ -933,14 +963,13 @@ export default function AiChessboardPanel({
                 />
                 <Chip
                   label={tEditor("editorMode")}
-                  size="small"
                   onClick={() => onEditorModeChange?.(true)}
+                  aria-pressed={editorMode}
+                  data-testid="mode-chip-editor"
                   sx={{
+                    ...MODE_CHIP_SX,
                     backgroundColor: editorMode ? "#1b5e2030" : "transparent",
-                    color: editorMode ? "success.light" : "text.disabled",
-                    fontSize: "0.65rem",
-                    fontWeight: 600,
-                    cursor: "pointer",
+                    color: editorMode ? "success.main" : "text.secondary",
                     border: !editorMode ? 1 : "none",
                     borderColor: !editorMode ? "divider" : undefined,
                     "&:hover": { backgroundColor: editorMode ? "rgba(27,94,32,0.25)" : "action.hover" },
@@ -950,20 +979,19 @@ export default function AiChessboardPanel({
             ) : (
               <Chip
                 label={modeInfo.label}
-                size="small"
                 sx={{
+                  ...MODE_CHIP_SX,
+                  cursor: "default",
                   backgroundColor: `${modeInfo.color}20`,
                   color: modeInfo.color,
-                  fontSize: "0.65rem",
-                  fontWeight: 600,
                 }}
               />
             )}
             <Box sx={{ flexGrow: 1 }} />
             <IconButton
               onClick={() => setSettingsOpen(true)}
-              sx={{ color: "text.primary", p: 0.5 }}
-              size="small"
+              sx={{ color: "text.primary", width: 44, height: 44, flexShrink: 0 }}
+              aria-label={tBoard("settingsTitle")}
             >
               <SettingsIcon fontSize="small" />
             </IconButton>

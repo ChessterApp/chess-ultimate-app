@@ -39,23 +39,45 @@ function renderSidebar(overrides: Partial<React.ComponentProps<typeof ChatSideba
   return { props, ...render(<ChatSidebar {...props} />) };
 }
 
+const getDrawer = (container: HTMLElement) =>
+  container.querySelector('aside[aria-label="Chat sessions"]') as HTMLElement;
+
 describe('ChatSidebar mobile drawer', () => {
   beforeEach(() => {
     document.body.style.overflow = '';
   });
 
-  it('renders a mobile trigger button (44px+ touch target)', () => {
+  it('renders an inline trigger below lg (44px+ touch target, not floating over the panel)', () => {
     renderSidebar();
     const trigger = screen.getByRole('button', { name: /open chat sessions/i });
-    expect(trigger).toBeTruthy();
-    expect(trigger.className).toContain('md:hidden');
-    // 44px+ touch target (h-12 w-12 = 48px)
-    expect(trigger.className).toMatch(/h-12/);
-    expect(trigger.className).toMatch(/w-12/);
+    expect(trigger.className).toContain('lg:hidden');
+    // 44px+ touch target (min-h-11 = 44px)
+    expect(trigger.className).toMatch(/min-h-11/);
+    // In the page's flow: a fixed FAB covered the analysis panel at 390px (audit 10.12).
+    expect(trigger.className).not.toMatch(/\bfixed\b/);
+    expect(trigger.textContent).toContain('analysis.chatCount');
   });
 
-  const getDrawer = (container: HTMLElement) =>
-    container.querySelector('aside[aria-label="Chat sessions"]') as HTMLElement;
+  it('drawer serves tablets too: it and the desktop column switch at lg, not md', () => {
+    const { container } = renderSidebar();
+    expect(getDrawer(container).className).toContain('lg:hidden');
+    expect(screen.getByTestId('chat-sidebar-column').className).toContain('hidden lg:flex');
+  });
+
+  it('an empty list is a rail whose button starts a new chat (no 320px empty column)', () => {
+    const { props } = renderSidebar({ sessions: [], currentSessionId: null });
+    expect(screen.queryByTestId('chat-sidebar-column')).toBeNull();
+    const rail = screen.getByTestId('chat-sidebar-rail');
+    fireEvent.click(within(rail).getByRole('button', { name: 'analysis.newChat' }));
+    expect(props.onNewChat).toHaveBeenCalled();
+    expect(props.onToggleCollapse).not.toHaveBeenCalled();
+  });
+
+  it('a collapsed rail with chats expands the list', () => {
+    const { props } = renderSidebar({ isCollapsed: true });
+    fireEvent.click(within(screen.getByTestId('chat-sidebar-rail')).getByRole('button'));
+    expect(props.onToggleCollapse).toHaveBeenCalled();
+  });
 
   it('drawer is closed by default and opens on trigger click', () => {
     const { container } = renderSidebar();

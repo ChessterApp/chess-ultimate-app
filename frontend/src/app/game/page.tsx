@@ -689,6 +689,8 @@ export default function PGNUploaderPage() {
     <Box
       sx={{
         display: "flex",
+        // Below lg the chat list is a drawer behind a button above the board.
+        flexDirection: { xs: "column", lg: "row" },
         backgroundColor: 'var(--surface-page)',
         minHeight: "100vh",
         position: "relative",
@@ -699,7 +701,8 @@ export default function PGNUploaderPage() {
         <Box
           sx={{
             flexShrink: 0,
-            transition: "all 0.3s ease",
+            px: { xs: 1, sm: 2, md: 3, lg: 0 },
+            pt: { xs: 1, lg: 0 },
           }}
         >
           <ChatSidebar
