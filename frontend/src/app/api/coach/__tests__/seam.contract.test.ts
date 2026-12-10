@@ -90,6 +90,8 @@ const rows: Row[] = [
     body: { text: 'разбери мою партию', session_id: 's1', fen: FEN, pgn: PGN, screen: { mode: 'explore' } }, hermes: 'POST /api/coach/voice/intent', hermesUrl: /\/api\/coach\/voice\/intent$/ },
   { name: 'voice/tts', route: 'voice/tts', method: 'POST', client: 'hooks/usePipelineVoice.ts:236-240',
     body: { text: 'Сейчас посмотрю.', locale: 'ru' }, hermes: 'POST /api/coach/voice/tts', hermesUrl: /\/api\/coach\/voice\/tts$/ },
+  { name: 'voice/stt-stream', route: 'voice/stt-stream', method: 'POST', client: 'hooks/usePipelineVoice.ts fetchStreamTicket',
+    body: { locale: 'ru' }, hermes: 'POST /api/coach/voice/stt-stream', hermesUrl: /\/api\/coach\/voice\/stt-stream$/ },
   { name: 'tool', route: 'tool', method: 'POST', client: 'hooks/useGeminiLive.ts:1172-1183 (also :1488, :1554, :1616)',
     body: { name: 'board_control', args: { action_type: 'set_fen' }, session_id: 's1', utterance: 'поставь позицию', caller: 'site', shown_fen: FEN, screen: { mode: 'puzzle', puzzle: { fen: FEN, solved: false, step: 0 } } },
     hermes: 'POST /api/coach/tool/{name}', hermesUrl: /\/api\/coach\/tool\/board_control$/,

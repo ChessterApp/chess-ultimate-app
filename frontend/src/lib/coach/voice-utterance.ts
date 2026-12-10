@@ -44,6 +44,9 @@ const NOISE_STEP_MS = 100;
 export interface CutterStep {
   /** Speech has just been noticed (once per utterance). */
   started: boolean;
+  /** With `started`: what is kept of the utterance so far — its pre-roll and first sounds, this frame included
+   *  (for a recogniser that hears the phrase while it is said, voice-stream-stt.ts). */
+  opening?: Int16Array;
   /** The utterance that has just ended, ready to send; null while it goes on or when it was too short. */
   utterance: Int16Array | null;
   /** The utterance so far after EARLY_SILENCE_MS of quiet, to be heard ahead, with its number. */
@@ -148,7 +151,7 @@ export class UtteranceCutter {
       this.pre = [];
       this.preMs = 0;
       this.loudMs = 0;
-      return { started: true, utterance: null };
+      return { started: true, utterance: null, opening: concat(this.parts) };
     }
     this.parts.push(pcm);
     this.totalMs += ms;

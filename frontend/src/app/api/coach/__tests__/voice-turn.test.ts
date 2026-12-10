@@ -75,3 +75,30 @@ describe('a spoken question by its phrase\'s token', () => {
     expect(older.turn_via).toBeUndefined();
   });
 });
+
+describe('a ticket for the streaming recogniser (Hermes src/voice_stream.py, 10.12)', () => {
+  const ask = async (body: unknown = { locale: 'kk' }) => {
+    const { POST } = await import('../voice/stt-stream/route');
+    return POST(new Request('http://x/api/coach/voice/stt-stream', { method: 'POST', body: JSON.stringify(body) }));
+  };
+
+  it('is passed on whole, for the student the site knows', async () => {
+    hermesAnswer = () => Response.json({ provider: 'soniox', url: 'wss://stt-rt.soniox.com/transcribe-websocket', config: { api_key: 'temp', model: 'stt-rt-v6' }, expires_in: 60 });
+    const res = await ask();
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(await res.json()).toEqual({ provider: 'soniox', url: 'wss://stt-rt.soniox.com/transcribe-websocket', config: { api_key: 'temp', model: 'stt-rt-v6' }, expires_in: 60 });
+    expect(calls[0].url).toMatch(/\/api\/coach\/voice\/stt-stream$/);
+    expect(calls[0].headers['x-user-id']).toBe('user_1');
+    expect(calls[0].body).toEqual({ locale: 'kk' });
+  });
+
+  it('«no stream» stays «no stream»: off, an older coach server, a limit, no credit — and anything else is a failure', async () => {
+    for (const [from, to] of [[503, 503], [404, 404], [429, 429], [402, 402], [500, 502], [401, 502]] as const) {
+      hermesAnswer = () => Response.json({ error: 'x' }, { status: from });
+      expect((await ask()).status).toBe(to);
+    }
+    hermesAnswer = () => Response.json({ provider: 'soniox' });      // not a ticket
+    expect((await ask()).status).toBe(502);
+  });
+});

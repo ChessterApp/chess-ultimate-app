@@ -206,6 +206,12 @@
   "model": null,
   "fields": null
  },
+ "POST /api/coach/voice/stt-stream": {
+  "model": "VoiceStreamRequest",
+  "fields": [
+   "locale"
+  ]
+ },
  "POST /api/coach/voice/tts": {
   "model": "VoiceTtsRequest",
   "fields": [

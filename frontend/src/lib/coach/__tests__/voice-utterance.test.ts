@@ -186,3 +186,23 @@ describe('the early send (20.11): the phrase goes to be heard after a short quie
     expect(steps(cutter, QUIET, END_SILENCE_MS + 60).some((s) => s.early)).toBe(false);
   });
 });
+
+describe('the opening of an utterance (10.12): for a recogniser that hears the phrase while it is said', () => {
+  it('is handed over once, as speech is noticed: the lead-in and the first sounds', () => {
+    const cutter = new UtteranceCutter();
+    feed(cutter, QUIET, 400);
+    const steps = [];
+    for (let t = 0; t < 600; t += FRAME_MS) steps.push(cutter.push(LOUD.pcm(), LOUD.rms, THRESHOLD));
+    const openings = steps.filter((s) => s.opening);
+    expect(openings).toHaveLength(1);
+    expect(openings[0].started).toBe(true);
+    const ms = lengthMs(openings[0].opening!);
+    expect(ms).toBeGreaterThanOrEqual(PRE_ROLL_MS + START_MS - FRAME_MS);
+    expect(ms).toBeLessThanOrEqual(PRE_ROLL_MS + START_MS + 2 * FRAME_MS);
+    // the opening and the frames after it are the whole utterance: nothing is lost between them
+    const after = steps.slice(steps.indexOf(openings[0]) + 1).length;
+    const ended = feed(cutter, QUIET, 800).find((s) => s.utterance)!;
+    const total = openings[0].opening!.length + after * frame(0).length;
+    expect(ended.utterance!.length).toBeGreaterThanOrEqual(total);
+  });
+});

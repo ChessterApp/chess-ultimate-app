@@ -20,6 +20,7 @@ import {
 } from '@/lib/coach/voice-pipeline';
 import { gameFromActions } from '@/lib/coach/voice-game';
 import { UtteranceCutter, wavBytes } from '@/lib/coach/voice-utterance';
+import { PROVIDER as STREAM_PROVIDER, StreamEar, type StreamSocket, type StreamTicket } from '@/lib/coach/voice-stream-stt';
 import { directPost, warmDirect } from '@/lib/coach/direct-client';
 import { getMicrophone } from '@/lib/audio-session';
 
@@ -92,22 +93,45 @@ export const LEVEL_EVERY_MS = 100;
 export const LEVEL_FULL_RMS = 0.12;
 
 /** The coach server's voice settings: the default mode and who hears. Null — an older server, no answer, a failure. */
-export async function fetchServerVoice(): Promise<{ mode: VoiceMode | null; stt: SttTransport; tokenTurns: boolean } | null> {
+export async function fetchServerVoice(): Promise<{ mode: VoiceMode | null; stt: SttTransport; tokenTurns: boolean; stream: boolean } | null> {
   try {
     const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(5000) : undefined;
     const res = await fetch('/api/coach/voice/mode', { signal });
     if (!res.ok) return null;
-    const body = (await res.json()) as { mode?: unknown; stt?: unknown; turn?: unknown; turn_via?: unknown };
+    const body = (await res.json()) as { mode?: unknown; stt?: unknown; turn?: unknown; turn_via?: unknown; stream?: unknown };
     return {
       mode: body?.mode === 'pipeline' || body?.mode === 'live' ? body.mode : null,
       stt: body?.stt === 'server' ? 'server' : 'google',
       // A spoken question may go by its phrase's token, ahead of its words (10.12): the coach server says
       // `turn: 'token'`, and the site's own proxy — which must pass the token on — adds `turn_via: 'site'`.
       tokenTurns: body?.stt === 'server' && body?.turn === 'token' && body?.turn_via === 'site',
+      // A phrase may be heard while it is said (10.12): the coach server names the streaming recogniser it gives
+      // tickets for (Hermes src/voice_stream.py); the recording's road stays every phrase's fallback.
+      stream: body?.stt === 'server' && body?.stream === STREAM_PROVIDER,
     };
   } catch {
     return null;
   }
+}
+
+/** A ticket for one connection to the streaming recogniser (POST /api/coach/voice/stt-stream). Null: the server
+ *  gives none — switched off, not set up, an older site; a throw: a failure that may pass. */
+export async function fetchStreamTicket(locale: string): Promise<StreamTicket | null> {
+  const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(6000) : undefined;
+  const res = await fetch('/api/coach/voice/stt-stream', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ locale }), signal,
+  });
+  if (res.status === 404 || res.status === 405 || res.status === 503 || res.status === 401 || res.status === 403) return null;
+  if (!res.ok) throw new Error(`stt-stream ${res.status}`);
+  const body = (await res.json()) as Partial<StreamTicket> | null;
+  if (!body || typeof body.url !== 'string' || typeof body.provider !== 'string' || !body.config || typeof body.config !== 'object') return null;
+  return { provider: body.provider, url: body.url, config: body.config };
+}
+
+/** `?stream=off` in the address: this page hears by recordings only (to compare the two roads). */
+export function streamChosenOff(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('stream') === 'off';
 }
 
 /** `?stt=server|google` in the address chooses the hearing for this page (to compare the two); else null. */
@@ -633,6 +657,8 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
   // conversation waits for its words.
   const tokenTurnsRef = useRef(false);
   const tokenTurnsRefusedRef = useRef(false);
+  // The coach server gives tickets for a streaming recogniser (fetchServerVoice().stream, read with the above).
+  const sttStreamRef = useRef(false);
 
   /**
    * The question of a phrase goes by its token, ahead of its words (10.12). The turn opens now — whatever was being
@@ -856,21 +882,60 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
     };
     // The phrase heard ahead after a short quiet (UtteranceCutter's early send, 20.11): its answer is the phrase's
     // when nothing was said after it — a refusal included; one that never came back (the network) is asked again.
-    const ahead = new Map<number, { answer: Promise<Heard | null>; token?: string }>();
-    const hearAhead = (pcm: Int16Array) => {
+    type Ahead = { answer: Promise<Heard | null>; token?: string; streamed?: Promise<string | null> };
+    const ahead = new Map<number, Ahead>();
+    // The streaming recogniser (10.12): opened as the conversation opens, it hears each utterance while it is said.
+    const ear = sttStreamRef.current
+      ? new StreamEar({
+          ticket: () => fetchStreamTicket(talkLocaleRef.current ?? ((optionsRef.current.locale?.() as PipelineLocale) || 'ru')),
+          socket: (url) => {
+            const ws = new WebSocket(url);
+            ws.binaryType = 'arraybuffer';
+            return ws as unknown as StreamSocket;
+          },
+          now: () => performance.now(),
+          setTimer: (fn, ms) => setTimeout(fn, ms),
+          clearTimer: (id) => clearTimeout(id as ReturnType<typeof setTimeout>),
+          log: (msg, detail) => console.info(msg, detail ?? ''),
+        })
+      : null;
+    ear?.open();
+    const byRecording = (pcm: Int16Array): Ahead => {
       // The phrase's token, when its question may go ahead of its words (10.12): the coach server keeps the words
       // for the question that names it.
       const token =
         optionsRef.current.onPendingUtterance && tokenTurnsRef.current && !tokenTurnsRefusedRef.current ? newTurnToken() : undefined;
       return { token, answer: askStt(pcm, token).catch(() => null) };
     };
-    const hear = async (pcm: Int16Array, early?: { answer: Promise<Heard | null>; token?: string }) => {
+    const hearAhead = (pcm: Int16Array): Ahead => {
+      // The stream has heard this phrase as it was said: its words are a moment away. Only when they do not come
+      // (null) does the recording go, as it always did.
+      const streamed = ear?.finalize() ?? null;
+      if (!streamed) return byRecording(pcm);
+      const entry: Ahead = { answer: Promise.resolve(null) };
+      entry.streamed = streamed.then((text) => {
+        if (text === null && !closed) Object.assign(entry, byRecording(pcm));
+        return text;
+      });
+      return entry;
+    };
+    const hear = async (pcm: Int16Array, early?: Ahead) => {
       if (closed) return;
       sttPendingRef.current += 1;
       restage();
-      // The student has finished and the phrase is already at the transcriber under a token: the question goes now.
-      const asked = early?.token && !tokenTurnsRefusedRef.current ? askAhead(early.token) : null;
+      let asked: ReturnType<typeof askAhead> = null;
       try {
+        // Heard by the stream: the words are here before the student was known to have finished — the question
+        // goes with them, as a typed one does. «» is a noise: nothing is asked.
+        const streamed = early?.streamed ? await early.streamed : null;
+        if (closed) return;
+        if (streamed !== null) {
+          failures = 0;
+          if (streamed) sendUtteranceRef.current(streamed);
+          return;
+        }
+        // The student has finished and the phrase is already at the transcriber under a token: the question goes now.
+        asked = early?.token && !tokenTurnsRefusedRef.current ? askAhead(early.token) : null;
         const known = early ? await early.answer : null;
         if (closed) return;
         // The audio never came back (the network): the question asked by its token is taken back at once — the
@@ -909,6 +974,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
     return {
       push: (buffer, rms) => {
         if (closed) return;
+        const wasSpeaking = cutter.speaking;
         const step = cutter.push(new Int16Array(buffer), rms, statusRef.current === 'speaking' ? BARGE_IN_RMS : SPEECH_RMS);
         if (cutter.speaking !== cuttingRef.current) {
           cuttingRef.current = cutter.speaking;
@@ -916,6 +982,12 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
         }
         // The student talks over the coach: his turn ends (Google's stream said so with its voice activity).
         if (step.started && statusRef.current === 'speaking') endTurn();
+        // The stream hears the utterance as it is said: its opening, then every frame while it goes on.
+        if (ear) {
+          if (step.started && step.opening) ear.begin(step.opening);
+          else if (cutter.speaking) ear.feed(new Int16Array(buffer));
+          else if (wasSpeaking && !step.utterance) ear.end(); // too short to be a phrase: dropped
+        }
         if (step.early) {
           if (ahead.size > 4) ahead.clear(); // the ones a student talked past
           ahead.set(step.early.id, hearAhead(step.early.pcm));
@@ -924,11 +996,12 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
           const pcm = step.utterance;
           const early = step.sameAsEarly !== undefined ? ahead.get(step.sameAsEarly) : undefined;
           ahead.clear();
+          ear?.end();
           queue = queue.then(() => hear(pcm, early));
         }
       },
       sendRealtimeInput: () => { /* the frames come through push */ },
-      close: () => { closed = true; cutter.reset(); },
+      close: () => { closed = true; cutter.reset(); ear?.close(); },
     };
   }, [endTurn, restage, askAhead]);
 
@@ -1001,6 +1074,7 @@ export default function usePipelineVoice(options: UsePipelineVoiceOptions) {
       // режим сейчас недоступен» on the first tap (tester, 19.11).
       const server = await fetchServerVoice();
       tokenTurnsRef.current = server?.tokenTurns === true;
+      sttStreamRef.current = server?.stream === true && !streamChosenOff();
       tokenTurnsRefusedRef.current = false;
       const transport = chosenSttTransport() ?? server?.stt ?? 'server';
       sessionRef.current = transport === 'server' ? openServerStt() : await openStt();

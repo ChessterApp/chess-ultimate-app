@@ -6307,7 +6307,30 @@ async def coach_voice_mode(request: Request):
     answer = {"mode": voice_mode(), "stt": "server" if stt_ready() else "google"}
     if stt_ready() and (os.environ.get("COACH_VOICE_TURN") or "").strip().lower() not in ("off", "0", "false"):
         answer["turn"] = "token"
+    # `stream`: the page may hear a phrase while it is being said, through a streaming recogniser it connects to
+    # with a ticket from POST /api/coach/voice/stt-stream (src/voice_stream.py, 10.12); the recording's road above
+    # stays the fallback of every phrase. COACH_VOICE_STT_STREAM=off takes it back without a deploy.
+    from src import voice_stream
+
+    if voice_stream.stream_ready():
+        answer["stream"] = voice_stream.PROVIDER
     return answer
+
+
+class VoiceStreamRequest(CoachRequest):
+    locale: Optional[str] = Field(default=None, max_length=16)
+
+
+@app.post("/api/coach/voice/stt-stream")
+async def coach_voice_stt_stream(body: VoiceStreamRequest, request: Request):
+    """A ticket for one connection of the page to the streaming recogniser (src/voice_stream.py): a temporary key
+    and the connection's first message. The provider's own key stays on this server. A voice conversation asks
+    once as it opens and again only when the connection drops — counted with the voice's other calls."""
+    _get_user_id(request)
+    await enforce_rate_limit(request, limiter=voice_tts_rate_limiter)
+    from src import voice_stream
+
+    return await voice_stream.ticket(body.locale)
 
 
 @app.post("/api/coach/voice/stt")
