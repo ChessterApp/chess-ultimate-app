@@ -23,7 +23,7 @@ import Slider from "../stockfish/Slider";
 import { EngineName } from "@/stockfish/engine/engine";
 import { useLocalStorage } from "usehooks-ts";
 import { useTranslations } from "next-intl";
-import { SettingsIcon } from 'lucide-react';
+import { Lightbulb, SettingsIcon } from 'lucide-react';
 
 export interface StockfishAnalysisProps {
     stockfishAnalysisResult: PositionEval | null;
@@ -868,6 +868,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                     variant="caption"
                     sx={{ color: "grey.500", fontStyle: "italic" }}
                 >
+                    <Lightbulb size={14} aria-hidden style={{ verticalAlign: '-0.15em', marginRight: 4 }} />
                     {t("clickForAI")}
                 </Typography>
             </Box>

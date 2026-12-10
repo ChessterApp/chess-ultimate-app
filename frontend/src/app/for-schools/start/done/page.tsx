@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import { useWizard } from '@/components/school-onboarding/WizardState';
+import { PartyPopper } from 'lucide-react';
 
 export default function StepDone() {
   const { payload } = useWizard();
@@ -17,7 +18,7 @@ export default function StepDone() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20">
       <div className="max-w-lg w-full bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-8 text-center">
-        <div className="text-4xl">🎉</div>
+        <PartyPopper className="h-10 w-10 mx-auto text-purple-600" aria-hidden />
         <h1 className="mt-4 text-2xl font-bold">
           {payload.school_name
             ? t('headlineNamed', { schoolName: payload.school_name })

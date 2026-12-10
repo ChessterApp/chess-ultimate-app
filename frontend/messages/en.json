@@ -645,7 +645,7 @@
       "calculatingLine": "Calculating line {line}...",
       "reachedDepth": "Reached Depth",
       "speed": "Speed",
-      "clickForAI": "💡 Click on any line above to get AI analysis of that specific variation",
+      "clickForAI": "Click on any line above to get AI analysis of that specific variation",
       "engines": {
         "stockfish17": "Stockfish 17 NNUE",
         "stockfish17Point": "Stockfish 17.1 NNUE",
@@ -797,7 +797,7 @@
     "speechRate": "Speech Rate: {rate}x",
     "pitch": "Pitch: {pitch}",
     "volume": "Volume: {volume}%",
-    "aiModel": "🤖 AI Model: Claude 3.5 Sonnet",
+    "aiModel": "AI Model: Claude 3.5 Sonnet",
     "aiModelDescription": "Powered by server-managed Anthropic API. No configuration required!",
     "fontSizeLabel": "Font Size: {size}px",
     "fontSizeDescription": "Adjust text size for better readability",
@@ -918,7 +918,7 @@
   },
   "debut": {
     "title": "My Openings",
-    "debutTab": "📖 Database",
+    "debutTab": "Database",
     "noPgnData": "No PGN data available for this game",
     "maxTabsError": "Max 10 game tabs. Close some first.",
     "shareGame": {
@@ -2180,8 +2180,8 @@
     "voiceStart": "Start voice mode",
     "voiceStop": "Stop voice mode",
     "voiceConnecting": "Connecting…",
-    "voiceListening": "🎙 Listening…",
-    "voiceSpeaking": "🔊 Coach speaking…",
+    "voiceListening": "Listening…",
+    "voiceSpeaking": "Coach speaking…",
     "voiceError": "Voice error",
     "voiceToolFailed": "Didn't work: {reason}",
     "voiceRetryHint": "Tap the mic to retry",
@@ -2831,7 +2831,7 @@
       "refreshStandings": "Refresh standings",
       "loadingStandings": "Loading standings…",
       "standingsMeta": "Read-only · Top-{topN} scored per legion",
-      "standingsFrozen": " · ❄️ frozen",
+      "standingsFrozen": " · frozen",
       "noStandings": "No standings yet.",
       "members": "{count} members",
       "addSeason": "+ Add season",
@@ -2906,8 +2906,8 @@
     "header": {
       "subtitle": "Game Review",
       "toggleTheme": "Toggle theme",
-      "light": "☀ Light",
-      "dark": "☾ Dark",
+      "light": "Light",
+      "dark": "Dark",
       "failedTitle": "Review failed",
       "failedBody": "We couldn’t analyse this game. Please try again."
     },
@@ -2989,7 +2989,7 @@
       "play": "Play through",
       "pause": "Pause",
       "nextKeyMoment": "Next key moment",
-      "next": "Next ⚡"
+      "next": "Next"
     },
     "phases": {
       "title": "Phases",

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Shield } from 'lucide-react';
 import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
 import { legionQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
@@ -63,7 +64,7 @@ export default function LegionPage() {
   return (
     <div className="max-w-2xl mx-auto p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">🛡️ {t('legion.title')}</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Shield className="h-6 w-6 text-purple-600" aria-hidden /> {t('legion.title')}</h1>
         <Link href="/cup" className="text-sm text-purple-600 font-medium">
           {t('cup.title')} →
         </Link>

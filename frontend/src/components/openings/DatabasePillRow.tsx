@@ -16,7 +16,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Box, Typography, InputBase, Popover, Button, TextField } from '@mui/material';
 import { cachedDeletedDatabases, useDatabases, type UserDatabase, type DeletedDatabase } from '@/hooks/useDatabases';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
-import { FolderOpen, Plus, Pencil, Trash2, ArchiveRestore, ShareIcon, Copy, Unlink } from 'lucide-react';
+import { ArchiveRestore, BookOpen, Copy, FolderOpen, Pencil, Plus, ShareIcon, Trash2, Unlink } from 'lucide-react';
 
 /** Build the per-database share link consumed by the ?sdb= deep-link handler. */
 export function buildDatabaseShareUrl(origin: string, token: string): string {
@@ -240,7 +240,7 @@ export default function DatabasePillRow({ masterGameCount, selectedDatabaseId, s
           aria-pressed={masterActive}
           sx={{ ...pillSx(masterActive), fontFamily: 'inherit', appearance: 'none' }}
         >
-          <span aria-hidden style={{ fontSize: 13, lineHeight: 1 }}>📖</span>
+          <BookOpen size={13} aria-hidden />
           <span>{t('master')}</span>
           {masterGameCount !== null && (
             <Typography component="span" sx={countSx(masterActive)}>

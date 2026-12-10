@@ -4,6 +4,7 @@ import React, { useEffect } from 'react'
 import { Box, Typography } from '@mui/material'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import { Handshake, Star, Trophy } from 'lucide-react'
 import { displayFont, nunito } from '@/lib/fonts'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import LottieCelebration from '@/components/chess/LottieCelebration'
@@ -210,13 +211,13 @@ export default function GameEndModalBase({
           }}
         >
           {outcome === 'playerWin' && (
-            <motion.div {...emblemMotion} style={{ fontSize: 56, lineHeight: 1 }}>
-              🏆
+            <motion.div {...emblemMotion} style={{ lineHeight: 1, color: '#fff' }}>
+              <Trophy size={56} aria-hidden />
             </motion.div>
           )}
           {outcome === 'draw' && (
-            <motion.div {...emblemMotion} style={{ fontSize: 56, lineHeight: 1 }}>
-              🤝
+            <motion.div {...emblemMotion} style={{ lineHeight: 1, color: '#fff' }}>
+              <Handshake size={56} aria-hidden />
             </motion.div>
           )}
         </Box>
@@ -283,9 +284,9 @@ export default function GameEndModalBase({
                       ? undefined
                       : { type: 'spring', stiffness: 500, damping: 12, delay: 0.35 + i * 0.15 }
                   }
-                  style={{ fontSize: 30, lineHeight: 1, color: main }}
+                  style={{ lineHeight: 1, color: main }}
                 >
-                  ⭐
+                  <Star size={30} fill="currentColor" aria-hidden />
                 </motion.span>
               ))}
             </Box>

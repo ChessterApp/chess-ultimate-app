@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Star } from 'lucide-react';
 import {
   FEEDBACK_STATUSES,
   FEEDBACK_TYPES,
@@ -138,7 +139,11 @@ export default function SuperAdminFeedbackPage() {
               <span className={`rounded px-2 py-0.5 text-xs font-semibold ${TYPE_BADGES[item.type] ?? ''}`}>
                 {item.type}
               </span>
-              {item.rating && <span className="text-purple-500">{'★'.repeat(item.rating)}</span>}
+              {item.rating && (
+                <span className="flex text-purple-500" aria-label={`${item.rating}/5`}>
+                  {Array.from({ length: item.rating }, (_, i) => <Star key={i} className="h-3.5 w-3.5" fill="currentColor" aria-hidden />)}
+                </span>
+              )}
               <span className="text-gray-500">{when(item.created_at)}</span>
               {item.email && (
                 <a href={`mailto:${item.email}`} className="text-purple-600 dark:text-purple-400 underline">

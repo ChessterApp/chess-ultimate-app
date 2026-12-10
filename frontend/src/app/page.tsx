@@ -3,6 +3,7 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { auth } from '@clerk/nextjs/server'
 import { useTranslations, useLocale } from 'next-intl'
+import { BadgePercent, BookOpen, Bot, Brain, Gamepad2, Microscope, Puzzle, Smartphone, Target } from 'lucide-react'
 import Image from 'next/image'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { LandingPageRedirect } from '@/components/landing/LandingPageClient'
@@ -71,10 +72,10 @@ function ApexHomePage() {
   const locale = useLocale()
 
   const features = [
-    { icon: '🧩', label: t('landing.features.puzzles'), description: t('landing.features.puzzlesDesc') },
-    { icon: '📖', label: t('landing.features.courses'), description: t('landing.features.coursesDesc') },
-    { icon: '🤖', label: t('landing.features.aiAnalysis'), description: t('landing.features.aiAnalysisDesc') },
-    { icon: '🎮', label: t('landing.features.play'), description: t('landing.features.playDesc') },
+    { icon: <Puzzle className="h-6 w-6" aria-hidden />, label: t('landing.features.puzzles'), description: t('landing.features.puzzlesDesc') },
+    { icon: <BookOpen className="h-6 w-6" aria-hidden />, label: t('landing.features.courses'), description: t('landing.features.coursesDesc') },
+    { icon: <Bot className="h-6 w-6" aria-hidden />, label: t('landing.features.aiAnalysis'), description: t('landing.features.aiAnalysisDesc') },
+    { icon: <Gamepad2 className="h-6 w-6" aria-hidden />, label: t('landing.features.play'), description: t('landing.features.playDesc') },
   ]
 
   const testimonials = [
@@ -170,7 +171,7 @@ function ApexHomePage() {
                   </div>
                 </div>
                 <div className="hidden md:block absolute -top-2 -right-2 md:-top-4 md:-right-4 bg-white rounded-2xl px-4 py-2 shadow-lg border-2 border-purple-200 animate-pulse">
-                  <span className="text-sm font-bold text-purple-600">{t('landing.letsLearn')} 🎯</span>
+                  <span className="text-sm font-bold text-purple-600">{t('landing.letsLearn')}</span>
                 </div>
               </div>
             </div>
@@ -215,25 +216,25 @@ function ApexHomePage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             <FeatureCard
-              icon="🧠"
+              icon={<Brain className="h-12 w-12 text-purple-600" aria-hidden />}
               title={t('landing.whyWorks.effective')}
               description={t('landing.whyWorks.effectiveDesc')}
               delay={0}
             />
             <FeatureCard
-              icon="🎮"
+              icon={<Gamepad2 className="h-12 w-12 text-purple-600" aria-hidden />}
               title={t('landing.whyWorks.funEngaging')}
               description={t('landing.whyWorks.funEngagingDesc')}
               delay={100}
             />
             <div className="hidden sm:block"><FeatureCard
-              icon="📱"
+              icon={<Smartphone className="h-12 w-12 text-purple-600" aria-hidden />}
               title={t('landing.whyWorks.personalized')}
               description={t('landing.whyWorks.personalizedDesc')}
               delay={200}
             /></div>
             <div className="hidden sm:block"><FeatureCard
-              icon="🆓"
+              icon={<BadgePercent className="h-12 w-12 text-purple-600" aria-hidden />}
               title={t('landing.whyWorks.free')}
               description={t('landing.whyWorks.freeDesc')}
               delay={300}
@@ -332,28 +333,28 @@ function ApexHomePage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             <ProductCard
-              icon="📚"
+              icon={<BookOpen className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.coursesTitle')}
               description={t('landing.explore.coursesDesc')}
               color="bg-purple-600"
               href="/learn"
             />
             <ProductCard
-              icon="🧩"
+              icon={<Puzzle className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.puzzlesTitle')}
               description={t('landing.explore.puzzlesDesc')}
               color="bg-purple-600"
               href="/puzzle"
             />
             <ProductCard
-              icon="🔬"
+              icon={<Microscope className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.analysisTitle')}
               description={t('landing.explore.analysisDesc')}
               color="bg-purple-600"
               href="/position"
             />
             <ProductCard
-              icon="🎯"
+              icon={<Target className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.gameReviewTitle')}
               description={t('landing.explore.gameReviewDesc')}
               color="bg-purple-600"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Coins } from 'lucide-react';
 import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
 import { coinsQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
@@ -189,7 +190,7 @@ export default function CoinsPage() {
                   onClick={() => choosePackage(pkg)}
                   className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col items-center hover:border-purple-400 transition"
                 >
-                  <span className="text-2xl">🪙</span>
+                  <Coins className="h-6 w-6 text-purple-600" aria-hidden />
                   <span className="text-lg font-bold text-gray-900">{pkg.coins}</span>
                   <span className="text-xs text-gray-400 mb-1">{t('purchase.coinsLabel')}</span>
                   <span className="rounded-full bg-purple-50 text-purple-700 px-3 py-1 text-sm font-semibold">
@@ -206,7 +207,7 @@ export default function CoinsPage() {
             ← {t('purchase.back')}
           </button>
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-2xl">🪙</span>
+            <Coins className="h-6 w-6 text-purple-600" aria-hidden />
             <span className="text-lg font-bold text-gray-900">{selected.coins}</span>
             <span className="text-sm text-gray-400">{t('purchase.coinsLabel')}</span>
             <span className="ml-auto rounded-full bg-purple-50 text-purple-700 px-3 py-1 text-sm font-semibold">
@@ -298,7 +299,7 @@ export default function CoinsPage() {
                 key={p.id}
                 className="flex items-center gap-3 rounded-lg border border-gray-100 bg-white px-4 py-2"
               >
-                <span className="text-lg">🪙</span>
+                <Coins className="h-5 w-5 text-purple-600" aria-hidden />
                 <span className="font-semibold text-gray-900">{p.coins}</span>
                 <span className="text-sm text-gray-400">{fmtKzt(p.amount_kzt)}</span>
                 <span

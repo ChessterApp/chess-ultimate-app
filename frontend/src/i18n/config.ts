@@ -8,8 +8,3 @@ export const localeNames: Record<Locale, string> = {
   kz: 'Қазақша'
 };
 
-export const localeFlags: Record<Locale, string> = {
-  en: '🇺🇸',
-  ru: '🇷🇺',
-  kz: '🇰🇿'
-};

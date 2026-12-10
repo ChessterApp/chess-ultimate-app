@@ -11,6 +11,7 @@
 import { use, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@clerk/nextjs';
+import { Users } from 'lucide-react';
 
 type Phase = 'idle' | 'working' | 'accepted' | 'declined' | 'error';
 
@@ -58,7 +59,7 @@ export default function FamilyJoinPage({
   const shell = (children: React.ReactNode) => (
     <main className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-6 py-12">
       <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-md">
-        <h1 className="mb-2 text-xl font-bold text-gray-900">👨‍👩‍👧 Join a Chess Empire family</h1>
+        <h1 className="mb-2 flex items-center gap-2 text-xl font-bold text-gray-900"><Users className="h-5 w-5 text-purple-600" aria-hidden /> Join a Chess Empire family</h1>
         {children}
       </div>
     </main>

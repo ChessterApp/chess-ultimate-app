@@ -8,6 +8,7 @@ import { MAX_STRIKES } from '@/lib/puzzle-rush/runReducer';
 import type { RetryOutcome, RetryOutcomes } from '@/lib/puzzle-rush/retryReducer';
 import { MODE_SECONDS, type RushMode } from '@/lib/puzzle-rush/types';
 import styles from './PuzzleRush.module.css';
+import { Eye, Heart, HeartCrack, Timer } from 'lucide-react';
 
 export const LOGO_SRC = '/static/images/chesster-logo-v3.png';
 
@@ -69,7 +70,7 @@ export function TimerTile({ mode, startedAtMs, deadlineMs, running, frozenMs = n
           {formatClock(ms, survival ? 'down' : 'up')}
         </div>
       </div>
-      <span className={styles.tileEmoji} aria-hidden="true">⏱️</span>
+      <Timer className={styles.tileIcon} size={25} aria-hidden />
     </div>
   );
 }
@@ -86,7 +87,7 @@ export function StrikesTile({ strikes }: { strikes: number }) {
           const gone = i < strikes;
           return (
             <span key={i} className={`${styles.heart} ${gone ? styles.heartGone : ''}`} data-testid={gone ? 'heart-gone' : 'heart'}>
-              {gone ? '💔' : '❤️'}
+              {gone ? <HeartCrack size="1em" /> : <Heart size="1em" fill="currentColor" />}
             </span>
           );
         })}
@@ -140,7 +141,7 @@ export function ResultsGrid({
               <span className={styles.cellHelp} title={helpTitle} aria-hidden="true" data-testid="cell-help" />
             )}
             {state === 'revealed' && (
-              <span className={styles.cellSeen} title={revealedTitle} aria-hidden="true" data-testid="cell-revealed">👁</span>
+              <span className={styles.cellSeen} title={revealedTitle} aria-hidden="true" data-testid="cell-revealed"><Eye size={9} /></span>
             )}
           </>
         );

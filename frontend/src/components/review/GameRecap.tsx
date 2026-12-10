@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import type { CoachEntry } from '@/hooks/useReviewCoach';
+import { Sparkles } from 'lucide-react';
 
 export interface GameRecapProps {
   recap: CoachEntry;
@@ -27,7 +28,8 @@ export default function GameRecap({ recap, onRecap }: GameRecapProps) {
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <span className="review-heading" style={{ fontWeight: 800, fontSize: 14 }}>
-          ✨ {t('coach.recap.title')}
+          <Sparkles size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+          {t('coach.recap.title')}
         </span>
         {status === 'idle' && (
           <button

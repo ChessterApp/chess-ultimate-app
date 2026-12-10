@@ -45,7 +45,7 @@ import CoachToggle from "../coach/CoachToggle";
 import { calculateChatPrice } from "@/lib/docs/helper";
 import { useLocalStorage } from "usehooks-ts";
 import { DEFAULT_CHAT_AUTOSCROLL, DEFAULT_CHAT_COMPACT_VIEW, DEFAULT_CHAT_FONT_SIZE, DEFAULT_CHAT_DIMENSIONS, DEFAULT_CHAT_SHOW_TIMESTAMP, DEFAULT_CHAT_SPEECH_PITCH, DEFAULT_CHAT_SPEECH_RATE, DEFAULT_CHAT_SPEECH_VOICE, DEFAULT_CHAT_SPEECH_VOLUME, DEFAULT_CHAT_TECHNICAL_INFO } from "@/lib/setting/helper";
-import { Send, BookOpen, X, CopyIcon, History, Square, SettingsIcon, Volume2, VolumeX, EyeIcon, Trash2, Mic, Maximize2, BookmarkPlus, Bookmark } from 'lucide-react';
+import { BookOpen, Bookmark, BookmarkPlus, Bot, CopyIcon, EyeIcon, History, Lightbulb, Maximize2, Mic, Send, SettingsIcon, Square, Trash2, Volume2, VolumeX, X } from 'lucide-react';
 
 export interface ChatTabProps {
   sessionMode: boolean;
@@ -601,7 +601,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
       
       <Box sx={{ p: 2, borderTop: 1, borderColor: 'divider', backgroundColor: "background.paper" }}>
         <Typography variant="caption" sx={{ color: "grey.400", fontStyle: "italic" }}>
-          💡 Click any prompt to get started
+          <Lightbulb size={14} aria-hidden style={{ verticalAlign: '-0.15em', marginRight: 4 }} />Click any prompt to get started
         </Typography>
       </Box>
     </Box>
@@ -1985,6 +1985,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
             {/* Server-managed LLM - No API key configuration needed */}
             <Box sx={{ p: 2, bgcolor: "rgba(156, 39, 176, 0.1)", borderRadius: 1 }}>
               <Typography variant="body2" sx={{ color: "grey.300", mb: 1, fontWeight: 500 }}>
+                <Bot size={16} aria-hidden style={{ verticalAlign: '-0.2em', marginRight: 6 }} />
                 {t("aiModel")}
               </Typography>
               <Typography variant="caption" sx={{ color: "grey.400" }}>

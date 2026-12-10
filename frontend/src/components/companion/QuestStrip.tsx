@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
 import { CelebrationOverlay } from '@/components/gamification/CelebrationOverlay';
 import { invalidateAfter } from '@/lib/cache/invalidation';
+import { MapIcon, Trophy } from 'lucide-react';
 
 type QuestState = 'locked' | 'available' | 'active' | 'objectives_complete' | 'completed';
 
@@ -122,9 +123,9 @@ export default function QuestStrip() {
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-gray-800 dark:text-gray-200">
-                  <span aria-hidden className="mr-1">
-                    {done ? '🏆' : '🗺️'}
-                  </span>
+                  {done
+                    ? <Trophy className="inline h-4 w-4 mr-1 align-[-0.125em]" aria-hidden />
+                    : <MapIcon className="inline h-4 w-4 mr-1 align-[-0.125em]" aria-hidden />}
                   {pick(q.title, locale)}
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400">

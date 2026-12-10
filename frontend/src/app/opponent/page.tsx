@@ -15,6 +15,7 @@ import GameReplayBoard from '@/components/opponent/GameReplayBoard'
 import OpeningAnalysis from '@/components/opponent/OpeningAnalysis'
 import FrequentOpponents from '@/components/opponent/FrequentOpponents'
 import DatabaseStatus from '@/components/opponent/DatabaseStatus'
+import { Search } from 'lucide-react'
 
 interface PlayerData {
   name: string
@@ -548,7 +549,7 @@ export default function OpponentAnalysisPage() {
       {/* Empty State */}
       {!playerData && !loading && !rateLimited && (
         <div className="text-center py-16 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <div className="text-6xl mb-4">🔍</div>
+          <Search className="h-14 w-14 mx-auto mb-4 text-gray-400" aria-hidden />
           <p className="text-xl text-gray-600 dark:text-gray-300">
             {t('noResults')}
           </p>

@@ -645,7 +645,7 @@
       "calculatingLine": "Расчёт линии {line}...",
       "reachedDepth": "Достигнутая глубина",
       "speed": "Скорость",
-      "clickForAI": "💡 Нажмите на любую линию выше, чтобы получить AI анализ этого варианта",
+      "clickForAI": "Нажмите на любую линию выше, чтобы получить AI анализ этого варианта",
       "engines": {
         "stockfish17": "Stockfish 17 NNUE",
         "stockfish17Point": "Stockfish 17.1 NNUE",
@@ -797,7 +797,7 @@
     "speechRate": "Скорость речи: {rate}x",
     "pitch": "Тон: {pitch}",
     "volume": "Громкость: {volume}%",
-    "aiModel": "🤖 Модель ИИ: Claude 3.5 Sonnet",
+    "aiModel": "Модель ИИ: Claude 3.5 Sonnet",
     "aiModelDescription": "Работает на серверном API Anthropic. Настройка не требуется!",
     "fontSizeLabel": "Размер шрифта: {size}px",
     "fontSizeDescription": "Настройте размер текста для удобного чтения",
@@ -918,7 +918,7 @@
   },
   "debut": {
     "title": "Мои дебюты",
-    "debutTab": "📖 База партий",
+    "debutTab": "База партий",
     "noPgnData": "Нет данных PGN для этой партии",
     "maxTabsError": "Максимум 10 вкладок. Закройте некоторые.",
     "shareGame": {
@@ -2180,8 +2180,8 @@
     "voiceStart": "Включить голосовой режим",
     "voiceStop": "Выключить голосовой режим",
     "voiceConnecting": "Подключение…",
-    "voiceListening": "🎙 Слушаю…",
-    "voiceSpeaking": "🔊 Тренер говорит…",
+    "voiceListening": "Слушаю…",
+    "voiceSpeaking": "Тренер говорит…",
     "voiceError": "Ошибка голосового режима",
     "voiceToolFailed": "Не получилось: {reason}",
     "voiceRetryHint": "Нажмите на микрофон, чтобы повторить",
@@ -2831,7 +2831,7 @@
       "refreshStandings": "Обновить таблицу",
       "loadingStandings": "Загрузка таблицы…",
       "standingsMeta": "Только чтение · в зачёт Топ-{topN} на легион",
-      "standingsFrozen": " · ❄️ заморожено",
+      "standingsFrozen": " · заморожено",
       "noStandings": "Таблицы пока нет.",
       "members": "{count} участников",
       "addSeason": "+ Добавить сезон",
@@ -2906,8 +2906,8 @@
     "header": {
       "subtitle": "Обзор игры",
       "toggleTheme": "Переключить тему",
-      "light": "☀ Светлая",
-      "dark": "☾ Тёмная",
+      "light": "Светлая",
+      "dark": "Тёмная",
       "failedTitle": "Не удалось выполнить обзор",
       "failedBody": "Не удалось проанализировать эту партию. Попробуйте ещё раз."
     },
@@ -2989,7 +2989,7 @@
       "play": "Воспроизвести",
       "pause": "Пауза",
       "nextKeyMoment": "Следующий ключевой момент",
-      "next": "Далее ⚡"
+      "next": "Далее"
     },
     "phases": {
       "title": "Фазы",

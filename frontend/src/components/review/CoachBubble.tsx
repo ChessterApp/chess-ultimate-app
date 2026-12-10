@@ -5,6 +5,7 @@ import ClassificationIcon from './ClassificationIcon';
 import type { ReviewMove } from './types';
 import type { CoachEntry } from '@/hooks/useReviewCoach';
 import { translateOpeningName } from '@/lib/openings/openingNamesI18n';
+import { Sparkles } from 'lucide-react';
 
 /** Minimal shape of the `gameReview` translator used by {@link coachText}. */
 type CoachTranslate = (key: string, values?: Record<string, string | number>) => string;
@@ -211,7 +212,8 @@ function ExplainSection({
         className="review-ghost-btn"
         style={{ marginTop: 10, padding: '6px 12px', fontSize: 12.5, fontWeight: 700 }}
       >
-        ✨ {t('coach.explain.cta')}
+        <Sparkles size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+        {t('coach.explain.cta')}
       </button>
     );
   }

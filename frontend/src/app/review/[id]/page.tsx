@@ -17,6 +17,7 @@ import {
 } from '@/components/review';
 import type { EngineEval } from '@/components/review';
 import type { CoachArrow } from '@/lib/coach/review-markup';
+import { Moon, Sun } from 'lucide-react';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const POLL_MS = 1500;
@@ -139,6 +140,9 @@ function ReviewPageInner() {
           style={{ padding: '6px 12px', fontSize: 13 }}
           aria-label={t('header.toggleTheme')}
         >
+          {isDark
+            ? <Moon size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+            : <Sun size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />}
           {isDark ? t('header.dark') : t('header.light')}
         </button>
       </header>

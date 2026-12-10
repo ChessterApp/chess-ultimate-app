@@ -22,6 +22,7 @@ import RunSummary, { RetryBanner, RetryControls, useRetry } from './RunSummary';
 import RushBoard from './RushBoard';
 import { CoachToast, LOGO_SRC, ResultsGrid, ScoreTile, StrikesTile, TimerTile } from './RunTiles';
 import styles from './PuzzleRush.module.css';
+import { Flag } from 'lucide-react';
 
 const SIGN_IN_HREF = '/sign-in?redirect_url=/games/puzzlerush';
 const CONFETTI_COLORS = ['#9333ea', '#7e22ce', '#c084fc', '#e9d5ff', '#ffffff'];
@@ -200,7 +201,8 @@ export default function PuzzleRush() {
           {coachText && <CoachToast key={state.coach!.seq} text={coachText} />}
           <div className={styles.quitRow}>
             <button type="button" className={styles.textButton} onClick={rush.quit} disabled={state.phase !== 'playing'}>
-              ⚑ {t('run.quit')}
+              <Flag size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+              {t('run.quit')}
             </button>
           </div>
         </div>

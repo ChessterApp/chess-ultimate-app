@@ -19,7 +19,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { MasterGames, Moves } from "../../lib/openingdatabase/helper";
-import { SettingsIcon, TrendingUp } from 'lucide-react';
+import { Lightbulb, SettingsIcon, TrendingUp } from 'lucide-react';
 
 type ExplorerType = 'master' | 'lichess';
 
@@ -875,7 +875,7 @@ export const OpeningExplorer: React.FC<OpeningExplorerProps> = ({
           variant="caption"
           sx={{ color: "grey.500", fontStyle: "italic" }}
         >
-          💡 Click on any move above to get AI analysis of that continuation
+          <Lightbulb size={14} aria-hidden style={{ verticalAlign: '-0.15em', marginRight: 4 }} />Click on any move above to get AI analysis of that continuation
         </Typography>
       </Box>
     </Box>

@@ -10,6 +10,7 @@ import {
   DialogActions,
 } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import { ArrowUpDown, Flag, Lightbulb, Menu, RotateCcw, Undo2, type LucideIcon } from 'lucide-react'
 import type { Bot } from '@/data/bots'
 import { gameTheme } from '@/data/bots'
 import { botName, playText } from '@/lib/botI18n'
@@ -41,7 +42,7 @@ const GOLD_TEXT = '#6B4A00'
 const RESIGN_TEXT = '#E5484D'
 
 interface ActionButtonProps {
-  icon: string
+  icon: LucideIcon
   label: string
   onClick?: () => void
   disabled?: boolean
@@ -54,7 +55,7 @@ interface ActionButtonProps {
 
 /** One labeled icon action in the bottom bar (44px+ touch target). */
 function ActionButton({
-  icon,
+  icon: Icon,
   label,
   onClick,
   disabled = false,
@@ -104,7 +105,7 @@ function ActionButton({
           boxShadow: primary ? `0 6px 14px ${GOLD}66` : 'none',
         }}
       >
-        {icon}
+        <Icon size={22} />
       </Box>
       <Box
         component="span"
@@ -198,7 +199,8 @@ export default function GameDock({
               boxShadow: `0 8px 18px ${deep}4D`,
             }}
           >
-            🔁 {playText(t, 'newGame', 'New game')}
+            <RotateCcw size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 6 }} />
+            {playText(t, 'newGame', 'New game')}
           </Box>
         </Box>
       )}
@@ -219,7 +221,7 @@ export default function GameDock({
       >
         <ActionButton
           testId="game-menu-button"
-          icon="☰"
+          icon={Menu}
           label={playText(t, 'menu', 'Menu')}
           onClick={() => setMenuOpen(true)}
           tint={tint}
@@ -227,7 +229,7 @@ export default function GameDock({
         />
         <ActionButton
           testId="resign-button"
-          icon="🏳️"
+          icon={Flag}
           label={playText(t, 'resign', 'Resign')}
           onClick={() => setConfirmOpen(true)}
           disabled={ended}
@@ -236,7 +238,7 @@ export default function GameDock({
         />
         <ActionButton
           testId="hint-button"
-          icon="💡"
+          icon={Lightbulb}
           label={playText(t, 'hint', 'Hint')}
           onClick={onHint}
           disabled={ended || !canHint}
@@ -246,7 +248,7 @@ export default function GameDock({
         />
         <ActionButton
           testId="takeback-button"
-          icon="↩"
+          icon={Undo2}
           label={playText(t, 'takeBack', 'Take back')}
           onClick={onTakeback}
           disabled={ended || !canTakeback}
@@ -315,7 +317,8 @@ export default function GameDock({
               cursor: 'pointer',
             }}
           >
-            🔄 {playText(t, 'flipBoard', 'Flip board')}
+            <ArrowUpDown size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 6 }} />
+            {playText(t, 'flipBoard', 'Flip board')}
           </Box>
           {!ended && (
             <Box
@@ -336,7 +339,8 @@ export default function GameDock({
                 boxShadow: `0 6px 14px ${deep}4D`,
               }}
             >
-              🔁 {playText(t, 'newGame', 'New game')}
+              <RotateCcw size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 6 }} />
+            {playText(t, 'newGame', 'New game')}
             </Box>
           )}
         </Box>

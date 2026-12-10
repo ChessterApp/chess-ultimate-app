@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { fetchAndAnalyzeGames, gameFetchErrorKey, type OnboardingGameData, type PlayerStats, type OpeningStat } from '@/lib/onboarding/gameFetcher';
+import { Bot, ChartColumn, RefreshCw } from 'lucide-react';
 
 const STORAGE_KEY = 'chesster_analysis';
 
@@ -180,7 +181,7 @@ function ConnectPrompt({ onConnect }: { onConnect: (platform: 'chessdotcom' | 'l
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center text-gray-900 dark:text-white">
-      <div className="text-6xl">📊</div>
+      <ChartColumn className="h-14 w-14 text-purple-600" aria-hidden />
       <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Connect Your Chess Account</h2>
       <p className="text-gray-500 dark:text-white/60 max-w-sm">Link your Chess.com or Lichess account to see detailed analysis of your games.</p>
 
@@ -283,7 +284,7 @@ export default function AnalysisPage() {
                 disabled={loading}
                 className="bg-gray-100 dark:bg-white dark:bg-white/5 border border-gray-200 dark:border-transparent hover:bg-gray-200 dark:hover:bg-white/10 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white px-4 py-2 rounded-xl text-sm transition-all disabled:opacity-40"
               >
-                🔄 Refresh
+                <RefreshCw className="inline h-4 w-4 mr-1.5 align-[-0.125em]" aria-hidden />Refresh
               </button>
             )}
             <button
@@ -393,7 +394,7 @@ export default function AnalysisPage() {
 
             {/* AI Recommendations */}
             <div className="bg-purple-50 dark:bg-gray-800/50 backdrop-blur rounded-2xl p-6 border-l-4 border-purple-500">
-              <h3 className="text-lg font-semibold mb-4">🤖 AI Recommendations</h3>
+              <h3 className="flex items-center gap-2 text-lg font-semibold mb-4"><Bot className="h-5 w-5 text-purple-600" aria-hidden /> AI Recommendations</h3>
               <ul className="space-y-3">
                 {generateRecommendations(stats).map((rec, i) => (
                   <li key={i} className="flex gap-3 text-gray-700 dark:text-white/80 text-sm">

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { SettingsIcon, Gavel } from 'lucide-react';
+import { Gavel, Lightbulb, SettingsIcon } from 'lucide-react';
 import {
   Box,
   Typography,
@@ -537,7 +537,7 @@ export function LegalMoveTab({
           variant="caption"
           sx={{ color: "grey.500", fontStyle: "italic" }}
         >
-          💡 Click on any legal move to get AI analysis of the move
+          <Lightbulb size={14} aria-hidden style={{ verticalAlign: '-0.15em', marginRight: 4 }} />Click on any legal move to get AI analysis of the move
         </Typography>
       </Box>
     </Box>

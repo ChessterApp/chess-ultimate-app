@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { Flag } from 'lucide-react'
 import {
   Box,
   Typography,
@@ -222,7 +223,8 @@ export default function LiveGameDock({
           {drawOfferedByMe ? 'Draw offered' : 'Offer draw'}
         </PillButton>
         <PillButton testId="resign" variant="danger" onClick={() => setConfirmOpen(true)}>
-          🏳️ Resign
+          <Flag size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 6 }} />
+          Resign
         </PillButton>
       </Box>
 

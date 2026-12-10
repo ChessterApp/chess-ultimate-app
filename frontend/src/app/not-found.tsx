@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Puzzle } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { loadOrgFromHeaders } from '@/lib/org-from-headers';
@@ -46,7 +47,8 @@ export default async function NotFound() {
             href="/puzzle"
             className="inline-flex items-center justify-center px-8 py-3 bg-white border-2 border-purple-200 hover:border-purple-400 text-purple-600 font-semibold rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 transform hover:scale-105 active:scale-95"
           >
-            🧩 {t('puzzles')}
+            <Puzzle className="h-5 w-5 mr-2" aria-hidden />
+            {t('puzzles')}
           </Link>
           <Link
             href="/"

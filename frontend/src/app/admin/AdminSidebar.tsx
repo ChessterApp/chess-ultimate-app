@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { BookOpen, Building2, ChartLine, CreditCard, Gamepad2, Globe, Handshake, LayoutDashboard, Mail, Settings, Trophy, Users, type LucideIcon } from 'lucide-react';
 import { useBranding } from '@/contexts/OrganizationContext';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -12,23 +13,23 @@ type MemberRole = 'owner' | 'admin' | 'teacher' | 'student';
 interface NavItem {
   href: string;
   labelKey: string;
-  icon: string;
+  icon: LucideIcon;
   roles: MemberRole[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '/admin/dashboard', labelKey: 'dashboard', icon: '📊', roles: ['owner', 'admin', 'teacher'] },
-  { href: '/admin/students', labelKey: 'students', icon: '👥', roles: ['owner', 'admin', 'teacher'] },
-  { href: '/admin/courses', labelKey: 'courses', icon: '📚', roles: ['owner', 'admin'] },
-  { href: '/admin/settings', labelKey: 'settings', icon: '⚙️', roles: ['owner', 'admin'] },
-  { href: '/admin/settings/domain', labelKey: 'domain', icon: '🌐', roles: ['owner', 'admin'] },
-  { href: '/admin/settings/sender-domain', labelKey: 'senderDomain', icon: '✉️', roles: ['owner', 'admin'] },
-  { href: '/admin/settings/team', labelKey: 'team', icon: '🤝', roles: ['owner'] },
-  { href: '/admin/settings/branches', labelKey: 'branches', icon: '🏢', roles: ['owner', 'admin'] },
-  { href: '/admin/analytics', labelKey: 'analytics', icon: '📈', roles: ['owner', 'admin', 'teacher'] },
-  { href: '/admin/billing', labelKey: 'billing', icon: '💳', roles: ['owner'] },
-  { href: '/admin/tournaments', labelKey: 'tournaments', icon: '🏆', roles: ['owner', 'admin'] },
-  { href: '/admin/gamification', labelKey: 'gamification', icon: '🎮', roles: ['owner', 'admin'] },
+  { href: '/admin/dashboard', labelKey: 'dashboard', icon: LayoutDashboard, roles: ['owner', 'admin', 'teacher'] },
+  { href: '/admin/students', labelKey: 'students', icon: Users, roles: ['owner', 'admin', 'teacher'] },
+  { href: '/admin/courses', labelKey: 'courses', icon: BookOpen, roles: ['owner', 'admin'] },
+  { href: '/admin/settings', labelKey: 'settings', icon: Settings, roles: ['owner', 'admin'] },
+  { href: '/admin/settings/domain', labelKey: 'domain', icon: Globe, roles: ['owner', 'admin'] },
+  { href: '/admin/settings/sender-domain', labelKey: 'senderDomain', icon: Mail, roles: ['owner', 'admin'] },
+  { href: '/admin/settings/team', labelKey: 'team', icon: Handshake, roles: ['owner'] },
+  { href: '/admin/settings/branches', labelKey: 'branches', icon: Building2, roles: ['owner', 'admin'] },
+  { href: '/admin/analytics', labelKey: 'analytics', icon: ChartLine, roles: ['owner', 'admin', 'teacher'] },
+  { href: '/admin/billing', labelKey: 'billing', icon: CreditCard, roles: ['owner'] },
+  { href: '/admin/tournaments', labelKey: 'tournaments', icon: Trophy, roles: ['owner', 'admin'] },
+  { href: '/admin/gamification', labelKey: 'gamification', icon: Gamepad2, roles: ['owner', 'admin'] },
 ];
 
 interface AdminSidebarProps {
@@ -90,7 +91,7 @@ export default function AdminSidebar({ currentRole, mobileOpen = false, onClose 
               }`}
               style={isActive ? { color: 'var(--brand-primary)' } : undefined}
             >
-              <span className="text-base">{item.icon}</span>
+              <item.icon className="h-4 w-4" aria-hidden />
               <span>{t(item.labelKey)}</span>
             </Link>
           );

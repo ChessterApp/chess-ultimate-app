@@ -14,6 +14,7 @@ import { achievementsQuery, gamificationProfileQuery, inventoryQuery } from '@/l
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
 import IdlePrefetch from '@/components/IdlePrefetch'
+import { ChevronRight, Coins, Crown, Link2, LogOut, Medal, Palette, Settings, Shield, ShoppingBag, Trophy, User, UserCog } from 'lucide-react'
 import { getDisplayName } from '@/lib/displayName'
 import type { CEAchievement } from '@/lib/chess-empire-client'
 import type { GamificationProfile } from '@/lib/gamification/profile'
@@ -103,7 +104,7 @@ export default function ProfilePage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={user.imageUrl} alt={displayName} className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-4xl">👤</span>
+                  <User className="h-10 w-10 text-gray-400" aria-hidden />
                 )}
               </div>
             )}
@@ -123,7 +124,7 @@ export default function ProfilePage() {
                   )}
                   <span className="text-gray-300">•</span>
                   <span className="flex items-center gap-1 text-sm text-gray-600">
-                    <span>🪙</span>
+                    <Coins className="h-4 w-4" aria-hidden />
                     <span>{profile.coins}</span>
                   </span>
                 </div>
@@ -147,7 +148,7 @@ export default function ProfilePage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={profile.rank.icon_url} alt="" className="w-9 h-9 object-contain" />
                     ) : (
-                      <span className="text-3xl">♟️</span>
+                      <Crown className="h-8 w-8 text-purple-600" aria-hidden />
                     )}
                     <div>
                       <div className="text-xs uppercase tracking-wide text-gray-400">
@@ -212,14 +213,14 @@ export default function ProfilePage() {
                 href="/avatar"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <div className="text-3xl mb-1">🎨</div>
+                <Palette className="h-8 w-8 mx-auto mb-1 text-purple-600" aria-hidden />
                 <div className="font-semibold text-gray-900">{t('gamification.shop.customize')}</div>
               </Link>
               <Link
                 href="/shop"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <div className="text-3xl mb-1">🛍️</div>
+                <ShoppingBag className="h-8 w-8 mx-auto mb-1 text-purple-600" aria-hidden />
                 <div className="font-semibold text-gray-900">{t('gamification.shop.title')}</div>
               </Link>
             </div>
@@ -230,12 +231,12 @@ export default function ProfilePage() {
                 href="/legion"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <div className="text-3xl mb-1">
+                <div className="mb-1">
                   {profile.legion?.crest_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={profile.legion.crest_url} alt="" className="w-10 h-10 mx-auto" />
                   ) : (
-                    '🛡️'
+                    <Shield className="h-8 w-8 mx-auto text-purple-600" aria-hidden />
                   )}
                 </div>
                 <div className="font-semibold text-gray-900">
@@ -246,15 +247,15 @@ export default function ProfilePage() {
                 href="/cup"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <div className="text-3xl mb-1">🏆</div>
+                <Trophy className="h-8 w-8 mx-auto mb-1 text-purple-600" aria-hidden />
                 <div className="font-semibold text-gray-900">{t('gamification.cup.title')}</div>
               </Link>
             </div>
 
             {/* Trophy case — «Зал славы» (§7.4) */}
             <div className="bg-white rounded-2xl shadow-md p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">
-                🏆 {t('gamification.trophies.title')}
+              <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
+                <Trophy className="h-5 w-5 text-purple-600" aria-hidden /> {t('gamification.trophies.title')}
               </h2>
               {profile.trophies.length === 0 ? (
                 <p className="text-sm text-gray-400">{t('gamification.trophies.empty')}</p>
@@ -283,8 +284,8 @@ export default function ProfilePage() {
 
             {/* Achievements strip (§9.1) */}
             <div className="bg-white rounded-2xl shadow-md p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">
-                🏅 {t('empire.achievementsTitle')}
+              <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
+                <Medal className="h-5 w-5 text-purple-600" aria-hidden /> {t('empire.achievementsTitle')}
               </h2>
               {achievements.length === 0 ? (
                 <p className="text-sm text-gray-400">{t('empire.achievementsEmpty')}</p>
@@ -299,7 +300,7 @@ export default function ProfilePage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={a.icon_url} alt="" className="w-12 h-12 mb-2" />
                       ) : (
-                        <div className="text-3xl mb-2">🏅</div>
+                        <Medal className="h-10 w-10 mb-2 text-gray-400" aria-hidden />
                       )}
                       <div className="text-sm font-semibold text-gray-900">{a.name}</div>
                       {a.description && (
@@ -314,7 +315,7 @@ export default function ProfilePage() {
         ) : (
           /* Unlinked (D-8): gamification hidden until the account is linked. */
           <div className="bg-white rounded-2xl shadow-md p-6 text-center">
-            <div className="text-4xl mb-2">🔗</div>
+            <Link2 className="h-10 w-10 mx-auto mb-2 text-gray-400" aria-hidden />
             <h2 className="text-lg font-bold text-gray-900 mb-1">{t('gamification.notLinkedTitle')}</h2>
             <p className="text-sm text-gray-500">{t('gamification.notLinkedBody')}</p>
           </div>
@@ -333,10 +334,10 @@ export default function ProfilePage() {
               className="w-full flex items-center justify-between p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="text-xl">♞</span>
+                <Settings className="h-5 w-5 text-gray-500" aria-hidden />
                 <span className="font-medium text-gray-900">{t('profile.boardAppSettings')}</span>
               </div>
-              <span className="text-gray-400">→</span>
+              <ChevronRight className="h-5 w-5 text-gray-400" aria-hidden />
             </Link>
 
             {/* Clerk's account modal — the app has no /user-profile route. */}
@@ -345,10 +346,10 @@ export default function ProfilePage() {
               className="w-full flex items-center justify-between p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="text-xl">⚙️</span>
+                <UserCog className="h-5 w-5 text-gray-500" aria-hidden />
                 <span className="font-medium text-gray-900">{t('profile.accountSettings')}</span>
               </div>
-              <span className="text-gray-400">→</span>
+              <ChevronRight className="h-5 w-5 text-gray-400" aria-hidden />
             </button>
 
             <button
@@ -356,10 +357,10 @@ export default function ProfilePage() {
               className="w-full flex items-center justify-between p-3 bg-red-50 rounded-xl hover:bg-red-100 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="text-xl">🚪</span>
+                <LogOut className="h-5 w-5 text-red-600" aria-hidden />
                 <span className="font-medium text-red-600">{t('profile.signOut')}</span>
               </div>
-              <span className="text-red-400">→</span>
+              <ChevronRight className="h-5 w-5 text-red-400" aria-hidden />
             </button>
           </div>
         </div>

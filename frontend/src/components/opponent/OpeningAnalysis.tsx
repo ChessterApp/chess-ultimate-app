@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { BookOpen } from 'lucide-react'
 
 interface OpeningData {
   eco: string
@@ -32,7 +33,7 @@ export default function OpeningAnalysis({ openings }: OpeningAnalysisProps) {
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
         <h3 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-          <span className="text-xl">📖</span>
+          <BookOpen className="h-5 w-5 text-purple-600" aria-hidden />
           {t('openings.title')}
         </h3>
       </div>

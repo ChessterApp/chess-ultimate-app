@@ -5,6 +5,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
+import { Crown } from 'lucide-react';
 import PlansSheet from '@/components/access/PlansSheet';
 
 /**
@@ -43,7 +44,7 @@ export default function UpgradePrompt({ feature, children }: { feature?: string;
       data-testid="upgrade-prompt-overlay"
     >
       <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
-        <div className="text-5xl mb-4">👑</div>
+        <Crown className="h-12 w-12 mx-auto mb-4 text-purple-600" aria-hidden />
         <h2 className="text-2xl font-bold mb-2">{t('title')}</h2>
         <p className="text-gray-500 dark:text-gray-400 mb-6">
           {feature
@@ -75,9 +76,10 @@ export default function UpgradePrompt({ feature, children }: { feature?: string;
       {plans || (dismissed ? (
         <button
           onClick={() => setDismissed(false)}
-          className="absolute inset-x-0 bottom-6 mx-auto w-max min-h-11 px-6 rounded-full bg-purple-600 text-white font-bold shadow-lg hover:bg-purple-700 transition-colors"
+          className="absolute inset-x-0 bottom-6 mx-auto flex w-max min-h-11 items-center gap-2 px-6 rounded-full bg-purple-600 text-white font-bold shadow-lg hover:bg-purple-700 transition-colors"
         >
-          👑 {t('title')}
+          <Crown className="h-5 w-5" aria-hidden />
+          {t('title')}
         </button>
       ) : prompt)}
     </div>

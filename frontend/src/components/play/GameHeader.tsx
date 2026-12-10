@@ -1,4 +1,5 @@
 import React from 'react'
+import { Star } from 'lucide-react'
 import { Box, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
@@ -123,7 +124,8 @@ export default function GameHeader({
             boxShadow: `0 4px 10px ${deep}40`,
           }}
         >
-          ⭐ {bot.rating}
+          <Star size="1em" fill="currentColor" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+          {bot.rating}
         </Box>
       </Box>
 

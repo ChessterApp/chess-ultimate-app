@@ -25,6 +25,7 @@ import {
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { Handshake } from 'lucide-react';
 import { playText } from '@/lib/botI18n';
 import type { ColorChoice } from '@/lib/live-game/types';
 
@@ -216,7 +217,7 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
       component="h2"
       sx={{ m: 0, fontWeight: 800, fontSize: '18px', color: '#1E2A44', display: 'flex', alignItems: 'center', gap: 0.75 }}
     >
-      <Box component="span" aria-hidden="true">🤝</Box>
+      <Handshake size={20} aria-hidden />
       {playText(t, 'sectionFriend', 'Play a friend')}
     </Typography>
   );
@@ -256,7 +257,7 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
               color: '#1E2A44',
             }}
           >
-            <Box component="span" aria-hidden="true" sx={{ fontSize: 18 }}>🤝</Box>
+            <Handshake size={18} aria-hidden />
             <Box
               component="span"
               sx={{

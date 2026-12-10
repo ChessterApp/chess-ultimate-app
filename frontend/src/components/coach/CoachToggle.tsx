@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useSubscription } from '@/hooks/useSubscription';
+import { GraduationCap } from 'lucide-react';
 
 interface CoachToggleProps {
   isCoachMode: boolean;
@@ -22,7 +23,7 @@ export default function CoachToggle({ isCoachMode, onToggle }: CoachToggleProps)
           disabled
           className="flex items-center gap-1.5 px-2 py-1 text-xs rounded bg-gray-700/50 text-gray-500 cursor-not-allowed"
         >
-          <span>🎓</span>
+          <GraduationCap className="h-3.5 w-3.5" aria-hidden />
           <span>{t('coach')}</span>
         </button>
         <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
@@ -43,7 +44,7 @@ export default function CoachToggle({ isCoachMode, onToggle }: CoachToggleProps)
         }`}
         title={isCoachMode ? t('switchToRegular') : t('switchToCoach')}
       >
-        <span>🎓</span>
+        <GraduationCap className="h-3.5 w-3.5" aria-hidden />
         <span>{isCoachMode ? t('coachOn') : t('coach')}</span>
       </button>
       {isCoachMode && (

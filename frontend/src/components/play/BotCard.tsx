@@ -1,4 +1,5 @@
 import React from 'react'
+import { Star } from 'lucide-react'
 import { Box, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
@@ -178,7 +179,8 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
             boxShadow: '0 3px 8px rgba(40,50,78,.25)',
           }}
         >
-          ⭐ {bot.rating}
+          <Star size="1em" fill="currentColor" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+          {bot.rating}
         </Box>
 
         {/* Name banner */}

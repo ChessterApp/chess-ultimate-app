@@ -33,7 +33,7 @@ import { GameReviewTheme } from "@/lib/themes/helper";
 import { PositionRadarAnalysis } from "../tabs/PositionRadarAnalysis";
 import { PositionFenThemeAnalysis } from "../tabs/PositionalFenThemeAnalysis";
 import GamesDatabase, { GameMetadata } from "../game/GamesDatabase";
-import { ChevronDown, ChartColumn, MessageSquare, DatabaseIcon } from 'lucide-react';
+import { ChartColumn, ChevronDown, ClipboardList, DatabaseIcon, MessageSquare } from 'lucide-react';
 
 
 // Base interface for common analysis view props
@@ -563,7 +563,8 @@ function ChessterAnalysisView({
                       fontWeight: 600,
                     }}
                   >
-                    📋 {t("sections.scoresheetScanner")}
+                    <ClipboardList size={18} aria-hidden style={{ verticalAlign: '-0.2em', marginRight: 6 }} />
+                    {t("sections.scoresheetScanner")}
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails sx={{ backgroundColor: 'background.paper' }}>

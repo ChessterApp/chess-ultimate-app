@@ -5,6 +5,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { AlarmClock, Bell, BookOpen, Brain, Calculator, CircleCheck, CreditCard, Crown, Hourglass, Megaphone, MessageCircle, Smartphone, Sprout, Star, Store, Timer, TrendingUp, TriangleAlert, Trophy, Users, Youtube } from "lucide-react";
 import { useLocale } from "next-intl";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useGameData } from "@/lib/onboarding/GameDataContext";
@@ -354,13 +355,13 @@ function StepWelcome({ t, onNext }: { t: any; onNext: () => void }) {
   );
 }
 
-function OptionCard({ emoji, label, onClick, selected }: { emoji: string; label: string; onClick: () => void; selected?: boolean }) {
+function OptionCard({ icon, label, onClick, selected }: { icon: React.ReactNode; label: string; onClick: () => void; selected?: boolean }) {
   return (
     <button
       onClick={onClick}
       className={`flex flex-col items-center justify-center gap-2 bg-white rounded-2xl p-4 min-h-[80px] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all ${selected ? "ring-2 ring-purple-500" : ""}`}
     >
-      <span className="text-2xl">{emoji}</span>
+      <span className="text-2xl">{icon}</span>
       <span className="text-sm font-medium text-gray-800">{label}</span>
     </button>
   );
@@ -368,19 +369,19 @@ function OptionCard({ emoji, label, onClick, selected }: { emoji: string; label:
 
 function StepAttribution({ t, onSelect }: { t: any; onSelect: (v: string) => void }) {
   const options = [
-    { key: "socialMedia", emoji: "📱" },
-    { key: "friend", emoji: "👥" },
-    { key: "appStore", emoji: "🏪" },
-    { key: "youtube", emoji: "▶️" },
-    { key: "ad", emoji: "📣" },
-    { key: "other", emoji: "💬" },
+    { key: "socialMedia", icon: <Smartphone className="h-6 w-6 text-purple-600" /> },
+    { key: "friend", icon: <Users className="h-6 w-6 text-purple-600" /> },
+    { key: "appStore", icon: <Store className="h-6 w-6 text-purple-600" /> },
+    { key: "youtube", icon: <Youtube className="h-6 w-6 text-purple-600" /> },
+    { key: "ad", icon: <Megaphone className="h-6 w-6 text-purple-600" /> },
+    { key: "other", icon: <MessageCircle className="h-6 w-6 text-purple-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
       <h2 className="text-2xl font-bold text-white text-center">{t("attribution.title")}</h2>
       <div className="grid grid-cols-2 gap-3">
         {options.map((o) => (
-          <OptionCard key={o.key} emoji={o.emoji} label={t(`attribution.${o.key}`)} onClick={() => onSelect(o.key)} />
+          <OptionCard key={o.key} icon={o.icon} label={t(`attribution.${o.key}`)} onClick={() => onSelect(o.key)} />
         ))}
       </div>
     </div>
@@ -389,9 +390,9 @@ function StepAttribution({ t, onSelect }: { t: any; onSelect: (v: string) => voi
 
 function StepExperience({ t, onSelect }: { t: any; onSelect: (v: string) => void }) {
   const levels = [
-    { key: "beginner", emoji: "🌱" },
-    { key: "intermediate", emoji: "♟️" },
-    { key: "advanced", emoji: "🏆" },
+    { key: "beginner", icon: <Sprout className="h-6 w-6 text-purple-600" /> },
+    { key: "intermediate", icon: "♟︎" },
+    { key: "advanced", icon: <Trophy className="h-6 w-6 text-purple-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -403,7 +404,7 @@ function StepExperience({ t, onSelect }: { t: any; onSelect: (v: string) => void
             onClick={() => onSelect(l.key)}
             className="flex items-center gap-4 bg-white rounded-2xl p-5 shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all"
           >
-            <span className="text-3xl">{l.emoji}</span>
+            <span className="text-3xl">{l.icon}</span>
             <div className="text-left">
               <div className="font-bold text-gray-900">{t(`experience.${l.key}.title`)}</div>
               <div className="text-sm text-gray-500">{t(`experience.${l.key}.desc`)}</div>
@@ -521,7 +522,7 @@ function StepUsername({ t, answers, setAnswers, onNext }: { t: any; answers: any
         )}
         {status === "found" && (
           <p className="text-green-600 text-sm font-medium">
-            ✅ {t("username.found")}{foundRating ? ` ${ratingType} ${t("username.rating", { rating: foundRating })}` : ""}
+            <CircleCheck className="inline h-4 w-4 mr-1 align-[-0.125em]" aria-hidden />{t("username.found")}{foundRating ? ` ${ratingType} ${t("username.rating", { rating: foundRating })}` : ""}
           </p>
         )}
         {status === "notfound" && (
@@ -599,12 +600,12 @@ function StepRating({ t, answers, setAnswers, onNext }: { t: any; answers: any; 
 function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: any; setAnswers: any; onNext: () => void }) {
   const tAction = useTranslations("actions");
   const areas = [
-    { key: "tactics", emoji: "♞" },
-    { key: "openings", emoji: "♗" },
-    { key: "endgames", emoji: "♜" },
-    { key: "strategy", emoji: "♛" },
-    { key: "timeManagement", emoji: "⏱" },
-    { key: "calculation", emoji: "🧮" },
+    { key: "tactics", icon: "♞" },
+    { key: "openings", icon: "♗" },
+    { key: "endgames", icon: "♜" },
+    { key: "strategy", icon: "♛" },
+    { key: "timeManagement", icon: <Timer className="h-6 w-6 text-purple-600" /> },
+    { key: "calculation", icon: <Calculator className="h-6 w-6 text-purple-600" /> },
   ];
   const toggle = (key: string) => {
     setAnswers((a: any) => ({
@@ -624,7 +625,7 @@ function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: a
               onClick={() => toggle(a.key)}
               className={`flex flex-col items-center justify-center gap-2 bg-white rounded-2xl p-4 min-h-[80px] shadow-md transition-all ${sel ? "ring-2 ring-purple-500" : ""}`}
             >
-              <span className="text-2xl">{a.emoji}</span>
+              <span className="text-2xl">{a.icon}</span>
               <span className="text-sm font-medium text-gray-800">{t(`focus.${a.key}`)}</span>
               {sel && <span className="text-purple-600 text-xs">✓</span>}
             </button>
@@ -660,10 +661,10 @@ function StepChallenge({ t, onSelect }: { t: any; onSelect: (v: string) => void 
 
 function StepPracticeTime({ t, onSelect }: { t: any; onSelect: (v: string) => void }) {
   const items = [
-    { key: "5min", emoji: "⏰" },
-    { key: "10min", emoji: "⏰" },
-    { key: "15min", emoji: "⏰" },
-    { key: "30min", emoji: "⏰" },
+    { key: "5min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
+    { key: "10min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
+    { key: "15min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
+    { key: "30min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -671,7 +672,7 @@ function StepPracticeTime({ t, onSelect }: { t: any; onSelect: (v: string) => vo
       <div className="flex flex-col gap-3">
         {items.map((i) => (
           <button key={i.key} onClick={() => onSelect(i.key)} className="flex items-center gap-4 bg-white rounded-2xl p-5 shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all">
-            <span className="text-2xl">{i.emoji}</span>
+            <span className="text-2xl">{i.icon}</span>
             <div className="text-left">
               <div className="font-bold text-gray-900">{t(`practiceTime.${i.key}.title`)}</div>
               <div className="text-sm text-gray-500">{t(`practiceTime.${i.key}.desc`)}</div>
@@ -690,18 +691,18 @@ function StepGoal({ t, answers, onSelect }: { t: any; answers: any; onSelect: (v
 
   // 4th option: beginners get "Learn fundamentals", 1800+ get "Become titled player", middle get "Compete in tournaments"
   const fourthOption = rating >= 1800
-    ? { key: "titledPlayer", emoji: "👑" }
+    ? { key: "titledPlayer", icon: <Crown className="h-6 w-6 text-purple-600" /> }
     : rating < 800
-      ? { key: "learnFundamentals", emoji: "📚" }
-      : { key: "tournaments", emoji: "🏆" };
+      ? { key: "learnFundamentals", icon: <BookOpen className="h-6 w-6 text-purple-600" /> }
+      : { key: "tournaments", icon: <Trophy className="h-6 w-6 text-purple-600" /> };
 
   const items = [
-    { key: "beatFriends", emoji: "👫" },
+    { key: "beatFriends", icon: <Users className="h-6 w-6 text-purple-600" /> },
     hasNoRating
-      ? { key: "internationalRating", emoji: "📈" }
-      : { key: "gainRating", emoji: "📈", dynamic: true },
+      ? { key: "internationalRating", icon: <TrendingUp className="h-6 w-6 text-purple-600" /> }
+      : { key: "gainRating", icon: <TrendingUp className="h-6 w-6 text-purple-600" />, dynamic: true },
     fourthOption,
-    { key: "masterStrategy", emoji: "🧠" },
+    { key: "masterStrategy", icon: <Brain className="h-6 w-6 text-purple-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -709,7 +710,7 @@ function StepGoal({ t, answers, onSelect }: { t: any; answers: any; onSelect: (v
       <div className="flex flex-col gap-3">
         {items.map((i) => (
           <button key={i.key} onClick={() => onSelect(i.key)} className="flex items-center gap-4 bg-white rounded-2xl p-5 shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all">
-            <span className="text-2xl">{i.emoji}</span>
+            <span className="text-2xl">{i.icon}</span>
             <span className="font-bold text-gray-900">{(i as any).dynamic ? t("goal.gainRating", { rating: ratingTarget }) : t(`goal.${i.key}`)}</span>
           </button>
         ))}
@@ -801,7 +802,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
 
       {status === "error" && (
         <div className="bg-white rounded-2xl p-8 shadow-md w-full flex flex-col items-center gap-4 text-center">
-          <span className="text-5xl">♟️</span>
+          <span className="text-5xl">{"\u265F\uFE0E"}</span>
           <p className="text-gray-500 font-medium">{t("puzzle.error")}</p>
           <button
             onClick={onNext}
@@ -823,7 +824,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
             enableAnimations
           />
           {status === "solved" ? (
-            <p className="text-green-600 font-bold text-center">✅ {t("puzzle.solved")}</p>
+            <p className="flex items-center justify-center gap-1.5 text-green-600 font-bold text-center"><CircleCheck className="h-5 w-5" aria-hidden />{t("puzzle.solved")}</p>
           ) : (
             <p className="text-gray-400 text-sm text-center">{t("puzzle.hint")}</p>
           )}
@@ -937,10 +938,10 @@ function StepSkillProfile({ t, answers, onNext }: { t: any; answers: any; onNext
         {stats && bestOpening && worstOpening && (
           <div className="border-t border-gray-100 pt-3 mt-3 space-y-1">
             <p className="text-sm text-gray-700">
-              🏆 {t("skillProfile.best", { name: bestOpening.name, rate: Math.round(bestOpening.winRate) })}
+              <Trophy className="inline h-4 w-4 mr-1 align-[-0.125em]" aria-hidden />{t("skillProfile.best", { name: bestOpening.name, rate: Math.round(bestOpening.winRate) })}
             </p>
             <p className="text-sm text-gray-700">
-              ⚠️ {t("skillProfile.needsWork", { name: worstOpening.name, rate: Math.round(worstOpening.winRate) })}
+              <TriangleAlert className="inline h-4 w-4 mr-1 align-[-0.125em]" aria-hidden />{t("skillProfile.needsWork", { name: worstOpening.name, rate: Math.round(worstOpening.winRate) })}
             </p>
           </div>
         )}
@@ -992,7 +993,7 @@ function StepOpeningDNAGate({ t, answers, isLoading, onNext }: { t: any; answers
   // Loading finished but no data — show fallback
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center items-center text-center">
-      <span className="text-5xl">♟️</span>
+      <span className="text-5xl">{"\u265F\uFE0E"}</span>
       <h2 className="text-2xl font-bold text-white">{t("openingDNA.title") || "Your Opening DNA"}</h2>
       <p className="text-white/80 text-base max-w-xs">
         {t("openingDNA.fallback") || "We couldn't fetch your games, but don't worry — we'll personalize your experience as you play!"}
@@ -1081,8 +1082,8 @@ function StepOpeningDNA({ t, answers, onNext }: { t: any; answers: any; onNext: 
               <div className="flex items-center justify-between text-sm mb-1">
                 <span className="font-medium text-gray-800 truncate max-w-[60%]">
                   {translateOpeningName(op.name, locale)}
-                  {isBest && <span className="ml-1" title={t("openingDNA.best")}>⭐</span>}
-                  {isWorst && !isBest && <span className="ml-1" title={t("openingDNA.needsWork")}>⚠️</span>}
+                  {isBest && <span className="ml-1" title={t("openingDNA.best")}><Star className="inline h-3.5 w-3.5 align-[-0.125em]" fill="currentColor" aria-hidden /></span>}
+                  {isWorst && !isBest && <span className="ml-1" title={t("openingDNA.needsWork")}><TriangleAlert className="inline h-3.5 w-3.5 align-[-0.125em]" aria-hidden /></span>}
                 </span>
                 <span className={`font-bold ${winRateColor(op.winRate)}`}>
                   {displayValues[offset + i] > 0 ? `${op.winRate}%` : '0%'} {t("openingDNA.winRate")}
@@ -1171,7 +1172,7 @@ function StepBuildingPlan({ t, answers, onComplete, isFetchingGames = false }: {
       <div className="w-full space-y-4">
         {items.map((label, i) => (
           <div key={i} className={`flex items-center gap-3 transition-all duration-500 ${i < completed ? "opacity-100" : "opacity-50"}`}>
-            <span className="text-2xl">{i < completed ? "✅" : "⏳"}</span>
+            <span className="text-2xl">{i < completed ? <CircleCheck className="h-6 w-6 text-purple-600" /> : <Hourglass className="h-6 w-6 text-gray-400" />}</span>
             <span className={`font-medium ${i < completed ? "text-green-300" : "text-white/50"}`}>
               {label}
             </span>
@@ -1197,21 +1198,21 @@ function StepCustomPlan({ t, answers, onStart }: { t: any; answers: any; onStart
   const weeks = stats
     ? [
         {
-          emoji: "♚",
+          icon: "♚",
           label: t("customPlan.week1.label"),
           title: worstOpening
             ? t("customPlan.improveOpening", { opening: worstOpening.name, rate: Math.round(worstOpening.winRate) })
             : t("customPlan.week1.title"),
         },
         {
-          emoji: "♞",
+          icon: "♞",
           label: t("customPlan.week2.label"),
           title: bestOpening
             ? t("customPlan.masterOpening", { opening: bestOpening.name })
             : t("customPlan.week2.title"),
         },
         {
-          emoji: "♗",
+          icon: "♗",
           label: t("customPlan.week3.label"),
           title: focusAreas.includes("tactics")
             ? t("customPlan.tacticalPatterns")
@@ -1220,28 +1221,28 @@ function StepCustomPlan({ t, answers, onStart }: { t: any; answers: any; onStart
               : t("customPlan.week3.title"),
         },
         {
-          emoji: "♜",
+          icon: "♜",
           label: t("customPlan.week4.label"),
           title: t("customPlan.endgameMastery"),
         },
       ]
     : [
         {
-          emoji: "♚",
+          icon: "♚",
           label: t("customPlan.week1.label"),
           title: focusAreas.includes("tactics")
             ? t("customPlan.tacticalVision")
             : t("customPlan.week1.title"),
         },
         {
-          emoji: "♞",
+          icon: "♞",
           label: t("customPlan.week2.label"),
           title: focusAreas.includes("openings")
             ? t("customPlan.openingBuilder")
             : t("customPlan.week2.title"),
         },
         {
-          emoji: "♗",
+          icon: "♗",
           label: t("customPlan.week3.label"),
           title: focusAreas.includes("endgames")
             ? t("customPlan.endgameEssentials")
@@ -1250,7 +1251,7 @@ function StepCustomPlan({ t, answers, onStart }: { t: any; answers: any; onStart
               : t("customPlan.week3.title"),
         },
         {
-          emoji: "♜",
+          icon: "♜",
           label: t("customPlan.week4.label"),
           title: focusAreas.includes("calculation")
             ? t("customPlan.calculation")
@@ -1269,7 +1270,7 @@ function StepCustomPlan({ t, answers, onStart }: { t: any; answers: any; onStart
         {weeks.map((w, i) => (
           <div key={i} className="bg-white rounded-2xl shadow-md overflow-hidden flex">
             <div className="p-4 flex items-center gap-3">
-              <span className="text-2xl">{w.emoji}</span>
+              <span className="text-2xl">{w.icon}</span>
               <div>
                 <div className="text-xs text-purple-600 font-bold">{w.label}</div>
                 <div className="font-bold text-gray-900">{w.title}</div>
@@ -1321,9 +1322,9 @@ function StepPaywall1({ t, onNext }: { t: any; onNext: () => void }) {
 function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
   const tAction = useTranslations("actions");
   const days = [
-    { key: "day1", emoji: "✅" },
-    { key: "day2", emoji: "🔔" },
-    { key: "day3", emoji: "💳" },
+    { key: "day1", icon: <CircleCheck className="h-6 w-6 text-purple-600" /> },
+    { key: "day2", icon: <Bell className="h-6 w-6 text-purple-600" /> },
+    { key: "day3", icon: <CreditCard className="h-6 w-6 text-purple-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -1331,7 +1332,7 @@ function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
       <div className="bg-white rounded-2xl p-6 shadow-md space-y-4">
         {days.map((d, i) => (
           <div key={d.key} className="flex items-center gap-4">
-            <span className="text-2xl">{d.emoji}</span>
+            <span className="text-2xl">{d.icon}</span>
             <div>
               <div className="text-xs text-gray-400">{t(`paywall2.${d.key}.label`)}</div>
               <div className="font-medium text-gray-800">{t(`paywall2.${d.key}.text`)}</div>

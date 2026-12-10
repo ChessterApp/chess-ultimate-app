@@ -10,6 +10,7 @@ import { CsvImporter } from '@/components/school-onboarding/CsvImporter';
 import { LoomEmbed } from '@/components/support/LoomEmbed';
 import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
 import { buildLoomConfig, pickLoomForTier } from '@/lib/loom';
+import { Check, CirclePause, X } from 'lucide-react';
 
 interface InviteRow {
   email: string;
@@ -301,7 +302,7 @@ export default function StepInvite() {
           <ul className="text-xs text-gray-700 space-y-0.5">
             {results.map(r => (
               <li key={r.email} className="flex gap-2 items-start">
-                <span className="shrink-0">{r.status === 'sent' ? '✓' : r.status === 'over_limit' ? '⏸' : '✗'}</span>
+                <span className="shrink-0">{r.status === 'sent' ? <Check className="h-3.5 w-3.5" aria-hidden /> : r.status === 'over_limit' ? <CirclePause className="h-3.5 w-3.5" aria-hidden /> : <X className="h-3.5 w-3.5" aria-hidden />}</span>
                 <span className="font-mono min-w-0 break-all">{r.email}</span>
                 {r.reason && <span className="text-gray-400 shrink-0">— {r.reason}</span>}
               </li>

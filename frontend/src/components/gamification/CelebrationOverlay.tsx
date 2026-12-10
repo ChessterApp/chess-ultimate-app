@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
+import { CircleCheck, Crown, Flame, GraduationCap, PartyPopper, Star, Trophy, X, type LucideIcon } from 'lucide-react';
 import { ChessterMascot } from '../mascot/ChessterMascot';
 
 type CelebrationType = 'levelUp' | 'achievement' | 'streak' | 'lessonComplete' | 'courseComplete';
@@ -10,7 +11,7 @@ interface CelebrationOverlayProps {
   type: CelebrationType;
   title: string;
   subtitle?: string;
-  icon?: string;
+  icon?: LucideIcon;
   xpGained?: number;
   onClose: () => void;
   autoClose?: boolean;
@@ -60,35 +61,36 @@ export function CelebrationOverlay({
     setTimeout(onClose, 300);
   };
 
-  const typeConfig: Record<CelebrationType, { bg: string; iconDefault: string; mascotMood: 'celebrating' | 'happy' }> = {
+  const typeConfig: Record<CelebrationType, { bg: string; iconDefault: LucideIcon; mascotMood: 'celebrating' | 'happy' }> = {
     levelUp: {
       bg: 'bg-purple-700',
-      iconDefault: '🎉',
+      iconDefault: PartyPopper,
       mascotMood: 'celebrating',
     },
     achievement: {
       bg: 'bg-purple-700',
-      iconDefault: '🏆',
+      iconDefault: Trophy,
       mascotMood: 'celebrating',
     },
     streak: {
       bg: 'bg-purple-700',
-      iconDefault: '🔥',
+      iconDefault: Flame,
       mascotMood: 'celebrating',
     },
     lessonComplete: {
       bg: 'bg-green-600',
-      iconDefault: '✅',
+      iconDefault: CircleCheck,
       mascotMood: 'happy',
     },
     courseComplete: {
       bg: 'bg-purple-700',
-      iconDefault: '🎓',
+      iconDefault: GraduationCap,
       mascotMood: 'celebrating',
     },
   };
 
   const config = typeConfig[type];
+  const Icon = icon ?? config.iconDefault;
 
   return (
     <div
@@ -129,13 +131,11 @@ export function CelebrationOverlay({
           onClick={handleClose}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
         >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <X className="w-5 h-5" aria-hidden />
         </button>
 
         {/* Icon */}
-        <div className="text-6xl mb-4 animate-bounce">{icon || config.iconDefault}</div>
+        <Icon className="h-16 w-16 mx-auto mb-4 animate-bounce" aria-hidden />
 
         {/* Title */}
         <h2 className="text-2xl font-bold mb-2">{title}</h2>
@@ -173,12 +173,12 @@ export function CelebrationOverlay({
 // Quick celebration for smaller achievements
 interface QuickCelebrationProps {
   message: string;
-  icon?: string;
+  icon?: LucideIcon;
   xp?: number;
   onComplete?: () => void;
 }
 
-export function QuickCelebration({ message, icon = '🎉', xp, onComplete }: QuickCelebrationProps) {
+export function QuickCelebration({ message, icon: Icon = PartyPopper, xp, onComplete }: QuickCelebrationProps) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -194,13 +194,11 @@ export function QuickCelebration({ message, icon = '🎉', xp, onComplete }: Qui
   return (
     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 animate-slideDown">
       <div className="flex items-center gap-3 bg-white rounded-full px-5 py-3 shadow-lg border border-gray-100">
-        <span className="text-2xl">{icon}</span>
+        <Icon className="h-6 w-6 text-purple-600" aria-hidden />
         <span className="font-medium text-gray-800">{message}</span>
         {xp && xp > 0 && (
           <span className="flex items-center gap-1 text-purple-500 font-bold">
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-            </svg>
+            <Star className="w-4 h-4" fill="currentColor" aria-hidden />
             +{xp}
           </span>
         )}
@@ -212,12 +210,12 @@ export function QuickCelebration({ message, icon = '🎉', xp, onComplete }: Qui
 // Level up specific celebration
 interface LevelUpCelebrationProps {
   newLevel: string;
-  levelIcon: string;
+  levelIcon?: LucideIcon;
   xpGained: number;
   onClose: () => void;
 }
 
-export function LevelUpCelebration({ newLevel, levelIcon, xpGained, onClose }: LevelUpCelebrationProps) {
+export function LevelUpCelebration({ newLevel, levelIcon = Crown, xpGained, onClose }: LevelUpCelebrationProps) {
   const t = useTranslations('gamification');
 
   return (
@@ -253,7 +251,7 @@ export function StreakCelebration({ days, onClose }: StreakCelebrationProps) {
           ? `${t('celebration.amazing')} ${days} ${t('dayStreak')}!`
           : `${days} ${t('dayStreak')}! ${t('keepItGoing')}`
       }
-      icon="🔥"
+      icon={Flame}
       onClose={onClose}
       autoClose={!isMilestone}
       autoCloseDelay={isMilestone ? 6000 : 3000}
@@ -265,7 +263,7 @@ export function StreakCelebration({ days, onClose }: StreakCelebrationProps) {
 interface AchievementCelebrationProps {
   name: string;
   description: string;
-  icon?: string;
+  icon?: LucideIcon;
   xpReward: number;
   onClose: () => void;
 }
@@ -273,7 +271,7 @@ interface AchievementCelebrationProps {
 export function AchievementCelebration({
   name,
   description,
-  icon = '🏆',
+  icon = Trophy,
   xpReward,
   onClose,
 }: AchievementCelebrationProps) {

@@ -22,6 +22,7 @@ import { computeLockStates } from '@/lib/learn-gating'
 import type { GamificationProfile } from '@/lib/gamification/profile'
 import { deriveProfile, computeDailyStreak } from '@/lib/gamification/derived'
 import { getDisplayName } from '@/lib/displayName'
+import { BookOpen, Bot, CircleCheck, Gamepad2, GraduationCap, Hourglass, Library, Puzzle } from 'lucide-react'
 
 interface Course {
   id: string
@@ -183,28 +184,28 @@ export default function ChessterDashboard({
       id: 'games',
       title: t('gamesHub.title'),
       description: t('gamesHub.subtitle'),
-      icon: '♞',
+      icon: Gamepad2,
       href: '/games'
     },
     {
       id: 'coach',
       title: t('dashboard.coach'),
       description: t('dashboard.coachDesc'),
-      icon: '🎓',
+      icon: GraduationCap,
       href: '/coach'
     },
     {
       id: 'database',
       title: t('dashboard.database'),
       description: t('dashboard.databaseDesc'),
-      icon: '📖',
+      icon: Library,
       href: '/database'
     },
     {
       id: 'play',
       title: t('dashboard.playBots'),
       description: t('dashboard.playBotsDesc'),
-      icon: '🤖',
+      icon: Bot,
       href: '/play'
     }
   ]
@@ -383,7 +384,7 @@ export default function ChessterDashboard({
                 href={tool.href}
                 className="bg-white border border-gray-200 text-gray-900 rounded-card p-4 text-center hover:border-purple-300 transition-colors active:scale-95"
               >
-                <div className="text-3xl mb-2 text-purple-600">{tool.icon}</div>
+                <tool.icon className="h-8 w-8 mb-2 text-purple-600" aria-hidden />
                 <div className="text-sm font-medium leading-tight">{tool.title}</div>
               </Link>
             ))}
@@ -419,7 +420,9 @@ export default function ChessterDashboard({
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                  {streakCount > 0 ? '✅' : '⏳'}
+                  {streakCount > 0
+                    ? <CircleCheck className="h-5 w-5 text-purple-600" aria-hidden />
+                    : <Hourglass className="h-5 w-5 text-purple-600" aria-hidden />}
                 </div>
                 <div>
                   <div className="font-medium text-gray-900">{t('dashboard.practiceToday')}</div>
@@ -434,7 +437,7 @@ export default function ChessterDashboard({
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                  📚
+                  <BookOpen className="h-5 w-5 text-purple-600" aria-hidden />
                 </div>
                 <div>
                   <div className="font-medium text-gray-900">{t('dashboard.completeLesson')}</div>
@@ -449,7 +452,7 @@ export default function ChessterDashboard({
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                  🧩
+                  <Puzzle className="h-5 w-5 text-purple-600" aria-hidden />
                 </div>
                 <div>
                   <div className="font-medium text-gray-900">{t('dashboard.solvePuzzles')}</div>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { warmHandlers, warmWhenIdle } from '@/lib/cache/warmup';
 import { useTranslations } from 'next-intl';
+import { Check, Crown, Lock } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -51,7 +52,7 @@ const levelIcons: Record<string, string> = {
   master: '♜',
   expert: '♛',
   legendary: '♚',
-  grandmaster: '👑',
+  grandmaster: '♔',
 };
 
 const levelKeys = ['beginner', 'intermediate', 'advanced', 'master', 'expert', 'legendary', 'grandmaster'] as const;
@@ -220,9 +221,9 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
 
         {/* Icon content */}
         {course.isLocked ? (
-          <span className={`text-2xl ${isCeilingLocked ? 'text-purple-500' : 'text-gray-400'}`}>🔒</span>
+          <Lock className={`h-6 w-6 ${isCeilingLocked ? 'text-purple-500' : 'text-gray-400'}`} aria-hidden />
         ) : isCompleted ? (
-          <span className="text-3xl">👑</span>
+          <Crown className="h-8 w-8" aria-hidden />
         ) : (
           <span className="text-3xl relative z-10">{icon}</span>
         )}
@@ -293,9 +294,9 @@ function LessonNode({ lesson, courseSlug, colors }: LessonNodeProps) {
       } ${!lesson.isLocked && 'hover:scale-105 active:scale-95'}`}
     >
       {lesson.isLocked ? (
-        <span className="text-gray-400">🔒</span>
+        <Lock className="h-4 w-4 text-gray-400" aria-hidden />
       ) : lesson.isCompleted ? (
-        <span className="text-xl">✓</span>
+        <Check className="h-5 w-5" aria-hidden />
       ) : (
         <span className={`text-xl ${colors.text}`}>{'\u265F\uFE0E'}</span>
       )}
@@ -349,7 +350,7 @@ export function HorizontalLessonPath({ lessons, courseSlug, level }: HorizontalL
                 : `bg-white border-2 ${colors.border} ${colors.text}`
             }`}
           >
-            {lesson.isLocked ? '🔒' : lesson.isCompleted ? '✓' : index + 1}
+            {lesson.isLocked ? <Lock className="h-4 w-4" aria-hidden /> : lesson.isCompleted ? <Check className="h-4 w-4" aria-hidden /> : index + 1}
           </Link>
           {index < lessons.length - 1 && (
             <div

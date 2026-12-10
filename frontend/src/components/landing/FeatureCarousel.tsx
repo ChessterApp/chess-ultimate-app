@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 interface Feature {
-  icon: string
+  icon: ReactNode
   label: string
   description: string
 }
@@ -33,7 +33,7 @@ export function FeatureCarousel({ features }: { features: Feature[] }) {
                   : 'bg-white text-gray-700 hover:bg-purple-100'
               }`}
             >
-              <span className="text-2xl">{feature.icon}</span>
+              {feature.icon}
               <div className="text-left">
                 <div className="font-bold text-sm">{feature.label}</div>
                 <div className={`text-xs ${activeFeature === index ? 'text-purple-200' : 'text-gray-500'}`}>

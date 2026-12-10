@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { useLocale } from 'next-intl'
-import { locales, localeNames, localeFlags, type Locale } from '@/i18n/config'
+import { Check, ChevronDown, Globe } from 'lucide-react'
+import { locales, localeNames, type Locale } from '@/i18n/config'
 import { useLocaleSwitch } from '@/components/LocaleProvider'
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events'
 
@@ -65,7 +66,6 @@ export default function LanguageSwitcher({
   }
   const pendingClass = isPending ? ' opacity-60 cursor-wait' : ''
 
-  const currentFlag = localeFlags[currentLocale as Locale] || '🌐'
   const currentName = localeNames[currentLocale as Locale] || currentLocale.toUpperCase()
 
   if (variant === 'minimal') {
@@ -77,7 +77,8 @@ export default function LanguageSwitcher({
           className={`flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-gray-100 transition-colors text-gray-600${pendingClass}`}
           aria-label="Change language"
         >
-          <span className="text-sm font-semibold">🌐 {currentLocale === 'kz' ? 'KZ' : currentLocale.toUpperCase()}</span>
+          <Globe className="h-4 w-4" aria-hidden />
+          <span className="text-sm font-semibold">{currentLocale === 'kz' ? 'KZ' : currentLocale.toUpperCase()}</span>
         </button>
 
         {isOpen && (
@@ -90,7 +91,7 @@ export default function LanguageSwitcher({
                   currentLocale === locale ? 'bg-purple-100' : ''
                 }`}
               >
-                <span className="text-xl">{localeFlags[locale]}</span>
+                <span className="text-sm font-medium whitespace-nowrap">{localeNames[locale]}</span>
               </button>
             ))}
           </div>
@@ -108,7 +109,8 @@ export default function LanguageSwitcher({
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-gray-800 md:bg-gray-100 md:text-gray-600 hover:bg-white md:hover:bg-gray-200 transition-colors text-sm font-semibold shadow-sm${pendingClass}`}
           aria-label="Change language"
         >
-          <span>🌐 {currentLocale === 'kz' ? 'KZ' : currentLocale.toUpperCase()}</span>
+          <Globe className="h-4 w-4" aria-hidden />
+          <span>{currentLocale === 'kz' ? 'KZ' : currentLocale.toUpperCase()}</span>
         </button>
 
         {isOpen && (
@@ -121,7 +123,6 @@ export default function LanguageSwitcher({
                   currentLocale === locale ? 'bg-purple-100 text-purple-700' : 'text-gray-700'
                 }`}
               >
-                <span className="text-lg">{localeFlags[locale]}</span>
                 <span className="font-medium">{localeNames[locale]}</span>
               </button>
             ))}
@@ -139,16 +140,9 @@ export default function LanguageSwitcher({
         className={`flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white${pendingClass}`}
         aria-label="Change language"
       >
-        <span className="text-lg">{currentFlag}</span>
+        <Globe className="h-4 w-4" aria-hidden />
         <span className="font-medium">{currentName}</span>
-        <svg
-          className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
+        <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
       </button>
 
       {isOpen && (
@@ -161,12 +155,9 @@ export default function LanguageSwitcher({
                 currentLocale === locale ? 'bg-purple-100 text-purple-700' : 'text-gray-700'
               }`}
             >
-              <span className="text-lg">{localeFlags[locale]}</span>
               <span className="font-medium">{localeNames[locale]}</span>
               {currentLocale === locale && (
-                <svg className="w-4 h-4 ml-auto text-purple-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
+                <Check className="w-4 h-4 ml-auto text-purple-600" aria-hidden />
               )}
             </button>
           ))}

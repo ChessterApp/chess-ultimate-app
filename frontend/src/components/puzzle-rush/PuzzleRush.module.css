@@ -645,7 +645,7 @@
 .timerLow {
   color: var(--red);
 }
-.tileEmoji {
+.tileIcon {
   font-size: 25px;
   line-height: 1;
 }
@@ -660,8 +660,10 @@
   gap: 9px;
 }
 .heart {
+  display: flex;
   font-size: 25px;
   line-height: 1;
+  color: var(--red);
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 .heartGone {
@@ -1690,7 +1692,7 @@ button.cell:hover {
   .tileTimerNum {
     font-size: 22px;
   }
-  .tileEmoji {
+  .tileIcon {
     display: none;
   }
   .tileStrikes .tileLabel {

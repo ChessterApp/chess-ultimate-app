@@ -3,11 +3,12 @@
 import { useTranslations } from 'next-intl';
 import { RUSH_MODES, type BestsResponse, type RushMode } from '@/lib/puzzle-rush/types';
 import styles from './PuzzleRush.module.css';
+import { InfinityIcon, Timer, Zap, type LucideIcon } from 'lucide-react';
 
-const MODE_ICON: Record<RushMode, { glyph: string; tone: string }> = {
-  '3min': { glyph: '⚡', tone: styles.iconAmber },
-  '5min': { glyph: '⏱️', tone: styles.iconGreen },
-  survival: { glyph: '♾️', tone: styles.iconAccent },
+const MODE_ICON: Record<RushMode, { Icon: LucideIcon; tone: string }> = {
+  '3min': { Icon: Zap, tone: styles.iconAmber },
+  '5min': { Icon: Timer, tone: styles.iconGreen },
+  survival: { Icon: InfinityIcon, tone: styles.iconAccent },
 };
 
 interface Props {
@@ -25,6 +26,7 @@ export default function ModeSelect({ selected, bests, onSelect, disabled = false
       {RUSH_MODES.map((mode) => {
         const b = bests?.[mode];
         const active = mode === selected;
+        const { Icon, tone } = MODE_ICON[mode];
         return (
           <button
             key={mode}
@@ -36,8 +38,8 @@ export default function ModeSelect({ selected, bests, onSelect, disabled = false
             onClick={() => onSelect(mode)}
             data-mode={mode}
           >
-            <span className={`${styles.modeIcon} ${MODE_ICON[mode].tone}`} aria-hidden="true">
-              {MODE_ICON[mode].glyph}
+            <span className={`${styles.modeIcon} ${tone}`} aria-hidden="true">
+              <Icon size="1em" />
             </span>
             <span className={styles.modeText}>
               <span className={styles.modeTitle}>{t(`modes.${mode}.title`)}</span>

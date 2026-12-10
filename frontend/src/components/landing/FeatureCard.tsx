@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, type ReactNode } from 'react'
 
-export function FeatureCard({ icon, title, description, delay = 0 }: { icon: string, title: string, description: string, delay?: number }) {
+export function FeatureCard({ icon, title, description, delay = 0 }: { icon: ReactNode, title: string, description: string, delay?: number }) {
   const [isVisible, setIsVisible] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -31,7 +31,7 @@ export function FeatureCard({ icon, title, description, delay = 0 }: { icon: str
       }`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <div className="text-5xl mb-4">{icon}</div>
+      <div className="mb-4">{icon}</div>
       <h3 className="text-xl font-bold text-gray-800 mb-3 lowercase">{title}</h3>
       <p className="text-gray-600 leading-relaxed">{description}</p>
     </div>

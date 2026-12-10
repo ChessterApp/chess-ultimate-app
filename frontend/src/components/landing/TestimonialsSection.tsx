@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { Star, User } from 'lucide-react'
 
 interface Testimonial {
   quote: string
@@ -41,7 +42,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                 <div className="bg-white rounded-2xl p-6 shadow-lg mx-4">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                      <span className="text-xl">👤</span>
+                      <User className="h-5 w-5 text-purple-600" aria-hidden />
                     </div>
                     <div>
                       <div className="font-bold text-gray-800">{testimonial.name}</div>
@@ -51,7 +52,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                   <p className="text-gray-600 italic">&quot;{testimonial.quote}&quot;</p>
                   <div className="mt-4 flex gap-1">
                     {[...Array(5)].map((_, i) => (
-                      <span key={i} className="text-purple-400">★</span>
+                      <Star key={i} className="h-4 w-4 text-purple-400" fill="currentColor" aria-hidden />
                     ))}
                   </div>
                 </div>
@@ -78,7 +79,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
             <div key={index} className="bg-white rounded-2xl p-6 shadow-lg">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                  <span className="text-xl">👤</span>
+                  <User className="h-5 w-5 text-purple-600" aria-hidden />
                 </div>
                 <div>
                   <div className="font-bold text-gray-800">{testimonial.name}</div>
@@ -88,7 +89,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
               <p className="text-gray-600 italic">&quot;{testimonial.quote}&quot;</p>
               <div className="mt-4 flex gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-purple-400">★</span>
+                  <Star key={i} className="h-4 w-4 text-purple-400" fill="currentColor" aria-hidden />
                 ))}
               </div>
             </div>

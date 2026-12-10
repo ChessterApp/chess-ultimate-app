@@ -19,6 +19,7 @@ import type { EndReason, RushMode } from '@/lib/puzzle-rush/types';
 import { useSoundEffects } from '@/hooks/useSoundEffects';
 import { ResultsGrid } from './RunTiles';
 import styles from './PuzzleRush.module.css';
+import { ArrowRight, Eye, Lightbulb, RotateCw, Search, X, type LucideIcon } from 'lucide-react';
 
 /** How long the ✕ stays on a rejected retry move before the piece snaps back. */
 export const WRONG_HOLD_MS = 600;
@@ -282,7 +283,7 @@ export function RetryBanner({ review }: { review: Retry }) {
 }
 
 interface ActionProps {
-  icon: string;
+  icon: LucideIcon;
   label: string;
   /** Mobile label, when `label` won't fit a sixth of a phone screen. */
   short?: string;
@@ -294,7 +295,7 @@ interface ActionProps {
   onClick?: () => void;
 }
 
-function RetryAction({ icon, label, short, shortcut, keyLabel = shortcut, main = false, disabled = false, onClick }: ActionProps) {
+function RetryAction({ icon: Icon, label, short, shortcut, keyLabel = shortcut, main = false, disabled = false, onClick }: ActionProps) {
   return (
     <button
       type="button"
@@ -305,7 +306,7 @@ function RetryAction({ icon, label, short, shortcut, keyLabel = shortcut, main =
       aria-keyshortcuts={shortcut}
       title={keyLabel ? `${label} (${keyLabel})` : undefined}
     >
-      <span aria-hidden="true">{icon}</span>
+      <span aria-hidden="true"><Icon size="1em" /></span>
       {short ? (
         <>
           <span className={styles.retryLabelLong}>{label}</span>
@@ -328,18 +329,18 @@ export function RetryControls({ review, onPlayAgain }: { review: Retry; onPlayAg
     <div className={styles.retryControls}>
       <p className={styles.retryPlayed}>{played ? t('retry.youPlayed', { moves: played }) : ' '}</p>
       <div className={styles.retryBar} role="toolbar" aria-label={t('retry.actions')}>
-        <RetryAction icon="💡" label={t('retry.hint')} shortcut="H" onClick={review.hint} disabled={retry.status !== 'playing' || retry.hintLevel === 2} />
-        <RetryAction icon="👁" label={t('retry.solution')} shortcut="S" onClick={review.showSolution} disabled={!live} />
-        <RetryAction icon="↻" label={t('retry.retry')} shortcut="R" onClick={review.restart} />
+        <RetryAction icon={Lightbulb} label={t('retry.hint')} shortcut="H" onClick={review.hint} disabled={retry.status !== 'playing' || retry.hintLevel === 2} />
+        <RetryAction icon={Eye} label={t('retry.solution')} shortcut="S" onClick={review.showSolution} disabled={!live} />
+        <RetryAction icon={RotateCw} label={t('retry.retry')} shortcut="R" onClick={review.restart} />
         {review.analyzeFen ? (
           <a className={styles.retryAction} href={analyzeHref(review.analyzeFen)} target="_blank" rel="noopener noreferrer" title={t('retry.analyzeTitle')}>
-            <span aria-hidden="true">🔍</span>{t('retry.analyze')}
+            <span aria-hidden="true"><Search size="1em" /></span>{t('retry.analyze')}
           </a>
         ) : (
-          <RetryAction icon="🔍" label={t('retry.analyze')} disabled />
+          <RetryAction icon={Search} label={t('retry.analyze')} disabled />
         )}
         <RetryAction
-          icon="→"
+          icon={ArrowRight}
           label={t('retry.nextMistake')}
           short={t('retry.nextShort')}
           shortcut="N"
@@ -347,7 +348,7 @@ export function RetryControls({ review, onPlayAgain }: { review: Retry; onPlayAg
           onClick={review.nextMistake}
           disabled={!review.hasNext}
         />
-        <RetryAction icon="✕" label={t('retry.exit')} shortcut="Escape" keyLabel="Esc" onClick={review.close} />
+        <RetryAction icon={X} label={t('retry.exit')} shortcut="Escape" keyLabel="Esc" onClick={review.close} />
       </div>
       {review.allReviewed && (
         <div className={styles.retryDone} data-testid="retry-done">

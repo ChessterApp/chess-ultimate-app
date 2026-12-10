@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import type { ReviewSource } from './types';
 import { startReview } from './reviewApi';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { Zap } from 'lucide-react';
 
 export interface ReviewGame {
   /** Full PGN of the game (built by the calling surface). */
@@ -116,7 +117,7 @@ export default function StartReviewButton({
       onClick={handleClick}
       style={{ ...base, ...skin, ...style }}
     >
-      {loading ? t('startButton.starting') : `⚡ ${resolvedLabel}`}
+      {loading ? t('startButton.starting') : <><Zap size="1em" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />{resolvedLabel}</>}
     </button>
   );
 }

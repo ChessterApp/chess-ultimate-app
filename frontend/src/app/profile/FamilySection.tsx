@@ -21,6 +21,7 @@ import AddFamilyMember from '@/components/empire/AddFamilyMember'
 import { familyMembersQuery } from '@/lib/cache/queries'
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import { invalidateAfter } from '@/lib/cache/invalidation'
+import { Users } from 'lucide-react'
 
 type Relationship = 'self' | 'child' | 'other'
 
@@ -75,7 +76,7 @@ export default function FamilySection() {
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
-      <h2 className="text-lg font-bold text-gray-900 mb-1">👨‍👩‍👧 {t('title')}</h2>
+      <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Users className="h-5 w-5 text-purple-600" aria-hidden /> {t('title')}</h2>
       <p className="text-xs text-gray-400 mb-4">{t('subtitle')}</p>
 
       <ul className="space-y-3">

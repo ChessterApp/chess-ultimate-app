@@ -12,6 +12,7 @@ import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import { useToast } from '@/components/ToastProvider'
 import { warmHandlers, warmWhenIdle } from '@/lib/cache/warmup'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { CircleCheck, Lock } from 'lucide-react'
 
 interface Course {
   id: string
@@ -241,10 +242,10 @@ export default function CoursePage() {
                   >
                     <div className="flex items-center space-x-4">
                       {!unlocked && (
-                        <span className="text-2xl">🔒</span>
+                        <Lock className="h-6 w-6 text-gray-400" aria-hidden />
                       )}
                       {isCompleted && (
-                        <span className="text-2xl">✅</span>
+                        <CircleCheck className="h-6 w-6 text-green-600" aria-hidden />
                       )}
                       <div>
                         <h3 className="font-semibold">{lesson.title}</h3>

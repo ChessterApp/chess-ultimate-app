@@ -1,4 +1,5 @@
 import React from 'react'
+import { Dices, Star } from 'lucide-react'
 import { Box, Typography, Paper } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { Bot } from '@/data/bots'
@@ -23,9 +24,9 @@ const GOLD = '#FFC53D'
 const GOLD_TEXT = '#6B4A00'
 const CARD = '#FFFFFF'
 
-const COLOR_OPTIONS: { value: PlayerColor; glyph: string; labelKey: string; fallback: string }[] = [
+const COLOR_OPTIONS: { value: PlayerColor; glyph: React.ReactNode; labelKey: string; fallback: string }[] = [
   { value: 'white', glyph: '♔', labelKey: 'white', fallback: 'White' },
-  { value: 'random', glyph: '🎲', labelKey: 'random', fallback: 'Random' },
+  { value: 'random', glyph: <Dices size="1em" style={{ margin: '0 auto' }} />, labelKey: 'random', fallback: 'Random' },
   { value: 'black', glyph: '♚', labelKey: 'black', fallback: 'Black' },
 ]
 
@@ -157,7 +158,8 @@ export default function GameSetup({
               py: '4px',
             }}
           >
-            ⭐ {bot.rating}
+            <Star size="1em" fill="currentColor" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />
+            {bot.rating}
           </Box>
         </Box>
 

@@ -90,7 +90,7 @@ describe('GameEndModal variants', () => {
     expect(getByTestId('game-end-modal').getAttribute('data-outcome')).toBe('playerWin')
     expect(getByTestId('game-end-confetti')).not.toBeNull()
     expect(queryAllByTestId('game-end-star')).toHaveLength(3)
-    expect(container.textContent).toContain('🏆')
+    expect(container.querySelector('.lucide-trophy')).toBeTruthy()
     expect(getByTestId('game-end-title').textContent).toBe('winTitle')
   })
 
@@ -117,7 +117,7 @@ describe('GameEndModal variants', () => {
     )
     expect(queryByTestId('game-end-confetti')).toBeNull()
     expect(queryByTestId('game-end-bubble')).toBeNull()
-    expect(container.textContent).toContain('🤝')
+    expect(container.querySelector('.lucide-handshake')).toBeTruthy()
     expect(getByTestId('game-end-title').textContent).toBe('drawTitle')
   })
 })

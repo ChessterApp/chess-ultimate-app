@@ -645,7 +645,7 @@
       "calculatingLine": "Вариант есептелуде {line}...",
       "reachedDepth": "Қол жеткен тереңдік",
       "speed": "Жылдамдық",
-      "clickForAI": "💡 Осы нұсқаның AI талдауын алу үшін жоғарыдағы кез келген варианттың үстін басыңыз",
+      "clickForAI": "Осы нұсқаның AI талдауын алу үшін жоғарыдағы кез келген варианттың үстін басыңыз",
       "engines": {
         "stockfish17": "Stockfish 17 NNUE",
         "stockfish17Point": "Stockfish 17.1 NNUE",
@@ -797,7 +797,7 @@
     "speechRate": "Сөйлеу жылдамдығы: {rate}x",
     "pitch": "Тон: {pitch}",
     "volume": "Дыбыс деңгейі: {volume}%",
-    "aiModel": "🤖 ЖИ моделі: Claude 3.5 Sonnet",
+    "aiModel": "ЖИ моделі: Claude 3.5 Sonnet",
     "aiModelDescription": "Anthropic серверлік API арқылы жұмыс істейді. Баптау қажет емес!",
     "fontSizeLabel": "Қаріп өлшемі: {size}px",
     "fontSizeDescription": "Оқуға ыңғайлы мәтін өлшемін баптаңыз",
@@ -918,7 +918,7 @@
   },
   "debut": {
     "title": "Менің дебюттерім",
-    "debutTab": "📖 Партиялар базасы",
+    "debutTab": "Партиялар базасы",
     "noPgnData": "Бұл ойын үшін PGN деректері жоқ",
     "maxTabsError": "Ең көбі 10 қойынды. Кейбірін жабыңыз.",
     "shareGame": {
@@ -2180,8 +2180,8 @@
     "voiceStart": "Дауыстық режимді қосу",
     "voiceStop": "Дауыстық режимді өшіру",
     "voiceConnecting": "Қосылуда…",
-    "voiceListening": "🎙 Тыңдап тұрмын…",
-    "voiceSpeaking": "🔊 Жаттықтырушы сөйлеп тұр…",
+    "voiceListening": "Тыңдап тұрмын…",
+    "voiceSpeaking": "Жаттықтырушы сөйлеп тұр…",
     "voiceError": "Дауыстық режим қатесі",
     "voiceToolFailed": "Орындалмады: {reason}",
     "voiceRetryHint": "Қайталау үшін микрофонды басыңыз",
@@ -2831,7 +2831,7 @@
       "refreshStandings": "Кестені жаңарту",
       "loadingStandings": "Кесте жүктелуде…",
       "standingsMeta": "Тек оқу · легионға Топ-{topN} есепте",
-      "standingsFrozen": " · ❄️ тоқтатылды",
+      "standingsFrozen": " · тоқтатылды",
       "noStandings": "Кесте әлі жоқ.",
       "members": "{count} қатысушы",
       "addSeason": "+ Маусым қосу",
@@ -2906,8 +2906,8 @@
     "header": {
       "subtitle": "Ойын шолуы",
       "toggleTheme": "Тақырыпты ауыстыру",
-      "light": "☀ Жарық",
-      "dark": "☾ Қараңғы",
+      "light": "Жарық",
+      "dark": "Қараңғы",
       "failedTitle": "Шолу сәтсіз аяқталды",
       "failedBody": "Бұл ойынды талдау мүмкін болмады. Қайталап көріңіз."
     },
@@ -2989,7 +2989,7 @@
       "play": "Ойнату",
       "pause": "Кідірту",
       "nextKeyMoment": "Келесі негізгі сәт",
-      "next": "Келесі ⚡"
+      "next": "Келесі"
     },
     "phases": {
       "title": "Кезеңдер",

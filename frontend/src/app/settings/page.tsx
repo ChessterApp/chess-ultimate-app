@@ -7,6 +7,7 @@ import { useDarkMode } from '@/hooks/useDarkMode'
 import Image from 'next/image'
 import { getPieceImageSrc, type PieceCode } from '@/lib/chess/fenEditor'
 import { useTranslations } from 'next-intl'
+import { ChevronLeft, Crown, Eye, LayoutGrid, Monitor, Moon, SlidersHorizontal, Sun, SunMoon, Volume2 } from 'lucide-react'
 
 const BOARD_THEME_KEYS = Object.keys(BOARD_THEMES) as (keyof typeof BOARD_THEMES)[]
 const PIECE_KEYS = Object.keys(PIECE_STYLE_TYPES) as (keyof typeof PIECE_STYLE_TYPES)[]
@@ -43,9 +44,7 @@ export default function SettingsPage() {
               aria-label={tAction('back')}
               className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
+              <ChevronLeft className="w-5 h-5" aria-hidden />
             </button>
             <div>
               <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
@@ -59,13 +58,13 @@ export default function SettingsPage() {
 
         {/* Appearance */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">🌗 {t('appearance')}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><SunMoon className="h-5 w-5 text-purple-600" aria-hidden /> {t('appearance')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('appearanceDesc')}</p>
 
           <div className="grid grid-cols-3 gap-3">
             {(['light', 'dark', 'system'] as const).map((mode) => {
               const isSelected = theme === mode
-              const icons = { light: '☀️', dark: '🌙', system: '💻' }
+              const Icon = { light: Sun, dark: Moon, system: Monitor }[mode]
               return (
                 <button
                   key={mode}
@@ -76,7 +75,7 @@ export default function SettingsPage() {
                       : 'bg-gray-50 hover:bg-gray-100'
                   }`}
                 >
-                  <span className="text-2xl">{icons[mode]}</span>
+                  <Icon className={`h-6 w-6 ${isSelected ? 'text-purple-700' : 'text-gray-600'}`} aria-hidden />
                   <span className={`text-sm font-medium ${isSelected ? 'text-purple-700' : 'text-gray-600'}`}>
                     {t(`modes.${mode}`)}
                   </span>
@@ -88,7 +87,7 @@ export default function SettingsPage() {
 
         {/* Board Theme */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">♞ {t('boardTheme')}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><LayoutGrid className="h-5 w-5 text-purple-600" aria-hidden /> {t('boardTheme')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('boardThemeDesc')}</p>
 
           <div className="grid grid-cols-3 gap-3">
@@ -139,7 +138,7 @@ export default function SettingsPage() {
 
         {/* Piece Style */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">♚ {t('pieceStyle')}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Crown className="h-5 w-5 text-purple-600" aria-hidden /> {t('pieceStyle')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('pieceStyleDesc')}</p>
 
           <div className="grid grid-cols-3 gap-3">
@@ -180,7 +179,7 @@ export default function SettingsPage() {
 
         {/* Board Options */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">⚙️ {t('boardOptions')}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4"><SlidersHorizontal className="h-5 w-5 text-purple-600" aria-hidden /> {t('boardOptions')}</h2>
 
           <div className="space-y-4">
             {/* Show Coordinates */}
@@ -246,7 +245,7 @@ export default function SettingsPage() {
 
         {/* Sound Settings */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">🔊 {t('sound')}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4"><Volume2 className="h-5 w-5 text-purple-600" aria-hidden /> {t('sound')}</h2>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -289,7 +288,7 @@ export default function SettingsPage() {
 
         {/* Live Preview */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">👁️ {t('preview')}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4"><Eye className="h-5 w-5 text-purple-600" aria-hidden /> {t('preview')}</h2>
           <div className="flex justify-center">
             <div className="w-64 aspect-square rounded-xl overflow-hidden grid grid-cols-8 grid-rows-8 shadow-lg">
               {Array.from({ length: 64 }).map((_, i) => {

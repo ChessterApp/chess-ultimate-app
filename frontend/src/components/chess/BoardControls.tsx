@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { useTranslations } from 'next-intl';
+import { Lightbulb } from 'lucide-react';
 
 interface BoardControlsProps {
   /** Callback when hint button is clicked */
@@ -57,7 +58,7 @@ export default function BoardControls({
         "
         aria-label={t('lesson.showHint')}
       >
-        <span aria-hidden="true">💡</span>
+        <Lightbulb className="h-4 w-4" aria-hidden />
         {t('lesson.showHint')}
       </button>
 

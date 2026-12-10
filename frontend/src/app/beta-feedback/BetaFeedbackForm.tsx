@@ -4,6 +4,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react';
 import Image from 'next/image';
 import { useUser } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
+import { Star } from 'lucide-react';
 import {
   FEEDBACK_TYPES,
   HONEYPOT_FIELD,
@@ -176,9 +177,9 @@ export default function BetaFeedbackForm() {
                 aria-label={t('ratingStar', { count: n })}
                 aria-pressed={rating === n}
                 onClick={() => setRating(rating === n ? null : n)}
-                className={`text-3xl leading-none ${rating && n <= rating ? 'text-purple-400' : 'text-gray-300'}`}
+                className={`leading-none ${rating && n <= rating ? 'text-purple-400' : 'text-gray-300'}`}
               >
-                ★
+                <Star className="h-8 w-8" fill="currentColor" aria-hidden />
               </button>
             ))}
           </div>

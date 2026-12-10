@@ -15,7 +15,7 @@ import { fetchQuery, fullKey, getData, isFresh, readEntry } from '@/lib/cache/qu
 import { useCacheUser } from '@/lib/cache/useCachedQuery'
 import { invalidateAfter } from '@/lib/cache/invalidation'
 import Link from 'next/link'
-import { ChevronDown, ChevronUp, MessageCircle } from 'lucide-react'
+import { ChevronDown, ChevronUp, MessageCircle, Sparkles } from 'lucide-react'
 import MiniBoard from '@/components/coach/cards/MiniBoard'
 import { parseTutorFrame, type TutorDiagram } from '@/lib/tutor-stream'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -773,7 +773,7 @@ export default function LessonPage() {
       {showQuickCelebration && (
         <QuickCelebration
           message={quickCelebrationMessage}
-          icon="✨"
+          icon={Sparkles}
           onComplete={() => setShowQuickCelebration(false)}
         />
       )}

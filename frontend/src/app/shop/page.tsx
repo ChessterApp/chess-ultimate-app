@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
+import { Coins, Gift } from 'lucide-react';
 import { SLOTS, itemName, type ItemRow } from '@/lib/gamification/items';
 import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
 import { shopItemsQuery } from '@/lib/cache/queries';
@@ -78,7 +79,7 @@ export default function ShopPage() {
         <AchievementCelebration
           name={itemName(unlocked, locale)}
           description={t(`shop.slots.${unlocked.slot}`)}
-          icon="🎁"
+          icon={Gift}
           xpReward={0}
           onClose={() => setUnlocked(null)}
         />
@@ -90,8 +91,9 @@ export default function ShopPage() {
           <p className="text-sm text-gray-500">{t('shop.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="rounded-full bg-purple-50 text-purple-700 px-4 py-2 font-semibold">
-            🪙 {data?.balance ?? 0}
+          <div className="flex items-center gap-1.5 rounded-full bg-purple-50 text-purple-700 px-4 py-2 font-semibold">
+            <Coins className="h-4 w-4" aria-hidden />
+            {data?.balance ?? 0}
           </div>
           <Link href="/avatar" className="rounded-lg bg-purple-600 text-white px-4 py-2 text-sm font-medium">
             {t('shop.customize')}
@@ -133,9 +135,9 @@ export default function ShopPage() {
                   <button
                     onClick={() => buy(item)}
                     disabled={busy === item.id}
-                    className="w-full rounded-lg px-3 py-1.5 text-sm font-medium bg-purple-600 text-white"
+                    className="flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium bg-purple-600 text-white"
                   >
-                    {busy === item.id ? '…' : `🪙 ${item.price_coins} · ${t('shop.buy')}`}
+                    {busy === item.id ? '…' : <><Coins className="h-3.5 w-3.5" aria-hidden />{`${item.price_coins} · ${t('shop.buy')}`}</>}
                   </button>
                 ) : (
                   // Insufficient balance deep-links to the coin-purchase page (§10).

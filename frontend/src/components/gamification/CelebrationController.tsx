@@ -57,7 +57,6 @@ export function CelebrationController({ profile }: { profile: GamificationProfil
     return (
       <LevelUpCelebration
         newLevel={rankName(profile.rank, locale)}
-        levelIcon="♟️"
         xpGained={0}
         onClose={() => setEvent(null)}
       />
@@ -68,9 +67,8 @@ export function CelebrationController({ profile }: { profile: GamificationProfil
     return (
       <CelebrationOverlay
         type="streak"
-        title={`🔥 ${event.weeks} ${t('weekStreak')}!`}
+        title={`${event.weeks} ${t('weekStreak')}!`}
         subtitle={t('keepItGoing')}
-        icon="🔥"
         onClose={() => setEvent(null)}
         autoClose={false}
       />

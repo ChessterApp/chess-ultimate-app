@@ -21,6 +21,7 @@
  * first, empty-query fetch, so the chip is present before the parent types.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MapPin } from 'lucide-react';
 
 interface SearchResult {
   studentId: string;
@@ -185,7 +186,7 @@ export default function AddFamilyMember() {
     <div className="afm">
       <header className="afm-head">
         <span className="afm-chip" title={branchName ?? undefined}>
-          <span aria-hidden>📍</span> Филиал: <b>{branchName ?? '—'}</b>
+          <MapPin size={14} aria-hidden style={{ verticalAlign: '-0.125em' }} /> Филиал: <b>{branchName ?? '—'}</b>
         </span>
       </header>
 

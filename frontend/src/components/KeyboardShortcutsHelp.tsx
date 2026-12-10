@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { Keyboard } from 'lucide-react';
 
 interface Props {
   open: boolean;
@@ -67,7 +68,7 @@ export default function KeyboardShortcutsHelp({ open, onClose }: Props) {
         className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[80vh] overflow-y-auto p-6 animate-in fade-in zoom-in-95 duration-200"
       >
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-gray-900">⌨️ Keyboard Shortcuts</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900"><Keyboard className="h-5 w-5 text-purple-600" aria-hidden /> Keyboard Shortcuts</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors p-1"

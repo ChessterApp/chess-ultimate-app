@@ -82,8 +82,8 @@ describe('LessonPath', () => {
     const courses = [
       makeCourse({ id: '1', isLocked: true, title: 'Locked Course' }),
     ]
-    render(<LessonPath courses={courses} />)
-    expect(screen.getByText('🔒')).toBeTruthy()
+    const { container } = render(<LessonPath courses={courses} />)
+    expect(container.querySelector('.lucide-lock')).toBeTruthy()
     // Link should point to # for locked courses
     const link = screen.getByLabelText('Locked Course')
     expect(link.getAttribute('href')).toBe('#')
@@ -93,8 +93,8 @@ describe('LessonPath', () => {
     const courses = [
       makeCourse({ id: '1', progress: 100, title: 'Done Course' }),
     ]
-    render(<LessonPath courses={courses} />)
-    expect(screen.getByText('👑')).toBeTruthy()
+    const { container } = render(<LessonPath courses={courses} />)
+    expect(container.querySelector('.lucide-crown')).toBeTruthy()
   })
 
   it('renders active course with Start button when progress is 0', () => {
@@ -189,16 +189,16 @@ describe('HorizontalLessonPath', () => {
     const lessons = [
       makeLesson({ id: '1', isCompleted: true }),
     ]
-    render(<HorizontalLessonPath lessons={lessons} courseSlug="basics" level="beginner" />)
-    expect(screen.getByText('✓')).toBeTruthy()
+    const { container } = render(<HorizontalLessonPath lessons={lessons} courseSlug="basics" level="beginner" />)
+    expect(container.querySelector('.lucide-check')).toBeTruthy()
   })
 
   it('renders locked lessons with lock icon', () => {
     const lessons = [
       makeLesson({ id: '1', isLocked: true }),
     ]
-    render(<HorizontalLessonPath lessons={lessons} courseSlug="basics" level="beginner" />)
-    expect(screen.getByText('🔒')).toBeTruthy()
+    const { container } = render(<HorizontalLessonPath lessons={lessons} courseSlug="basics" level="beginner" />)
+    expect(container.querySelector('.lucide-lock')).toBeTruthy()
   })
 
   it('links lessons to correct URL', () => {

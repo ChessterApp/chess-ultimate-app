@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useClerk } from '@clerk/nextjs'
 import posthog from 'posthog-js'
+import { TriangleAlert } from 'lucide-react'
 
 const CONFIRM_WORD = 'DELETE'
 
@@ -86,7 +87,7 @@ export default function DeleteAccountPage() {
       <div className="container mx-auto px-4 py-6 space-y-6 animate-page-enter max-w-2xl">
         {/* What deletion does */}
         <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">⚠️ This is permanent</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><TriangleAlert className="h-5 w-5 text-red-600" aria-hidden /> This is permanent</h2>
           <p className="text-sm text-gray-500 mb-4">
             Deleting your account is <strong>irreversible</strong>. Once confirmed, we cannot
             recover it. The following will be permanently removed:

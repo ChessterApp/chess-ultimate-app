@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { useTranslations } from 'next-intl';
+import { Check, Lightbulb, X, type LucideIcon } from 'lucide-react';
 
 export type FeedbackType = 'idle' | 'correct' | 'incorrect' | 'hint';
 
@@ -20,7 +21,7 @@ interface FeedbackDisplayProps {
 }
 
 interface FeedbackConfig {
-  icon: string;
+  icon: LucideIcon;
   color: string;
   title: string;
   defaultMessage: string;
@@ -39,19 +40,19 @@ export default function FeedbackDisplay({
 
   const FEEDBACK_CONFIGS: Record<Exclude<FeedbackType, 'idle'>, FeedbackConfig> = {
     correct: {
-      icon: '✓',
+      icon: Check,
       color: 'bg-green-500',
       title: t('lesson.feedback.correctTitle'),
       defaultMessage: t('lesson.feedback.correctMessage'),
     },
     incorrect: {
-      icon: '✗',
+      icon: X,
       color: 'bg-red-500',
       title: t('lesson.feedback.incorrectTitle'),
       defaultMessage: t('lesson.feedback.incorrectMessage'),
     },
     hint: {
-      icon: '💡',
+      icon: Lightbulb,
       color: 'bg-purple-500',
       title: t('lesson.feedback.hintTitle'),
       defaultMessage: t('lesson.feedback.hintMessage'),
@@ -82,9 +83,7 @@ export default function FeedbackDisplay({
       role="alert"
       aria-live="polite"
     >
-      <span className="text-2xl" aria-hidden="true">
-        {config.icon}
-      </span>
+      <config.icon className="h-6 w-6 shrink-0" aria-hidden />
       <div className="flex-1">
         <h4 className="font-bold text-lg">{config.title}</h4>
         <p className="text-sm">{message || config.defaultMessage}</p>

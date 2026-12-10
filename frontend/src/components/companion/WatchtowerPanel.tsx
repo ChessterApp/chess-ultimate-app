@@ -14,6 +14,7 @@ import { ANALYTICS_EVENTS, track } from '@/lib/analytics/events';
 import { CelebrationOverlay } from '@/components/gamification/CelebrationOverlay';
 import WatchtowerBoard from './WatchtowerBoard';
 import { invalidateAfter } from '@/lib/cache/invalidation';
+import { CircleCheck } from 'lucide-react';
 
 interface Node {
   node: string;
@@ -157,7 +158,7 @@ export default function WatchtowerPanel() {
               className="flex items-center justify-between rounded-xl bg-gray-50 px-3 py-2 dark:bg-[#1f1f1f]"
             >
               <span className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                <span aria-hidden>{n.completed ? '✅' : '•'}</span>
+                {n.completed ? <CircleCheck className="h-4 w-4 text-green-600" aria-hidden /> : <span aria-hidden>•</span>}
                 {pickPrompt(n.prompt, locale)}
               </span>
               <button

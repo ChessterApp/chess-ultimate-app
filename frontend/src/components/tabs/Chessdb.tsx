@@ -17,7 +17,7 @@ import {
 import { validateFen } from "chess.js";
 import { useLocalStorage } from "usehooks-ts";
 import { apiFetch } from '@/lib/api';
-import { SettingsIcon, DatabaseIcon, RefreshCw, ListPlus } from 'lucide-react';
+import { DatabaseIcon, Lightbulb, ListPlus, RefreshCw, SettingsIcon } from 'lucide-react';
 
 // Use the Next.js rewrite proxy (/api/openings -> localhost:5001/api/openings)
 // instead of calling the backend directly from the browser
@@ -902,7 +902,7 @@ export function ChessDBDisplay({
           variant="caption"
           sx={{ color: "grey.500", fontStyle: "italic" }}
         >
-          💡 Click on any move above to get AI analysis of that candidate
+          <Lightbulb size={14} aria-hidden style={{ verticalAlign: '-0.15em', marginRight: 4 }} />Click on any move above to get AI analysis of that candidate
         </Typography>
       </Box>
     </Box>

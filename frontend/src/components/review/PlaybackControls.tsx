@@ -10,6 +10,7 @@ import {
   CBPlayIcon,
   CBPauseIcon,
 } from '@/components/icons/ChessBaseNavIcons';
+import { Zap } from 'lucide-react';
 
 /**
  * The next key-moment ply strictly after `currentPly`, wrapping to the first
@@ -169,6 +170,7 @@ export default function PlaybackControls({
         onClick={() => upcomingKeyMoment != null && onJump(upcomingKeyMoment)}
       >
         {t('playback.next')}
+        <Zap size={14} aria-hidden />
       </button>
     </div>
   );

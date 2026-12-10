@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Snowflake, Trophy } from 'lucide-react';
 import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
 import { cupQuery, seasonsQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
@@ -62,7 +63,7 @@ export default function CupPage() {
   return (
     <div className="max-w-3xl mx-auto p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">🏆 {t('cup.title')}</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Trophy className="h-6 w-6 text-purple-600" aria-hidden /> {t('cup.title')}</h1>
         <Link href="/legion" className="text-sm text-purple-600 font-medium">
           {t('legion.title')} →
         </Link>
@@ -77,7 +78,7 @@ export default function CupPage() {
           <div className="bg-purple-700 text-white rounded-2xl p-5 mb-6">
             <div className="text-lg font-bold">{season.name}</div>
             {season.frozen ? (
-              <div className="text-sm text-purple-200 mt-1">❄️ {t('cup.frozen')}</div>
+              <div className="flex items-center gap-1 text-sm text-purple-200 mt-1"><Snowflake className="h-4 w-4" aria-hidden /> {t('cup.frozen')}</div>
             ) : (
               <div className="text-sm text-purple-100 mt-1">
                 {t('legion.season')}: {daysLeft(season.ends_at)}d
@@ -138,7 +139,7 @@ export default function CupPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={s.winner.crest_url} alt="" className="w-6 h-6" />
                     )}
-                    🏆 {s.winner.name}
+                    <Trophy className="h-4 w-4" aria-hidden /> {s.winner.name}
                   </div>
                 ) : (
                   <span className="text-xs text-gray-400">—</span>
