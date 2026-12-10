@@ -171,12 +171,12 @@ export function warmWhenIdle(href: string): () => void {
   return () => clearTimeout(t)
 }
 
-/** Linked-student gamification pages reachable from the CE home. */
-export const GAMIFICATION_SECTIONS = ['/legion', '/cup', '/shop', '/coins', '/avatar', '/companion'] as const
+/** Linked-student gamification pages reachable from the CE home (companion only while its flag is on). */
+export const GAMIFICATION_SECTIONS: readonly string[] = ['/legion', '/cup', '/shop', '/coins', '/avatar', ...(COMPANION_ENABLED ? ['/companion'] : [])]
 
 /**
  * Warm several sections' data once the browser is idle (e.g. from a home page
- * after it has settled). Unmapped hrefs (flag-dark companion) are skipped.
+ * after it has settled). Unmapped hrefs are skipped.
  */
 export function warmSectionsWhenIdle(hrefs: readonly string[]): () => void {
   const cancels = hrefs.map((h) => warmWhenIdle(h))

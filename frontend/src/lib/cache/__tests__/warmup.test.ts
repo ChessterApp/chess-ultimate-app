@@ -132,6 +132,7 @@ describe('section assets (Nav P4)', () => {
 describe('warmSectionsWhenIdle (Nav P4)', () => {
   it('warms every mapped gamification section once idle (flag-dark companion skipped)', async () => {
     const { GAMIFICATION_SECTIONS, warmSectionsWhenIdle } = await import('../warmup')
+    expect(GAMIFICATION_SECTIONS).not.toContain('/companion')
     warmSectionsWhenIdle(GAMIFICATION_SECTIONS)
     vi.advanceTimersByTime(5_000)
     expect(prefetchMock.mock.calls.map((c) => (c as unknown[])[0]).sort()).toEqual(
