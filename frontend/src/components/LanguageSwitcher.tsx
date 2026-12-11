@@ -14,6 +14,10 @@ interface LanguageSwitcherProps {
   dropUp?: boolean
   /** Accessible name of the `list` radio group. */
   label?: string
+  /** `list` only: one full-width row per language with a tick (sheets). */
+  stacked?: boolean
+  /** Called after any pick, e.g. to close the surface hosting the switcher. */
+  onPick?: () => void
 }
 
 export default function LanguageSwitcher({
@@ -21,6 +25,8 @@ export default function LanguageSwitcher({
   className = '',
   dropUp = false,
   label = 'Language',
+  stacked = false,
+  onPick,
 }: LanguageSwitcherProps) {
   const currentLocale = useLocale()
   const { switchLocale, prefetchLocale, isSwitching: isPending } = useLocaleSwitch()
@@ -41,6 +47,7 @@ export default function LanguageSwitcher({
 
   const handleLocaleChange = (newLocale: Locale) => {
     setIsOpen(false)
+    onPick?.()
     if (newLocale === currentLocale || isPending) return
     track(ANALYTICS_EVENTS.LANGUAGE_SWITCHED, {
       from: currentLocale,
@@ -80,7 +87,7 @@ export default function LanguageSwitcher({
         aria-busy={isPending}
         onMouseEnter={prefetchOthers}
         onFocus={prefetchOthers}
-        className={`grid grid-cols-3 gap-3 ${className}`}
+        className={`${stacked ? 'flex flex-col gap-1' : 'grid grid-cols-3 gap-3'} ${className}`}
       >
         {locales.map((locale) => {
           const selected = currentLocale === locale
@@ -92,13 +99,22 @@ export default function LanguageSwitcher({
               aria-checked={selected}
               disabled={isPending}
               onClick={() => handleLocaleChange(locale)}
-              className={`rounded-xl px-3 py-3 text-sm font-medium transition-colors${pendingClass} ${
-                selected
-                  ? 'bg-purple-50 text-purple-700 ring-2 ring-purple-500'
-                  : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
-              }`}
+              className={
+                stacked
+                  ? `flex min-h-14 w-full items-center justify-between rounded-xl px-4 text-left text-base font-semibold transition-colors${pendingClass} ${
+                      selected ? 'bg-purple-50 text-gray-900' : 'text-gray-900 hover:bg-gray-50'
+                    }`
+                  : `rounded-xl px-3 py-3 text-sm font-medium transition-colors${pendingClass} ${
+                      selected
+                        ? 'bg-purple-50 text-purple-700 ring-2 ring-purple-500'
+                        : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+                    }`
+              }
             >
               {localeNames[locale]}
+              {stacked && selected && (
+                <Check data-testid="language-tick" className="h-5 w-5 text-purple-600" aria-hidden />
+              )}
             </button>
           )
         })}

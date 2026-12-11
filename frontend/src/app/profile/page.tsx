@@ -13,6 +13,7 @@ import SectionSkeleton from '@/components/skeletons/SectionSkeleton'
 import { achievementsQuery, gamificationProfileQuery, inventoryQuery } from '@/lib/cache/queries'
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
+import LanguageRow from './LanguageRow'
 import IdlePrefetch from '@/components/IdlePrefetch'
 import { ChevronRight, Coins, Crown, Link2, LogOut, Medal, Palette, Settings, Shield, ShoppingBag, Trophy, User, UserCog } from 'lucide-react'
 import { getDisplayName } from '@/lib/displayName'
@@ -135,6 +136,8 @@ export default function ProfilePage() {
       </div>
 
       <div className="max-w-[1080px] mx-auto px-4 py-6 space-y-6">
+        <LanguageRow />
+
         {loadingProfile ? (
           <div className="bg-white rounded-2xl shadow-md p-6 text-center text-gray-500">…</div>
         ) : linked && profile ? (
