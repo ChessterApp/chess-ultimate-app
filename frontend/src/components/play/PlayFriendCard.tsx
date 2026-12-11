@@ -18,14 +18,13 @@ import {
   Box,
   Button,
   Typography,
-  ToggleButton,
-  ToggleButtonGroup,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Handshake } from 'lucide-react';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import { playText } from '@/lib/botI18n';
 import type { ColorChoice } from '@/lib/live-game/types';
 
@@ -51,12 +50,6 @@ const COLORS: Array<{ key: ColorChoice; colorKey: string }> = [
   { key: 'random', colorKey: 'random' },
   { key: 'black', colorKey: 'black' },
 ];
-
-const PILL_SX = {
-  borderRadius: '12px !important',
-  border: '1px solid #E3EAF6 !important',
-  px: 2,
-} as const;
 
 const SURFACE_SX = {
   bgcolor: '#FFFFFF',
@@ -118,39 +111,33 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
 
   // Pre-resolved localized option labels, shared by both layouts.
   const timeOptions = TIME_CONTROLS.map((tc) => ({
-    key: tc.key,
+    value: tc.key,
     label: tc.untimedKey ? playText(t, 'untimed', tc.label) : tc.label,
   }));
-  const colorOptions = COLORS.map((c) => ({ key: c.key, label: playText(t, c.colorKey, c.key) }));
+  const colorOptions = COLORS.map((c) => ({ value: c.key, label: playText(t, c.colorKey, c.key) }));
 
-  const timeGroup = (extraSx?: object) => (
-    <ToggleButtonGroup
+  // Single-row segmented controls; `fullWidth` stretches them in the stacked
+  // layouts and lets them hug their labels in the desktop bar.
+  const timeGroup = (fullWidth = true) => (
+    <SegmentedControl
+      options={timeOptions}
       value={tcKey}
-      exclusive
-      onChange={(_e, v) => v && setTcKey(v)}
-      sx={{ flexWrap: 'wrap', gap: 1, ...extraSx }}
-    >
-      {timeOptions.map((o) => (
-        <ToggleButton key={o.key} value={o.key} sx={PILL_SX}>
-          {o.label}
-        </ToggleButton>
-      ))}
-    </ToggleButtonGroup>
+      onChange={setTcKey}
+      ariaLabel={playText(t, 'timeControl', 'TIME CONTROL')}
+      fullWidth={fullWidth}
+      data-testid="friend-time-control"
+    />
   );
 
-  const colorGroup = (extraSx?: object) => (
-    <ToggleButtonGroup
+  const colorGroup = (fullWidth = true) => (
+    <SegmentedControl
+      options={colorOptions}
       value={color}
-      exclusive
-      onChange={(_e, v) => v && setColor(v as ColorChoice)}
-      sx={{ flexWrap: 'wrap', gap: 1, ...extraSx }}
-    >
-      {colorOptions.map((o) => (
-        <ToggleButton key={o.key} value={o.key} sx={PILL_SX}>
-          {o.label}
-        </ToggleButton>
-      ))}
-    </ToggleButtonGroup>
+      onChange={setColor}
+      ariaLabel={playText(t, 'yourColor', 'YOUR COLOR')}
+      fullWidth={fullWidth}
+      data-testid="friend-color"
+    />
   );
 
   const caption = (text: string) => (
@@ -200,10 +187,10 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
         </Typography>
 
         {caption(playText(t, 'timeControl', 'TIME CONTROL'))}
-        {timeGroup({ mb: 2 })}
+        <Box sx={{ mb: 2 }}>{timeGroup()}</Box>
 
         {caption(playText(t, 'yourColor', 'YOUR COLOR'))}
-        {colorGroup({ mb: 2 })}
+        <Box sx={{ mb: 2 }}>{colorGroup()}</Box>
 
         {errorEl}
         {createButton({ width: '100%' })}
@@ -300,9 +287,9 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
         {expanded && (
           <Box sx={{ px: 1, pt: 2, pb: 1 }}>
             {caption(playText(t, 'timeControl', 'TIME CONTROL'))}
-            {timeGroup({ mb: 2 })}
+            <Box sx={{ mb: 2 }}>{timeGroup()}</Box>
             {caption(playText(t, 'yourColor', 'YOUR COLOR'))}
-            {colorGroup({ mb: 2 })}
+            <Box sx={{ mb: 2 }}>{colorGroup()}</Box>
             {errorEl}
             {createButton({ width: '100%' })}
           </Box>
@@ -334,12 +321,12 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
 
       <Box>
         {caption(playText(t, 'timeControl', 'TIME CONTROL'))}
-        {timeGroup()}
+        {timeGroup(false)}
       </Box>
 
       <Box>
         {caption(playText(t, 'yourColor', 'YOUR COLOR'))}
-        {colorGroup()}
+        {colorGroup(false)}
       </Box>
 
       <Box sx={{ ml: { md: 'auto' } }}>{createButton()}</Box>

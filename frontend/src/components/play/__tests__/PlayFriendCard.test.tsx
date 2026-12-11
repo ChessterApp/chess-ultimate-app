@@ -9,7 +9,7 @@
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import React from 'react';
-import { cleanup, render, fireEvent } from '@testing-library/react';
+import { cleanup, render, fireEvent, screen } from '@testing-library/react';
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn() }),
@@ -137,5 +137,37 @@ describe('PlayFriendCard horizontal variant — mobile', () => {
     // The collapsed pill uses the short CTA label (locale-proof overlap fix).
     expect(getByText('Create')).toBeTruthy();
     expect(queryByText('Create game link')).toBeNull();
+  });
+});
+
+describe('PlayFriendCard choice controls', () => {
+  beforeEach(() => setMatchMedia(true));
+
+  it('time control and colour are single segmented radiogroups', () => {
+    render(<PlayFriendCard variant="horizontal" />);
+    const time = screen.getByRole('radiogroup', { name: 'TIME CONTROL' });
+    const color = screen.getByRole('radiogroup', { name: 'YOUR COLOR' });
+    expect(time.getAttribute('data-testid')).toBe('friend-time-control');
+    expect(time.querySelectorAll('[role="radio"]')).toHaveLength(4);
+    expect(color.querySelectorAll('[role="radio"]')).toHaveLength(3);
+    // Defaults: 5 + 0, random.
+    expect(screen.getByRole('radio', { name: '5 + 0' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByRole('radio', { name: 'Random' }).getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('selection feeds the collapsed summary', () => {
+    render(<PlayFriendCard variant="horizontal" />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Untimed' }));
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Random' }), { key: 'ArrowRight' });
+    expect(screen.getByRole('radio', { name: 'Black' }).getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByTestId('play-friend-toggle'));
+    expect(screen.getByText('Untimed · Black')).toBeTruthy();
+  });
+
+  it('desktop bar uses the same segmented controls', () => {
+    setMatchMedia(false);
+    render(<PlayFriendCard variant="horizontal" />);
+    expect(screen.getByRole('radiogroup', { name: 'TIME CONTROL' })).toBeTruthy();
+    expect(screen.getByRole('radiogroup', { name: 'YOUR COLOR' })).toBeTruthy();
   });
 });
