@@ -54,3 +54,16 @@ describe('Settings page language', () => {
     expect(screen.queryByRole('button', { name: 'Назад' })).toBeNull();
   });
 });
+
+describe('Settings page order', () => {
+  it('puts the Language section first, above Appearance', () => {
+    render(
+      <NextIntlClientProvider locale="ru" messages={ru}>
+        <SettingsPage />
+      </NextIntlClientProvider>,
+    );
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent?.trim());
+    expect(headings[0]).toBe('Язык');
+    expect(headings[1]).toBe('Оформление');
+  });
+});
