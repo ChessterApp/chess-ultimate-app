@@ -10,6 +10,7 @@ import { ChevronRight, Library } from 'lucide-react'
 import LearnLoading from './loading'
 import { ApiError } from '@/lib/api'
 import { useLocalCourses } from '@/lib/cache/localCourses'
+import { useHydrated } from '@/hooks/useHydrated'
 import { useToast } from '@/components/ToastProvider'
 import { LessonPath } from '@/components/gamification/LessonPath'
 import { SpeechBubble } from '@/components/mascot/SpeechBubble'
@@ -46,6 +47,7 @@ export default function LearnClient({
   policy?: AccessPolicy
 }) {
   const { isSignedIn, isLoaded } = useAuth()
+  const hydrated = useHydrated()
   const t = useTranslations()
   const locale = useLocale()
   const router = useRouter()
@@ -103,7 +105,10 @@ export default function LearnClient({
       })
   }, [courses, courseProgress, ceLevelFloor, policy])
 
-  if (isLoading || !isLoaded) {
+  // The server always renders the skeleton (Clerk isn't loaded there). Hydration
+  // must render it too: on a slow load Clerk can be ready before this boundary
+  // hydrates, and switching to the sign-in card then is React #418.
+  if (!hydrated || isLoading || !isLoaded) {
     return <LearnLoading />
   }
 
