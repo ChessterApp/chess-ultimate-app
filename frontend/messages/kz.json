@@ -434,6 +434,9 @@
       "courseComplete": "Курс аяқталды",
       "courseCompleteDesc": "Кез келген курсты аяқтаңыз"
     },
+    "changePhoto": "Фотоны өзгерту",
+    "photoUploadFailed": "Фотоны жүктеу мүмкін болмады. Басқасын көріңіз.",
+    "photoNotImage": "Бұл фото емес. JPG, PNG немесе WEBP суретін таңдаңыз.",
     "boardAppSettings": "Баптаулар"
   },
   "lesson": {

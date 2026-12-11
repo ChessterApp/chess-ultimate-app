@@ -14,6 +14,7 @@ import { achievementsQuery, gamificationProfileQuery, inventoryQuery } from '@/l
 import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
 import LanguageRow from './LanguageRow'
+import AvatarUpload from './AvatarUpload'
 import IdlePrefetch from '@/components/IdlePrefetch'
 import { useHydrated } from '@/hooks/useHydrated'
 import { ChevronRight, Coins, Crown, Link2, LogOut, Medal, Palette, Settings, Shield, ShoppingBag, Trophy, User, UserCog } from 'lucide-react'
@@ -102,18 +103,20 @@ export default function ProfilePage() {
       <div>
         <div className="max-w-[1080px] mx-auto px-4 pt-2">
           <div className="flex items-center gap-4">
-            {linked ? (
-              <Avatar equipped={equipped} photoUrl={user.imageUrl} size={80} className="shrink-0" />
-            ) : (
-              <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
-                {user.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={user.imageUrl} alt={displayName} className="w-full h-full object-cover" />
-                ) : (
-                  <User className="h-10 w-10 text-gray-400" aria-hidden />
-                )}
-              </div>
-            )}
+            <AvatarUpload square={linked}>
+              {linked ? (
+                <Avatar equipped={equipped} photoUrl={user.imageUrl} size={80} className="shrink-0" />
+              ) : (
+                <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+                  {user.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={user.imageUrl} alt={displayName} className="w-full h-full object-cover" />
+                  ) : (
+                    <User className="h-10 w-10 text-gray-400" aria-hidden />
+                  )}
+                </div>
+              )}
+            </AvatarUpload>
             <div className="flex-1">
               <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{displayName}</h1>
               <p className="text-gray-500">{user.emailAddresses[0]?.emailAddress}</p>

@@ -434,6 +434,9 @@
       "courseComplete": "Курс завершён",
       "courseCompleteDesc": "Завершите любой курс"
     },
+    "changePhoto": "Изменить фото",
+    "photoUploadFailed": "Не удалось загрузить фото. Попробуйте другое.",
+    "photoNotImage": "Это не фото. Выберите изображение JPG, PNG или WEBP.",
     "boardAppSettings": "Настройки"
   },
   "lesson": {

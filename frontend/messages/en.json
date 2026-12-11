@@ -434,6 +434,9 @@
       "courseComplete": "Course Complete",
       "courseCompleteDesc": "Complete any course"
     },
+    "changePhoto": "Change photo",
+    "photoUploadFailed": "Couldn't upload the photo. Please try another one.",
+    "photoNotImage": "That file isn't a photo. Pick a JPG, PNG or WEBP image.",
     "boardAppSettings": "Settings"
   },
   "lesson": {
