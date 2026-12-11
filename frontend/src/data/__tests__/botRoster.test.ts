@@ -6,6 +6,9 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 const orgState = vi.hoisted(() => ({ slug: null as string | null }));
 vi.mock('@/contexts/OrganizationContext', () => ({
@@ -89,28 +92,42 @@ describe('EMPIRE_ROSTER', () => {
   });
 
   it('gives coaches 1-8 real photos while the others keep the silhouette', () => {
-    expect(EMPIRE_COACHES[0].avatar).toBe('/bots/ce-coach-01-avatar.webp');
-    expect(EMPIRE_COACHES[0].cardPhoto).toBe('/bots/ce-coach-01-tile.webp');
-    expect(EMPIRE_COACHES[1].avatar).toBe('/bots/ce-coach-02-avatar.webp');
-    expect(EMPIRE_COACHES[1].cardPhoto).toBe('/bots/ce-coach-02-tile.webp');
-    expect(EMPIRE_COACHES[2].avatar).toBe('/bots/ce-coach-03-avatar.webp');
-    expect(EMPIRE_COACHES[2].cardPhoto).toBe('/bots/ce-coach-03-tile.webp');
-    expect(EMPIRE_COACHES[3].avatar).toBe('/bots/ce-coach-04-avatar.webp');
-    expect(EMPIRE_COACHES[3].cardPhoto).toBe('/bots/ce-coach-04-tile.webp');
-    expect(EMPIRE_COACHES[4].avatar).toBe('/bots/ce-coach-05-avatar.webp');
-    expect(EMPIRE_COACHES[4].cardPhoto).toBe('/bots/ce-coach-05-tile.webp');
-    expect(EMPIRE_COACHES[5].avatar).toBe('/bots/ce-coach-06-avatar.webp');
-    expect(EMPIRE_COACHES[5].cardPhoto).toBe('/bots/ce-coach-06-tile.webp');
-    expect(EMPIRE_COACHES[6].avatar).toBe('/bots/ce-coach-07-avatar.webp');
-    expect(EMPIRE_COACHES[6].cardPhoto).toBe('/bots/ce-coach-07-tile.webp');
-    expect(EMPIRE_COACHES[7].avatar).toBe('/bots/ce-coach-08-avatar.webp');
-    expect(EMPIRE_COACHES[7].cardPhoto).toBe('/bots/ce-coach-08-tile.webp');
-    expect(EMPIRE_COACHES[8].avatar).toBe('/bots/ce-coach-09-avatar.webp');
-    expect(EMPIRE_COACHES[8].cardPhoto).toBe('/bots/ce-coach-09-tile.webp');
-    expect(EMPIRE_COACHES[9].avatar).toBe('/bots/ce-coach-10-avatar.webp');
-    expect(EMPIRE_COACHES[9].cardPhoto).toBe('/bots/ce-coach-10-tile.webp');
-    expect(EMPIRE_COACHES[11].avatar).toBe('/bots/ce-coach-12-avatar.webp');
-    expect(EMPIRE_COACHES[11].cardPhoto).toBe('/bots/ce-coach-12-tile.webp');
+    expect(EMPIRE_COACHES[0].avatar).toMatch(/^\/bots\/ce-coach-01-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[0].cardPhoto).toMatch(/^\/bots\/ce-coach-01-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[1].avatar).toMatch(/^\/bots\/ce-coach-02-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[1].cardPhoto).toMatch(/^\/bots\/ce-coach-02-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[2].avatar).toMatch(/^\/bots\/ce-coach-03-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[2].cardPhoto).toMatch(/^\/bots\/ce-coach-03-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[3].avatar).toMatch(/^\/bots\/ce-coach-04-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[3].cardPhoto).toMatch(/^\/bots\/ce-coach-04-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[4].avatar).toMatch(/^\/bots\/ce-coach-05-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[4].cardPhoto).toMatch(/^\/bots\/ce-coach-05-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[5].avatar).toMatch(/^\/bots\/ce-coach-06-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[5].cardPhoto).toMatch(/^\/bots\/ce-coach-06-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[6].avatar).toMatch(/^\/bots\/ce-coach-07-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[6].cardPhoto).toMatch(/^\/bots\/ce-coach-07-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[7].avatar).toMatch(/^\/bots\/ce-coach-08-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[7].cardPhoto).toMatch(/^\/bots\/ce-coach-08-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[8].avatar).toMatch(/^\/bots\/ce-coach-09-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[8].cardPhoto).toMatch(/^\/bots\/ce-coach-09-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[9].avatar).toMatch(/^\/bots\/ce-coach-10-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[9].cardPhoto).toMatch(/^\/bots\/ce-coach-10-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[11].avatar).toMatch(/^\/bots\/ce-coach-12-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[11].cardPhoto).toMatch(/^\/bots\/ce-coach-12-tile\.webp\?v=/);
+  });
+
+  it('versions every coach photo URL with its file content hash', () => {
+    // The service worker serves images cache-first: a file swapped under an
+    // unchanged URL stays stale for returning visitors. Re-run the hash after
+    // replacing a photo and put it in the ?v= of empireCoaches.ts.
+    for (const coach of EMPIRE_COACHES) {
+      for (const url of [coach.avatar, coach.cardPhoto]) {
+        const [path, query] = url!.split('?v=');
+        const file = resolve(__dirname, '../../../public', path.slice(1));
+        const hash = createHash('md5').update(readFileSync(file)).digest('hex').slice(0, 8);
+        expect(`${path}?v=${query}`).toBe(`${path}?v=${hash}`);
+      }
+    }
   });
 
   it('resolves bots by id only within the roster', () => {

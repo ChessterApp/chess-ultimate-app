@@ -19,20 +19,27 @@ const tierForRating = (rating: number): BotTier => {
   return 'master'
 }
 
+/**
+ * Photo URLs carry a content hash (?v=first 8 hex of the file's md5). The
+ * service worker serves images cache-first, so replacing a file under the same
+ * URL leaves returning visitors on the old picture; a new hash is a new URL.
+ * botRoster.test.ts fails when a file changes without its hash.
+ */
+
 /** Real coach photos by coach number; the rest keep the person silhouette. */
 const COACH_AVATARS: Record<number, string> = {
-  1: '/bots/ce-coach-01-avatar.webp',
-  2: '/bots/ce-coach-02-avatar.webp',
-  3: '/bots/ce-coach-03-avatar.webp',
-  4: '/bots/ce-coach-04-avatar.webp',
-  5: '/bots/ce-coach-05-avatar.webp',
-  6: '/bots/ce-coach-06-avatar.webp',
-  7: '/bots/ce-coach-07-avatar.webp',
-  8: '/bots/ce-coach-08-avatar.webp',
-  9: '/bots/ce-coach-09-avatar.webp',
-  10: '/bots/ce-coach-10-avatar.webp',
-  11: '/bots/ce-coach-11-avatar.webp',
-  12: '/bots/ce-coach-12-avatar.webp',
+  1: '/bots/ce-coach-01-avatar.webp?v=d8a993e6',
+  2: '/bots/ce-coach-02-avatar.webp?v=2945bb68',
+  3: '/bots/ce-coach-03-avatar.webp?v=6a0ddafc',
+  4: '/bots/ce-coach-04-avatar.webp?v=b2237f79',
+  5: '/bots/ce-coach-05-avatar.webp?v=ab116261',
+  6: '/bots/ce-coach-06-avatar.webp?v=29b53568',
+  7: '/bots/ce-coach-07-avatar.webp?v=19b05ff4',
+  8: '/bots/ce-coach-08-avatar.webp?v=2047098e',
+  9: '/bots/ce-coach-09-avatar.webp?v=a24e7ea6',
+  10: '/bots/ce-coach-10-avatar.webp?v=928e7be0',
+  11: '/bots/ce-coach-11-avatar.webp?v=fca108e7',
+  12: '/bots/ce-coach-12-avatar.webp?v=31b5a2e7',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -98,18 +105,18 @@ const COACH_ENGINES: Record<number, BotEngine> = {
 
 /** Full uncropped photos that fill the whole card tile. */
 const COACH_CARD_PHOTOS: Record<number, string> = {
-  1: '/bots/ce-coach-01-tile.webp',
-  2: '/bots/ce-coach-02-tile.webp',
-  3: '/bots/ce-coach-03-tile.webp',
-  4: '/bots/ce-coach-04-tile.webp',
-  5: '/bots/ce-coach-05-tile.webp',
-  6: '/bots/ce-coach-06-tile.webp',
-  7: '/bots/ce-coach-07-tile.webp',
-  8: '/bots/ce-coach-08-tile.webp',
-  9: '/bots/ce-coach-09-tile.webp',
-  10: '/bots/ce-coach-10-tile.webp',
-  11: '/bots/ce-coach-11-tile.webp',
-  12: '/bots/ce-coach-12-tile.webp',
+  1: '/bots/ce-coach-01-tile.webp?v=a40635bf',
+  2: '/bots/ce-coach-02-tile.webp?v=f450e942',
+  3: '/bots/ce-coach-03-tile.webp?v=2f39c77e',
+  4: '/bots/ce-coach-04-tile.webp?v=37ed134f',
+  5: '/bots/ce-coach-05-tile.webp?v=330add51',
+  6: '/bots/ce-coach-06-tile.webp?v=e0057191',
+  7: '/bots/ce-coach-07-tile.webp?v=8374d619',
+  8: '/bots/ce-coach-08-tile.webp?v=9ac6286e',
+  9: '/bots/ce-coach-09-tile.webp?v=d58fb234',
+  10: '/bots/ce-coach-10-tile.webp?v=6311e318',
+  11: '/bots/ce-coach-11-tile.webp?v=17960d3f',
+  12: '/bots/ce-coach-12-tile.webp?v=2a1cc32c',
 }
 
 /**
