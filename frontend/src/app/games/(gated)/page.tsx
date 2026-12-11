@@ -15,13 +15,6 @@ interface GameCard {
 }
 
 const games: GameCard[] = [
-  // Puzzles has no tab of its own — this card is its phone entry point.
-  {
-    href: '/puzzle',
-    titleKey: 'puzzles',
-    gradient: 'from-sky-950/95 via-sky-900/60',
-    Icon: Puzzle,
-  },
   {
     href: '/games/puzzlerush',
     poster: '/games/puzzle-rush-poster.webp',
@@ -39,6 +32,13 @@ const games: GameCard[] = [
     poster: '/games/tug-of-war-poster.webp',
     titleKey: 'tugOfWar',
     gradient: 'from-orange-950/95 via-orange-900/60',
+  },
+  // Puzzles has no tab of its own — this card is its phone entry point.
+  {
+    href: '/puzzle',
+    titleKey: 'puzzles',
+    gradient: 'from-sky-950/95 via-sky-900/60',
+    Icon: Puzzle,
   },
 ];
 

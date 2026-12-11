@@ -26,14 +26,14 @@ vi.mock('next/image', () => ({
 afterEach(cleanup);
 
 describe('GamesPage', () => {
-  it('renders the Puzzles card first, then Puzzle Rush', () => {
+  it('renders Puzzle Rush first and Puzzles last', () => {
     render(<GamesPage />);
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(4);
-    expect(links[0].getAttribute('aria-label')).toBe('[puzzles.title]');
-    expect(links[0].getAttribute('href')).toBe('/puzzle');
-    expect(links[1].getAttribute('aria-label')).toBe('[puzzleRush.title]');
-    expect(links[1].getAttribute('href')).toBe('/games/puzzlerush');
+    expect(links[0].getAttribute('aria-label')).toBe('[puzzleRush.title]');
+    expect(links[0].getAttribute('href')).toBe('/games/puzzlerush');
+    expect(links[3].getAttribute('aria-label')).toBe('[puzzles.title]');
+    expect(links[3].getAttribute('href')).toBe('/puzzle');
   });
 
   it('renders both game cards linking to the game routes', () => {
