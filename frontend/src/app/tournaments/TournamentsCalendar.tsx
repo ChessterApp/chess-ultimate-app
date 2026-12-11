@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { tournamentsCalendarQuery, tournamentsListQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
 
@@ -160,14 +161,14 @@ export default function TournamentsCalendar() {
       {effectiveView === 'calendar' && (
         <>
           <div className="flex items-center justify-between mb-4">
-            <button onClick={prevMonth} className="px-3 py-1 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
-              &larr; Prev
+            <button onClick={prevMonth} className="px-3 py-1 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded flex items-center gap-1">
+              <ChevronLeft className="h-4 w-4" aria-hidden /> Prev
             </button>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
               {MONTHS[month]} {year}
             </h2>
-            <button onClick={nextMonth} className="px-3 py-1 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
-              Next &rarr;
+            <button onClick={nextMonth} className="px-3 py-1 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded flex items-center gap-1">
+              Next <ChevronRight className="h-4 w-4" aria-hidden />
             </button>
           </div>
           {loading ? (

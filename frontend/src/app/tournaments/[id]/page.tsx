@@ -96,10 +96,6 @@ export default async function TournamentDetailPage({ params }: { params: Promise
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <Link href="/tournaments" className="text-sm text-purple-600 dark:text-purple-400 hover:underline mb-4 inline-block">
-        &larr; All Tournaments
-      </Link>
-
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{tournament.name}</h1>
       {tournament.description && (
         <p className="text-gray-600 dark:text-gray-400 mb-6">{tournament.description}</p>

@@ -544,7 +544,7 @@ export default function LessonPage() {
           </SignInButton>
           <div className="mt-4">
             <Link href={`/learn/${courseSlug}`} className="text-purple-600 hover:underline">
-              ← {t('lesson.backToCourse')}
+              {t('lesson.backToCourse')}
             </Link>
           </div>
         </div>
@@ -558,7 +558,7 @@ export default function LessonPage() {
         <div className="text-center">
           <div className="text-xl text-red-500 mb-4">{t('lesson.notFound')}</div>
           <Link href={`/learn/${courseSlug}`} className="text-purple-600 hover:underline">
-            ← {t('lesson.backToCourse')}
+            {t('lesson.backToCourse')}
           </Link>
         </div>
       </div>
@@ -568,12 +568,6 @@ export default function LessonPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <Breadcrumbs />
-      <Link
-        href={`/learn/${courseSlug}`}
-        className="inline-block text-purple-600 hover:underline mb-4"
-      >
-        ← {t('lesson.backTo', { course: lesson.course_title || t('lesson.course') })}
-      </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Lesson Content */}

@@ -63,25 +63,9 @@ export default function DeleteAccountPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
-      {/* Header */}
-      <div>
-        <div className="container mx-auto px-4 pt-6">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
-              aria-label="Go back"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-red-600">Delete Account</h1>
-              <p className="text-gray-500 text-sm">Permanently remove your account and data</p>
-            </div>
-          </div>
-        </div>
+      <div className="container mx-auto px-4 pt-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-red-600">Delete Account</h1>
+        <p className="text-gray-500 text-sm">Permanently remove your account and data</p>
       </div>
 
       <div className="container mx-auto px-4 py-6 space-y-6 animate-page-enter max-w-2xl">

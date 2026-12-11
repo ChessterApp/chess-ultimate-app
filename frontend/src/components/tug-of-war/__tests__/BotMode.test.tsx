@@ -9,7 +9,6 @@ vi.mock('next-intl', () => {
   t.raw = () => [];
   return { useTranslations: () => t, useLocale: () => 'en' };
 });
-vi.mock('@/components/LanguageSwitcher', () => ({ default: () => null }));
 vi.mock('../TugBoard', () => ({ default: () => <div data-testid="tug-board" /> }));
 vi.mock('../RopeScene', () => ({ default: () => null }));
 vi.mock('../BotBoard', () => ({

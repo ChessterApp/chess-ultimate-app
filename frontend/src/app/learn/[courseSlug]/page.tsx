@@ -136,7 +136,7 @@ export default function CoursePage() {
           </SignInButton>
           <div className="mt-4">
             <Link href="/learn" className="text-purple-600 hover:underline">
-              ← {t('course.backToDashboard')}
+              {t('course.backToDashboard')}
             </Link>
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function CoursePage() {
             {t('course.retry')}
           </button>
           <Link href="/learn" className="text-purple-600 hover:underline">
-            ← {t('course.backToDashboard')}
+            {t('course.backToDashboard')}
           </Link>
         </div>
       </div>
@@ -173,7 +173,7 @@ export default function CoursePage() {
         <div className="text-center">
           <div className="text-xl text-red-500 mb-4">{t('course.notFound')}</div>
           <Link href="/learn" className="text-purple-600 hover:underline">
-            ← {t('course.backToDashboard')}
+            {t('course.backToDashboard')}
           </Link>
         </div>
       </div>
@@ -205,9 +205,6 @@ export default function CoursePage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <Breadcrumbs />
-      <Link href="/learn" className="text-purple-600 hover:underline mb-4 inline-block">
-        ← {t('course.backToDashboard')}
-      </Link>
 
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">{course.title}</h1>

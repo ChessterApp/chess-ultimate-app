@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const router = vi.hoisted(() => ({ back: vi.fn(), push: vi.fn() }));
@@ -11,7 +11,6 @@ vi.mock('next-intl', () => {
   t.raw = () => [];
   return { useTranslations: () => t, useLocale: () => 'en' };
 });
-vi.mock('@/components/LanguageSwitcher', () => ({ default: () => null }));
 vi.mock('@clerk/nextjs', () => ({ useAuth: () => ({ isSignedIn: false, getToken: async () => null }) }));
 vi.mock('../TugBoard', () => ({ default: () => <div data-testid="tug-board" /> }));
 vi.mock('../RopeScene', () => ({ default: () => null }));
@@ -38,12 +37,7 @@ vi.mock('@/lib/analytics/events', async (importOriginal) => ({
 
 import BackButton from '../BackButton';
 import TugOfWarPage from '@/app/games/(gated)/tug-of-war/page';
-
-let historyLength = 1;
-beforeEach(() => {
-  historyLength = 1;
-  vi.spyOn(window.history, 'length', 'get').mockImplementation(() => historyLength);
-});
+import { ChromeVisibilityProvider } from '@/components/ChromeVisibilityContext';
 
 afterEach(() => {
   cleanup();
@@ -56,22 +50,6 @@ afterEach(() => {
 const back = () => screen.getByTestId('tug-back');
 
 describe('Tug of War BackButton', () => {
-  it('goes back in history outside a match', () => {
-    historyLength = 3;
-    render(<BackButton />);
-    fireEvent.click(back());
-    expect(router.back).toHaveBeenCalledTimes(1);
-    expect(router.push).not.toHaveBeenCalled();
-    expect(screen.queryByTestId('tug-leave-dialog')).toBeNull();
-  });
-
-  it('falls back to the games list when there is no history', () => {
-    render(<BackButton />);
-    fireEvent.click(back());
-    expect(router.push).toHaveBeenCalledWith('/games');
-    expect(router.back).not.toHaveBeenCalled();
-  });
-
   it('asks before leaving a match: Stay keeps playing, Leave leaves', () => {
     const onBack = vi.fn();
     render(<BackButton confirm onBack={onBack} />);
@@ -97,7 +75,7 @@ describe('Tug of War BackButton', () => {
 });
 
 describe('Tug of War page — Back', () => {
-  it('shows Back in the lobby and confirms before leaving a match for the lobby', async () => {
+  it('hides the app chrome in a match and confirms before leaving it for the lobby', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => ({
@@ -113,11 +91,19 @@ describe('Tug of War page — Back', () => {
         }),
       })),
     );
-    render(<TugOfWarPage />);
-    expect(back()).toBeTruthy();
+    const setChromeHidden = vi.fn();
+    render(
+      <ChromeVisibilityProvider value={{ setChromeHidden }}>
+        <TugOfWarPage />
+      </ChromeVisibilityProvider>,
+    );
+    // The lobby's way out is the shared header's back, not this button.
+    expect(screen.queryByTestId('tug-back')).toBeNull();
+    expect(setChromeHidden).toHaveBeenLastCalledWith(false);
 
     fireEvent.click(screen.getByRole('button', { name: 'start' }));
     await waitFor(() => expect(screen.getAllByTestId('tug-board')).toHaveLength(2));
+    expect(setChromeHidden).toHaveBeenLastCalledWith(true);
 
     fireEvent.click(back());
     fireEvent.click(screen.getByRole('button', { name: 'leave' }));

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 
 interface Standing {
   user_id: string;
@@ -91,10 +90,6 @@ export default async function TournamentResultsPage({ params }: { params: Promis
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <Link href={`/tournaments/${id}`} className="text-sm text-purple-600 dark:text-purple-400 hover:underline mb-4 inline-block">
-        &larr; Back to Tournament
-      </Link>
-
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">{tournament.name}</h1>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
         {new Date(tournament.start_date).toLocaleDateString()} — {new Date(tournament.end_date).toLocaleDateString()}

@@ -1,35 +1,27 @@
 /**
- * "← Back" for Tug of War — the app nav is hidden on this route (ClientShell),
- * so this is the only way out. With `confirm` (a match is on) it first asks
- * "Leave the match?"; `onBack` replaces the default browser back, which falls
- * back to the games list when there is no history to return to.
+ * Back from a Tug of War match to its lobby — the app chrome (and its header
+ * back) is hidden while a match is on. With `confirm` (the match is still
+ * running) it first asks "Leave the match?".
  */
 
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { ChevronLeft } from 'lucide-react';
 
 interface BackButtonProps {
   confirm?: boolean;
   /** Arrow-only below `sm` (crowded match top bar); the label stays for screen readers. */
   compact?: boolean;
-  onBack?: () => void;
+  onBack: () => void;
   className?: string;
 }
 
 export default function BackButton({ confirm = false, compact = false, onBack, className = '' }: BackButtonProps) {
   const t = useTranslations('tugOfWar.back');
-  const router = useRouter();
   const [asking, setAsking] = useState(false);
   const stayRef = useRef<HTMLButtonElement>(null);
-
-  const goBack = () => {
-    if (onBack) onBack();
-    else if (window.history.length > 1) router.back();
-    else router.push('/games');
-  };
 
   useEffect(() => {
     if (!asking) return;
@@ -46,10 +38,10 @@ export default function BackButton({ confirm = false, compact = false, onBack, c
       <button
         type="button"
         data-testid="tug-back"
-        onClick={() => (confirm ? setAsking(true) : goBack())}
+        onClick={() => (confirm ? setAsking(true) : onBack())}
         className={`flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/20 active:scale-95 ${className}`}
       >
-        <span aria-hidden="true">←</span>
+        <ChevronLeft className="h-4 w-4" aria-hidden />
         <span className={compact ? 'sr-only sm:not-sr-only' : undefined}>{t('label')}</span>
       </button>
 
@@ -75,7 +67,7 @@ export default function BackButton({ confirm = false, compact = false, onBack, c
                 type="button"
                 onClick={() => {
                   setAsking(false);
-                  goBack();
+                  onBack();
                 }}
                 className="rounded-xl border border-red-400/40 bg-red-500/20 px-4 py-3 font-bold text-red-100 transition hover:bg-red-500/30"
               >

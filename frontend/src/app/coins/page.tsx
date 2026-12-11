@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Coins } from 'lucide-react';
+import { ChevronLeft, Coins } from 'lucide-react';
 import SectionSkeleton from '@/components/skeletons/SectionSkeleton';
 import { coinsQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
@@ -203,8 +203,9 @@ export default function CoinsPage() {
         </section>
       ) : (
         <section className="mb-8 rounded-xl border border-gray-200 bg-white p-5">
-          <button onClick={reset} className="text-sm text-gray-500 mb-3">
-            ← {t('purchase.back')}
+          <button onClick={reset} className="mb-3 flex items-center gap-1 text-sm text-gray-500">
+            <ChevronLeft className="h-4 w-4" aria-hidden />
+            {t('purchase.back')}
           </button>
           <div className="flex items-center gap-2 mb-4">
             <Coins className="h-6 w-6 text-purple-600" aria-hidden />

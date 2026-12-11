@@ -5,6 +5,7 @@ import { Chess } from 'chess.js'
 import { Box, Alert, useTheme } from '@mui/material'
 import { useReducedMotion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import { ChevronLeft } from 'lucide-react'
 import ChessgroundBoard from '@/components/chess/ChessgroundBoard'
 import BotGrid from '@/components/play/BotGrid'
 import PlayFriendCard from '@/components/play/PlayFriendCard'
@@ -554,9 +555,7 @@ export default function PlayPage() {
         },
       }}
     >
-      <Box component="span" aria-hidden="true" sx={{ fontSize: 22, lineHeight: 1 }}>
-        ←
-      </Box>
+      <ChevronLeft size={24} aria-hidden="true" />
     </Box>
   )
 

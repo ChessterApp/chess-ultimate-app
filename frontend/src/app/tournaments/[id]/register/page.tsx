@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@clerk/nextjs';
-import Link from 'next/link';
 import { invalidateAfter } from '@/lib/cache/invalidation';
 
 // Fallback banner text when the server does not supply a message (server stays
@@ -98,10 +97,6 @@ export default function TournamentRegisterPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-8">
-      <Link href={`/tournaments/${tournamentId}`} className="text-sm text-purple-600 dark:text-purple-400 hover:underline mb-4 inline-block">
-        &larr; Back to Tournament
-      </Link>
-
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
         Tournament Registration
       </h1>

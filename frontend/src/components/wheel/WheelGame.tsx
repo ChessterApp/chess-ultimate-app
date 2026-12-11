@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, Settings } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { pickIndex, randomUnit } from '@/lib/wheel/random';
 import { winnerAngleRad } from '@/lib/wheel/physics';
 import { prefersReducedMotion } from '@/lib/chess/animations';
@@ -111,13 +110,6 @@ export default function WheelGame() {
   return (
     <div className="flex min-h-[calc(100vh_-_120px_-_env(safe-area-inset-bottom))] flex-col overflow-x-hidden supports-[height:100dvh]:min-h-[calc(100dvh_-_120px_-_env(safe-area-inset-bottom))] md:min-h-screen md:supports-[height:100dvh]:min-h-[100dvh] bg-gradient-to-b from-[#160c2b] to-[#2a1414] text-white">
       <header className="relative flex items-center justify-between px-4 py-3">
-        <Link
-          href="/dashboard"
-          aria-label={t('backToDashboard')}
-          className="text-white/60 hover:text-white"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
         <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-bold tracking-wide">
           {t('title')}
         </h1>

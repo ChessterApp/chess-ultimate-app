@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@clerk/nextjs';
 import { usePuzzleRush } from '@/hooks/usePuzzleRush';
@@ -291,9 +290,6 @@ export default function PuzzleRush() {
   return (
     <div className={`${styles.root} ${rushDisplay.variable}`}>
       <div className={styles.shell}>
-        {!inRun && (
-          <Link href="/games" className={styles.backLink}>← {t('back')}</Link>
-        )}
         {body}
       </div>
       {rulesOpen && !inRun && <RulesModal onClose={closeRules} />}

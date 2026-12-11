@@ -102,21 +102,6 @@
   margin: 0 auto;
 }
 
-.backLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ts);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.backLink:hover {
-  color: var(--tp);
-}
-
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 560px) minmax(0, 1fr);

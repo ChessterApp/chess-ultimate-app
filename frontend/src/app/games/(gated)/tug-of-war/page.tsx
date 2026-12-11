@@ -19,6 +19,7 @@ import { useAuth } from '@clerk/nextjs';
 import SetupScreen, { type StartConfig } from '@/components/tug-of-war/SetupScreen';
 import MatchScreen from '@/components/tug-of-war/MatchScreen';
 import BackButton from '@/components/tug-of-war/BackButton';
+import { useChromeVisibility } from '@/components/ChromeVisibilityContext';
 import { gameReducer, initialState } from '@/lib/tug-of-war/gameReducer';
 import {
   prefetchAdaptive,
@@ -118,10 +119,18 @@ export default function TugOfWarPage() {
     }
   };
 
+  const { phase, boardA, boardB } = state;
+
+  // The lobby sits under the shared header; a match (and its end screen) is full-screen.
+  const { setChromeHidden } = useChromeVisibility();
+  useEffect(() => {
+    setChromeHidden(phase !== 'setup');
+    return () => setChromeHidden(false);
+  }, [phase, setChromeHidden]);
+
   // Refill both queues before either team runs out, excluding every puzzle
   // already dealt this match. A failed refill retries on the next board change.
   // Adaptive matches top up in small batches around the current target.
-  const { phase, boardA, boardB } = state;
   const adaptive = useAdaptiveBot(session, state);
   const target = adaptive?.target ?? null;
   useEffect(() => {
@@ -174,7 +183,6 @@ export default function TugOfWarPage() {
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
-      {state.phase === 'setup' && <BackButton className="absolute left-4 top-4 z-50" />}
       {state.phase === 'setup' && refusal && (
         <p
           role="alert"
