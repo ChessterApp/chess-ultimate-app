@@ -3810,6 +3810,8 @@
     "subtitle": "Customize your chess experience",
     "appearance": "Appearance",
     "appearanceDesc": "Choose your display mode",
+    "language": "Language",
+    "languageDesc": "The language of the app and the coach.",
     "modes": {
       "light": "Light",
       "dark": "Dark",

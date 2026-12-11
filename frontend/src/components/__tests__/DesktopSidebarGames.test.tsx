@@ -37,11 +37,6 @@ vi.mock('@/components/PrefetchLink', () => ({
   ),
 }));
 
-vi.mock('@/components/LanguageSwitcher', () => ({
-  __esModule: true,
-  default: () => <div data-testid="lang-switcher" />,
-}));
-
 vi.mock('@/contexts/OrganizationContext', () => ({
   useBranding: () => ({ name: 'Chesster', logoUrl: null, primaryColor: '#1a73e8' }),
   useOrganization: () => ({ org: null }),

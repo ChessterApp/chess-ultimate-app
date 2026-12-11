@@ -8,15 +8,19 @@ import { useLocaleSwitch } from '@/components/LocaleProvider'
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics/events'
 
 interface LanguageSwitcherProps {
-  variant?: 'default' | 'minimal' | 'auth'
+  /** `list`: an always-open radio group (Settings); the rest are dropdowns. */
+  variant?: 'default' | 'minimal' | 'auth' | 'list'
   className?: string
   dropUp?: boolean
+  /** Accessible name of the `list` radio group. */
+  label?: string
 }
 
 export default function LanguageSwitcher({
   variant = 'default',
   className = '',
-  dropUp = false
+  dropUp = false,
+  label = 'Language',
 }: LanguageSwitcherProps) {
   const currentLocale = useLocale()
   const { switchLocale, prefetchLocale, isSwitching: isPending } = useLocaleSwitch()
@@ -67,6 +71,40 @@ export default function LanguageSwitcher({
   const pendingClass = isPending ? ' opacity-60 cursor-wait' : ''
 
   const currentName = localeNames[currentLocale as Locale] || currentLocale.toUpperCase()
+
+  if (variant === 'list') {
+    return (
+      <div
+        role="radiogroup"
+        aria-label={label}
+        aria-busy={isPending}
+        onMouseEnter={prefetchOthers}
+        onFocus={prefetchOthers}
+        className={`grid grid-cols-3 gap-3 ${className}`}
+      >
+        {locales.map((locale) => {
+          const selected = currentLocale === locale
+          return (
+            <button
+              key={locale}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              disabled={isPending}
+              onClick={() => handleLocaleChange(locale)}
+              className={`rounded-xl px-3 py-3 text-sm font-medium transition-colors${pendingClass} ${
+                selected
+                  ? 'bg-purple-50 text-purple-700 ring-2 ring-purple-500'
+                  : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+              }`}
+            >
+              {localeNames[locale]}
+            </button>
+          )
+        })}
+      </div>
+    )
+  }
 
   if (variant === 'minimal') {
     return (

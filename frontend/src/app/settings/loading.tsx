@@ -12,13 +12,10 @@ export default function Loading() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       <div>
-        <div className="container mx-auto px-4 pt-6">
-          <div className="animate-pulse flex items-center gap-3">
-            <div className="w-9 h-9 bg-gray-200 rounded-full" />
-            <div>
-              <div className="h-9 bg-gray-200 rounded w-40 mb-1" />
-              <div className="h-4 bg-gray-200 rounded w-48" />
-            </div>
+        <div className="container mx-auto px-4 pt-2">
+          <div className="animate-pulse">
+            <div className="h-9 bg-gray-200 rounded w-40 mb-1" />
+            <div className="h-4 bg-gray-200 rounded w-48" />
           </div>
         </div>
       </div>

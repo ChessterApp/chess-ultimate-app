@@ -43,12 +43,6 @@ vi.mock('@/components/PrefetchLink', () => ({
   ),
 }));
 
-// LanguageSwitcher — stub.
-vi.mock('@/components/LanguageSwitcher', () => ({
-  __esModule: true,
-  default: () => <div data-testid="lang-switcher" />,
-}));
-
 // Drives branding values per-test.
 const mockBranding: { current: Organization } = {
   current: {

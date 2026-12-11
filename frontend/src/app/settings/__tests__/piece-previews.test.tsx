@@ -7,7 +7,9 @@ import { cleanup, render } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../messages/en.json';
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ back: vi.fn() }) }));
+vi.mock('@/components/LocaleProvider', () => ({
+  useLocaleSwitch: () => ({ switchLocale: vi.fn(), prefetchLocale: vi.fn(), isSwitching: false }),
+}));
 // eslint-disable-next-line @next/next/no-img-element
 vi.mock('next/image', () => ({ default: (props: { src: string; alt: string }) => <img src={props.src} alt={props.alt} /> }));
 vi.mock('@/hooks/useDarkMode', () => ({ useDarkMode: () => ({ theme: 'light', setTheme: vi.fn() }) }));

@@ -1,21 +1,19 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useLocalStorage } from 'usehooks-ts'
 import { BOARD_THEMES, PIECE_STYLE_TYPES, DEFAULT_BOARD_SHOW_COORDINATE, DEFAULT_BOARD_ANIMATION_DURATION } from '@/lib/setting/helper'
 import { useDarkMode } from '@/hooks/useDarkMode'
 import Image from 'next/image'
 import { getPieceImageSrc, type PieceCode } from '@/lib/chess/fenEditor'
 import { useTranslations } from 'next-intl'
-import { ChevronLeft, Crown, Eye, LayoutGrid, Monitor, Moon, SlidersHorizontal, Sun, SunMoon, Volume2 } from 'lucide-react'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { Crown, Eye, Languages, LayoutGrid, Monitor, Moon, SlidersHorizontal, Sun, SunMoon, Volume2 } from 'lucide-react'
 
 const BOARD_THEME_KEYS = Object.keys(BOARD_THEMES) as (keyof typeof BOARD_THEMES)[]
 const PIECE_KEYS = Object.keys(PIECE_STYLE_TYPES) as (keyof typeof PIECE_STYLE_TYPES)[]
 
 export default function SettingsPage() {
-  const router = useRouter()
   const t = useTranslations('settingsPage')
-  const tAction = useTranslations('actions')
 
   // Board settings — same localStorage keys as AiChessboard/DebutBoard
   const [boardTheme, setBoardTheme] = useLocalStorage<string>('board_theme', 'chessbase')
@@ -35,23 +33,10 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
-      {/* Header */}
-      <div>
-        <div className="container mx-auto px-4 pt-6">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              aria-label={tAction('back')}
-              className="p-2 rounded-full text-gray-700 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden />
-            </button>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
-              <p className="text-gray-500 text-sm">{t('subtitle')}</p>
-            </div>
-          </div>
-        </div>
+      {/* Large title — the shared header's back sits above it */}
+      <div className="container mx-auto px-4 pt-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
+        <p className="text-gray-500 text-sm">{t('subtitle')}</p>
       </div>
 
       <div className="container mx-auto px-4 py-6 space-y-6 animate-page-enter">
@@ -83,6 +68,13 @@ export default function SettingsPage() {
               )
             })}
           </div>
+        </div>
+
+        {/* Language */}
+        <div className="bg-white rounded-2xl shadow-md p-6" data-testid="settings-language">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Languages className="h-5 w-5 text-purple-600" aria-hidden /> {t('language')}</h2>
+          <p className="text-sm text-gray-500 mb-4">{t('languageDesc')}</p>
+          <LanguageSwitcher variant="list" label={t('language')} />
         </div>
 
         {/* Board Theme */}
