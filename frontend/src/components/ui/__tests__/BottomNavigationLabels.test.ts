@@ -40,8 +40,9 @@ describe.each(Object.entries(locales))('nav labels (%s)', (_locale, m) => {
     for (const key of TAB_KEYS) {
       const label = m.tab[key];
       expect(label).toBeTruthy();
-      // Fits a 64px tab at 11px (measured at 320px in the browser).
-      expect(label.length).toBeLessThanOrEqual(12);
+      // Fits a 64px tab at 11px semibold with clear gaps (measured at 320px:
+      // 9 Cyrillic chars ≈ 60px; KZ "Мини-ойындар" at 82px ran into its neighbours).
+      expect(label.length).toBeLessThanOrEqual(9);
       expect(label).not.toMatch(/\s/);
     }
   });
@@ -53,8 +54,8 @@ describe.each(Object.entries(locales))('nav labels (%s)', (_locale, m) => {
     expect(new Set(TAB_KEYS.map((k) => m.tab[k])).size).toBe(TAB_KEYS.length);
   });
 
-  it('names the Games hub the same in the tab bar, sidebar and page title', () => {
-    expect(m.navigation.games).toBe(m.tab.games);
-    expect(m.gamesHub.title).toBe(m.tab.games);
+  it('names the Games hub the same in the sidebar and page title, the tab a short form of it', () => {
+    expect(m.gamesHub.title).toBe(m.navigation.games);
+    expect(m.navigation.games.startsWith(m.tab.games)).toBe(true);
   });
 });
