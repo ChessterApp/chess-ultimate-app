@@ -111,7 +111,8 @@ export default function ClientShell({ children }: { children: ReactNode }) {
             )}
 
             {/* Main content area */}
-            <main className={`flex-1 min-w-0 ${bottomNavRouteHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
+            {/* gray-50 page surface: the header's transparent bar sits on it. */}
+            <main className={`flex-1 min-w-0 min-h-screen bg-gray-50 ${bottomNavRouteHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
               {/* Shared screen header — hidden on auth pages and while an
                   in-game page requests full-screen chrome. */}
               {!headerHidden && <AppHeader showLanguage={isRegistration} />}
