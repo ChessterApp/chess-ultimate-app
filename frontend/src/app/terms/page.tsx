@@ -44,16 +44,16 @@ export default async function TermsPage() {
         <div className="mt-2 leading-relaxed">
           <p>{t('contact.body', { legalName: LEGAL_NAME })}</p>
           <p className="mt-1">
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-purple-600 underline">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-brand-600 underline">
               {SUPPORT_EMAIL}
             </a>
             {' · '}
-            <a href={SUPPORT_PHONE_HREF} className="font-semibold text-purple-600 underline">
+            <a href={SUPPORT_PHONE_HREF} className="font-semibold text-brand-600 underline">
               {SUPPORT_PHONE}
             </a>
           </p>
           <p className="mt-4">
-            <Link href="/privacy" className="font-semibold text-purple-600 underline">
+            <Link href="/privacy" className="font-semibold text-brand-600 underline">
               {t('contact.privacyLink')}
             </Link>
           </p>

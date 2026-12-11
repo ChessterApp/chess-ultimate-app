@@ -76,7 +76,7 @@ export default function FamilySection() {
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
-      <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Users className="h-5 w-5 text-purple-600" aria-hidden /> {t('title')}</h2>
+      <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Users className="h-5 w-5 text-brand-600" aria-hidden /> {t('title')}</h2>
       <p className="text-xs text-gray-400 mb-4">{t('subtitle')}</p>
 
       <ul className="space-y-3">
@@ -93,7 +93,7 @@ export default function FamilySection() {
                 <div className="min-w-0">
                   <div className="font-semibold text-gray-900 truncate">{name}</div>
                   <div className="mt-0.5 flex items-center gap-2 text-xs">
-                    <span className="rounded-full bg-purple-100 px-2 py-0.5 font-medium text-purple-700">
+                    <span className="rounded-full bg-brand-100 px-2 py-0.5 font-medium text-brand-700">
                       {relationshipLabel(m.relationship)}
                     </span>
                     <span className="text-green-600">{t('statusVerified')}</span>

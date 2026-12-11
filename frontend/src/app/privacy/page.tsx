@@ -64,7 +64,7 @@ export default async function PrivacyPage() {
         <p>
           {t.rich('retention.body', {
             link: (chunks) => (
-              <Link href="/delete-account" className="font-semibold text-purple-600 underline">
+              <Link href="/delete-account" className="font-semibold text-brand-600 underline">
                 {chunks}
               </Link>
             ),
@@ -75,13 +75,13 @@ export default async function PrivacyPage() {
       <Section title={t('contact.title')}>
         <p>
           {t('contact.body')}{' '}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-purple-600 underline">
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-brand-600 underline">
             {SUPPORT_EMAIL}
           </a>
         </p>
         <p className="mt-1">
           {t('contact.phone')}{' '}
-          <a href={SUPPORT_PHONE_HREF} className="font-semibold text-purple-600 underline">
+          <a href={SUPPORT_PHONE_HREF} className="font-semibold text-brand-600 underline">
             {SUPPORT_PHONE}
           </a>
         </p>

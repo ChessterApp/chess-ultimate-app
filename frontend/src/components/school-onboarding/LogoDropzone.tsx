@@ -77,7 +77,7 @@ export function LogoDropzone({ value, onChange, onPaletteExtracted }: LogoDropzo
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={`rounded-lg border-2 border-dashed p-4 text-center transition-colors ${
-          dragging ? 'border-purple-500 bg-purple-50' : 'border-gray-300 bg-gray-50'
+          dragging ? 'border-brand-500 bg-brand-50' : 'border-gray-300 bg-gray-50'
         }`}
       >
         {sourceUrl ? (
@@ -116,7 +116,7 @@ export function LogoDropzone({ value, onChange, onPaletteExtracted }: LogoDropzo
               <button
                 type="button"
                 onClick={() => void finalize()}
-                className="rounded-full bg-purple-600 px-3 py-1 font-medium text-white"
+                className="rounded-full bg-brand-600 px-3 py-1 font-medium text-white"
               >
                 Use logo
               </button>

@@ -9,6 +9,7 @@
  * each call so tests can stub the env without re-importing.
  */
 import 'server-only';
+import { BRAND_HEX } from '@/theme/brand';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 const DEFAULT_FROM = process.env.RESEND_INVITE_FROM || 'invites@chesster.io';
@@ -39,13 +40,13 @@ function renderHtml(inviterName: string, acceptUrl: string): string {
       </p>
       <p style="margin:24px 0">
         <a href="${acceptUrl}"
-           style="display:inline-block;background:#9333ea;color:#fff;text-decoration:none;
+           style="display:inline-block;background:${BRAND_HEX[600]};color:#fff;text-decoration:none;
                   padding:12px 20px;border-radius:8px;font-weight:600">
           Join family
         </a>
       </p>
       <p style="font-size:13px;color:#64748b">If the button doesn't work, copy this link:<br/>
-        <a href="${acceptUrl}" style="color:#9333ea;word-break:break-all">${acceptUrl}</a></p>
+        <a href="${acceptUrl}" style="color:${BRAND_HEX[600]};word-break:break-all">${acceptUrl}</a></p>
       <p style="font-size:13px;color:#94a3b8">If you didn't expect this, you can safely ignore this email.</p>
     </td></tr>
   </table>

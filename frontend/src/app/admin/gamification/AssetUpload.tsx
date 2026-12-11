@@ -94,7 +94,7 @@ export function AssetUpload({
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={uploading}
-            className="text-xs text-purple-600 disabled:opacity-50"
+            className="text-xs text-brand-600 disabled:opacity-50"
           >
             {uploading ? t('uploadingShort') : t('upload')}
           </button>

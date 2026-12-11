@@ -18,7 +18,7 @@ export default function EmpireError() {
         </p>
         <a
           href="/dashboard"
-          className="mt-6 inline-flex w-full items-center justify-center rounded-2xl border-b-4 border-purple-800 bg-purple-600 py-4 font-bold uppercase tracking-wide text-white transition-all hover:bg-purple-700 active:translate-y-0.5 active:border-b-2"
+          className="mt-6 inline-flex w-full items-center justify-center rounded-2xl border-b-4 border-brand-800 bg-brand-600 py-4 font-bold uppercase tracking-wide text-white transition-all hover:bg-brand-700 active:translate-y-0.5 active:border-b-2"
         >
           Retry
         </a>

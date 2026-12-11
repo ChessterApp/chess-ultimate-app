@@ -80,7 +80,7 @@ const ACCENT_DIM = '#059669';
 const HERO_LEAGUE_COLOR: Record<string, string> = {
   C: '#CBD5E1',
   B: '#93C5FD',
-  A: '#C4B5FD',
+  A: 'var(--brand-alt-300)',
   Master: '#FDE047',
 };
 

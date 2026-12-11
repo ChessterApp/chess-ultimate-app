@@ -145,7 +145,7 @@ function CompanionInner() {
               <button
                 type="button"
                 onClick={() => setReveal('hatch')}
-                className="rounded-full bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700"
+                className="rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 {t('hatch.cta')}
               </button>

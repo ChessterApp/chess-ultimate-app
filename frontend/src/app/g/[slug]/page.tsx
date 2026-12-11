@@ -96,7 +96,7 @@ export default async function GameSharePage({ params }: PageProps) {
       <main style={PAGE_STYLE}>
         <h1 style={{ fontSize: 22, margin: 0 }}>{t('notFound')}</h1>
         <p style={{ color: '#666', margin: 0 }}>{t('notFoundBody')}</p>
-        <a href="/database" style={{ color: '#8209a3', fontWeight: 600 }}>
+        <a href="/database" style={{ color: 'var(--brand-meta)', fontWeight: 600 }}>
           {t('goToDatabase')}
         </a>
       </main>

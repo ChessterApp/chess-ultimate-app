@@ -631,7 +631,7 @@ export default function AdminGamificationPage() {
             key={tabKey}
             onClick={() => setTab(tabKey)}
             className={`px-4 py-2 rounded-lg text-sm font-medium ${
-              tab === tabKey ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-700'
+              tab === tabKey ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-700'
             }`}
           >
             {t(`tabs.${tabKey}`)}
@@ -687,7 +687,7 @@ export default function AdminGamificationPage() {
                 type="checkbox"
                 checked={config.count_unlinked_in_standings}
                 onChange={(e) => setConfig({ ...config, count_unlinked_in_standings: e.target.checked })}
-                className="h-4 w-4 rounded border-gray-300 text-purple-600"
+                className="h-4 w-4 rounded border-gray-300 text-brand-600"
               />
             </label>
             <div className="pt-2">
@@ -782,7 +782,7 @@ export default function AdminGamificationPage() {
                     });
                     setNewMilestoneWeeks('');
                   }}
-                  className="text-sm text-purple-600"
+                  className="text-sm text-brand-600"
                 >
                   {t('rules.addMilestone')}
                 </button>
@@ -849,7 +849,7 @@ export default function AdminGamificationPage() {
                     },
                   })
                 }
-                className="mt-2 text-sm text-purple-600"
+                className="mt-2 text-sm text-brand-600"
               >
                 {t('rules.addWindow')}
               </button>
@@ -859,7 +859,7 @@ export default function AdminGamificationPage() {
           <button
             onClick={saveRules}
             disabled={saving}
-            className="px-5 py-2 rounded-lg bg-purple-600 text-white font-medium disabled:opacity-50"
+            className="px-5 py-2 rounded-lg bg-brand-600 text-white font-medium disabled:opacity-50"
           >
             {saving ? t('common.saving') : t('rules.saveButton')}
           </button>
@@ -930,7 +930,7 @@ export default function AdminGamificationPage() {
                   { code: `rank_${ranks.length + 1}`, name_ru: '', name_kk: '', name_en: '', min_xp: 0, icon_url: '', sort_order: ranks.length + 1 },
                 ])
               }
-              className="mt-2 text-sm text-purple-600"
+              className="mt-2 text-sm text-brand-600"
             >
               {t('ranks.addRank')}
             </button>
@@ -939,7 +939,7 @@ export default function AdminGamificationPage() {
           <button
             onClick={saveRanks}
             disabled={saving}
-            className="px-5 py-2 rounded-lg bg-purple-600 text-white font-medium disabled:opacity-50"
+            className="px-5 py-2 rounded-lg bg-brand-600 text-white font-medium disabled:opacity-50"
           >
             {saving ? t('common.saving') : t('ranks.saveButton')}
           </button>
@@ -1043,7 +1043,7 @@ export default function AdminGamificationPage() {
                   <button
                     onClick={() => saveItem(item)}
                     disabled={saving}
-                    className="rounded-lg bg-purple-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
+                    className="rounded-lg bg-brand-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
                   >
                     {t('common.save')}
                   </button>
@@ -1069,7 +1069,7 @@ export default function AdminGamificationPage() {
                 },
               ])
             }
-            className="text-sm text-purple-600"
+            className="text-sm text-brand-600"
           >
             {t('items.addItem')}
           </button>
@@ -1142,7 +1142,7 @@ export default function AdminGamificationPage() {
                   <button
                     onClick={() => saveLegion(legion)}
                     disabled={saving}
-                    className="rounded-lg bg-purple-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
+                    className="rounded-lg bg-brand-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
                   >
                     {t('common.save')}
                   </button>
@@ -1165,7 +1165,7 @@ export default function AdminGamificationPage() {
                 },
               ])
             }
-            className="text-sm text-purple-600"
+            className="text-sm text-brand-600"
           >
             {t('legions.addLegion')}
           </button>
@@ -1198,7 +1198,7 @@ export default function AdminGamificationPage() {
                         ? 'bg-green-100 text-green-700'
                         : season.status === 'closed'
                           ? 'bg-gray-200 text-gray-600'
-                          : 'bg-purple-100 text-purple-700'
+                          : 'bg-brand-100 text-brand-700'
                     }`}
                   >
                     {season.status}
@@ -1273,7 +1273,7 @@ export default function AdminGamificationPage() {
                       <button
                         onClick={() => closeSeason(season)}
                         disabled={saving}
-                        className="rounded-lg bg-purple-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
+                        className="rounded-lg bg-brand-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
                       >
                         {t('seasons.closeAward')}
                       </button>
@@ -1281,7 +1281,7 @@ export default function AdminGamificationPage() {
                     <button
                       onClick={() => saveSeason(season)}
                       disabled={saving}
-                      className="rounded-lg bg-purple-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
+                      className="rounded-lg bg-brand-600 text-white px-4 py-1 text-sm font-medium disabled:opacity-50"
                     >
                       {t('common.save')}
                     </button>
@@ -1294,7 +1294,7 @@ export default function AdminGamificationPage() {
                       type="button"
                       onClick={() => previewStandings(season)}
                       disabled={preview === 'loading'}
-                      className="text-sm text-purple-600 font-medium disabled:opacity-50"
+                      className="text-sm text-brand-600 font-medium disabled:opacity-50"
                     >
                       {preview === 'loading'
                         ? t('seasons.loadingStandings')
@@ -1330,7 +1330,7 @@ export default function AdminGamificationPage() {
                                 <span className="text-xs text-gray-400">
                                   {t('seasons.members', { count: row.member_count })}
                                 </span>
-                                <span className="w-16 text-right font-bold text-purple-600">
+                                <span className="w-16 text-right font-bold text-brand-600">
                                   {row.points}
                                 </span>
                               </div>
@@ -1358,7 +1358,7 @@ export default function AdminGamificationPage() {
                 ...seasons,
               ])
             }
-            className="text-sm text-purple-600"
+            className="text-sm text-brand-600"
           >
             {t('seasons.addSeason')}
           </button>
@@ -1419,13 +1419,13 @@ export default function AdminGamificationPage() {
                     type="checkbox"
                     checked={pkg.active}
                     onChange={(e) => set({ active: e.target.checked })}
-                    className="h-4 w-4 rounded border-gray-300 text-purple-600"
+                    className="h-4 w-4 rounded border-gray-300 text-brand-600"
                   />
                   <div className="flex gap-2">
                     <button
                       onClick={() => savePackage(pkg)}
                       disabled={saving}
-                      className="rounded-lg bg-purple-600 text-white px-3 py-1 text-sm font-medium disabled:opacity-50"
+                      className="rounded-lg bg-brand-600 text-white px-3 py-1 text-sm font-medium disabled:opacity-50"
                     >
                       {t('common.save')}
                     </button>
@@ -1446,7 +1446,7 @@ export default function AdminGamificationPage() {
                   { coins: 100, price_kzt: 500, active: true, sort_order: packages.length + 1 },
                 ])
               }
-              className="text-sm text-purple-600"
+              className="text-sm text-brand-600"
             >
               {t('coins.addPackage')}
             </button>
@@ -1496,9 +1496,9 @@ export default function AdminGamificationPage() {
                               p.status === 'paid'
                                 ? 'bg-green-100 text-green-700'
                                 : p.status === 'pending'
-                                  ? 'bg-purple-100 text-purple-700'
+                                  ? 'bg-brand-100 text-brand-700'
                                   : p.status === 'refunded'
-                                    ? 'bg-purple-100 text-purple-700'
+                                    ? 'bg-brand-100 text-brand-700'
                                     : 'bg-gray-200 text-gray-600'
                             }`}
                           >
@@ -1553,7 +1553,7 @@ export default function AdminGamificationPage() {
               <button
                 onClick={runSync}
                 disabled={syncing}
-                className="px-4 py-2 rounded-lg bg-purple-600 text-white text-sm font-medium disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium disabled:opacity-50"
               >
                 {syncing ? t('ops.syncing') : t('ops.syncNow')}
               </button>
@@ -1693,7 +1693,7 @@ export default function AdminGamificationPage() {
             <button
               onClick={grantTrophy}
               disabled={saving || !grant.student_id || !grant.item_id}
-              className="px-5 py-2 rounded-lg bg-purple-600 text-white font-medium disabled:opacity-50"
+              className="px-5 py-2 rounded-lg bg-brand-600 text-white font-medium disabled:opacity-50"
             >
               {t('ops.grantTrophy')}
             </button>

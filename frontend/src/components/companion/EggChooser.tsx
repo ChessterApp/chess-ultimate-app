@@ -33,7 +33,7 @@ export default function EggChooser({ onChoose, busy }: EggChooserProps) {
             disabled={!!busy}
             onClick={() => onChoose(v.id)}
             aria-label={t(`eggs.${v.id}`)}
-            className="group flex flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 transition-colors hover:border-purple-400 hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#2a2a2a] dark:bg-[#1a1a1a] dark:hover:border-purple-500 dark:hover:bg-[#241a33]"
+            className="group flex flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 transition-colors hover:border-brand-400 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#2a2a2a] dark:bg-[#1a1a1a] dark:hover:border-brand-500 dark:hover:bg-(--brand-dark-tint)"
           >
             <svg width={72} height={72} viewBox="0 0 200 200" aria-hidden="true">
               <ellipse cx="100" cy="158" rx="50" ry="10" fill="rgba(0,0,0,0.08)" />

@@ -217,7 +217,7 @@ function ChessterAnalysisView({
       sx={{
         backgroundColor: 'background.paper',
         borderRadius: 3,
-        boxShadow: `0 8px 32px rgba(138, 43, 226, 0.15)`,
+        boxShadow: `0 8px 32px color-mix(in srgb, var(--brand-glow) 15%, transparent)`,
         minHeight: isGameReviewMode ? 500 : 600,
         maxHeight: isGameReviewMode ? "none" : "80vh",
         overflow: "hidden",

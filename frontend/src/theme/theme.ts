@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material";
+import { BRAND_HEX, BRAND_MD } from "./brand";
 
 // ─── Light MUI Theme ───
 export const chessterLightTheme = createTheme({
@@ -7,10 +8,10 @@ export const chessterLightTheme = createTheme({
     primary: {
       main: '#1f2937',
       dark: '#111827',
-      light: '#9333ea',
+      light: BRAND_HEX[600],
     },
     secondary: {
-      main: '#AB47BC',
+      main: BRAND_MD[400],
     },
     background: {
       default: '#fafaf9',
@@ -90,12 +91,12 @@ export const chessterDarkTheme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#a855f7',
-      dark: '#9333ea',
-      light: '#c084fc',
+      main: BRAND_HEX[500],
+      dark: BRAND_HEX[600],
+      light: BRAND_HEX[400],
     },
     secondary: {
-      main: '#CE93D8',
+      main: BRAND_MD[200],
     },
     background: {
       default: '#0f0f0f',

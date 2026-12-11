@@ -63,8 +63,8 @@ export default function CupPage() {
   return (
     <div className="max-w-3xl mx-auto p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Trophy className="h-6 w-6 text-purple-600" aria-hidden /> {t('cup.title')}</h1>
-        <Link href="/legion" className="text-sm text-purple-600 font-medium">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Trophy className="h-6 w-6 text-brand-600" aria-hidden /> {t('cup.title')}</h1>
+        <Link href="/legion" className="text-sm text-brand-600 font-medium">
           {t('legion.title')} →
         </Link>
       </div>
@@ -75,12 +75,12 @@ export default function CupPage() {
         </div>
       ) : (
         <>
-          <div className="bg-purple-700 text-white rounded-2xl p-5 mb-6">
+          <div className="bg-brand-700 text-white rounded-2xl p-5 mb-6">
             <div className="text-lg font-bold">{season.name}</div>
             {season.frozen ? (
-              <div className="flex items-center gap-1 text-sm text-purple-200 mt-1"><Snowflake className="h-4 w-4" aria-hidden /> {t('cup.frozen')}</div>
+              <div className="flex items-center gap-1 text-sm text-brand-200 mt-1"><Snowflake className="h-4 w-4" aria-hidden /> {t('cup.frozen')}</div>
             ) : (
-              <div className="text-sm text-purple-100 mt-1">
+              <div className="text-sm text-brand-100 mt-1">
                 {t('legion.season')}: {daysLeft(season.ends_at)}d
               </div>
             )}
@@ -98,7 +98,7 @@ export default function CupPage() {
               <div
                 key={row.legion.id}
                 className={`flex items-center gap-3 bg-white rounded-xl border p-3 ${
-                  row.place === 1 ? 'border-purple-300 ring-1 ring-purple-200' : 'border-gray-200'
+                  row.place === 1 ? 'border-brand-300 ring-1 ring-brand-200' : 'border-gray-200'
                 }`}
               >
                 <div className="w-7 text-center font-bold text-gray-400">{row.place}</div>
@@ -115,7 +115,7 @@ export default function CupPage() {
                   )}
                 </div>
                 <div className="text-right">
-                  <div className="font-bold text-purple-600">{row.points}</div>
+                  <div className="font-bold text-brand-600">{row.points}</div>
                   <div className="text-xs text-gray-400">{t('legion.points')}</div>
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function CupPage() {
               <div key={s.id} className="flex items-center gap-3 bg-white rounded-xl border border-gray-200 p-3">
                 <div className="flex-1 text-sm font-medium text-gray-800">{s.name}</div>
                 {s.winner ? (
-                  <div className="flex items-center gap-2 text-sm text-purple-700">
+                  <div className="flex items-center gap-2 text-sm text-brand-700">
                     {s.winner.crest_url && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={s.winner.crest_url} alt="" className="w-6 h-6" />

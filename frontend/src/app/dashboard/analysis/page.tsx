@@ -95,14 +95,14 @@ function RatingChart({ data }: { data: { date: number; rating: number }[] }) {
       {/* Fill */}
       <path d={fillD} fill="url(#ratingGrad)" opacity="0.3" />
       {/* Line */}
-      <path d={pathD} fill="none" stroke="#7c3aed" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={pathD} fill="none" style={{ stroke: 'var(--brand-alt-600)' }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* Dots at start and end */}
-      <circle cx={points[0].x} cy={points[0].y} r="4" fill="#7c3aed" />
-      <circle cx={points[points.length - 1].x} cy={points[points.length - 1].y} r="4" fill="#7c3aed" stroke="white" strokeWidth="2" />
+      <circle cx={points[0].x} cy={points[0].y} r="4" style={{ fill: 'var(--brand-alt-600)' }} />
+      <circle cx={points[points.length - 1].x} cy={points[points.length - 1].y} r="4" style={{ fill: 'var(--brand-alt-600)' }} stroke="white" strokeWidth="2" />
       <defs>
         <linearGradient id="ratingGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#7c3aed" stopOpacity="0" />
+          <stop offset="0%" style={{ stopColor: 'var(--brand-alt-600)' }} stopOpacity="0.4" />
+          <stop offset="100%" style={{ stopColor: 'var(--brand-alt-600)' }} stopOpacity="0" />
         </linearGradient>
       </defs>
     </svg>
@@ -181,7 +181,7 @@ function ConnectPrompt({ onConnect }: { onConnect: (platform: 'chessdotcom' | 'l
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center text-gray-900 dark:text-white">
-      <ChartColumn className="h-14 w-14 text-purple-600" aria-hidden />
+      <ChartColumn className="h-14 w-14 text-brand-600" aria-hidden />
       <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Connect Your Chess Account</h2>
       <p className="text-gray-500 dark:text-white/60 max-w-sm">Link your Chess.com or Lichess account to see detailed analysis of your games.</p>
 
@@ -190,7 +190,7 @@ function ConnectPrompt({ onConnect }: { onConnect: (platform: 'chessdotcom' | 'l
           <button
             key={p}
             onClick={() => setPlatform(p)}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${platform === p ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-white dark:bg-white/5 border border-gray-200 dark:border-transparent text-gray-600 dark:text-white/60 hover:bg-gray-200 dark:hover:bg-white/10'}`}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${platform === p ? 'bg-brand-600 text-white' : 'bg-gray-100 dark:bg-white dark:bg-white/5 border border-gray-200 dark:border-transparent text-gray-600 dark:text-white/60 hover:bg-gray-200 dark:hover:bg-white/10'}`}
           >
             {p === 'chessdotcom' ? '♔ Chess.com' : '♞ Lichess'}
           </button>
@@ -202,13 +202,13 @@ function ConnectPrompt({ onConnect }: { onConnect: (platform: 'chessdotcom' | 'l
         value={username}
         onChange={e => setUsername(e.target.value)}
         placeholder="Enter username..."
-        className="bg-gray-100 dark:bg-white dark:bg-white/5 border border-gray-200 dark:border-transparent border border-gray-300 dark:border-white/10 rounded-xl px-4 py-3 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/30 text-center w-64 outline-none focus:border-purple-500 transition-colors"
+        className="bg-gray-100 dark:bg-white dark:bg-white/5 border border-gray-200 dark:border-transparent border border-gray-300 dark:border-white/10 rounded-xl px-4 py-3 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/30 text-center w-64 outline-none focus:border-brand-500 transition-colors"
       />
 
       <button
         onClick={() => username.trim() && onConnect(platform, username.trim())}
         disabled={!username.trim()}
-        className="bg-purple-600 hover:bg-purple-500 text-white font-bold px-8 py-3 rounded-full transition-all disabled:opacity-40 hover:scale-105 active:scale-95"
+        className="bg-brand-600 hover:bg-brand-500 text-white font-bold px-8 py-3 rounded-full transition-all disabled:opacity-40 hover:scale-105 active:scale-95"
       >
         Analyze My Games
       </button>
@@ -323,7 +323,7 @@ export default function AnalysisPage() {
                 <div className="text-gray-500 dark:text-white/50 text-sm mt-1">Win Rate</div>
               </div>
               <div className="bg-white dark:bg-white/5 border border-gray-200 dark:border-transparent backdrop-blur rounded-2xl p-4 text-center">
-                <div className="text-3xl md:text-4xl font-bold text-purple-600 dark:text-purple-400"><AnimatedNumber target={stats.avgRating} /></div>
+                <div className="text-3xl md:text-4xl font-bold text-brand-600 dark:text-brand-400"><AnimatedNumber target={stats.avgRating} /></div>
                 <div className="text-gray-500 dark:text-white/50 text-sm mt-1">Avg Rating</div>
               </div>
             </div>
@@ -393,12 +393,12 @@ export default function AnalysisPage() {
             </div>
 
             {/* AI Recommendations */}
-            <div className="bg-purple-50 dark:bg-gray-800/50 backdrop-blur rounded-2xl p-6 border-l-4 border-purple-500">
-              <h3 className="flex items-center gap-2 text-lg font-semibold mb-4"><Bot className="h-5 w-5 text-purple-600" aria-hidden /> AI Recommendations</h3>
+            <div className="bg-brand-50 dark:bg-gray-800/50 backdrop-blur rounded-2xl p-6 border-l-4 border-brand-500">
+              <h3 className="flex items-center gap-2 text-lg font-semibold mb-4"><Bot className="h-5 w-5 text-brand-600" aria-hidden /> AI Recommendations</h3>
               <ul className="space-y-3">
                 {generateRecommendations(stats).map((rec, i) => (
                   <li key={i} className="flex gap-3 text-gray-700 dark:text-white/80 text-sm">
-                    <span className="text-purple-400 shrink-0">→</span>
+                    <span className="text-brand-400 shrink-0">→</span>
                     <span>{rec}</span>
                   </li>
                 ))}
@@ -409,7 +409,7 @@ export default function AnalysisPage() {
             <div className="text-center pt-4 pb-8">
               <Link
                 href="/learn"
-                className="inline-block bg-purple-600 hover:bg-purple-500 text-white font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all"
+                className="inline-block bg-brand-600 hover:bg-brand-500 text-white font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all"
               >
                 Start Improving →
               </Link>

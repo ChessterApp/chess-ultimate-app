@@ -33,7 +33,7 @@ export function CelebrationOverlay({
   const t = useTranslations('gamification');
 
   const generateConfetti = useCallback(() => {
-    const colors = ['#8B5CF6', '#22C55E', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
+    const colors = ['var(--brand-alt-500)', '#22C55E', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
     const pieces = Array.from({ length: 50 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
@@ -63,17 +63,17 @@ export function CelebrationOverlay({
 
   const typeConfig: Record<CelebrationType, { bg: string; iconDefault: LucideIcon; mascotMood: 'celebrating' | 'happy' }> = {
     levelUp: {
-      bg: 'bg-purple-700',
+      bg: 'bg-brand-700',
       iconDefault: PartyPopper,
       mascotMood: 'celebrating',
     },
     achievement: {
-      bg: 'bg-purple-700',
+      bg: 'bg-brand-700',
       iconDefault: Trophy,
       mascotMood: 'celebrating',
     },
     streak: {
-      bg: 'bg-purple-700',
+      bg: 'bg-brand-700',
       iconDefault: Flame,
       mascotMood: 'celebrating',
     },
@@ -83,7 +83,7 @@ export function CelebrationOverlay({
       mascotMood: 'happy',
     },
     courseComplete: {
-      bg: 'bg-purple-700',
+      bg: 'bg-brand-700',
       iconDefault: GraduationCap,
       mascotMood: 'celebrating',
     },
@@ -146,7 +146,7 @@ export function CelebrationOverlay({
         {/* XP Gained */}
         {xpGained && xpGained > 0 && (
           <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-4">
-            <svg className="w-5 h-5 text-purple-300" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
             </svg>
             <span className="font-bold">+{xpGained} {t('xp')}</span>
@@ -194,10 +194,10 @@ export function QuickCelebration({ message, icon: Icon = PartyPopper, xp, onComp
   return (
     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 animate-slideDown">
       <div className="flex items-center gap-3 bg-white rounded-full px-5 py-3 shadow-lg border border-gray-100">
-        <Icon className="h-6 w-6 text-purple-600" aria-hidden />
+        <Icon className="h-6 w-6 text-brand-600" aria-hidden />
         <span className="font-medium text-gray-800">{message}</span>
         {xp && xp > 0 && (
-          <span className="flex items-center gap-1 text-purple-500 font-bold">
+          <span className="flex items-center gap-1 text-brand-500 font-bold">
             <Star className="w-4 h-4" fill="currentColor" aria-hidden />
             +{xp}
           </span>

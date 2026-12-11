@@ -115,7 +115,7 @@ export default async function TournamentResultsPage({ params }: { params: Promis
               </thead>
               <tbody>
                 {standings.map((s, i) => (
-                  <tr key={s.user_id} className={`border-b border-gray-100 dark:border-gray-700 last:border-0 ${i < 3 ? 'bg-purple-50/50 dark:bg-purple-900/10' : ''}`}>
+                  <tr key={s.user_id} className={`border-b border-gray-100 dark:border-gray-700 last:border-0 ${i < 3 ? 'bg-brand-50/50 dark:bg-brand-900/10' : ''}`}>
                     <td className="px-4 py-3 font-medium text-gray-900 dark:text-gray-100">{s.rank}</td>
                     <td className="px-4 py-3 text-gray-900 dark:text-gray-100">{s.user_id}</td>
                     <td className="px-4 py-3 text-center font-semibold text-gray-900 dark:text-gray-100">{s.score}</td>

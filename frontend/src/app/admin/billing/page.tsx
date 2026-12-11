@@ -13,7 +13,7 @@ const PLACEHOLDER_INVOICES = [
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
     paid: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-    pending: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+    pending: 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300',
     overdue: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
   };
 
@@ -112,7 +112,7 @@ export default function AdminBillingPage() {
                 key={tier.id}
                 className={`rounded-xl border p-5 ${
                   isCurrent
-                    ? 'border-purple-500 dark:border-purple-400 bg-purple-50 dark:bg-purple-900/10'
+                    ? 'border-brand-500 dark:border-brand-400 bg-brand-50 dark:bg-brand-900/10'
                     : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800'
                 }`}
               >
@@ -130,7 +130,7 @@ export default function AdminBillingPage() {
                   ))}
                 </ul>
                 {isCurrent && (
-                  <div className="mt-3 text-xs font-medium text-purple-600 dark:text-purple-400">Current Plan</div>
+                  <div className="mt-3 text-xs font-medium text-brand-600 dark:text-brand-400">Current Plan</div>
                 )}
               </div>
             );

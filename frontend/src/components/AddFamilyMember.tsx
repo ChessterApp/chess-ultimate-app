@@ -312,8 +312,8 @@ export default function AddFamilyMember() {
 
       <style jsx>{`
         .afm {
-          --afm-accent: #7c3aed;
-          --afm-accent-strong: #6d28d9;
+          --afm-accent: var(--brand-alt-600);
+          --afm-accent-strong: var(--brand-alt-700);
           --afm-ink: #1e2330;
           --afm-muted: #6b7280;
           --afm-line: #e6e5ee;
@@ -381,7 +381,7 @@ export default function AddFamilyMember() {
         .afm-input:focus {
           outline: none;
           border-color: var(--afm-accent);
-          box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-alt-600) 16%, transparent);
         }
         .afm-hint {
           margin: 0;
@@ -456,7 +456,7 @@ export default function AddFamilyMember() {
         }
         .afm-add:focus-visible {
           outline: none;
-          box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3);
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-alt-600) 30%, transparent);
         }
         .afm-add:active {
           transform: translateY(1px);
@@ -494,7 +494,7 @@ export default function AddFamilyMember() {
           text-decoration: underline;
         }
         .afm-invite-link:focus-visible {
-          outline: 2px solid rgba(124, 58, 237, 0.4);
+          outline: 2px solid color-mix(in srgb, var(--brand-alt-600) 40%, transparent);
           outline-offset: 2px;
           border-radius: 4px;
         }

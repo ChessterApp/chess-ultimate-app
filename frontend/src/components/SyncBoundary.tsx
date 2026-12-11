@@ -59,7 +59,7 @@ function FirstLoadIndicator() {
   return (
     <div className="flex items-center justify-center min-h-[200px]">
       <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500">
-        <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+        <div className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
         <span className="text-sm">Syncing your data...</span>
       </div>
     </div>

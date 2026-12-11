@@ -265,12 +265,12 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                                                     '& .MuiMenuItem-root': {
                                                         color: 'text.primary',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(156, 39, 176, 0.1)',
+                                                            backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 10%, transparent)',
                                                         },
                                                         '&.Mui-selected': {
-                                                            backgroundColor: 'rgba(156, 39, 176, 0.2)',
+                                                            backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 20%, transparent)',
                                                             '&:hover': {
-                                                                backgroundColor: 'rgba(156, 39, 176, 0.3)',
+                                                                backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 30%, transparent)',
                                                             },
                                                         },
                                                     },
@@ -434,12 +434,12 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                                                     '& .MuiMenuItem-root': {
                                                         color: 'text.primary',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(156, 39, 176, 0.1)',
+                                                            backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 10%, transparent)',
                                                         },
                                                         '&.Mui-selected': {
-                                                            backgroundColor: 'rgba(156, 39, 176, 0.2)',
+                                                            backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 20%, transparent)',
                                                             '&:hover': {
-                                                                backgroundColor: 'rgba(156, 39, 176, 0.3)',
+                                                                backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 30%, transparent)',
                                                             },
                                                         },
                                                     },
@@ -564,7 +564,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                         label={`${engineDepth}`} 
                         size="small" 
                         sx={{ 
-                            backgroundColor: "rgba(156, 39, 176, 0.2)", 
+                            backgroundColor: "color-mix(in srgb, var(--brand-md-500) 20%, transparent)", 
                             color: "primary.main",
                             fontSize: "0.7rem",
                             fontWeight: 600,
@@ -578,7 +578,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                         label={`${engineLines}`}
                         size="small"
                         sx={{
-                            backgroundColor: "rgba(156, 39, 176, 0.2)",
+                            backgroundColor: "color-mix(in srgb, var(--brand-md-500) 20%, transparent)",
                             color: "primary.main",
                             fontSize: "0.7rem",
                             fontWeight: 600,
@@ -621,7 +621,7 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                             transition: "all 0.3s ease",
                             opacity: isTransitioning ? 0.5 : 1,
                             "&:hover": {
-                                backgroundColor: llmLoading ? "background.paper" : "rgba(156, 39, 176, 0.1)",
+                                backgroundColor: llmLoading ? "background.paper" : "color-mix(in srgb, var(--brand-md-500) 10%, transparent)",
                             },
                             filter: llmLoading ? "grayscale(50%)" : "none",
                         }}
@@ -795,12 +795,12 @@ export const StockfishAnalysisTab: React.FC<StockfishAnalysisProps> = ({
                                                 '& .MuiMenuItem-root': {
                                                     color: 'text.primary',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(156, 39, 176, 0.1)',
+                                                        backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 10%, transparent)',
                                                     },
                                                     '&.Mui-selected': {
-                                                        backgroundColor: 'rgba(156, 39, 176, 0.2)',
+                                                        backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 20%, transparent)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(156, 39, 176, 0.3)',
+                                                            backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 30%, transparent)',
                                                         },
                                                     },
                                                 },

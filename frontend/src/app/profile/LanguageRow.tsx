@@ -43,8 +43,8 @@ export default function LanguageRow() {
         onClick={() => setOpen(true)}
         className="w-full min-h-14 flex items-center gap-3 bg-white rounded-2xl shadow-md px-4 py-3 text-left hover:bg-gray-50 transition-colors"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50">
-          <Globe className="h-5 w-5 text-purple-600" aria-hidden />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50">
+          <Globe className="h-5 w-5 text-brand-600" aria-hidden />
         </span>
         <span className="flex-1 font-semibold text-gray-900">{t('language')}</span>
         <span className="text-gray-500">{localeNames[locale as Locale] ?? locale}</span>

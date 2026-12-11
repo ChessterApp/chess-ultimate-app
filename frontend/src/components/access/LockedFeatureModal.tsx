@@ -65,7 +65,7 @@ export default function LockedFeatureModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-300">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300">
           <Lock className="h-6 w-6" />
         </div>
 
@@ -82,7 +82,7 @@ export default function LockedFeatureModal({
         <Link
           href={upgradePath}
           onClick={onClose}
-          className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-purple-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+          className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
         >
           {t(ctaKey)}
         </Link>

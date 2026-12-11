@@ -43,7 +43,7 @@ export default function TokenRedirect({
       }}
     >
       <p style={{ fontSize: 18, color: '#444' }}>{openingLabel}</p>
-      <a href={href} style={{ color: '#8209a3', fontWeight: 600 }}>
+      <a href={href} style={{ color: 'var(--brand-meta)', fontWeight: 600 }}>
         {manualLabel}
       </a>
     </main>

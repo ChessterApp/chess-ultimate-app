@@ -44,7 +44,7 @@ export default function PlansSheet({ title, subtitle, closeLabel, footnote, onCl
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-gray-300" />
         <div className="mb-5 flex items-start gap-3">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-purple-50">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-50">
             <Image
               src="/static/images/chesster-logo-v3.png"
               alt=""

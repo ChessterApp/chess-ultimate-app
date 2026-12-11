@@ -263,12 +263,12 @@ describe('/register server page', () => {
       fireEvent.click(card);
 
       // Selected state: purple border/ring matching the page background purple.
-      expect(card.className).toContain('border-purple-600');
-      expect(card.className).toContain('ring-purple-600');
+      expect(card.className).toContain('border-brand-600');
+      expect(card.className).toContain('ring-brand-600');
       expect(card.getAttribute('aria-pressed')).toBe('true');
       // The unclicked card stays neutral.
       const other = getByText('Almaty').closest('a')!;
-      expect(other.className).not.toContain('border-purple-600');
+      expect(other.className).not.toContain('border-brand-600');
 
       // Redirect only fires after the highlight delay.
       expect(assignSpy).not.toHaveBeenCalled();

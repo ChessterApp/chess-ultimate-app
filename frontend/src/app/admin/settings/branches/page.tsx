@@ -100,7 +100,7 @@ export default function BranchesAdminPage() {
           type="button"
           onClick={create}
           disabled={busy || !name || !slug}
-          className="rounded-full bg-purple-600 px-4 py-2 text-white font-semibold disabled:opacity-50"
+          className="rounded-full bg-brand-600 px-4 py-2 text-white font-semibold disabled:opacity-50"
         >
           {t('createButton')}
         </button>

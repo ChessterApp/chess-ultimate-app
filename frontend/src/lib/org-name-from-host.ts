@@ -11,6 +11,7 @@
 // backend on every request.
 
 import { canonicalHost } from './staging-hosts';
+import { BRAND_HEX } from '@/theme/brand';
 
 const APEX_SUFFIX = '.chesster.io';
 
@@ -59,7 +60,7 @@ export async function orgFromHost(host: string | undefined | null): Promise<Bran
       logoMarkUrl: (data.logo_mark_url as string) || null,
       pwaIconUrl: (data.pwa_icon_url as string) || null,
       faviconUrl: (data.favicon_url as string) || null,
-      primaryColor: (data.primary_color as string) || '#9333ea',
+      primaryColor: (data.primary_color as string) || BRAND_HEX[600],
       secondaryColor: (data.secondary_color as string) || '#ffffff',
     };
   } catch {

@@ -19,9 +19,9 @@ interface Tournament {
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    upcoming: 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300',
+    upcoming: 'bg-brand-50 text-brand-700 dark:bg-brand-900/20 dark:text-brand-300',
     registration_open: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-    in_progress: 'bg-purple-600 text-white',
+    in_progress: 'bg-brand-600 text-white',
     completed: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300',
     cancelled: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
   };
@@ -106,13 +106,13 @@ export default function AdminTournamentsPage() {
                   <td className="px-4 py-3"><StatusBadge status={t.status} /></td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <Link href={`/admin/tournaments/${t.id}/edit`} className="text-xs text-purple-600 hover:text-purple-800 dark:text-purple-400">
+                      <Link href={`/admin/tournaments/${t.id}/edit`} className="text-xs text-brand-600 hover:text-brand-800 dark:text-brand-400">
                         Edit
                       </Link>
-                      <Link href={`/admin/tournaments/${t.id}/pairings`} className="text-xs text-purple-600 hover:text-purple-800 dark:text-purple-400">
+                      <Link href={`/admin/tournaments/${t.id}/pairings`} className="text-xs text-brand-600 hover:text-brand-800 dark:text-brand-400">
                         Pairings
                       </Link>
-                      <Link href={`/admin/tournaments/${t.id}/results`} className="text-xs text-purple-600 hover:text-purple-800 dark:text-purple-400">
+                      <Link href={`/admin/tournaments/${t.id}/results`} className="text-xs text-brand-600 hover:text-brand-800 dark:text-brand-400">
                         Results
                       </Link>
                     </div>

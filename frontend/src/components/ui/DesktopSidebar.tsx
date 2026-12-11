@@ -194,12 +194,12 @@ export default function DesktopSidebar() {
         title={mode === 'expanded' ? undefined : item.shortcut ? `${t(item.labelKey)} (${item.shortcut})` : t(item.labelKey)}
         className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 group relative ${
           active
-            ? 'bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 font-semibold'
+            ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-semibold'
             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-gray-200'
         } ${cls.center}`}
       >
         {active && (
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-purple-600 dark:bg-purple-400 rounded-r-full" />
+          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-brand-600 dark:bg-brand-400 rounded-r-full" />
         )}
         {/* Outline when idle; bold stroke + soft fill when active. */}
         <item.Icon

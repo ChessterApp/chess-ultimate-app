@@ -6,6 +6,7 @@ import Image from 'next/image'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { useBranding, useOrganization } from '@/contexts/OrganizationContext'
 import { useHydrated } from '@/hooks/useHydrated'
+import { BRAND_HEX } from '@/theme/brand'
 
 export default function SignInPage() {
   const t = useTranslations()
@@ -20,7 +21,7 @@ export default function SignInPage() {
     : t('auth.signInTitle')
 
   return (
-    <div className="auth-light relative flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
+    <div className="auth-light relative flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-brand-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
       {/* Hide default Clerk branding and apply Duolingo-style design */}
       <style dangerouslySetInnerHTML={{ __html: `
         /* Hide Clerk branding */
@@ -62,7 +63,7 @@ export default function SignInPage() {
         }
 
         .cl-formFieldInput:focus {
-          border-color: var(--primary, #8B5CF6) !important;
+          border-color: var(--primary, var(--brand-alt-500)) !important;
           box-shadow: none !important;
           outline: none !important;
         }
@@ -89,9 +90,9 @@ export default function SignInPage() {
 
         /* Primary button - Duolingo style */
         .cl-formButtonPrimary {
-          background: linear-gradient(to bottom, var(--primary, #8B5CF6), var(--primary-hover, #7C3AED)) !important;
+          background: linear-gradient(to bottom, var(--primary, var(--brand-alt-500)), var(--primary-hover, var(--brand-alt-600))) !important;
           border: none !important;
-          border-bottom: 4px solid var(--primary-hover, #7C3AED) !important;
+          border-bottom: 4px solid var(--primary-hover, var(--brand-alt-600)) !important;
           border-radius: 16px !important;
           padding: 14px 24px !important;
           font-size: 0.875rem !important;
@@ -105,7 +106,7 @@ export default function SignInPage() {
         }
 
         .cl-formButtonPrimary:hover {
-          background: linear-gradient(to bottom, var(--primary-light-hover, #a855f7), var(--primary, #8B5CF6)) !important;
+          background: linear-gradient(to bottom, var(--primary-light-hover, var(--brand-hex-500)), var(--primary, var(--brand-alt-500))) !important;
           transform: translateY(-1px) !important;
         }
 
@@ -230,8 +231,8 @@ export default function SignInPage() {
         }
 
         .cl-otpCodeFieldInput:focus {
-          border-color: var(--primary, #8B5CF6) !important;
-          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
+          border-color: var(--primary, var(--brand-alt-500)) !important;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-alt-500) 10%, transparent) !important;
           outline: none !important;
         }
 
@@ -280,7 +281,7 @@ export default function SignInPage() {
 
         /* Forgot password link */
         .cl-formFieldAction {
-          color: var(--primary, #8B5CF6) !important;
+          color: var(--primary, var(--brand-alt-500)) !important;
           font-size: 0.875rem !important;
           font-weight: 600 !important;
         }
@@ -324,7 +325,7 @@ export default function SignInPage() {
                 socialButtonsVariant: 'blockButton',
               },
               variables: {
-                colorPrimary: branding.primaryColor || '#9333ea',
+                colorPrimary: branding.primaryColor || BRAND_HEX[600],
                 colorText: '#3c3c3c',
                 colorTextSecondary: '#afafaf',
                 colorBackground: '#ffffff',
@@ -338,9 +339,9 @@ export default function SignInPage() {
                 card: 'shadow-none border-0 bg-white p-4 rounded-3xl',
                 headerTitle: 'text-2xl font-bold text-gray-800 text-center',
                 headerSubtitle: 'text-sm text-gray-500 text-center',
-                formFieldInput: 'rounded-2xl border-2 border-gray-200 py-4 px-5 text-base focus:border-purple-500',
+                formFieldInput: 'rounded-2xl border-2 border-gray-200 py-4 px-5 text-base focus:border-brand-500',
                 formFieldLabel: 'hidden',
-                formButtonPrimary: 'bg-purple-600 hover:bg-purple-700 rounded-2xl py-4 font-bold uppercase tracking-wide border-b-4 border-purple-800 active:border-b-2 active:translate-y-0.5 transition-all',
+                formButtonPrimary: 'bg-brand-600 hover:bg-brand-700 rounded-2xl py-4 font-bold uppercase tracking-wide border-b-4 border-brand-800 active:border-b-2 active:translate-y-0.5 transition-all',
                 socialButtonsBlockButton: 'border-2 border-gray-200 rounded-2xl py-3 hover:bg-gray-50 transition-colors',
                 socialButtonsBlockButtonText: 'font-bold uppercase text-sm text-gray-700',
                 dividerLine: 'bg-gray-200',
@@ -355,7 +356,7 @@ export default function SignInPage() {
         {/* Custom footer with sign-up link */}
         <div className="text-center mt-4">
           <span className="text-gray-400 text-sm">{t('auth.noAccount')} </span>
-          <a href={isWhiteLabel ? '/register' : '/sign-up'} className="text-purple-600 font-bold text-sm hover:underline">
+          <a href={isWhiteLabel ? '/register' : '/sign-up'} className="text-brand-600 font-bold text-sm hover:underline">
             {t('common.signUp')}
           </a>
         </div>

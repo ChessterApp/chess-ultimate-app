@@ -16,6 +16,7 @@ import {
 } from '@/lib/invite-storage'
 import { computeSignupGuard } from '@/lib/signup-guard'
 import { readPendingAnswers, type PendingOnboardingAnswers } from '@/lib/onboarding/pendingAnswers'
+import { BRAND_HEX } from '@/theme/brand'
 
 interface InvitePreview {
   firstName: string | null
@@ -185,13 +186,13 @@ export default function SignUpPage() {
     return (
       <div
         data-testid="signup-blocked"
-        className="flex min-h-screen items-center justify-center bg-purple-600 md:bg-gray-50"
+        className="flex min-h-screen items-center justify-center bg-brand-600 md:bg-gray-50"
       />
     )
   }
 
   return (
-    <div className="auth-light relative flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
+    <div className="auth-light relative flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-brand-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
       {/* Hide default Clerk branding and apply Duolingo-style design */}
       <style dangerouslySetInnerHTML={{ __html: `
         /* Hide Clerk branding */
@@ -238,7 +239,7 @@ export default function SignUpPage() {
         }
 
         .cl-formFieldInput:focus {
-          border-color: var(--primary, #8B5CF6) !important;
+          border-color: var(--primary, var(--brand-alt-500)) !important;
           box-shadow: none !important;
           outline: none !important;
         }
@@ -282,8 +283,8 @@ export default function SignUpPage() {
         }
 
         .cl-otpCodeFieldInput:focus {
-          border-color: var(--primary, #8B5CF6) !important;
-          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
+          border-color: var(--primary, var(--brand-alt-500)) !important;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-alt-500) 10%, transparent) !important;
           outline: none !important;
         }
 
@@ -313,9 +314,9 @@ export default function SignUpPage() {
 
         /* Primary button - Duolingo style */
         .cl-formButtonPrimary {
-          background: linear-gradient(to bottom, var(--primary, #8B5CF6), var(--primary-hover, #7C3AED)) !important;
+          background: linear-gradient(to bottom, var(--primary, var(--brand-alt-500)), var(--primary-hover, var(--brand-alt-600))) !important;
           border: none !important;
-          border-bottom: 4px solid var(--primary-hover, #7C3AED) !important;
+          border-bottom: 4px solid var(--primary-hover, var(--brand-alt-600)) !important;
           border-radius: 16px !important;
           padding: 14px 24px !important;
           font-size: 0.875rem !important;
@@ -329,7 +330,7 @@ export default function SignUpPage() {
         }
 
         .cl-formButtonPrimary:hover {
-          background: linear-gradient(to bottom, var(--primary-light-hover, #a855f7), var(--primary, #8B5CF6)) !important;
+          background: linear-gradient(to bottom, var(--primary-light-hover, var(--brand-hex-500)), var(--primary, var(--brand-alt-500))) !important;
           transform: translateY(-1px) !important;
         }
 
@@ -468,7 +469,7 @@ export default function SignUpPage() {
 
         /* Alternative sign-in text */
         .cl-footerActionLink__signIn {
-          color: var(--primary, #8B5CF6) !important;
+          color: var(--primary, var(--brand-alt-500)) !important;
           font-weight: 700 !important;
           text-decoration: none !important;
         }
@@ -534,7 +535,7 @@ export default function SignUpPage() {
           <h1 className="text-2xl font-bold text-gray-800 mt-4">{heading}</h1>
           <p className="text-sm text-gray-500 mt-1">{t('auth.signUpSubtitle')}</p>
           {hasValidInvite && invite?.firstName && (
-            <p data-testid="signup-invite-welcome" className="text-base font-semibold text-purple-600 mt-3">
+            <p data-testid="signup-invite-welcome" className="text-base font-semibold text-brand-600 mt-3">
               {t('welcome.signupWelcome', { firstName: invite.firstName })}
             </p>
           )}
@@ -543,10 +544,10 @@ export default function SignUpPage() {
         {isChessEmpire && !hasValidInvite && (
           <div
             data-testid="signup-invite-missing-notice"
-            className="mb-4 rounded-2xl border-2 border-purple-100 bg-purple-50 p-4 text-center"
+            className="mb-4 rounded-2xl border-2 border-brand-100 bg-brand-50 p-4 text-center"
           >
-            <p className="text-sm text-purple-900">{t('welcome.signupNotice')}</p>
-            <p className="text-xs text-purple-700 mt-1">{t('welcome.signupNoticeHint')}</p>
+            <p className="text-sm text-brand-900">{t('welcome.signupNotice')}</p>
+            <p className="text-xs text-brand-700 mt-1">{t('welcome.signupNoticeHint')}</p>
           </div>
         )}
 
@@ -561,7 +562,7 @@ export default function SignUpPage() {
                 privacyPageUrl: '/privacy',
               },
               variables: {
-                colorPrimary: branding.primaryColor || '#9333ea',
+                colorPrimary: branding.primaryColor || BRAND_HEX[600],
                 colorText: '#3c3c3c',
                 colorTextSecondary: '#afafaf',
                 colorBackground: '#ffffff',
@@ -575,9 +576,9 @@ export default function SignUpPage() {
                 card: 'shadow-none border-0 bg-white p-4 rounded-3xl',
                 headerTitle: 'text-2xl font-bold text-gray-800 text-center',
                 headerSubtitle: 'text-sm text-gray-500 text-center',
-                formFieldInput: 'rounded-2xl border-2 border-gray-200 py-4 px-5 text-base focus:border-purple-500',
+                formFieldInput: 'rounded-2xl border-2 border-gray-200 py-4 px-5 text-base focus:border-brand-500',
                 formFieldLabel: 'hidden',
-                formButtonPrimary: 'bg-purple-600 hover:bg-purple-700 rounded-2xl py-4 font-bold uppercase tracking-wide border-b-4 border-purple-800 active:border-b-2 active:translate-y-0.5 transition-all',
+                formButtonPrimary: 'bg-brand-600 hover:bg-brand-700 rounded-2xl py-4 font-bold uppercase tracking-wide border-b-4 border-brand-800 active:border-b-2 active:translate-y-0.5 transition-all',
                 socialButtonsBlockButton: 'border-2 border-gray-200 rounded-2xl py-3 hover:bg-gray-50 transition-colors',
                 socialButtonsBlockButtonText: 'font-bold uppercase text-sm text-gray-700',
                 dividerLine: 'bg-gray-200',
@@ -591,7 +592,7 @@ export default function SignUpPage() {
         {/* Custom footer with sign-in link */}
         <div className="text-center mt-4">
           <span className="text-gray-400 text-sm">{t('auth.haveAccount')} </span>
-          <a href="/sign-in" className="text-purple-600 font-bold text-sm hover:underline">
+          <a href="/sign-in" className="text-brand-600 font-bold text-sm hover:underline">
             {t('common.signIn')}
           </a>
         </div>

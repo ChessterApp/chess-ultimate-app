@@ -538,12 +538,12 @@ export default function LessonPage() {
             {t(error ?? 'lesson.signInRequired')}
           </div>
           <SignInButton mode="modal">
-            <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded transition-colors">
+            <button className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 px-6 rounded transition-colors">
               {t('common.signIn')}
             </button>
           </SignInButton>
           <div className="mt-4">
-            <Link href={`/learn/${courseSlug}`} className="text-purple-600 hover:underline">
+            <Link href={`/learn/${courseSlug}`} className="text-brand-600 hover:underline">
               {t('lesson.backToCourse')}
             </Link>
           </div>
@@ -557,7 +557,7 @@ export default function LessonPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="text-xl text-red-500 mb-4">{t('lesson.notFound')}</div>
-          <Link href={`/learn/${courseSlug}`} className="text-purple-600 hover:underline">
+          <Link href={`/learn/${courseSlug}`} className="text-brand-600 hover:underline">
             {t('lesson.backToCourse')}
           </Link>
         </div>
@@ -574,7 +574,7 @@ export default function LessonPage() {
         <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
           <h1 className="text-3xl font-bold mb-4">{lesson.title}</h1>
 
-          <span className="inline-block px-3 py-1 rounded-full text-sm mb-6 bg-purple-100 text-purple-800">
+          <span className="inline-block px-3 py-1 rounded-full text-sm mb-6 bg-brand-100 text-brand-800">
             {t(`course.lessonTypes.${lesson.lesson_type}`)}
           </span>
 
@@ -665,10 +665,10 @@ export default function LessonPage() {
             onClick={() => setIsChatExpanded(!isChatExpanded)}
           >
             <div className="flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-purple-600" />
+              <MessageCircle className="w-5 h-5 text-brand-600" />
               <h2 className="text-xl font-bold">{t('lesson.aiTutor')}</h2>
               {!isChatExpanded && messages.length > 0 && (
-                <span className="bg-purple-100 text-purple-600 text-xs font-medium px-2 py-0.5 rounded-full">
+                <span className="bg-brand-100 text-brand-600 text-xs font-medium px-2 py-0.5 rounded-full">
                   {messages.length}
                 </span>
               )}
@@ -706,7 +706,7 @@ export default function LessonPage() {
                       key={idx}
                       className={`p-3 rounded-lg ${
                         msg.role === 'user'
-                          ? 'bg-purple-100 dark:bg-purple-900 ml-8'
+                          ? 'bg-brand-100 dark:bg-brand-900 ml-8'
                           : 'bg-gray-100 dark:bg-gray-700 mr-8'
                       }`}
                     >
@@ -745,13 +745,13 @@ export default function LessonPage() {
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
               placeholder={t('lesson.askQuestion')}
               enterKeyHint="send"
-              className="flex-1 min-w-0 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:border-gray-600"
+              className="flex-1 min-w-0 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 dark:bg-gray-700 dark:border-gray-600"
               disabled={sendingMessage}
             />
             <button
               onClick={sendMessage}
               disabled={sendingMessage || !inputMessage.trim()}
-              className="shrink-0 bg-purple-600 hover:bg-purple-700 text-white px-4 md:px-6 py-2 rounded-lg transition-colors disabled:opacity-50"
+              className="shrink-0 bg-brand-600 hover:bg-brand-700 text-white px-4 md:px-6 py-2 rounded-lg transition-colors disabled:opacity-50"
             >
               {t('lesson.send')}
             </button>

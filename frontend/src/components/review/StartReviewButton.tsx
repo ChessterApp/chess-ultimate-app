@@ -98,7 +98,7 @@ export default function StartReviewButton({
           background: 'var(--accent-primary)',
           color: '#fff',
           border: 'none',
-          boxShadow: allowed ? '0 4px 12px rgba(147,51,234,0.3)' : 'none',
+          boxShadow: allowed ? '0 4px 12px color-mix(in srgb, var(--brand-hex-600) 30%, transparent)' : 'none',
         }
       : {
           background: 'transparent',

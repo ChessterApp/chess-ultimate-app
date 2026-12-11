@@ -156,8 +156,8 @@ export default function MyGamesMoveList({
                   cursor: 'pointer',
                   px: '3px',
                   borderRadius: '4px',
-                  bgcolor: isActive ? 'rgba(124,58,237,0.15)' : 'transparent',
-                  '&:hover': { bgcolor: isActive ? 'rgba(124,58,237,0.2)' : 'rgba(255,255,255,0.06)' },
+                  bgcolor: isActive ? 'color-mix(in srgb, var(--brand-alt-600) 15%, transparent)' : 'transparent',
+                  '&:hover': { bgcolor: isActive ? 'color-mix(in srgb, var(--brand-alt-600) 20%, transparent)' : 'rgba(255,255,255,0.06)' },
                   transition: 'all 0.1s',
                 }}
               >

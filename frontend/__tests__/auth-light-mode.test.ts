@@ -36,13 +36,13 @@ describe('auth pages force light mode under app dark theme', () => {
   const counters: Record<string, RegExp> = {
     'bg-white': /html\.dark \.auth-light \.bg-white \{ background-color: #ffffff !important; \}/,
     'bg-gray-200': /html\.dark \.auth-light \.bg-gray-200 \{ background-color: #e5e7eb !important; \}/,
-    'bg-purple-50': /html\.dark \.auth-light \.bg-purple-50 \{ background-color: #faf5ff !important; \}/,
+    'bg-brand-50': /html\.dark \.auth-light \.bg-brand-50 \{ background-color: var\(--brand-hex-50\) !important; \}/,
     'text-gray-800': /html\.dark \.auth-light \.text-gray-800 \{ color: #1f2937 !important; \}/,
     'text-gray-700': /html\.dark \.auth-light \.text-gray-700 \{ color: #374151 !important; \}/,
     'text-gray-500': /html\.dark \.auth-light \.text-gray-500 \{ color: #6b7280 !important; \}/,
     'text-gray-400': /html\.dark \.auth-light \.text-gray-400 \{ color: #9ca3af !important; \}/,
-    'text-purple-700': /html\.dark \.auth-light \.text-purple-700 \{ color: #7e22ce !important; \}/,
-    'text-purple-600': /html\.dark \.auth-light \.text-purple-600 \{ color: #9333ea !important; \}/,
+    'text-brand-700': /html\.dark \.auth-light \.text-brand-700 \{ color: var\(--brand-hex-700\) !important; \}/,
+    'text-brand-600': /html\.dark \.auth-light \.text-brand-600 \{ color: var\(--brand-hex-600\) !important; \}/,
     'border-gray-200': /html\.dark \.auth-light \.border-gray-200 \{ border-color: #e5e7eb !important; \}/,
   }
 

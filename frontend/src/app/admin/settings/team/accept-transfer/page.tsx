@@ -95,7 +95,7 @@ export default function AcceptTransferPage() {
           type="button"
           onClick={accept}
           disabled={busy}
-          className="w-full rounded-full bg-purple-600 px-4 py-3 text-white font-semibold disabled:opacity-50"
+          className="w-full rounded-full bg-brand-600 px-4 py-3 text-white font-semibold disabled:opacity-50"
         >
           Accept ownership
         </button>

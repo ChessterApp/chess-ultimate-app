@@ -112,14 +112,14 @@ export default function FoxReveal({ mode, initialName, onHatch, onClose }: FoxRe
               onChange={(e) => setName(e.target.value)}
               placeholder={t('hatch.namePlaceholder')}
               aria-label={t('hatch.nameLabel')}
-              className="mt-5 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg text-gray-900 focus:border-purple-400 focus:outline-none dark:border-[#2a2a2a] dark:bg-[#1a1a1a] dark:text-gray-100"
+              className="mt-5 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg text-gray-900 focus:border-brand-400 focus:outline-none dark:border-[#2a2a2a] dark:bg-[#1a1a1a] dark:text-gray-100"
             />
             {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
             <button
               type="button"
               disabled={busy || name.trim().length === 0}
               onClick={confirmHatch}
-              className="mt-5 w-full rounded-xl bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-5 w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? t('hatch.hatching') : t('hatch.confirm')}
             </button>
@@ -153,7 +153,7 @@ export default function FoxReveal({ mode, initialName, onHatch, onClose }: FoxRe
             <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">{t('hatch.subtitle')}</p>
             <CompanionAnimation state="greet" label={foxLabel} size={200} />
             {mode === 'hatch' && outcome?.reward_granted && (
-              <p className="mt-4 inline-block rounded-full bg-purple-100 px-4 py-2 text-sm font-semibold text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
+              <p className="mt-4 inline-block rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                 {t('hatch.reward', { xp: outcome.xp ?? 0, coins: outcome.coins ?? 0 })}
               </p>
             )}
@@ -163,7 +163,7 @@ export default function FoxReveal({ mode, initialName, onHatch, onClose }: FoxRe
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 w-full rounded-xl bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700"
+              className="mt-6 w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700"
             >
               {tAction('continue')}
             </button>

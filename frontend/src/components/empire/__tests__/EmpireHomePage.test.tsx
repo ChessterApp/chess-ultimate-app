@@ -223,7 +223,7 @@ describe('EmpireHomePage — verified state', () => {
     const cls = hero.className;
     expect(cls).toContain('from-slate-900');
     expect(cls).toContain('to-slate-700');
-    expect(cls).not.toMatch(/purple|indigo|blue/);
+    expect(cls).not.toMatch(/purple|brand|indigo|blue/);
   });
 
   it('shows an empty rating-trend state when there is no history', () => {

@@ -28,7 +28,7 @@ interface LevelCompleteConversionProps {
   onBackToLearn: () => void;
 }
 
-const CONFETTI_COLORS = ['#8B5CF6', '#22C55E', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
+const CONFETTI_COLORS = ['var(--brand-alt-500)', '#22C55E', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
 
 export default function LevelCompleteConversion({
   reason,
@@ -78,7 +78,7 @@ export default function LevelCompleteConversion({
         aria-labelledby="level-complete-title"
         className="relative w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-xl dark:bg-[#1a1a1a]"
       >
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100 text-3xl dark:bg-purple-900/40">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-100 text-3xl dark:bg-brand-900/40">
           🎉
         </div>
 
@@ -113,7 +113,7 @@ export default function LevelCompleteConversion({
 
         <Link
           href={upgradePath}
-          className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-purple-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+          className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
         >
           {t(ctaKey)}
         </Link>

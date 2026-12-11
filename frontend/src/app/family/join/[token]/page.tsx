@@ -59,7 +59,7 @@ export default function FamilyJoinPage({
   const shell = (children: React.ReactNode) => (
     <main className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-6 py-12">
       <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-md">
-        <h1 className="mb-2 flex items-center gap-2 text-xl font-bold text-gray-900"><Users className="h-5 w-5 text-purple-600" aria-hidden /> Join a Chess Empire family</h1>
+        <h1 className="mb-2 flex items-center gap-2 text-xl font-bold text-gray-900"><Users className="h-5 w-5 text-brand-600" aria-hidden /> Join a Chess Empire family</h1>
         {children}
       </div>
     </main>
@@ -78,7 +78,7 @@ export default function FamilyJoinPage({
         </p>
         <Link
           href={`/sign-in?redirect_url=${encodeURIComponent(redirect)}`}
-          className="inline-block rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700"
+          className="inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
         >
           Sign in
         </Link>
@@ -109,7 +109,7 @@ export default function FamilyJoinPage({
           type="button"
           onClick={() => act('accept')}
           disabled={phase === 'working'}
-          className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700 disabled:opacity-50"
+          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {phase === 'working' ? 'Working…' : 'Join family'}
         </button>

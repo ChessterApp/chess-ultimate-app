@@ -155,7 +155,7 @@ export function InlineTip({ message, mood = 'thinking', variant = 'default' }: I
 
   if (variant === 'highlight') {
     return (
-      <div className="bg-purple-50 border-l-4 border-purple-500 rounded-r-lg p-4">
+      <div className="bg-brand-50 border-l-4 border-brand-500 rounded-r-lg p-4">
         <SpeechBubble mood={mood} mascotSize="sm">
           {message}
         </SpeechBubble>

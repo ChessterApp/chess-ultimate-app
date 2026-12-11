@@ -34,13 +34,13 @@ const SOURCE_COLORS: Record<string, { bg: string; color: string }> = {
   lichess: { bg: '#1b7f79', color: '#fff' },
   chesscom: { bg: '#81b64c', color: '#fff' },
   pgn: { bg: '#6b7280', color: '#fff' },
-  user: { bg: '#9333ea', color: '#fff' },
+  user: { bg: 'var(--brand-hex-600)', color: '#fff' },
   internal: { bg: '#6b7280', color: '#fff' },
-  pgn_import: { bg: '#9333ea', color: '#fff' },
-  board_entry: { bg: '#9333ea', color: '#fff' },
-  scoresheet: { bg: '#9333ea', color: '#fff' },
-  manual: { bg: '#9333ea', color: '#fff' },
-  database: { bg: '#7c3aed', color: '#fff' },
+  pgn_import: { bg: 'var(--brand-hex-600)', color: '#fff' },
+  board_entry: { bg: 'var(--brand-hex-600)', color: '#fff' },
+  scoresheet: { bg: 'var(--brand-hex-600)', color: '#fff' },
+  manual: { bg: 'var(--brand-hex-600)', color: '#fff' },
+  database: { bg: 'var(--brand-alt-600)', color: '#fff' },
 };
 
 export default function SourceBadge({ source }: SourceBadgeProps) {

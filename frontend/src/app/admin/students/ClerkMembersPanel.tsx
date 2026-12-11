@@ -14,8 +14,8 @@ interface Member {
 
 function RoleBadge({ role }: { role: string }) {
   const colors: Record<string, string> = {
-    owner: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
-    admin: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+    owner: 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300',
+    admin: 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300',
     teacher: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
     student: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300',
   };

@@ -51,12 +51,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
             text-shadow: 0 0 15px rgba(64, 128, 255, 0.5), 0 0 30px rgba(64, 128, 255, 0.3);
           }
           84% {
-            color: #8040ff;
-            text-shadow: 0 0 20px rgba(128, 64, 255, 0.7), 0 0 40px rgba(128, 64, 255, 0.4);
+            color: var(--brand-neon);
+            text-shadow: 0 0 20px color-mix(in srgb, var(--brand-neon) 70%, transparent), 0 0 40px color-mix(in srgb, var(--brand-neon) 40%, transparent);
           }
           96% {
-            color: #ff00ff;
-            text-shadow: 0 0 25px rgba(255, 0, 255, 0.8), 0 0 50px rgba(255, 0, 255, 0.5);
+            color: var(--brand-neon-alt);
+            text-shadow: 0 0 25px color-mix(in srgb, var(--brand-neon-alt) 80%, transparent), 0 0 50px color-mix(in srgb, var(--brand-neon-alt) 50%, transparent);
           }
           100% {
             transform: translate3D(0,0,0) scale(1) rotateY(0deg);

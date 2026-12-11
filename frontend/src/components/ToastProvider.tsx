@@ -33,7 +33,7 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
   const colors = {
     error: 'bg-red-500',
     success: 'bg-green-500',
-    info: 'bg-purple-500',
+    info: 'bg-brand-500',
   };
 
   return (

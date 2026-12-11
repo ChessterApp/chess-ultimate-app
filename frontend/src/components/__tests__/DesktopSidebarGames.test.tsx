@@ -64,6 +64,6 @@ describe('DesktopSidebar games entry', () => {
   it('marks the Games item active on /games', () => {
     const { container } = render(<DesktopSidebar />);
     const link = container.querySelector('a[href="/games"]');
-    expect(link?.className).toContain('bg-purple-50');
+    expect(link?.className).toContain('bg-brand-50');
   });
 });

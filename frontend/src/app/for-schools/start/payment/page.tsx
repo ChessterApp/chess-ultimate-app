@@ -154,7 +154,7 @@ export default function StepPayment() {
                   onChange={e => setPromoCode(e.target.value)}
                   disabled={applyingPromo}
                   placeholder={t('promoPlaceholder')}
-                  className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-purple-500 focus:outline-none disabled:bg-gray-100"
+                  className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none disabled:bg-gray-100"
                 />
                 <button
                   type="button"
@@ -172,7 +172,7 @@ export default function StepPayment() {
               type="button"
               onClick={ensureOrgThenCheckout}
               disabled={creating}
-              className="rounded-lg bg-purple-600 px-4 py-2.5 text-white font-medium hover:bg-purple-700 disabled:bg-gray-300"
+              className="rounded-lg bg-brand-600 px-4 py-2.5 text-white font-medium hover:bg-brand-700 disabled:bg-gray-300"
             >
               {creating ? t('preparingCheckout') : t('payWithWhop')}
             </button>

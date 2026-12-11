@@ -381,15 +381,15 @@ export default function EditorControls({
         <button
           style={{
             ...btnStyle,
-            backgroundColor: "#4a148c",
-            borderColor: "#6a1b9a",
+            backgroundColor: "var(--brand-md-900)",
+            borderColor: "var(--brand-md-800)",
           }}
           onClick={onStudy}
           onMouseEnter={(e) =>
-            (e.currentTarget.style.backgroundColor = "#6a1b9a")
+            (e.currentTarget.style.backgroundColor = "var(--brand-md-800)")
           }
           onMouseLeave={(e) =>
-            (e.currentTarget.style.backgroundColor = "#4a148c")
+            (e.currentTarget.style.backgroundColor = "var(--brand-md-900)")
           }
         >
           {t("study")} &rarr;

@@ -24,9 +24,9 @@ interface ShopData {
 
 const RARITY_RING: Record<string, string> = {
   common: 'ring-slate-300',
-  rare: 'ring-purple-300',
-  epic: 'ring-purple-500',
-  legendary: 'ring-purple-700',
+  rare: 'ring-brand-300',
+  epic: 'ring-brand-500',
+  legendary: 'ring-brand-700',
 };
 
 export default function ShopPage() {
@@ -91,11 +91,11 @@ export default function ShopPage() {
           <p className="text-sm text-gray-500">{t('shop.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 rounded-full bg-purple-50 text-purple-700 px-4 py-2 font-semibold">
+          <div className="flex items-center gap-1.5 rounded-full bg-brand-50 text-brand-700 px-4 py-2 font-semibold">
             <Coins className="h-4 w-4" aria-hidden />
             {data?.balance ?? 0}
           </div>
-          <Link href="/avatar" className="rounded-lg bg-purple-600 text-white px-4 py-2 text-sm font-medium">
+          <Link href="/avatar" className="rounded-lg bg-brand-600 text-white px-4 py-2 text-sm font-medium">
             {t('shop.customize')}
           </Link>
         </div>
@@ -125,7 +125,7 @@ export default function ShopPage() {
 
                 {item.owned ? (
                   item.equipped ? (
-                    <span className="rounded-full bg-purple-100 text-purple-700 px-2 py-0.5 text-xs font-semibold">
+                    <span className="rounded-full bg-brand-100 text-brand-700 px-2 py-0.5 text-xs font-semibold">
                       ✓ {t('shop.equipped')}
                     </span>
                   ) : (
@@ -135,7 +135,7 @@ export default function ShopPage() {
                   <button
                     onClick={() => buy(item)}
                     disabled={busy === item.id}
-                    className="flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium bg-purple-600 text-white"
+                    className="flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-600 text-white"
                   >
                     {busy === item.id ? '…' : <><Coins className="h-3.5 w-3.5" aria-hidden />{`${item.price_coins} · ${t('shop.buy')}`}</>}
                   </button>
@@ -143,7 +143,7 @@ export default function ShopPage() {
                   // Insufficient balance deep-links to the coin-purchase page (§10).
                   <Link
                     href="/coins"
-                    className="w-full text-center rounded-lg px-3 py-1.5 text-sm font-medium bg-purple-100 text-purple-700 hover:bg-purple-200"
+                    className="w-full text-center rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-100 text-brand-700 hover:bg-brand-200"
                   >
                     {t('shop.getCoins')}
                   </Link>

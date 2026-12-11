@@ -53,7 +53,7 @@ export default function FeedbackDisplay({
     },
     hint: {
       icon: Lightbulb,
-      color: 'bg-purple-500',
+      color: 'bg-brand-500',
       title: t('lesson.feedback.hintTitle'),
       defaultMessage: t('lesson.feedback.hintMessage'),
     },

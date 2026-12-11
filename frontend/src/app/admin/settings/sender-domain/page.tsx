@@ -176,7 +176,7 @@ export default function AdminSenderDomainPage() {
       )}
 
       {state.domain && state.status !== 'active' && (
-        <div className="max-w-3xl rounded-xl border border-purple-300 bg-purple-50 p-6">
+        <div className="max-w-3xl rounded-xl border border-brand-300 bg-brand-50 p-6">
           <h2 className="text-lg font-semibold mb-1">Awaiting DNS records</h2>
           <p className="text-sm mb-4">
             Add these records to your DNS provider, then click verify. Auto-polls every 30s.

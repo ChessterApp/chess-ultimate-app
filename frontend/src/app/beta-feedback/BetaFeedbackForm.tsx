@@ -106,11 +106,11 @@ export default function BetaFeedbackForm() {
   const pill = (active: boolean) =>
     `rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
       active
-        ? 'border-purple-600 bg-purple-600 text-white'
-        : 'border-gray-300 bg-white text-gray-700 hover:border-purple-400'
+        ? 'border-brand-600 bg-brand-600 text-white'
+        : 'border-gray-300 bg-white text-gray-700 hover:border-brand-400'
     }`;
   const fieldClass =
-    'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-200';
+    'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200';
 
   const header = (
     <div className="flex items-center gap-4">
@@ -135,7 +135,7 @@ export default function BetaFeedbackForm() {
         <button
           type="button"
           onClick={reset}
-          className="mt-8 rounded-full bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700"
+          className="mt-8 rounded-full bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
         >
           {t('sendAnother')}
         </button>
@@ -177,7 +177,7 @@ export default function BetaFeedbackForm() {
                 aria-label={t('ratingStar', { count: n })}
                 aria-pressed={rating === n}
                 onClick={() => setRating(rating === n ? null : n)}
-                className={`leading-none ${rating && n <= rating ? 'text-purple-400' : 'text-gray-300'}`}
+                className={`leading-none ${rating && n <= rating ? 'text-brand-400' : 'text-gray-300'}`}
               >
                 <Star className="h-8 w-8" fill="currentColor" aria-hidden />
               </button>
@@ -212,7 +212,7 @@ export default function BetaFeedbackForm() {
               multiple
               onChange={addFiles}
               disabled={files.length >= MAX_SCREENSHOTS}
-              className="mt-2 block w-full text-sm text-gray-600 file:mr-3 file:rounded-full file:border-0 file:bg-purple-50 file:px-4 file:py-2 file:font-semibold file:text-purple-700"
+              className="mt-2 block w-full text-sm text-gray-600 file:mr-3 file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:font-semibold file:text-brand-700"
             />
           </label>
           {files.length > 0 && (
@@ -271,7 +271,7 @@ export default function BetaFeedbackForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="w-full rounded-full bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
+          className="w-full rounded-full bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
         >
           {status === 'sending' ? t('submitting') : t('submit')}
         </button>

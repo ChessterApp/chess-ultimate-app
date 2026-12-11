@@ -122,7 +122,7 @@ export default function LearnClient({
             {t('learn.signInPrompt')}
           </p>
           <SignInButton mode="modal">
-            <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-full transition-colors">
+            <button className="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-6 rounded-full transition-colors">
               {t('learn.signInToLearn')}
             </button>
           </SignInButton>
@@ -152,9 +152,9 @@ export default function LearnClient({
         {/* The Database has no tab — Learn is its entry point on phones. */}
         <Link
           href="/database"
-          className="mb-6 flex items-center gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-sm transition-colors hover:border-purple-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-500/40"
+          className="mb-6 flex items-center gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-sm transition-colors hover:border-brand-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40"
         >
-          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
             <Library className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">

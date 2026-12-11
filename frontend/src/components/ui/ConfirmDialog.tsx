@@ -35,18 +35,18 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         };
       case 'warning':
         return {
-          iconBg: 'bg-purple-500/20',
-          iconColor: 'text-purple-400',
-          confirmBg: 'bg-purple-600 hover:bg-purple-500',
-          confirmShadow: 'shadow-purple-900/50 hover:shadow-purple-600/50',
+          iconBg: 'bg-brand-500/20',
+          iconColor: 'text-brand-400',
+          confirmBg: 'bg-brand-600 hover:bg-brand-500',
+          confirmShadow: 'shadow-brand-900/50 hover:shadow-brand-600/50',
         };
       case 'info':
       default:
         return {
-          iconBg: 'bg-purple-500/20',
-          iconColor: 'text-purple-400',
-          confirmBg: 'bg-purple-600 hover:bg-purple-500',
-          confirmShadow: 'shadow-purple-900/50 hover:shadow-purple-600/50',
+          iconBg: 'bg-brand-500/20',
+          iconColor: 'text-brand-400',
+          confirmBg: 'bg-brand-600 hover:bg-brand-500',
+          confirmShadow: 'shadow-brand-900/50 hover:shadow-brand-600/50',
         };
     }
   };
@@ -100,7 +100,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         },
       }}
     >
-      <div className="bg-slate-900/95 backdrop-blur-xl border border-purple-500/30 rounded-card shadow-2xl shadow-purple-900/50 overflow-hidden">
+      <div className="bg-slate-900/95 backdrop-blur-xl border border-brand-500/30 rounded-card shadow-2xl shadow-brand-900/50 overflow-hidden">
         {/* Header */}
         <div className="p-6 pb-4">
           <div className="flex items-start space-x-4">
@@ -125,7 +125,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <div className="px-6 pb-6 flex items-center justify-end space-x-3">
           <button
             onClick={onCancel}
-            className="px-5 py-2.5 rounded-full bg-slate-800/50 hover:bg-slate-700/60 text-slate-300 hover:text-white text-sm font-medium transition-all duration-200 border border-purple-500/20 hover:border-purple-500/40"
+            className="px-5 py-2.5 rounded-full bg-slate-800/50 hover:bg-slate-700/60 text-slate-300 hover:text-white text-sm font-medium transition-all duration-200 border border-brand-500/20 hover:border-brand-500/40"
           >
             {cancelText}
           </button>

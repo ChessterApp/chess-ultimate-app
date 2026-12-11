@@ -22,9 +22,10 @@ import RushBoard from './RushBoard';
 import { CoachToast, LOGO_SRC, ResultsGrid, ScoreTile, StrikesTile, TimerTile } from './RunTiles';
 import styles from './PuzzleRush.module.css';
 import { Flag } from 'lucide-react';
+import { BRAND_HEX } from '@/theme/brand';
 
 const SIGN_IN_HREF = '/sign-in?redirect_url=/games/puzzlerush';
-const CONFETTI_COLORS = ['#9333ea', '#7e22ce', '#c084fc', '#e9d5ff', '#ffffff'];
+const CONFETTI_COLORS = [BRAND_HEX[600], BRAND_HEX[700], BRAND_HEX[400], BRAND_HEX[200], '#ffffff'];
 
 async function firePbConfetti() {
   const confetti = (await import('canvas-confetti')).default;

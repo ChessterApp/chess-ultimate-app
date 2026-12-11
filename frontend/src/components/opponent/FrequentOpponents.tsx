@@ -25,7 +25,7 @@ export default function FrequentOpponents({ opponents, onPlayerClick }: Frequent
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
         <h3 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-          <Users className="h-5 w-5 text-purple-600" aria-hidden />
+          <Users className="h-5 w-5 text-brand-600" aria-hidden />
           {t('opponents.title')}
         </h3>
       </div>

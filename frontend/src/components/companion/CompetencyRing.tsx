@@ -54,7 +54,7 @@ export default function CompetencyRing({
             cy="70"
             r={radius}
             fill="none"
-            stroke={hatchReady ? '#22c55e' : '#a855f7'}
+            style={{ stroke: hatchReady ? '#22c55e' : 'var(--brand-hex-500)' }}
             strokeWidth="12"
             strokeLinecap="round"
             strokeDasharray={`${dash} ${circumference}`}
@@ -94,7 +94,7 @@ export default function CompetencyRing({
               </div>
               <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-[#2a2a2a]">
                 <div
-                  className={`h-full rounded-full ${c.demonstrated ? 'bg-green-500' : 'bg-purple-500'}`}
+                  className={`h-full rounded-full ${c.demonstrated ? 'bg-green-500' : 'bg-brand-500'}`}
                   style={{ width: `${Math.round(Math.min(1, Math.max(0, c.progress)) * 100)}%` }}
                 />
               </div>

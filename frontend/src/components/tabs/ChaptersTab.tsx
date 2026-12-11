@@ -69,7 +69,7 @@ const ResizableChapterSelector: React.FC<ResizableChapterSelectorProps> = ({
       sx={(theme) => ({
         backgroundColor: "background.paper",
         borderRadius: 3,
-        boxShadow: `0 4px 20px rgba(138, 43, 226, 0.1)`,
+        boxShadow: `0 4px 20px color-mix(in srgb, var(--brand-glow) 10%, transparent)`,
         width: dimensions.width,
         height: dimensions.height,
         position: 'relative',

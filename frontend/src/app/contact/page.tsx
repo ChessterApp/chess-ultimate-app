@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const t = await getTranslations('contactPage');
-  const linkClass = 'font-semibold text-purple-600 underline';
+  const linkClass = 'font-semibold text-brand-600 underline';
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-10 text-gray-800">

@@ -21,6 +21,7 @@ import { buildClerkLocalization } from "@/lib/clerk-localization";
 import { resolveMembershipContext } from "@/lib/access-membership";
 import { MembershipProvider } from "@/components/providers/MembershipProvider";
 import MembershipGate from "@/components/access/MembershipGate";
+import { BRAND_HEX } from "@/theme/brand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -69,7 +70,7 @@ export default async function RootLayout({
           <link rel="preconnect" href="https://accounts.clerk.services" />
           <link rel="dns-prefetch" href="https://clerk.chesster.io" />
           <link rel="manifest" href="/manifest.webmanifest" />
-          <meta name="theme-color" content={org?.primaryColor || '#9333ea'} />
+          <meta name="theme-color" content={org?.primaryColor || BRAND_HEX[600]} />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="default" />
           {org && org.customCss ? (

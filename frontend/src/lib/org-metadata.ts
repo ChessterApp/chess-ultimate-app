@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { Organization } from '@/contexts/organization-types';
+import { BRAND_META } from '@/theme/brand';
 
 /** Icon shown on the main (non-tenant) Chesster site — served from `public/`. */
 export const MAIN_FAVICON = '/favicon.ico';
@@ -69,7 +70,7 @@ export const CHESSTER_DEFAULT_METADATA: Metadata = {
   },
 
   other: {
-    'theme-color': '#8209a3ff',
+    'theme-color': `${BRAND_META}ff`,
   },
 };
 

@@ -165,7 +165,7 @@ export default function CoinsPage() {
     <div className="max-w-2xl mx-auto p-6">
       <div className="flex items-center justify-between mb-2">
         <h1 className="text-2xl font-bold text-gray-900">{t('purchase.title')}</h1>
-        <Link href="/shop" className="text-sm text-purple-600 font-medium">
+        <Link href="/shop" className="text-sm text-brand-600 font-medium">
           {t('shop.title')}
         </Link>
       </div>
@@ -188,12 +188,12 @@ export default function CoinsPage() {
                 <button
                   key={pkg.id}
                   onClick={() => choosePackage(pkg)}
-                  className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col items-center hover:border-purple-400 transition"
+                  className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col items-center hover:border-brand-400 transition"
                 >
-                  <Coins className="h-6 w-6 text-purple-600" aria-hidden />
+                  <Coins className="h-6 w-6 text-brand-600" aria-hidden />
                   <span className="text-lg font-bold text-gray-900">{pkg.coins}</span>
                   <span className="text-xs text-gray-400 mb-1">{t('purchase.coinsLabel')}</span>
-                  <span className="rounded-full bg-purple-50 text-purple-700 px-3 py-1 text-sm font-semibold">
+                  <span className="rounded-full bg-brand-50 text-brand-700 px-3 py-1 text-sm font-semibold">
                     {fmtKzt(pkg.price_kzt)}
                   </span>
                 </button>
@@ -208,10 +208,10 @@ export default function CoinsPage() {
             {t('purchase.back')}
           </button>
           <div className="flex items-center gap-2 mb-4">
-            <Coins className="h-6 w-6 text-purple-600" aria-hidden />
+            <Coins className="h-6 w-6 text-brand-600" aria-hidden />
             <span className="text-lg font-bold text-gray-900">{selected.coins}</span>
             <span className="text-sm text-gray-400">{t('purchase.coinsLabel')}</span>
-            <span className="ml-auto rounded-full bg-purple-50 text-purple-700 px-3 py-1 text-sm font-semibold">
+            <span className="ml-auto rounded-full bg-brand-50 text-brand-700 px-3 py-1 text-sm font-semibold">
               {fmtKzt(selected.price_kzt)}
             </span>
           </div>
@@ -223,7 +223,7 @@ export default function CoinsPage() {
                   key={prov}
                   onClick={() => chooseProvider(selected, prov)}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
-                    provider === prov ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-700'
+                    provider === prov ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-700'
                   }`}
                 >
                   {t(`purchase.provider.${prov}`)}
@@ -271,7 +271,7 @@ export default function CoinsPage() {
               <button
                 onClick={claim}
                 disabled={busy}
-                className="w-full rounded-lg bg-purple-600 text-white px-4 py-3 font-semibold disabled:opacity-50"
+                className="w-full rounded-lg bg-brand-600 text-white px-4 py-3 font-semibold disabled:opacity-50"
               >
                 {t('purchase.iPaid')}
               </button>
@@ -300,7 +300,7 @@ export default function CoinsPage() {
                 key={p.id}
                 className="flex items-center gap-3 rounded-lg border border-gray-100 bg-white px-4 py-2"
               >
-                <Coins className="h-5 w-5 text-purple-600" aria-hidden />
+                <Coins className="h-5 w-5 text-brand-600" aria-hidden />
                 <span className="font-semibold text-gray-900">{p.coins}</span>
                 <span className="text-sm text-gray-400">{fmtKzt(p.amount_kzt)}</span>
                 <span

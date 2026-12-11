@@ -18,7 +18,7 @@ export default function SuperAdminHome() {
       <div className="grid gap-4 md:grid-cols-2">
         <Link
           href="/super-admin/users"
-          className="block p-5 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
+          className="block p-5 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-brand-400 dark:hover:border-brand-500 transition-colors"
         >
           <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
             Users →
@@ -30,7 +30,7 @@ export default function SuperAdminHome() {
 
         <Link
           href="/super-admin/schools"
-          className="block p-5 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
+          className="block p-5 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-brand-400 dark:hover:border-brand-500 transition-colors"
         >
           <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
             Schools →

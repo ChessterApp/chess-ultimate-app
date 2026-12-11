@@ -35,7 +35,7 @@ describe('StreakBanner', () => {
 describe('StreakMini', () => {
   it('uses the purple accent while a streak is active', () => {
     const { container } = render(<StreakMini streakDays={3} />)
-    expect((container.firstElementChild as HTMLElement).className).toContain('text-purple-600')
+    expect((container.firstElementChild as HTMLElement).className).toContain('text-brand-600')
     expect(container.querySelector('svg.lucide-flame')).not.toBeNull()
   })
 })

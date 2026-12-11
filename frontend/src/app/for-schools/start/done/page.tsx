@@ -18,7 +18,7 @@ export default function StepDone() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20">
       <div className="max-w-lg w-full bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-8 text-center">
-        <PartyPopper className="h-10 w-10 mx-auto text-purple-600" aria-hidden />
+        <PartyPopper className="h-10 w-10 mx-auto text-brand-600" aria-hidden />
         <h1 className="mt-4 text-2xl font-bold">
           {payload.school_name
             ? t('headlineNamed', { schoolName: payload.school_name })
@@ -42,7 +42,7 @@ export default function StepDone() {
             <dd>
               <a
                 href={`https://${slug}.chesster.io/admin`}
-                className="text-purple-600 hover:underline"
+                className="text-brand-600 hover:underline"
               >
                 {slug}.chesster.io/admin
               </a>
@@ -51,7 +51,7 @@ export default function StepDone() {
         </dl>
         <Link
           href={`https://${slug}.chesster.io/admin`}
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-purple-600 px-5 py-3 text-white font-semibold hover:bg-purple-700"
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-white font-semibold hover:bg-brand-700"
         >
           {t('takeMe')}
         </Link>

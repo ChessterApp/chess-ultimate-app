@@ -69,7 +69,7 @@ export function ViewingStrip({ label, busy, onContinue, onBack, compact }: Viewi
   const t = useTranslations('coach');
   return (
     <div data-testid="game-viewing" role="status" aria-live="polite"
-      className={`flex items-center justify-between gap-2 rounded-lg bg-(--coach-accent-soft,rgba(124,58,237,0.12)) text-xs text-(--coach-text) ${compact ? 'h-full flex-nowrap px-2 py-0.5' : 'flex-wrap px-3 py-1.5'}`}>
+      className={`flex items-center justify-between gap-2 rounded-lg bg-(--coach-accent-soft,color-mix(in_srgb,var(--brand-alt-600)_12%,transparent)) text-xs text-(--coach-text) ${compact ? 'h-full flex-nowrap px-2 py-0.5' : 'flex-wrap px-3 py-1.5'}`}>
       <span className={compact ? 'min-w-0 truncate' : ''}>{label}</span>
       <span className="flex shrink-0 gap-2">
         {onContinue && <button type="button" className="rounded bg-(--coach-accent) px-2 py-1 text-white disabled:opacity-50" onClick={onContinue} disabled={busy}>{t('continueHere')}</button>}

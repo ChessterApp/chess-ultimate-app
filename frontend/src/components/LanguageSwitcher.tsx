@@ -104,18 +104,18 @@ export default function LanguageSwitcher({
               className={
                 stacked
                   ? `flex min-h-14 w-full items-center justify-between rounded-xl px-4 text-left text-base font-semibold transition-colors${pendingClass} ${
-                      selected ? 'bg-purple-50 text-gray-900' : 'text-gray-900 hover:bg-gray-50'
+                      selected ? 'bg-brand-50 text-gray-900' : 'text-gray-900 hover:bg-gray-50'
                     }`
                   : `rounded-xl px-3 py-3 text-sm font-medium transition-colors${pendingClass} ${
                       selected
-                        ? 'bg-purple-50 text-purple-700 ring-2 ring-purple-500'
+                        ? 'bg-brand-50 text-brand-700 ring-2 ring-brand-500'
                         : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
                     }`
               }
             >
               {localeNames[locale]}
               {stacked && selected && (
-                <Check data-testid="language-tick" className="h-5 w-5 text-purple-600" aria-hidden />
+                <Check data-testid="language-tick" className="h-5 w-5 text-brand-600" aria-hidden />
               )}
             </button>
           )
@@ -143,8 +143,8 @@ export default function LanguageSwitcher({
               <button
                 key={locale}
                 onClick={() => handleLocaleChange(locale)}
-                className={`w-full flex items-center justify-center px-3 py-2 hover:bg-purple-50 transition-colors ${
-                  currentLocale === locale ? 'bg-purple-100' : ''
+                className={`w-full flex items-center justify-center px-3 py-2 hover:bg-brand-50 transition-colors ${
+                  currentLocale === locale ? 'bg-brand-100' : ''
                 }`}
               >
                 <span className="text-sm font-medium whitespace-nowrap">{localeNames[locale]}</span>
@@ -175,8 +175,8 @@ export default function LanguageSwitcher({
               <button
                 key={locale}
                 onClick={() => handleLocaleChange(locale)}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-purple-50 transition-colors ${
-                  currentLocale === locale ? 'bg-purple-100 text-purple-700' : 'text-gray-700'
+                className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-brand-50 transition-colors ${
+                  currentLocale === locale ? 'bg-brand-100 text-brand-700' : 'text-gray-700'
                 }`}
               >
                 <span className="font-medium">{localeNames[locale]}</span>
@@ -207,13 +207,13 @@ export default function LanguageSwitcher({
             <button
               key={locale}
               onClick={() => handleLocaleChange(locale)}
-              className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-purple-50 transition-colors ${
-                currentLocale === locale ? 'bg-purple-100 text-purple-700' : 'text-gray-700'
+              className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-brand-50 transition-colors ${
+                currentLocale === locale ? 'bg-brand-100 text-brand-700' : 'text-gray-700'
               }`}
             >
               <span className="font-medium">{localeNames[locale]}</span>
               {currentLocale === locale && (
-                <Check className="w-4 h-4 ml-auto text-purple-600" aria-hidden />
+                <Check className="w-4 h-4 ml-auto text-brand-600" aria-hidden />
               )}
             </button>
           ))}

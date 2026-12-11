@@ -35,10 +35,10 @@ const MascotPlaceholder = ({ size = 'lg', className = '', label = 'Mascot' }: { 
 
   return (
     <div className={`${sizes[size]} ${className} relative`}>
-      <div className="absolute inset-0 bg-purple-500/30 rounded-3xl border-4 border-dashed border-purple-300/50 flex items-center justify-center backdrop-blur-sm">
+      <div className="absolute inset-0 bg-brand-500/30 rounded-3xl border-4 border-dashed border-brand-300/50 flex items-center justify-center backdrop-blur-sm">
         <div className="text-center">
           <Image src="/static/images/chesster-logo-v3.png" alt="Chesster" width={64} height={64} className="w-12 h-12 md:w-16 md:h-16 mx-auto" />
-          <p className="text-xs text-purple-200 mt-1 font-medium">{label}</p>
+          <p className="text-xs text-brand-200 mt-1 font-medium">{label}</p>
         </div>
       </div>
     </div>
@@ -122,8 +122,8 @@ function ApexHomePage() {
 
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #9333ea; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+        ::-webkit-scrollbar-thumb { background: var(--brand-hex-600); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--brand-alt-600); }
 
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
@@ -149,7 +149,7 @@ function ApexHomePage() {
       </header>
 
       {/* ===== HERO SECTION (flat brand surface, prominent mascot, subtle animation) ===== */}
-      <section className="pt-20 min-h-[100dvh] lg:min-h-[90vh] flex items-center relative overflow-hidden bg-purple-700">
+      <section className="pt-20 min-h-[100dvh] lg:min-h-[90vh] flex items-center relative overflow-hidden bg-brand-700">
         {/* Animated background shapes */}
         <HeroAnimatedBackground />
 
@@ -170,8 +170,8 @@ function ApexHomePage() {
                     />
                   </div>
                 </div>
-                <div className="hidden md:block absolute -top-2 -right-2 md:-top-4 md:-right-4 bg-white rounded-2xl px-4 py-2 shadow-lg border-2 border-purple-200 animate-pulse">
-                  <span className="text-sm font-bold text-purple-600">{t('landing.letsLearn')}</span>
+                <div className="hidden md:block absolute -top-2 -right-2 md:-top-4 md:-right-4 bg-white rounded-2xl px-4 py-2 shadow-lg border-2 border-brand-200 animate-pulse">
+                  <span className="text-sm font-bold text-brand-600">{t('landing.letsLearn')}</span>
                 </div>
               </div>
             </div>
@@ -182,7 +182,7 @@ function ApexHomePage() {
                 {t('landing.heroTitle')}
               </h1>
 
-              <p className="text-base md:text-xl text-purple-100/90 mb-6 lg:mb-8 leading-relaxed">
+              <p className="text-base md:text-xl text-brand-100/90 mb-6 lg:mb-8 leading-relaxed">
                 {t('landing.heroSubtitle')}
               </p>
 
@@ -194,7 +194,7 @@ function ApexHomePage() {
         {/* Wave divider */}
         <div className="absolute bottom-0 left-0 right-0 hidden lg:block">
           <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="#faf5ff" />
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" style={{ fill: 'var(--brand-hex-50)' }} />
           </svg>
         </div>
       </section>
@@ -216,25 +216,25 @@ function ApexHomePage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             <FeatureCard
-              icon={<Brain className="h-12 w-12 text-purple-600" aria-hidden />}
+              icon={<Brain className="h-12 w-12 text-brand-600" aria-hidden />}
               title={t('landing.whyWorks.effective')}
               description={t('landing.whyWorks.effectiveDesc')}
               delay={0}
             />
             <FeatureCard
-              icon={<Gamepad2 className="h-12 w-12 text-purple-600" aria-hidden />}
+              icon={<Gamepad2 className="h-12 w-12 text-brand-600" aria-hidden />}
               title={t('landing.whyWorks.funEngaging')}
               description={t('landing.whyWorks.funEngagingDesc')}
               delay={100}
             />
             <div className="hidden sm:block"><FeatureCard
-              icon={<Smartphone className="h-12 w-12 text-purple-600" aria-hidden />}
+              icon={<Smartphone className="h-12 w-12 text-brand-600" aria-hidden />}
               title={t('landing.whyWorks.personalized')}
               description={t('landing.whyWorks.personalizedDesc')}
               delay={200}
             /></div>
             <div className="hidden sm:block"><FeatureCard
-              icon={<BadgePercent className="h-12 w-12 text-purple-600" aria-hidden />}
+              icon={<BadgePercent className="h-12 w-12 text-brand-600" aria-hidden />}
               title={t('landing.whyWorks.free')}
               description={t('landing.whyWorks.freeDesc')}
               delay={300}
@@ -244,32 +244,32 @@ function ApexHomePage() {
       </section>
 
       {/* ===== STATS SECTION (Social proof) ===== */}
-      <section className="py-16 bg-purple-600 text-white">
+      <section className="py-16 bg-brand-600 text-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
             <div>
               <div className="text-2xl md:text-5xl font-bold mb-2">
                 <AnimatedCounter target={50000} suffix="+" />
               </div>
-              <div className="text-purple-200 font-medium">{t('landing.stats.activeLearners')}</div>
+              <div className="text-brand-200 font-medium">{t('landing.stats.activeLearners')}</div>
             </div>
             <div>
               <div className="text-2xl md:text-5xl font-bold mb-2">
                 <AnimatedCounter target={1000} suffix="+" />
               </div>
-              <div className="text-purple-200 font-medium">{t('landing.stats.lessons')}</div>
+              <div className="text-brand-200 font-medium">{t('landing.stats.lessons')}</div>
             </div>
             <div>
               <div className="text-2xl md:text-5xl font-bold mb-2">
                 <AnimatedCounter target={10000} suffix="+" />
               </div>
-              <div className="text-purple-200 font-medium">{t('landing.stats.puzzles')}</div>
+              <div className="text-brand-200 font-medium">{t('landing.stats.puzzles')}</div>
             </div>
             <div>
               <div className="text-2xl md:text-5xl font-bold mb-2">
                 <AnimatedCounter target={98} suffix="%" />
               </div>
-              <div className="text-purple-200 font-medium">{t('landing.stats.satisfaction')}</div>
+              <div className="text-brand-200 font-medium">{t('landing.stats.satisfaction')}</div>
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@ function ApexHomePage() {
                   <MascotPlaceholder size="md" className="transform -rotate-6" label={t('landing.mascot')} />
                 </div>
                 <div className="flex-1 text-center md:text-left">
-                  <div className="inline-flex items-center justify-center w-10 h-10 bg-purple-600 text-white rounded-full font-bold mb-4">1</div>
+                  <div className="inline-flex items-center justify-center w-10 h-10 bg-brand-600 text-white rounded-full font-bold mb-4">1</div>
                   <h3 className="text-2xl font-bold text-gray-800 mb-3">{t('landing.howItWorks.step1Title')}</h3>
                   <p className="text-gray-600">{t('landing.howItWorks.step1Desc')}</p>
                 </div>
@@ -302,7 +302,7 @@ function ApexHomePage() {
                   <MascotPlaceholder size="md" className="transform rotate-6" label={t('landing.mascot')} />
                 </div>
                 <div className="flex-1 text-center md:text-right">
-                  <div className="inline-flex items-center justify-center w-10 h-10 bg-purple-600 text-white rounded-full font-bold mb-4">2</div>
+                  <div className="inline-flex items-center justify-center w-10 h-10 bg-brand-600 text-white rounded-full font-bold mb-4">2</div>
                   <h3 className="text-2xl font-bold text-gray-800 mb-3">{t('landing.howItWorks.step2Title')}</h3>
                   <p className="text-gray-600">{t('landing.howItWorks.step2Desc')}</p>
                 </div>
@@ -314,7 +314,7 @@ function ApexHomePage() {
                   <MascotPlaceholder size="md" className="transform -rotate-3" label={t('landing.mascot')} />
                 </div>
                 <div className="flex-1 text-center md:text-left">
-                  <div className="inline-flex items-center justify-center w-10 h-10 bg-purple-600 text-white rounded-full font-bold mb-4">3</div>
+                  <div className="inline-flex items-center justify-center w-10 h-10 bg-brand-600 text-white rounded-full font-bold mb-4">3</div>
                   <h3 className="text-2xl font-bold text-gray-800 mb-3">{t('landing.howItWorks.step3Title')}</h3>
                   <p className="text-gray-600">{t('landing.howItWorks.step3Desc')}</p>
                 </div>
@@ -336,28 +336,28 @@ function ApexHomePage() {
               icon={<BookOpen className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.coursesTitle')}
               description={t('landing.explore.coursesDesc')}
-              color="bg-purple-600"
+              color="bg-brand-600"
               href="/learn"
             />
             <ProductCard
               icon={<Puzzle className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.puzzlesTitle')}
               description={t('landing.explore.puzzlesDesc')}
-              color="bg-purple-600"
+              color="bg-brand-600"
               href="/puzzle"
             />
             <ProductCard
               icon={<Microscope className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.analysisTitle')}
               description={t('landing.explore.analysisDesc')}
-              color="bg-purple-600"
+              color="bg-brand-600"
               href="/position"
             />
             <ProductCard
               icon={<Target className="h-10 w-10 text-white" aria-hidden />}
               title={t('landing.explore.gameReviewTitle')}
               description={t('landing.explore.gameReviewDesc')}
-              color="bg-purple-600"
+              color="bg-brand-600"
               href="/game"
             />
           </div>
@@ -368,7 +368,7 @@ function ApexHomePage() {
       <TestimonialsSection testimonials={testimonials} />
 
       {/* ===== FINAL CTA (Duolingo-style with mascot) ===== */}
-      <section className="py-20 bg-purple-700 text-white relative overflow-hidden">
+      <section className="py-20 bg-brand-700 text-white relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute inset-0 opacity-10 hidden lg:block">
           <div className="absolute top-10 left-10"><Image src="/static/images/chesster-logo-v3.png" alt="" width={96} height={96} className="w-24 h-24 opacity-20" loading="lazy" /></div>
@@ -389,14 +389,14 @@ function ApexHomePage() {
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 lowercase">
                 {t('landing.cta.title')}
               </h2>
-              <p className="text-xl text-purple-200 mb-8">
+              <p className="text-xl text-brand-200 mb-8">
                 {t('landing.cta.subtitle')}
               </p>
 
               <CTAButton
                 href="/sign-up"
                 location="footer"
-                className="bg-white text-purple-600 hover:bg-purple-50 px-12 py-4 rounded-2xl font-bold text-lg transition-all duration-200 transform hover:scale-105 shadow-xl hover:shadow-2xl active:scale-95"
+                className="bg-white text-brand-600 hover:bg-brand-50 px-12 py-4 rounded-2xl font-bold text-lg transition-all duration-200 transform hover:scale-105 shadow-xl hover:shadow-2xl active:scale-95"
               >
                 {t('landing.cta.button')}
               </CTAButton>

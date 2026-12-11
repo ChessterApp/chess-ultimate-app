@@ -29,6 +29,84 @@
   height: 100% !important;
 }
 
+/* ========================================
+   BRAND COLOUR SCALE
+   Every purple in the app reads from these variables, so a per-host theme recolours the
+   whole app by overriding this one block (e.g. `html[data-brand="empire"] { --brand-600: … }`).
+   Values are today's exact colours — changing them is a visual change, not a refactor.
+   src/__tests__/no-raw-purple.test.ts fails on purple utilities / literals outside this file;
+   src/theme/brand.ts mirrors the sRGB values for places that can't read CSS variables.
+   ======================================== */
+:root {
+  /* Tailwind `*-brand-{step}` utilities (Tailwind v4 purple). */
+  --brand-50: oklch(97.7% 0.014 308.299);
+  --brand-100: oklch(94.6% 0.033 307.174);
+  --brand-200: oklch(90.2% 0.063 306.703);
+  --brand-300: oklch(82.7% 0.119 306.383);
+  --brand-400: oklch(71.4% 0.203 305.504);
+  --brand-500: oklch(62.7% 0.265 303.9);
+  --brand-600: oklch(55.8% 0.288 302.321);
+  --brand-700: oklch(49.6% 0.265 301.924);
+  --brand-800: oklch(43.8% 0.218 303.724);
+  --brand-900: oklch(38.1% 0.176 304.987);
+  --brand-950: oklch(29.1% 0.149 302.717);
+
+  /* sRGB scale for raw CSS / inline styles (Tailwind v3 purple). */
+  --brand-hex-50: #faf5ff;
+  --brand-hex-100: #f3e8ff;
+  --brand-hex-200: #e9d5ff;
+  --brand-hex-300: #d8b4fe;
+  --brand-hex-400: #c084fc;
+  --brand-hex-500: #a855f7;
+  --brand-hex-600: #9333ea;
+  --brand-hex-700: #7e22ce;
+  --brand-hex-800: #6b21a8;
+  --brand-hex-900: #581c87;
+  --brand-hex-950: #3b0764;
+
+  /* Secondary sRGB scale (Tailwind v3 violet). */
+  --brand-alt-50: #f5f3ff;
+  --brand-alt-100: #ede9fe;
+  --brand-alt-200: #ddd6fe;
+  --brand-alt-300: #c4b5fd;
+  --brand-alt-400: #a78bfa;
+  --brand-alt-500: #8b5cf6;
+  --brand-alt-600: #7c3aed;
+  --brand-alt-700: #6d28d9;
+  --brand-alt-800: #5b21b6;
+  --brand-alt-900: #4c1d95;
+  --brand-alt-950: #2e1065;
+
+  /* Material purple — MUI analysis screens and the board editor. */
+  --brand-md-200: #ce93d8;
+  --brand-md-400: #ab47bc;
+  --brand-md-500: #9c27b0;
+  --brand-md-800: #6a1b9a;
+  --brand-md-900: #4a148c;
+
+  /* One-off brand purples. */
+  --brand-meta: #8209a3;        /* <meta theme-color>, shared-game redirect links */
+  --brand-glow: #8a2be2;        /* legacy analysis card shadows */
+  --brand-neon: #8040ff;        /* loading-screen neon text */
+  --brand-neon-alt: #ff00ff;    /* loading-screen neon text, second phase */
+  --brand-on-dark: #b794f6;     /* dark-mode text-brand-600 override */
+  --brand-dark-tint: #241a33;   /* dark-mode hover surface (egg chooser) */
+}
+
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -91,11 +169,11 @@
   --space-16: 4rem;
 
   /* Brand accent — purple is the only chrome accent. Green = success, red = error only. */
-  --accent-primary: #9333ea;
-  --accent-primary-strong: #7e22ce;
-  --accent-primary-deep: #6b21a8;
-  --accent-primary-soft: rgba(147, 51, 234, 0.1);
-  --accent-primary-text: #7e22ce;
+  --accent-primary: var(--brand-hex-600);
+  --accent-primary-strong: var(--brand-hex-700);
+  --accent-primary-deep: var(--brand-hex-800);
+  --accent-primary-soft: color-mix(in srgb, var(--brand-hex-600) 10%, transparent);
+  --accent-primary-text: var(--brand-hex-700);
 
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -295,12 +373,12 @@ body {
     text-shadow: 0 0 15px rgba(64, 128, 255, 0.5), 0 0 30px rgba(64, 128, 255, 0.3);
   }
   84% {
-    color: #8040ff;
-    text-shadow: 0 0 20px rgba(128, 64, 255, 0.7), 0 0 40px rgba(128, 64, 255, 0.4);
+    color: var(--brand-neon);
+    text-shadow: 0 0 20px color-mix(in srgb, var(--brand-neon) 70%, transparent), 0 0 40px color-mix(in srgb, var(--brand-neon) 40%, transparent);
   }
   96% {
-    color: #ff00ff;
-    text-shadow: 0 0 25px rgba(255, 0, 255, 0.8), 0 0 50px rgba(255, 0, 255, 0.5);
+    color: var(--brand-neon-alt);
+    text-shadow: 0 0 25px color-mix(in srgb, var(--brand-neon-alt) 80%, transparent), 0 0 50px color-mix(in srgb, var(--brand-neon-alt) 50%, transparent);
   }
   100% {
     transform: translate3D(0,0,0) scale(1) rotateY(0deg);
@@ -584,7 +662,7 @@ a.btn:active {
 
 /* Smooth focus ring for accessibility */
 *:focus-visible {
-  outline: 2px solid #a855f7;
+  outline: 2px solid var(--brand-hex-500);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -662,8 +740,8 @@ html.dark {
   --border-subtle: #1f1f1f;
   --border-focus: var(--accent-primary);
 
-  --accent-primary-soft: rgba(168, 85, 247, 0.15);
-  --accent-primary-text: #c084fc;
+  --accent-primary-soft: color-mix(in srgb, var(--brand-hex-500) 15%, transparent);
+  --accent-primary-text: var(--brand-hex-400);
   --accent-green-bg: rgba(34, 197, 94, 0.15);
   --accent-green-text: #86EFAC;
   --accent-amber-bg: rgba(245, 158, 11, 0.15);
@@ -687,8 +765,8 @@ html.dark .bg-gray-200 { background-color: #252525 !important; }
 html.dark .bg-gray-300 { background-color: #333 !important; }
 
 /* Backgrounds: colored 50/100 (light tints → dark tints) */
-html.dark .bg-purple-50 { background-color: rgba(139, 92, 246, 0.15) !important; }
-html.dark .bg-purple-100 { background-color: rgba(139, 92, 246, 0.2) !important; }
+html.dark .bg-brand-50 { background-color: color-mix(in srgb, var(--brand-alt-500) 15%, transparent) !important; }
+html.dark .bg-brand-100 { background-color: color-mix(in srgb, var(--brand-alt-500) 20%, transparent) !important; }
 html.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.15) !important; }
 html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2) !important; }
 html.dark .bg-green-50 { background-color: rgba(34, 197, 94, 0.15) !important; }
@@ -707,9 +785,9 @@ html.dark .text-gray-400 { color: #888 !important; }
 html.dark .text-gray-300 { color: #777 !important; }
 
 /* Text: colored dark shades → lighter */
-html.dark .text-purple-700 { color: #a78bfa !important; }
-html.dark .text-purple-800 { color: #a78bfa !important; }
-html.dark .text-purple-600 { color: #b794f6 !important; }
+html.dark .text-brand-700 { color: var(--brand-alt-400) !important; }
+html.dark .text-brand-800 { color: var(--brand-alt-400) !important; }
+html.dark .text-brand-600 { color: var(--brand-on-dark) !important; }
 html.dark .text-green-700 { color: #86efac !important; }
 html.dark .text-green-800 { color: #86efac !important; }
 html.dark .text-green-600 { color: #86efac !important; }
@@ -723,9 +801,9 @@ html.dark .border-gray-100 { border-color: #2a2a2a !important; }
 html.dark .border-gray-200 { border-color: #333 !important; }
 html.dark .border-gray-300 { border-color: #444 !important; }
 html.dark .border-gray-600 { border-color: #555 !important; }
-html.dark .border-purple-200 { border-color: rgba(139, 92, 246, 0.3) !important; }
-html.dark .border-purple-300 { border-color: rgba(139, 92, 246, 0.4) !important; }
-html.dark .border-purple-400 { border-color: rgba(139, 92, 246, 0.5) !important; }
+html.dark .border-brand-200 { border-color: color-mix(in srgb, var(--brand-alt-500) 30%, transparent) !important; }
+html.dark .border-brand-300 { border-color: color-mix(in srgb, var(--brand-alt-500) 40%, transparent) !important; }
+html.dark .border-brand-400 { border-color: color-mix(in srgb, var(--brand-alt-500) 50%, transparent) !important; }
 html.dark .border-green-200 { border-color: rgba(34, 197, 94, 0.3) !important; }
 html.dark .border-green-300 { border-color: rgba(34, 197, 94, 0.4) !important; }
 html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.4) !important; }
@@ -746,7 +824,7 @@ html.dark .shadow-xl {
 }
 
 /* Gradients */
-html.dark .from-purple-600 { --tw-gradient-from: #7c3aed !important; }
+html.dark .from-brand-600 { --tw-gradient-from: var(--brand-alt-600) !important; }
 
 /* Landing page is light-only — scoped counter-overrides so system dark mode
    does not repaint it. Restores original Tailwind light values for every
@@ -757,11 +835,11 @@ html.dark .landing-light .bg-gray-50 { background-color: #f9fafb !important; }
 html.dark .landing-light .text-gray-800 { color: #1f2937 !important; }
 html.dark .landing-light .text-gray-600 { color: #4b5563 !important; }
 html.dark .landing-light .text-gray-400 { color: #9ca3af !important; }
-html.dark .landing-light .text-purple-700 { color: #7e22ce !important; }
-html.dark .landing-light .text-purple-600 { color: #9333ea !important; }
+html.dark .landing-light .text-brand-700 { color: var(--brand-hex-700) !important; }
+html.dark .landing-light .text-brand-600 { color: var(--brand-hex-600) !important; }
 html.dark .landing-light .border-gray-100 { border-color: #f3f4f6 !important; }
-html.dark .landing-light .border-purple-200 { border-color: #e9d5ff !important; }
-html.dark .landing-light .from-purple-600 { --tw-gradient-from: #9333ea !important; }
+html.dark .landing-light .border-brand-200 { border-color: var(--brand-hex-200) !important; }
+html.dark .landing-light .from-brand-600 { --tw-gradient-from: var(--brand-hex-600) !important; }
 
 /* Auth pages (/sign-in, /sign-up) are light-only. Their inline Clerk <style>
    blocks key off the semantic CSS variables, which html.dark flips dark, and
@@ -781,13 +859,13 @@ html.dark .auth-light {
 }
 html.dark .auth-light .bg-white { background-color: #ffffff !important; }
 html.dark .auth-light .bg-gray-200 { background-color: #e5e7eb !important; }
-html.dark .auth-light .bg-purple-50 { background-color: #faf5ff !important; }
+html.dark .auth-light .bg-brand-50 { background-color: var(--brand-hex-50) !important; }
 html.dark .auth-light .text-gray-800 { color: #1f2937 !important; }
 html.dark .auth-light .text-gray-700 { color: #374151 !important; }
 html.dark .auth-light .text-gray-500 { color: #6b7280 !important; }
 html.dark .auth-light .text-gray-400 { color: #9ca3af !important; }
-html.dark .auth-light .text-purple-700 { color: #7e22ce !important; }
-html.dark .auth-light .text-purple-600 { color: #9333ea !important; }
+html.dark .auth-light .text-brand-700 { color: var(--brand-hex-700) !important; }
+html.dark .auth-light .text-brand-600 { color: var(--brand-hex-600) !important; }
 html.dark .auth-light .border-gray-200 { border-color: #e5e7eb !important; }
 html.dark .auth-light .hover\:bg-gray-50:hover { background-color: #f9fafb !important; }
 /* Clerk inputs are <input> elements — the blanket html.dark input rule below
@@ -800,7 +878,7 @@ html.dark .auth-light select {
   border-color: #e5e7eb !important;
 }
 html.dark .auth-light input:focus {
-  border-color: var(--primary, #8B5CF6) !important;
+  border-color: var(--primary, var(--brand-alt-500)) !important;
 }
 
 /* Placeholder and input styling */
@@ -940,7 +1018,7 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
   --review-accent-2: var(--accent-primary);
   --review-cta-gradient: var(--accent-primary);
   --review-cta-shadow: 0 4px 0 var(--accent-primary-deep);
-  --review-tint: #FAF5FF;
+  --review-tint: var(--brand-hex-50);
   --review-tint-2: #DCFCE7;
   --review-neutral: #F4F4F5;
   --review-coord: #5B6B8C;
@@ -963,22 +1041,22 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
   --review-card-solid: #1E293B;
   --review-card-border: rgba(148, 163, 184, 0.12);
   --review-card-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  --review-board-shadow: 0 0 0 1px rgba(192, 132, 252, 0.25), 0 20px 60px rgba(0, 0, 0, 0.5);
+  --review-board-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-hex-400) 25%, transparent), 0 20px 60px rgba(0, 0, 0, 0.5);
   --review-text: #E2E8F0;
   --review-text-dim: #64748B;
-  --review-accent: #c084fc;
-  --review-accent-2: #a855f7;
-  --review-cta-gradient: #9333ea;
-  --review-cta-shadow: 0 0 24px rgba(147, 51, 234, 0.45);
-  --review-tint: rgba(192, 132, 252, 0.15);
-  --review-tint-2: rgba(192, 132, 252, 0.15);
+  --review-accent: var(--brand-hex-400);
+  --review-accent-2: var(--brand-hex-500);
+  --review-cta-gradient: var(--brand-hex-600);
+  --review-cta-shadow: 0 0 24px color-mix(in srgb, var(--brand-hex-600) 45%, transparent);
+  --review-tint: color-mix(in srgb, var(--brand-hex-400) 15%, transparent);
+  --review-tint-2: color-mix(in srgb, var(--brand-hex-400) 15%, transparent);
   --review-neutral: rgba(255, 255, 255, 0.04);
   --review-coord: #8B9AC2;
   --review-evalbar-track: #151B2E;
   --review-evalbar-fill: #E2E8F0;
   --review-evalbar-score: #0B1120;
-  --review-graph-line: #c084fc;
-  --review-glow: rgba(192, 132, 252, 0.15);
+  --review-graph-line: var(--brand-hex-400);
+  --review-glow: color-mix(in srgb, var(--brand-hex-400) 15%, transparent);
 }
 
 .review-root { min-height: 100vh; }
@@ -1183,10 +1261,10 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
   --coach-border: #2c2738;
   --coach-text: #efedf5;
   --coach-muted: #9b94ad;
-  --coach-accent: #9333ea;
-  --coach-accent-soft: rgba(147, 51, 234, 0.18);
+  --coach-accent: var(--brand-hex-600);
+  --coach-accent-soft: color-mix(in srgb, var(--brand-hex-600) 18%, transparent);
   /* Accent as text / outline on the dark surfaces (chips, links). */
-  --coach-accent-text: #d8b4fe;
+  --coach-accent-text: var(--brand-hex-300);
   --coach-grabber: #3d3650;
   --coach-shadow: 0 -12px 30px rgba(0, 0, 0, 0.4);
   /* The context bar with the top safe area; the shell's detents use it. */

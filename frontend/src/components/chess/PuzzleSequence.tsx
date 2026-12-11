@@ -284,7 +284,7 @@ export default function PuzzleSequence({
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
       </div>
     )
   }
@@ -330,7 +330,7 @@ export default function PuzzleSequence({
       {/* Right: Info Panel (Lichess-style) */}
       <div className="lg:w-80 space-y-4">
         {/* Puzzle Info Card */}
-        <div className="bg-purple-600 text-white rounded-lg p-4">
+        <div className="bg-brand-600 text-white rounded-lg p-4">
           <div className="flex items-center gap-3 mb-3">
             <div className="bg-white/20 p-2 rounded">
               <svg className="w-6 h-6" viewBox="0 0 45 45" fill="currentColor">
@@ -393,7 +393,7 @@ export default function PuzzleSequence({
                     w-10 h-10 rounded-md text-sm font-semibold transition-all
                     flex items-center justify-center
                     ${isCurrent
-                      ? 'bg-purple-600 text-white ring-2 ring-purple-300 ring-offset-1'
+                      ? 'bg-brand-600 text-white ring-2 ring-brand-300 ring-offset-1'
                       : isCompleted
                         ? 'bg-green-500 text-white hover:bg-green-600'
                         : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
@@ -431,8 +431,8 @@ export default function PuzzleSequence({
 
         {/* Hint */}
         {currentPuzzle.hint_text && !currentPuzzle.completed && hintRevealedId === currentPuzzle.id && (
-          <div className="bg-purple-50 dark:bg-purple-900/30 border border-purple-200 dark:border-purple-800 rounded-lg p-3">
-            <p className="text-sm text-purple-800 dark:text-purple-200">
+          <div className="bg-brand-50 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-800 rounded-lg p-3">
+            <p className="text-sm text-brand-800 dark:text-brand-200">
               <span className="font-medium">{t('hint')}</span> {currentPuzzle.hint_text}
             </p>
           </div>
@@ -459,8 +459,8 @@ export default function PuzzleSequence({
           <button
             onClick={goToNext}
             disabled={currentIndex >= totalCount}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-600 text-white
-                       hover:bg-purple-700
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 text-white
+                       hover:bg-brand-700
                        disabled:opacity-50 disabled:cursor-not-allowed
                        transition-colors text-sm font-medium"
           >

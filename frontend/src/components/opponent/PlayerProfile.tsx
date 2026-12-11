@@ -130,7 +130,7 @@ export default function PlayerProfile({ player }: PlayerProfileProps) {
         <div>
           <div className="flex items-center gap-3">
             {player.title && (
-              <span className="bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 px-3 py-1 rounded-full font-bold text-sm">
+              <span className="bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 px-3 py-1 rounded-full font-bold text-sm">
                 {player.title}
               </span>
             )}
@@ -151,9 +151,9 @@ export default function PlayerProfile({ player }: PlayerProfileProps) {
         </div>
 
         {/* Win Rate Badge */}
-        <div className="text-center bg-purple-600 rounded-card p-4 text-white">
+        <div className="text-center bg-brand-600 rounded-card p-4 text-white">
           <div className="text-4xl font-bold">{player.win_rate.toFixed(1)}%</div>
-          <div className="text-purple-100 text-sm">{t('profile.winRate')}</div>
+          <div className="text-brand-100 text-sm">{t('profile.winRate')}</div>
         </div>
       </div>
 
@@ -177,7 +177,7 @@ export default function PlayerProfile({ player }: PlayerProfileProps) {
 
         {/* Latest ELO */}
         <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 text-center">
-          <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+          <div className="text-2xl font-bold text-brand-600 dark:text-brand-400">
             {player.latest_elo || '-'}
           </div>
           <div className="text-sm text-gray-500 dark:text-gray-400">{t('profile.latestElo')}</div>

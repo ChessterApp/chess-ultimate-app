@@ -53,11 +53,11 @@ export default function LeaderboardPage() {
           role="switch"
           aria-checked={includeProvisional}
           onClick={() => setIncludeProvisional(v => !v)}
-          className="flex min-h-[44px] items-center gap-3 text-left text-sm text-gray-700 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-control"
+          className="flex min-h-[44px] items-center gap-3 text-left text-sm text-gray-700 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-control"
         >
           <span
             aria-hidden
-            className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${includeProvisional ? 'bg-purple-600' : 'bg-gray-300 dark:bg-gray-600'}`}
+            className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${includeProvisional ? 'bg-brand-600' : 'bg-gray-300 dark:bg-gray-600'}`}
           >
             <span
               className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${includeProvisional ? 'translate-x-4' : ''}`}

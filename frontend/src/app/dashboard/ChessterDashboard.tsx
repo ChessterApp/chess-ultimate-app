@@ -272,8 +272,8 @@ export default function ChessterDashboard({
 
       <div className="max-w-[1080px] mx-auto px-4 py-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:items-start">
         {backendHealthy === false && (
-          <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 mb-4 text-center md:col-span-2 lg:col-span-3">
-            <p className="text-purple-700 text-sm">
+          <div className="bg-brand-50 border border-brand-200 rounded-xl p-3 mb-4 text-center md:col-span-2 lg:col-span-3">
+            <p className="text-brand-700 text-sm">
               ♞ Some features may be temporarily unavailable. We&apos;re working on it!
             </p>
           </div>
@@ -293,7 +293,7 @@ export default function ChessterDashboard({
           <div className="mb-8 md:col-span-1 lg:col-span-2" data-testid="continue-learning">
             {progressLoading ? (
               <div
-                className="block bg-white rounded-2xl shadow-md p-4 border-2 border-purple-200"
+                className="block bg-white rounded-2xl shadow-md p-4 border-2 border-brand-200"
                 data-testid="continue-learning-loading"
                 aria-busy="true"
               >
@@ -309,17 +309,17 @@ export default function ChessterDashboard({
               </div>
             ) : progressError ? (
               <div
-                className="block bg-white rounded-2xl shadow-md p-4 border-2 border-purple-200"
+                className="block bg-white rounded-2xl shadow-md p-4 border-2 border-brand-200"
                 data-testid="continue-learning-error"
               >
-                <span className="text-sm font-medium text-purple-600 uppercase tracking-wide">
+                <span className="text-sm font-medium text-brand-600 uppercase tracking-wide">
                   {t('dashboard.continueLearning')}
                 </span>
                 <p className="mt-2 text-sm text-gray-600">{t('dashboard.progressLoadError')}</p>
                 <button
                   type="button"
                   onClick={refetchProgress}
-                  className="mt-3 px-4 py-2 rounded-full bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition-colors active:scale-95"
+                  className="mt-3 px-4 py-2 rounded-full bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors active:scale-95"
                 >
                   {t('dashboard.retry')}
                 </button>
@@ -327,13 +327,13 @@ export default function ChessterDashboard({
             ) : (
               <Link
                 href="/learn"
-                className="block bg-white rounded-2xl shadow-md p-4 border-2 border-purple-200 hover:border-purple-400 transition-all hover:shadow-lg"
+                className="block bg-white rounded-2xl shadow-md p-4 border-2 border-brand-200 hover:border-brand-400 transition-all hover:shadow-lg"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-purple-600 uppercase tracking-wide">
+                  <span className="text-sm font-medium text-brand-600 uppercase tracking-wide">
                     {t('dashboard.continueLearning')}
                   </span>
-                  <span className="px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-700">
+                  <span className="px-2 py-1 rounded-full text-xs font-medium bg-brand-100 text-brand-700">
                     {getLevelTranslation(currentCourse.level)}
                   </span>
                 </div>
@@ -343,7 +343,7 @@ export default function ChessterDashboard({
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-purple-600 rounded-full transition-all duration-500"
+                      className="h-full bg-brand-600 rounded-full transition-all duration-500"
                       style={{ width: `${currentCourseProgress.pct}%` }}
                     />
                   </div>
@@ -356,7 +356,7 @@ export default function ChessterDashboard({
                   <span className="text-sm text-gray-500">
                     {currentCourseProgress.completed} / {currentCourseProgress.total} {t('dashboard.lessonsCompleted')}
                   </span>
-                  <span className="text-purple-600 font-semibold flex items-center gap-1">
+                  <span className="text-brand-600 font-semibold flex items-center gap-1">
                     {t('actions.continue')} →
                   </span>
                 </div>
@@ -382,9 +382,9 @@ export default function ChessterDashboard({
               <Link
                 key={tool.id}
                 href={tool.href}
-                className="bg-white border border-gray-200 text-gray-900 rounded-card p-4 text-center hover:border-purple-300 transition-colors active:scale-95"
+                className="bg-white border border-gray-200 text-gray-900 rounded-card p-4 text-center hover:border-brand-300 transition-colors active:scale-95"
               >
-                <tool.icon className="h-8 w-8 mb-2 text-purple-600" aria-hidden />
+                <tool.icon className="h-8 w-8 mb-2 text-brand-600" aria-hidden />
                 <div className="text-sm font-medium leading-tight">{tool.title}</div>
               </Link>
             ))}
@@ -419,47 +419,47 @@ export default function ChessterDashboard({
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
                   {streakCount > 0
-                    ? <CircleCheck className="h-5 w-5 text-purple-600" aria-hidden />
-                    : <Hourglass className="h-5 w-5 text-purple-600" aria-hidden />}
+                    ? <CircleCheck className="h-5 w-5 text-brand-600" aria-hidden />
+                    : <Hourglass className="h-5 w-5 text-brand-600" aria-hidden />}
                 </div>
                 <div>
                   <div className="font-medium text-gray-900">{t('dashboard.practiceToday')}</div>
                   <div className="text-sm text-gray-500">{t('dashboard.keepStreakAlive')}</div>
                 </div>
               </div>
-              <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
+              <span className="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-1 rounded-full">
                 +5 {t('gamification.xp')}
               </span>
             </div>
 
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                  <BookOpen className="h-5 w-5 text-purple-600" aria-hidden />
+                <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
+                  <BookOpen className="h-5 w-5 text-brand-600" aria-hidden />
                 </div>
                 <div>
                   <div className="font-medium text-gray-900">{t('dashboard.completeLesson')}</div>
                   <div className="text-sm text-gray-500">{t('dashboard.learnSomethingNew')}</div>
                 </div>
               </div>
-              <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
+              <span className="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-1 rounded-full">
                 +10 {t('gamification.xp')}
               </span>
             </div>
 
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                  <Puzzle className="h-5 w-5 text-purple-600" aria-hidden />
+                <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
+                  <Puzzle className="h-5 w-5 text-brand-600" aria-hidden />
                 </div>
                 <div>
                   <div className="font-medium text-gray-900">{t('dashboard.solvePuzzles')}</div>
                   <div className="text-sm text-gray-500">{t('dashboard.sharpenTactics')}</div>
                 </div>
               </div>
-              <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
+              <span className="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-1 rounded-full">
                 +15 {t('gamification.xp')}
               </span>
             </div>

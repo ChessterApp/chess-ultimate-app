@@ -57,7 +57,7 @@ export function XPDisplay({ xp, previousXp, showAnimation = false, size = 'md' }
 
   return (
     <div
-      className={`flex items-center ${sizeClasses[size]} font-semibold text-purple-500 ${
+      className={`flex items-center ${sizeClasses[size]} font-semibold text-brand-500 ${
         isAnimating ? 'animate-pulse scale-110' : ''
       } transition-transform duration-200`}
     >
@@ -68,7 +68,7 @@ export function XPDisplay({ xp, previousXp, showAnimation = false, size = 'md' }
       >
         <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
       </svg>
-      <span className={isAnimating ? 'text-purple-400' : ''}>
+      <span className={isAnimating ? 'text-brand-400' : ''}>
         {displayXp.toLocaleString()} {t('xp')}
       </span>
     </div>
@@ -96,7 +96,7 @@ export function XPGain({ amount, onComplete }: XPGainProps) {
 
   return (
     <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 animate-bounce">
-      <div className="bg-purple-500 text-white px-4 py-2 rounded-full font-bold text-lg shadow-lg flex items-center gap-2">
+      <div className="bg-brand-500 text-white px-4 py-2 rounded-full font-bold text-lg shadow-lg flex items-center gap-2">
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
         </svg>

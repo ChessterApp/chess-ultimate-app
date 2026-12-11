@@ -45,7 +45,7 @@ export default function UpgradeSuccessContent() {
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-6 px-4 py-10 text-center">
       {state.phase === 'loading' && (
         <div role="status" className="flex flex-col items-center gap-4">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-purple-200 border-t-purple-600" />
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" />
           <h1 className="text-2xl font-bold text-gray-900">{t('loadingTitle')}</h1>
           <p className="text-sm text-gray-500">{t('loadingBody')}</p>
         </div>
@@ -63,7 +63,7 @@ export default function UpgradeSuccessContent() {
           </div>
           <Link
             href="/learn"
-            className="w-full rounded-full bg-purple-600 px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+            className="w-full rounded-full bg-brand-600 px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
           >
             {t('startLearning')}
           </Link>
@@ -80,13 +80,13 @@ export default function UpgradeSuccessContent() {
           <button
             type="button"
             onClick={retry}
-            className="w-full rounded-full bg-purple-600 px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+            className="w-full rounded-full bg-brand-600 px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
           >
             {t('retry')}
           </button>
           <p className="text-sm text-gray-500">
             {t('supportPrompt')}{' '}
-            <a href="mailto:support@chesster.io" className="font-semibold text-purple-600 underline">
+            <a href="mailto:support@chesster.io" className="font-semibold text-brand-600 underline">
               support@chesster.io
             </a>
           </p>

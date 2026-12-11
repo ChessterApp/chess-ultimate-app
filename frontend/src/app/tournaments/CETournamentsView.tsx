@@ -1294,8 +1294,8 @@ export default function CETournamentsView({
         .cet-root .razryad-badge {
           display: inline-block;
           margin-top: 4px;
-          background: #f3e8ff;
-          color: #7c3aed;
+          background: var(--brand-hex-100);
+          color: var(--brand-alt-600);
           font-size: 0.68rem;
           font-weight: 700;
           text-transform: uppercase;

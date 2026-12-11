@@ -22,7 +22,7 @@ const CONTACT_HREF = 'mailto:hello@chess-empire.kz';
 export default async function RegisteredPage() {
   const t = await getTranslations('welcome.registered');
   return (
-    <div className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
+    <div className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-brand-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
       <div className="w-full max-w-md bg-white rounded-3xl p-6 md:p-8 mt-4 md:mt-0 shadow-xl">
         <div className="text-center mb-6">
           <div className="bg-white rounded-full inline-flex items-center justify-center shadow-lg w-24 h-24 md:w-28 md:h-28 overflow-hidden">
@@ -43,7 +43,7 @@ export default async function RegisteredPage() {
 
         <Link
           href="/sign-in"
-          className="mt-6 block w-full text-center bg-purple-600 hover:bg-purple-700 rounded-2xl py-4 font-bold uppercase tracking-wide text-white border-b-4 border-purple-800 active:border-b-2 active:translate-y-0.5 transition-all"
+          className="mt-6 block w-full text-center bg-brand-600 hover:bg-brand-700 rounded-2xl py-4 font-bold uppercase tracking-wide text-white border-b-4 border-brand-800 active:border-b-2 active:translate-y-0.5 transition-all"
         >
           {t('signIn')}
         </Link>

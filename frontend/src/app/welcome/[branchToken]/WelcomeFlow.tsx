@@ -293,7 +293,7 @@ export default function WelcomeFlow({
 
   return (
     <div
-      className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]"
+      className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-brand-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]"
       style={spacerPx ? { paddingBottom: `calc(${spacerPx}px + env(safe-area-inset-bottom))` } : undefined}
     >
       <div className="w-full max-w-md bg-white md:bg-white rounded-3xl md:rounded-3xl p-6 md:p-8 mt-4 md:mt-0 shadow-xl">
@@ -405,7 +405,7 @@ function SearchStep({
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={t('searchPlaceholder')}
-          className="w-full rounded-2xl border-2 border-gray-200 py-4 px-5 text-base placeholder:text-gray-400 transition-shadow focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
+          className="w-full rounded-2xl border-2 border-gray-200 py-4 px-5 text-base placeholder:text-gray-400 transition-shadow focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
         {tooShort && (
           <p className="text-xs text-gray-400 mt-2">{t('minCharsHint')}</p>
@@ -437,7 +437,7 @@ function SearchStep({
                 <button
                   type="button"
                   onClick={() => onSelect(r)}
-                  className="w-full text-left rounded-2xl border-2 border-gray-200 bg-white hover:border-purple-400 hover:bg-purple-50 transition-all p-4 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
+                  className="w-full text-left rounded-2xl border-2 border-gray-200 bg-white hover:border-brand-400 hover:bg-brand-50 transition-all p-4 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                 >
                   <span className="flex items-center gap-2 font-semibold text-gray-800">
                     <span>
@@ -446,7 +446,7 @@ function SearchStep({
                     {r.type === 'coach' && (
                       <span
                         data-testid="welcome-coach-badge"
-                        className="inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 text-xs font-semibold text-purple-700"
+                        className="inline-flex items-center rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700"
                       >
                         {t('coachBadge')}
                       </span>
@@ -478,7 +478,7 @@ function SearchStep({
             onClick={onTrial}
             disabled={trialLoading}
             data-testid="welcome-trial-cta"
-            className="w-full rounded-2xl p-4 text-left bg-purple-600 text-white border-b-4 border-purple-800 hover:bg-purple-500 active:border-b-2 active:translate-y-0.5 disabled:bg-gray-300 disabled:border-gray-400 disabled:active:border-b-4 disabled:active:translate-y-0 transition-all focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2"
+            className="w-full rounded-2xl p-4 text-left bg-brand-600 text-white border-b-4 border-brand-800 hover:bg-brand-500 active:border-b-2 active:translate-y-0.5 disabled:bg-gray-300 disabled:border-gray-400 disabled:active:border-b-4 disabled:active:translate-y-0 transition-all focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2"
           >
             <span className="flex items-center justify-between gap-3">
               <span className="font-bold uppercase tracking-wide whitespace-nowrap text-[clamp(0.75rem,3.8vw,1rem)]">
@@ -531,7 +531,7 @@ function ConfirmStep({
         {selected.type === 'coach' && (
           <span
             data-testid="welcome-confirm-coach-badge"
-            className="mt-2 inline-flex items-center rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700"
+            className="mt-2 inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700"
           >
             {t('coachBadge')}
           </span>
@@ -556,7 +556,7 @@ function ConfirmStep({
         type="button"
         onClick={onYes}
         disabled={verifying}
-        className="mt-6 w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-300 disabled:border-gray-400 rounded-2xl py-4 font-bold uppercase tracking-wide text-white border-b-4 border-purple-800 active:border-b-2 active:translate-y-0.5 transition-all focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2"
+        className="mt-6 w-full bg-brand-600 hover:bg-brand-700 disabled:bg-gray-300 disabled:border-gray-400 rounded-2xl py-4 font-bold uppercase tracking-wide text-white border-b-4 border-brand-800 active:border-b-2 active:translate-y-0.5 transition-all focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2"
       >
         {verifying ? t('verifying') : t('confirmYes')}
       </button>
@@ -564,7 +564,7 @@ function ConfirmStep({
         type="button"
         onClick={onBack}
         disabled={verifying}
-        className="mt-3 w-full rounded-2xl py-3 font-semibold text-gray-500 hover:text-gray-700 disabled:text-gray-300 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 transition-all"
+        className="mt-3 w-full rounded-2xl py-3 font-semibold text-gray-500 hover:text-gray-700 disabled:text-gray-300 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 transition-all"
       >
         {t('confirmBack')}
       </button>

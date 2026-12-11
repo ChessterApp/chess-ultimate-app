@@ -1,14 +1,16 @@
 import { CHESSTER_ROSTER, type Bot, type BotEngine, type BotRoster, type BotTier, type TierWorld } from './bots'
+import { BRAND_HEX } from '@/theme/brand'
 
 /** Chess Empire branded world (royal purple + gold) for the coach section. */
 export const EMPIRE_COACH_WORLD: TierWorld = {
   key: 'empireCoaches',
   emoji: '👑',
-  scenery: { primary: '#9333EA', secondary: '#6B21A8', accent: '#FBBF24' },
-  headerGradient: 'linear-gradient(135deg, #6B21A8 0%, #9333EA 100%)',
-  screenGradient: 'linear-gradient(160deg, #6B21A8 0%, #9333EA 55%, #D8B4FE 100%)',
+  scenery: { primary: BRAND_HEX[600], secondary: BRAND_HEX[800], accent: '#FBBF24' },
+  headerGradient: `linear-gradient(135deg, ${BRAND_HEX[800]} 0%, ${BRAND_HEX[600]} 100%)`,
+  screenGradient: `linear-gradient(160deg, ${BRAND_HEX[800]} 0%, ${BRAND_HEX[600]} 55%, ${BRAND_HEX[300]} 100%)`,
   deco: ['👑', '♟️', '⭐'],
-  frame: { main: '#9333EA', deep: '#6B21A8', tint: '#F7F0FF' },
+  // Hex, not CSS vars: callers append alpha suffixes (`${deep}5C`).
+  frame: { main: BRAND_HEX[600], deep: BRAND_HEX[800], tint: '#F7F0FF' },
 }
 
 /** Same rating bands as the Chesster tiers. */

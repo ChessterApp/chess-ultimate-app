@@ -143,7 +143,7 @@ export async function flashIncorrectSquare(
  * Create confetti particles for celebration
  */
 export function spawnConfetti(containerElement: HTMLElement, count: number = 30): void {
-  const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'];
+  const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', 'var(--brand-alt-500)'];
 
   for (let i = 0; i < count; i++) {
     const confetti = document.createElement('div');

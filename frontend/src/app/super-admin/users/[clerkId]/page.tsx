@@ -182,7 +182,7 @@ export default function SuperAdminUserDetailPage() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <Link href="/super-admin/users" className="text-sm text-purple-600 hover:underline">
+          <Link href="/super-admin/users" className="text-sm text-brand-600 hover:underline">
             ← Back to users
           </Link>
           <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-gray-100">
@@ -204,7 +204,7 @@ export default function SuperAdminUserDetailPage() {
       </div>
 
       {feedback && (
-        <div className="rounded-md border border-purple-200 bg-purple-50 dark:bg-purple-900/20 px-3 py-2 text-sm text-purple-800 dark:text-purple-200">
+        <div className="rounded-md border border-brand-200 bg-brand-50 dark:bg-brand-900/20 px-3 py-2 text-sm text-brand-800 dark:text-brand-200">
           {feedback}
         </div>
       )}
@@ -283,7 +283,7 @@ export default function SuperAdminUserDetailPage() {
             <button
               type="button"
               onClick={() => setSuspendOpen(true)}
-              className="rounded-md bg-purple-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-purple-700"
+              className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
             >
               Suspend
             </button>
@@ -299,7 +299,7 @@ export default function SuperAdminUserDetailPage() {
             type="button"
             disabled={actionState === 'pending'}
             onClick={handleImpersonate}
-            className="rounded-md border border-purple-600 px-3 py-1.5 text-sm font-medium text-purple-700 hover:bg-purple-50 dark:hover:bg-purple-900/20 disabled:opacity-60"
+            className="rounded-md border border-brand-600 px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/20 disabled:opacity-60"
           >
             View as user (read-only)
           </button>
@@ -330,7 +330,7 @@ export default function SuperAdminUserDetailPage() {
               type="button"
               disabled={!suspendReason.trim() || actionState === 'pending'}
               onClick={handleSuspend}
-              className="rounded-md bg-purple-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-60"
+              className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
             >
               Confirm suspend
             </button>

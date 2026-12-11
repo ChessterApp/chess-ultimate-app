@@ -30,7 +30,7 @@ export default function MembershipPaused() {
       className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center gap-4 px-4 py-10 text-center"
       data-testid="membership-paused"
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-300">
+      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300">
         <PauseCircle className="h-7 w-7" />
       </div>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
@@ -46,7 +46,7 @@ export default function MembershipPaused() {
       {policy.upgradePath && (
         <Link
           href={policy.upgradePath}
-          className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-purple-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+          className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
         >
           {t(isExpired ? 'keepGoingCta' : 'continueCta')}
         </Link>

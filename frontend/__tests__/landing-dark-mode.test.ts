@@ -15,7 +15,7 @@ describe('landing page dark-mode repaint fix', () => {
 
   it('keeps the blanket html.dark overrides intact (other pages depend on them)', () => {
     expect(css).toMatch(/html\.dark \.bg-white \{ background-color: #1a1a1a !important; \}/)
-    expect(css).toMatch(/html\.dark \.text-purple-700 \{ color: #a78bfa !important; \}/)
+    expect(css).toMatch(/html\.dark \.text-brand-700 \{ color: var\(--brand-alt-400\) !important; \}/)
   })
 
   // Every blanket-overridden utility class actually used on the landing page
@@ -27,11 +27,11 @@ describe('landing page dark-mode repaint fix', () => {
     'text-gray-800': /html\.dark \.landing-light \.text-gray-800 \{ color: #1f2937 !important; \}/,
     'text-gray-600': /html\.dark \.landing-light \.text-gray-600 \{ color: #4b5563 !important; \}/,
     'text-gray-400': /html\.dark \.landing-light \.text-gray-400 \{ color: #9ca3af !important; \}/,
-    'text-purple-700': /html\.dark \.landing-light \.text-purple-700 \{ color: #7e22ce !important; \}/,
-    'text-purple-600': /html\.dark \.landing-light \.text-purple-600 \{ color: #9333ea !important; \}/,
+    'text-brand-700': /html\.dark \.landing-light \.text-brand-700 \{ color: var\(--brand-hex-700\) !important; \}/,
+    'text-brand-600': /html\.dark \.landing-light \.text-brand-600 \{ color: var\(--brand-hex-600\) !important; \}/,
     'border-gray-100': /html\.dark \.landing-light \.border-gray-100 \{ border-color: #f3f4f6 !important; \}/,
-    'border-purple-200': /html\.dark \.landing-light \.border-purple-200 \{ border-color: #e9d5ff !important; \}/,
-    'from-purple-600': /html\.dark \.landing-light \.from-purple-600 \{ --tw-gradient-from: #9333ea !important; \}/,
+    'border-brand-200': /html\.dark \.landing-light \.border-brand-200 \{ border-color: var\(--brand-hex-200\) !important; \}/,
+    'from-brand-600': /html\.dark \.landing-light \.from-brand-600 \{ --tw-gradient-from: var\(--brand-hex-600\) !important; \}/,
   }
 
   for (const [cls, re] of Object.entries(counters)) {

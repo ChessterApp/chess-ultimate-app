@@ -63,15 +63,15 @@ export default function PlanPicker() {
               className={`relative flex items-center justify-between rounded-2xl border-2 p-4 text-left transition-all ${
                 isYearly
                   ? isSelected
-                    ? 'border-purple-500 bg-purple-50 scale-[1.02] shadow-md'
-                    : 'border-purple-300 bg-purple-50/50'
+                    ? 'border-brand-500 bg-brand-50 scale-[1.02] shadow-md'
+                    : 'border-brand-300 bg-brand-50/50'
                   : isSelected
-                    ? 'border-purple-400 bg-white shadow-sm'
+                    ? 'border-brand-400 bg-white shadow-sm'
                     : 'border-gray-200 bg-white'
               }`}
             >
               {isYearly && (
-                <span className="absolute -top-2.5 right-4 rounded-full bg-purple-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="absolute -top-2.5 right-4 rounded-full bg-brand-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
                   {t('upgrade.bestValue')}
                 </span>
               )}
@@ -80,7 +80,7 @@ export default function PlanPicker() {
                   {t(`upgrade.${key}`)}
                 </div>
                 {isYearly && (
-                  <div className="mt-0.5 text-xs font-medium text-purple-600">
+                  <div className="mt-0.5 text-xs font-medium text-brand-600">
                     {t('upgrade.perMonth')}
                   </div>
                 )}
@@ -97,7 +97,7 @@ export default function PlanPicker() {
         type="button"
         onClick={handleSubscribe}
         disabled={loading}
-        className={`w-full rounded-full bg-purple-600 px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95 ${
+        className={`w-full rounded-full bg-brand-600 px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95 ${
           loading ? 'cursor-wait opacity-60' : ''
         }`}
       >

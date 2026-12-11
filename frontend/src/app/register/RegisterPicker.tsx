@@ -53,7 +53,7 @@ export default function RegisterPicker({ branches, online }: RegisterPickerProps
   };
 
   return (
-    <div className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-purple-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
+    <div className="flex flex-col items-center justify-start pt-16 md:justify-center md:pt-0 min-h-screen bg-brand-600 md:bg-gray-50 px-4 pb-[env(safe-area-inset-bottom)]">
       <div className="w-full max-w-md bg-white rounded-3xl p-6 md:p-8 mt-4 md:mt-0 shadow-xl">
         {/* Tenant-aware branding */}
         <div className="text-center mb-6">
@@ -89,7 +89,7 @@ export default function RegisterPicker({ branches, online }: RegisterPickerProps
                 {t('contactLabel')}:{' '}
                 <a
                   href={`mailto:${branding.contactEmail}`}
-                  className="text-purple-600 font-bold hover:underline"
+                  className="text-brand-600 font-bold hover:underline"
                 >
                   {branding.contactEmail}
                 </a>
@@ -112,7 +112,7 @@ export default function RegisterPicker({ branches, online }: RegisterPickerProps
                 aria-pressed={selectedToken === branch.token}
                 className={`block w-full text-center rounded-2xl py-4 px-4 font-bold transition-all border-2 ${
                   selectedToken === branch.token
-                    ? 'border-purple-600 ring-2 ring-purple-600 bg-purple-50 text-purple-700'
+                    ? 'border-brand-600 ring-2 ring-brand-600 bg-brand-50 text-brand-700'
                     : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300'
                 }`}
               >
@@ -125,9 +125,9 @@ export default function RegisterPicker({ branches, online }: RegisterPickerProps
                 href={`/welcome/${encodeURIComponent(online.token)}`}
                 onClick={(e) => handleSelect(e, online.token)}
                 aria-pressed={selectedToken === online.token}
-                className={`block w-full rounded-2xl p-4 text-left bg-purple-600 text-white border-b-4 border-purple-800 hover:bg-purple-500 active:border-b-2 active:translate-y-0.5 transition-all ${
+                className={`block w-full rounded-2xl p-4 text-left bg-brand-600 text-white border-b-4 border-brand-800 hover:bg-brand-500 active:border-b-2 active:translate-y-0.5 transition-all ${
                   selectedToken === online.token
-                    ? 'ring-2 ring-purple-600 ring-offset-2'
+                    ? 'ring-2 ring-brand-600 ring-offset-2'
                     : ''
                 }`}
               >
@@ -143,7 +143,7 @@ export default function RegisterPicker({ branches, online }: RegisterPickerProps
         {/* Custom footer with sign-in link (mirrors the sign-in page footer) */}
         <div className="text-center mt-4">
           <span className="text-gray-400 text-sm">{tGlobal('auth.haveAccount')} </span>
-          <a href="/sign-in" className="text-purple-600 font-bold text-sm hover:underline">
+          <a href="/sign-in" className="text-brand-600 font-bold text-sm hover:underline">
             {tGlobal('common.signIn')}
           </a>
         </div>

@@ -38,7 +38,7 @@ import { SearchIcon, Star, Trash2, FolderOpen, Plus, Pencil, CopyIcon, Grid3x3 }
 type ResultFilter = '' | '1-0' | '0-1' | '1/2-1/2';
 
 const SHARED_PER_PAGE = 20;
-const ACCENT = '#7c3aed';
+const ACCENT = 'var(--brand-alt-600)';
 
 interface SharedCollectionResponse {
   games: UserGame[];
@@ -529,7 +529,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
               color: ACCENT,
               borderColor: ACCENT,
               whiteSpace: 'nowrap',
-              '&:hover': { borderColor: '#6d28d9', bgcolor: 'rgba(124,58,237,0.06)' },
+              '&:hover': { borderColor: 'var(--brand-alt-700)', bgcolor: 'color-mix(in srgb, var(--brand-alt-600) 6%, transparent)' },
             }}
           >
             {t('myGames.addGame')}

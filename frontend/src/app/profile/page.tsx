@@ -159,7 +159,7 @@ export default function ProfilePage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={profile.rank.icon_url} alt="" className="w-9 h-9 object-contain" />
                     ) : (
-                      <Crown className="h-8 w-8 text-purple-600" aria-hidden />
+                      <Crown className="h-8 w-8 text-brand-600" aria-hidden />
                     )}
                     <div>
                       <div className="text-xs uppercase tracking-wide text-gray-400">
@@ -174,7 +174,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="h-3 w-full rounded-full bg-gray-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-purple-600 transition-all"
+                    className="h-full rounded-full bg-brand-600 transition-all"
                     style={{ width: `${profile.rank_progress.pct}%` }}
                   />
                 </div>
@@ -203,16 +203,16 @@ export default function ProfilePage() {
               <h2 className="text-lg font-bold text-gray-900 mb-1">{t('profile.yourStats')}</h2>
               <p className="text-xs text-gray-400 mb-4">{t('gamification.sinceLaunch')}</p>
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-purple-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-purple-600">{profile.stats.tournaments_played}</div>
+                <div className="bg-brand-50 rounded-xl p-4 text-center">
+                  <div className="text-3xl font-bold text-brand-600">{profile.stats.tournaments_played}</div>
                   <div className="text-sm text-gray-600">{t('gamification.tournaments')}</div>
                 </div>
-                <div className="bg-purple-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-purple-600">{profile.stats.wins_total}</div>
+                <div className="bg-brand-50 rounded-xl p-4 text-center">
+                  <div className="text-3xl font-bold text-brand-600">{profile.stats.wins_total}</div>
                   <div className="text-sm text-gray-600">{t('gamification.wins')}</div>
                 </div>
-                <div className="bg-purple-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-purple-600">{profile.coins}</div>
+                <div className="bg-brand-50 rounded-xl p-4 text-center">
+                  <div className="text-3xl font-bold text-brand-600">{profile.coins}</div>
                   <div className="text-sm text-gray-600">{t('gamification.coins')}</div>
                 </div>
               </div>
@@ -224,14 +224,14 @@ export default function ProfilePage() {
                 href="/avatar"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <Palette className="h-8 w-8 mx-auto mb-1 text-purple-600" aria-hidden />
+                <Palette className="h-8 w-8 mx-auto mb-1 text-brand-600" aria-hidden />
                 <div className="font-semibold text-gray-900">{t('gamification.shop.customize')}</div>
               </Link>
               <Link
                 href="/shop"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <ShoppingBag className="h-8 w-8 mx-auto mb-1 text-purple-600" aria-hidden />
+                <ShoppingBag className="h-8 w-8 mx-auto mb-1 text-brand-600" aria-hidden />
                 <div className="font-semibold text-gray-900">{t('gamification.shop.title')}</div>
               </Link>
             </div>
@@ -247,7 +247,7 @@ export default function ProfilePage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={profile.legion.crest_url} alt="" className="w-10 h-10 mx-auto" />
                   ) : (
-                    <Shield className="h-8 w-8 mx-auto text-purple-600" aria-hidden />
+                    <Shield className="h-8 w-8 mx-auto text-brand-600" aria-hidden />
                   )}
                 </div>
                 <div className="font-semibold text-gray-900">
@@ -258,7 +258,7 @@ export default function ProfilePage() {
                 href="/cup"
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
-                <Trophy className="h-8 w-8 mx-auto mb-1 text-purple-600" aria-hidden />
+                <Trophy className="h-8 w-8 mx-auto mb-1 text-brand-600" aria-hidden />
                 <div className="font-semibold text-gray-900">{t('gamification.cup.title')}</div>
               </Link>
             </div>
@@ -266,7 +266,7 @@ export default function ProfilePage() {
             {/* Trophy case — «Зал славы» (§7.4) */}
             <div className="bg-white rounded-2xl shadow-md p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
-                <Trophy className="h-5 w-5 text-purple-600" aria-hidden /> {t('gamification.trophies.title')}
+                <Trophy className="h-5 w-5 text-brand-600" aria-hidden /> {t('gamification.trophies.title')}
               </h2>
               {profile.trophies.length === 0 ? (
                 <p className="text-sm text-gray-400">{t('gamification.trophies.empty')}</p>
@@ -275,7 +275,7 @@ export default function ProfilePage() {
                   {profile.trophies.map((tr) => (
                     <div
                       key={tr.item_id}
-                      className="rounded-xl border border-purple-200 bg-purple-50 p-3 flex flex-col items-center text-center"
+                      className="rounded-xl border border-brand-200 bg-brand-50 p-3 flex flex-col items-center text-center"
                     >
                       {tr.art_url && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -285,7 +285,7 @@ export default function ProfilePage() {
                         {locale === 'ru' ? tr.name_ru : locale === 'kz' ? tr.name_kk : tr.name_en}
                       </div>
                       {tr.acquisition_note && (
-                        <div className="text-xs text-purple-700 mt-1">{tr.acquisition_note}</div>
+                        <div className="text-xs text-brand-700 mt-1">{tr.acquisition_note}</div>
                       )}
                     </div>
                   ))}
@@ -296,7 +296,7 @@ export default function ProfilePage() {
             {/* Achievements strip (§9.1) */}
             <div className="bg-white rounded-2xl shadow-md p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
-                <Medal className="h-5 w-5 text-purple-600" aria-hidden /> {t('empire.achievementsTitle')}
+                <Medal className="h-5 w-5 text-brand-600" aria-hidden /> {t('empire.achievementsTitle')}
               </h2>
               {achievements.length === 0 ? (
                 <p className="text-sm text-gray-400">{t('empire.achievementsEmpty')}</p>

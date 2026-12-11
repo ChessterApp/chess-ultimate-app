@@ -64,8 +64,8 @@ export default function LegionPage() {
   return (
     <div className="max-w-2xl mx-auto p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Shield className="h-6 w-6 text-purple-600" aria-hidden /> {t('legion.title')}</h1>
-        <Link href="/cup" className="text-sm text-purple-600 font-medium">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Shield className="h-6 w-6 text-brand-600" aria-hidden /> {t('legion.title')}</h1>
+        <Link href="/cup" className="text-sm text-brand-600 font-medium">
           {t('cup.title')} →
         </Link>
       </div>
@@ -83,8 +83,8 @@ export default function LegionPage() {
           <div
             className="rounded-2xl p-5 mb-6 text-white"
             style={{
-              background: `linear-gradient(135deg, ${legion.legion.color_primary ?? '#7c3aed'}, ${
-                legion.legion.color_secondary ?? '#4c1d95'
+              background: `linear-gradient(135deg, ${legion.legion.color_primary ?? 'var(--brand-alt-600)'}, ${
+                legion.legion.color_secondary ?? 'var(--brand-alt-900)'
               })`,
             }}
           >
@@ -118,19 +118,19 @@ export default function LegionPage() {
               <div
                 key={m.student_id}
                 className={`flex items-center gap-3 rounded-xl border p-3 ${
-                  m.in_top_n ? 'border-purple-200 bg-purple-50' : 'border-gray-200 bg-white'
+                  m.in_top_n ? 'border-brand-200 bg-brand-50' : 'border-gray-200 bg-white'
                 } ${my && m.student_id === my.legion_id ? '' : ''}`}
               >
                 <div className="w-6 text-center font-bold text-gray-400">{m.place}</div>
                 <div className="flex-1 font-medium text-gray-900">
                   {m.name || `#${m.student_id.slice(0, 6)}`}
                   {m.in_top_n && (
-                    <span className="ml-2 text-xs font-semibold text-purple-600">
+                    <span className="ml-2 text-xs font-semibold text-brand-600">
                       {t('legion.top', { n: data.top_n })}
                     </span>
                   )}
                 </div>
-                <div className="font-bold text-purple-600">{m.season_points}</div>
+                <div className="font-bold text-brand-600">{m.season_points}</div>
               </div>
             ))}
           </div>

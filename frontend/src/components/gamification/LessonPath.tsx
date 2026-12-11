@@ -38,11 +38,11 @@ interface LessonPathProps {
 
 // One accent for every level — the level reads from its label and icon, not a hue.
 const pathColors = {
-  bg: 'bg-purple-600',
-  border: 'border-purple-500',
-  text: 'text-purple-600',
-  light: 'bg-purple-100',
-  glow: 'shadow-purple-400/50',
+  bg: 'bg-brand-600',
+  border: 'border-brand-500',
+  text: 'text-brand-600',
+  light: 'bg-brand-100',
+  glow: 'shadow-brand-400/50',
 };
 
 const levelIcons: Record<string, string> = {
@@ -125,7 +125,7 @@ export function LessonPath({ courses, courseSlug, ceilingHint, onCeilingLockClic
                         : 'M 100 0 C 100 24, 20 24, 20 48'
                       }
                       fill="none"
-                      stroke={isCompleted || isActive ? '#a78bfa' : '#d1d5db'}
+                      style={{ stroke: isCompleted || isActive ? 'var(--brand-alt-400)' : '#d1d5db' }}
                       strokeWidth="3"
                       strokeLinecap="round"
                       strokeDasharray={isActive ? '6 4' : 'none'}
@@ -182,7 +182,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
         className={`relative flex items-center justify-center w-20 h-20 rounded-full transition-all duration-300 ${
           course.isLocked
             ? isCeilingLocked
-              ? 'bg-purple-50 cursor-pointer border-4 border-purple-200 hover:scale-105 active:scale-95'
+              ? 'bg-brand-50 cursor-pointer border-4 border-brand-200 hover:scale-105 active:scale-95'
               : 'bg-gray-200 cursor-not-allowed border-4 border-gray-300'
             : isCompleted
             ? `${colors.bg} border-4 border-white shadow-lg`
@@ -221,7 +221,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
 
         {/* Icon content */}
         {course.isLocked ? (
-          <Lock className={`h-6 w-6 ${isCeilingLocked ? 'text-purple-500' : 'text-gray-400'}`} aria-hidden />
+          <Lock className={`h-6 w-6 ${isCeilingLocked ? 'text-brand-500' : 'text-gray-400'}`} aria-hidden />
         ) : isCompleted ? (
           <Crown className="h-8 w-8" aria-hidden />
         ) : (
@@ -238,7 +238,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
           <button
             type="button"
             onClick={onCeilingLockClick}
-            className="mt-1 text-xs font-medium text-purple-600 hover:underline"
+            className="mt-1 text-xs font-medium text-brand-600 hover:underline"
           >
             {ceilingHint}
           </button>

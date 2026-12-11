@@ -109,9 +109,9 @@ export function StreakBanner({
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                     day.isCompleted
-                      ? 'bg-purple-600 text-white'
+                      ? 'bg-brand-600 text-white'
                       : day.isToday
-                      ? 'bg-white text-gray-900 ring-2 ring-purple-500'
+                      ? 'bg-white text-gray-900 ring-2 ring-brand-500'
                       : 'bg-gray-100 text-gray-500'
                   }`}
                 >
@@ -130,7 +130,7 @@ function StreakFlame({ active }: { active: boolean }) {
   return (
     <div
       className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${
-        active ? 'bg-purple-100 text-purple-600' : 'bg-gray-100 text-gray-400'
+        active ? 'bg-brand-100 text-brand-600' : 'bg-gray-100 text-gray-400'
       }`}
     >
       <Flame className="w-6 h-6" aria-hidden />
@@ -140,7 +140,7 @@ function StreakFlame({ active }: { active: boolean }) {
 
 export function StreakMini({ streakDays }: { streakDays: number }) {
   return (
-    <div className={`flex items-center gap-1.5 font-semibold ${streakDays > 0 ? 'text-purple-600' : 'text-gray-400'}`}>
+    <div className={`flex items-center gap-1.5 font-semibold ${streakDays > 0 ? 'text-brand-600' : 'text-gray-400'}`}>
       <Flame className="w-5 h-5" aria-hidden />
       <span>{streakDays}</span>
     </div>

@@ -101,8 +101,8 @@ export function BottomNavigation({ className = '' }: BottomNavigationProps) {
               onTouchStart={href === '/play' ? warmMaiaLazy : undefined}
               className={`flex flex-col items-center justify-start pt-2 flex-1 min-w-0 px-0.5 h-full transition-colors ${
                 active
-                  ? 'text-purple-600'
-                  : 'text-gray-500 hover:text-gray-700 active:text-purple-500'
+                  ? 'text-brand-600'
+                  : 'text-gray-500 hover:text-gray-700 active:text-brand-500'
               }`}
             >
               {/* Outline when idle; bold stroke + soft fill when active. */}
@@ -155,7 +155,7 @@ export function FloatingActionButton({
   return (
     <button
       onClick={onClick}
-      className={`fixed bottom-20 right-4 z-40 flex items-center gap-2 bg-purple-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-purple-700 active:scale-95 transition-all md:bottom-4 ${className}`}
+      className={`fixed bottom-20 right-4 z-40 flex items-center gap-2 bg-brand-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-brand-700 active:scale-95 transition-all md:bottom-4 ${className}`}
     >
       {icon || (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

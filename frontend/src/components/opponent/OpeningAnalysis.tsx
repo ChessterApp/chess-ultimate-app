@@ -33,7 +33,7 @@ export default function OpeningAnalysis({ openings }: OpeningAnalysisProps) {
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
         <h3 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-purple-600" aria-hidden />
+          <BookOpen className="h-5 w-5 text-brand-600" aria-hidden />
           {t('openings.title')}
         </h3>
       </div>
@@ -44,7 +44,7 @@ export default function OpeningAnalysis({ openings }: OpeningAnalysisProps) {
           onClick={() => setActiveTab('white')}
           className={`flex-1 px-4 py-2 text-sm font-medium flex items-center justify-center gap-2 ${
             activeTab === 'white'
-              ? 'border-b-2 border-purple-500 text-purple-600 dark:text-purple-400'
+              ? 'border-b-2 border-brand-500 text-brand-600 dark:text-brand-400'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
           }`}
         >
@@ -55,7 +55,7 @@ export default function OpeningAnalysis({ openings }: OpeningAnalysisProps) {
           onClick={() => setActiveTab('black')}
           className={`flex-1 px-4 py-2 text-sm font-medium flex items-center justify-center gap-2 ${
             activeTab === 'black'
-              ? 'border-b-2 border-purple-500 text-purple-600 dark:text-purple-400'
+              ? 'border-b-2 border-brand-500 text-brand-600 dark:text-brand-400'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
           }`}
         >

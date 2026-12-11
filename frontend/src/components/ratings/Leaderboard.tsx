@@ -59,7 +59,7 @@ export default function Leaderboard({ entries, loading, className = '' }: Leader
             </thead>
             <tbody>
               {entries.map((entry, i) => (
-                <tr key={entry.user_id} className={`border-b border-gray-100 dark:border-gray-700 last:border-0 ${i < 3 ? 'bg-purple-50/50 dark:bg-purple-900/10' : ''}`}>
+                <tr key={entry.user_id} className={`border-b border-gray-100 dark:border-gray-700 last:border-0 ${i < 3 ? 'bg-brand-50/50 dark:bg-brand-900/10' : ''}`}>
                   <td className="px-4 py-3 font-medium text-gray-900 dark:text-gray-100">{i + 1}</td>
                   <td className="px-4 py-3 text-gray-900 dark:text-gray-100">
                     {entry.player_name || entry.user_id}

@@ -158,7 +158,7 @@ export function SchoolOnboardingShell({
           type="button"
           disabled={!canAdvance}
           onClick={handleNext}
-          className="inline-flex items-center justify-center rounded-lg bg-purple-600 px-5 py-3 text-white font-semibold hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed min-h-[44px]"
+          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-white font-semibold hover:bg-brand-700 disabled:bg-gray-300 disabled:cursor-not-allowed min-h-[44px]"
         >
           {resolvedNextLabel}
         </button>

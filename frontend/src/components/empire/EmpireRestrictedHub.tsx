@@ -80,7 +80,7 @@ export default function EmpireRestrictedHub({
         <div className="space-y-3">
           <Link
             href={policy.upgradePath}
-            className="inline-flex w-full items-center justify-center rounded-full bg-purple-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-base font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
           >
             {t(isFrozen ? 'continueCta' : 'keepGoingCta')}
           </Link>

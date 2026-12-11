@@ -189,7 +189,7 @@ export default function AdminDomainPage() {
 
       {/* State 2: Pending verification */}
       {state.domain && state.status === 'pending' && (
-        <div className="max-w-3xl rounded-xl border border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-purple-900/10 p-6">
+        <div className="max-w-3xl rounded-xl border border-brand-300 dark:border-brand-700 bg-brand-50 dark:bg-brand-900/10 p-6">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">
             Awaiting DNS records
           </h2>

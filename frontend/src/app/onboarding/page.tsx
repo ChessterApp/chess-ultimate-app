@@ -347,7 +347,7 @@ function StepWelcome({ t, onNext }: { t: any; onNext: () => void }) {
       </div>
       <h1 className="text-3xl font-bold text-white">{t("welcome.title")}</h1>
       <p className="text-white/70 text-lg">{t("welcome.subtitle")}</p>
-      <button onClick={onNext} className="mt-4 bg-white text-purple-700 font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:scale-105 transition-transform active:scale-95">
+      <button onClick={onNext} className="mt-4 bg-white text-brand-700 font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:scale-105 transition-transform active:scale-95">
         {tAction("start")}
       </button>
       <p className="text-white/80 text-sm mt-4"><a href="/sign-in" className="text-white underline hover:text-white/90">{t("welcome.signIn")}</a></p>
@@ -359,7 +359,7 @@ function OptionCard({ icon, label, onClick, selected }: { icon: React.ReactNode;
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center justify-center gap-2 bg-white rounded-2xl p-4 min-h-[80px] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all ${selected ? "ring-2 ring-purple-500" : ""}`}
+      className={`flex flex-col items-center justify-center gap-2 bg-white rounded-2xl p-4 min-h-[80px] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all ${selected ? "ring-2 ring-brand-500" : ""}`}
     >
       <span className="text-2xl">{icon}</span>
       <span className="text-sm font-medium text-gray-800">{label}</span>
@@ -369,12 +369,12 @@ function OptionCard({ icon, label, onClick, selected }: { icon: React.ReactNode;
 
 function StepAttribution({ t, onSelect }: { t: any; onSelect: (v: string) => void }) {
   const options = [
-    { key: "socialMedia", icon: <Smartphone className="h-6 w-6 text-purple-600" /> },
-    { key: "friend", icon: <Users className="h-6 w-6 text-purple-600" /> },
-    { key: "appStore", icon: <Store className="h-6 w-6 text-purple-600" /> },
-    { key: "youtube", icon: <Youtube className="h-6 w-6 text-purple-600" /> },
-    { key: "ad", icon: <Megaphone className="h-6 w-6 text-purple-600" /> },
-    { key: "other", icon: <MessageCircle className="h-6 w-6 text-purple-600" /> },
+    { key: "socialMedia", icon: <Smartphone className="h-6 w-6 text-brand-600" /> },
+    { key: "friend", icon: <Users className="h-6 w-6 text-brand-600" /> },
+    { key: "appStore", icon: <Store className="h-6 w-6 text-brand-600" /> },
+    { key: "youtube", icon: <Youtube className="h-6 w-6 text-brand-600" /> },
+    { key: "ad", icon: <Megaphone className="h-6 w-6 text-brand-600" /> },
+    { key: "other", icon: <MessageCircle className="h-6 w-6 text-brand-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -390,9 +390,9 @@ function StepAttribution({ t, onSelect }: { t: any; onSelect: (v: string) => voi
 
 function StepExperience({ t, onSelect }: { t: any; onSelect: (v: string) => void }) {
   const levels = [
-    { key: "beginner", icon: <Sprout className="h-6 w-6 text-purple-600" /> },
+    { key: "beginner", icon: <Sprout className="h-6 w-6 text-brand-600" /> },
     { key: "intermediate", icon: "♟︎" },
-    { key: "advanced", icon: <Trophy className="h-6 w-6 text-purple-600" /> },
+    { key: "advanced", icon: <Trophy className="h-6 w-6 text-brand-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -514,7 +514,7 @@ function StepUsername({ t, answers, setAnswers, onNext }: { t: any; answers: any
             value={username}
             onChange={(e) => handleChange(e.target.value)}
             placeholder={t("username.placeholder")}
-            className="flex-1 text-lg font-medium text-gray-900 outline-none border-b-2 border-gray-200 focus:border-purple-500 pb-1 transition-colors"
+            className="flex-1 text-lg font-medium text-gray-900 outline-none border-b-2 border-gray-200 focus:border-brand-500 pb-1 transition-colors"
           />
         </div>
         {status === "checking" && (
@@ -529,13 +529,13 @@ function StepUsername({ t, answers, setAnswers, onNext }: { t: any; answers: any
           <p className="text-red-500 text-sm font-medium">{t("username.notFound")}</p>
         )}
         {status === "error" && (
-          <p className="text-purple-600 text-sm font-medium">{t("username.error")}</p>
+          <p className="text-brand-600 text-sm font-medium">{t("username.error")}</p>
         )}
       </div>
       <button
         onClick={onNext}
         disabled={status !== "found"}
-        className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:scale-100"
+        className="bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:scale-100"
       >
         {tAction("continue")}
       </button>
@@ -563,7 +563,7 @@ function StepRating({ t, answers, setAnswers, onNext }: { t: any; answers: any; 
         {!answers.noRating && (
           <>
             <div className="text-center mb-4">
-              <span className="text-5xl font-bold text-purple-700">{answers.eloRating}</span>
+              <span className="text-5xl font-bold text-brand-700">{answers.eloRating}</span>
               <p className="text-sm text-gray-500 mt-1">{getRatingLabel(answers.eloRating)}</p>
             </div>
             <input
@@ -573,7 +573,7 @@ function StepRating({ t, answers, setAnswers, onNext }: { t: any; answers: any; 
               step={50}
               value={answers.eloRating}
               onChange={(e) => setAnswers((a: any) => ({ ...a, eloRating: parseInt(e.target.value) }))}
-              className="w-full accent-purple-600"
+              className="w-full accent-brand-600"
             />
             <div className="flex justify-between text-xs text-gray-400 mt-1">
               <span>0</span><span>800</span><span>1600</span><span>2500</span>
@@ -585,12 +585,12 @@ function StepRating({ t, answers, setAnswers, onNext }: { t: any; answers: any; 
             type="checkbox"
             checked={answers.noRating}
             onChange={(e) => setAnswers((a: any) => ({ ...a, noRating: e.target.checked }))}
-            className="w-5 h-5 accent-purple-600"
+            className="w-5 h-5 accent-brand-600"
           />
           <span className="text-gray-700">{t("rating.noRating")}</span>
         </label>
       </div>
-      <button onClick={onNext} className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
+      <button onClick={onNext} className="bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
         {tAction("continue")}
       </button>
     </div>
@@ -604,8 +604,8 @@ function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: a
     { key: "openings", icon: "♗" },
     { key: "endgames", icon: "♜" },
     { key: "strategy", icon: "♛" },
-    { key: "timeManagement", icon: <Timer className="h-6 w-6 text-purple-600" /> },
-    { key: "calculation", icon: <Calculator className="h-6 w-6 text-purple-600" /> },
+    { key: "timeManagement", icon: <Timer className="h-6 w-6 text-brand-600" /> },
+    { key: "calculation", icon: <Calculator className="h-6 w-6 text-brand-600" /> },
   ];
   const toggle = (key: string) => {
     setAnswers((a: any) => ({
@@ -623,11 +623,11 @@ function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: a
             <button
               key={a.key}
               onClick={() => toggle(a.key)}
-              className={`flex flex-col items-center justify-center gap-2 bg-white rounded-2xl p-4 min-h-[80px] shadow-md transition-all ${sel ? "ring-2 ring-purple-500" : ""}`}
+              className={`flex flex-col items-center justify-center gap-2 bg-white rounded-2xl p-4 min-h-[80px] shadow-md transition-all ${sel ? "ring-2 ring-brand-500" : ""}`}
             >
               <span className="text-2xl">{a.icon}</span>
               <span className="text-sm font-medium text-gray-800">{t(`focus.${a.key}`)}</span>
-              {sel && <span className="text-purple-600 text-xs">✓</span>}
+              {sel && <span className="text-brand-600 text-xs">✓</span>}
             </button>
           );
         })}
@@ -635,7 +635,7 @@ function StepFocusAreas({ t, answers, setAnswers, onNext }: { t: any; answers: a
       <button
         onClick={onNext}
         disabled={answers.focusAreas.length === 0}
-        className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:scale-100"
+        className="bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:scale-100"
       >
         {tAction("continue")}
       </button>
@@ -661,10 +661,10 @@ function StepChallenge({ t, onSelect }: { t: any; onSelect: (v: string) => void 
 
 function StepPracticeTime({ t, onSelect }: { t: any; onSelect: (v: string) => void }) {
   const items = [
-    { key: "5min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
-    { key: "10min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
-    { key: "15min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
-    { key: "30min", icon: <AlarmClock className="h-6 w-6 text-purple-600" /> },
+    { key: "5min", icon: <AlarmClock className="h-6 w-6 text-brand-600" /> },
+    { key: "10min", icon: <AlarmClock className="h-6 w-6 text-brand-600" /> },
+    { key: "15min", icon: <AlarmClock className="h-6 w-6 text-brand-600" /> },
+    { key: "30min", icon: <AlarmClock className="h-6 w-6 text-brand-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -691,18 +691,18 @@ function StepGoal({ t, answers, onSelect }: { t: any; answers: any; onSelect: (v
 
   // 4th option: beginners get "Learn fundamentals", 1800+ get "Become titled player", middle get "Compete in tournaments"
   const fourthOption = rating >= 1800
-    ? { key: "titledPlayer", icon: <Crown className="h-6 w-6 text-purple-600" /> }
+    ? { key: "titledPlayer", icon: <Crown className="h-6 w-6 text-brand-600" /> }
     : rating < 800
-      ? { key: "learnFundamentals", icon: <BookOpen className="h-6 w-6 text-purple-600" /> }
-      : { key: "tournaments", icon: <Trophy className="h-6 w-6 text-purple-600" /> };
+      ? { key: "learnFundamentals", icon: <BookOpen className="h-6 w-6 text-brand-600" /> }
+      : { key: "tournaments", icon: <Trophy className="h-6 w-6 text-brand-600" /> };
 
   const items = [
-    { key: "beatFriends", icon: <Users className="h-6 w-6 text-purple-600" /> },
+    { key: "beatFriends", icon: <Users className="h-6 w-6 text-brand-600" /> },
     hasNoRating
-      ? { key: "internationalRating", icon: <TrendingUp className="h-6 w-6 text-purple-600" /> }
-      : { key: "gainRating", icon: <TrendingUp className="h-6 w-6 text-purple-600" />, dynamic: true },
+      ? { key: "internationalRating", icon: <TrendingUp className="h-6 w-6 text-brand-600" /> }
+      : { key: "gainRating", icon: <TrendingUp className="h-6 w-6 text-brand-600" />, dynamic: true },
     fourthOption,
-    { key: "masterStrategy", icon: <Brain className="h-6 w-6 text-purple-600" /> },
+    { key: "masterStrategy", icon: <Brain className="h-6 w-6 text-brand-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -795,7 +795,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
 
       {status === "loading" && (
         <div className="bg-white rounded-2xl p-10 shadow-md w-full flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
           <p className="text-gray-500 font-medium">{t("puzzle.loading")}</p>
         </div>
       )}
@@ -806,7 +806,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
           <p className="text-gray-500 font-medium">{t("puzzle.error")}</p>
           <button
             onClick={onNext}
-            className="bg-purple-600 text-white font-bold py-3 px-8 rounded-full shadow hover:scale-105 active:scale-95 transition-transform"
+            className="bg-brand-600 text-white font-bold py-3 px-8 rounded-full shadow hover:scale-105 active:scale-95 transition-transform"
           >
             {tAction("continue")}
           </button>
@@ -834,7 +834,7 @@ function StepPuzzle({ t, answers, onNext }: { t: any; answers: any; onNext: () =
       {status === "solved" && (
         <button
           onClick={onNext}
-          className="bg-white text-purple-700 font-bold text-lg py-4 px-10 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform"
+          className="bg-white text-brand-700 font-bold text-lg py-4 px-10 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform"
         >
           {tAction("continue")}
         </button>
@@ -924,7 +924,7 @@ function StepSkillProfile({ t, answers, onNext }: { t: any; answers: any; onNext
             </div>
             <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-purple-600 rounded-full transition-all duration-1000 ease-out"
+                className="h-full bg-brand-600 rounded-full transition-all duration-1000 ease-out"
                 style={{
                   width: animated ? `${s.value}%` : "0%",
                   transitionDelay: `${i * 150}ms`,
@@ -961,7 +961,7 @@ function StepSkillProfile({ t, answers, onNext }: { t: any; answers: any; onNext
           {mascotMessage}
         </div>
       </div>
-      <button onClick={onNext} className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
+      <button onClick={onNext} className="bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
         {tAction("continue")}
       </button>
     </div>
@@ -998,7 +998,7 @@ function StepOpeningDNAGate({ t, answers, isLoading, onNext }: { t: any; answers
       <p className="text-white/80 text-base max-w-xs">
         {t("openingDNA.fallback") || "We couldn't fetch your games, but don't worry — we'll personalize your experience as you play!"}
       </p>
-      <button onClick={onNext} className="w-full bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
+      <button onClick={onNext} className="w-full bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
         {tAction("continue")}
       </button>
     </div>
@@ -1091,7 +1091,7 @@ function StepOpeningDNA({ t, answers, onNext }: { t: any; answers: any; onNext: 
               </div>
               <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-purple-500 rounded-full transition-all duration-1000 ease-out"
+                  className="h-full bg-brand-500 rounded-full transition-all duration-1000 ease-out"
                   style={{
                     width: `${displayValues[offset + i]}%`,
                     transitionDelay: `${i * 200}ms`,
@@ -1114,7 +1114,7 @@ function StepOpeningDNA({ t, answers, onNext }: { t: any; answers: any; onNext: 
       {renderSection(t("openingDNA.asWhite"), "♔", whiteOpenings, bestWhite, worstWhite, 0, phase >= 1)}
       {renderSection(t("openingDNA.asBlack"), "♚", blackOpenings, bestBlack, worstBlack, whiteOpenings.length, phase >= 2)}
       <div className={`transition-all duration-700 ${phase >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-        <button onClick={onNext} className="w-full bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
+        <button onClick={onNext} className="w-full bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
           {tAction("continue")}
         </button>
       </div>
@@ -1164,7 +1164,7 @@ function StepBuildingPlan({ t, answers, onComplete, isFetchingGames = false }: {
       {/* Progress bar */}
       <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
         <div
-          className="h-full bg-purple-400 rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-brand-400 rounded-full transition-all duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -1172,7 +1172,7 @@ function StepBuildingPlan({ t, answers, onComplete, isFetchingGames = false }: {
       <div className="w-full space-y-4">
         {items.map((label, i) => (
           <div key={i} className={`flex items-center gap-3 transition-all duration-500 ${i < completed ? "opacity-100" : "opacity-50"}`}>
-            <span className="text-2xl">{i < completed ? <CircleCheck className="h-6 w-6 text-purple-600" /> : <Hourglass className="h-6 w-6 text-gray-400" />}</span>
+            <span className="text-2xl">{i < completed ? <CircleCheck className="h-6 w-6 text-brand-600" /> : <Hourglass className="h-6 w-6 text-gray-400" />}</span>
             <span className={`font-medium ${i < completed ? "text-green-300" : "text-white/50"}`}>
               {label}
             </span>
@@ -1272,7 +1272,7 @@ function StepCustomPlan({ t, answers, onStart }: { t: any; answers: any; onStart
             <div className="p-4 flex items-center gap-3">
               <span className="text-2xl">{w.icon}</span>
               <div>
-                <div className="text-xs text-purple-600 font-bold">{w.label}</div>
+                <div className="text-xs text-brand-600 font-bold">{w.label}</div>
                 <div className="font-bold text-gray-900">{w.title}</div>
               </div>
             </div>
@@ -1310,7 +1310,7 @@ function StepPaywall1({ t, onNext }: { t: any; onNext: () => void }) {
         </div>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">{t("paywall1.title")}</h2>
         <p className="text-gray-500 mb-6">{t("paywall1.subtitle")}</p>
-        <button onClick={onNext} className="w-full bg-purple-600 text-white font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
+        <button onClick={onNext} className="w-full bg-brand-600 text-white font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
           {t("paywall1.button")}
         </button>
         <p className="text-gray-400 text-xs mt-3">{t("paywall1.noPayment")}</p>
@@ -1322,9 +1322,9 @@ function StepPaywall1({ t, onNext }: { t: any; onNext: () => void }) {
 function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
   const tAction = useTranslations("actions");
   const days = [
-    { key: "day1", icon: <CircleCheck className="h-6 w-6 text-purple-600" /> },
-    { key: "day2", icon: <Bell className="h-6 w-6 text-purple-600" /> },
-    { key: "day3", icon: <CreditCard className="h-6 w-6 text-purple-600" /> },
+    { key: "day1", icon: <CircleCheck className="h-6 w-6 text-brand-600" /> },
+    { key: "day2", icon: <Bell className="h-6 w-6 text-brand-600" /> },
+    { key: "day3", icon: <CreditCard className="h-6 w-6 text-brand-600" /> },
   ];
   return (
     <div className="flex-1 flex flex-col gap-6 justify-center">
@@ -1341,7 +1341,7 @@ function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
         ))}
       </div>
       <p className="text-center text-white/70 text-sm">{t("paywall2.noCharge")}</p>
-      <button onClick={onNext} className="bg-white text-purple-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
+      <button onClick={onNext} className="bg-white text-brand-700 font-bold text-lg py-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform">
         {tAction("continue")}
       </button>
     </div>
@@ -1416,16 +1416,16 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
               className={`relative rounded-2xl p-4 text-left transition-all border-2 ${
                 isYearly
                   ? isSelected
-                    ? "bg-purple-900/70 border-purple-400 scale-[1.02]"
-                    : "bg-purple-900/50 border-purple-500/50"
+                    ? "bg-brand-900/70 border-brand-400 scale-[1.02]"
+                    : "bg-brand-900/50 border-brand-500/50"
                   : isSelected
-                    ? "bg-white/10 border-purple-400"
+                    ? "bg-white/10 border-brand-400"
                     : "bg-white/5 border-white/10 opacity-75"
               }`}
             >
               {/* Best value badge */}
               {isYearly && (
-                <span className="absolute -top-2.5 right-3 bg-purple-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                <span className="absolute -top-2.5 right-3 bg-brand-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                   {t("paywall.bestValue")}
                 </span>
               )}
@@ -1437,16 +1437,16 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
                       {t(`paywall.${plan.key}`)}
                     </span>
                     {isYearly && (
-                      <span className="bg-purple-500/40 text-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                      <span className="bg-brand-500/40 text-brand-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
                         {t("paywall.mostPopular")}
                       </span>
                     )}
                   </div>
                   {isYearly && (
-                    <p className="text-purple-200 text-xs mt-0.5">{t("paywall.perMonth")}</p>
+                    <p className="text-brand-200 text-xs mt-0.5">{t("paywall.perMonth")}</p>
                   )}
                   {isYearly && (
-                    <span className="inline-block mt-1 bg-white/10 text-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="inline-block mt-1 bg-white/10 text-brand-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {t("paywall.freeTrial")}
                     </span>
                   )}
@@ -1460,7 +1460,7 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
 
               {/* Selection indicator */}
               <div className={`absolute top-1/2 -translate-y-1/2 left-4 w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all ${
-                isSelected ? "border-white bg-purple-500 shadow-lg shadow-purple-500/50" : "border-white/30 bg-white/5"
+                isSelected ? "border-white bg-brand-500 shadow-lg shadow-brand-500/50" : "border-white/30 bg-white/5"
               }`}>
                 {isSelected && (
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

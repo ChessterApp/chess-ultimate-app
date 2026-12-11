@@ -208,7 +208,7 @@ export default function SuperAdminSchoolDetailPage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <Link href="/super-admin/schools" className="text-sm text-purple-600 hover:underline">
+        <Link href="/super-admin/schools" className="text-sm text-brand-600 hover:underline">
           ← Back to schools
         </Link>
         <div className="text-red-600">{error}</div>
@@ -224,7 +224,7 @@ export default function SuperAdminSchoolDetailPage() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <Link href="/super-admin/schools" className="text-sm text-purple-600 hover:underline">
+          <Link href="/super-admin/schools" className="text-sm text-brand-600 hover:underline">
             ← Back to schools
           </Link>
           <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-gray-100">
@@ -240,7 +240,7 @@ export default function SuperAdminSchoolDetailPage() {
                 type="button"
                 onClick={handleClerkSync}
                 disabled={clerkSyncing}
-                className="rounded-md border border-purple-600 px-2 py-0.5 text-xs font-medium text-purple-700 hover:bg-purple-50 dark:hover:bg-purple-900/20 disabled:opacity-60"
+                className="rounded-md border border-brand-600 px-2 py-0.5 text-xs font-medium text-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/20 disabled:opacity-60"
               >
                 {clerkSyncing ? 'Syncing…' : 'Sync to Clerk'}
               </button>
@@ -251,7 +251,7 @@ export default function SuperAdminSchoolDetailPage() {
       </div>
 
       {feedback && (
-        <div className="rounded-md border border-purple-200 bg-purple-50 dark:bg-purple-900/20 px-3 py-2 text-sm text-purple-800 dark:text-purple-200">
+        <div className="rounded-md border border-brand-200 bg-brand-50 dark:bg-brand-900/20 px-3 py-2 text-sm text-brand-800 dark:text-brand-200">
           {feedback}
         </div>
       )}
@@ -274,7 +274,7 @@ export default function SuperAdminSchoolDetailPage() {
             <button
               type="button"
               onClick={() => setSuspendOpen(true)}
-              className="rounded-full bg-purple-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-purple-700"
+              className="rounded-full bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
             >
               Suspend
             </button>
@@ -286,7 +286,7 @@ export default function SuperAdminSchoolDetailPage() {
               setPromoteReason('');
               setPromoteOpen(true);
             }}
-            className="rounded-md border border-purple-600 px-3 py-1.5 text-sm font-medium text-purple-700 hover:bg-purple-50 dark:hover:bg-purple-900/20"
+            className="rounded-md border border-brand-600 px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/20"
           >
             Promote owner
           </button>
@@ -302,7 +302,7 @@ export default function SuperAdminSchoolDetailPage() {
               onClick={() => setTab(key)}
               className={`px-1 py-2 text-sm font-medium capitalize border-b-2 transition-colors ${
                 tab === key
-                  ? 'border-purple-600 text-purple-700 dark:text-purple-300'
+                  ? 'border-brand-600 text-brand-700 dark:text-brand-300'
                   : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
               }`}
             >
@@ -405,7 +405,7 @@ export default function SuperAdminSchoolDetailPage() {
                           setPromoteReason('');
                           setPromoteOpen(true);
                         }}
-                        className="text-purple-600 hover:underline text-xs"
+                        className="text-brand-600 hover:underline text-xs"
                       >
                         Promote →
                       </button>
@@ -576,7 +576,7 @@ function StatusBadge({ status }: { status: string }) {
     status === 'suspended'
       ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-200'
       : status === 'trial'
-      ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-200'
+      ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-200'
       : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200';
   return (
     <span className={`rounded-full px-3 py-1 text-xs font-semibold ${tone}`}>{status}</span>
@@ -604,9 +604,9 @@ function ClerkSyncBadge({ clerkOrgId }: { clerkOrgId: string | null | undefined 
 function RoleBadge({ role }: { role: string }) {
   const tone =
     role === 'owner'
-      ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-200'
+      ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-200'
       : role === 'admin'
-      ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-200'
+      ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-200'
       : role === 'teacher'
       ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200'
       : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300';
@@ -657,10 +657,10 @@ function ModalActions({
 }) {
   const tone =
     confirmTone === 'warning'
-      ? 'bg-purple-600 hover:bg-purple-700'
+      ? 'bg-brand-600 hover:bg-brand-700'
       : confirmTone === 'success'
       ? 'bg-green-600 hover:bg-green-700'
-      : 'bg-purple-600 hover:bg-purple-700';
+      : 'bg-brand-600 hover:bg-brand-700';
   return (
     <div className="mt-3 flex justify-end gap-2">
       <button

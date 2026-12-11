@@ -977,7 +977,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                   px: 1,
                   "&:hover": {
                     borderColor: "primary.main",
-                    backgroundColor: "rgba(156, 39, 176, 0.1)",
+                    backgroundColor: "color-mix(in srgb, var(--brand-md-500) 10%, transparent)",
                   }
                 }}
               >
@@ -1150,14 +1150,14 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                             onClick={() => savePositionToLibrary(message)}
                             disabled={isPositionSaved(message.fen)}
                             sx={{
-                              color: isPositionSaved(message.fen) ? "rgba(156, 39, 176, 0.5)" : "rgba(255, 255, 255, 0.7)",
+                              color: isPositionSaved(message.fen) ? "color-mix(in srgb, var(--brand-md-500) 50%, transparent)" : "rgba(255, 255, 255, 0.7)",
                               backgroundColor: "rgba(0, 0, 0, 0.2)",
                               "&:hover": {
                                 backgroundColor: "rgba(0, 0, 0, 0.4)",
-                                color: isPositionSaved(message.fen) ? "rgba(156, 39, 176, 0.7)" : "primary.main",
+                                color: isPositionSaved(message.fen) ? "color-mix(in srgb, var(--brand-md-500) 70%, transparent)" : "primary.main",
                               },
                               "&:disabled": {
-                                color: "rgba(156, 39, 176, 0.5)",
+                                color: "color-mix(in srgb, var(--brand-md-500) 50%, transparent)",
                               }
                             }}
                             size="small"
@@ -1520,7 +1520,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                   sx={{
                     color: 'grey.400',
                     flexShrink: 0,
-                    '&:hover': { color: "primary.main", backgroundColor: 'rgba(156,39,176,0.1)' },
+                    '&:hover': { color: "primary.main", backgroundColor: 'color-mix(in srgb, var(--brand-md-500) 10%, transparent)' },
                     '&:disabled': { color: 'rgba(255,255,255,0.2)' },
                   }}
                 >
@@ -1541,7 +1541,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
                     backgroundColor: "primary.dark",
                   },
                   "&:disabled": {
-                    backgroundColor: "rgba(156, 39, 176, 0.3)",
+                    backgroundColor: "color-mix(in srgb, var(--brand-md-500) 30%, transparent)",
                   }
                 }}
               >
@@ -1983,7 +1983,7 @@ export const ChatTab: React.FC<ChatTabProps> = ({
             )}
 
             {/* Server-managed LLM - No API key configuration needed */}
-            <Box sx={{ p: 2, bgcolor: "rgba(156, 39, 176, 0.1)", borderRadius: 1 }}>
+            <Box sx={{ p: 2, bgcolor: "color-mix(in srgb, var(--brand-md-500) 10%, transparent)", borderRadius: 1 }}>
               <Typography variant="body2" sx={{ color: "grey.300", mb: 1, fontWeight: 500 }}>
                 <Bot size={16} aria-hidden style={{ verticalAlign: '-0.2em', marginRight: 6 }} />
                 {t("aiModel")}

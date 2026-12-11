@@ -54,7 +54,7 @@ const COMMENT_LINE_RE = /^\s*(?:\/\/|\/\*|\*|\{\/\*)/;
 
 const HUES = [
   'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky',
-  'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose',
+  'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'brand',
 ];
 const TARGET_FAMILIES = new Set(['purple', 'green', 'red']);
 const UTIL = '(?:bg|text|border(?:-[trblxyse])?|ring|ring-offset|from|via|to|fill|stroke|shadow|outline|divide|placeholder|accent|caret|decoration)';
@@ -119,7 +119,8 @@ for (const rel of sourceFiles()) {
     });
   }
   if (allowed(rel)) continue;
-  for (const m of text.matchAll(PALETTE_RE)) bump(m[1], rel);
+  // `brand` is the purple accent routed through the globals.css brand scale.
+  for (const m of text.matchAll(PALETTE_RE)) bump(m[1] === 'brand' ? 'purple' : m[1], rel);
   for (const m of text.matchAll(HEX_RE)) {
     const fam = hexFamily(m[1]);
     if (fam) bump(fam, rel);

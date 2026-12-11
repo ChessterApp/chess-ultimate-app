@@ -25,7 +25,7 @@ const games: GameCard[] = [
     href: '/games/wheel',
     poster: '/games/wheel-poster.webp',
     titleKey: 'wheel',
-    gradient: 'from-purple-950/95 via-purple-900/60',
+    gradient: 'from-brand-950/95 via-brand-900/60',
   },
   {
     href: '/games/tug-of-war',
@@ -60,7 +60,7 @@ export default function GamesPage() {
             // Full prefetch: a handful of cards, and the click then needs no server trip.
             prefetch={true}
             aria-label={t(`${game.titleKey}.title`)}
-            className="group relative block aspect-[3/4] overflow-hidden rounded-2xl shadow-md border-2 border-purple-200 dark:border-purple-900/50 transition-all duration-200 hover:shadow-xl hover:-translate-y-1 hover:border-purple-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-500/60"
+            className="group relative block aspect-[3/4] overflow-hidden rounded-2xl shadow-md border-2 border-brand-200 dark:border-brand-900/50 transition-all duration-200 hover:shadow-xl hover:-translate-y-1 hover:border-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/60"
           >
             {game.poster ? (
               <Image

@@ -20,7 +20,7 @@ export function FeatureCarousel({ features }: { features: Feature[] }) {
   }, [features.length])
 
   return (
-    <section className="py-8 bg-purple-50 border-y border-purple-100 hidden lg:block">
+    <section className="py-8 bg-brand-50 border-y border-brand-100 hidden lg:block">
       <div className="container mx-auto px-4">
         <div className="flex overflow-x-auto gap-3 pb-2 snap-x snap-mandatory px-2 -mx-2 scrollbar-hide">
           {features.map((feature, index) => (
@@ -29,14 +29,14 @@ export function FeatureCarousel({ features }: { features: Feature[] }) {
               onClick={() => setActiveFeature(index)}
               className={`flex-shrink-0 snap-start flex items-center gap-3 px-6 py-3 rounded-2xl transition-all duration-300 ${
                 activeFeature === index
-                  ? 'bg-purple-600 text-white shadow-lg scale-105'
-                  : 'bg-white text-gray-700 hover:bg-purple-100'
+                  ? 'bg-brand-600 text-white shadow-lg scale-105'
+                  : 'bg-white text-gray-700 hover:bg-brand-100'
               }`}
             >
               {feature.icon}
               <div className="text-left">
                 <div className="font-bold text-sm">{feature.label}</div>
-                <div className={`text-xs ${activeFeature === index ? 'text-purple-200' : 'text-gray-500'}`}>
+                <div className={`text-xs ${activeFeature === index ? 'text-brand-200' : 'text-gray-500'}`}>
                   {feature.description}
                 </div>
               </div>

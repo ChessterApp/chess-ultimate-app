@@ -17,20 +17,20 @@ const LEAGUE_CONFIG: Record<string, { labelKey: string; color: string; bg: strin
   },
   B: {
     labelKey: 'leagueB',
-    color: 'text-purple-700 dark:text-purple-300',
-    bg: 'bg-purple-50 dark:bg-purple-900/20',
+    color: 'text-brand-700 dark:text-brand-300',
+    bg: 'bg-brand-50 dark:bg-brand-900/20',
     icon: '\u2658',
   },
   A: {
     labelKey: 'leagueA',
-    color: 'text-purple-800 dark:text-purple-200',
-    bg: 'bg-purple-200 dark:bg-purple-800/50',
+    color: 'text-brand-800 dark:text-brand-200',
+    bg: 'bg-brand-200 dark:bg-brand-800/50',
     icon: '\u2657',
   },
   Master: {
     labelKey: 'leagueMaster',
     color: 'text-white',
-    bg: 'bg-purple-600',
+    bg: 'bg-brand-600',
     icon: '\u2655',
   },
 };

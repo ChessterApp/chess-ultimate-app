@@ -68,7 +68,7 @@ export default function AvatarPage() {
     <div className="max-w-4xl mx-auto p-6">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">{t('shop.customize')}</h1>
-        <Link href="/shop" className="rounded-lg bg-purple-600 text-white px-4 py-2 text-sm font-medium">
+        <Link href="/shop" className="rounded-lg bg-brand-600 text-white px-4 py-2 text-sm font-medium">
           {t('shop.title')}
         </Link>
       </div>
@@ -82,7 +82,7 @@ export default function AvatarPage() {
           {slotsWithItems.length === 0 && (
             <p className="text-gray-500">
               {t('shop.empty')}{' '}
-              <Link href="/shop" className="text-purple-600 underline">
+              <Link href="/shop" className="text-brand-600 underline">
                 {t('shop.title')}
               </Link>
             </p>
@@ -112,7 +112,7 @@ export default function AvatarPage() {
                       onClick={() => setSlot(slot, isEquipped ? null : it.id)}
                       disabled={busy === slot}
                       className={`rounded-xl border p-2 flex flex-col items-center w-24 ${
-                        isEquipped ? 'border-purple-500 ring-2 ring-purple-300' : 'border-gray-200'
+                        isEquipped ? 'border-brand-500 ring-2 ring-brand-300' : 'border-gray-200'
                       }`}
                     >
                       {it.art_url && (
@@ -122,7 +122,7 @@ export default function AvatarPage() {
                       <span className="text-xs text-gray-700 text-center mt-1">
                         {itemName(it, locale)}
                       </span>
-                      <span className="text-[10px] mt-0.5 text-purple-600">
+                      <span className="text-[10px] mt-0.5 text-brand-600">
                         {isEquipped ? t('shop.equipped') : t('shop.equip')}
                       </span>
                     </button>

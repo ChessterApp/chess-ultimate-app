@@ -105,7 +105,7 @@ export default function TournamentRegisterPage() {
         {levelBlock && (
           <div
             role="alert"
-            className="rounded-lg border border-purple-300 bg-purple-50 dark:bg-purple-900/20 dark:border-purple-700 p-3 text-sm text-purple-800 dark:text-purple-200"
+            className="rounded-lg border border-brand-300 bg-brand-50 dark:bg-brand-900/20 dark:border-brand-700 p-3 text-sm text-brand-800 dark:text-brand-200"
           >
             {levelBlock}
           </div>

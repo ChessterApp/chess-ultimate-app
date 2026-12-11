@@ -1668,7 +1668,7 @@ export default function AiChessboardPanel({
                         borderColor: "primary.main",
                         "&:hover": {
                           borderColor: "primary.dark",
-                          backgroundColor: "rgba(156, 39, 176, 0.1)",
+                          backgroundColor: "color-mix(in srgb, var(--brand-md-500) 10%, transparent)",
                         },
                       }}
                     >
@@ -1720,7 +1720,7 @@ export default function AiChessboardPanel({
                           backgroundColor: "primary.dark",
                         },
                         "&:disabled": {
-                          backgroundColor: "rgba(156, 39, 176, 0.3)",
+                          backgroundColor: "color-mix(in srgb, var(--brand-md-500) 30%, transparent)",
                         },
                       }}
                     >

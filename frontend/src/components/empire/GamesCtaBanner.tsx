@@ -20,7 +20,7 @@ export default function GamesCtaBanner({ className = '' }: { className?: string 
     <Link
       href="/games"
       data-testid="empire-games-cta"
-      className={`relative overflow-hidden block rounded-2xl shadow-sm bg-gradient-to-r from-indigo-600 to-purple-500 text-white transition hover:shadow-md ${className}`}
+      className={`relative overflow-hidden block rounded-2xl shadow-sm bg-gradient-to-r from-indigo-600 to-brand-500 text-white transition hover:shadow-md ${className}`}
     >
       {/* Diagonal shimmer sweep — decorative, never intercepts the click. */}
       <span

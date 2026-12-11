@@ -13,7 +13,7 @@ type FeedbackItem = BetaFeedbackRow & { screenshot_urls: string[] };
 
 const TYPE_BADGES: Record<string, string> = {
   bug: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
-  idea: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+  idea: 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300',
   general: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200',
 };
 
@@ -140,13 +140,13 @@ export default function SuperAdminFeedbackPage() {
                 {item.type}
               </span>
               {item.rating && (
-                <span className="flex text-purple-500" aria-label={`${item.rating}/5`}>
+                <span className="flex text-brand-500" aria-label={`${item.rating}/5`}>
                   {Array.from({ length: item.rating }, (_, i) => <Star key={i} className="h-3.5 w-3.5" fill="currentColor" aria-hidden />)}
                 </span>
               )}
               <span className="text-gray-500">{when(item.created_at)}</span>
               {item.email && (
-                <a href={`mailto:${item.email}`} className="text-purple-600 dark:text-purple-400 underline">
+                <a href={`mailto:${item.email}`} className="text-brand-600 dark:text-brand-400 underline">
                   {item.email}
                 </a>
               )}

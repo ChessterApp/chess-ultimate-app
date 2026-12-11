@@ -110,7 +110,7 @@ export function CsvImporter({
     <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-semibold text-gray-800">{t('heading')}</h4>
-        <label className="text-xs text-purple-600 cursor-pointer hover:underline">
+        <label className="text-xs text-brand-600 cursor-pointer hover:underline">
           {t('pickFile')}
           <input
             type="file"
@@ -129,13 +129,13 @@ export function CsvImporter({
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
         className={`mt-3 rounded border-2 border-dashed py-6 text-center text-xs ${
-          dragOver ? 'border-purple-500 bg-purple-50' : 'border-gray-300 text-gray-500'
+          dragOver ? 'border-brand-500 bg-brand-50' : 'border-gray-300 text-gray-500'
         }`}
       >
         {t('dropHere')}
         <button
           type="button"
-          className="ml-1 text-purple-600 underline"
+          className="ml-1 text-brand-600 underline"
           onClick={() => {
             const ta = prompt(t('pastePrompt'));
             if (ta) ingest(ta);
@@ -198,7 +198,7 @@ export function CsvImporter({
                         <td className="px-2 py-1 font-mono">{r.email || t('emailEmpty')}</td>
                         <td className="px-2 py-1">
                           {skipped ? (
-                            <span className="text-purple-600">{t('statusTierCap')}</span>
+                            <span className="text-brand-600">{t('statusTierCap')}</span>
                           ) : r.status === 'ok' ? (
                             <span className="text-green-600">{t('statusOk')}</span>
                           ) : (
@@ -225,7 +225,7 @@ export function CsvImporter({
           )}
 
           {cap && cap.skipped_for_cap.length > 0 && (
-            <div className="rounded border border-purple-300 bg-purple-50 p-2 text-xs text-purple-800">
+            <div className="rounded border border-brand-300 bg-brand-50 p-2 text-xs text-brand-800">
               <strong>{t('capWarning', { count: cap.skipped_for_cap.length })}</strong>{' '}
               <a
                 href="/admin/billing"
@@ -240,7 +240,7 @@ export function CsvImporter({
             type="button"
             disabled={!cap || cap.to_import.length === 0 || submitting}
             onClick={handleImport}
-            className="rounded bg-purple-600 px-4 h-11 text-sm font-medium text-white disabled:bg-gray-300"
+            className="rounded bg-brand-600 px-4 h-11 text-sm font-medium text-white disabled:bg-gray-300"
           >
             {submitting ? t('importing') : t('importButton', { count: cap?.to_import.length ?? 0 })}
           </button>

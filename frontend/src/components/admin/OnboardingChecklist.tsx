@@ -85,7 +85,7 @@ export function OnboardingChecklist({ snapshot }: Props) {
                   onClick={() =>
                     track(ANALYTICS_EVENTS.ONBOARDING_CHECKLIST_ITEM_COMPLETED, { item: item.id })
                   }
-                  className="text-purple-600 hover:underline"
+                  className="text-brand-600 hover:underline"
                 >
                   {label}
                 </Link>
