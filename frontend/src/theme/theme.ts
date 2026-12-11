@@ -1,5 +1,5 @@
 import { createTheme, type ThemeOptions } from "@mui/material";
-import { BRAND_HEX, BRAND_MD, CE_BRAND, CE_GOLD, type SiteTheme } from "./brand";
+import { BRAND_HEX, BRAND_MD, CE_BRAND, CE_GOLD, CE_GOLD_TEXT, type SiteTheme } from "./brand";
 
 // ─── Light MUI Theme ───
 const lightOptions: ThemeOptions = {
@@ -173,14 +173,24 @@ const darkOptions: ThemeOptions = {
 };
 const chessterDarkTheme = createTheme(darkOptions);
 
-// ─── Chess Empire: burgundy brand, gold as the dark-mode accent ───
+// ─── Chess Empire: burgundy brand, gold as the dark-mode accent and for success (no green) ───
 const empireLightTheme = createTheme({
   ...lightOptions,
-  palette: { ...lightOptions.palette, primary: { main: '#1f2937', dark: '#111827', light: CE_BRAND[600] }, secondary: { main: CE_BRAND[400] } },
+  palette: {
+    ...lightOptions.palette,
+    primary: { main: '#1f2937', dark: '#111827', light: CE_BRAND[600] },
+    secondary: { main: CE_BRAND[400] },
+    success: { main: CE_GOLD_TEXT },
+  },
 });
 const empireDarkTheme = createTheme({
   ...darkOptions,
-  palette: { ...darkOptions.palette, primary: { main: CE_GOLD, dark: CE_BRAND[600], light: CE_BRAND[300] }, secondary: { main: CE_BRAND[300] } },
+  palette: {
+    ...darkOptions.palette,
+    primary: { main: CE_GOLD, dark: CE_BRAND[600], light: CE_BRAND[300] },
+    secondary: { main: CE_BRAND[300] },
+    success: { main: CE_GOLD },
+  },
 });
 
 /** The MUI theme for a site theme and colour mode. */

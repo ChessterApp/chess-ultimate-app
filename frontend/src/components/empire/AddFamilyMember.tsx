@@ -532,7 +532,7 @@ const styles = (
     }
     .afm-done {
       font-size: 0.82rem;
-      color: #047857;
+      color: var(--ce-success-ink, #047857);
       font-weight: 600;
     }
     .afm-open {

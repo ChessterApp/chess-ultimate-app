@@ -9,9 +9,9 @@ const TONE: Record<VerdictKind, string> = {
   blunder: 'bg-(--coach-danger) text-white',
   mistake: 'bg-(--coach-warning) text-black',
   inaccuracy: 'bg-(--coach-info) text-black',
-  good: 'bg-(--coach-success) text-white',
+  good: 'bg-(--coach-verdict-good) text-white',
   brilliant: 'bg-(--coach-accent) text-white',
-  best: 'bg-(--coach-success) text-white',
+  best: 'bg-(--coach-verdict-good) text-white',
 };
 
 const LABEL_KEY: Record<VerdictKind, string> = {

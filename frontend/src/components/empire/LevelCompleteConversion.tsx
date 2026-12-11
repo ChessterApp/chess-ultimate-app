@@ -28,7 +28,7 @@ interface LevelCompleteConversionProps {
   onBackToLearn: () => void;
 }
 
-const CONFETTI_COLORS = ['var(--brand-alt-500)', '#22C55E', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
+const CONFETTI_COLORS = ['var(--brand-alt-500)', 'var(--ce-gold-400, #22C55E)', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
 
 export default function LevelCompleteConversion({
   reason,

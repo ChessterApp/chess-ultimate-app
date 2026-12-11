@@ -21,6 +21,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSiteTheme } from '@/theme/SiteThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import TugBoard from './TugBoard';
 import RopeScene from './RopeScene';
@@ -34,7 +35,7 @@ import {
   MuteButton,
   SidePrompt,
   ZEBRA_SRC,
-  flashAnim,
+  flashAnimFor,
   shakeAnim,
   type Feedback,
 } from './matchParts';
@@ -418,6 +419,7 @@ function BoardPanel({
   skip: boolean;
 }) {
   const t = useTranslations('tugOfWar');
+  const flashAnim = flashAnimFor(useSiteTheme());
   return (
     <div className="relative flex h-full min-h-0 flex-1 flex-col items-center justify-center gap-[0.8vh]">
       {fen && <SidePrompt fen={fen} accent={accent} />}
@@ -506,6 +508,7 @@ function BotPanel({
   skip: boolean;
 }) {
   const t = useTranslations('tugOfWar');
+  const flashAnim = flashAnimFor(useSiteTheme());
   return (
     <div className="relative order-first flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 md:order-none md:w-[20vw] md:max-w-[360px] md:flex-col md:justify-center md:gap-[1.2vh] md:p-4">
       <div className="flex items-center gap-2 md:flex-col">

@@ -1306,6 +1306,8 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
   --coach-bar-h: calc(48px + env(safe-area-inset-top));
   --coach-success: #22c55e;
   --coach-success-soft: rgba(34, 197, 94, 0.14);
+  /* Move-quality "good"/"best" badge on the board: not themed per host (see VerdictBadge). */
+  --coach-verdict-good: #22c55e;
   --coach-danger: #ef4444;
   --coach-danger-soft: rgba(239, 68, 68, 0.14);
   --coach-warning: #f59e0b;
@@ -1442,6 +1444,92 @@ html[data-theme="chess-empire"] {
   --surface-page: #ffffff;
   --text-primary: #101211;
   --border-default: #ebebeb;
+
+  /* No green on this host: success / positive states are gold (never confusable with error red).
+     400 = --gold (fills, dark-mode text), 500 = --gold-text (text on white; white text on it). */
+  --ce-gold-50: #faf6ef;
+  --ce-gold-100: #f4ecdc;
+  --ce-gold-200: #e8d9bd;
+  --ce-gold-300: #d7c09c;
+  --ce-gold-400: #c2a580;
+  --ce-gold-500: #8a6e3e;
+  --ce-gold-600: #7a6036;
+  --ce-gold-700: #665030;
+  --ce-gold-800: #4f3e25;
+  --ce-gold-900: #3b2e1b;
+  --ce-gold-950: #261d11;
+  --success: var(--ce-gold-500);
+
+  /* Empire components' accent chrome (was emerald): burgundy icons, avatar fills, gradients. */
+  --ce-accent: var(--brand-600);
+  --ce-accent-from: var(--brand-500);
+  --ce-accent-to: var(--brand-700);
+  --ce-accent-soft: var(--brand-50);
+  --ce-accent-soft-hover: var(--brand-100);
+  --ce-ring: color-mix(in srgb, var(--gold) 55%, transparent);  /* avatar ring on the dark hero */
+  /* Placement / rank badges and success text. Gold-text on a gold tint is only ~4.1:1, so text
+     uses the darker light-mode 700 step. --ce-success-ink never changes: it's for views that stay
+     light in dark mode (tournaments, add-family); --ce-success-text turns gold in dark mode. */
+  --ce-success-ink: #665030;
+  --ce-success-text: var(--ce-success-ink);
+  --ce-success-soft: color-mix(in srgb, var(--gold) 20%, transparent);
+  --ce-success-edge: color-mix(in srgb, var(--gold) 55%, transparent);
+  --accent-green-bg: var(--ce-gold-100);
+  --accent-green-text: var(--ce-success-ink);
+}
+
+/* The /coach stage declares its palette on .coach-theme itself, so override it there. */
+html[data-theme="chess-empire"] .coach-theme {
+  --coach-success: var(--gold);
+  --coach-success-soft: color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+/* Tailwind green / emerald / teal / lime utilities compile to these variables. */
+html[data-theme="chess-empire"] {
+  --color-green-50: var(--ce-gold-50);
+  --color-green-100: var(--ce-gold-100);
+  --color-green-200: var(--ce-gold-200);
+  --color-green-300: var(--ce-gold-300);
+  --color-green-400: var(--ce-gold-400);
+  --color-green-500: var(--ce-gold-500);
+  --color-green-600: var(--ce-gold-600);
+  --color-green-700: var(--ce-gold-700);
+  --color-green-800: var(--ce-gold-800);
+  --color-green-900: var(--ce-gold-900);
+  --color-green-950: var(--ce-gold-950);
+  --color-emerald-50: var(--ce-gold-50);
+  --color-emerald-100: var(--ce-gold-100);
+  --color-emerald-200: var(--ce-gold-200);
+  --color-emerald-300: var(--ce-gold-300);
+  --color-emerald-400: var(--ce-gold-400);
+  --color-emerald-500: var(--ce-gold-500);
+  --color-emerald-600: var(--ce-gold-600);
+  --color-emerald-700: var(--ce-gold-700);
+  --color-emerald-800: var(--ce-gold-800);
+  --color-emerald-900: var(--ce-gold-900);
+  --color-emerald-950: var(--ce-gold-950);
+  --color-teal-50: var(--ce-gold-50);
+  --color-teal-100: var(--ce-gold-100);
+  --color-teal-200: var(--ce-gold-200);
+  --color-teal-300: var(--ce-gold-300);
+  --color-teal-400: var(--ce-gold-400);
+  --color-teal-500: var(--ce-gold-500);
+  --color-teal-600: var(--ce-gold-600);
+  --color-teal-700: var(--ce-gold-700);
+  --color-teal-800: var(--ce-gold-800);
+  --color-teal-900: var(--ce-gold-900);
+  --color-teal-950: var(--ce-gold-950);
+  --color-lime-50: var(--ce-gold-50);
+  --color-lime-100: var(--ce-gold-100);
+  --color-lime-200: var(--ce-gold-200);
+  --color-lime-300: var(--ce-gold-300);
+  --color-lime-400: var(--ce-gold-400);
+  --color-lime-500: var(--ce-gold-500);
+  --color-lime-600: var(--ce-gold-600);
+  --color-lime-700: var(--ce-gold-700);
+  --color-lime-800: var(--ce-gold-800);
+  --color-lime-900: var(--ce-gold-900);
+  --color-lime-950: var(--ce-gold-950);
 }
 
 /* Dark: near-black page with gold as the accent; burgundy text would vanish there. */
@@ -1453,6 +1541,30 @@ html.dark[data-theme="chess-empire"] {
   --border-focus: var(--gold);
   --coach-accent-text: var(--gold);
   --ce-dark-surface-border: #8a6e3e;
+  /* Gold 500–700 are used as text on near-black (without a dark: variant) as often as fills, so
+     they take the luminance of the greens they replace: same contrast as on chesster. */
+  --ce-gold-500: #c2a580;
+  --ce-gold-600: #a88a5e;
+  --ce-gold-700: #8a6e3e;
+  --success: var(--gold);
+  --ce-success-text: var(--gold);
+  /* Empire cards turn near-black here: gold icons, a lighter avatar/tile gradient start. */
+  --ce-accent: var(--gold);
+  --ce-accent-soft: color-mix(in srgb, var(--gold) 15%, transparent);
+  --ce-accent-soft-hover: color-mix(in srgb, var(--gold) 25%, transparent);
+  --ce-accent-from: var(--brand-400);
+  --accent-green-bg: color-mix(in srgb, var(--gold) 15%, transparent);
+  --accent-green-text: var(--gold);
+}
+/* The dark-mode green tints / text above (html.dark .bg-green-50 …) are literals: gold here. */
+html.dark[data-theme="chess-empire"] :is(.bg-green-50, .bg-green-100) {
+  background-color: color-mix(in srgb, var(--gold) 15%, transparent) !important;
+}
+html.dark[data-theme="chess-empire"] :is(.text-green-600, .text-green-700, .text-green-800) {
+  color: var(--gold) !important;
+}
+html.dark[data-theme="chess-empire"] :is(.border-green-200, .border-green-300) {
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent) !important;
 }
 html.dark[data-theme="chess-empire"] :is(.text-brand-400, .text-brand-500, .text-brand-900, .dark\:text-brand-400) {
   color: var(--gold) !important;

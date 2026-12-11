@@ -54,7 +54,7 @@ export default function CompetencyRing({
             cy="70"
             r={radius}
             fill="none"
-            style={{ stroke: hatchReady ? '#22c55e' : 'var(--brand-hex-500)' }}
+            style={{ stroke: hatchReady ? 'var(--ce-gold-400, #22c55e)' : 'var(--brand-hex-500)' }}
             strokeWidth="12"
             strokeLinecap="round"
             strokeDasharray={`${dash} ${circumference}`}

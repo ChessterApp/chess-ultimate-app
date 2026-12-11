@@ -33,7 +33,7 @@ export function CelebrationOverlay({
   const t = useTranslations('gamification');
 
   const generateConfetti = useCallback(() => {
-    const colors = ['var(--brand-alt-500)', '#22C55E', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
+    const colors = ['var(--brand-alt-500)', 'var(--ce-gold-400, #22C55E)', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
     const pieces = Array.from({ length: 50 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,

@@ -92,7 +92,7 @@ export default function LiveGameHeader({
               width: 8,
               height: 8,
               borderRadius: '50%',
-              bgcolor: connected ? '#22C55E' : '#CBD5E1',
+              bgcolor: connected ? 'var(--ce-gold-400, #22C55E)' : '#CBD5E1',
               flexShrink: 0,
             }}
           />

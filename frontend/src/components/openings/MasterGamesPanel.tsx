@@ -97,9 +97,9 @@ export default function MasterGamesPanel({
               sx={{
                 height: 20,
                 fontSize: 10,
-                bgcolor: 'rgba(20,184,166,0.14)',
+                bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 14%, transparent)',
                 color: 'var(--accent-primary)',
-                border: '1px solid rgba(20,184,166,0.35)',
+                border: '1px solid color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 35%, transparent)',
                 ml: masterGamesTotal > 0 ? 0.5 : 'auto',
                 '& .MuiChip-deleteIcon': { color: 'var(--accent-primary)', fontSize: 14, '&:hover': { color: 'var(--accent-primary-strong)' } },
               }}

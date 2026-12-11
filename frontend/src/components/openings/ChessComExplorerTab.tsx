@@ -181,7 +181,7 @@ export default function ChessComExplorerTab({
             bgcolor: 'var(--accent-primary)',
             color: '#fff',
             '&:hover': { bgcolor: 'var(--accent-primary-strong)' },
-            '&:disabled': { bgcolor: 'rgba(20, 184, 166, 0.3)' },
+            '&:disabled': { bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 30%, transparent)' },
             px: 1.5,
           }}
         >
@@ -341,7 +341,7 @@ export default function ChessComExplorerTab({
             sx={{
               height: 2,
               '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' },
-              bgcolor: 'rgba(20, 184, 166, 0.1)',
+              bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 10%, transparent)',
             }}
           />
           {progress && progress.total > 0 && (
@@ -379,9 +379,9 @@ export default function ChessComExplorerTab({
             sx={{
               height: 20,
               fontSize: 11,
-              bgcolor: 'rgba(20, 184, 166, 0.15)',
+              bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 15%, transparent)',
               color: 'var(--accent-primary)',
-              border: '1px solid rgba(20, 184, 166, 0.3)',
+              border: '1px solid color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 30%, transparent)',
               '& .MuiChip-icon': { ml: 0.5, mr: -0.25 },
             }}
           />

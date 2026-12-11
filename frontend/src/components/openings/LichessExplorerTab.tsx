@@ -409,7 +409,7 @@ export default function LichessExplorerTab({
                 bgcolor: 'var(--accent-primary)',
                 color: '#fff',
                 '&:hover': { bgcolor: 'var(--accent-primary-strong)' },
-                '&:disabled': { bgcolor: 'rgba(20, 184, 166, 0.3)' },
+                '&:disabled': { bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 30%, transparent)' },
                 px: 1.5,
               }}
             >
@@ -607,7 +607,7 @@ export default function LichessExplorerTab({
           sx={{
             height: 2,
             '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' },
-            bgcolor: 'rgba(20, 184, 166, 0.1)',
+            bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 10%, transparent)',
           }}
         />
       )}
@@ -748,7 +748,7 @@ export default function LichessExplorerTab({
               sx={{
                 height: 2,
                 '& .MuiLinearProgress-bar': { bgcolor: 'var(--accent-primary)' },
-                bgcolor: 'rgba(20, 184, 166, 0.1)',
+                bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 10%, transparent)',
               }}
             />
           )}

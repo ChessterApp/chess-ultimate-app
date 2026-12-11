@@ -251,8 +251,8 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
                 fontSize: 12.5,
                 fontWeight: 700,
                 color: 'var(--accent-primary)',
-                background: 'rgba(20, 184, 166, 0.12)',
-                border: '1px solid rgba(20, 184, 166, 0.35)',
+                background: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 12%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 35%, transparent)',
               }}
             >
               {contextChip}

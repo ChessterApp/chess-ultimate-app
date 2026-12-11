@@ -13,6 +13,7 @@ import type { GameState } from '@/lib/tug-of-war/gameReducer';
 import { BOT_LEVELS } from '@/lib/tug-of-war/bot';
 import { rankNumber, type AdaptiveState, type SavedAdaptive } from '@/lib/tug-of-war/adaptive';
 import { orientationFromFen } from '@/lib/tug-of-war/orientation';
+import type { SiteTheme } from '@/theme/brand';
 
 export const ZEBRA_SRC = '/static/images/chesster-logo-v3.png';
 
@@ -92,12 +93,12 @@ export function MuteButton({ muted, onToggle }: { muted: boolean; onToggle: () =
 }
 
 export const shakeAnim = { x: [0, -10, 10, -7, 7, -3, 0] };
-export const flashAnim = {
-  boxShadow: [
-    '0 0 0px 0px rgba(34,197,94,0)',
-    '0 0 32px 6px rgba(34,197,94,0.75)',
-    '0 0 0px 0px rgba(34,197,94,0)',
-  ],
+/** Correct-answer glow: green, gold on Chess Empire (no green on that host). */
+export const flashAnimFor = (theme: SiteTheme) => {
+  const rgb = theme === 'chess-empire' ? '194,165,128' : '34,197,94';
+  return {
+    boxShadow: [`0 0 0px 0px rgba(${rgb},0)`, `0 0 32px 6px rgba(${rgb},0.75)`, `0 0 0px 0px rgba(${rgb},0)`],
+  };
 };
 
 export function MatchClock({ remainingMs }: { remainingMs: number }) {

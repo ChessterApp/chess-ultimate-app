@@ -61,6 +61,8 @@ import BoardEditor from "@/components/editor/BoardEditor";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useHaptic } from "@/hooks/useHaptic";
 import { coachArrowsFor, type CoachArrowsOnBoard } from "@/lib/coach/click-analysis";
+import { useSiteTheme } from "@/theme/SiteThemeContext";
+import { CE_GOLD_TEXT } from "@/theme/brand";
 import { fitAnalysisBoard } from "@/lib/analysisBoardFit";
 import { SettingsIcon, RotateCcw, Upload, Camera, X, Maximize2 } from 'lucide-react';
 
@@ -144,6 +146,7 @@ export default function AiChessboardPanel({
 }: AiChessboardPanelProps) {
   const tEditor = useTranslations("editor");
   const tBoard = useTranslations("board");
+  const siteTheme = useSiteTheme();
   const tNav = useTranslations("debut.explorer.board");
   const { play: playSound } = useSoundEffects();
   const haptic = useHaptic();
@@ -827,7 +830,7 @@ export default function AiChessboardPanel({
   // Get mode display info
   const getModeInfo = () => {
     if (puzzleMode) return { label: tBoard("puzzleMode"), color: "#ff9800" };
-    if (playMode) return { label: tBoard("playMode"), color: "#4caf50" };
+    if (playMode) return { label: tBoard("playMode"), color: siteTheme === "chess-empire" ? CE_GOLD_TEXT : "#4caf50" };
     if (gameReviewMode)
       return { label: tBoard("gameAnalysisMode"), color: "#eaeb96ff" };
     return { label: tEditor("analysisMode"), color: "#bc58ceff" };

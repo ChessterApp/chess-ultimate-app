@@ -2,7 +2,7 @@
  * Chess Empire personalized homepage shell — V1 Player Card visual language.
  *
  * Three states:
- *  - `verified` — dark-slate hero (rating-forward, emerald accent), stat
+ *  - `verified` — dark-slate hero (rating-forward, accent colour), stat
  *    pills, level progress, rating trend, next lesson, achievements strip.
  *    Greeting sources exclusively from `resolveStudentDisplayName` at the
  *    caller — never from `user.firstName`, an email prefix, or any other
@@ -70,8 +70,12 @@ interface NoLinkProps {
 
 export type EmpireHomePageProps = VerifiedProps | PendingConfirmProps | NoLinkProps;
 
-const ACCENT = '#10B981';
-const ACCENT_DIM = '#059669';
+// Chess Empire theme vars (burgundy chrome, gold badges); fallbacks are the original emerald.
+const ACCENT = 'var(--ce-accent, #10B981)';
+const ACCENT_DIM = 'var(--ce-accent-to, #059669)';
+const ACCENT_SOFT = 'var(--ce-accent-soft, rgba(16,185,129,0.12))';
+const AVATAR_FILL = 'linear-gradient(135deg, var(--ce-accent-from, #10B981), var(--ce-accent-to, #0EA5A5))';
+const AVATAR_RING = '0 0 0 3px var(--ce-ring, rgba(16,185,129,0.35))';
 
 /**
  * League tier colors tuned for the dark-slate hero (the light 300-tier of
@@ -321,7 +325,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                   alt={studentDisplayName ?? ''}
                   className="w-24 h-24 rounded-full object-cover ring-4"
                   style={{
-                    boxShadow: `0 0 0 3px rgba(16,185,129,0.35)`,
+                    boxShadow: AVATAR_RING,
                     ['--tw-ring-color' as string]: ACCENT,
                   }}
                 />
@@ -330,8 +334,8 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                   data-testid="empire-avatar"
                   className="w-24 h-24 rounded-full grid place-items-center text-2xl font-bold ring-4"
                   style={{
-                    background: `linear-gradient(135deg, ${ACCENT}, #0EA5A5)`,
-                    boxShadow: `0 0 0 3px rgba(16,185,129,0.35)`,
+                    background: AVATAR_FILL,
+                    boxShadow: AVATAR_RING,
                     ['--tw-ring-color' as string]: ACCENT,
                   }}
                 >
@@ -346,9 +350,9 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                     data-testid="empire-razryad-chip"
                     className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider border"
                     style={{
-                      backgroundColor: 'rgba(16,185,129,0.15)',
-                      color: '#6EE7B7',
-                      borderColor: 'rgba(16,185,129,0.3)',
+                      backgroundColor: 'var(--ce-success-soft, rgba(16,185,129,0.15))',
+                      color: 'var(--ce-gold-200, #6EE7B7)',
+                      borderColor: 'var(--ce-success-edge, rgba(16,185,129,0.3))',
                     }}
                   >
                     {razryad}
@@ -653,7 +657,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div
               className="w-12 h-12 rounded-xl grid place-items-center text-white text-lg font-bold shrink-0"
-              style={{ background: `linear-gradient(135deg, ${ACCENT}, #0EA5A5)` }}
+              style={{ background: AVATAR_FILL }}
               aria-hidden="true"
             >
               {initialFrom(studentDisplayName)}
@@ -795,7 +799,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
               <div
                 className="w-10 h-10 rounded-lg grid place-items-center shrink-0"
                 style={{
-                  backgroundColor: 'rgba(16,185,129,0.12)',
+                  backgroundColor: ACCENT_SOFT,
                   color: ACCENT_DIM,
                 }}
                 aria-hidden="true"
@@ -830,7 +834,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
               <div
                 className="w-10 h-10 rounded-lg grid place-items-center shrink-0"
                 style={{
-                  backgroundColor: 'rgba(16,185,129,0.12)',
+                  backgroundColor: ACCENT_SOFT,
                   color: ACCENT_DIM,
                 }}
                 aria-hidden="true"
@@ -914,8 +918,8 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
             >
               <defs>
                 <linearGradient id="empire-trend-grad" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor={ACCENT} stopOpacity={0.35} />
-                  <stop offset="100%" stopColor={ACCENT} stopOpacity={0} />
+                  <stop offset="0%" style={{ stopColor: ACCENT }} stopOpacity={0.35} />
+                  <stop offset="100%" style={{ stopColor: ACCENT }} stopOpacity={0} />
                 </linearGradient>
               </defs>
               {[0.25, 0.5, 0.75].map((r) => (
@@ -935,7 +939,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
               />
               <polyline
                 fill="none"
-                stroke={ACCENT}
+                style={{ stroke: ACCENT }}
                 strokeWidth={2}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -945,7 +949,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                 cx={trend.points[trend.points.length - 1].x}
                 cy={trend.points[trend.points.length - 1].y}
                 r={3.5}
-                fill={ACCENT}
+                style={{ fill: ACCENT }}
                 stroke="white"
                 strokeWidth={2}
               />

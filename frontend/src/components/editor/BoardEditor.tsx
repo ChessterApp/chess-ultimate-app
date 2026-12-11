@@ -427,7 +427,7 @@ export default function BoardEditor({
           onClick={handleCopyUrl}
           style={{
             padding: "6px 12px",
-            backgroundColor: copied ? "#2e7d32" : "var(--surface-raised)",
+            backgroundColor: copied ? "var(--ce-success-soft, #2e7d32)" : "var(--surface-raised)",
             color: "var(--text-primary)",
             border: "1px solid var(--border-default)",
             borderRadius: "4px",

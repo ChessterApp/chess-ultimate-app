@@ -45,7 +45,7 @@ function DonutChart({ wins, losses, draws }: { wins: number; losses: number; dra
       <div
         className="w-full h-full rounded-full"
         style={{
-          background: `conic-gradient(#22c55e 0% ${wp}%, #ef4444 ${wp}% ${wp + lp}%, #6b7280 ${wp + lp}% 100%)`,
+          background: `conic-gradient(var(--ce-gold-400, #22c55e) 0% ${wp}%, #ef4444 ${wp}% ${wp + lp}%, #6b7280 ${wp + lp}% 100%)`,
         }}
       />
       <div className="absolute inset-4 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center flex-col">

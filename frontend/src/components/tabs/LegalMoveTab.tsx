@@ -299,7 +299,7 @@ export function LegalMoveTab({
             label={`${processedMoves.length}`} 
             size="small" 
             sx={{ 
-              backgroundColor: "rgba(76, 175, 80, 0.2)", 
+              backgroundColor: "color-mix(in srgb, var(--ce-gold-400, rgb(76,175,80)) 20%, transparent)", 
               color: "success.main",
               fontSize: "0.7rem",
               fontWeight: 600
@@ -342,7 +342,7 @@ export function LegalMoveTab({
               cursor: disabled ? "not-allowed" : "pointer",
               transition: "background-color 0.2s ease",
               "&:hover": {
-                backgroundColor: disabled ? "background.paper" : "rgba(76, 175, 80, 0.1)",
+                backgroundColor: disabled ? "background.paper" : "color-mix(in srgb, var(--ce-gold-400, rgb(76,175,80)) 10%, transparent)",
                 borderLeft: disabled ? "3px solid transparent" : "3px solid",
                 borderLeftColor: disabled ? "transparent" : "success.main",
               },
@@ -513,7 +513,7 @@ export function LegalMoveTab({
                       borderColor: "success.main",
                       color: filterByPiece === piece ? "white" : "success.main",
                       "&:hover": {
-                        backgroundColor: filterByPiece === piece ? "success.dark" : "rgba(76, 175, 80, 0.1)",
+                        backgroundColor: filterByPiece === piece ? "success.dark" : "color-mix(in srgb, var(--ce-gold-400, rgb(76,175,80)) 10%, transparent)",
                       },
                       fontSize: "0.7rem"
                     }}

@@ -9,7 +9,9 @@
  * still renders a bare greeting when the CE API is unavailable.
  *
  * Visual language mirrors the student home (`EmpireHomePage`): dark-slate hero
- * with an emerald-accented avatar, white stat cards, slate typography.
+ * with an accented avatar, white stat cards, slate typography. Accents read the
+ * Chess Empire theme vars (burgundy chrome, gold badges); the fallbacks are the
+ * original emerald.
  */
 'use client';
 
@@ -19,7 +21,9 @@ import { useTranslations } from 'next-intl';
 import type { CEActiveStudent } from '@/lib/chess-empire-client';
 import type { CoachHomeStats } from '@/lib/empire-coach-stats';
 
-const ACCENT = '#10B981';
+const ACCENT = 'var(--ce-accent, #10B981)';
+const AVATAR_FILL = 'linear-gradient(135deg, var(--ce-accent-from, #10B981), var(--ce-accent-to, #0EA5A5))';
+const AVATAR_RING = '0 0 0 3px var(--ce-ring, rgba(16,185,129,0.35))';
 
 function initialFrom(name: string | null): string {
   if (!name) return '?';
@@ -79,7 +83,7 @@ export default function EmpireCoachHome({
                   alt={coachDisplayName ?? ''}
                   className="w-24 h-24 rounded-full object-cover ring-4"
                   style={{
-                    boxShadow: `0 0 0 3px rgba(16,185,129,0.35)`,
+                    boxShadow: AVATAR_RING,
                     ['--tw-ring-color' as string]: ACCENT,
                   }}
                 />
@@ -88,8 +92,8 @@ export default function EmpireCoachHome({
                   data-testid="empire-coach-avatar"
                   className="w-24 h-24 rounded-full grid place-items-center text-2xl font-bold ring-4"
                   style={{
-                    background: `linear-gradient(135deg, ${ACCENT}, #0EA5A5)`,
-                    boxShadow: `0 0 0 3px rgba(16,185,129,0.35)`,
+                    background: AVATAR_FILL,
+                    boxShadow: AVATAR_RING,
                     ['--tw-ring-color' as string]: ACCENT,
                   }}
                 >
@@ -267,9 +271,7 @@ export default function EmpireCoachHome({
                 >
                   <div
                     className="w-10 h-10 rounded-full grid place-items-center text-sm font-bold text-white shrink-0"
-                    style={{
-                      background: `linear-gradient(135deg, ${ACCENT}, #0EA5A5)`,
-                    }}
+                    style={{ background: AVATAR_FILL }}
                     aria-hidden="true"
                   >
                     {initialFrom(studentName(s))}
@@ -286,9 +288,9 @@ export default function EmpireCoachHome({
                           data-testid="empire-coach-roster-razryad"
                           className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider border"
                           style={{
-                            backgroundColor: 'rgba(16,185,129,0.12)',
-                            color: '#059669',
-                            borderColor: 'rgba(16,185,129,0.3)',
+                            backgroundColor: 'var(--ce-success-soft, rgba(16,185,129,0.12))',
+                            color: 'var(--ce-success-text, #059669)',
+                            borderColor: 'var(--ce-success-edge, rgba(16,185,129,0.3))',
                           }}
                         >
                           {s.current_razryad}

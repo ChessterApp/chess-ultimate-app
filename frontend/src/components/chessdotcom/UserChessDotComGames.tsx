@@ -93,7 +93,7 @@ export default function UserChessDotComGames({ loadPGN, setOpen }: UserGameProp)
           ml: 1,
           backgroundColor:
             userPlayer.result === "win"
-              ? "#27ae60"
+              ? "var(--ce-gold-700, #27ae60)"
               : userPlayer.result.includes("draw") || userPlayer.result === "agreed" || userPlayer.result === "stalemate"
               ? "#95a5a6"
               : "#e74c3c",

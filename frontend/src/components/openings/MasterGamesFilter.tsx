@@ -63,7 +63,7 @@ function ColorSegToggle({
           sx={{
             ...opt,
             fontSize: 11,
-            ...(value === '' && { bgcolor: 'rgba(20,184,166,0.14)', color: 'primary.main' }),
+            ...(value === '' && { bgcolor: 'color-mix(in srgb, var(--ce-accent, rgb(20,184,166)) 14%, transparent)', color: 'primary.main' }),
           }}
         >
           {anyLabel}

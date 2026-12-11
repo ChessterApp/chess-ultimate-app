@@ -14,6 +14,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSiteTheme } from '@/theme/SiteThemeContext';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import TugBoard from './TugBoard';
 import BotBoard from './BotBoard';
@@ -26,7 +27,7 @@ import {
   MuteButton,
   SidePrompt,
   ZEBRA_SRC,
-  flashAnim,
+  flashAnimFor,
   shakeAnim,
   type Feedback,
 } from './matchParts';
@@ -92,6 +93,7 @@ export default function ArenaMatch({
   backButton,
 }: ArenaMatchProps) {
   const t = useTranslations('tugOfWar');
+  const flashAnim = flashAnimFor(useSiteTheme());
   const reduce = useReducedMotion();
   const over = state.phase === 'over';
   const solvedA = state.boardA.solved;

@@ -564,7 +564,7 @@ const GamesDatabase: React.FC<GamesDatabaseProps> = ({ games, onGameSelect }) =>
                   sx={{
                     color:
                       game.result === "1-0"
-                        ? "#4caf50"
+                        ? "var(--ce-gold-500, #4caf50)"
                         : game.result === "0-1"
                         ? "#f44336"
                         : 'text.secondary',

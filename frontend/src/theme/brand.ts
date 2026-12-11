@@ -80,6 +80,30 @@ export const CE_GOLD_TEXT = '#8a6e3e';
 export const CE_SURFACE = '#ebebeb';
 export const CE_TEXT = '#101211';
 
+/**
+ * Chess Empire has no green: this gold scale replaces every Tailwind green / emerald / teal / lime
+ * step on the host (`--ce-gold-*` in globals.css). 400 = CE_GOLD, 500 = CE_GOLD_TEXT.
+ */
+export const CE_GOLD_SCALE = {
+  50: '#faf6ef',
+  100: '#f4ecdc',
+  200: '#e8d9bd',
+  300: '#d7c09c',
+  400: CE_GOLD,
+  500: CE_GOLD_TEXT,
+  600: '#7a6036',
+  700: '#665030',
+  800: '#4f3e25',
+  900: '#3b2e1b',
+  950: '#261d11',
+} as const;
+
+/** Dark mode: 500–700 take the luminance of the greens they replace (used as text and as fills). */
+export const CE_GOLD_SCALE_DARK = { 500: CE_GOLD, 600: '#a88a5e', 700: CE_GOLD_TEXT } as const;
+
+/** Success text that may sit on a gold tint, where CE_GOLD_TEXT is only ~4.1:1. */
+export const CE_SUCCESS_INK = CE_GOLD_SCALE[700];
+
 /** Border that keeps burgundy surfaces visible on the near-black dark-mode page. */
 export const CE_DARK_SURFACE_BORDER = CE_GOLD_TEXT;
 

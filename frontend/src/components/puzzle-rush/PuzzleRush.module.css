@@ -90,6 +90,16 @@
   --focus: var(--brand-hex-400);
 }
 
+/* Chess Empire host: success is gold, not green (the --ce-gold-* scale from globals.css). */
+:global(html[data-theme='chess-empire']) .root {
+  --green: var(--ce-gold-600);
+  --green-soft: var(--ce-gold-100);
+}
+:global(html.dark[data-theme='chess-empire']) .root {
+  --green: var(--ce-gold-400);
+  --green-soft: color-mix(in srgb, var(--ce-gold-400) 15%, transparent);
+}
+
 .root *:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

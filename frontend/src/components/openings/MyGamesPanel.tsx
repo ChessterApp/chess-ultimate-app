@@ -670,7 +670,7 @@ export default function MyGamesPanel({ onOpenGame, boardPgn, boardHasMoves, onBo
                   <TableCell sx={{
                     ...tdSx,
                     fontWeight: 600,
-                    color: game.result === '1-0' ? '#4ade80' : game.result === '0-1' ? '#f87171' : '#9ca3af',
+                    color: game.result === '1-0' ? 'var(--ce-gold-500, #4ade80)' : game.result === '0-1' ? '#f87171' : '#9ca3af',
                   }}>
                     {game.result || '?'}
                   </TableCell>

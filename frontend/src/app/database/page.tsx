@@ -1630,7 +1630,7 @@ export default function DebutPage() {
             >
               <Box sx={{
                 width: 8, height: 8, borderRadius: '50%',
-                bgcolor: stockfishEnabled ? (isAnalyzing ? '#71717A' : '#22c55e') : '#9ca3af',
+                bgcolor: stockfishEnabled ? (isAnalyzing ? '#71717A' : 'var(--ce-gold-500, #22c55e)') : '#9ca3af',
                 transition: 'background 0.15s',
                 ...(isAnalyzing && stockfishEnabled ? { animation: 'pulse 1.5s ease-in-out infinite' } : {}),
               }} />

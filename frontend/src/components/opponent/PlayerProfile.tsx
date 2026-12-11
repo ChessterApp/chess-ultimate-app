@@ -72,7 +72,7 @@ function PieChart({ wins, losses, draws }: { wins: number; losses: number; draws
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         {/* Win segment - Green */}
         {winPath && (
-          <path d={winPath} fill="#22c55e" className="transition-all duration-300 hover:opacity-80" />
+          <path d={winPath} style={{ fill: 'var(--ce-gold-400, #22c55e)' }} className="transition-all duration-300 hover:opacity-80" />
         )}
         {/* Draw segment - Gray */}
         {drawPath && (
