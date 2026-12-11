@@ -1,32 +1,60 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import en from '../../../../messages/en.json';
+import ru from '../../../../messages/ru.json';
+import kz from '../../../../messages/kz.json';
 
 /**
- * Long labels (e.g. Kazakh "Партиялар базасы") wrap onto two lines in the
- * ~78px tabs. They must stay centred, keep icons on one row, and not touch
- * neighbouring labels.
+ * Tab labels must sit on ONE line at 320–390px in every locale (no
+ * "База\nпартий" wrapping), and no two nav labels may read alike
+ * ("Играть" next to "Игры").
  */
 const src = readFileSync(join(__dirname, '..', 'BottomNavigation.tsx'), 'utf8');
+const locales = { en, ru, kz } as const;
+const TAB_KEYS = ['home', 'play', 'games', 'coach', 'learn'] as const;
 
 describe('BottomNavigation label layout', () => {
-  it('centres every tab label, including wrapped ones', () => {
-    const labels = src.match(/<span className=\{?[`"]text-xs[^>]*>/g) ?? [];
+  it('keeps every tab label on one centred line', () => {
+    const labels = src.match(/<span className=\{?[`"]text-\[11px\][^>]*>/g) ?? [];
     expect(labels).toHaveLength(2); // normal + locked tab
-    labels.forEach(l => {
+    labels.forEach((l) => {
+      expect(l).toContain('whitespace-nowrap');
       expect(l).toContain('text-center');
-      expect(l).toContain('leading-tight');
     });
   });
 
-  it('top-aligns icons and pads tabs so labels cannot collide', () => {
+  it('uses equal-width, top-aligned tabs', () => {
     const tabs = src.match(/flex flex-col items-center [^"`$]*/g) ?? [];
     expect(tabs).toHaveLength(2);
-    tabs.forEach(c => {
+    tabs.forEach((c) => {
       expect(c).toContain('justify-start');
+      expect(c).toContain('flex-1');
       expect(c).toContain('min-w-0');
-      expect(c).toContain('px-1');
-      expect(c).not.toContain('justify-center');
     });
+  });
+});
+
+describe.each(Object.entries(locales))('nav labels (%s)', (_locale, m) => {
+  it('has a short single-word-ish label for every tab', () => {
+    for (const key of TAB_KEYS) {
+      const label = m.tab[key];
+      expect(label).toBeTruthy();
+      // Fits a 64px tab at 11px (measured at 320px in the browser).
+      expect(label.length).toBeLessThanOrEqual(12);
+      expect(label).not.toMatch(/\s/);
+    }
+  });
+
+  it('gives Play and Games labels that do not read alike', () => {
+    const stem = (s: string) => s.toLowerCase().slice(0, 3);
+    expect(stem(m.tab.games)).not.toBe(stem(m.tab.play));
+    expect(stem(m.navigation.games)).not.toBe(stem(m.navigation.playBot));
+    expect(new Set(TAB_KEYS.map((k) => m.tab[k])).size).toBe(TAB_KEYS.length);
+  });
+
+  it('names the Games hub the same in the tab bar, sidebar and page title', () => {
+    expect(m.navigation.games).toBe(m.tab.games);
+    expect(m.gamesHub.title).toBe(m.tab.games);
   });
 });
