@@ -42,9 +42,9 @@ def _session(*said):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("text, name", [
-    (RECAP, "Разбор партии: Sicilian Defense (B20)"),
+    (RECAP, "Разбор партии: Сицилианская защита (B20)"),  # the opening in the label's language since 11.12
     (RECAP.replace("Sicilian Defense (B20)", "Unknown"), "Разбор партии"),
-    (RECAP.replace("Russian (ru)", "Kazakh (kk)"), "Партияны талдау: Sicilian Defense (B20)"),
+    (RECAP.replace("Russian (ru)", "Kazakh (kk)"), "Партияны талдау: Сицилиялық қорғаныс (B20)"),
     (MOVE, "Move review 12. Nf3"),
     (MOVE.replace("English (en)", "Russian (ru)").replace("12. Nf3", "12... Nf6"), "Разбор хода 12... Nf6"),
     ("<position_help>\nFEN: 8/8/8/8/8/8/8/K6k w - - 0 1\n</position_help>", "Разбор"),
@@ -66,4 +66,4 @@ def test_the_students_own_words_are_not_a_request(text):
 @pytest.mark.unit
 def test_the_students_words_after_it_name_the_session():
     assert label(_session(RECAP, "А почему я проиграл в эндшпиле?")) == "А почему я проиграл в эндшпиле?"
-    assert label(_session(RECAP, MOVE)) == "Разбор партии: Sicilian Defense (B20)"
+    assert label(_session(RECAP, MOVE)) == "Разбор партии: Сицилианская защита (B20)"

@@ -295,7 +295,110 @@ RU_FAMILY = {
     "Indian Defense": "индийская защита",
     "Old Indian Defense": "староиндийская защита (старая)",
     "Bogo-Indian Defense": "защита Боголюбова",
+    # 11.12: the families the table did not have and Russian chess books do — a session of the game review was
+    # named «Разбор партии: Sicilian Defense: Delayed Alapin Variation, with d6 (B50)» (tester 11.12), and a game
+    # of a family missing here would keep its English name even with the line cut.
+    "Zukertort Opening": "дебют Цукерторта",
+    "Nimzowitsch Defense": "дебют Нимцовича",
+    "Tarrasch Defense": "защита Тарраша",
+    "Polish Opening": "дебют Сокольского",
+    "Polish Defense": "польская защита",
+    "King's Indian Attack": "староиндийское начало",
+    "Blackmar-Diemer Gambit": "гамбит Блэкмара–Димера",
+    "Blackmar-Diemer Gambit Accepted": "принятый гамбит Блэкмара–Димера",
+    "Blackmar-Diemer Gambit Declined": "отказанный гамбит Блэкмара–Димера",
+    "Grob Opening": "дебют Гроба",
+    "Neo-Grünfeld Defense": "защита Нео-Грюнфельда",
+    "Vienna Gambit": "венский гамбит",
+    "Benko Gambit Accepted": "принятый волжский гамбит",
+    "Benko Gambit Declined": "отказанный волжский гамбит",
+    "Latvian Gambit Accepted": "принятый латышский гамбит",
+    "Englund Gambit Declined": "отказанный гамбит Энглунда",
+    "Richter-Veresov Attack": "дебют Вересова",
+    "English Defense": "английская защита",
+    "Torre Attack": "атака Торре",
+    "Danish Gambit Accepted": "принятый датский гамбит",
+    "Danish Gambit Declined": "отказанный датский гамбит",
+    "Center Game Accepted": "принятый центральный дебют",
+    "Barnes Opening": "дебют Барнса",
+    "Mieses Opening": "дебют Мизеса",
+    "Anderssen's Opening": "дебют Андерсена",
+    "Clemenz Opening": "дебют Клеменца",
+    "Saragossa Opening": "сарагосский дебют",
+    "Portuguese Opening": "португальский дебют",
+    "King's Pawn Opening": "дебют королевской пешки",
+    "King's Knight Opening": "дебют королевского коня",
+    "Queen's Pawn": "дебют ферзевых пешек",
+    "St. George Defense": "защита святого Георгия",
+    "Mikenas Defense": "защита Микенаса",
+    "Robatsch Defense": "защита Робача",
+    "Czech Defense": "чешская защита",
+    "Blumenfeld Countergambit": "контргамбит Блюменфельда",
+    "Blumenfeld Countergambit Accepted": "принятый контргамбит Блюменфельда",
+    "Marienbad System": "мариенбадская система",
+    "Rapport-Jobava System": "система Раппорта–Джобавы",
+    # the first moves beginners make by themselves: 1.e3, 1.Nc3, 1.a4, 1.g3
+    "Van't Kruijs Opening": "дебют ван Круйса",
+    "Van Geet Opening": "дебют ван Геета",
+    "Ware Opening": "дебют Уэра",
+    "Hungarian Opening": "королевское фианкетто",
 }
+
+# Kazakh names of the families — the words the game review's page shows (frontend/src/lib/openings/
+# openingNamesI18n.ts, `kz`), under the book's own spelling of the English name: the page's table writes «Petrov
+# Defense», «Bird's Opening» and «Nimzowitsch-Larsen Attack», which no line of the book is called.
+KK_FAMILY = {
+    "Sicilian Defense": "сицилиялық қорғаныс",
+    "French Defense": "француз қорғанысы",
+    "Caro-Kann Defense": "Каро-Канн қорғанысы",
+    "Italian Game": "итальян партиясы",
+    "Ruy Lopez": "испан партиясы",
+    "King's Pawn Game": "король пешкасының дебюті",
+    "King's Pawn Opening": "король пешкасының дебюті",
+    "Queen's Pawn Game": "ферзь пешкасының дебюті",
+    "Queen's Pawn": "ферзь пешкасының дебюті",
+    "Queen's Gambit": "ферзь гамбиті",
+    "Queen's Gambit Declined": "қабылданбаған ферзь гамбиті",
+    "Queen's Gambit Accepted": "қабылданған ферзь гамбиті",
+    "King's Indian Defense": "патша үнді қорғанысы",
+    "Scotch Game": "шотланд партиясы",
+    "English Opening": "ағылшын дебюті",
+    "Pirc Defense": "Пирц қорғанысы",
+    "Modern Defense": "қазіргі қорғаныс",
+    "Scandinavian Defense": "скандинав қорғанысы",
+    "Dutch Defense": "голланд қорғанысы",
+    "Nimzo-Indian Defense": "Нимцович қорғанысы",
+    "Slav Defense": "славян қорғанысы",
+    "Semi-Slav Defense": "жартылай славян қорғанысы",
+    "Grünfeld Defense": "Грюнфельд қорғанысы",
+    "Benoni Defense": "Бенони қорғанысы",
+    "Catalan Opening": "каталон дебюті",
+    "London System": "Лондон жүйесі",
+    "King's Gambit": "король гамбиті",
+    "Philidor Defense": "Филидор қорғанысы",
+    "Petrov's Defense": "орыс партиясы",
+    "Russian Game": "орыс партиясы",
+    "Vienna Game": "Вена партиясы",
+    "Alekhine Defense": "Алехин қорғанысы",
+    "Bird Opening": "Бёрд дебюті",
+    "Réti Opening": "Рети дебюті",
+    "Nimzo-Larsen Attack": "Нимцович-Ларсен шабуылы",
+    "Four Knights Game": "төрт ат дебюті",
+    "Trompowsky Attack": "Тромповский шабуылы",
+}
+_FAMILY_BY_LANGUAGE = {"ru": RU_FAMILY, "kk": KK_FAMILY, "kz": KK_FAMILY}
+
+
+def family_of(name: str) -> str:
+    """'Sicilian Defense: Delayed Alapin Variation, with d6' → 'Sicilian Defense'; 'Vienna Gambit, with Max Lange
+    Defense: Hamppe-Allgaier Gambit' → 'Vienna Gambit' — the book's name before its first ":" or ","."""
+    return re.split(r"[:,]", name or "", maxsplit=1)[0].strip()
+
+
+def family_name(name: str, lang: Optional[str]) -> str:
+    """The family of the book's *name* in the student's language — «сицилианская защита», «сицилиялық қорғаныс» —
+    or "" when the language's table does not have it (English has no table: the book is written in it)."""
+    return _FAMILY_BY_LANGUAGE.get((lang or "").lower(), {}).get(family_of(name), "")
 
 
 def _position_key(board) -> str:

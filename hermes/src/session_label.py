@@ -55,8 +55,9 @@ _BLOCK_OTHER = {"ru": "Разбор", "en": "Review", "kk": "Талдау"}
 
 
 def page_request_label(text: Optional[str], lang: Optional[str] = None) -> str:
-    """The name of a session a page's own request began — «Разбор партии: Sicilian Defense (B20)», «Разбор хода
-    12. Nf3» — in the language the request asks its answer in (else *lang*); "" when *text* is no such request."""
+    """The name of a session a page's own request began — «Разбор партии: Сицилианская защита (B20)», «Разбор хода
+    12. Nf3» — in the language the request asks its answer in (else *lang*), the opening too; "" when *text* is no
+    such request."""
     found = _BLOCK.match(text or "")
     if not found:
         return ""
@@ -69,12 +70,30 @@ def page_request_label(text: Optional[str], lang: Optional[str] = None) -> str:
         opening = _BLOCK_OPENING.search(text)
         opening = opening.group("name") if opening else ""
         if opening and not opening.lower().startswith("unknown"):
-            name = f"{name}: {opening}"
+            name = f"{name}: {_opening_shown(opening, code)}"
     elif tag == "review_move_explain":
         move = _BLOCK_MOVE.search(text)
         if move:
             name = f"{name} {' '.join(move.group('move').split())}"
     return name[:LABEL_CHARS]
+
+
+_ECO_TAIL = re.compile(r"\s*\((?P<eco>[A-E]\d\d)\)\s*$")
+
+
+def _opening_shown(opening: str, lang: str) -> str:
+    """The page's «Sicilian Defense: Delayed Alapin Variation, with d6 (B50)» in the label's language —
+    «Сицилианская защита (B50)»: the page sends the book's English name whatever the student's language, and the
+    list showed it after Russian words (tester 11.12). The ECO code stays."""
+    eco = _ECO_TAIL.search(opening)
+    name = opening[:eco.start()] if eco else opening
+    try:
+        from src.opening_knowledge import shown_name
+
+        name = shown_name(name, lang) or name
+    except Exception:  # noqa: BLE001 — the name of a session never fails
+        pass
+    return f"{name} ({eco.group('eco')})" if eco else name
 
 
 def own_words(text: Optional[str]) -> str:

@@ -27,7 +27,7 @@ from typing import Optional
 
 import chess
 
-from src.openings_book import RU_FAMILY, _split_moves, get_book, named_opening
+from src.openings_book import RU_FAMILY, _split_moves, family_name, get_book, named_opening
 
 # Messages that search the games database name openings too («партии Карлсена
 # в сицилианской») — the games tool answers those; the board is left alone.
@@ -48,6 +48,20 @@ RU_NAMED = {
     "Blackburne Shilling Trap": "ловушка Блэкберна (гамбит Блэкберна–Костича)",
     "Queen's Pawn Game: London System": "лондонская система",
 }
+
+
+def shown_name(name: Optional[str], lang: Optional[str]) -> str:
+    """The book's *name* as a title in the student's language: «Сицилианская защита» for «Sicilian Defense: Delayed
+    Alapin Variation, with d6» in Russian. The named line's own name where the table has one, else the family's; the
+    line the tables do not name is left out, not shown in English after a Russian family — «Сицилианская защита:
+    Delayed Alapin Variation, with d6» is half a name to a child (tester 10.12 and 11.12). A family the language has
+    no name for stays as the book writes it, whole; so does every name in English."""
+    name = " ".join((name or "").split())
+    lang = (lang or "").lower()
+    if not name or lang not in ("ru", "kk", "kz"):
+        return name
+    local = (RU_NAMED.get(name) if lang == "ru" else None) or family_name(name, lang)
+    return local[:1].upper() + local[1:] if local else name
 
 
 def game_opening_note(pgn: Optional[str]) -> str:
