@@ -126,19 +126,19 @@ describe('DesktopSidebar main navigation order', () => {
     mockBranding.current = { ...mockBranding.current, name: 'Chesster', logoUrl: null };
   });
 
-  it('renders exactly the 7 main nav items in the expected order', () => {
+  it('renders the 5 sections, then Puzzles, Database, Editor', () => {
     const { container } = render(<DesktopSidebar />);
     const nav = container.querySelector('nav');
     expect(nav).toBeTruthy();
     const hrefs = Array.from(nav!.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/dashboard',
-      '/learn',
       '/play',
-      '/coach',
-      '/database',
-      '/puzzle',
       '/games',
+      '/coach',
+      '/learn',
+      '/puzzle',
+      '/database',
       '/editor',
     ]);
   });
