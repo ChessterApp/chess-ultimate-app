@@ -74,7 +74,7 @@ export default function ShopPage() {
   const orderedSlots = SLOTS.filter((s) => slots[s]?.length);
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="max-w-[1080px] mx-auto p-6">
       {unlocked && (
         <AchievementCelebration
           name={itemName(unlocked, locale)}

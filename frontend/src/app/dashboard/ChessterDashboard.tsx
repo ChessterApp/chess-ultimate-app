@@ -249,7 +249,7 @@ export default function ChessterDashboard({
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Header with streak and XP */}
       <div>
-        <div className="container mx-auto px-4 pt-6">
+        <div className="max-w-[1080px] mx-auto px-4 pt-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
               <StreakMini streakDays={streakCount} />
@@ -265,12 +265,12 @@ export default function ChessterDashboard({
       </div>
 
       {showTournamentCta && (
-        <div className="container mx-auto px-4 pt-6">
+        <div className="max-w-[1080px] mx-auto px-4 pt-6">
           <TournamentCtaBanner />
         </div>
       )}
 
-      <div className="container mx-auto px-4 py-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:items-start">
+      <div className="max-w-[1080px] mx-auto px-4 py-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:items-start">
         {backendHealthy === false && (
           <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 mb-4 text-center md:col-span-2 lg:col-span-3">
             <p className="text-purple-700 text-sm">
@@ -374,10 +374,10 @@ export default function ChessterDashboard({
           />
         </div>
 
-        {/* Quick Actions — full-width 2×2 grid below the Continue Learning / streak row */}
+        {/* Quick Actions — 2-col on phones, one row of 4 on desktop, below the Continue Learning / streak row */}
         <div className="mb-8 md:col-span-2 lg:col-span-3">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('dashboard.quickActions')}</h2>
-          <div className="grid grid-cols-2 gap-3 stagger-children">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 stagger-children">
             {analysisTools.map((tool) => (
               <Link
                 key={tool.id}

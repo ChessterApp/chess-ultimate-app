@@ -130,13 +130,13 @@ export default function LearnClient({
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Header */}
       <div>
-        <div className="max-w-[600px] mx-auto px-4 pt-2 md:pt-6">
+        <div className="max-w-[720px] mx-auto px-4 pt-2 md:pt-6">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('learn.title')}</h1>
           <p className="text-gray-500 mt-1">{t('learn.subtitle')}</p>
         </div>
       </div>
 
-      <div className="max-w-[600px] mx-auto px-4 py-6">
+      <div className="max-w-[720px] mx-auto px-4 py-6">
         {/* Mascot welcome */}
         <div className="mb-6">
           <SpeechBubble mood="encouraging" mascotSize="sm">

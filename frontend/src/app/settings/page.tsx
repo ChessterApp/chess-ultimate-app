@@ -34,12 +34,12 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Large title — the shared header's back sits above it */}
-      <div className="container mx-auto px-4 pt-2">
+      <div className="max-w-[1080px] mx-auto px-4 pt-2">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
         <p className="text-gray-500 text-sm">{t('subtitle')}</p>
       </div>
 
-      <div className="container mx-auto px-4 py-6 space-y-6 animate-page-enter">
+      <div className="max-w-[1080px] mx-auto px-4 py-6 space-y-6 animate-page-enter">
 
         {/* Appearance */}
         <div className="bg-white rounded-2xl shadow-md p-6">
@@ -82,7 +82,8 @@ export default function SettingsPage() {
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><LayoutGrid className="h-5 w-5 text-purple-600" aria-hidden /> {t('boardTheme')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('boardThemeDesc')}</p>
 
-          <div className="grid grid-cols-3 gap-3">
+          {/* Fixed ~120px cells so swatches stay swatch-sized on wide screens */}
+          <div className="grid grid-cols-3 sm:grid-cols-[repeat(auto-fill,120px)] gap-3">
             {BOARD_THEME_KEYS.map((key) => {
               const theme = BOARD_THEMES[key]
               const isSelected = boardTheme === key
@@ -133,7 +134,7 @@ export default function SettingsPage() {
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Crown className="h-5 w-5 text-purple-600" aria-hidden /> {t('pieceStyle')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('pieceStyleDesc')}</p>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 sm:grid-cols-[repeat(auto-fill,120px)] gap-3">
             {PIECE_KEYS.map((key) => {
               const isSelected = pieceType === key
               // Same path mapping as the board (SVG vs PNG sets, folder case, ?v= cache-buster);
