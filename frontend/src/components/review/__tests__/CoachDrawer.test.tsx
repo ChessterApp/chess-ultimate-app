@@ -142,6 +142,28 @@ describe('CoachDrawer starter chips', () => {
     expect(h.sends).toEqual(['Why is this a blunder?']);
   });
 
+  // Tester 11.12: «Почему это зевок?» was offered with no move chosen, and for every move, a good one too.
+  it('offers no question about a move before a move is chosen', () => {
+    renderIntl(<CoachDrawer open onClose={() => {}} gameId="g1" move={null} />);
+    expect(screen.queryAllByTestId('coach-drawer-starter')).toEqual([]);
+    expect(screen.queryByTestId('coach-drawer-starters')).toBeNull();
+  });
+
+  it('offers only the questions the move has an answer to', () => {
+    const offered = (classification: ReviewMove['classification']) => {
+      renderIntl(<CoachDrawer open onClose={() => {}} gameId="g1" move={move({ ply: 28, classification })} />);
+      const texts = screen.getAllByTestId('coach-drawer-starter').map((c) => c.textContent);
+      cleanup();
+      return texts;
+    };
+    for (const worse of ['inaccuracy', 'mistake', 'miss'] as const) {
+      expect(offered(worse)).toEqual(['What should I have played?', 'Explain the plan.']);
+    }
+    for (const fine of ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'forced'] as const) {
+      expect(offered(fine)).toEqual(['Explain the plan.']);
+    }
+  });
+
   it('passes a grounding note scoped to the move under review', () => {
     renderIntl(<CoachDrawer open onClose={() => {}} gameId="g1" move={move({ ply: 28 })} />);
     const note = screen.getByTestId('mock-coach-chat').getAttribute('data-note') || '';

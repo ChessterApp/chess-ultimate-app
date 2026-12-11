@@ -21,6 +21,23 @@ function moveNumberLabel(ply: number): string {
   return ply % 2 === 1 ? `${n}.` : `${n}…`;
 }
 
+/** The moves Review marks as worse than the engine's: there was a better one to ask about. */
+const WORSE_THAN_BEST: ReadonlySet<string> = new Set(['inaccuracy', 'mistake', 'miss', 'blunder']);
+
+/**
+ * The starter questions for the ply on the board, by their message keys. Each is a question about THAT move, so it
+ * is offered only where it has an answer: «Почему это зевок?» for a move Review calls a blunder, «Как нужно было
+ * сыграть?» for a move worse than the engine's, «Объясни план.» for any move — and none before a move is chosen.
+ * All three were offered always: with the review just opened a child tapped «Почему это зевок?» and the coach, shown
+ * the initial position and no move, asked back «Какой именно ход назвали зевком?» (tester 11.12).
+ */
+export function drawerStarters(move: ReviewMove | null): Array<'starterBlunder' | 'starterBetter' | 'starterPlan'> {
+  if (!move) return [];
+  if (move.classification === 'blunder') return ['starterBlunder', 'starterBetter', 'starterPlan'];
+  if (WORSE_THAN_BEST.has(move.classification)) return ['starterBetter', 'starterPlan'];
+  return ['starterPlan'];
+}
+
 export interface CoachDrawerProps {
   open: boolean;
   onClose: () => void;
@@ -126,11 +143,7 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
       `Reply in ${localeName}.`
     : undefined;
 
-  const starters = [
-    t('coach.drawer.starterBlunder'),
-    t('coach.drawer.starterBetter'),
-    t('coach.drawer.starterPlan'),
-  ];
+  const starters = drawerStarters(move).map((key) => t(`coach.drawer.${key}`));
 
   const currentFen = move?.fen ?? START_FEN;
 
@@ -261,6 +274,7 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
         )}
 
         {/* Beginner starter chips — one-tap prompts scoped to the current move. */}
+        {starters.length > 0 && (
         <div
           data-testid="coach-drawer-starters"
           style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '6px 14px 10px' }}
@@ -286,6 +300,7 @@ export default function CoachDrawer({ open, onClose, gameId, move }: CoachDrawer
             </button>
           ))}
         </div>
+        )}
 
         {/* Threaded chat (text + voice + TTS) — reused wholesale from /coach. */}
         <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
