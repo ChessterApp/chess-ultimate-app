@@ -204,4 +204,28 @@ describe('AppHeader large title', () => {
     });
     expect(bar.getAttribute('data-collapsed')).toBeNull();
   });
+
+  // Regression: on screens whose h1 sits below other content (/upgrade,
+  // /tournaments, /database's 404), that content scrolled under a transparent
+  // bar until the h1 itself reached it. Any scroll now gives the bar its
+  // background; the compact title still waits for the h1.
+  it('gets its background on any scroll even while the h1 is still visible', () => {
+    renderAt('/settings', <h1>Settings</h1>);
+    const bar = screen.getByTestId('app-header');
+    const title = screen.getByTestId('app-header-title');
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 40, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(bar.className).toContain('backdrop-blur');
+    expect(bar.getAttribute('data-scrolled')).toBe('true');
+    expect(title.className).toContain('opacity-0');
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(bar.className).not.toContain('backdrop-blur');
+  });
 });

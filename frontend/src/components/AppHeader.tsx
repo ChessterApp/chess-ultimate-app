@@ -33,7 +33,9 @@ export function resetHeaderHistory() {
 /**
  * Tracks the screen's large title — the first <h1> in <main> — and reports
  * whether it has scrolled up under the compact bar (or, with no h1, whether
- * the page has scrolled at all), plus its text.
+ * the page has scrolled at all), plus its text. `scrolled` is whether anything
+ * sits under the bar yet: the bar's background follows it, so content above a
+ * low h1 never slides under a transparent bar.
  */
 function useLargeTitle(pathname: string) {
   const barRef = useRef<HTMLDivElement>(null)
@@ -42,8 +44,8 @@ function useLargeTitle(pathname: string) {
   const [titleText, setTitleText] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
 
-  // Screens without a large title (e.g. /play) have nothing to observe, so the
-  // bar takes its background as soon as the page scrolls under it.
+  // The bar takes its background as soon as the page scrolls under it; screens
+  // without a large title (e.g. /play) also use this to show the compact title.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 0)
     onScroll()
@@ -83,7 +85,7 @@ function useLargeTitle(pathname: string) {
     }
   }, [pathname])
 
-  return { barRef, collapsed: hasTitle ? collapsed : scrolled, hasTitle, titleText }
+  return { barRef, collapsed: hasTitle ? collapsed : scrolled, scrolled, hasTitle, titleText }
 }
 
 /**
@@ -102,7 +104,8 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
   const mounted = useHydrated()
   useEffect(() => recordVisit(pathname), [pathname])
 
-  const { barRef, collapsed, hasTitle, titleText } = useLargeTitle(pathname)
+  const { barRef, collapsed, scrolled, hasTitle, titleText } = useLargeTitle(pathname)
+  const solid = collapsed || scrolled
 
   const tabRoot = isTabRoot(pathname)
   const parent = parentRoute(pathname)
@@ -124,10 +127,11 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
       ref={barRef}
       data-testid="app-header"
       data-collapsed={collapsed || undefined}
+      data-scrolled={scrolled || undefined}
       className={`sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-150 ${
         dark
           ? 'dark border-b border-transparent bg-slate-950'
-          : collapsed
+          : solid
             ? 'border-b border-gray-200 bg-white/90 backdrop-blur dark:border-[#2a2a2a] dark:bg-[#141414]/90'
             : 'border-b border-transparent'
       } ${desktopHidden ? 'md:hidden' : ''}`}
