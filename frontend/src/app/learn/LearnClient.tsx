@@ -5,6 +5,8 @@ import { useAuth, SignInButton } from '@clerk/nextjs'
 import { useTranslations, useLocale } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
+import { ChevronRight, Library } from 'lucide-react'
 import LearnLoading from './loading'
 import { ApiError } from '@/lib/api'
 import { useLocalCourses } from '@/lib/cache/localCourses'
@@ -141,6 +143,21 @@ export default function LearnClient({
             {t('mascot.messages.followPath')}
           </SpeechBubble>
         </div>
+
+        {/* The Database has no tab — Learn is its entry point on phones. */}
+        <Link
+          href="/database"
+          className="mb-6 flex items-center gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-sm transition-colors hover:border-purple-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-500/40"
+        >
+          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+            <Library className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-gray-900">{t('learn.databaseEntry.title')}</span>
+            <span className="block truncate text-xs text-gray-500">{t('learn.databaseEntry.description')}</span>
+          </span>
+          <ChevronRight className="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true" />
+        </Link>
 
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl mb-6">
