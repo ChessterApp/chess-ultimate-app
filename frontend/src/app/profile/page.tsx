@@ -15,6 +15,7 @@ import { useQueryDef } from '@/lib/cache/useCachedQuery'
 import FamilySection from './FamilySection'
 import LanguageRow from './LanguageRow'
 import IdlePrefetch from '@/components/IdlePrefetch'
+import { useHydrated } from '@/hooks/useHydrated'
 import { ChevronRight, Coins, Crown, Link2, LogOut, Medal, Palette, Settings, Shield, ShoppingBag, Trophy, User, UserCog } from 'lucide-react'
 import { getDisplayName } from '@/lib/displayName'
 import type { CEAchievement } from '@/lib/chess-empire-client'
@@ -36,6 +37,7 @@ const LINKED_DESTINATIONS = ['/avatar', '/shop', '/legion', '/cup'] as const
 export default function ProfilePage() {
   const { user, isLoaded } = useUser()
   const { signOut, openUserProfile } = useClerk()
+  const hydrated = useHydrated()
   const router = useRouter()
   const t = useTranslations()
   const locale = useLocale()
@@ -73,7 +75,10 @@ export default function ProfilePage() {
     router.push('/')
   }
 
-  if (!isLoaded) {
+  // The server always renders the skeleton (Clerk isn't loaded there). Hydration
+  // must render it too: on a slow load Clerk can be ready before this page
+  // hydrates, and switching to the profile then is React #418.
+  if (!hydrated || !isLoaded) {
     return <SectionSkeleton variant="list" />
   }
 
