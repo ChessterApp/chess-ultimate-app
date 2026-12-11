@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Leaderboard from '@/components/ratings/Leaderboard';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import { leaderboardQuery } from '@/lib/cache/queries';
 import { useQueryDef } from '@/lib/cache/useCachedQuery';
 
@@ -27,32 +28,43 @@ export default function LeaderboardPage() {
   const entries = data ?? [];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 pt-2 pb-8">
+    <div className="max-w-[1080px] mx-auto px-4 pt-2 pb-8">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('title')}</h1>
 
-      {/* Filters */}
-      <div className="flex items-center gap-4 mb-6">
-        <select
+      {/* Filters — league segments (full name with rating range as the accessible label) + provisional switch */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mb-6">
+        <SegmentedControl
+          options={[
+            { value: '', label: t('allLeagues') },
+            { value: 'C', label: 'C', ariaLabel: t('filterC') },
+            { value: 'B', label: 'B', ariaLabel: t('filterB') },
+            { value: 'A', label: 'A', ariaLabel: t('filterA') },
+            { value: 'Master', label: t('leagueMaster'), ariaLabel: t('filterMaster') },
+          ]}
           value={league}
-          onChange={e => setLeague(e.target.value)}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm"
-        >
-          <option value="">{t('allLeagues')}</option>
-          <option value="C">{t('filterC')}</option>
-          <option value="B">{t('filterB')}</option>
-          <option value="A">{t('filterA')}</option>
-          <option value="Master">{t('filterMaster')}</option>
-        </select>
+          onChange={setLeague}
+          ariaLabel={t('league')}
+          className="sm:w-auto sm:min-w-[360px]"
+          data-testid="leaderboard-league"
+        />
 
-        <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-          <input
-            type="checkbox"
-            checked={includeProvisional}
-            onChange={e => setIncludeProvisional(e.target.checked)}
-            className="rounded border-gray-300 dark:border-gray-600"
-          />
+        <button
+          type="button"
+          role="switch"
+          aria-checked={includeProvisional}
+          onClick={() => setIncludeProvisional(v => !v)}
+          className="flex min-h-[44px] items-center gap-3 text-left text-sm text-gray-700 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-control"
+        >
+          <span
+            aria-hidden
+            className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${includeProvisional ? 'bg-purple-600' : 'bg-gray-300 dark:bg-gray-600'}`}
+          >
+            <span
+              className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${includeProvisional ? 'translate-x-4' : ''}`}
+            />
+          </span>
           {t('includeProvisional')}
-        </label>
+        </button>
       </div>
 
       <Leaderboard entries={entries} loading={loading} />
