@@ -354,13 +354,13 @@
     "analysis": "Анализ",
     "dashboard": "Главная",
     "coach": "ИИ Тренер",
-    "games": "Игры",
+    "games": "Мини-игры",
     "courses": "Курсы",
     "gameReview": "Разбор партии",
     "breadcrumb": "Навигация"
   },
   "gamesHub": {
-    "title": "Игры",
+    "title": "Мини-игры",
     "subtitle": "Учитесь шахматам играя — выберите игру",
     "play": "Играть",
     "wheel": {
@@ -374,6 +374,10 @@
     "puzzleRush": {
       "title": "Puzzle Rush",
       "description": "Решайте задачи на время — три ошибки, и вы выбываете"
+    },
+    "puzzles": {
+      "title": "Задачи",
+      "description": "Тактика каждый день под ваш уровень — найдите лучший ход"
     }
   },
   "learn": {
@@ -399,6 +403,10 @@
       "sendMessageFailed": "Не удалось отправить сообщение — попробуйте снова",
       "saveProgressFailed": "Не удалось сохранить прогресс — попробуйте снова",
       "exerciseNotSolved": "Сначала решите упражнение — потом урок можно завершить."
+    },
+    "databaseEntry": {
+      "title": "База партий",
+      "description": "Ваши партии, партии мастеров и анализ"
     }
   },
   "profile": {
@@ -2023,7 +2031,7 @@
     "tournamentCtaTitle": "Регистрация на турнир",
     "tournamentCtaSubtitle": "Запишись на ближайший турнир — количество мест ограничено!",
     "tournamentCtaButton": "Записаться",
-    "gamesCtaTitle": "Игры",
+    "gamesCtaTitle": "Мини-игры",
     "gamesCtaSubtitle": "Играй и тренируйся",
     "gamesCtaButton": "Играть",
     "nextLessonTitle": "Следующее занятие",
@@ -2047,7 +2055,7 @@
     "coachQuickLinksLabel": "Быстрые ссылки",
     "coachLinkTournaments": "Турниры",
     "coachLinkTournamentsSub": "Регистрация и расписание",
-    "coachLinkGames": "Игры",
+    "coachLinkGames": "Мини-игры",
     "coachLinkGamesSub": "Мини-игры и активности",
     "noLinkRefresh": "Обновить",
     "noLinkStartOver": "Начать заново",
@@ -3309,7 +3317,7 @@
       "coach": "ИИ-тренер",
       "database": "База партий",
       "puzzles": "Задачи",
-      "games": "Игры",
+      "games": "Мини-игры",
       "editor": "Редактор доски",
       "level": "Этот уровень"
     },
@@ -3455,7 +3463,7 @@
   "puzzleRush": {
     "title": "Puzzle Rush",
     "subtitle": "Решите как можно больше. Три ошибки — и забег окончен.",
-    "back": "К играм",
+    "back": "К мини-играм",
     "tabs": {
       "play": "Играть",
       "leaderboard": "Рейтинг"
@@ -3941,5 +3949,12 @@
     "body": "Такого хода на доске нет. Давайте вернёмся к игре!",
     "puzzles": "Решать задачи",
     "home": "← На стартовую страницу"
+  },
+  "tab": {
+    "home": "Главная",
+    "play": "Играть",
+    "games": "Мини-игры",
+    "coach": "Тренер",
+    "learn": "Обучение"
   }
 }

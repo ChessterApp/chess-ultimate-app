@@ -354,13 +354,13 @@
     "analysis": "Талдау",
     "dashboard": "Басты",
     "coach": "AI",
-    "games": "Ойындар",
+    "games": "Мини-ойындар",
     "courses": "Курстар",
     "gameReview": "Ойынды талдау",
     "breadcrumb": "Навигация"
   },
   "gamesHub": {
-    "title": "Ойындар",
+    "title": "Мини-ойындар",
     "subtitle": "Шахматты ойын арқылы үйреніңіз — ойынды таңдаңыз",
     "play": "Ойнау",
     "wheel": {
@@ -374,6 +374,10 @@
     "puzzleRush": {
       "title": "Puzzle Rush",
       "description": "Есептерді уақытқа шешіңіз — үш қате, және сіз шығасыз"
+    },
+    "puzzles": {
+      "title": "Жұмбақтар",
+      "description": "Деңгейіңізге сай күнделікті тактика — ең жақсы жүрісті табыңыз"
     }
   },
   "learn": {
@@ -399,6 +403,10 @@
       "sendMessageFailed": "Хабарлама жіберілмеді — қайталап көріңіз",
       "saveProgressFailed": "Прогресті сақтау мүмкін болмады — қайталап көріңіз",
       "exerciseNotSolved": "Алдымен жаттығуды шешіңіз — содан кейін сабақты аяқтауға болады."
+    },
+    "databaseEntry": {
+      "title": "Партиялар базасы",
+      "description": "Сіздің партияларыңыз, шеберлер партиялары және талдау"
     }
   },
   "profile": {
@@ -2023,7 +2031,7 @@
     "tournamentCtaTitle": "Турнирге тіркелу",
     "tournamentCtaSubtitle": "Келесі турнирге жазыл — орын саны шектеулі!",
     "tournamentCtaButton": "Тіркелу",
-    "gamesCtaTitle": "Ойындар",
+    "gamesCtaTitle": "Мини-ойындар",
     "gamesCtaSubtitle": "Ойна және жаттық",
     "gamesCtaButton": "Ойнау",
     "nextLessonTitle": "Келесі сабақ",
@@ -2047,7 +2055,7 @@
     "coachQuickLinksLabel": "Жылдам сілтемелер",
     "coachLinkTournaments": "Турнирлер",
     "coachLinkTournamentsSub": "Тіркелу және кесте",
-    "coachLinkGames": "Ойындар",
+    "coachLinkGames": "Мини-ойындар",
     "coachLinkGamesSub": "Шағын ойындар мен әрекеттер",
     "noLinkRefresh": "Жаңарту",
     "noLinkStartOver": "Қайта бастау",
@@ -3309,7 +3317,7 @@
       "coach": "ЖИ-жаттықтырушы",
       "database": "Партиялар базасы",
       "puzzles": "Есептер",
-      "games": "Ойындар",
+      "games": "Мини-ойындар",
       "editor": "Тақта редакторы",
       "level": "Бұл деңгей"
     },
@@ -3455,7 +3463,7 @@
   "puzzleRush": {
     "title": "Puzzle Rush",
     "subtitle": "Мүмкіндігінше көп шешіңіз. Үш қате — жарыс аяқталады.",
-    "back": "Ойындарға оралу",
+    "back": "Мини-ойындарға оралу",
     "tabs": {
       "play": "Ойнау",
       "leaderboard": "Рейтинг"
@@ -3941,5 +3949,12 @@
     "body": "Тақтада мұндай жүріс жоқ. Ойынға қайта оралайық!",
     "puzzles": "Есептер шығару",
     "home": "← Бастапқы бетке"
+  },
+  "tab": {
+    "home": "Басты",
+    "play": "Ойнау",
+    "games": "Мини-ойындар",
+    "coach": "Тренер",
+    "learn": "Оқыту"
   }
 }

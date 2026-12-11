@@ -374,6 +374,10 @@
     "puzzleRush": {
       "title": "Puzzle Rush",
       "description": "Solve puzzles against the clock — three strikes and you're out"
+    },
+    "puzzles": {
+      "title": "Puzzles",
+      "description": "Daily tactics at your level — find the best move"
     }
   },
   "learn": {
@@ -399,6 +403,10 @@
       "sendMessageFailed": "Failed to send message — try again",
       "saveProgressFailed": "Failed to save progress — try again",
       "exerciseNotSolved": "Solve the exercise first — then you can finish the lesson."
+    },
+    "databaseEntry": {
+      "title": "Game database",
+      "description": "Your games, master games and analysis"
     }
   },
   "profile": {
@@ -3941,5 +3949,12 @@
     "body": "Looks like this move isn't on the board. Let's get you back to the game!",
     "puzzles": "Try Puzzles",
     "home": "← Back to Home"
+  },
+  "tab": {
+    "home": "Home",
+    "play": "Play",
+    "games": "Games",
+    "coach": "Coach",
+    "learn": "Learn"
   }
 }
