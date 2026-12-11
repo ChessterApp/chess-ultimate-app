@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { UserButton, useAuth } from '@clerk/nextjs';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { useBranding, useOrganization } from '@/contexts/OrganizationContext';
 import AddFamilyMember from '@/components/AddFamilyMember';
 import AddFamilyIcon from '@/components/AddFamilyIcon';
@@ -93,18 +94,21 @@ const MODE_CLASSES = {
     center: 'justify-center lg:justify-start',
     label: 'sr-only lg:not-sr-only',
     inline: 'hidden lg:inline',
+    block: 'hidden lg:block',
   },
   collapsed: {
     width: 'w-[64px]',
     center: 'justify-center',
     label: 'sr-only',
     inline: 'hidden',
+    block: 'hidden',
   },
   expanded: {
     width: 'w-[220px]',
     center: '',
     label: '',
     inline: '',
+    block: '',
   },
 } as const;
 
@@ -263,8 +267,11 @@ export default function DesktopSidebar() {
         {bottomItems.map(renderItem)}
       </div>
 
-      {/* User — the language switch lives in Settings */}
+      {/* Language + User */}
       <div className={`px-3 py-3 border-t border-gray-100 dark:border-[#2a2a2a] flex items-center gap-3 ${cls.center}`}>
+        <div className={cls.block}>
+          <LanguageSwitcher variant="minimal" dropUp align="left" />
+        </div>
         {mounted && isSignedIn && (
           <UserButton
             appearance={{

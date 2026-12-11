@@ -35,6 +35,12 @@ vi.mock('@/components/PrefetchLink', () => ({
     <a {...rest}>{children}</a>
   ),
 }));
+vi.mock('@/components/LanguageSwitcher', () => ({
+  __esModule: true,
+  default: (props: { dropUp?: boolean; align?: string }) => (
+    <div data-testid="lang-switcher" data-dropup={String(!!props.dropUp)} data-align={props.align ?? 'right'} />
+  ),
+}));
 vi.mock('@/contexts/OrganizationContext', () => ({
   useBranding: () => ({ name: 'Chesster', logoUrl: null, primaryColor: '#1a73e8' }),
   useOrganization: () => ({ org: null }),
@@ -146,5 +152,25 @@ describe('DesktopSidebar order', () => {
     const current = container.querySelectorAll('a[aria-current="page"]');
     expect(current).toHaveLength(1);
     expect(current[0].getAttribute('href')).toBe('/games');
+  });
+});
+
+describe('DesktopSidebar language switch', () => {
+  it('sits in the bottom user block, opening upward and aligned to the left edge', () => {
+    setViewport(1440);
+    const { getByTestId, container } = render(<DesktopSidebar />);
+    const sw = getByTestId('lang-switcher');
+    expect(sw.dataset.dropup).toBe('true');
+    expect(sw.dataset.align).toBe('left');
+    // Same block as the avatar: the last bordered row before the collapse toggle.
+    const userBlock = sw.closest('div.border-t');
+    expect(userBlock).not.toBeNull();
+    expect(container.querySelector('aside')!.contains(userBlock)).toBe(true);
+  });
+
+  it('hides it on the collapsed icon rail', () => {
+    setViewport(768);
+    const { getByTestId } = render(<DesktopSidebar />);
+    expect(getByTestId('lang-switcher').parentElement!.className).toContain('hidden');
   });
 });

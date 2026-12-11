@@ -62,6 +62,11 @@ const mockBranding: { current: Organization } = {
   },
 };
 
+// LanguageSwitcher — stub.
+vi.mock('@/components/LanguageSwitcher', () => ({
+  __esModule: true,
+  default: () => <div data-testid="lang-switcher" />,
+}));
 vi.mock('@/contexts/OrganizationContext', () => ({
   useBranding: () => mockBranding.current,
   useOrganization: () => ({ org: null, isWhiteLabel: false }),

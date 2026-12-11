@@ -12,6 +12,7 @@ interface LanguageSwitcherProps {
   variant?: 'default' | 'minimal' | 'auth' | 'list'
   className?: string
   dropUp?: boolean
+  align?: 'left' | 'right'
   /** Accessible name of the `list` radio group. */
   label?: string
   /** `list` only: one full-width row per language with a tick (sheets). */
@@ -24,6 +25,7 @@ export default function LanguageSwitcher({
   variant = 'default',
   className = '',
   dropUp = false,
+  align = 'right',
   label = 'Language',
   stacked = false,
   onPick,
@@ -136,7 +138,7 @@ export default function LanguageSwitcher({
         </button>
 
         {isOpen && (
-          <div className={`absolute ${dropUp ? 'bottom-full mb-2' : 'top-full mt-2'} right-0 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-50`}>
+          <div className={`absolute ${dropUp ? 'bottom-full mb-2' : 'top-full mt-2'} ${align === 'left' ? 'left-0' : 'right-0'} bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-50`}>
             {locales.map((locale) => (
               <button
                 key={locale}
