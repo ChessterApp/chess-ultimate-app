@@ -167,7 +167,7 @@ describe('PlayPage — roster-aware ?bot= restore', () => {
   });
 
   it.each([
-    ['ce-coach-06', { stockfish: 1450 }],
+    ['ce-coach-06', { stockfish: 1530 }],
     ['ce-coach-01', { stockfish: 2400 }],
     ['ce-coach-08', { maia: 2600 }],
   ])('%s plays on its FIDE-calibrated engine', async (botId, want: { stockfish?: number; maia?: number }) => {

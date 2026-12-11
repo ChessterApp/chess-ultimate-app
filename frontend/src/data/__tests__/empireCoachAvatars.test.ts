@@ -36,7 +36,7 @@ describe('Empire coach avatar files', () => {
   it.each(coachesWithPhotos.map((c) => [c.id, c.avatar!]))(
     '%s avatar is square with sharp edges (no blurred padding)',
     async (_id, avatar) => {
-      const file = path.join(PUBLIC_DIR, avatar);
+      const file = path.join(PUBLIC_DIR, avatar.split('?')[0]); // drop the ?v= cache-buster
       const { width, height } = await sharp(file).metadata();
       expect(width).toBe(height);
 

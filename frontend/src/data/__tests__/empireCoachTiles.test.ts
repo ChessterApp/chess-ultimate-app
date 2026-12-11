@@ -33,6 +33,6 @@ describe('Chess Empire coach card photos', () => {
   })
 
   it.each(withPhotos.map((c) => [c.id, c.cardPhoto!]))('%s tile is 720x1280', (_id, src) => {
-    expect(webpSize(join(process.cwd(), 'public', src))).toEqual({ width: 720, height: 1280 })
+    expect(webpSize(join(process.cwd(), 'public', src.split('?')[0]))).toEqual({ width: 720, height: 1280 })
   })
 })
