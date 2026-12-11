@@ -78,7 +78,7 @@ export default function SegmentedControl<T extends string>({
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`${fullWidth ? 'flex-auto' : ''} min-h-[44px] whitespace-nowrap rounded-[6px] px-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+            className={`${fullWidth ? 'flex-auto' : ''} min-h-[44px] whitespace-nowrap rounded-control px-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
               checked ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100' : 'text-gray-600 hover:text-gray-900 dark:text-gray-300'
             }`}
           >
