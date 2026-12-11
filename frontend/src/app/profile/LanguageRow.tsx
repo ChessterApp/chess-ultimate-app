@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useLocale, useTranslations } from 'next-intl'
 import { ChevronRight, Globe } from 'lucide-react'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
@@ -50,7 +51,8 @@ export default function LanguageRow() {
         <ChevronRight className="h-5 w-5 text-gray-400" aria-hidden />
       </button>
 
-      {open && (
+      {/* Portalled: the page wrapper's enter animation would clip a fixed overlay. */}
+      {open && createPortal(
         <div className="fixed inset-0 z-[60] flex items-end justify-center">
           <div
             data-testid="language-sheet-backdrop"
@@ -71,7 +73,8 @@ export default function LanguageRow() {
             </h2>
             <LanguageSwitcher variant="list" stacked label={t('language')} onPick={close} />
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )
