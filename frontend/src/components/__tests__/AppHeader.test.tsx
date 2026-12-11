@@ -146,6 +146,16 @@ describe('AppHeader chrome', () => {
   });
 });
 
+describe('AppHeader on a dark game screen', () => {
+  it('matches the Tug of War lobby', () => {
+    renderAt('/games/tug-of-war');
+    expect(screen.getByTestId('app-header').className).toContain('bg-slate-950');
+    cleanup();
+    renderAt('/games/puzzlerush');
+    expect(screen.getByTestId('app-header').className).not.toContain('bg-slate-950');
+  });
+});
+
 describe('AppHeader large title', () => {
   it('fades the compact title in once the page h1 scrolls under the bar', () => {
     renderAt('/settings', <h1>Settings</h1>);

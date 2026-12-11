@@ -15,6 +15,9 @@ const WORKSPACE_ROUTES = [
   '/review', '/opponent', '/puzzle',
 ];
 
+/** Full-bleed dark game screens: the header bar matches them. */
+const DARK_ROUTES = ['/games/tug-of-war'];
+
 /** Top-level screens outside the tab set, and the tab/screen that leads to them. */
 const PARENTS: Record<string, string> = {
   '/puzzle': '/games',
@@ -77,6 +80,10 @@ export function isTabRoot(pathname: string): boolean {
 
 export function isWorkspaceRoute(pathname: string): boolean {
   return WORKSPACE_ROUTES.some((route) => within(pathname, route));
+}
+
+export function isDarkRoute(pathname: string): boolean {
+  return DARK_ROUTES.includes(pathname);
 }
 
 /** The screen one level up, or null on a tab root. */

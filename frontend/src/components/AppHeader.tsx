@@ -10,7 +10,7 @@ import { ChevronLeft, User } from 'lucide-react'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { useBranding } from '@/contexts/OrganizationContext'
 import { useHydrated } from '@/hooks/useHydrated'
-import { isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
+import { isDarkRoute, isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
 
 /** Compact bar height (px) — the large title counts as scrolled away under it. */
 const BAR_HEIGHT = 48
@@ -100,6 +100,7 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
   const showTitle = !!title && (collapsed || !hasTitle)
   const signedIn = mounted && !!isSignedIn
   const desktopHidden = tabRoot || isWorkspaceRoute(pathname)
+  const dark = isDarkRoute(pathname)
 
   const goBack = (e: MouseEvent<HTMLAnchorElement>) => {
     if (visited.length < 2) return // deep link: follow the href to the parent
@@ -113,9 +114,11 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
       data-testid="app-header"
       data-collapsed={collapsed || undefined}
       className={`sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-150 ${
-        collapsed
-          ? 'border-b border-gray-200 bg-white/90 backdrop-blur dark:border-[#2a2a2a] dark:bg-[#141414]/90'
-          : 'border-b border-transparent bg-[var(--surface-page)]'
+        dark
+          ? 'dark border-b border-transparent bg-slate-950'
+          : collapsed
+            ? 'border-b border-gray-200 bg-white/90 backdrop-blur dark:border-[#2a2a2a] dark:bg-[#141414]/90'
+            : 'border-b border-transparent'
       } ${desktopHidden ? 'md:hidden' : ''}`}
     >
       <div className="relative flex items-center gap-2 px-2" style={{ height: BAR_HEIGHT }}>

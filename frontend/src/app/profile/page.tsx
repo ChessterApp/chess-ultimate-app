@@ -94,7 +94,7 @@ export default function ProfilePage() {
 
       {/* Profile Header */}
       <div>
-        <div className="container mx-auto px-4 pt-6">
+        <div className="container mx-auto px-4 pt-2">
           <div className="flex items-center gap-4">
             {linked ? (
               <Avatar equipped={equipped} photoUrl={user.imageUrl} size={80} className="shrink-0" />
