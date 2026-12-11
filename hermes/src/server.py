@@ -7509,6 +7509,11 @@ def _prepare_analysis_turn(session, fen: str, query: str, context_note: Optional
     # Prepend recent conversation history (excluding the just-added user message)
     # so multi-turn analysis threads keep context — mirrors coach_chat.
     history_messages = session.messages[:-1]
+    # The game review's own request names a move's label in English only: the model is told how the student's
+    # screen shows the labels (src/review_request.py, tester 10.12: «получил оценку «excellent»»).
+    from src.review_request import labels_note
+
+    context_note = "\n\n".join(part for part in (context_note, labels_note(query)) if part) or None
     current = f"{context_note}\n\n{query}" if context_note else query
     if history_messages:
         recent = history_messages[-20:]

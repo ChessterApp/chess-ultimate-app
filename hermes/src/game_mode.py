@@ -1068,6 +1068,39 @@ def _ahead_words(state: dict) -> str:
         return ""
 
 
+def resigned_short(state: dict) -> Optional[dict]:
+    """What the student was short of in a game they resigned «early» (resigned_early): {"behind": "a pawn" | "",
+    "evaluation": centipawns for them | None, "inaccuracy": the costliest one's annotation | None}. None when
+    nothing was — the same material on both sides and the engine's last look not against them by BETTER_CP.
+
+    Tester 10.12: 11.e5 (an inaccuracy by the engine's measure), the coach took the pawn 11...dxe5, the student
+    resigned — «Решающий момент отсутствовал: на доске ещё ничего не было потеряно, сдаваться было рано», and the
+    review of the same game: «Главная неточность — 11.e5: после 11...dxe5 ты потерял пешку». «No mistake or blunder»
+    was told to the model as «nothing was lost»: a pawn that left with an inaccuracy is lost all the same."""
+    if not resigned_early(state):
+        return None
+    annotations = state.get("annotations") or []
+    evaluation = (annotations[-1] if annotations else {}).get("eval_after")
+    evaluation = evaluation if isinstance(evaluation, (int, float)) else None
+    behind = ""
+    try:
+        from src.game_record import material
+        from src.position_facts import _units
+
+        m = material(replay(state))
+        mine = "white" if state.get("student_color") == "white" else "black"
+        theirs = "black" if mine == "white" else "white"
+        if m[theirs] > m[mine]:
+            behind = _units(m["more"][theirs]) + (f" for {_units(m['more'][mine])}" if m["more"][mine] else "")
+    except Exception:  # noqa: BLE001 — the evaluation alone tells it
+        logger.debug("resigned short: material failed", exc_info=True)
+    if not behind and not (evaluation is not None and evaluation <= -BETTER_CP):
+        return None
+    slips = [a for a in annotations if a.get("verdict") == "inaccuracy"]
+    worst = max(slips, key=lambda a: int(a.get("cp_loss") or 0)) if slips else None
+    return {"behind": behind, "evaluation": evaluation, "inaccuracy": worst}
+
+
 def result_words(state: dict) -> str:
     """The result as the comment gives it — by colour, as every summary does («победа за чёрными»; tester 08.12:
     «победа за мной» once)."""
@@ -1115,6 +1148,20 @@ def decisive_moment(state: dict) -> str:
                        if ahead == "won" else "plainly that they stood better and resigning was early. ")
                     + "Never say that they «ничего не потеряли» as if the game were level, never that they merely "
                     "«could have gone on», and name no decisive mistake.")
+        short = resigned_short(state)
+        if short:
+            behind = (f" On the final board they were behind in material: the opponent had {short['behind']} more."
+                      if short["behind"] else "")
+            rated = (f" The engine rated the position {short['evaluation'] / 100:+.1f} for them after their last move."
+                     if short["evaluation"] is not None else "")
+            slip = (f" Their costliest inaccuracy: {_mistake_text(short['inaccuracy'], base=ply_base(state))}."
+                    if short["inaccuracy"] else "")
+            return (f"There was NO mistake or blunder of the student's by the engine's measure, yet the game was NOT "
+                    f"level when they resigned {where}.{behind}{rated}{slip} Say exactly that: what they were short "
+                    "of" + (", that move with the better one — by the word for an inaccuracy («неточность», «дәлсіздік»,"
+                            " an inaccuracy), never as a mistake («ошибка»)" if short["inaccuracy"] else "")
+                    + ", that the position was worse but still a game, and that resigning was early. NEVER say that "
+                    "nothing was lost on the board («на доске ничего не потеряно», «ничего не было потеряно»).")
         state_words = (f"the engine rated the position {evaluation / 100:+.1f} for them — still a game"
                        if isinstance(evaluation, (int, float)) else "the position was still a game")
         return (f"There was NO decisive mistake: no move of the student's was a mistake or a blunder by the engine; "
@@ -1194,18 +1241,21 @@ _FALLBACK = {
            "inaccuracy": "Ход {san} — неточность.", "ok": "Ход {san} — нормальный ход, продолжаем.",
            "finished": "Партия окончена: {result}.", "better": " Сильнее было {best}.",
            "early": " Решающей ошибки не было: сдаваться было рано, партия продолжалась.",
+           "short": " Грубой ошибки не было, но позиция стала хуже; сдаваться всё же было рано, партия продолжалась.",
            "won": " Ошибок у тебя не было: ты сдался в выигранной позиции.",
            "ahead": " Ошибок у тебя не было: ты сдался, хотя стоял лучше."},
     "kk": {"blunder": "{san} жүрісі — өрескел қате, ол тым көп береді.", "mistake": "{san} жүрісі — қате.",
            "inaccuracy": "{san} жүрісі — дәл емес.", "ok": "{san} — қалыпты жүріс, жалғастырамыз.",
            "finished": "Партия аяқталды: {result}.", "better": " {best} күштірек болар еді.",
            "early": " Шешуші қате болған жоқ: берілуге әлі ерте еді, ойын жалғасатын.",
+           "short": " Өрескел қате болған жоқ, бірақ позицияң нашарлады; берілуге әлі ерте еді, ойын жалғасатын.",
            "won": " Сенде қате болған жоқ: сен ұтып тұрған позицияда берілдің.",
            "ahead": " Сенде қате болған жоқ: позицияң жақсырақ бола тұра берілдің."},
     "en": {"blunder": "{san} is a blunder — it gives up too much.", "mistake": "{san} is a mistake.",
            "inaccuracy": "{san} is an inaccuracy.", "ok": "{san} is a fine move, let's go on.",
            "finished": "The game is over: {result}.", "better": " {best} was stronger.",
            "early": " There was no decisive mistake: resigning was early, the game was still on.",
+           "short": " There was no outright mistake, but your position had become worse; resigning was still early, the game was on.",
            "won": " You made no mistake: you resigned in a winning position.",
            "ahead": " You made no mistake: you resigned although you stood better."},
 }
@@ -1221,7 +1271,8 @@ def fallback_comment(board_rec: Board, locale: Optional[str], event: str = "move
     if finished:
         text = words["finished"].format(result=state.get("result") or "")
         if resigned_early(state):
-            text += words[{"won": "won", "better": "ahead"}.get(resigned_ahead(state) or "", "early")]
+            ahead = {"won": "won", "better": "ahead"}.get(resigned_ahead(state) or "")
+            text += words[ahead or ("short" if resigned_short(state) else "early")]
         return text
     last = (state.get("annotations") or [{}])[-1] if state.get("annotations") else {}
     verdict = last.get("verdict") or "ok"
