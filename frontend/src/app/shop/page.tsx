@@ -24,9 +24,9 @@ interface ShopData {
 
 const RARITY_RING: Record<string, string> = {
   common: 'ring-slate-300',
-  rare: 'ring-brand-300',
-  epic: 'ring-brand-500',
-  legendary: 'ring-brand-700',
+  rare: 'ring-identity-purple-300',
+  epic: 'ring-identity-purple-500',
+  legendary: 'ring-identity-purple-700',
 };
 
 export default function ShopPage() {

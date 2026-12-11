@@ -80,7 +80,7 @@ const ACCENT_DIM = '#059669';
 const HERO_LEAGUE_COLOR: Record<string, string> = {
   C: '#CBD5E1',
   B: '#93C5FD',
-  A: 'var(--brand-alt-300)',
+  A: 'var(--identity-violet-300)',
   Master: '#FDE047',
 };
 
@@ -443,7 +443,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                     </span>
                     <span
                       data-testid="empire-rating-value"
-                      className="text-5xl font-bold leading-none"
+                      className="ce-heading text-5xl font-bold leading-none"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                     >
                       {currentRating ?? '—'}
@@ -471,7 +471,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                         </span>
                         <span
                           data-testid="empire-league-value"
-                          className="text-5xl font-bold leading-none"
+                          className="ce-heading text-5xl font-bold leading-none"
                           style={{ color: heroLeagueColor }}
                         >
                           {heroLeague}
@@ -480,7 +480,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                     ) : (
                       <span
                         data-testid="empire-league-value"
-                        className="text-5xl font-bold leading-none text-white"
+                        className="ce-heading text-5xl font-bold leading-none text-white"
                       >
                         —
                       </span>
@@ -551,7 +551,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
               <div className="mt-1 flex items-baseline gap-2">
                 <span
                   data-testid="empire-progress-level"
-                  className="text-2xl font-bold"
+                  className="ce-heading text-2xl font-bold"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
                   {profile.current_level ?? '—'}

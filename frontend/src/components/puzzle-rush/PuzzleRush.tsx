@@ -22,14 +22,13 @@ import RushBoard from './RushBoard';
 import { CoachToast, LOGO_SRC, ResultsGrid, ScoreTile, StrikesTile, TimerTile } from './RunTiles';
 import styles from './PuzzleRush.module.css';
 import { Flag } from 'lucide-react';
-import { BRAND_HEX } from '@/theme/brand';
+import { brandFor } from '@/theme/brand';
+import { useSiteTheme } from '@/theme/SiteThemeContext';
 
 const SIGN_IN_HREF = '/sign-in?redirect_url=/games/puzzlerush';
-const CONFETTI_COLORS = [BRAND_HEX[600], BRAND_HEX[700], BRAND_HEX[400], BRAND_HEX[200], '#ffffff'];
-
-async function firePbConfetti() {
+async function firePbConfetti(colors: string[]) {
   const confetti = (await import('canvas-confetti')).default;
-  confetti({ particleCount: 90, spread: 80, startVelocity: 42, origin: { x: 0.5, y: 0.55 }, colors: CONFETTI_COLORS, zIndex: 1400 });
+  confetti({ particleCount: 90, spread: 80, startVelocity: 42, origin: { x: 0.5, y: 0.55 }, colors, zIndex: 1400 });
 }
 
 function Brand({ compact = false }: { compact?: boolean }) {
@@ -57,6 +56,7 @@ export default function PuzzleRush() {
   const [guestBests, setGuestBests] = useState<BestsResponse | null>(null);
 
   const rush = usePuzzleRush(DEFAULT_MODE);
+  const siteTheme = useSiteTheme();
   const { state, tiles, countdown, showResults, closeResults, isPb, isGuest, auth } = rush;
   const review = useRetry(state.phase === 'over' ? state.runId : null, rush.review, tiles);
 
@@ -87,8 +87,8 @@ export default function PuzzleRush() {
   const bests = isGuest ? guestBests : serverBests.data ?? null;
 
   useEffect(() => {
-    if (showResults && isPb) void firePbConfetti();
-  }, [showResults, isPb]);
+    if (showResults && isPb) void firePbConfetti(brandFor(siteTheme).confetti);
+  }, [showResults, isPb, siteTheme]);
 
   const closeRules = useCallback(() => {
     markRulesSeen();

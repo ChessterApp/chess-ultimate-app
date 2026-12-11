@@ -52,6 +52,14 @@ describe('buildMetadata', () => {
     expect((meta.other as Record<string, string>)['theme-color']).toBe('#ff5500');
   });
 
+  it('uses the Chess Empire palette for theme-color on that theme, even without an org', () => {
+    expect((buildMetadata(TENANT_ORG, 'chess-empire').other as Record<string, string>)['theme-color']).toBe('#5f192b');
+    const fallback = buildMetadata(null, 'chess-empire');
+    expect((fallback.other as Record<string, string>)['theme-color']).toBe('#5f192b');
+    expect(fallback.title).toBe(CHESSTER_DEFAULT_METADATA.title);
+    expect(buildMetadata(TENANT_ORG, 'chesster')).toEqual(buildMetadata(TENANT_ORG));
+  });
+
   it('falls back to the neutral default OG image when the org has no logo', () => {
     const noLogo = { ...TENANT_ORG, logoUrl: null };
     const meta = buildMetadata(noLogo);

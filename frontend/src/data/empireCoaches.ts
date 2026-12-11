@@ -1,16 +1,19 @@
 import { CHESSTER_ROSTER, type Bot, type BotEngine, type BotRoster, type BotTier, type TierWorld } from './bots'
-import { BRAND_HEX } from '@/theme/brand'
+import { CE_BRAND, CE_GOLD } from '@/theme/brand'
 
-/** Chess Empire branded world (royal purple + gold) for the coach section. */
+/**
+ * Chess Empire branded world (burgundy + gold, the brand book palette) for the coach section.
+ * Only the chess-empire roster uses it, so it follows the Chess Empire theme, not BRAND_HEX.
+ */
 export const EMPIRE_COACH_WORLD: TierWorld = {
   key: 'empireCoaches',
   emoji: '👑',
-  scenery: { primary: BRAND_HEX[600], secondary: BRAND_HEX[800], accent: '#FBBF24' },
-  headerGradient: `linear-gradient(135deg, ${BRAND_HEX[800]} 0%, ${BRAND_HEX[600]} 100%)`,
-  screenGradient: `linear-gradient(160deg, ${BRAND_HEX[800]} 0%, ${BRAND_HEX[600]} 55%, ${BRAND_HEX[300]} 100%)`,
+  scenery: { primary: CE_BRAND[600], secondary: CE_BRAND[800], accent: CE_GOLD },
+  headerGradient: `linear-gradient(135deg, ${CE_BRAND[800]} 0%, ${CE_BRAND[600]} 100%)`,
+  screenGradient: `linear-gradient(160deg, ${CE_BRAND[800]} 0%, ${CE_BRAND[600]} 55%, ${CE_BRAND[300]} 100%)`,
   deco: ['👑', '♟️', '⭐'],
   // Hex, not CSS vars: callers append alpha suffixes (`${deep}5C`).
-  frame: { main: BRAND_HEX[600], deep: BRAND_HEX[800], tint: '#F7F0FF' },
+  frame: { main: CE_BRAND[600], deep: CE_BRAND[800], tint: CE_BRAND[50] },
 }
 
 /** Same rating bands as the Chesster tiers. */

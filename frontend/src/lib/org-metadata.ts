@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { Organization } from '@/contexts/organization-types';
-import { BRAND_META } from '@/theme/brand';
+import { BRAND_META, brandFor, type SiteTheme } from '@/theme/brand';
 
 /** Icon shown on the main (non-tenant) Chesster site — served from `public/`. */
 export const MAIN_FAVICON = '/favicon.ico';
@@ -80,7 +80,16 @@ export const CHESSTER_DEFAULT_METADATA: Metadata = {
  *
  * Extracted as a pure function so it can be unit-tested without spinning Next.
  */
-export function buildMetadata(org: Organization | null): Metadata {
+export function buildMetadata(org: Organization | null, theme: SiteTheme = 'chesster'): Metadata {
+  const metadata = buildOrgMetadata(org);
+  // On the Chess Empire theme the code palette wins over the org row (and covers a failed lookup).
+  if (theme === 'chess-empire') {
+    return { ...metadata, other: { ...metadata.other, 'theme-color': brandFor(theme).meta } };
+  }
+  return metadata;
+}
+
+function buildOrgMetadata(org: Organization | null): Metadata {
   if (!org) return CHESSTER_DEFAULT_METADATA;
 
   const title = `${org.name} — Chess Training`;

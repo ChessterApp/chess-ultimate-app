@@ -204,15 +204,15 @@ export default function ProfilePage() {
               <p className="text-xs text-gray-400 mb-4">{t('gamification.sinceLaunch')}</p>
               <div className="grid grid-cols-3 gap-4">
                 <div className="bg-brand-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-brand-600">{profile.stats.tournaments_played}</div>
+                  <div className="ce-heading text-3xl font-bold text-brand-600">{profile.stats.tournaments_played}</div>
                   <div className="text-sm text-gray-600">{t('gamification.tournaments')}</div>
                 </div>
                 <div className="bg-brand-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-brand-600">{profile.stats.wins_total}</div>
+                  <div className="ce-heading text-3xl font-bold text-brand-600">{profile.stats.wins_total}</div>
                   <div className="text-sm text-gray-600">{t('gamification.wins')}</div>
                 </div>
                 <div className="bg-brand-50 rounded-xl p-4 text-center">
-                  <div className="text-3xl font-bold text-brand-600">{profile.coins}</div>
+                  <div className="ce-heading text-3xl font-bold text-brand-600">{profile.coins}</div>
                   <div className="text-sm text-gray-600">{t('gamification.coins')}</div>
                 </div>
               </div>

@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 
 import { orgFromHost, type BrandFromHost } from '@/lib/org-name-from-host';
-import { BRAND_HEX } from '@/theme/brand';
+import { brandFor } from '@/theme/brand';
+import { siteThemeFor } from '@/theme/site-theme';
 
 // PWA manifest is built per-request from tenant branding so installing the
 // site as an app on `chess-empire.chesster.io` shows the partner brand, not
@@ -72,10 +73,13 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const h = await headers();
   const host = h.get('x-forwarded-host') || h.get('host');
   const org = await orgFromHost(host);
+  const theme = siteThemeFor(host, org?.slug);
+  const brand = brandFor(theme);
 
   const name = org?.name || 'Chesster';
-  const themeColor = org?.primaryColor || BRAND_HEX[600];
-  const backgroundColor = org?.secondaryColor || '#ffffff';
+  // On the Chess Empire theme the code palette wins over the org row (and a failed lookup).
+  const themeColor = theme === 'chess-empire' ? brand.primary : org?.primaryColor || brand.primary;
+  const backgroundColor = theme === 'chess-empire' ? brand.background : org?.secondaryColor || brand.background;
 
   return {
     name,

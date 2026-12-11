@@ -6,11 +6,13 @@ import Image from 'next/image'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { useBranding, useOrganization } from '@/contexts/OrganizationContext'
 import { useHydrated } from '@/hooks/useHydrated'
-import { BRAND_HEX } from '@/theme/brand'
+import { brandFor } from '@/theme/brand'
+import { useSiteTheme } from '@/theme/SiteThemeContext'
 
 export default function SignInPage() {
   const t = useTranslations()
   const branding = useBranding()
+  const siteTheme = useSiteTheme()
   const { isWhiteLabel } = useOrganization()
   // Clerk's form renders from clerk-js load state, which the server never
   // has; if clerk-js loads before this page hydrates, rendering it then
@@ -325,7 +327,7 @@ export default function SignInPage() {
                 socialButtonsVariant: 'blockButton',
               },
               variables: {
-                colorPrimary: branding.primaryColor || BRAND_HEX[600],
+                colorPrimary: siteTheme === 'chess-empire' ? brandFor(siteTheme).primary : branding.primaryColor || brandFor(siteTheme).primary,
                 colorText: '#3c3c3c',
                 colorTextSecondary: '#afafaf',
                 colorBackground: '#ffffff',

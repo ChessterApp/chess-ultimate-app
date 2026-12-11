@@ -4,7 +4,8 @@ import { type ReactNode } from "react"
 import { ThemeProvider } from "@mui/material/styles"
 import CssBaseline from "@mui/material/CssBaseline"
 import { useDarkMode } from "@/hooks/useDarkMode"
-import { chessterLightTheme, chessterDarkTheme } from "@/theme/theme"
+import { muiThemeFor } from "@/theme/theme"
+import { useSiteTheme } from "@/theme/SiteThemeContext"
 
 /**
  * MUI ThemeProvider wrapper that dynamically applies theme based on dark mode state.
@@ -14,7 +15,7 @@ import { chessterLightTheme, chessterDarkTheme } from "@/theme/theme"
  */
 export default function MuiProvider({ children, cssBaseline = true }: { children: ReactNode; cssBaseline?: boolean }) {
   const { isDark } = useDarkMode()
-  const muiTheme = isDark ? chessterDarkTheme : chessterLightTheme
+  const muiTheme = muiThemeFor(useSiteTheme(), isDark)
 
   return (
     <ThemeProvider theme={muiTheme}>

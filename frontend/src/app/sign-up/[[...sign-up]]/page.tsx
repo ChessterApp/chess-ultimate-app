@@ -16,7 +16,8 @@ import {
 } from '@/lib/invite-storage'
 import { computeSignupGuard } from '@/lib/signup-guard'
 import { readPendingAnswers, type PendingOnboardingAnswers } from '@/lib/onboarding/pendingAnswers'
-import { BRAND_HEX } from '@/theme/brand'
+import { brandFor } from '@/theme/brand'
+import { useSiteTheme } from '@/theme/SiteThemeContext'
 
 interface InvitePreview {
   firstName: string | null
@@ -69,6 +70,7 @@ export default function SignUpPage() {
   const t = useTranslations()
   const locale = useLocale()
   const branding = useBranding()
+  const siteTheme = useSiteTheme()
   const router = useRouter()
   const { isWhiteLabel, org } = useOrganization()
   // Clerk's form renders from clerk-js load state, which the server never
@@ -562,7 +564,7 @@ export default function SignUpPage() {
                 privacyPageUrl: '/privacy',
               },
               variables: {
-                colorPrimary: branding.primaryColor || BRAND_HEX[600],
+                colorPrimary: siteTheme === 'chess-empire' ? brandFor(siteTheme).primary : branding.primaryColor || brandFor(siteTheme).primary,
                 colorText: '#3c3c3c',
                 colorTextSecondary: '#afafaf',
                 colorBackground: '#ffffff',

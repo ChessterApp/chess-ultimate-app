@@ -103,3 +103,21 @@ describe('manifest orientation', () => {
     expect(m.orientation).toBe('any');
   });
 });
+
+describe('manifest colours', () => {
+  beforeEach(() => {
+    orgRef.current = null;
+  });
+
+  it('uses the Chess Empire palette on the chess-empire host, over the org row', async () => {
+    orgRef.current = { ...BASE, primaryColor: '#5e1b2c', secondaryColor: '#fafafa' };
+    const m = await manifest();
+    expect(m.theme_color).toBe('#5f192b');
+    expect(m.background_color).toBe('#ffffff');
+  });
+
+  it('still themes the chess-empire host when the org lookup fails', async () => {
+    const m = await manifest();
+    expect(m.theme_color).toBe('#5f192b');
+  });
+});

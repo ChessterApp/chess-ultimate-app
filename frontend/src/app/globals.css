@@ -32,7 +32,7 @@
 /* ========================================
    BRAND COLOUR SCALE
    Every purple in the app reads from these variables, so a per-host theme recolours the
-   whole app by overriding this one block (e.g. `html[data-brand="empire"] { --brand-600: … }`).
+   whole app by overriding this one block (the Chess Empire theme at the end of this file).
    Values are today's exact colours — changing them is a visual change, not a refactor.
    src/__tests__/no-raw-purple.test.ts fails on purple utilities / literals outside this file;
    src/theme/brand.ts mirrors the sRGB values for places that can't read CSS variables.
@@ -105,6 +105,38 @@
   --color-brand-800: var(--brand-800);
   --color-brand-900: var(--brand-900);
   --color-brand-950: var(--brand-950);
+}
+
+/* ========================================
+   IDENTITY PURPLE
+   Purple that is an identity colour, not brand chrome: league tiers (LeagueBadge, RatingBadge,
+   the empire hero) and shop item rarity. Same values as today's brand scale, but no site theme
+   overrides it, so these stay purple on every host.
+   ======================================== */
+:root {
+  --identity-purple-50: oklch(97.7% 0.014 308.299);
+  --identity-purple-200: oklch(90.2% 0.063 306.703);
+  --identity-purple-300: oklch(82.7% 0.119 306.383);
+  --identity-purple-500: oklch(62.7% 0.265 303.9);
+  --identity-purple-600: oklch(55.8% 0.288 302.321);
+  --identity-purple-700: oklch(49.6% 0.265 301.924);
+  --identity-purple-800: oklch(43.8% 0.218 303.724);
+  --identity-purple-900: oklch(38.1% 0.176 304.987);
+  /* Tailwind v3 violet, for the dark-mode badge overrides and the empire hero. */
+  --identity-violet-300: #c4b5fd;
+  --identity-violet-400: #a78bfa;
+  --identity-violet-500: #8b5cf6;
+}
+
+@theme inline {
+  --color-identity-purple-50: var(--identity-purple-50);
+  --color-identity-purple-200: var(--identity-purple-200);
+  --color-identity-purple-300: var(--identity-purple-300);
+  --color-identity-purple-500: var(--identity-purple-500);
+  --color-identity-purple-600: var(--identity-purple-600);
+  --color-identity-purple-700: var(--identity-purple-700);
+  --color-identity-purple-800: var(--identity-purple-800);
+  --color-identity-purple-900: var(--identity-purple-900);
 }
 
 :root {
@@ -767,6 +799,7 @@ html.dark .bg-gray-300 { background-color: #333 !important; }
 /* Backgrounds: colored 50/100 (light tints → dark tints) */
 html.dark .bg-brand-50 { background-color: color-mix(in srgb, var(--brand-alt-500) 15%, transparent) !important; }
 html.dark .bg-brand-100 { background-color: color-mix(in srgb, var(--brand-alt-500) 20%, transparent) !important; }
+html.dark .bg-identity-purple-50 { background-color: color-mix(in srgb, var(--identity-violet-500) 15%, transparent) !important; }
 html.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.15) !important; }
 html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2) !important; }
 html.dark .bg-green-50 { background-color: rgba(34, 197, 94, 0.15) !important; }
@@ -788,6 +821,8 @@ html.dark .text-gray-300 { color: #777 !important; }
 html.dark .text-brand-700 { color: var(--brand-alt-400) !important; }
 html.dark .text-brand-800 { color: var(--brand-alt-400) !important; }
 html.dark .text-brand-600 { color: var(--brand-on-dark) !important; }
+html.dark .text-identity-purple-700 { color: var(--identity-violet-400) !important; }
+html.dark .text-identity-purple-800 { color: var(--identity-violet-400) !important; }
 html.dark .text-green-700 { color: #86efac !important; }
 html.dark .text-green-800 { color: #86efac !important; }
 html.dark .text-green-600 { color: #86efac !important; }
@@ -1334,4 +1369,111 @@ html.dark .divide-gray-200 > :not(:last-child) { border-color: #333 !important; 
 @media (max-width: 767px) {
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
   textarea, select, .MuiInputBase-input, [contenteditable="true"] { font-size: max(16px, 1em) !important; }
+}
+
+/* ========================================
+   CHESS EMPIRE THEME (chess-empire host only)
+   The root layout sets `data-theme="chess-empire"` on <html> for the chess-empire host
+   (src/theme/site-theme.ts), so the server HTML already carries it — no flash of purple.
+   Burgundy replaces every brand set (the v4 / v3 / violet split collapses into one scale);
+   gold is a highlight only, never text on light backgrounds. Mirrored in src/theme/brand.ts
+   (CE_*), checked by src/__tests__/chess-empire-theme.test.ts (sync + WCAG contrast).
+   ======================================== */
+html[data-theme="chess-empire"] {
+  --brand-50: #faf3f5;
+  --brand-100: #f3e4e8;
+  --brand-200: #e5c6ce;
+  --brand-300: #cc94a2;
+  --brand-400: #a65a6d;
+  --brand-500: #7d2c41;
+  --brand-600: #5f192b;
+  --brand-700: #42111d;
+  --brand-800: #360e18;
+  --brand-900: #2a0b13;
+  --brand-950: #1b060c;
+
+  --brand-hex-50: #faf3f5;
+  --brand-hex-100: #f3e4e8;
+  --brand-hex-200: #e5c6ce;
+  --brand-hex-300: #cc94a2;
+  --brand-hex-400: #a65a6d;
+  --brand-hex-500: #7d2c41;
+  --brand-hex-600: #5f192b;
+  --brand-hex-700: #42111d;
+  --brand-hex-800: #360e18;
+  --brand-hex-900: #2a0b13;
+  --brand-hex-950: #1b060c;
+
+  --brand-alt-50: #faf3f5;
+  --brand-alt-100: #f3e4e8;
+  --brand-alt-200: #e5c6ce;
+  --brand-alt-300: #cc94a2;
+  --brand-alt-400: #a65a6d;
+  --brand-alt-500: #7d2c41;
+  --brand-alt-600: #5f192b;
+  --brand-alt-700: #42111d;
+  --brand-alt-800: #360e18;
+  --brand-alt-900: #2a0b13;
+  --brand-alt-950: #1b060c;
+
+  --brand-md-200: #cc94a2;
+  --brand-md-400: #a65a6d;
+  --brand-md-500: #7d2c41;
+  --brand-md-800: #42111d;
+  --brand-md-900: #360e18;
+
+  --brand-meta: #5f192b;
+  --brand-glow: #7d2c41;
+  --brand-neon: #c2a580;
+  --brand-neon-alt: #cc94a2;
+  --brand-on-dark: #c2a580;
+  --brand-dark-tint: #2a1419;
+
+  --gold: #c2a580;
+  --gold-text: #8a6e3e;
+
+  /* Org colours from code, not the DB row (BrandingInjector stands down on this theme). */
+  --brand-primary: var(--brand-600);
+  --brand-secondary: #ffffff;
+  --brand-accent: var(--gold);
+
+  /* Neutrals: white page, #EBEBEB secondary surfaces / borders, #101211 text. */
+  --foreground: #101211;
+  --surface-page: #ffffff;
+  --text-primary: #101211;
+  --border-default: #ebebeb;
+}
+
+/* Dark: near-black page with gold as the accent; burgundy text would vanish there. */
+html.dark[data-theme="chess-empire"] {
+  --brand-alt-400: var(--gold);  /* dark-mode text-brand-700/800 */
+  --brand-on-dark: var(--gold);  /* dark-mode text-brand-600 */
+  --accent-primary-text: var(--gold);
+  --accent-primary-soft: color-mix(in srgb, var(--gold) 15%, transparent);
+  --border-focus: var(--gold);
+  --coach-accent-text: var(--gold);
+  --ce-dark-surface-border: #8a6e3e;
+}
+html.dark[data-theme="chess-empire"] :is(.text-brand-400, .text-brand-500, .text-brand-900, .dark\:text-brand-400) {
+  color: var(--gold) !important;
+}
+/* Burgundy surfaces on near-black need a visible edge (outline: no layout shift). */
+html.dark[data-theme="chess-empire"] :is(.bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800, .bg-brand-900):not(:focus-visible) {
+  outline: 1px solid var(--ce-dark-surface-border);
+  outline-offset: -1px;
+}
+html.dark[data-theme="chess-empire"] *:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Fonts (faces declared by the layout only on this host): body Fira Sans, headings Unbounded. */
+html[data-theme="chess-empire"] body {
+  --font-geist-sans: 'Chess Empire Sans', system-ui, sans-serif;
+  font-family: var(--font-geist-sans);
+}
+@layer base {
+  html[data-theme="chess-empire"] :is(h1, h2, h3, .ce-heading) {
+    /* .ce-heading: big stat numbers (rating, league, level, streak, profile stats). */
+    font-family: 'Chess Empire Heading', 'Chess Empire Sans', system-ui, sans-serif;
+  }
 }

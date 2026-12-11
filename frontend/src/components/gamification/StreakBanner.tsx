@@ -35,7 +35,7 @@ export function StreakBanner({
         <div className="flex items-center gap-3">
           <StreakFlame active={streakDays > 0} />
           <div className="text-left">
-            <div className="text-2xl font-bold">
+            <div className="ce-heading text-2xl font-bold">
               {streakDays} {t('weekStreak')}!
             </div>
             <div className="text-sm text-gray-500">
@@ -81,7 +81,7 @@ export function StreakBanner({
         <div className="flex items-center gap-3">
           <StreakFlame active={streakDays > 0} />
           <div className="text-left">
-            <div className="text-2xl font-bold">{streakDays} {t('dayStreak')}!</div>
+            <div className="ce-heading text-2xl font-bold">{streakDays} {t('dayStreak')}!</div>
             <div className="text-sm text-gray-500">
               {isActiveToday ? t('streakProtected') : t('practiceToKeepStreak')}
             </div>

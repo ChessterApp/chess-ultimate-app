@@ -95,7 +95,9 @@ describe('no raw purple outside the brand scale', () => {
 
   it('keeps src/theme/brand.ts in sync with globals.css', () => {
     const css = readFileSync(join(ROOT, 'src/app/globals.css'), 'utf8')
-    const vars = Object.fromEntries([...css.matchAll(/(--brand-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]))
+    // The first declaration is the :root default; later ones are site-theme overrides.
+    const vars: Record<string, string> = {}
+    for (const m of css.matchAll(/(--brand-[\w-]+):\s*([^;]+);/g)) vars[m[1]] ??= m[2].trim()
     const mirror = [
       ...Object.entries(BRAND_HEX).map(([k, v]) => [`--brand-hex-${k}`, v]),
       ...Object.entries(BRAND_ALT).map(([k, v]) => [`--brand-alt-${k}`, v]),

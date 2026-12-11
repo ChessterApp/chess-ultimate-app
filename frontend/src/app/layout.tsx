@@ -21,7 +21,10 @@ import { buildClerkLocalization } from "@/lib/clerk-localization";
 import { resolveMembershipContext } from "@/lib/access-membership";
 import { MembershipProvider } from "@/components/providers/MembershipProvider";
 import MembershipGate from "@/components/access/MembershipGate";
-import { BRAND_HEX } from "@/theme/brand";
+import { brandFor } from "@/theme/brand";
+import { getSiteTheme } from "@/lib/site-theme-server";
+import { SiteThemeProvider } from "@/theme/SiteThemeContext";
+import { CE_FONT_FACES, CE_FONT_PRELOADS } from "@/theme/chess-empire-fonts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,7 +44,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const org = await loadOrgFromHeaders();
-  return buildMetadata(org);
+  return buildMetadata(org, await getSiteTheme());
 }
 
 export default async function RootLayout({
@@ -54,6 +57,9 @@ export default async function RootLayout({
   const timeZone = await getTimeZone();
 
   const org = await loadOrgFromHeaders();
+  const siteTheme = await getSiteTheme();
+  const isChessEmpire = siteTheme === 'chess-empire';
+  const brand = brandFor(siteTheme);
   const clerkLocalization = buildClerkLocalization(locale, org?.name || 'Chesster');
 
   // Resolve the signed-in user's membership so restricted (frozen/expired)
@@ -64,15 +70,23 @@ export default async function RootLayout({
 
   return (
     <ClerkProvider localization={clerkLocalization}>
-      <html lang={locale} suppressHydrationWarning>
+      <html lang={locale} data-theme={isChessEmpire ? siteTheme : undefined} suppressHydrationWarning>
         <head>
           <link rel="preconnect" href="https://clerk.chesster.io" />
           <link rel="preconnect" href="https://accounts.clerk.services" />
           <link rel="dns-prefetch" href="https://clerk.chesster.io" />
           <link rel="manifest" href="/manifest.webmanifest" />
-          <meta name="theme-color" content={org?.primaryColor || BRAND_HEX[600]} />
+          <meta name="theme-color" content={isChessEmpire ? brand.meta : org?.primaryColor || brand.primary} />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+          {isChessEmpire ? (
+            <>
+              {CE_FONT_PRELOADS.map((href) => (
+                <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+              ))}
+              <style dangerouslySetInnerHTML={{ __html: CE_FONT_FACES }} />
+            </>
+          ) : null}
           {org && org.customCss ? (
             <style dangerouslySetInnerHTML={{ __html: org.customCss }} />
           ) : null}
@@ -80,27 +94,29 @@ export default async function RootLayout({
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
           <PostHogIdentify />
           <PostHogRouteRecording />
-          <OrganizationProvider org={org}>
-            <BrandingInjector />
-            <ImpersonationBanner />
-            <LocaleProvider serverLocale={locale} serverMessages={messages} timeZone={timeZone}>
-              <PowerSyncProvider>
-                <LocalStorageMigration />
-                <ServiceWorkerRegistration />
-                <PrefetchManager />
-                <MembershipProvider
-                  state={membershipState}
-                  personalSubActive={personalSubActive}
-                >
-                  <MembershipGate>
-                    <ClientShell>
-                      {children}
-                    </ClientShell>
-                  </MembershipGate>
-                </MembershipProvider>
-              </PowerSyncProvider>
-            </LocaleProvider>
-          </OrganizationProvider>
+          <SiteThemeProvider theme={siteTheme}>
+            <OrganizationProvider org={org}>
+              <BrandingInjector />
+              <ImpersonationBanner />
+              <LocaleProvider serverLocale={locale} serverMessages={messages} timeZone={timeZone}>
+                <PowerSyncProvider>
+                  <LocalStorageMigration />
+                  <ServiceWorkerRegistration />
+                  <PrefetchManager />
+                  <MembershipProvider
+                    state={membershipState}
+                    personalSubActive={personalSubActive}
+                  >
+                    <MembershipGate>
+                      <ClientShell>
+                        {children}
+                      </ClientShell>
+                    </MembershipGate>
+                  </MembershipProvider>
+                </PowerSyncProvider>
+              </LocaleProvider>
+            </OrganizationProvider>
+          </SiteThemeProvider>
         </body>
       </html>
     </ClerkProvider>

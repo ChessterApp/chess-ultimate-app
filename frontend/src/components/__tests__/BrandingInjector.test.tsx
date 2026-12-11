@@ -4,6 +4,7 @@ import { render, cleanup } from '@testing-library/react';
 import React from 'react';
 import BrandingInjector from '../BrandingInjector';
 import { OrganizationProvider } from '@/contexts/OrganizationContext';
+import { SiteThemeProvider } from '@/theme/SiteThemeContext';
 import type { Organization } from '@/contexts/organization-types';
 
 const TENANT: Organization = {
@@ -61,6 +62,19 @@ describe('BrandingInjector', () => {
     expect(root.style.getPropertyValue('--brand-primary')).toBe('');
     expect(root.style.getPropertyValue('--brand-secondary')).toBe('');
     expect(root.style.getPropertyValue('--brand-accent')).toBe('');
+  });
+
+  it('leaves the brand variables to globals.css on the Chess Empire theme', () => {
+    const root = document.documentElement;
+    render(
+      <SiteThemeProvider theme="chess-empire">
+        <OrganizationProvider org={TENANT}>
+          <BrandingInjector />
+        </OrganizationProvider>
+      </SiteThemeProvider>
+    );
+    expect(root.style.getPropertyValue('--brand-primary')).toBe('');
+    cleanup();
   });
 });
 

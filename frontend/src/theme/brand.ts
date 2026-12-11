@@ -47,3 +47,56 @@ export const BRAND_MD = {
 
 /** `--brand-meta`: the default <meta theme-color>. */
 export const BRAND_META = '#8209a3';
+
+/** The colour theme a request renders in. Chosen per host (see src/theme/site-theme.ts). */
+export type SiteTheme = 'chesster' | 'chess-empire';
+
+/**
+ * Chess Empire burgundy (brand book): 600 = #5F192B, 700 = #42111D (pressed / hover-dark).
+ * Overrides every `--brand-*` set under `html[data-theme="chess-empire"]` in globals.css.
+ */
+export const CE_BRAND = {
+  50: '#faf3f5',
+  100: '#f3e4e8',
+  200: '#e5c6ce',
+  300: '#cc94a2',
+  400: '#a65a6d',
+  500: '#7d2c41',
+  600: '#5f192b',
+  700: '#42111d',
+  800: '#360e18',
+  900: '#2a0b13',
+  950: '#1b060c',
+} as const;
+
+/**
+ * Chess Empire gold: highlights only (XP, streaks, achievements, dividers on burgundy, the
+ * dark-mode accent). Never as text on light backgrounds (2.3:1) — use CE_GOLD_TEXT there.
+ */
+export const CE_GOLD = '#c2a580';
+export const CE_GOLD_TEXT = '#8a6e3e';
+
+/** Chess Empire neutrals: secondary surfaces/borders and body text on light. */
+export const CE_SURFACE = '#ebebeb';
+export const CE_TEXT = '#101211';
+
+/** Border that keeps burgundy surfaces visible on the near-black dark-mode page. */
+export const CE_DARK_SURFACE_BORDER = CE_GOLD_TEXT;
+
+/** Colours for surfaces that can't read CSS variables, by site theme. */
+export function brandFor(theme: SiteTheme) {
+  if (theme === 'chess-empire') {
+    return {
+      primary: CE_BRAND[600],
+      meta: CE_BRAND[600],
+      background: '#ffffff',
+      confetti: [CE_BRAND[600], CE_BRAND[700], CE_GOLD, CE_BRAND[200], '#ffffff'],
+    };
+  }
+  return {
+    primary: BRAND_HEX[600],
+    meta: BRAND_META,
+    background: '#ffffff',
+    confetti: [BRAND_HEX[600], BRAND_HEX[700], BRAND_HEX[400], BRAND_HEX[200], '#ffffff'],
+  };
+}

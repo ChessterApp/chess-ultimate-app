@@ -1,8 +1,8 @@
-import { createTheme } from "@mui/material";
-import { BRAND_HEX, BRAND_MD } from "./brand";
+import { createTheme, type ThemeOptions } from "@mui/material";
+import { BRAND_HEX, BRAND_MD, CE_BRAND, CE_GOLD, type SiteTheme } from "./brand";
 
 // ─── Light MUI Theme ───
-export const chessterLightTheme = createTheme({
+const lightOptions: ThemeOptions = {
   palette: {
     mode: 'light',
     primary: {
@@ -84,10 +84,11 @@ export const chessterLightTheme = createTheme({
       },
     },
   },
-});
+};
+const chessterLightTheme = createTheme(lightOptions);
 
 // ─── Dark MUI Theme ───
-export const chessterDarkTheme = createTheme({
+const darkOptions: ThemeOptions = {
   palette: {
     mode: 'dark',
     primary: {
@@ -169,4 +170,21 @@ export const chessterDarkTheme = createTheme({
       },
     },
   },
+};
+const chessterDarkTheme = createTheme(darkOptions);
+
+// ─── Chess Empire: burgundy brand, gold as the dark-mode accent ───
+const empireLightTheme = createTheme({
+  ...lightOptions,
+  palette: { ...lightOptions.palette, primary: { main: '#1f2937', dark: '#111827', light: CE_BRAND[600] }, secondary: { main: CE_BRAND[400] } },
 });
+const empireDarkTheme = createTheme({
+  ...darkOptions,
+  palette: { ...darkOptions.palette, primary: { main: CE_GOLD, dark: CE_BRAND[600], light: CE_BRAND[300] }, secondary: { main: CE_BRAND[300] } },
+});
+
+/** The MUI theme for a site theme and colour mode. */
+export function muiThemeFor(siteTheme: SiteTheme, isDark: boolean) {
+  if (siteTheme === 'chess-empire') return isDark ? empireDarkTheme : empireLightTheme;
+  return isDark ? chessterDarkTheme : chessterLightTheme;
+}
