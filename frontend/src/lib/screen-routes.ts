@@ -65,7 +65,6 @@ const TITLES: Record<string, string> = Object.fromEntries([
   ['/cup', 'gamification.cup.title'],
   ['/coins', 'gamification.coins'],
   ['/tournaments', 'ceTournaments.title'],
-  ['/companion', 'companion.title'],
 ]);
 
 function within(pathname: string, route: string): boolean {

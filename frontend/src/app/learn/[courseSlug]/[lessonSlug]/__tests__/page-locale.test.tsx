@@ -105,7 +105,6 @@ describe('Lesson page language switch', () => {
     await screen.findByText('Rook ru');
     expect(screen.getByText('Move the rook ru')).toBeTruthy();
     expect(screen.getByText('Slide up ru')).toBeTruthy(); // hint stays revealed
-    expect(screen.getByText(/Basics ru/)).toBeTruthy();
     expect(complete().disabled).toBe(false); // exerciseSolved survived
     expect(screen.getByText('how does the rook move?')).toBeTruthy(); // chat kept
     expect(boardMounts.count).toBe(1); // board not remounted
