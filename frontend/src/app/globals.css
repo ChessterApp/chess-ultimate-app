@@ -1478,6 +1478,14 @@ html[data-theme="chess-empire"] {
   --accent-green-text: var(--ce-success-ink);
 }
 
+/* Mascot circle ring (ChessterMascot): burgundy chrome, gold on the dark page (Alex, 2026-12-11). */
+html[data-theme="chess-empire"] [data-mascot-ring] {
+  border-color: var(--brand-600);
+}
+html.dark[data-theme="chess-empire"] [data-mascot-ring] {
+  border-color: var(--gold);
+}
+
 /* The /coach stage declares its palette on .coach-theme itself, so override it there. */
 html[data-theme="chess-empire"] .coach-theme {
   --coach-success: var(--gold);

@@ -83,6 +83,7 @@ export function ChessterMascot({
     <div className={`relative inline-block ${className}`}>
       {/* Main knight character */}
       <div
+        data-mascot-ring
         className={`${sizeClasses[size]} ${moodColors[currentMood]} border-2 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 ${
           animate && mood === 'celebrating' ? 'animate-bounce' : ''
         } ${animate && mood === 'thinking' ? 'animate-pulse' : ''} ${

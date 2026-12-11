@@ -229,6 +229,11 @@ describe('Chess Empire theme', () => {
     for (const [step, hex] of Object.entries(GD)) expect(dark[`--ce-gold-${step}`], `dark --ce-gold-${step}`).toBe(hex)
   })
 
+  it('rings the mascot circle in burgundy (gold on the dark page)', () => {
+    expect(css).toMatch(/html\[data-theme="chess-empire"\] \[data-mascot-ring\] \{\s*border-color: var\(--brand-600\);/)
+    expect(css).toMatch(/html\.dark\[data-theme="chess-empire"\] \[data-mascot-ring\] \{\s*border-color: var\(--gold\);/)
+  })
+
   it('never declares a green in the Chess Empire theme', () => {
     const themed = css.slice(css.indexOf('CHESS EMPIRE THEME'))
     const greens = [...themed.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0]).filter((hex) => {
