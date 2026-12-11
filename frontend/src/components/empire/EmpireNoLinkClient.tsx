@@ -211,6 +211,7 @@ export default function EmpireNoLinkClient({
             <a
               data-testid="empire-nolink-expired-reopen"
               href={startOverUrl}
+              data-ce-primary
               className="rounded-full bg-slate-900 px-4 py-1.5 font-semibold text-white hover:bg-slate-700"
             >
               {t('noLinkExpiredReopen')}
@@ -242,6 +243,7 @@ export default function EmpireNoLinkClient({
             <a
               data-testid="empire-nolink-deadend-reopen"
               href={startOverUrl}
+              data-ce-primary
               className="rounded-full bg-slate-900 px-4 py-1.5 font-semibold text-white hover:bg-slate-700"
             >
               {t('noLinkExpiredReopen')}

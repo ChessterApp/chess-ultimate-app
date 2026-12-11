@@ -10,6 +10,7 @@ import { ChevronLeft, User } from 'lucide-react'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { useBranding } from '@/contexts/OrganizationContext'
 import { useHydrated } from '@/hooks/useHydrated'
+import { useSiteTheme } from '@/theme/SiteThemeContext'
 import { isDarkRoute, isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
 
 /** Compact bar height (px) — the large title counts as scrolled away under it. */
@@ -23,6 +24,14 @@ function recordVisit(pathname: string) {
   if (visited[visited.length - 1] === pathname) return
   if (visited[visited.length - 2] === pathname) visited.pop()
   else visited.push(pathname)
+}
+
+type ClerkUser = NonNullable<ReturnType<typeof useUser>['user']>
+
+/** First letter of the user's name (or email) for an initial avatar. */
+function userInitial(user: ClerkUser) {
+  const name = user.firstName || user.fullName || user.username || user.primaryEmailAddress?.emailAddress || '?'
+  return name.trim().charAt(0).toUpperCase() || '?'
 }
 
 /** Test hook: forget the in-app history. */
@@ -101,6 +110,7 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
   const { isSignedIn } = useAuth()
   const { user } = useUser()
   const branding = useBranding()
+  const ce = useSiteTheme() === 'chess-empire'
   const mounted = useHydrated()
   useEffect(() => recordVisit(pathname), [pathname])
 
@@ -183,11 +193,23 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
               data-testid="app-header-avatar"
               className="flex h-11 w-11 items-center justify-center rounded-full md:hidden"
             >
-              {user?.imageUrl ? (
+              {/* Chess Empire: our own burgundy initial instead of Clerk's generated default image. */}
+              {ce && user && !user.hasImage ? (
+                <span
+                  data-testid="app-header-initial"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
+                >
+                  {userInitial(user)}
+                </span>
+              ) : user?.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={user.imageUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
               ) : (
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-gray-500">
+                <span
+                  className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                    ce ? 'bg-[var(--brand-100)] text-[var(--brand-600)]' : 'bg-gray-200 text-gray-500'
+                  }`}
+                >
                   <User className="h-5 w-5" aria-hidden />
                 </span>
               )}

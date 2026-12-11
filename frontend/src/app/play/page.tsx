@@ -577,7 +577,7 @@ export default function PlayPage() {
       {gamePhase === 'selecting' && (
         <Box
           sx={{
-            bgcolor: '#F3F7FF',
+            bgcolor: 'var(--ce-surface-tint, #F3F7FF)',
             borderRadius: '24px',
             p: { xs: 2, sm: 3, md: 4 },
           }}
@@ -789,7 +789,7 @@ function SectionHeading({ id, children }: { id: string; children: React.ReactNod
         fontFamily: displayFont.style.fontFamily,
         fontWeight: 700,
         fontSize: { xs: '22px', sm: '26px' },
-        color: '#1E2A44',
+        color: 'var(--ce-ink, #1E2A44)',
       }}
     >
       {children}

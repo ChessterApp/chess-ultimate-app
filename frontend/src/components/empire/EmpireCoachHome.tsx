@@ -71,6 +71,7 @@ export default function EmpireCoachHome({
         {/* Hero */}
         <section
           data-testid="empire-coach-hero"
+          data-ce-hero
           className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 shadow-sm text-white"
         >
           <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">

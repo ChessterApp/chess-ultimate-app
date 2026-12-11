@@ -15,6 +15,13 @@ const render = (node: React.ReactNode) =>
     </NextIntlClientProvider>,
   );
 
+/** Stand-in coach photo: a neutral grey portrait, so the scan sees only the ring around it. */
+const PHOTO =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#9a9a9a"/><circle cx="48" cy="38" r="18" fill="#d4d4d4"/><rect x="18" y="62" width="60" height="40" rx="30" fill="#d4d4d4"/></svg>',
+  );
+
 const student = (id: string, first_name: string, current_razryad: string | null, current_league: string) => ({
   id,
   first_name,
@@ -31,6 +38,7 @@ export function renderHarness() {
     coachHome: render(
       <EmpireCoachHome
         coachDisplayName="Алексей"
+        photoUrl={PHOTO}
         branchName="Гагарин Парк"
         stats={{
           total: 4,

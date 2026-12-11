@@ -59,6 +59,7 @@ export default function TournamentCtaBanner({ className = '' }: { className?: st
         </div>
         <span
           data-testid="empire-tournament-cta-button"
+          data-ce-primary
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shrink-0"
         >
           {t('tournamentCtaButton')}

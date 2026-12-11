@@ -70,8 +70,9 @@ describe('auth pages force light mode under app dark theme', () => {
       .split('\n')
       .filter((l) => l.includes('.auth-light') && l.includes('!important'))
     expect(authRules.length).toBeGreaterThanOrEqual(Object.keys(counters).length)
+    // The chess-empire host's neutral versions are scoped narrower still (that host only).
     for (const line of authRules) {
-      expect(line).toMatch(/^html\.dark \.auth-light /)
+      expect(line).toMatch(/^html\.dark(\[data-theme="chess-empire"\])? \.auth-light /)
     }
   })
 })

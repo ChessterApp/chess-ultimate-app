@@ -1,7 +1,11 @@
 /**
- * Chess Empire green scan: loads chess-empire host pages in Chromium (390 + 1280, light + dark),
- * reads the computed colours of every visible element and reports each green one
- * (HSL hue 75°–185°, saturation > 20%). Screenshots and a JSON report go to CE_SCAN_OUT.
+ * Chess Empire colour scan: loads chess-empire host pages in Chromium (390 + 1280, light + dark),
+ * reads the computed colours of every visible element and reports
+ *  - `green`: any green colour (HSL hue 75°–185°, saturation > 20%), text included;
+ *  - `nonbrand`: any other saturated (> 20%) hue outside burgundy (330°–20°) and gold (30°–50°)
+ *    on backgrounds, gradients, borders, outlines, rings/shadows, fills and strokes. Text colour
+ *    isn't checked for this one: neutral greys are fine for text and borders.
+ * Screenshots and a JSON report go to CE_SCAN_OUT.
  *
  *   npx playwright test -c scripts/ce-green-scan.config.ts
  *
@@ -48,7 +52,7 @@ interface Route {
  */
 const TIER_SECTIONS = ':is([data-testid=roster-section-beginner],[data-testid=roster-section-intermediate],[data-testid=roster-section-advanced],[data-testid=roster-section-master])';
 const EXCLUDE: Record<string, string> = {
-  'cg-wrap, cg-container, cg-board, .cg-wrap, .cg-wrap *': 'chessboard',
+  'cg-wrap, cg-container, cg-board, .cg-wrap, .cg-wrap *, [data-testid=mini-board] *': 'chessboard',
   iframe: 'third-party embed',
   [`${TIER_SECTIONS}, ${TIER_SECTIONS} *, [data-testid=world-scenery], [data-testid=world-scenery] *`]: 'bot tier world / bot palette',
 };
@@ -92,11 +96,12 @@ interface Finding {
   hex: string;
   hue: number;
   sat: number;
+  kind: 'green' | 'nonbrand';
   text: string;
   excluded?: string;
 }
 
-/** Runs in the page: every green computed colour on visible elements. */
+/** Runs in the page: every green / non-brand computed colour on visible elements. */
 function scanPage(exclude: Record<string, string>) {
   const cv = document.createElement('canvas');
   cv.width = cv.height = 1;
@@ -154,6 +159,7 @@ function scanPage(exclude: Record<string, string>) {
     return parts.join(' > ');
   }
 
+  const TEXT_PROPS = /^(color|text-shadow)(::|$)/;
   const out: Omit<Finding, 'page' | 'viewport' | 'theme'>[] = [];
   const seen = new Set<string>();
   const ownText = (el: Element) =>
@@ -165,13 +171,16 @@ function scanPage(exclude: Record<string, string>) {
       const p = parse(c);
       if (!p) continue;
       const { h, s } = hsl(p.hex);
-      if (h < 75 || h > 185 || s <= 20) continue;
+      if (s <= 20) continue;
+      const brand = h >= 330 || h <= 20 || (h >= 30 && h <= 50);
+      const kind = h >= 75 && h <= 185 ? 'green' : !brand && !TEXT_PROPS.test(prop) ? 'nonbrand' : null;
+      if (!kind) continue;
       const element = describe(el);
       const key = `${element}|${prop}|${p.hex}`;
       if (seen.has(key)) continue;
       seen.add(key);
       const excluded = Object.entries(exclude).find(([sel]) => el.matches(sel))?.[1];
-      out.push({ element, prop, value: c, hex: p.hex, hue: h, sat: s, text: text.slice(0, 40), ...(excluded ? { excluded } : {}) });
+      out.push({ element, prop, value: c, hex: p.hex, hue: h, sat: s, kind, text: text.slice(0, 40), ...(excluded ? { excluded } : {}) });
     }
   }
 
@@ -239,7 +248,7 @@ test('chess-empire green scan', async () => {
   }
 
   const findings: Finding[] = [];
-  const pages: { page: string; viewport: string; theme: string; url: string; green: number }[] = [];
+  const pages: { page: string; viewport: string; theme: string; url: string; green: number; nonbrand: number }[] = [];
   for (const [viewport, size] of Object.entries(VIEWPORTS)) {
     for (const theme of THEMES) {
       for (const signedIn of [false, true]) {
@@ -272,9 +281,12 @@ test('chess-empire green scan', async () => {
           await page.screenshot({ path: path.join(OUT, 'shots', file), fullPage: true });
           const found = (await page.evaluate(scanPage, EXCLUDE)).map((f) => ({ page: route.name, viewport, theme, ...f }));
           findings.push(...found);
-          const green = found.filter((f) => !f.excluded).length;
-          pages.push({ page: route.name, viewport, theme, url: new URL(page.url()).pathname, green });
-          console.log(`${file} ${new URL(page.url()).pathname} green=${green} excluded=${found.length - green}`);
+          const green = found.filter((f) => !f.excluded && f.kind === 'green').length;
+          const nonbrand = found.filter((f) => !f.excluded && f.kind === 'nonbrand').length;
+          pages.push({ page: route.name, viewport, theme, url: new URL(page.url()).pathname, green, nonbrand });
+          console.log(
+            `${file} ${new URL(page.url()).pathname} green=${green} nonbrand=${nonbrand} excluded=${found.filter((f) => f.excluded).length}`,
+          );
         }
         await ctx.close();
       }
@@ -283,7 +295,10 @@ test('chess-empire green scan', async () => {
   await browser.close();
 
   const inScope = findings.filter((f) => !f.excluded);
-  const report = { port: PORT, signedIn: !!secret, total: inScope.length, excluded: findings.length - inScope.length, pages, findings };
+  const total = inScope.filter((f) => f.kind === 'green').length;
+  const nonbrand = inScope.length - total;
+  const excluded = findings.length - inScope.length;
+  const report = { port: PORT, signedIn: !!secret, total, nonbrand, excluded, pages, findings };
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
-  console.log(`GREEN TOTAL: ${inScope.length} (excluded out-of-scope: ${findings.length - inScope.length})`);
+  console.log(`GREEN TOTAL: ${total} NONBRAND TOTAL: ${nonbrand} (excluded out-of-scope: ${excluded})`);
 });

@@ -9,11 +9,14 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ back: nav.back, push: nav.push }),
 }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
-const auth = vi.hoisted(() => ({ isSignedIn: true }));
+const ME = { imageUrl: 'https://img.example/me.png', hasImage: true, firstName: 'vasco' };
+const auth = vi.hoisted(() => ({ isSignedIn: true, user: null as Record<string, unknown> | null }));
 vi.mock('@clerk/nextjs', () => ({
   useAuth: () => ({ isSignedIn: auth.isSignedIn }),
-  useUser: () => ({ user: auth.isSignedIn ? { imageUrl: 'https://img.example/me.png' } : null }),
+  useUser: () => ({ user: auth.isSignedIn ? auth.user : null }),
 }));
+const site = vi.hoisted(() => ({ theme: 'chesster' }));
+vi.mock('@/theme/SiteThemeContext', () => ({ useSiteTheme: () => site.theme }));
 vi.mock('next/image', () => ({
   // eslint-disable-next-line @next/next/no-img-element
   default: (props: { src: string; alt: string }) => <img src={props.src} alt={props.alt} />,
@@ -49,6 +52,8 @@ function renderAt(path: string, page: React.ReactNode = null) {
 beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', FakeIO);
   auth.isSignedIn = true;
+  auth.user = { ...ME };
+  site.theme = 'chesster';
   branding.logoUrl = null;
   branding.logoMarkUrl = null;
   observed = null;
@@ -123,6 +128,51 @@ describe('AppHeader chrome', () => {
     cleanup();
     renderAt('/games/puzzlerush');
     expect(screen.queryByTestId('app-header-avatar')).toBeNull();
+  });
+
+  it("shows Clerk's image on chesster, even the generated default", () => {
+    auth.user = { ...ME, hasImage: false };
+    renderAt('/dashboard');
+    const avatar = screen.getByTestId('app-header-avatar');
+    expect(avatar.querySelector('img')?.getAttribute('src')).toBe(ME.imageUrl);
+    expect(screen.queryByTestId('app-header-initial')).toBeNull();
+  });
+
+  it('on Chess Empire, replaces the generated default with a burgundy initial', () => {
+    site.theme = 'chess-empire';
+    auth.user = { ...ME, hasImage: false };
+    renderAt('/dashboard');
+    const initial = screen.getByTestId('app-header-initial');
+    expect(initial.textContent).toBe('V');
+    expect(initial.className).toContain('bg-brand-600');
+    expect(initial.className).toContain('text-white');
+    expect(screen.getByTestId('app-header-avatar').querySelector('img')).toBeNull();
+  });
+
+  it('on Chess Empire, keeps a real uploaded photo', () => {
+    site.theme = 'chess-empire';
+    renderAt('/dashboard');
+    expect(screen.getByTestId('app-header-avatar').querySelector('img')?.getAttribute('src')).toBe(ME.imageUrl);
+    expect(screen.queryByTestId('app-header-initial')).toBeNull();
+  });
+
+  it('on Chess Empire, takes the initial from the email when there is no name', () => {
+    site.theme = 'chess-empire';
+    auth.user = { firstName: null, primaryEmailAddress: { emailAddress: 'alex@chessempire.kz' }, hasImage: false };
+    renderAt('/dashboard');
+    expect(screen.getByTestId('app-header-initial').textContent).toBe('A');
+  });
+
+  it('falls back to a person icon (user not loaded): grey on chesster, burgundy tint on Chess Empire', () => {
+    auth.user = null;
+    renderAt('/dashboard');
+    expect(screen.getByTestId('app-header-avatar').querySelector('span')?.className).toContain('bg-gray-200 text-gray-500');
+    cleanup();
+    site.theme = 'chess-empire';
+    renderAt('/dashboard');
+    expect(screen.getByTestId('app-header-avatar').querySelector('span')?.className).toContain(
+      'bg-[var(--brand-100)] text-[var(--brand-600)]',
+    );
   });
 
   it('shows the tenant logo mark on tab roots', () => {

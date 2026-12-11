@@ -1017,7 +1017,7 @@ export default function CETournamentsView({
 
       <style jsx global>{`
         .cet-root {
-          background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f0 100%);
+          background: linear-gradient(135deg, var(--ce-page-from, #f5f7fa) 0%, var(--ce-page-to, #e4e9f0) 100%);
           min-height: 100%;
           color: #1e293b;
         }
@@ -1042,7 +1042,7 @@ export default function CETournamentsView({
         }
         .cet-banner {
           background: #fff;
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--ce-line, #e2e8f0);
           border-radius: 12px;
           padding: 14px 16px;
           margin-bottom: 16px;
@@ -1051,12 +1051,12 @@ export default function CETournamentsView({
         }
         .cet-banner-link,
         .notice-link {
-          color: #2563eb;
+          color: var(--ce-primary, #2563eb);
           font-weight: 600;
           text-decoration: underline;
         }
         .cet-empty {
-          border: 1px dashed #cbd5e1;
+          border: 1px dashed var(--ce-line-strong, #cbd5e1);
           border-radius: 14px;
           padding: 40px 20px;
           text-align: center;
@@ -1066,7 +1066,7 @@ export default function CETournamentsView({
         /* Family bar (verified accounts) — roster of linked members + add flow. */
         .cet-family {
           background: #fff;
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--ce-line, #e2e8f0);
           border-radius: 12px;
           padding: 12px 16px;
           margin-bottom: 16px;
@@ -1093,7 +1093,7 @@ export default function CETournamentsView({
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: #f1f5f9;
+          background: var(--ce-fill, #f1f5f9);
           border-radius: 999px;
           padding: 4px 10px;
           font-size: 0.85rem;
@@ -1105,7 +1105,7 @@ export default function CETournamentsView({
           text-transform: uppercase;
           letter-spacing: 0.04em;
           color: #64748b;
-          background: #e2e8f0;
+          background: var(--ce-line, #e2e8f0);
           border-radius: 999px;
           padding: 1px 6px;
           font-weight: 700;
@@ -1150,13 +1150,13 @@ export default function CETournamentsView({
           cursor: not-allowed;
         }
         .cet-root .family-picker {
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--ce-line, #e2e8f0);
           border-radius: 10px;
           padding: 8px;
           display: flex;
           flex-direction: column;
           gap: 6px;
-          background: #f8fafc;
+          background: var(--ce-fill, #f8fafc);
         }
         .cet-root .family-picker .picker-label {
           font-size: 0.7rem;
@@ -1172,7 +1172,7 @@ export default function CETournamentsView({
           justify-content: space-between;
           gap: 10px;
           padding: 10px 12px;
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--ce-line, #e2e8f0);
           border-radius: 8px;
           background: #fff;
           cursor: pointer;
@@ -1182,7 +1182,7 @@ export default function CETournamentsView({
           transition: border-color 0.15s;
         }
         .cet-root .family-picker .picker-option:hover:not(:disabled) {
-          border-color: #3b82f6;
+          border-color: var(--ce-primary-from, #3b82f6);
         }
         .cet-root .family-picker .picker-option:disabled {
           opacity: 0.5;
@@ -1239,17 +1239,17 @@ export default function CETournamentsView({
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+          background: linear-gradient(135deg, var(--ce-primary-from, #3b82f6) 0%, var(--ce-primary, #2563eb) 100%);
           color: #fff;
           font-size: 0.78rem;
           font-weight: 600;
           padding: 5px 12px;
           border-radius: 999px;
-          box-shadow: 0 1px 3px rgba(59, 130, 246, 0.25);
+          box-shadow: 0 1px 3px color-mix(in srgb, var(--ce-primary-from, #3b82f6) 25%, transparent);
           white-space: nowrap;
         }
         .cet-root .count-badge.zero {
-          background: #e2e8f0;
+          background: var(--ce-line, #e2e8f0);
           color: #64748b;
           box-shadow: none;
         }
@@ -1266,18 +1266,18 @@ export default function CETournamentsView({
           font-size: 0.9rem;
         }
         .cet-root .tournament-row {
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: var(--ce-fill, #f8fafc);
+          border: 1px solid var(--ce-line, #e2e8f0);
           border-radius: 10px;
           overflow: hidden;
           transition: border-color 0.2s;
         }
         .cet-root .tournament-row.expanded {
-          border-color: #3b82f6;
+          border-color: var(--ce-primary-from, #3b82f6);
         }
         .cet-root .tournament-row.highlighted {
-          border-color: #2563eb;
-          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+          border-color: var(--ce-primary, #2563eb);
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--ce-primary, #2563eb) 25%, transparent);
         }
         .cet-root .tournament-summary {
           display: flex;
@@ -1312,8 +1312,8 @@ export default function CETournamentsView({
           flex-wrap: wrap;
         }
         .cet-root .tournament-meta .pill {
-          background: #eff6ff;
-          color: #2563eb;
+          background: var(--ce-primary-soft, #eff6ff);
+          color: var(--ce-primary, #2563eb);
           padding: 3px 10px;
           border-radius: 999px;
           font-weight: 600;
@@ -1325,7 +1325,7 @@ export default function CETournamentsView({
         }
         .cet-root .detail-inner {
           padding: 16px;
-          border-top: 1px solid #e2e8f0;
+          border-top: 1px solid var(--ce-line, #e2e8f0);
           background: #fff;
         }
         .cet-root .detail-grid {
@@ -1348,7 +1348,7 @@ export default function CETournamentsView({
           font-weight: 600;
         }
         .cet-root .info-box {
-          background: #f1f5f9;
+          background: var(--ce-fill, #f1f5f9);
           border-radius: 8px;
           padding: 10px 12px;
           color: #475569;
@@ -1357,7 +1357,7 @@ export default function CETournamentsView({
           line-height: 1.4;
         }
         .cet-root .capacity-bar {
-          background: #e2e8f0;
+          background: var(--ce-line, #e2e8f0);
           height: 10px;
           border-radius: 999px;
           overflow: hidden;
@@ -1375,7 +1375,7 @@ export default function CETournamentsView({
           background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
         }
         .cet-root .roster {
-          background: #f8fafc;
+          background: var(--ce-fill, #f8fafc);
           border-radius: 10px;
           padding: 12px;
           margin-bottom: 14px;
@@ -1411,21 +1411,21 @@ export default function CETournamentsView({
           width: 100%;
           padding: 12px;
           border: none;
-          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+          background: linear-gradient(135deg, var(--ce-primary-from, #3b82f6) 0%, var(--ce-primary, #2563eb) 100%);
           color: #fff;
           font-weight: 700;
           font-size: 0.95rem;
           border-radius: 10px;
           cursor: pointer;
           transition: all 0.15s;
-          box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+          box-shadow: 0 2px 6px color-mix(in srgb, var(--ce-primary-from, #3b82f6) 30%, transparent);
         }
         .cet-root .register-btn:hover:not(:disabled) {
           transform: translateY(-1px);
-          box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+          box-shadow: 0 4px 10px color-mix(in srgb, var(--ce-primary-from, #3b82f6) 40%, transparent);
         }
         .cet-root .register-btn:disabled {
-          background: #e2e8f0;
+          background: var(--ce-line, #e2e8f0);
           color: #94a3b8;
           cursor: not-allowed;
           box-shadow: none;
@@ -1443,7 +1443,7 @@ export default function CETournamentsView({
         }
         .cet-root .cancel-btn {
           padding: 8px 14px;
-          border: 1px solid #cbd5e1;
+          border: 1px solid var(--ce-line-strong, #cbd5e1);
           background: #fff;
           color: #475569;
           font-size: 0.85rem;

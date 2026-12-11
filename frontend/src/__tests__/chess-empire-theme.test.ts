@@ -8,6 +8,8 @@ import {
   CE_GOLD_SCALE as G,
   CE_GOLD_SCALE_DARK as GD,
   CE_GOLD_TEXT,
+  CE_HERO_TO,
+  CE_NEUTRAL as N,
   CE_SUCCESS_INK,
   CE_SURFACE,
   CE_TEXT,
@@ -146,6 +148,45 @@ const DARK_GREEN: Pair[] = [
   { label: 'puzzle rush ok (gold-400) on card', fg: G[400], bg: DARK_CARD, kind: 'text' },
 ]
 
+/** Empire hero (burgundy gradient brand-600 → CE_HERO_TO), header avatar, primary buttons. */
+const HERO: Pair[] = [
+  ...[CE_BRAND[600], CE_HERO_TO].flatMap((bg) => [
+    { label: `hero heading (white) on ${bg}`, fg: WHITE, bg, kind: 'text' as Kind },
+    { label: `hero eyebrow / labels (gold) on ${bg}`, fg: CE_GOLD, bg, kind: 'text' as Kind },
+    { label: `hero secondary text (white 75%) on ${bg}`, fg: over(WHITE, 75, bg), bg, kind: 'text' as Kind },
+  ]),
+  { label: 'hero photo ring (gold) on hero', fg: CE_GOLD, bg: CE_BRAND[600], kind: 'ui' },
+  { label: 'hero initial (white) on avatar fill (brand-500 → 700)', fg: WHITE, bg: CE_BRAND[500], kind: 'large' },
+  { label: 'header initial (white on brand-600)', fg: WHITE, bg: CE_BRAND[600], kind: 'text' },
+  { label: 'header initial circle vs white bar', fg: CE_BRAND[600], bg: WHITE, kind: 'ui' },
+  { label: 'header person icon (brand-600 on brand-100)', fg: CE_BRAND[600], bg: CE_BRAND[100], kind: 'ui' },
+  { label: 'empire primary button label (white on brand-600)', fg: WHITE, bg: CE_BRAND[600], kind: 'text' },
+  { label: 'empire primary button hover (white on brand-700)', fg: WHITE, bg: CE_BRAND[700], kind: 'text' },
+  { label: 'mini-games banner button (brand-600 on gold)', fg: CE_BRAND[600], bg: CE_GOLD, kind: 'text' },
+  { label: 'tournaments count badge (white on brand-500 → 600)', fg: WHITE, bg: CE_BRAND[500], kind: 'text' },
+  { label: 'tournaments type chip (brand-600 on brand-50)', fg: CE_BRAND[600], bg: CE_BRAND[50], kind: 'text' },
+  { label: 'tournaments link (brand-600 on white)', fg: CE_BRAND[600], bg: WHITE, kind: 'text' },
+  { label: '/play heading (ink on brand-50 bot area)', fg: CE_TEXT, bg: CE_BRAND[50], kind: 'text' },
+  { label: '/play friend button (white on brand-600)', fg: WHITE, bg: CE_BRAND[600], kind: 'text' },
+  { label: 'text-gray-500 → neutral-500 on white', fg: N[500], bg: WHITE, kind: 'text' },
+  { label: 'text-gray-600 → neutral-600 on gray-50', fg: N[600], bg: N[50], kind: 'text' },
+  { label: 'text-gray-700 → neutral-700 on gray-100', fg: N[700], bg: N[100], kind: 'text' },
+  { label: 'white on bg-gray-900 → neutral-900', fg: WHITE, bg: N[900], kind: 'text' },
+  { label: 'puzzles card (white on sky-700 → brand-700)', fg: WHITE, bg: CE_BRAND[700], kind: 'text' },
+]
+
+/** The /coach stage on Chess Empire: burgundy-tinted darks instead of violet-grey. */
+const COACH_STAGE = { bg: '#140a0d', surface: '#1f1216', border: '#3a2329', text: '#f3eff0', muted: '#ad949b', grabber: '#4a2d35' }
+const COACH: Pair[] = [
+  { label: 'coach text on stage', fg: COACH_STAGE.text, bg: COACH_STAGE.bg, kind: 'text' },
+  { label: 'coach text on surface', fg: COACH_STAGE.text, bg: COACH_STAGE.surface, kind: 'text' },
+  { label: 'coach muted on stage', fg: COACH_STAGE.muted, bg: COACH_STAGE.bg, kind: 'text' },
+  { label: 'coach muted on surface', fg: COACH_STAGE.muted, bg: COACH_STAGE.surface, kind: 'text' },
+  { label: 'coach gold accent text on surface', fg: CE_GOLD, bg: COACH_STAGE.surface, kind: 'text' },
+  { label: 'coach success (gold) on surface', fg: CE_GOLD, bg: COACH_STAGE.surface, kind: 'text' },
+  { label: 'coach danger (#ef4444) on stage', fg: '#ef4444', bg: COACH_STAGE.bg, kind: 'text' },
+]
+
 /**
  * Dark 500–700 steps are used both as text on near-black and as fills under white text, so no
  * step can pass both; each keeps (within 10%) the contrast of the Tailwind v4 green it replaces.
@@ -232,6 +273,51 @@ describe('Chess Empire theme', () => {
   it('rings the mascot circle in burgundy (gold on the dark page)', () => {
     expect(css).toMatch(/html\[data-theme="chess-empire"\] \[data-mascot-ring\] \{\s*border-color: var\(--brand-600\);/)
     expect(css).toMatch(/html\.dark\[data-theme="chess-empire"\] \[data-mascot-ring\] \{\s*border-color: var\(--gold\);/)
+  })
+
+  it('paints the empire hero burgundy with gold labels and a gold photo ring', () => {
+    const light = block(css, 'html[data-theme="chess-empire"]')
+    expect(light['--ce-hero-from']).toBe('var(--brand-600)')
+    expect(light['--ce-hero-to']).toBe(CE_HERO_TO)
+    expect(light['--ce-ring']).toBe('var(--gold)')
+    expect(light['--ce-hero-muted']).toBe('rgb(255 255 255 / 0.75)')
+    expect(light['--ce-primary']).toBe('var(--brand-600)')
+    expect(css).toMatch(/\[data-ce-hero\] \{\s*--tw-gradient-from: var\(--ce-hero-from\);\s*--tw-gradient-to: var\(--ce-hero-to\);/)
+    expect(css).toMatch(/\[data-ce-hero\] \.text-slate-400 \{\s*color: var\(--gold\);/)
+    expect(css).toMatch(/\[data-ce-primary\] \{\s*background-color: var\(--ce-primary\);/)
+  })
+
+  it('meets WCAG contrast for every hero / header avatar / primary button pair', () => {
+    expect(failures(HERO)).toEqual([])
+  })
+
+  it('maps Tailwind gray / slate to true neutrals and sky to burgundy', () => {
+    const tw = allBlocks(css, 'html[data-theme="chess-empire"]')
+    for (const [step, hex] of Object.entries(N)) {
+      expect(tw[`--ce-neutral-${step}`], `--ce-neutral-${step}`).toBe(hex)
+      expect(hsl(hex)[1], `neutral-${step} saturation`).toBe(0)
+      for (const family of ['gray', 'slate']) expect(tw[`--color-${family}-${step}`], `${family}-${step}`).toBe(`var(--ce-neutral-${step})`)
+      expect(tw[`--color-sky-${step}`], `sky-${step}`).toBe(`var(--brand-${step})`)
+    }
+  })
+
+  it('tints the /coach stage burgundy and keeps it readable', () => {
+    const coach = block(css, 'html[data-theme="chess-empire"] .coach-theme')
+    for (const [key, hex] of Object.entries(COACH_STAGE)) expect(coach[`--coach-${key}`], `--coach-${key}`).toBe(hex)
+    for (const hex of Object.values(COACH_STAGE)) {
+      const [h, sat] = hsl(hex)
+      expect(sat <= 20 || h >= 330 || h <= 20, `${hex} is burgundy-hued or neutral`).toBe(true)
+    }
+    expect(failures(COACH)).toEqual([])
+  })
+
+  it('declares only burgundy, gold or neutral colours in the Chess Empire theme', () => {
+    const themed = css.slice(css.indexOf('CHESS EMPIRE THEME'))
+    const off = [...themed.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0]).filter((hex) => {
+      const [h, s] = hsl(hex)
+      return s > 20 && !(h >= 330 || h <= 20 || (h >= 30 && h <= 50))
+    })
+    expect(off).toEqual([])
   })
 
   it('never declares a green in the Chess Empire theme', () => {

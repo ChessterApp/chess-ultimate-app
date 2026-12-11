@@ -107,6 +107,24 @@ export const CE_SUCCESS_INK = CE_GOLD_SCALE[700];
 /** Border that keeps burgundy surfaces visible on the near-black dark-mode page. */
 export const CE_DARK_SURFACE_BORDER = CE_GOLD_TEXT;
 
+/** `--ce-neutral-{step}`: Tailwind gray / slate on the host (Tailwind's zero-chroma neutral scale). */
+export const CE_NEUTRAL = {
+  50: '#fafafa',
+  100: '#f5f5f5',
+  200: '#e5e5e5',
+  300: '#d4d4d4',
+  400: '#a1a1a1',
+  500: '#737373',
+  600: '#525252',
+  700: '#404040',
+  800: '#262626',
+  900: '#171717',
+  950: '#0a0a0a',
+} as const;
+
+/** Empire hero card gradient end (`--ce-hero-to`; it starts at CE_BRAND[600]). */
+export const CE_HERO_TO = '#3e0f1c';
+
 /** Colours for surfaces that can't read CSS variables, by site theme. */
 export function brandFor(theme: SiteTheme) {
   if (theme === 'chess-empire') {

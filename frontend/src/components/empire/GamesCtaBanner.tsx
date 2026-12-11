@@ -20,6 +20,7 @@ export default function GamesCtaBanner({ className = '' }: { className?: string 
     <Link
       href="/games"
       data-testid="empire-games-cta"
+      data-ce-hero
       className={`relative overflow-hidden block rounded-2xl shadow-sm bg-gradient-to-r from-indigo-600 to-brand-500 text-white transition hover:shadow-md ${className}`}
     >
       {/* Diagonal shimmer sweep — decorative, never intercepts the click. */}
@@ -59,6 +60,7 @@ export default function GamesCtaBanner({ className = '' }: { className?: string 
         </div>
         <span
           data-testid="empire-games-cta-button"
+          data-ce-primary
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shrink-0"
         >
           {t('gamesCtaButton')}

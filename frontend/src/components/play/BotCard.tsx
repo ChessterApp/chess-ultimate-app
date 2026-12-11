@@ -50,15 +50,15 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
         overflow: 'hidden',
         bgcolor: tint,
         border: `5px solid ${main}`,
-        boxShadow: '0 14px 30px rgba(40,50,78,.14)',
+        boxShadow: '0 14px 30px rgba(var(--ce-shadow-rgb, 40,50,78),.14)',
         transition: 'transform 150ms ease, box-shadow 150ms ease',
         transform: selected ? 'scale(1.02)' : 'none',
         ...(selected && {
-          boxShadow: `0 0 0 4px ${main}66, 0 18px 36px rgba(40,50,78,.20)`,
+          boxShadow: `0 0 0 4px ${main}66, 0 18px 36px rgba(var(--ce-shadow-rgb, 40,50,78),.20)`,
         }),
         '&:hover': {
           transform: selected ? 'scale(1.02) translateY(-4px)' : 'translateY(-4px)',
-          boxShadow: `0 22px 40px rgba(40,50,78,.22)`,
+          boxShadow: `0 22px 40px rgba(var(--ce-shadow-rgb, 40,50,78),.22)`,
         },
         '&:focus-visible': {
           outline: `3px solid ${main}`,
@@ -109,7 +109,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
                 top: '14%',
                 width: '46%',
                 opacity: 0.92,
-                filter: 'drop-shadow(0 4px 6px rgba(40,50,78,.2))',
+                filter: 'drop-shadow(0 4px 6px rgba(var(--ce-shadow-rgb, 40,50,78),.2))',
               }}
             />
           ) : (
@@ -131,7 +131,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
                 component="svg"
                 viewBox="0 0 100 100"
                 aria-hidden="true"
-                sx={{ width: '46%', height: 'auto', filter: 'drop-shadow(0 4px 6px rgba(40,50,78,.2))' }}
+                sx={{ width: '46%', height: 'auto', filter: 'drop-shadow(0 4px 6px rgba(var(--ce-shadow-rgb, 40,50,78),.2))' }}
               >
                 {/* Rounded pawn — a friendly, world-neutral stand-in */}
                 <circle cx="50" cy="30" r="16" fill="#FFFFFF" opacity="0.92" />
@@ -152,7 +152,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
                   borderRadius: '999px',
                   px: '12px',
                   py: '4px',
-                  boxShadow: '0 2px 6px rgba(40,50,78,.18)',
+                  boxShadow: '0 2px 6px rgba(var(--ce-shadow-rgb, 40,50,78),.18)',
                 }}
               >
                 {t.has('artComingSoon') ? t('artComingSoon') : 'Art coming soon'}
@@ -176,7 +176,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
             borderRadius: '999px',
             px: '14px',
             py: '6px',
-            boxShadow: '0 3px 8px rgba(40,50,78,.25)',
+            boxShadow: '0 3px 8px rgba(var(--ce-shadow-rgb, 40,50,78),.25)',
           }}
         >
           <Star size="1em" fill="currentColor" aria-hidden style={{ verticalAlign: '-0.125em', marginRight: 4 }} />

@@ -53,8 +53,8 @@ const COLORS: Array<{ key: ColorChoice; colorKey: string }> = [
 
 const SURFACE_SX = {
   bgcolor: '#FFFFFF',
-  border: '1px solid #E3EAF6',
-  boxShadow: '0 8px 24px rgba(30,60,120,0.08)',
+  border: '1px solid var(--ce-line, #E3EAF6)',
+  boxShadow: '0 8px 24px rgba(var(--ce-shadow-rgb, 30,60,120),0.08)',
 } as const;
 
 type Variant = 'card' | 'horizontal';
@@ -164,8 +164,8 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
         fontWeight: 800,
         py: 1.25,
         whiteSpace: 'nowrap',
-        bgcolor: '#2E6BFF',
-        '&:hover': { bgcolor: '#2258db' },
+        bgcolor: 'var(--ce-primary, #2E6BFF)',
+        '&:hover': { bgcolor: 'var(--ce-primary-hover, #2258db)' },
         ...extraSx,
       }}
     >
@@ -202,7 +202,7 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
   const title = (
     <Typography
       component="h2"
-      sx={{ m: 0, fontWeight: 800, fontSize: '18px', color: '#1E2A44', display: 'flex', alignItems: 'center', gap: 0.75 }}
+      sx={{ m: 0, fontWeight: 800, fontSize: '18px', color: 'var(--ce-ink, #1E2A44)', display: 'flex', alignItems: 'center', gap: 0.75 }}
     >
       <Handshake size={20} aria-hidden />
       {playText(t, 'sectionFriend', 'Play a friend')}
@@ -241,7 +241,7 @@ export default function PlayFriendCard({ variant = 'card' }: PlayFriendCardProps
               bgcolor: 'transparent',
               cursor: 'pointer',
               textAlign: 'left',
-              color: '#1E2A44',
+              color: 'var(--ce-ink, #1E2A44)',
             }}
           >
             <Handshake size={18} aria-hidden />

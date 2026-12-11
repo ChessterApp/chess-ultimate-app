@@ -49,7 +49,7 @@ export default function GameSetup({
         mx: 'auto',
         borderRadius: '24px',
         overflow: 'hidden',
-        boxShadow: '0 14px 40px rgba(40,50,78,.10)',
+        boxShadow: '0 14px 40px rgba(var(--ce-shadow-rgb, 40,50,78),.10)',
       }}
     >
       {/* World banner with overlapping avatar */}

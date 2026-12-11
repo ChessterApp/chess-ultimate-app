@@ -37,7 +37,7 @@ export default function BotGrid({ selectedBotId, onSelectBot }: BotGridProps) {
                 py: { xs: 2, sm: 2.25 },
                 borderRadius: '22px',
                 background: world.headerGradient,
-                boxShadow: '0 10px 24px rgba(40,50,78,.16)',
+                boxShadow: '0 10px 24px rgba(var(--ce-shadow-rgb, 40,50,78),.16)',
               }}
             >
               <Typography
@@ -48,7 +48,7 @@ export default function BotGrid({ selectedBotId, onSelectBot }: BotGridProps) {
                   fontSize: { xs: '26px', sm: '32px' },
                   lineHeight: 1.1,
                   color: '#fff',
-                  textShadow: '0 2px 6px rgba(40,50,78,.28)',
+                  textShadow: '0 2px 6px rgba(var(--ce-shadow-rgb, 40,50,78),.28)',
                 }}
               >
                 <Box component="span" sx={{ mr: 1 }} aria-hidden="true">

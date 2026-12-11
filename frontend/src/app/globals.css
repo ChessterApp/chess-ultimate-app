@@ -1466,7 +1466,26 @@ html[data-theme="chess-empire"] {
   --ce-accent-to: var(--brand-700);
   --ce-accent-soft: var(--brand-50);
   --ce-accent-soft-hover: var(--brand-100);
-  --ce-ring: color-mix(in srgb, var(--gold) 55%, transparent);  /* avatar ring on the dark hero */
+  --ce-ring: var(--gold);  /* photo / initial avatar ring on the burgundy hero */
+  --ce-hero-from: var(--brand-600);
+  --ce-hero-to: #3e0f1c;
+  --ce-hero-muted: rgb(255 255 255 / 0.75);  /* secondary text on the hero */
+  /* Non-brand hues replaced by burgundy / neutral (Alex, 2026-12-11: burgundy, gold and white
+     dominate). These don't change in dark mode: the views using them stay light. */
+  --primary: var(--brand-600);  /* sign-in / sign-up primary button + focus (was gray-800) */
+  --primary-hover: var(--brand-700);
+  --ce-primary: var(--brand-600);  /* primary buttons, links, count badges (was slate-900 / blue) */
+  --ce-primary-hover: var(--brand-700);
+  --ce-primary-from: var(--brand-500);
+  --ce-primary-soft: var(--brand-50);
+  --ce-surface-tint: var(--brand-50);  /* /play bot area (was a pale blue) */
+  --ce-ink: var(--foreground);  /* /play headings and icons (was navy) */
+  --ce-shadow-rgb: 16, 18, 17;  /* card shadows (was navy rgb(40,50,78) / rgb(30,60,120)) */
+  --ce-line: var(--border-default);  /* card borders (was slate-200) */
+  --ce-line-strong: #d4d4d4;
+  --ce-fill: #f5f5f5;
+  --ce-page-from: #ffffff;
+  --ce-page-to: #f5f5f5;
   /* Placement / rank badges and success text. Gold-text on a gold tint is only ~4.1:1, so text
      uses the darker light-mode 700 step. --ce-success-ink never changes: it's for views that stay
      light in dark mode (tournaments, add-family); --ce-success-text turns gold in dark mode. */
@@ -1486,8 +1505,40 @@ html.dark[data-theme="chess-empire"] [data-mascot-ring] {
   border-color: var(--gold);
 }
 
+/* Empire hero cards (coach / student / no-link homes): burgundy gradient instead of slate, gold
+   eyebrow labels and icons, white secondary text (Alex, 2026-12-11). */
+html[data-theme="chess-empire"] [data-ce-hero] {
+  --tw-gradient-from: var(--ce-hero-from);
+  --tw-gradient-to: var(--ce-hero-to);
+}
+html[data-theme="chess-empire"] [data-ce-hero] .text-slate-400 {
+  color: var(--gold);
+}
+html[data-theme="chess-empire"] [data-ce-hero] .text-slate-300 {
+  color: var(--ce-hero-muted);
+}
+/* Empire primary buttons: burgundy instead of slate-900. */
+html[data-theme="chess-empire"] [data-ce-primary] {
+  background-color: var(--ce-primary);
+}
+html[data-theme="chess-empire"] [data-ce-primary]:hover {
+  background-color: var(--ce-primary-hover);
+}
+/* …and gold with burgundy text when it sits on a burgundy hero (the mini-games banner). */
+html[data-theme="chess-empire"] [data-ce-hero] [data-ce-primary] {
+  background-color: var(--gold);
+  color: var(--brand-600);
+}
+
 /* The /coach stage declares its palette on .coach-theme itself, so override it there. */
 html[data-theme="chess-empire"] .coach-theme {
+  /* Burgundy-tinted dark stage instead of violet-grey. */
+  --coach-bg: #140a0d;
+  --coach-surface: #1f1216;
+  --coach-border: #3a2329;
+  --coach-text: #f3eff0;
+  --coach-muted: #ad949b;
+  --coach-grabber: #4a2d35;
   --coach-success: var(--gold);
   --coach-success-soft: color-mix(in srgb, var(--gold) 14%, transparent);
 }
@@ -1538,6 +1589,73 @@ html[data-theme="chess-empire"] {
   --color-lime-800: var(--ce-gold-800);
   --color-lime-900: var(--ce-gold-900);
   --color-lime-950: var(--ce-gold-950);
+}
+
+/* Tailwind gray / slate are blue-tinted (navy at the dark end): true neutrals on this host.
+   Same steps as Tailwind's neutral scale (zero chroma); mirrored as CE_NEUTRAL in brand.ts. */
+html[data-theme="chess-empire"] {
+  --ce-neutral-50: #fafafa;
+  --ce-neutral-100: #f5f5f5;
+  --ce-neutral-200: #e5e5e5;
+  --ce-neutral-300: #d4d4d4;
+  --ce-neutral-400: #a1a1a1;
+  --ce-neutral-500: #737373;
+  --ce-neutral-600: #525252;
+  --ce-neutral-700: #404040;
+  --ce-neutral-800: #262626;
+  --ce-neutral-900: #171717;
+  --ce-neutral-950: #0a0a0a;
+  --color-gray-50: var(--ce-neutral-50);
+  --color-gray-100: var(--ce-neutral-100);
+  --color-gray-200: var(--ce-neutral-200);
+  --color-gray-300: var(--ce-neutral-300);
+  --color-gray-400: var(--ce-neutral-400);
+  --color-gray-500: var(--ce-neutral-500);
+  --color-gray-600: var(--ce-neutral-600);
+  --color-gray-700: var(--ce-neutral-700);
+  --color-gray-800: var(--ce-neutral-800);
+  --color-gray-900: var(--ce-neutral-900);
+  --color-gray-950: var(--ce-neutral-950);
+  --color-slate-50: var(--ce-neutral-50);
+  --color-slate-100: var(--ce-neutral-100);
+  --color-slate-200: var(--ce-neutral-200);
+  --color-slate-300: var(--ce-neutral-300);
+  --color-slate-400: var(--ce-neutral-400);
+  --color-slate-500: var(--ce-neutral-500);
+  --color-slate-600: var(--ce-neutral-600);
+  --color-slate-700: var(--ce-neutral-700);
+  --color-slate-800: var(--ce-neutral-800);
+  --color-slate-900: var(--ce-neutral-900);
+  --color-slate-950: var(--ce-neutral-950);
+}
+
+/* Tailwind sky (the Puzzles mini-game card) is decorative accent: burgundy here. */
+html[data-theme="chess-empire"] {
+  --color-sky-50: var(--brand-50);
+  --color-sky-100: var(--brand-100);
+  --color-sky-200: var(--brand-200);
+  --color-sky-300: var(--brand-300);
+  --color-sky-400: var(--brand-400);
+  --color-sky-500: var(--brand-500);
+  --color-sky-600: var(--brand-600);
+  --color-sky-700: var(--brand-700);
+  --color-sky-800: var(--brand-800);
+  --color-sky-900: var(--brand-900);
+  --color-sky-950: var(--brand-950);
+}
+
+/* The light-only auth pages restore Tailwind's blue-grey literals in dark mode
+   (html.dark .auth-light .text-gray-800 …): restore the neutrals instead. */
+html.dark[data-theme="chess-empire"] .auth-light .bg-gray-200 { background-color: var(--ce-neutral-200) !important; }
+html.dark[data-theme="chess-empire"] .auth-light .text-gray-800 { color: var(--ce-neutral-800) !important; }
+html.dark[data-theme="chess-empire"] .auth-light .text-gray-700 { color: var(--ce-neutral-700) !important; }
+html.dark[data-theme="chess-empire"] .auth-light .text-gray-500 { color: var(--ce-neutral-500) !important; }
+html.dark[data-theme="chess-empire"] .auth-light .text-gray-400 { color: var(--ce-neutral-400) !important; }
+html.dark[data-theme="chess-empire"] .auth-light .border-gray-200 { border-color: var(--ce-neutral-200) !important; }
+html.dark[data-theme="chess-empire"] .auth-light .hover\:bg-gray-50:hover { background-color: var(--ce-neutral-50) !important; }
+/* Clerk's own primary-button shadow is navy (rgba(34,42,53,.2)): a neutral one here. */
+html[data-theme="chess-empire"] .cl-formButtonPrimary {
+  box-shadow: 0 2px 3px rgba(var(--ce-shadow-rgb), 0.2) !important;
 }
 
 /* Dark: near-black page with gold as the accent; burgundy text would vanish there. */

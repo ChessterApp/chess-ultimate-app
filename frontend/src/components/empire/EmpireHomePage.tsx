@@ -161,7 +161,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         style={{ backgroundColor: '#F6F7F9', color: '#0F172A' }}
       >
         <div className="max-w-2xl mx-auto text-center flex flex-col gap-4">
-          <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
+          <div data-ce-hero className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
             <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">
               {t('welcomeBack')}
             </h1>
@@ -185,7 +185,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
           style={{ backgroundColor: '#F6F7F9', color: '#0F172A' }}
         >
           <div className="max-w-2xl mx-auto text-center flex flex-col gap-4">
-            <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
+            <div data-ce-hero className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
               <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">
                 {t('welcomeBack')}
               </h1>
@@ -314,6 +314,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {/* Hero */}
         <section
           data-testid="empire-hero"
+          data-ce-hero
           className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 shadow-sm text-white"
         >
           <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
@@ -679,6 +680,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
             </div>
             <Link
               href="/learn"
+              data-ce-primary
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition"
             >
               {t('prepareCta')}
