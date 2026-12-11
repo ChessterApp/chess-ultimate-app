@@ -138,6 +138,10 @@ describe('EmpireNoLinkClient', () => {
     );
     expect(screen.getByTestId('static-message')).toBeTruthy();
     expect(screen.getByText('noLinkExpiredTitle')).toBeTruthy();
+    // Sits above the mobile bottom nav (h-16 + safe area), flush on desktop.
+    const banner = screen.getByTestId('empire-home-nolink-expired');
+    expect(banner.className).toContain('bottom-[calc(4rem+env(safe-area-inset-bottom))]');
+    expect(banner.className).toContain('md:bottom-0');
     expect(claimCalls).toBeGreaterThan(0);
     // The JWT is preserved — a manual link / coach action may still complete it.
     expect(localStorage.getItem(KEY)).toBe('expired.jwt.tok');

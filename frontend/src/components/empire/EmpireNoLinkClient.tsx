@@ -199,7 +199,7 @@ export default function EmpireNoLinkClient({
       {expired && (
         <div
           data-testid="empire-home-nolink-expired"
-          className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-200 bg-white/95 px-4 py-3 text-sm shadow-[0_-1px_8px_rgba(0,0,0,0.06)] backdrop-blur"
+          className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 z-40 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-200 bg-white/95 px-4 py-3 text-sm shadow-[0_-1px_8px_rgba(0,0,0,0.06)] backdrop-blur"
         >
           <p className="text-center text-slate-700">
             <span className="font-semibold text-slate-900">
@@ -230,7 +230,7 @@ export default function EmpireNoLinkClient({
       {deadEnd && (
         <div
           data-testid="empire-home-nolink-deadend"
-          className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-200 bg-white/95 px-4 py-3 text-sm shadow-[0_-1px_8px_rgba(0,0,0,0.06)] backdrop-blur"
+          className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 z-40 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-200 bg-white/95 px-4 py-3 text-sm shadow-[0_-1px_8px_rgba(0,0,0,0.06)] backdrop-blur"
         >
           <p className="text-center text-slate-700">
             <span className="font-semibold text-slate-900">
