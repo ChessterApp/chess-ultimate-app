@@ -1,0 +1,182 @@
+'use client'
+
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useAuth, useUser } from '@clerk/nextjs'
+import { ChevronLeft, User } from 'lucide-react'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { useBranding } from '@/contexts/OrganizationContext'
+import { useHydrated } from '@/hooks/useHydrated'
+import { isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
+
+/** Compact bar height (px) — the large title counts as scrolled away under it. */
+const BAR_HEIGHT = 48
+
+// Pathnames visited in this tab, so Back can tell an in-app history entry
+// (router.back) from a deep link (go to the parent instead).
+const visited: string[] = []
+
+function recordVisit(pathname: string) {
+  if (visited[visited.length - 1] === pathname) return
+  if (visited[visited.length - 2] === pathname) visited.pop()
+  else visited.push(pathname)
+}
+
+/** Test hook: forget the in-app history. */
+export function resetHeaderHistory() {
+  visited.length = 0
+}
+
+/**
+ * Tracks the screen's large title — the first <h1> in <main> — and reports
+ * whether it has scrolled up under the compact bar, plus its text.
+ */
+function useLargeTitle(pathname: string) {
+  const barRef = useRef<HTMLDivElement>(null)
+  const [collapsed, setCollapsed] = useState(false)
+  const [hasTitle, setHasTitle] = useState(false)
+  const [titleText, setTitleText] = useState<string | null>(null)
+
+  useEffect(() => {
+    const main = barRef.current?.closest('main')
+    if (!main) return
+    let current: HTMLElement | null = null
+    let io: IntersectionObserver | null = null
+
+    const attach = () => {
+      const h1 = main.querySelector('h1')
+      if (h1 === current) return
+      io?.disconnect()
+      current = h1
+      setHasTitle(!!h1)
+      setTitleText(h1?.textContent?.trim() || null)
+      setCollapsed(false)
+      if (!h1 || typeof IntersectionObserver === 'undefined') return
+      io = new IntersectionObserver(
+        ([entry]) => setCollapsed(!entry.isIntersecting && entry.boundingClientRect.top < BAR_HEIGHT),
+        { rootMargin: `-${BAR_HEIGHT}px 0px 0px 0px` },
+      )
+      io.observe(h1)
+    }
+
+    attach()
+    // Pages render their title after data loads or swap it per state.
+    const mo = new MutationObserver(attach)
+    mo.observe(main, { childList: true, subtree: true })
+    return () => {
+      mo.disconnect()
+      io?.disconnect()
+    }
+  }, [pathname])
+
+  return { barRef, collapsed, hasTitle, titleText }
+}
+
+/**
+ * The one header every in-app screen shares: back (sub-screens) or brand mark +
+ * avatar (tab roots) in a compact bar whose title fades in once the screen's
+ * large title scrolls under it. From `md` up the sidebar carries the nav, so
+ * the bar only appears where there is a back to show.
+ */
+export default function AppHeader({ showLanguage = false }: { showLanguage?: boolean }) {
+  const pathname = usePathname() ?? '/'
+  const router = useRouter()
+  const t = useTranslations()
+  const { isSignedIn } = useAuth()
+  const { user } = useUser()
+  const branding = useBranding()
+  const mounted = useHydrated()
+  useEffect(() => recordVisit(pathname), [pathname])
+
+  const { barRef, collapsed, hasTitle, titleText } = useLargeTitle(pathname)
+
+  const tabRoot = isTabRoot(pathname)
+  const parent = parentRoute(pathname)
+  const titleKey = screenTitleKey(pathname)
+  const title = titleKey ? t(titleKey) : titleText
+  const showTitle = !!title && (collapsed || !hasTitle)
+  const signedIn = mounted && !!isSignedIn
+  const desktopHidden = tabRoot || isWorkspaceRoute(pathname)
+
+  const goBack = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (visited.length < 2) return // deep link: follow the href to the parent
+    e.preventDefault()
+    router.back()
+  }
+
+  return (
+    <div
+      ref={barRef}
+      data-testid="app-header"
+      data-collapsed={collapsed || undefined}
+      className={`sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-150 ${
+        collapsed
+          ? 'border-b border-gray-200 bg-white/90 backdrop-blur dark:border-[#2a2a2a] dark:bg-[#141414]/90'
+          : 'border-b border-transparent bg-[var(--surface-page)]'
+      } ${desktopHidden ? 'md:hidden' : ''}`}
+    >
+      <div className="relative flex items-center gap-2 px-2" style={{ height: BAR_HEIGHT }}>
+        <div className="flex min-w-11 shrink-0 items-center">
+          {parent ? (
+            <Link
+              href={parent}
+              onClick={goBack}
+              aria-label={t('actions.back')}
+              data-testid="app-header-back"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-200/70 dark:text-gray-200 dark:hover:bg-white/10"
+            >
+              <ChevronLeft className="h-6 w-6" aria-hidden />
+            </Link>
+          ) : (
+            <Link
+              href={signedIn ? '/dashboard' : '/'}
+              aria-label={branding.name}
+              className="flex h-11 w-11 items-center justify-center"
+            >
+              {branding.logoMarkUrl || branding.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={28} height={28} className="h-7 w-7 rounded object-contain" />
+              ) : (
+                <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={28} height={28} className="h-7 w-7" unoptimized />
+              )}
+            </Link>
+          )}
+        </div>
+
+        <span
+          aria-hidden={!showTitle}
+          data-testid="app-header-title"
+          className={`min-w-0 flex-1 truncate text-center text-base font-semibold text-gray-900 transition-opacity duration-150 dark:text-gray-100 ${
+            showTitle ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {title}
+        </span>
+
+        <div className="flex min-w-11 shrink-0 items-center justify-end gap-1">
+          {(showLanguage || (mounted && !isSignedIn)) && <LanguageSwitcher variant="minimal" />}
+          {tabRoot && signedIn && (
+            <Link
+              href="/profile"
+              aria-label={t('navigation.profile')}
+              data-testid="app-header-avatar"
+              className="flex h-11 w-11 items-center justify-center rounded-full md:hidden"
+            >
+              {user?.imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={user.imageUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
+              ) : (
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-gray-500">
+                  <User className="h-5 w-5" aria-hidden />
+                </span>
+              )}
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

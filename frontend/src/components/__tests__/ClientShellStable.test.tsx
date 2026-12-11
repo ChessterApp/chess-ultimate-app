@@ -30,7 +30,7 @@ vi.mock('@/components/SubscriptionProvider', () => ({
     return <>{children}</>
   },
 }))
-vi.mock('@/components/Navbar', () => ({ default: () => null }))
+vi.mock('@/components/AppHeader', () => ({ default: () => null }))
 vi.mock('@/components/ui/BottomNavigation', () => ({ BottomNavigation: () => null }))
 vi.mock('@/components/OfflineBanner', () => ({ default: Pass }))
 vi.mock('@/components/ToastProvider', () => ({ default: Pass }))

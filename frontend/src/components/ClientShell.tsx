@@ -9,7 +9,7 @@ import ToastProvider from "@/components/ToastProvider"
 import SubscriptionProvider from "@/components/SubscriptionProvider"
 import UnhandledErrorCatcher from "@/components/UnhandledErrorBoundary"
 import PageSkeleton from "@/components/PageSkeleton"
-import NavBar from "@/components/Navbar"
+import AppHeader from "@/components/AppHeader"
 import { BottomNavigation } from "@/components/ui/BottomNavigation"
 import DesktopSidebar from "@/components/ui/DesktopSidebar"
 import { useDarkMode } from "@/hooks/useDarkMode"
@@ -27,8 +27,12 @@ import { CacheAuthSync } from "@/lib/cache/CacheAuthSync"
 // Pages where the navigation should be hidden
 const HIDE_NAV_PATHS = ['/sign-in', '/sign-up', '/', '/onboarding', '/admin', '/for-schools/start', '/landing-test', '/games/tug-of-war']
 
-// Registration screens: keep the top NavBar (parents need the language switch)
-// but drop the bottom nav so it never sits between the form and the keyboard.
+// Full-screen pages that still get the shared header (its back is the way out).
+const HEADER_ONLY_PATHS = ['/games/tug-of-war']
+
+// Registration screens: keep the header, with the language switch (parents
+// need it), but drop the bottom nav so it never sits between the form and the
+// keyboard.
 const HIDE_BOTTOM_NAV_PATHS = ['/register', '/welcome', '/family/join']
 
 // Routes whose pages were built against MUI's CssBaseline reset. The MUI theme
@@ -49,12 +53,14 @@ export default function ClientShell({ children }: { children: ReactNode }) {
   const hideNav = HIDE_NAV_PATHS.some(path => pathname === path || (path !== '/' && pathname?.startsWith(path)))
   const isLanding = pathname === '/'
 
-  // A full-screen page (the in-game /play screen) can hide the mobile chrome —
-  // top NavBar + BottomNavigation — while a game is active. The desktop sidebar
+  // A full-screen page (the in-game /play screen) can hide the chrome — the
+  // header + BottomNavigation — while a game is active. The desktop sidebar
   // is intentionally left untouched. Reset by the page on unmount/phase change.
   const [chromeHidden, setChromeHidden] = useState(false)
   const mobileNavHidden = hideNav || chromeHidden
-  const bottomNavRouteHidden = mobileNavHidden || HIDE_BOTTOM_NAV_PATHS.some(path => pathname?.startsWith(path))
+  const headerHidden = chromeHidden || (hideNav && !HEADER_ONLY_PATHS.some(path => pathname?.startsWith(path)))
+  const isRegistration = HIDE_BOTTOM_NAV_PATHS.some(path => pathname?.startsWith(path))
+  const bottomNavRouteHidden = mobileNavHidden || isRegistration
   // While the on-screen keyboard is open the bottom nav would sit on top of it.
   // Only the nav goes: <main> keeps its padding, so the page doesn't reflow by
   // 64px mid-animation and move the focused field.
@@ -104,16 +110,11 @@ export default function ClientShell({ children }: { children: ReactNode }) {
               </div>
             )}
 
-            {/* Mobile top navbar — hidden on desktop, hidden on auth pages,
-                hidden while an in-game page requests full-screen chrome. */}
-            {!mobileNavHidden && (
-              <div className="md:hidden">
-                <NavBar />
-              </div>
-            )}
-
             {/* Main content area */}
             <main className={`flex-1 min-w-0 ${bottomNavRouteHidden ? '' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
+              {/* Shared screen header — hidden on auth pages and while an
+                  in-game page requests full-screen chrome. */}
+              {!headerHidden && <AppHeader showLanguage={isRegistration} />}
               <Suspense fallback={<PageSkeleton />}>
                 {/* Static marketing test page — no user data, skip the sync gate */}
                 {pathname?.startsWith('/landing-test') ? children : (

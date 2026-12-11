@@ -12,7 +12,9 @@ const { Pass } = vi.hoisted(() => ({
   Pass: ({ children }: { children?: ReactNode }) => children ?? null,
 }))
 
-vi.mock('@/components/Navbar', () => ({ default: () => <nav data-testid="top-nav" /> }))
+vi.mock('@/components/AppHeader', () => ({
+  default: ({ showLanguage }: { showLanguage?: boolean }) => <nav data-testid="top-nav" data-language={showLanguage ? 'on' : 'off'} />,
+}))
 vi.mock('@/components/ui/BottomNavigation', () => ({ BottomNavigation: () => <nav data-testid="bottom-nav" /> }))
 vi.mock('@/components/ui/DesktopSidebar', () => ({ default: () => null }))
 vi.mock('@/components/SubscriptionProvider', () => ({ default: Pass }))
@@ -153,11 +155,11 @@ describe('ClientShell registration screens (no bottom nav)', () => {
   }
 
   it.each(['/register', '/welcome/abc', '/welcome/abc/registered', '/family/join/tok'])(
-    '%s hides the bottom nav and its padding but keeps the top NavBar',
+    '%s hides the bottom nav and its padding but keeps the header with the language switch',
     (path) => {
       const main = renderAt(path)
       expect(screen.queryByTestId('bottom-nav')).toBeNull()
-      expect(screen.getByTestId('top-nav')).toBeTruthy()
+      expect(screen.getByTestId('top-nav').dataset.language).toBe('on')
       expect(main.className).not.toContain('pb-[calc(4rem')
       expect(screen.getByText('page')).toBeTruthy()
     },
@@ -166,8 +168,19 @@ describe('ClientShell registration screens (no bottom nav)', () => {
   it('/dashboard keeps both navs and the bottom-nav padding', () => {
     const main = renderAt('/dashboard')
     expect(screen.getByTestId('bottom-nav')).toBeTruthy()
-    expect(screen.getByTestId('top-nav')).toBeTruthy()
+    expect(screen.getByTestId('top-nav').dataset.language).toBe('off')
     expect(main.className).toContain('pb-[calc(4rem+env(safe-area-inset-bottom))]')
+  })
+
+  it('/games/tug-of-war keeps the header (its back) but no bottom nav', () => {
+    renderAt('/games/tug-of-war')
+    expect(screen.getByTestId('top-nav')).toBeTruthy()
+    expect(screen.queryByTestId('bottom-nav')).toBeNull()
+  })
+
+  it.each(['/sign-in', '/onboarding', '/'])('%s has no header', (path) => {
+    renderAt(path)
+    expect(screen.queryByTestId('top-nav')).toBeNull()
   })
 })
 
@@ -183,7 +196,7 @@ describe('ClientShell on-screen keyboard', () => {
     return container.querySelector('main') as HTMLElement
   }
 
-  it('hides the bottom nav while the keyboard is open but keeps the padding and top NavBar', () => {
+  it('hides the bottom nav while the keyboard is open but keeps the padding and header', () => {
     keyboardOpen = true
     const main = renderAt('/dashboard')
     expect(screen.queryByTestId('bottom-nav')).toBeNull()

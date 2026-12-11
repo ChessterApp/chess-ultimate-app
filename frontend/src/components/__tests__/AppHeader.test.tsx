@@ -1,0 +1,176 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import React from 'react';
+
+const nav = vi.hoisted(() => ({ pathname: '/dashboard', back: vi.fn(), push: vi.fn() }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => nav.pathname,
+  useRouter: () => ({ back: nav.back, push: nav.push }),
+}));
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+const auth = vi.hoisted(() => ({ isSignedIn: true }));
+vi.mock('@clerk/nextjs', () => ({
+  useAuth: () => ({ isSignedIn: auth.isSignedIn }),
+  useUser: () => ({ user: auth.isSignedIn ? { imageUrl: 'https://img.example/me.png' } : null }),
+}));
+vi.mock('next/image', () => ({
+  // eslint-disable-next-line @next/next/no-img-element
+  default: (props: { src: string; alt: string }) => <img src={props.src} alt={props.alt} />,
+}));
+vi.mock('@/components/LanguageSwitcher', () => ({ default: () => <div data-testid="lang-switcher" /> }));
+const branding = vi.hoisted(() => ({ name: 'Chesster', logoUrl: null as string | null, logoMarkUrl: null as string | null }));
+vi.mock('@/contexts/OrganizationContext', () => ({ useBranding: () => branding }));
+
+// Captures the large-title observer so a test can "scroll" it away.
+let observed: { cb: IntersectionObserverCallback; target: Element | null } | null = null;
+class FakeIO {
+  constructor(cb: IntersectionObserverCallback) {
+    observed = { cb, target: null };
+  }
+  observe(el: Element) {
+    if (observed) observed.target = el;
+  }
+  disconnect() {}
+}
+
+import AppHeader, { resetHeaderHistory } from '../AppHeader';
+
+function renderAt(path: string, page: React.ReactNode = null) {
+  nav.pathname = path;
+  return render(
+    <main>
+      <AppHeader />
+      {page}
+    </main>,
+  );
+}
+
+beforeEach(() => {
+  vi.stubGlobal('IntersectionObserver', FakeIO);
+  auth.isSignedIn = true;
+  branding.logoUrl = null;
+  branding.logoMarkUrl = null;
+  observed = null;
+  resetHeaderHistory();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  nav.back.mockReset();
+  nav.push.mockReset();
+});
+
+describe('AppHeader back', () => {
+  it.each(['/dashboard', '/play', '/games', '/coach', '/learn'])('tab root %s shows no back', (path) => {
+    renderAt(path);
+    expect(screen.queryByTestId('app-header-back')).toBeNull();
+  });
+
+  it.each([
+    ['/games/puzzlerush', '/games'],
+    ['/games/tug-of-war', '/games'],
+    ['/settings', '/profile'],
+    ['/profile', '/dashboard'],
+    ['/leaderboard', '/dashboard'],
+    ['/learn/openings', '/learn'],
+    ['/learn/openings/italian', '/learn/openings'],
+  ])('sub-screen %s shows one back to %s', (path, parent) => {
+    renderAt(path);
+    const backs = screen.getAllByTestId('app-header-back');
+    expect(backs).toHaveLength(1);
+    expect(backs[0].getAttribute('href')).toBe(parent);
+    expect(backs[0].getAttribute('aria-label')).toBe('actions.back');
+  });
+
+  it('follows the parent href on a deep link (no in-app history)', () => {
+    renderAt('/settings');
+    const back = screen.getByTestId('app-header-back');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    back.dispatchEvent(event);
+    expect(nav.back).not.toHaveBeenCalled();
+  });
+
+  it('goes back in history after an in-app navigation', () => {
+    const { rerender } = renderAt('/profile');
+    nav.pathname = '/settings';
+    rerender(
+      <main>
+        <AppHeader />
+      </main>,
+    );
+    fireEvent.click(screen.getByTestId('app-header-back'));
+    expect(nav.back).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('AppHeader chrome', () => {
+  it('has no language switch for a signed-in user', () => {
+    renderAt('/dashboard');
+    expect(screen.queryByTestId('lang-switcher')).toBeNull();
+  });
+
+  it('keeps the language switch for signed-out visitors', () => {
+    auth.isSignedIn = false;
+    renderAt('/learn');
+    expect(screen.getByTestId('lang-switcher')).toBeTruthy();
+  });
+
+  it('shows the avatar → /profile on tab roots only', () => {
+    renderAt('/games');
+    expect(screen.getByTestId('app-header-avatar').getAttribute('href')).toBe('/profile');
+    cleanup();
+    renderAt('/games/puzzlerush');
+    expect(screen.queryByTestId('app-header-avatar')).toBeNull();
+  });
+
+  it('shows the tenant logo mark on tab roots', () => {
+    branding.name = 'Chess Empire';
+    branding.logoUrl = 'https://cdn.example.com/ce/logo.png';
+    branding.logoMarkUrl = 'https://cdn.example.com/ce/mark.png';
+    renderAt('/dashboard');
+    expect((screen.getByAltText('Chess Empire') as HTMLImageElement).src).toContain('ce/mark.png');
+    branding.name = 'Chesster';
+  });
+
+  it('hides from md up on tab roots and workspaces, stays on sub-screens', () => {
+    renderAt('/learn');
+    expect(screen.getByTestId('app-header').className).toContain('md:hidden');
+    cleanup();
+    renderAt('/database');
+    expect(screen.getByTestId('app-header').className).toContain('md:hidden');
+    cleanup();
+    renderAt('/settings');
+    expect(screen.getByTestId('app-header').className).not.toContain('md:hidden');
+  });
+});
+
+describe('AppHeader large title', () => {
+  it('fades the compact title in once the page h1 scrolls under the bar', () => {
+    renderAt('/settings', <h1>Settings</h1>);
+    const title = screen.getByTestId('app-header-title');
+    expect(title.textContent).toBe('settingsPage.title');
+    expect(title.className).toContain('opacity-0');
+    expect(observed?.target?.tagName).toBe('H1');
+
+    act(() => {
+      observed!.cb(
+        [{ isIntersecting: false, boundingClientRect: { top: -40 } } as unknown as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+    expect(title.className).toContain('opacity-100');
+    expect(screen.getByTestId('app-header').getAttribute('data-collapsed')).toBe('true');
+  });
+
+  it('uses the h1 text on detail screens without a title key', () => {
+    renderAt('/learn/openings', <h1>Italian Game</h1>);
+    expect(screen.getByTestId('app-header-title').textContent).toBe('Italian Game');
+  });
+
+  it('shows the compact title at once when the screen has no h1', () => {
+    renderAt('/leaderboard');
+    expect(screen.getByTestId('app-header-title').className).toContain('opacity-100');
+  });
+});
