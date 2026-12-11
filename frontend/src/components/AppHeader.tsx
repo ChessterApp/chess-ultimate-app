@@ -166,9 +166,9 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
             >
               {branding.logoMarkUrl || branding.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={28} height={28} className="h-7 w-7 rounded object-contain" />
+                <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={24} height={24} className="h-6 w-6 rounded object-contain" />
               ) : (
-                <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={28} height={28} className="h-7 w-7" unoptimized />
+                <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={24} height={24} className="h-6 w-6" unoptimized />
               )}
             </Link>
           )}
@@ -177,7 +177,7 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
         <span
           aria-hidden={!showTitle}
           data-testid="app-header-title"
-          className={`min-w-0 flex-1 truncate text-center text-base font-semibold text-gray-900 transition-opacity duration-150 dark:text-gray-100 ${
+          className={`min-w-0 flex-1 truncate text-center text-[15px] font-semibold text-gray-900 transition-opacity duration-150 dark:text-gray-100 ${
             showTitle ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -197,20 +197,20 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
               {ce && user && !user.hasImage ? (
                 <span
                   data-testid="app-header-initial"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white"
                 >
                   {userInitial(user)}
                 </span>
               ) : user?.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.imageUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
+                <img src={user.imageUrl} alt="" className="h-6 w-6 rounded-full object-cover" />
               ) : (
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                  className={`flex h-6 w-6 items-center justify-center rounded-full ${
                     ce ? 'bg-[var(--brand-100)] text-[var(--brand-600)]' : 'bg-gray-200 text-gray-500'
                   }`}
                 >
-                  <User className="h-5 w-5" aria-hidden />
+                  <User className="h-4 w-4" aria-hidden />
                 </span>
               )}
             </Link>

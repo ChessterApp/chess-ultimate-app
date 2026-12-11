@@ -18,8 +18,10 @@ vi.mock('@clerk/nextjs', () => ({
 const site = vi.hoisted(() => ({ theme: 'chesster' }));
 vi.mock('@/theme/SiteThemeContext', () => ({ useSiteTheme: () => site.theme }));
 vi.mock('next/image', () => ({
-  // eslint-disable-next-line @next/next/no-img-element
-  default: (props: { src: string; alt: string }) => <img src={props.src} alt={props.alt} />,
+  default: (props: { src: string; alt: string; width?: number; height?: number; className?: string }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={props.src} alt={props.alt} width={props.width} height={props.height} className={props.className} />
+  ),
 }));
 vi.mock('@/components/LanguageSwitcher', () => ({ default: () => <div data-testid="lang-switcher" /> }));
 const branding = vi.hoisted(() => ({ name: 'Chesster', logoUrl: null as string | null, logoMarkUrl: null as string | null }));
@@ -193,6 +195,59 @@ describe('AppHeader chrome', () => {
     cleanup();
     renderAt('/settings');
     expect(screen.getByTestId('app-header').className).not.toContain('md:hidden');
+  });
+});
+
+// Logo and avatar match the 24px BottomNavigation tab icons (`w-6 h-6`); the 44px tap targets stay.
+describe('AppHeader sizes', () => {
+  const is24 = (el: Element | null | undefined) => {
+    expect(el, 'element').toBeTruthy()
+    expect(el!.getAttribute('class')).toMatch(/(^|\s)h-6(\s|$)/)
+    expect(el!.getAttribute('class')).toMatch(/(^|\s)w-6(\s|$)/)
+  }
+
+  it('renders the Chesster logo at 24px', () => {
+    renderAt('/dashboard');
+    const logo = screen.getByAltText('Chesster');
+    is24(logo);
+    expect(logo.getAttribute('width')).toBe('24');
+    expect(logo.getAttribute('height')).toBe('24');
+    expect(logo.parentElement!.className).toContain('h-11 w-11');
+  });
+
+  it('renders the tenant logo mark at 24px', () => {
+    branding.logoMarkUrl = 'https://cdn.example.com/ce/mark.png';
+    renderAt('/dashboard');
+    const logo = screen.getByAltText('Chesster');
+    is24(logo);
+    expect(logo.getAttribute('width')).toBe('24');
+  });
+
+  it('renders the avatar photo, the CE initial and the fallback at 24px in a 44px target', () => {
+    renderAt('/dashboard');
+    const avatar = screen.getByTestId('app-header-avatar');
+    expect(avatar.className).toContain('h-11 w-11');
+    is24(avatar.querySelector('img'));
+    cleanup();
+    site.theme = 'chess-empire';
+    auth.user = { ...ME, hasImage: false };
+    renderAt('/dashboard');
+    is24(screen.getByTestId('app-header-initial'));
+    cleanup();
+    auth.user = null;
+    renderAt('/dashboard');
+    const fallback = screen.getByTestId('app-header-avatar').querySelector('span');
+    is24(fallback);
+    expect(fallback!.querySelector('svg')!.getAttribute('class')).toContain('h-4 w-4');
+  });
+
+  it('keeps the 48px bar with a 15px semibold title', () => {
+    renderAt('/settings');
+    const title = screen.getByTestId('app-header-title');
+    expect(title.className).toContain('text-[15px]');
+    expect(title.className).toContain('font-semibold');
+    expect(title.className).not.toContain('text-base');
+    expect((title.parentElement as HTMLElement).style.height).toBe('48px');
   });
 });
 
