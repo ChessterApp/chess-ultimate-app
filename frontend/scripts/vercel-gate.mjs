@@ -65,6 +65,14 @@ export function promoteOk(status, body) {
   return (status >= 200 && status < 300) || (status === 409 && /already/i.test(body?.error?.message ?? ''));
 }
 
+/**
+ * Body for an uncached redeploy of `id`. `?forceNew=1` alone skips the build cache; the v13 API
+ * rejects a `withCache` property with 400 bad_request (hit 2026-12-11).
+ */
+export function noCacheRedeployBody(projectId, id) {
+  return { name: 'frontend', project: projectId, deploymentId: id, target: 'production' };
+}
+
 const log = (msg) => process.stderr.write(`  ${msg}\n`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -117,14 +125,7 @@ async function waitReady(sha, timeoutS = 900) {
         throw new Error(`Vercel build ${id} for ${sha} is ${dep.state ?? dep.readyState} — see the Vercel dashboard.`);
       }
       log(`${id} hit the Turbopack font/cache error — redeploying ${sha.slice(0, 7)} once without build cache.`);
-      // forceNew=1 skips the build cache unless withCache is true (what `vercel --force` sends).
-      const redeploy = await vercelOk('POST', '/v13/deployments?forceNew=1', {
-        name: 'frontend',
-        project: PROJECT_ID,
-        deploymentId: id,
-        target: 'production',
-        withCache: false,
-      });
+      const redeploy = await vercelOk('POST', '/v13/deployments?forceNew=1', noCacheRedeployBody(PROJECT_ID, id));
       retryId = redeploy.id;
       log(`retry deployment: ${retryId}`);
     }

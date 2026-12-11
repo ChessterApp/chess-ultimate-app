@@ -4,6 +4,7 @@ import {
   eventsText,
   isFontCacheError,
   latestForSha,
+  noCacheRedeployBody,
   onBuildError,
   promoteOk,
 } from './vercel-gate.mjs';
@@ -79,5 +80,13 @@ describe('promoteOk', () => {
     expect(promoteOk(409, { error: { message: 'conflict' } })).toBe(false);
     expect(promoteOk(422, {})).toBe(false);
     expect(promoteOk(403, { error: { message: 'forbidden' } })).toBe(false);
+  });
+});
+
+describe('noCacheRedeployBody', () => {
+  it('omits withCache, which the v13 API rejects as an additional property', () => {
+    const body = noCacheRedeployBody('prj_x', 'dpl_y');
+    expect(body).toEqual({ name: 'frontend', project: 'prj_x', deploymentId: 'dpl_y', target: 'production' });
+    expect(body).not.toHaveProperty('withCache');
   });
 });
