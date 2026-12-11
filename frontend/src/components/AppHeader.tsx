@@ -32,13 +32,24 @@ export function resetHeaderHistory() {
 
 /**
  * Tracks the screen's large title — the first <h1> in <main> — and reports
- * whether it has scrolled up under the compact bar, plus its text.
+ * whether it has scrolled up under the compact bar (or, with no h1, whether
+ * the page has scrolled at all), plus its text.
  */
 function useLargeTitle(pathname: string) {
   const barRef = useRef<HTMLDivElement>(null)
   const [collapsed, setCollapsed] = useState(false)
   const [hasTitle, setHasTitle] = useState(false)
   const [titleText, setTitleText] = useState<string | null>(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  // Screens without a large title (e.g. /play) have nothing to observe, so the
+  // bar takes its background as soon as the page scrolls under it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [pathname])
 
   useEffect(() => {
     const main = barRef.current?.closest('main')
@@ -72,7 +83,7 @@ function useLargeTitle(pathname: string) {
     }
   }, [pathname])
 
-  return { barRef, collapsed, hasTitle, titleText }
+  return { barRef, collapsed: hasTitle ? collapsed : scrolled, hasTitle, titleText }
 }
 
 /**

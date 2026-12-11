@@ -183,4 +183,25 @@ describe('AppHeader large title', () => {
     renderAt('/leaderboard');
     expect(screen.getByTestId('app-header-title').className).toContain('opacity-100');
   });
+
+  // Regression: /play has no h1, so the bar never "collapsed" and stayed
+  // transparent while the page scrolled under the logo and avatar.
+  it('gets its background once a screen without an h1 scrolls', () => {
+    renderAt('/play');
+    const bar = screen.getByTestId('app-header');
+    expect(bar.getAttribute('data-collapsed')).toBeNull();
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 120, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(bar.getAttribute('data-collapsed')).toBe('true');
+    expect(bar.className).toContain('backdrop-blur');
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(bar.getAttribute('data-collapsed')).toBeNull();
+  });
 });
