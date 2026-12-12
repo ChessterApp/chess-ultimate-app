@@ -55,6 +55,18 @@ const levelIcons: Record<string, string> = {
   grandmaster: '♔',
 };
 
+// Drawn, not a font glyph: no Chess Empire font has U+265F, and the fallback font iOS
+// picks for it sits the pawn off-centre in the round node. The ink box is centred in the viewBox.
+function PawnIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden data-icon="pawn">
+      <circle cx="12" cy="6" r="3.25" />
+      <path d="M9.4 10h5.2l-.5 1.6c1.6 1.4 2.4 3.6 2.6 6.4H7.3c.2-2.8 1-5 2.6-6.4L9.4 10Z" />
+      <rect x="5.5" y="18.75" width="13" height="2.5" rx="1.25" />
+    </svg>
+  );
+}
+
 const levelKeys = ['beginner', 'intermediate', 'advanced', 'master', 'expert', 'legendary', 'grandmaster'] as const;
 
 // Group courses by level for section dividers
@@ -166,7 +178,7 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
   const t = useTranslations('learn');
   const colors = pathColors;
   const isCompleted = course.progress === 100;
-  const icon = levelIcons[course.level] || '\u265F\uFE0E';
+  const icon = course.level === 'beginner' ? null : levelIcons[course.level] ?? null;
   const isCeilingLocked = !!course.isCeilingLocked;
 
   const handleLockedClick = (e: React.MouseEvent) => {
@@ -225,7 +237,11 @@ function CourseNode({ course, isExpanded, courseIndex, isCurrentActive, ceilingH
         ) : isCompleted ? (
           <Crown className="h-8 w-8" aria-hidden />
         ) : (
-          <span className="text-3xl relative z-10">{icon}</span>
+          icon ? (
+            <span className="text-3xl relative z-10">{icon}</span>
+          ) : (
+            <PawnIcon className="h-8 w-8 relative z-10" />
+          )
         )}
       </Link>
 
@@ -298,7 +314,7 @@ function LessonNode({ lesson, courseSlug, colors }: LessonNodeProps) {
       ) : lesson.isCompleted ? (
         <Check className="h-5 w-5" aria-hidden />
       ) : (
-        <span className={`text-xl ${colors.text}`}>{'\u265F\uFE0E'}</span>
+        <PawnIcon className={`h-6 w-6 ${colors.text}`} />
       )}
     </div>
   );

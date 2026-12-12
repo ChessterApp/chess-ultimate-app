@@ -67,6 +67,14 @@ describe('LessonPath', () => {
     expect(container.textContent).toContain('Level 2')
   })
 
+  it('draws the beginner course node pawn as an SVG, not a font glyph', () => {
+    const courses = [makeCourse({ id: '1', level: 'beginner', title: 'Beginner' })]
+    const { container } = render(<LessonPath courses={courses} />)
+    const node = container.querySelector('a[aria-label="Beginner"]')!
+    expect(node.querySelector('svg[data-icon="pawn"]')).not.toBeNull()
+    expect(node.textContent).not.toContain('♟')
+  })
+
   it('renders level icons for different levels', () => {
     const courses = [
       makeCourse({ id: '1', level: 'beginner', title: 'Beginner' }),
@@ -128,7 +136,7 @@ describe('LessonPath', () => {
       makeCourse({ id: '2', title: 'Second', slug: 'second' }),
     ]
     const { container } = render(<LessonPath courses={courses} />)
-    const svgs = container.querySelectorAll('svg[aria-hidden="true"]')
+    const svgs = container.querySelectorAll('svg[aria-hidden="true"]:not([data-icon])')
     // One connector between 2 nodes
     expect(svgs.length).toBe(1)
     const path = svgs[0].querySelector('path')
