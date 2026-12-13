@@ -1820,6 +1820,11 @@ html[data-theme="chess-empire"] [data-ce-card="tile"] {
   background-color: var(--ce-parchment) !important;
   background-image: none;
 }
+/* /learn wraps its path in the same card with no Tailwind box, so chesster.io is untouched;
+   the home card's p-6 comes from here on CE. */
+html[data-theme="chess-empire"] [data-ce-journey] {
+  padding: 1.5rem;
+}
 html.dark[data-theme="chess-empire"] [data-ce-card="tint"] {
   border-color: var(--ce-gold-line) !important;
 }

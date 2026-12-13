@@ -453,4 +453,12 @@ describe('Learning Journey card matches the quick-action tiles', () => {
   it('the Learning Journey card opts in', () => {
     expect(dash).toMatch(/data-ce-card="tile" data-testid="learning-journey-card"/)
   })
+
+  it('/learn wraps its path in the same card, styled only on CE', () => {
+    const learn = readFileSync(join(ROOT, 'src/app/learn/LearnClient.tsx'), 'utf8')
+    const wrapper = learn.match(/<div data-ce-card="tile" data-ce-journey[^>]*>/)?.[0] ?? ''
+    expect(wrapper).toContain('data-testid="learning-journey-card"')
+    expect(wrapper).not.toMatch(/className=/)
+    expect(body('[data-ce-journey]')).toMatch(/padding:\s*1\.5rem/)
+  })
 })

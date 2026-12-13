@@ -173,13 +173,16 @@ export default function LearnClient({
 
         {/* Single continuous course path */}
         {lessonPathCourses.length > 0 ? (
-          <LessonPath
-            courses={lessonPathCourses}
-            ceilingHint={t('access.learnCeiling.hint')}
-            onCeilingLockClick={() =>
-              router.replace('/learn?locked=level', { scroll: false })
-            }
-          />
+          /* Same parchment card as the home Learning Journey; unstyled outside CE. */
+          <div data-ce-card="tile" data-ce-journey data-testid="learning-journey-card">
+            <LessonPath
+              courses={lessonPathCourses}
+              ceilingHint={t('access.learnCeiling.hint')}
+              onCeilingLockClick={() =>
+                router.replace('/learn?locked=level', { scroll: false })
+              }
+            />
+          </div>
         ) : (
           <div className="text-center text-gray-500 bg-white rounded-2xl p-8">
             <p className="text-lg">{t('dashboard.noCourses')}</p>
