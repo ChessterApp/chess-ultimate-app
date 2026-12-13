@@ -442,9 +442,12 @@ describe('Learning Journey card matches the quick-action tiles', () => {
   const dash = readFileSync(join(ROOT, 'src/app/dashboard/ChessterDashboard.tsx'), 'utf8')
   const body = (sel: string) => css.match(new RegExp(`html\\[data-theme="chess-empire"\\] ${sel.replace(/[[\]"]/g, '\\$&')} \\{([^}]*)\\}`))?.[1] ?? ''
 
-  it('tile and tile-card share one CE-scoped fill', () => {
+  it('tile gradient ends in parchment, and the tile-card is filled with that parchment', () => {
     expect(body('[data-ce-tile]')).toMatch(/background-image:\s*var\(--ce-tile-bg\)/)
-    expect(body('[data-ce-card="tile"]')).toMatch(/background-image:\s*var\(--ce-tile-bg\)/)
+    expect(css).toMatch(/--ce-tile-bg:\s*linear-gradient\([^;]*var\(--ce-parchment\)\)/)
+    const card = body('[data-ce-card="tile"]')
+    expect(card).toMatch(/background-color:\s*var\(--ce-parchment\) !important/)
+    expect(card).toMatch(/background-image:\s*none/)
   })
 
   it('the Learning Journey card opts in', () => {

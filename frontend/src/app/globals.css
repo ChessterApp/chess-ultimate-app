@@ -1708,7 +1708,7 @@ html.dark[data-theme="chess-empire"] *:focus-visible {
    Vocabulary, opted into per element; nothing here matches on chesster.io:
    [data-ce-s2-hero]  parchment band with a faint gold checkerboard, rounded bottom
    [data-ce-card]     white card, 1.5px gold line, soft warm shadow (="tint": burgundy-tint line,
-                      ="tile": the quick-action tile's white → parchment fill)
+                      ="tile": flat parchment, the colour inside the quick-action tiles)
    [data-ce-icon]     parchment disc with a gold ring, burgundy glyph
    [data-ce-tile]     quick-action tile (PieceTile): white → parchment, gold line, outline piece
    [data-ce-streak]   parchment → blush streak card, burgundy flame disc, day dots
@@ -1814,9 +1814,11 @@ html[data-theme="chess-empire"] [data-ce-card] {
 html[data-theme="chess-empire"] [data-ce-card="tint"] {
   border-color: var(--brand-200) !important;
 }
-/* Learning Journey (Alex, 2026-12-13): same fill as the quick-action tiles above it. */
+/* Learning Journey (Alex, 2026-12-13): the parchment inside the quick-action tiles, flat.
+   The tiles' white → parchment gradient reads as plain white on a card this tall. */
 html[data-theme="chess-empire"] [data-ce-card="tile"] {
-  background-image: var(--ce-tile-bg);
+  background-color: var(--ce-parchment) !important;
+  background-image: none;
 }
 html.dark[data-theme="chess-empire"] [data-ce-card="tint"] {
   border-color: var(--ce-gold-line) !important;
