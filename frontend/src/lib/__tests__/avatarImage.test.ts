@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { AVATAR_MAX_BYTES, AVATAR_MAX_SIDE, encodeUnder, squareCrop } from '../avatarImage'
+import { AVATAR_MAX_BYTES, AVATAR_MAX_SIDE, BORDER_MAX_TRIM, borderBox, encodeUnder, squareCrop } from '../avatarImage'
 
 describe('squareCrop', () => {
   it('center-crops a portrait phone photo and caps the side', () => {
@@ -35,5 +35,39 @@ describe('encodeUnder', () => {
   it('skips failed encodings', async () => {
     const out = await encodeUnder(async (q) => (q > 0.6 ? null : blobOf(1000)))
     expect(out!.size).toBe(1000)
+  })
+})
+
+/** RGBA w×h image painted by `px(x, y)`. */
+function image(w: number, h: number, px: (x: number, y: number) => [number, number, number]) {
+  const data = new Uint8ClampedArray(w * h * 4)
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      data.set([...px(x, y), 255], (y * w + x) * 4)
+    }
+  return data
+}
+/** Busy picture content: no row or column is one colour. */
+const noise = (x: number, y: number): [number, number, number] => [(x * 37 + y * 91) % 256, (x * 53) % 256, (y * 71) % 256]
+
+describe('borderBox', () => {
+  it('trims white strips and a frame line off the sides (card-style photo)', () => {
+    const data = image(100, 100, (x, y) => (x < 5 || x >= 95 ? [247, 248, 250] : x < 7 || x >= 93 ? [145, 55, 230] : noise(x, y)))
+    expect(borderBox(data, 100, 100)).toEqual({ x: 7, y: 0, w: 86, h: 100 })
+  })
+
+  it('leaves a photo without borders whole', () => {
+    expect(borderBox(image(60, 40, noise), 60, 40)).toEqual({ x: 0, y: 0, w: 60, h: 40 })
+  })
+
+  it('trims top/bottom letterbox bars too', () => {
+    const data = image(80, 80, (x, y) => (y < 4 || y >= 76 ? [0, 0, 0] : noise(x, y)))
+    expect(borderBox(data, 80, 80)).toEqual({ x: 0, y: 4, w: 80, h: 72 })
+  })
+
+  it('never trims more than BORDER_MAX_TRIM per side (plain image stays mostly whole)', () => {
+    const box = borderBox(image(100, 100, () => [200, 200, 200]), 100, 100)
+    const cut = Math.floor(100 * BORDER_MAX_TRIM)
+    expect(box).toEqual({ x: cut, y: cut, w: 100 - 2 * cut, h: 100 - 2 * cut })
   })
 })
