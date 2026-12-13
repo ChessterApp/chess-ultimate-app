@@ -40,6 +40,7 @@ class FakeIO {
 }
 
 import AppHeader, { resetHeaderHistory } from '../AppHeader';
+import { XMAS_BURST_EVENT } from '@/lib/xmas';
 
 function renderAt(path: string, page: React.ReactNode = null) {
   nav.pathname = path;
@@ -356,5 +357,23 @@ describe('AppHeader large title', () => {
       window.dispatchEvent(new Event('scroll'));
     });
     expect(bar.className).not.toContain('backdrop-blur');
+  });
+});
+
+describe('AppHeader logo snow burst', () => {
+  it('a click on the brand mark fires the burst and keeps the link navigating', () => {
+    renderAt('/dashboard');
+    const logo = screen.getByTestId('app-header-logo');
+    expect(logo.getAttribute('href')).toBe('/dashboard');
+
+    const bursts: Event[] = [];
+    const listener = (e: Event) => bursts.push(e);
+    window.addEventListener(XMAS_BURST_EVENT, listener);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    fireEvent(logo, click);
+    window.removeEventListener(XMAS_BURST_EVENT, listener);
+
+    expect(bursts).toHaveLength(1);
+    expect(click.defaultPrevented).toBe(false);
   });
 });

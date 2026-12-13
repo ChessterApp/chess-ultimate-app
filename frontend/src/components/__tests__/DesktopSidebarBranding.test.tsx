@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import React from 'react';
 import type { Organization } from '@/contexts/organization-types';
 
@@ -73,6 +73,7 @@ vi.mock('@/contexts/OrganizationContext', () => ({
 }));
 
 import DesktopSidebar from '@/components/ui/DesktopSidebar';
+import { XMAS_BURST_EVENT } from '@/lib/xmas';
 
 describe('DesktopSidebar tenant branding', () => {
   beforeEach(() => {
@@ -148,5 +149,27 @@ describe('DesktopSidebar main navigation order', () => {
     const hrefs = Array.from(nav.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).not.toContain('/position');
     expect(hrefs).not.toContain('/opponent');
+  });
+});
+
+describe('DesktopSidebar logo snow burst', () => {
+  beforeEach(() => {
+    cleanup();
+    mockBranding.current = { ...mockBranding.current, name: 'Chesster', logoUrl: null };
+  });
+
+  it('a click on the logo fires the burst from the logo image', () => {
+    render(<DesktopSidebar />);
+    const img = screen.getByAltText('Chesster');
+    img.getBoundingClientRect = () => ({ left: 12, top: 18, width: 28, height: 28 }) as DOMRect;
+
+    const bursts: CustomEvent[] = [];
+    const listener = (e: Event) => bursts.push(e as CustomEvent);
+    window.addEventListener(XMAS_BURST_EVENT, listener);
+    fireEvent.click(screen.getByTestId('sidebar-logo'));
+    window.removeEventListener(XMAS_BURST_EVENT, listener);
+
+    expect(bursts).toHaveLength(1);
+    expect(bursts[0].detail).toEqual({ x: 26, y: 32 });
   });
 });

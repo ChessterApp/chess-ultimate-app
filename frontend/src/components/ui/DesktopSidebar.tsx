@@ -30,6 +30,7 @@ import { useMembership } from '@/components/providers/MembershipProvider';
 import { isRouteAllowed, featureKeyForPath } from '@/lib/access-policy';
 import LockedFeatureModal from '@/components/access/LockedFeatureModal';
 import useMediaQuery from '@/hooks/useMediaQuery';
+import { burstFromElement } from '@/lib/xmas';
 
 interface SidebarItem {
   href: string;
@@ -224,8 +225,12 @@ export default function DesktopSidebar() {
       data-sidebar-mode={mode}
       className={`sticky top-0 h-screen bg-white dark:bg-[#141414] border-r border-gray-200 dark:border-[#2a2a2a] flex flex-col transition-all duration-200 overflow-visible ${cls.width}`}
     >
-      {/* Logo */}
-      <div className={`h-16 flex items-center border-b border-gray-100 dark:border-[#2a2a2a] px-3 gap-2 ${cls.center}`}>
+      {/* Logo — a click only fires the holiday snow burst (no-op off-season). */}
+      <div
+        data-testid="sidebar-logo"
+        onClick={(e) => burstFromElement(e.currentTarget.firstElementChild ?? e.currentTarget)}
+        className={`h-16 flex items-center border-b border-gray-100 dark:border-[#2a2a2a] px-3 gap-2 ${cls.center}`}
+      >
         {branding.logoMarkUrl || branding.logoUrl ? (
           // Tenant logos live on Supabase Storage which isn't in next.config images.remotePatterns,
           // so use a plain <img> instead of next/image.

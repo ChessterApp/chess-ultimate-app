@@ -1,0 +1,112 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import Snowfall from '../Snowfall';
+import { XMAS_BURST_EVENT } from '@/lib/xmas';
+
+let frames: Map<number, FrameRequestCallback>;
+let nextId: number;
+let ctx: { arc: ReturnType<typeof vi.fn>; fillStyles: string[]; setTransform: ReturnType<typeof vi.fn> } & Record<string, unknown>;
+
+function runFrame(t: number) {
+  const pending = [...frames.values()];
+  frames.clear();
+  pending.forEach((cb) => cb(t));
+}
+
+function setHidden(hidden: boolean) {
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  document.dispatchEvent(new Event('visibilitychange'));
+}
+
+beforeEach(() => {
+  frames = new Map();
+  vi.spyOn(performance, 'now').mockReturnValue(0);
+  nextId = 0;
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+    frames.set(++nextId, cb);
+    return nextId;
+  });
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+  const fillStyles: string[] = [];
+  ctx = {
+    fillStyles,
+    arc: vi.fn(),
+    setTransform: vi.fn(),
+    clearRect: vi.fn(),
+    beginPath: vi.fn(),
+    fill: vi.fn(),
+    set fillStyle(v: string) {
+      fillStyles.push(v);
+    },
+  };
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, value: 2 });
+  window.innerWidth = 400;
+  window.innerHeight = 800;
+  setHidden(false);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe('Snowfall', () => {
+  it('is a fixed, non-interactive overlay sized for devicePixelRatio', () => {
+    render(<Snowfall tint="255,255,255" />);
+    const canvas = screen.getByTestId('xmas-snow') as HTMLCanvasElement;
+    expect(canvas.className).toContain('pointer-events-none');
+    expect(canvas.className).toContain('fixed');
+    expect(canvas.className).toContain('inset-0');
+    expect(canvas.getAttribute('aria-hidden')).toBe('true');
+    expect([canvas.width, canvas.height]).toEqual([800, 1600]);
+    expect(ctx.setTransform).toHaveBeenLastCalledWith(2, 0, 0, 2, 0, 0);
+  });
+
+  it('draws the 50 Classic A flakes in the given tint each frame', () => {
+    render(<Snowfall tint="246,240,230" />);
+    runFrame(16);
+    expect(ctx.arc).toHaveBeenCalledTimes(50);
+    expect(ctx.fillStyles.every((s) => s.startsWith('rgba(246,240,230,'))).toBe(true);
+  });
+
+  it('resizes the canvas on window resize', () => {
+    render(<Snowfall tint="255,255,255" />);
+    window.innerWidth = 1000;
+    window.dispatchEvent(new Event('resize'));
+    expect((screen.getByTestId('xmas-snow') as HTMLCanvasElement).width).toBe(2000);
+  });
+
+  it('a burst adds 26 particles that fade out after 1.4s', () => {
+    render(<Snowfall tint="255,255,255" />);
+    runFrame(16);
+    window.dispatchEvent(new CustomEvent(XMAS_BURST_EVENT, { detail: { x: 30, y: 30 } }));
+    ctx.arc.mockClear();
+    runFrame(32);
+    expect(ctx.arc).toHaveBeenCalledTimes(50 + 26);
+    for (let t = 82; t <= 1600; t += 50) runFrame(t);
+    ctx.arc.mockClear();
+    runFrame(1650);
+    expect(ctx.arc).toHaveBeenCalledTimes(50);
+  });
+
+  it('pauses while the document is hidden and resumes when visible', () => {
+    render(<Snowfall tint="255,255,255" />);
+    expect(frames.size).toBe(1);
+    setHidden(true);
+    expect(frames.size).toBe(0);
+    setHidden(false);
+    expect(frames.size).toBe(1);
+  });
+
+  it('stops the loop and detaches listeners on unmount', () => {
+    const { unmount } = render(<Snowfall tint="255,255,255" />);
+    unmount();
+    expect(frames.size).toBe(0);
+    setHidden(false);
+    window.dispatchEvent(new CustomEvent(XMAS_BURST_EVENT, { detail: { x: 0, y: 0 } }));
+    expect(frames.size).toBe(0);
+  });
+});

@@ -23,6 +23,7 @@ import { ChromeVisibilityProvider } from "@/components/ChromeVisibilityContext"
 import PremiumCelebrationGate from "@/components/premium/PremiumCelebrationGate"
 import MuiProvider from "@/components/providers/MuiProvider"
 import { CacheAuthSync } from "@/lib/cache/CacheAuthSync"
+import XmasSnow from "@/components/xmas/XmasSnow"
 
 // Pages where the navigation should be hidden
 const HIDE_NAV_PATHS = ['/sign-in', '/sign-up', '/', '/onboarding', '/admin', '/for-schools/start', '/landing-test', '/games/tug-of-war']
@@ -140,6 +141,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
           {/* One-time premium welcome ceremony — only inside the signed-in app
               chrome, never on landing/auth/public pages. */}
           {!hideNav && !isLanding && <PremiumCelebrationGate />}
+          <XmasSnow />
         </OfflineBanner>
       </SubscriptionProvider>
     </ToastProvider>

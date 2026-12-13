@@ -11,6 +11,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { useBranding } from '@/contexts/OrganizationContext'
 import { useHydrated } from '@/hooks/useHydrated'
 import { useSiteTheme } from '@/theme/SiteThemeContext'
+import { burstFromElement } from '@/lib/xmas'
 import { isDarkRoute, isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
 
 /** Compact bar height (px) — the large title counts as scrolled away under it. */
@@ -164,7 +165,9 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
           ) : (
             <Link
               href={signedIn ? '/dashboard' : '/'}
+              onClick={(e) => burstFromElement(e.currentTarget)}
               aria-label={branding.name}
+              data-testid="app-header-logo"
               className="flex h-11 w-11 items-center justify-center"
             >
               {branding.logoMarkUrl || branding.logoUrl ? (
