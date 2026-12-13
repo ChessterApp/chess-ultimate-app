@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_RANKS,
   computeDailyStreak,
+  computeWeekDots,
   deriveProfile,
 } from '../derived';
 
@@ -87,5 +88,43 @@ describe('computeDailyStreak — daily streaks from completion dates', () => {
         TODAY,
       ),
     ).toBe(2);
+  });
+});
+
+describe('computeWeekDots — the streak card Mon–Sun row', () => {
+  // Thursday 2026-12-10, late evening UTC.
+  const THU = new Date('2026-12-10T22:30:00Z');
+
+  it('returns Monday..Sunday of the current UTC week', () => {
+    const dots = computeWeekDots([], THU);
+    expect(dots.map((d) => d.key)).toEqual(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
+    expect(dots[0].day).toBe('2026-12-07');
+    expect(dots[6].day).toBe('2026-12-13');
+  });
+
+  it('marks today and the days after it', () => {
+    const dots = computeWeekDots([], THU);
+    expect(dots.filter((d) => d.isToday).map((d) => d.key)).toEqual(['thu']);
+    expect(dots.filter((d) => d.isFuture).map((d) => d.key)).toEqual(['fri', 'sat', 'sun']);
+  });
+
+  it('marks only days with a completion as done (datetimes and dupes collapse)', () => {
+    const dots = computeWeekDots(
+      ['2026-12-08T09:00:00Z', '2026-12-08T18:00:00Z', '2026-12-10', '2026-12-03', '2026-12-14'],
+      THU,
+    );
+    expect(dots.filter((d) => d.done).map((d) => d.key)).toEqual(['tue', 'thu']);
+  });
+
+  it('agrees with computeDailyStreak on the same dates', () => {
+    const dates = ['2026-12-08', '2026-12-09', '2026-12-10'];
+    const doneRun = computeWeekDots(dates, THU).filter((d) => d.done).length;
+    expect(doneRun).toBe(computeDailyStreak(dates, THU));
+  });
+
+  it('treats Sunday as the last day of the week, not the first', () => {
+    const dots = computeWeekDots(['2026-12-13'], new Date('2026-12-13T12:00:00Z'));
+    expect(dots[6]).toMatchObject({ key: 'sun', done: true, isToday: true, isFuture: false });
+    expect(dots[0].day).toBe('2026-12-07');
   });
 });

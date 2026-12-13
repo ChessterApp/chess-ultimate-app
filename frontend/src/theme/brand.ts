@@ -125,6 +125,19 @@ export const CE_NEUTRAL = {
 /** Empire hero card gradient end (`--ce-hero-to`; it starts at CE_BRAND[600]). */
 export const CE_HERO_TO = '#3e0f1c';
 
+/**
+ * S2 "Parchment & gold line" surfaces (Alex, 2026-12-13): `--ce-parchment`, `--ce-blush` and
+ * `--ce-s2-muted` (body text on them) in globals.css, light and dark.
+ */
+export const CE_S2 = {
+  parchment: '#f8f2e9',
+  blush: '#f8ecee',
+  muted: '#525252',
+  darkParchment: '#1e0e13',
+  darkBlush: '#2a1419',
+  darkMuted: '#d6cbcd',
+} as const;
+
 /** Colours for surfaces that can't read CSS variables, by site theme. */
 export function brandFor(theme: SiteTheme) {
   if (theme === 'chess-empire') {

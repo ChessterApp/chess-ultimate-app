@@ -1704,6 +1704,267 @@ html.dark[data-theme="chess-empire"] *:focus-visible {
   outline-color: var(--gold);
 }
 
+/* ---- S2 "Parchment & gold line" (Alex, 2026-12-13): colour back on the shared screens. ----
+   Vocabulary, opted into per element; nothing here matches on chesster.io:
+   [data-ce-s2-hero]  parchment band with a faint gold checkerboard, rounded bottom
+   [data-ce-card]     white card, 1.5px gold line, soft warm shadow (="tint": burgundy-tint line)
+   [data-ce-icon]     parchment disc with a gold ring, burgundy glyph
+   [data-ce-tile]     quick-action tile (PieceTile): white → parchment, gold line, outline piece
+   [data-ce-streak]   parchment → blush streak card, burgundy flame disc, day dots
+   Mirrored as CE_S2 in src/theme/brand.ts; pairs checked in chess-empire-theme.test.ts. */
+html[data-theme="chess-empire"] {
+  --ce-parchment: #f8f2e9;
+  --ce-blush: #f8ecee;
+  --ce-checker-ink: rgb(194 165 128 / 0.13);
+  --ce-checker: conic-gradient(var(--ce-checker-ink) 25%, transparent 0 50%, var(--ce-checker-ink) 0 75%, transparent 0);
+  --ce-gold-line: rgb(194 165 128 / 0.65);
+  --ce-card-shadow: 0 1px 2px rgb(138 110 62 / 0.08), 0 6px 18px rgb(95 25 43 / 0.06);
+  --ce-s2-heading: var(--brand-600);
+  --ce-s2-muted: #525252;  /* body text on parchment / blush (gray-500 is < 4.5:1 there) */
+  --ce-s2-surface: #ffffff;
+  --ce-s2-label: var(--ce-ink);
+  --ce-piece-fill: var(--ce-parchment);
+  --ce-s2-label-accent: var(--brand-500);  /* eyebrow labels + chip icons on parchment */
+  --ce-s2-chip-text: var(--ce-success-ink);
+}
+html.dark[data-theme="chess-empire"] {
+  --ce-parchment: #1e0e13;
+  --ce-blush: #2a1419;
+  --ce-checker-ink: rgb(194 165 128 / 0.06);
+  --ce-gold-line: rgb(194 165 128 / 0.45);
+  --ce-card-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ce-s2-heading: #ffffff;
+  --ce-s2-muted: #d6cbcd;
+  --ce-s2-surface: #1e0e13;
+  --ce-s2-label: #ffffff;
+  --ce-piece-fill: transparent;
+  --ce-s2-label-accent: var(--gold);
+  --ce-s2-chip-text: var(--gold);
+}
+
+html[data-theme="chess-empire"] [data-ce-s2-hero] {
+  background-color: var(--ce-parchment);
+  background-image: var(--ce-checker);
+  background-size: 48px 48px;
+  border-radius: 0 0 24px 24px;
+  padding-bottom: 24px;
+}
+/* Not full-bleed (inside a page container): a rounded parchment card with a gold line.
+   "panel" adds padding for a bare header; "card" keeps the element's own. */
+html[data-theme="chess-empire"] :is([data-ce-s2-hero="panel"], [data-ce-s2-hero="card"]) {
+  border-radius: 24px;
+  border: 1.5px solid var(--ce-gold-line);
+  box-shadow: var(--ce-card-shadow);
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero="panel"] {
+  padding: 20px;
+}
+/* Heroes built for the dark slate band (Empire homes): dark text and dark league steps here. */
+/* (Not the league letter: it keeps its inline tier tint on the burgundy badge below.) */
+html[data-theme="chess-empire"] [data-ce-s2-hero] :is(.text-white, .ce-heading):not([data-testid="empire-league-value"][style]) {
+  color: var(--ce-s2-heading) !important;
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero].text-white {
+  color: var(--ce-s2-label);
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] .text-slate-300 {
+  color: var(--ce-s2-muted);
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] .text-slate-400 {
+  color: var(--ce-s2-label-accent);
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] [data-testid="empire-avatar"] {
+  color: #ffffff;
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] [data-testid="empire-razryad-chip"] {
+  color: var(--ce-s2-chip-text) !important;
+}
+/* League letters keep their tier tint (made for a dark band) on a small burgundy badge. */
+html[data-theme="chess-empire"] [data-ce-s2-hero] [data-testid="empire-league-value"][style] {
+  background-color: var(--brand-600);
+  border-radius: 12px;
+  padding: 4px 10px;
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] [data-ce-hero-divider] {
+  background-color: var(--ce-gold-line);
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] :is(h1, .text-gray-900) {
+  color: var(--ce-s2-heading) !important;
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero] :is(.text-gray-500, .text-gray-600) {
+  color: var(--ce-s2-muted) !important;
+}
+/* Streak / XP row: burgundy on parchment (the zero-state grey is too faint there), gold on dark. */
+html[data-theme="chess-empire"] [data-ce-s2-hero] :is(.text-gray-400, .text-brand-500, .text-brand-600) {
+  color: var(--brand-600) !important;
+}
+html.dark[data-theme="chess-empire"] [data-ce-s2-hero] :is(.text-gray-400, .text-brand-500, .text-brand-600) {
+  color: var(--gold) !important;
+}
+
+html[data-theme="chess-empire"] [data-ce-card] {
+  background-color: var(--ce-s2-surface) !important;
+  background-image: none;
+  border: 1.5px solid var(--ce-gold-line) !important;
+  border-radius: 18px;
+  box-shadow: var(--ce-card-shadow);
+}
+html[data-theme="chess-empire"] [data-ce-card="tint"] {
+  border-color: var(--brand-200) !important;
+}
+html.dark[data-theme="chess-empire"] [data-ce-card="tint"] {
+  border-color: var(--ce-gold-line) !important;
+}
+/* The tournament banner's ink was made for its amber band: light ink on the dark card. */
+html.dark[data-theme="chess-empire"] [data-ce-card].text-slate-900 {
+  color: var(--ce-s2-label);
+}
+html.dark[data-theme="chess-empire"] [data-ce-card] .text-slate-800 {
+  color: var(--ce-s2-muted);
+}
+html[data-theme="chess-empire"] [data-ce-card] .tournament-cta-shimmer {
+  display: none;
+}
+
+html[data-theme="chess-empire"] [data-ce-icon] {
+  background-color: var(--ce-parchment) !important;
+  box-shadow: inset 0 0 0 1.5px var(--ce-gold-line);
+  color: var(--brand-600);
+}
+html.dark[data-theme="chess-empire"] [data-ce-icon] {
+  color: var(--gold);
+}
+html[data-theme="chess-empire"] [data-ce-icon="circle"] {
+  border-radius: 9999px;
+}
+html[data-theme="chess-empire"] a[data-ce-card]:hover {
+  border-color: var(--gold) !important;
+}
+
+html[data-theme="chess-empire"] [data-ce-tile] {
+  container-type: inline-size;
+  min-height: 160px;
+  background-color: var(--ce-s2-surface);
+  background-image: linear-gradient(160deg, var(--ce-s2-surface) 35%, var(--ce-parchment));
+  border: 1.5px solid var(--ce-gold-line);
+  border-radius: 18px;
+  box-shadow: var(--ce-card-shadow);
+  color: var(--ce-s2-label);
+}
+html[data-theme="chess-empire"] [data-ce-tile]:hover {
+  border-color: var(--gold);
+}
+/* cqw = the tile's content box (C, inside 16px padding). The piece is 35cqw wide and bleeds
+   7cqw off the right, so its left edge sits at 72cqw + 32px (or further right when capped); the label (starting at 16px) stops
+   4px short of it: max-width 72cqw + 12px. Words never break mid-word: on phone-width tiles the
+   label steps down to 14px / 13px so "Жаттықтырушы" (KZ) still fits (scripts/ce-s2-tiles-check.ts). */
+html[data-theme="chess-empire"] [data-ce-tile] [data-ce-piece] {
+  --ce-piece-w: min(35cqw, 76px);  /* capped on wide desktop tiles; never wider than assumed below */
+  width: var(--ce-piece-w);
+  height: calc(var(--ce-piece-w) * 1.5);
+  right: -7cqw;
+  bottom: calc(var(--ce-piece-w) * -0.12);
+}
+html[data-theme="chess-empire"] [data-ce-tile-label] {
+  max-width: calc(72cqw + 12px);
+}
+@container (max-width: 150px) {
+  html[data-theme="chess-empire"] [data-ce-tile-label] {
+    font-size: 14px;
+  }
+}
+@container (max-width: 132px) {
+  html[data-theme="chess-empire"] [data-ce-tile-label] {
+    font-size: 13px;
+  }
+}
+html[data-theme="chess-empire"] [data-ce-piece] {
+  fill: var(--ce-piece-fill);
+  stroke: var(--gold);
+  stroke-width: 1.75px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+html[data-theme="chess-empire"] [data-ce-piece] * {
+  vector-effect: non-scaling-stroke;
+}
+
+html[data-theme="chess-empire"] [data-ce-streak] {
+  background-color: var(--ce-parchment) !important;
+  background-image: linear-gradient(120deg, var(--ce-parchment), var(--ce-blush));
+  border: 1.5px solid var(--ce-gold-line) !important;
+  border-radius: 18px;
+  box-shadow: var(--ce-card-shadow);
+}
+html[data-theme="chess-empire"] [data-ce-streak] .ce-heading {
+  color: var(--ce-s2-heading) !important;
+}
+html[data-theme="chess-empire"] [data-ce-streak] .text-gray-500 {
+  color: var(--ce-s2-muted) !important;
+}
+html[data-theme="chess-empire"] [data-ce-flame] {
+  background-color: var(--brand-600) !important;
+  color: var(--gold) !important;
+}
+html.dark[data-theme="chess-empire"] [data-ce-flame] {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+html[data-theme="chess-empire"] [data-ce-day] {
+  background-color: #ffffff;
+  color: var(--ce-ink);
+}
+html[data-theme="chess-empire"] [data-ce-day="done"] {
+  background-color: var(--brand-600);
+  color: #ffffff;
+}
+html[data-theme="chess-empire"] [data-ce-day="today"] {
+  box-shadow: inset 0 0 0 2px var(--gold);
+  color: var(--brand-600);
+}
+html[data-theme="chess-empire"] [data-ce-day="missed"] {
+  color: var(--ce-neutral-500);
+}
+html.dark[data-theme="chess-empire"] [data-ce-day] {
+  background-color: var(--ce-blush);
+  color: var(--ce-s2-muted);
+}
+html.dark[data-theme="chess-empire"] [data-ce-day="done"] {
+  background-color: var(--brand-600);
+  box-shadow: 0 0 0 1px var(--gold);
+  color: #ffffff;
+}
+html.dark[data-theme="chess-empire"] [data-ce-day="today"] {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+/* CE tournaments (CETournamentsView) stays light in dark mode, so it keeps the light S2 values. */
+html[data-theme="chess-empire"] .cet-root {
+  --ce-parchment: #f8f2e9;
+  --ce-checker-ink: rgb(194 165 128 / 0.13);
+  --ce-gold-line: rgb(194 165 128 / 0.65);
+  --ce-card-shadow: 0 1px 2px rgb(138 110 62 / 0.08), 0 6px 18px rgb(95 25 43 / 0.06);
+}
+html[data-theme="chess-empire"] .cet-root .cet-header {
+  background-color: var(--ce-parchment);
+  background-image: var(--ce-checker);
+  background-size: 48px 48px;
+  border: 1.5px solid var(--ce-gold-line);
+  border-radius: 24px;
+  padding: 20px;
+}
+html[data-theme="chess-empire"] .cet-root .cet-header h1 {
+  color: var(--brand-600);
+}
+html[data-theme="chess-empire"] .cet-root .cet-subtitle {
+  color: #525252;
+}
+html[data-theme="chess-empire"] .cet-root :is(.branch-card, .cet-banner, .cet-family) {
+  border: 1.5px solid var(--ce-gold-line);
+  border-radius: 18px;
+  box-shadow: var(--ce-card-shadow);
+}
+
 /* Fonts (faces declared by the layout only on this host): body Fira Sans, headings Unbounded. */
 html[data-theme="chess-empire"] body {
   --font-geist-sans: 'Chess Empire Sans', system-ui, sans-serif;

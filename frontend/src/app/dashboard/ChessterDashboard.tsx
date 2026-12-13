@@ -20,8 +20,10 @@ import { useCourseProgress } from '@/hooks/useCourseProgress'
 import { useLessonCompletions } from '@/hooks/useLessonCompletions'
 import { computeLockStates } from '@/lib/learn-gating'
 import type { GamificationProfile } from '@/lib/gamification/profile'
-import { deriveProfile, computeDailyStreak } from '@/lib/gamification/derived'
+import { deriveProfile, computeDailyStreak, computeWeekDots } from '@/lib/gamification/derived'
 import { getDisplayName } from '@/lib/displayName'
+import { useSiteTheme } from '@/theme/SiteThemeContext'
+import { PieceTile, type ChessPiece } from '@/components/ui/PieceTile'
 import { BookOpen, Bot, CircleCheck, Gamepad2, GraduationCap, Hourglass, Library, Puzzle } from 'lucide-react'
 
 interface Course {
@@ -61,6 +63,7 @@ export default function ChessterDashboard({
   const t = useTranslations()
   const locale = useLocale()
   const { showToast } = useToast()
+  const ce = useSiteTheme() === 'chess-empire'
   const backendHealthy = useBackendHealth()
   // /dashboard is a public route, so the (public) course list is cached for
   // signed-out visitors too.
@@ -124,6 +127,12 @@ export default function ChessterDashboard({
   )
 
   const linked = profile?.linked === true
+  // Chess Empire's streak card shows this week's days. Only the daily (lesson) streak has per-day
+  // data; the weekly tournament streak of linked students has none, so it gets no dots.
+  const weekDots = useMemo(
+    () => (ce && mounted && !linked ? computeWeekDots(completions.completion_dates, new Date()) : undefined),
+    [ce, mounted, linked, completions.completion_dates],
+  )
   const userXP = linked ? profile!.xp : derived.xp
   const streakCount = linked ? profile!.streak.current_weeks : derivedStreak
   const streakUnit: 'weeks' | 'days' = linked ? 'weeks' : 'days'
@@ -185,6 +194,7 @@ export default function ChessterDashboard({
       title: t('gamesHub.title'),
       description: t('gamesHub.subtitle'),
       icon: Gamepad2,
+      piece: 'knight' as ChessPiece,
       href: '/games'
     },
     {
@@ -192,6 +202,7 @@ export default function ChessterDashboard({
       title: t('dashboard.coach'),
       description: t('dashboard.coachDesc'),
       icon: GraduationCap,
+      piece: 'king' as ChessPiece,
       href: '/coach'
     },
     {
@@ -199,6 +210,7 @@ export default function ChessterDashboard({
       title: t('dashboard.database'),
       description: t('dashboard.databaseDesc'),
       icon: Library,
+      piece: 'rook' as ChessPiece,
       href: '/database'
     },
     {
@@ -206,6 +218,7 @@ export default function ChessterDashboard({
       title: t('dashboard.playBots'),
       description: t('dashboard.playBotsDesc'),
       icon: Bot,
+      piece: 'pawn' as ChessPiece,
       href: '/play'
     }
   ]
@@ -248,7 +261,7 @@ export default function ChessterDashboard({
   return (
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Header with streak and XP */}
-      <div>
+      <div data-ce-s2-hero>
         <div className="max-w-[1080px] mx-auto px-4 pt-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
@@ -327,6 +340,7 @@ export default function ChessterDashboard({
             ) : (
               <Link
                 href="/learn"
+                data-ce-card="tint"
                 className="block bg-white rounded-2xl shadow-md p-4 border-2 border-brand-200 hover:border-brand-400 transition-all hover:shadow-lg"
               >
                 <div className="flex items-center justify-between mb-3">
@@ -371,6 +385,7 @@ export default function ChessterDashboard({
             streakDays={streakCount}
             unit={streakUnit}
             nextMilestone={nextMilestone}
+            weekDots={weekDots}
           />
         </div>
 
@@ -378,7 +393,9 @@ export default function ChessterDashboard({
         <div className="mb-8 md:col-span-2 lg:col-span-3">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('dashboard.quickActions')}</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 stagger-children">
-            {analysisTools.map((tool) => (
+            {analysisTools.map((tool) => ce ? (
+              <PieceTile key={tool.id} href={tool.href} label={tool.title} icon={tool.icon} piece={tool.piece} />
+            ) : (
               <Link
                 key={tool.id}
                 href={tool.href}
@@ -402,7 +419,7 @@ export default function ChessterDashboard({
           )}
 
           {lessonPathCourses.length > 0 ? (
-            <div className="bg-white rounded-2xl shadow-md p-6">
+            <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
               <LessonPath courses={lessonPathCourses} />
             </div>
           ) : (
@@ -414,12 +431,12 @@ export default function ChessterDashboard({
         </div>
 
         {/* Daily Goals / Achievements teaser */}
-        <div className="bg-white rounded-2xl shadow-md p-6 mb-8 md:col-span-2 lg:col-span-3">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6 mb-8 md:col-span-2 lg:col-span-3">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('dashboard.todaysGoals')}</h2>
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
+                <div data-ce-icon className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
                   {streakCount > 0
                     ? <CircleCheck className="h-5 w-5 text-brand-600" aria-hidden />
                     : <Hourglass className="h-5 w-5 text-brand-600" aria-hidden />}
@@ -436,7 +453,7 @@ export default function ChessterDashboard({
 
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
+                <div data-ce-icon className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
                   <BookOpen className="h-5 w-5 text-brand-600" aria-hidden />
                 </div>
                 <div>
@@ -451,7 +468,7 @@ export default function ChessterDashboard({
 
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
+                <div data-ce-icon className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
                   <Puzzle className="h-5 w-5 text-brand-600" aria-hidden />
                 </div>
                 <div>

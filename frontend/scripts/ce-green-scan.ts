@@ -53,6 +53,8 @@ interface Route {
 const TIER_SECTIONS = ':is([data-testid=roster-section-beginner],[data-testid=roster-section-intermediate],[data-testid=roster-section-advanced],[data-testid=roster-section-master])';
 const EXCLUDE: Record<string, string> = {
   'cg-wrap, cg-container, cg-board, .cg-wrap, .cg-wrap *, [data-testid=mini-board] *': 'chessboard',
+  // /settings board-theme swatches (4×4) and board preview (8×8): board square colours.
+  '.aspect-square.grid-cols-4, .aspect-square.grid-cols-4 *, .aspect-square.grid-cols-8, .aspect-square.grid-cols-8 *': 'chessboard',
   iframe: 'third-party embed',
   [`${TIER_SECTIONS}, ${TIER_SECTIONS} *, [data-testid=world-scenery], [data-testid=world-scenery] *`]: 'bot tier world / bot palette',
 };
@@ -64,7 +66,7 @@ const ROUTES: Route[] = [
     path: p,
   })),
   // Signed in as e2e-bot.
-  ...['/', '/dashboard', '/profile', '/play', '/tournaments', '/games', '/puzzle', '/puzzles', '/coach', '/learn'].map((p) => ({
+  ...['/', '/dashboard', '/profile', '/settings', '/play', '/tournaments', '/games', '/puzzle', '/puzzles', '/coach', '/learn'].map((p) => ({
     name: `in-${p === '/' ? 'home' : p.slice(1)}`,
     path: p,
     signedIn: true,

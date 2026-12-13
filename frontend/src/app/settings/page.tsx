@@ -34,22 +34,24 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Large title — the shared header's back sits above it */}
-      <div className="max-w-[1080px] mx-auto px-4 pt-2">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
-        <p className="text-gray-500 text-sm">{t('subtitle')}</p>
+      <div data-ce-s2-hero>
+        <div className="max-w-[1080px] mx-auto px-4 pt-2">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('title')}</h1>
+          <p className="text-gray-500 text-sm">{t('subtitle')}</p>
+        </div>
       </div>
 
       <div className="max-w-[1080px] mx-auto px-4 py-6 space-y-6 animate-page-enter">
 
         {/* Language */}
-        <div className="bg-white rounded-2xl shadow-md p-6" data-testid="settings-language">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6" data-testid="settings-language">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Languages className="h-5 w-5 text-brand-600" aria-hidden /> {t('language')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('languageDesc')}</p>
           <LanguageSwitcher variant="list" label={t('language')} />
         </div>
 
         {/* Appearance */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><SunMoon className="h-5 w-5 text-brand-600" aria-hidden /> {t('appearance')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('appearanceDesc')}</p>
 
@@ -78,7 +80,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Board Theme */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><LayoutGrid className="h-5 w-5 text-brand-600" aria-hidden /> {t('boardTheme')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('boardThemeDesc')}</p>
 
@@ -130,7 +132,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Piece Style */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-1"><Crown className="h-5 w-5 text-brand-600" aria-hidden /> {t('pieceStyle')}</h2>
           <p className="text-sm text-gray-500 mb-4">{t('pieceStyleDesc')}</p>
 
@@ -171,7 +173,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Board Options */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4"><SlidersHorizontal className="h-5 w-5 text-brand-600" aria-hidden /> {t('boardOptions')}</h2>
 
           <div className="space-y-4">
@@ -237,7 +239,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Sound Settings */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4"><Volume2 className="h-5 w-5 text-brand-600" aria-hidden /> {t('sound')}</h2>
 
           <div className="space-y-4">
@@ -280,7 +282,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Live Preview */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4"><Eye className="h-5 w-5 text-brand-600" aria-hidden /> {t('preview')}</h2>
           <div className="flex justify-center">
             <div className="w-64 aspect-square rounded-xl overflow-hidden grid grid-cols-8 grid-rows-8 shadow-lg">

@@ -15,6 +15,10 @@ const ROOT = new URL('..', import.meta.url).pathname;
 
 // Files whose colours / gradients are content, not chrome. Paths are relative to frontend/.
 // A trailing "/" allowlists a whole directory.
+// The Chess Empire S2 "Parchment & gold line" patterns (parchment checkerboard heroes, white →
+// parchment quick-action tiles, parchment → blush streak card; approved by Alex 2026-12-13) are
+// CSS in globals.css's chess-empire block, scoped to html[data-theme="chess-empire"]. This scan
+// reads TS/TSX class names only, so they need no entry here; keep new S2 gradients in that block.
 export const CONTENT_ALLOWLIST = {
   'src/components/tug-of-war/': 'Tug of War game: team colours + arena art',
   'src/app/games/(gated)/tug-of-war/': 'Tug of War game screen',

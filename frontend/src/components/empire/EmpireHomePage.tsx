@@ -79,7 +79,8 @@ const AVATAR_RING = '0 0 0 3px var(--ce-ring, rgba(16,185,129,0.35))';
 
 /**
  * League tier colors tuned for the dark-slate hero (the light 300-tier of
- * each LeagueBadge tier: C gray, B blue, A purple, Master gold).
+ * each LeagueBadge tier: C gray, B blue, A purple, Master gold). On the Chess
+ * Empire parchment hero the letter sits on a burgundy badge (globals.css).
  */
 const HERO_LEAGUE_COLOR: Record<string, string> = {
   C: '#CBD5E1',
@@ -161,7 +162,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         style={{ backgroundColor: '#F6F7F9', color: '#0F172A' }}
       >
         <div className="max-w-2xl mx-auto text-center flex flex-col gap-4">
-          <div data-ce-hero className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
+          <div data-ce-s2-hero="card" className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
             <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">
               {t('welcomeBack')}
             </h1>
@@ -185,7 +186,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
           style={{ backgroundColor: '#F6F7F9', color: '#0F172A' }}
         >
           <div className="max-w-2xl mx-auto text-center flex flex-col gap-4">
-            <div data-ce-hero className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
+            <div data-ce-s2-hero="card" className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 text-white p-8 sm:p-10 shadow-sm">
               <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">
                 {t('welcomeBack')}
               </h1>
@@ -314,7 +315,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {/* Hero */}
         <section
           data-testid="empire-hero"
-          data-ce-hero
+          data-ce-s2-hero="card"
           className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 to-slate-700 shadow-sm text-white"
         >
           <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
@@ -457,6 +458,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                 </div>
                 {/* Divider */}
                 <div
+                  data-ce-hero-divider
                   className="self-stretch w-px bg-white/[.14]"
                   aria-hidden="true"
                 />
@@ -503,7 +505,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
 
         {/* Stat pills */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
+          <div data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
             <div className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
               {t('rankSchoolLabel')}
             </div>
@@ -522,7 +524,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
               )}
             </div>
           </div>
-          <div className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
+          <div data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
             <div className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
               {t('rankBranchLabel')}
             </div>
@@ -546,7 +548,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {/* Progress */}
         <section
           data-testid="empire-progress"
-          className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
+          data-ce-card className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
         >
           <div className="flex items-center justify-between">
             <div>
@@ -653,7 +655,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {/* Next lesson */}
         <section
           data-testid="empire-next-lesson"
-          className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5"
+          data-ce-card className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5"
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div
@@ -702,7 +704,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {/* Gamification chips — rank+XP, coins, tournament-week streak */}
         {gam && (
           <section data-testid="empire-gamification-chips" className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div data-ce-card className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">
                 {tg('rankLabel')}
               </div>
@@ -713,13 +715,13 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                 {gam.xp} {tg('xp')}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div data-ce-card className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">
                 {tg('coins')}
               </div>
               <div className="text-lg font-bold text-amber-500 mt-0.5">🪙 {gam.coins}</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div data-ce-card className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">
                 {tg('streak')}
               </div>
@@ -734,7 +736,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {legionStanding && (
           <section
             data-testid="empire-legion-standing"
-            className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
+            data-ce-card className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
           >
             <div className="flex items-center gap-3">
               {legionStanding.legion.crest_url ? (
@@ -796,7 +798,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
           >
             <li
               data-testid="empire-card-survivor"
-              className="rounded-xl border border-slate-200 bg-white p-3 flex items-center gap-3"
+              data-ce-card className="rounded-xl border border-slate-200 bg-white p-3 flex items-center gap-3"
             >
               <div
                 className="w-10 h-10 rounded-lg grid place-items-center shrink-0"
@@ -831,7 +833,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
             </li>
             <li
               data-testid="empire-card-bot-slayer"
-              className="rounded-xl border border-slate-200 bg-white p-3 flex items-center gap-3"
+              data-ce-card className="rounded-xl border border-slate-200 bg-white p-3 flex items-center gap-3"
             >
               <div
                 className="w-10 h-10 rounded-lg grid place-items-center shrink-0"
@@ -872,7 +874,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
         {/* Rating trend */}
         <section
           data-testid="empire-rating-trend"
-          className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
+          data-ce-card className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
         >
           <div className="flex items-start justify-between">
             <div>

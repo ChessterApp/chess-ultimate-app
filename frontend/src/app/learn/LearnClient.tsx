@@ -134,7 +134,7 @@ export default function LearnClient({
   return (
     <div className="min-h-screen bg-gray-50 animate-page-enter">
       {/* Header */}
-      <div>
+      <div data-ce-s2-hero>
         <div className="max-w-[720px] mx-auto px-4 pt-2 md:pt-6">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">{t('learn.title')}</h1>
           <p className="text-gray-500 mt-1">{t('learn.subtitle')}</p>
@@ -152,9 +152,10 @@ export default function LearnClient({
         {/* The Database has no tab — Learn is its entry point on phones. */}
         <Link
           href="/database"
+          data-ce-card
           className="mb-6 flex items-center gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-sm transition-colors hover:border-brand-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40"
         >
-          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+          <span data-ce-icon="circle" className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
             <Library className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">

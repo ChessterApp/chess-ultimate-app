@@ -10,6 +10,7 @@ import {
   CE_GOLD_TEXT,
   CE_HERO_TO,
   CE_NEUTRAL as N,
+  CE_S2 as S2,
   CE_SUCCESS_INK,
   CE_SURFACE,
   CE_TEXT,
@@ -187,6 +188,48 @@ const COACH: Pair[] = [
   { label: 'coach danger (#ef4444) on stage', fg: '#ef4444', bg: COACH_STAGE.bg, kind: 'text' },
 ]
 
+/** S2 "Parchment & gold line" (2026-12-13): parchment heroes, gold-line cards, tiles, streak card. */
+const LEAGUE_TINTS = { C: '#cbd5e1', B: '#93c5fd', A: '#c4b5fd', Master: '#fde047' } as const
+const S2_LIGHT: Pair[] = [
+  { label: 'hero heading (brand-600 on parchment)', fg: CE_BRAND[600], bg: S2.parchment, kind: 'text' },
+  { label: 'hero body text (muted on parchment)', fg: S2.muted, bg: S2.parchment, kind: 'text' },
+  { label: 'hero streak / XP (brand-600 on parchment)', fg: CE_BRAND[600], bg: S2.parchment, kind: 'text' },
+  { label: 'hero eyebrow label (brand-500 on parchment)', fg: CE_BRAND[500], bg: S2.parchment, kind: 'text' },
+  { label: 'hero body text on the checker square', fg: S2.muted, bg: over(CE_GOLD, 13, S2.parchment), kind: 'text' },
+  { label: 'hero heading on the checker square', fg: CE_BRAND[600], bg: over(CE_GOLD, 13, S2.parchment), kind: 'text' },
+  { label: 'razryad chip (success ink on gold 20% over parchment)', fg: CE_SUCCESS_INK, bg: over(CE_GOLD, 20, S2.parchment), kind: 'text' },
+  { label: 'hero photo-less initial (white on brand-500)', fg: WHITE, bg: CE_BRAND[500], kind: 'text' },
+  ...Object.entries(LEAGUE_TINTS).map(([tier, hex]): Pair => ({ label: `league ${tier} tint on the burgundy badge`, fg: hex, bg: CE_BRAND[600], kind: 'large' })),
+  { label: 'icon disc glyph (brand-600 on parchment)', fg: CE_BRAND[600], bg: S2.parchment, kind: 'ui' },
+  { label: 'card text (ink on white)', fg: CE_TEXT, bg: WHITE, kind: 'text' },
+  { label: 'tile label (ink on the parchment end of the tile)', fg: CE_TEXT, bg: S2.parchment, kind: 'text' },
+  { label: 'streak heading (brand-600 on blush)', fg: CE_BRAND[600], bg: S2.blush, kind: 'text' },
+  { label: 'streak body text (muted on blush)', fg: S2.muted, bg: S2.blush, kind: 'text' },
+  { label: 'streak flame (gold on brand-600)', fg: CE_GOLD, bg: CE_BRAND[600], kind: 'ui' },
+  { label: 'day dot done (white on brand-600)', fg: WHITE, bg: CE_BRAND[600], kind: 'text' },
+  { label: 'day dot today (brand-600 on white)', fg: CE_BRAND[600], bg: WHITE, kind: 'text' },
+  { label: 'day dot future (ink on white)', fg: CE_TEXT, bg: WHITE, kind: 'text' },
+  { label: 'day dot missed (neutral-500 on white)', fg: N[500], bg: WHITE, kind: 'text' },
+  { label: 'tournaments subtitle (muted on parchment)', fg: S2.muted, bg: S2.parchment, kind: 'text' },
+]
+const S2_DARK: Pair[] = [
+  { label: 'dark hero heading (white on deep burgundy)', fg: WHITE, bg: S2.darkParchment, kind: 'text' },
+  { label: 'dark hero body text', fg: S2.darkMuted, bg: S2.darkParchment, kind: 'text' },
+  { label: 'dark hero streak / XP / eyebrow (gold)', fg: CE_GOLD, bg: S2.darkParchment, kind: 'text' },
+  { label: 'dark hero body text on the checker square', fg: S2.darkMuted, bg: over(CE_GOLD, 6, S2.darkParchment), kind: 'text' },
+  { label: 'dark razryad chip (gold on gold 20%)', fg: CE_GOLD, bg: over(CE_GOLD, 20, S2.darkParchment), kind: 'text' },
+  ...Object.entries(LEAGUE_TINTS).map(([tier, hex]): Pair => ({ label: `dark league ${tier} tint on the burgundy badge`, fg: hex, bg: CE_BRAND[600], kind: 'large' })),
+  { label: 'dark card text', fg: DARK_TEXT, bg: S2.darkParchment, kind: 'text' },
+  { label: 'dark card muted text (#999)', fg: '#999999', bg: S2.darkParchment, kind: 'text' },
+  { label: 'dark icon disc glyph (gold)', fg: CE_GOLD, bg: S2.darkParchment, kind: 'ui' },
+  { label: 'dark tile label (white on the blush end)', fg: WHITE, bg: S2.darkBlush, kind: 'text' },
+  { label: 'dark streak body text on blush', fg: S2.darkMuted, bg: S2.darkBlush, kind: 'text' },
+  { label: 'dark day dot (muted on blush)', fg: S2.darkMuted, bg: S2.darkBlush, kind: 'text' },
+  { label: 'dark day dot today (gold on deep burgundy)', fg: CE_GOLD, bg: S2.darkParchment, kind: 'text' },
+  { label: 'dark day dot done (white on brand-600)', fg: WHITE, bg: CE_BRAND[600], kind: 'text' },
+  { label: 'dark gold piece / line on deep burgundy', fg: CE_GOLD, bg: S2.darkParchment, kind: 'ui' },
+]
+
 /**
  * Dark 500–700 steps are used both as text on near-black and as fills under white text, so no
  * step can pass both; each keeps (within 10%) the contrast of the Tailwind v4 green it replaces.
@@ -289,6 +332,34 @@ describe('Chess Empire theme', () => {
 
   it('meets WCAG contrast for every hero / header avatar / primary button pair', () => {
     expect(failures(HERO)).toEqual([])
+  })
+
+  it('mirrors the S2 parchment surfaces in brand.ts', () => {
+    const light = allBlocks(css, 'html[data-theme="chess-empire"]')
+    const dark = allBlocks(css, 'html.dark[data-theme="chess-empire"]')
+    expect(light['--ce-parchment']).toBe(S2.parchment)
+    expect(light['--ce-blush']).toBe(S2.blush)
+    expect(light['--ce-s2-muted']).toBe(S2.muted)
+    expect(dark['--ce-parchment']).toBe(S2.darkParchment)
+    expect(dark['--ce-blush']).toBe(S2.darkBlush)
+    expect(dark['--ce-s2-muted']).toBe(S2.darkMuted)
+    expect(light['--ce-checker-ink']).toBe('rgb(194 165 128 / 0.13)')
+    expect(dark['--ce-checker-ink']).toBe('rgb(194 165 128 / 0.06)')
+  })
+
+  it('never puts gold text on the light S2 surfaces', () => {
+    for (const bg of [WHITE, S2.parchment, S2.blush]) expect(contrast(CE_GOLD, bg)).toBeLessThan(MIN.text)
+    const textPairs = S2_LIGHT.filter((p) => p.kind !== 'ui' && [WHITE, S2.parchment, S2.blush].includes(p.bg))
+    expect(textPairs.filter((p) => p.fg === CE_GOLD)).toEqual([])
+    expect(failures([{ label: 'gold text on parchment', fg: CE_GOLD, bg: S2.parchment, kind: 'text' }])).toHaveLength(1)
+  })
+
+  it('meets WCAG contrast for every S2 pair (light)', () => {
+    expect(failures(S2_LIGHT)).toEqual([])
+  })
+
+  it('meets WCAG contrast for every S2 pair (dark)', () => {
+    expect(failures(S2_DARK)).toEqual([])
   })
 
   it('maps Tailwind gray / slate to true neutrals and sky to burgundy', () => {

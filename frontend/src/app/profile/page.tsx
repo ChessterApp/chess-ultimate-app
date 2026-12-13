@@ -100,7 +100,7 @@ export default function ProfilePage() {
       {linked && <IdlePrefetch hrefs={LINKED_DESTINATIONS} />}
 
       {/* Profile Header */}
-      <div>
+      <div data-ce-s2-hero>
         <div className="max-w-[1080px] mx-auto px-4 pt-2">
           <div className="flex items-center gap-4">
             <AvatarUpload square={linked}>
@@ -147,12 +147,12 @@ export default function ProfilePage() {
         <LanguageRow />
 
         {loadingProfile ? (
-          <div className="bg-white rounded-2xl shadow-md p-6 text-center text-gray-500">…</div>
+          <div data-ce-card className="bg-white rounded-2xl shadow-md p-6 text-center text-gray-500">…</div>
         ) : linked && profile ? (
           <>
             {/* Rank + progress */}
             {profile.rank && (
-              <div className="bg-white rounded-2xl shadow-md p-6">
+              <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     {profile.rank.icon_url ? (
@@ -199,7 +199,7 @@ export default function ProfilePage() {
             />
 
             {/* Stats since launch */}
-            <div className="bg-white rounded-2xl shadow-md p-6">
+            <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
               <h2 className="text-lg font-bold text-gray-900 mb-1">{t('profile.yourStats')}</h2>
               <p className="text-xs text-gray-400 mb-4">{t('gamification.sinceLaunch')}</p>
               <div className="grid grid-cols-3 gap-4">
@@ -222,6 +222,7 @@ export default function ProfilePage() {
             <div className="grid grid-cols-2 gap-4">
               <Link
                 href="/avatar"
+                data-ce-card
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <Palette className="h-8 w-8 mx-auto mb-1 text-brand-600" aria-hidden />
@@ -229,6 +230,7 @@ export default function ProfilePage() {
               </Link>
               <Link
                 href="/shop"
+                data-ce-card
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <ShoppingBag className="h-8 w-8 mx-auto mb-1 text-brand-600" aria-hidden />
@@ -240,6 +242,7 @@ export default function ProfilePage() {
             <div className="grid grid-cols-2 gap-4">
               <Link
                 href="/legion"
+                data-ce-card
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <div className="mb-1">
@@ -256,6 +259,7 @@ export default function ProfilePage() {
               </Link>
               <Link
                 href="/cup"
+                data-ce-card
                 className="bg-white rounded-2xl shadow-md p-6 text-center hover:bg-gray-50 transition-colors"
               >
                 <Trophy className="h-8 w-8 mx-auto mb-1 text-brand-600" aria-hidden />
@@ -264,7 +268,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Trophy case — «Зал славы» (§7.4) */}
-            <div className="bg-white rounded-2xl shadow-md p-6">
+            <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
                 <Trophy className="h-5 w-5 text-brand-600" aria-hidden /> {t('gamification.trophies.title')}
               </h2>
@@ -294,7 +298,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Achievements strip (§9.1) */}
-            <div className="bg-white rounded-2xl shadow-md p-6">
+            <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
                 <Medal className="h-5 w-5 text-brand-600" aria-hidden /> {t('empire.achievementsTitle')}
               </h2>
@@ -325,7 +329,7 @@ export default function ProfilePage() {
           </>
         ) : (
           /* Unlinked (D-8): gamification hidden until the account is linked. */
-          <div className="bg-white rounded-2xl shadow-md p-6 text-center">
+          <div data-ce-card className="bg-white rounded-2xl shadow-md p-6 text-center">
             <Link2 className="h-10 w-10 mx-auto mb-2 text-gray-400" aria-hidden />
             <h2 className="text-lg font-bold text-gray-900 mb-1">{t('gamification.notLinkedTitle')}</h2>
             <p className="text-sm text-gray-500">{t('gamification.notLinkedBody')}</p>
@@ -337,7 +341,7 @@ export default function ProfilePage() {
         <FamilySection />
 
         {/* Account Actions */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('profile.account')}</h2>
           <div className="space-y-3">
             <Link

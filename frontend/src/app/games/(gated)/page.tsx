@@ -47,7 +47,7 @@ export default function GamesPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-2 pb-8 md:pt-8">
-      <header className="mb-8">
+      <header data-ce-s2-hero="panel" className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('title')}</h1>
         <p className="mt-1 text-gray-500 dark:text-gray-400">{t('subtitle')}</p>
       </header>
@@ -60,6 +60,7 @@ export default function GamesPage() {
             // Full prefetch: a handful of cards, and the click then needs no server trip.
             prefetch={true}
             aria-label={t(`${game.titleKey}.title`)}
+            data-ce-card
             className="group relative block aspect-[3/4] overflow-hidden rounded-2xl shadow-md border-2 border-brand-200 dark:border-brand-900/50 transition-all duration-200 hover:shadow-xl hover:-translate-y-1 hover:border-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/60"
           >
             {game.poster ? (

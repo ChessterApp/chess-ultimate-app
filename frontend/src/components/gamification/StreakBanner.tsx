@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Flame } from 'lucide-react';
+import type { WeekDot } from '@/lib/gamification/derived';
 
 interface StreakBannerProps {
   streakDays: number;
@@ -12,6 +13,8 @@ interface StreakBannerProps {
   unit?: 'days' | 'weeks';
   /** Next streak milestone to earn, shown in weeks mode. */
   nextMilestone?: { weeks: number; reward: number } | null;
+  /** This week's Mon–Sun activity (daily streak only), shown as a row of day dots. */
+  weekDots?: WeekDot[];
 }
 
 export function StreakBanner({
@@ -20,6 +23,7 @@ export function StreakBanner({
   showCalendar = false,
   unit = 'days',
   nextMilestone = null,
+  weekDots,
 }: StreakBannerProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const t = useTranslations('gamification');
@@ -31,7 +35,7 @@ export function StreakBanner({
   // Tournament-week streak variant (CE surface / profile): weeks + next reward.
   if (unit === 'weeks') {
     return (
-      <div className="bg-white border border-gray-200 rounded-card p-4 text-gray-900">
+      <div data-ce-streak className="bg-white border border-gray-200 rounded-card p-4 text-gray-900">
         <div className="flex items-center gap-3">
           <StreakFlame active={streakDays > 0} />
           <div className="text-left">
@@ -73,7 +77,7 @@ export function StreakBanner({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-card p-4 text-gray-900">
+    <div data-ce-streak className="bg-white border border-gray-200 rounded-card p-4 text-gray-900">
       <button
         onClick={() => showCalendar && setIsExpanded(!isExpanded)}
         className="w-full flex items-center justify-between"
@@ -98,6 +102,8 @@ export function StreakBanner({
           </svg>
         )}
       </button>
+
+      {weekDots && weekDots.length > 0 && <WeekDotsRow dots={weekDots} />}
 
       {isExpanded && showCalendar && (
         <div className="mt-4 pt-4 border-t border-gray-100">
@@ -126,9 +132,29 @@ export function StreakBanner({
   );
 }
 
+function WeekDotsRow({ dots }: { dots: WeekDot[] }) {
+  const t = useTranslations('gamification');
+  return (
+    <ol data-testid="streak-week-dots" aria-label={t('thisWeek')} className="mt-3 flex gap-1.5 pl-[60px]">
+      {dots.map((d) => (
+        <li
+          key={d.day}
+          data-ce-day={d.done ? 'done' : d.isToday ? 'today' : d.isFuture ? 'future' : 'missed'}
+          aria-current={d.isToday ? 'date' : undefined}
+          className="grid h-7 w-7 place-items-center rounded-full text-[11px] font-semibold"
+        >
+          <span aria-hidden>{t(`weekdays.${d.key}`)}</span>
+          <span className="sr-only">{d.done ? '✓' : '–'}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function StreakFlame({ active }: { active: boolean }) {
   return (
     <div
+      data-ce-flame
       className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${
         active ? 'bg-brand-100 text-brand-600' : 'bg-gray-100 text-gray-400'
       }`}

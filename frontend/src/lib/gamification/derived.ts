@@ -94,3 +94,31 @@ export function computeDailyStreak(completionDates: string[], today: Date): numb
   }
   return streak;
 }
+
+export const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+export type WeekdayKey = (typeof WEEKDAY_KEYS)[number];
+
+export interface WeekDot {
+  key: WeekdayKey;
+  /** YYYY-MM-DD (UTC). */
+  day: string;
+  /** ≥1 lesson completion that day. */
+  done: boolean;
+  isToday: boolean;
+  isFuture: boolean;
+}
+
+/**
+ * The current Monday–Sunday week as seven dots, each marked done when a lesson
+ * was completed that day. Same UTC day basis as `computeDailyStreak`, so the
+ * dots and the streak number always agree.
+ */
+export function computeWeekDots(completionDates: string[], today: Date): WeekDot[] {
+  const days = new Set((completionDates ?? []).map(toDayUTC));
+  const todayStr = today.toISOString().slice(0, 10);
+  const monday = addDaysUTC(todayStr, -((today.getUTCDay() + 6) % 7));
+  return WEEKDAY_KEYS.map((key, i) => {
+    const day = addDaysUTC(monday, i);
+    return { key, day, done: days.has(day), isToday: day === todayStr, isFuture: day > todayStr };
+  });
+}

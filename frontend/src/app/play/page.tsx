@@ -576,6 +576,7 @@ export default function PlayPage() {
       {/* Bot selection phase */}
       {gamePhase === 'selecting' && (
         <Box
+          data-ce-s2-hero="card"
           sx={{
             bgcolor: 'var(--ce-surface-tint, #F3F7FF)',
             borderRadius: '24px',

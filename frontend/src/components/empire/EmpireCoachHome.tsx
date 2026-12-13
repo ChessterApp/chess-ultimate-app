@@ -142,7 +142,7 @@ export default function EmpireCoachHome({
 
         {/* Stat cards */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
+          <div data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
             <div className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
               {t('coachStudentsLabel')}
             </div>
@@ -154,7 +154,7 @@ export default function EmpireCoachHome({
               {stats.total}
             </div>
           </div>
-          <div className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
+          <div data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3">
             <div className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
               {t('coachWithRazryadLabel')}
             </div>
@@ -177,7 +177,7 @@ export default function EmpireCoachHome({
             <Link
               href="/tournaments"
               data-testid="empire-coach-link-tournaments"
-              className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex items-center gap-3 hover:border-slate-300 transition-colors"
+              data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex items-center gap-3 hover:border-slate-300 transition-colors"
             >
               <Trophy className="w-5 h-5 shrink-0" style={{ color: ACCENT }} aria-hidden="true" />
               <div className="min-w-0">
@@ -192,7 +192,7 @@ export default function EmpireCoachHome({
             <Link
               href="/games"
               data-testid="empire-coach-link-games"
-              className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex items-center gap-3 hover:border-slate-300 transition-colors"
+              data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex items-center gap-3 hover:border-slate-300 transition-colors"
             >
               <Gamepad2 className="w-5 h-5 shrink-0" style={{ color: ACCENT }} aria-hidden="true" />
               <div className="min-w-0">
@@ -210,7 +210,7 @@ export default function EmpireCoachHome({
         {/* League breakdown */}
         <section
           data-testid="empire-coach-leagues"
-          className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
+          data-ce-card className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
         >
           <div className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
             {t('coachLeagueBreakdownLabel')}
@@ -246,7 +246,7 @@ export default function EmpireCoachHome({
         {bio && bio.trim() && (
           <section
             data-testid="empire-coach-bio"
-            className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
+            data-ce-card className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5"
           >
             <div className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
               {t('coachBioTitle')}
@@ -268,7 +268,7 @@ export default function EmpireCoachHome({
                 <li
                   key={s.id}
                   data-testid="empire-coach-roster-row"
-                  className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex items-center gap-3"
+                  data-ce-card className="rounded-xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex items-center gap-3"
                 >
                   <div
                     className="w-10 h-10 rounded-full grid place-items-center text-sm font-bold text-white shrink-0"
