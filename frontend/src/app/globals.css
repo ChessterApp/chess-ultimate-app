@@ -1707,7 +1707,8 @@ html.dark[data-theme="chess-empire"] *:focus-visible {
 /* ---- S2 "Parchment & gold line" (Alex, 2026-12-13): colour back on the shared screens. ----
    Vocabulary, opted into per element; nothing here matches on chesster.io:
    [data-ce-s2-hero]  parchment band with a faint gold checkerboard, rounded bottom
-   [data-ce-card]     white card, 1.5px gold line, soft warm shadow (="tint": burgundy-tint line)
+   [data-ce-card]     white card, 1.5px gold line, soft warm shadow (="tint": burgundy-tint line,
+                      ="tile": the quick-action tile's white → parchment fill)
    [data-ce-icon]     parchment disc with a gold ring, burgundy glyph
    [data-ce-tile]     quick-action tile (PieceTile): white → parchment, gold line, outline piece
    [data-ce-streak]   parchment → blush streak card, burgundy flame disc, day dots
@@ -1726,6 +1727,7 @@ html[data-theme="chess-empire"] {
   --ce-piece-fill: var(--ce-parchment);
   --ce-s2-label-accent: var(--brand-500);  /* eyebrow labels + chip icons on parchment */
   --ce-s2-chip-text: var(--ce-success-ink);
+  --ce-tile-bg: linear-gradient(160deg, var(--ce-s2-surface) 35%, var(--ce-parchment));
 }
 html.dark[data-theme="chess-empire"] {
   --ce-parchment: #1e0e13;
@@ -1812,6 +1814,10 @@ html[data-theme="chess-empire"] [data-ce-card] {
 html[data-theme="chess-empire"] [data-ce-card="tint"] {
   border-color: var(--brand-200) !important;
 }
+/* Learning Journey (Alex, 2026-12-13): same fill as the quick-action tiles above it. */
+html[data-theme="chess-empire"] [data-ce-card="tile"] {
+  background-image: var(--ce-tile-bg);
+}
 html.dark[data-theme="chess-empire"] [data-ce-card="tint"] {
   border-color: var(--ce-gold-line) !important;
 }
@@ -1834,7 +1840,7 @@ html[data-theme="chess-empire"] [data-ce-tile] {
   container-type: inline-size;
   min-height: 160px;
   background-color: var(--ce-s2-surface);
-  background-image: linear-gradient(160deg, var(--ce-s2-surface) 35%, var(--ce-parchment));
+  background-image: var(--ce-tile-bg);
   border: 1.5px solid var(--ce-gold-line);
   border-radius: 18px;
   box-shadow: var(--ce-card-shadow);

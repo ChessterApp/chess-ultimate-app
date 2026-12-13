@@ -436,3 +436,18 @@ describe('quick-action tile gold light cascade', () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*html\[data-theme="chess-empire"\] \[data-ce-tile-sweep\] \{ animation: none; \}/)
   })
 })
+
+describe('Learning Journey card matches the quick-action tiles', () => {
+  const css = readFileSync(join(ROOT, 'src/app/globals.css'), 'utf8')
+  const dash = readFileSync(join(ROOT, 'src/app/dashboard/ChessterDashboard.tsx'), 'utf8')
+  const body = (sel: string) => css.match(new RegExp(`html\\[data-theme="chess-empire"\\] ${sel.replace(/[[\]"]/g, '\\$&')} \\{([^}]*)\\}`))?.[1] ?? ''
+
+  it('tile and tile-card share one CE-scoped fill', () => {
+    expect(body('[data-ce-tile]')).toMatch(/background-image:\s*var\(--ce-tile-bg\)/)
+    expect(body('[data-ce-card="tile"]')).toMatch(/background-image:\s*var\(--ce-tile-bg\)/)
+  })
+
+  it('the Learning Journey card opts in', () => {
+    expect(dash).toMatch(/data-ce-card="tile" data-testid="learning-journey-card"/)
+  })
+})

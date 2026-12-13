@@ -419,7 +419,7 @@ export default function ChessterDashboard({
           )}
 
           {lessonPathCourses.length > 0 ? (
-            <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">
+            <div data-ce-card="tile" data-testid="learning-journey-card" className="bg-white rounded-2xl shadow-md p-6">
               <LessonPath courses={lessonPathCourses} />
             </div>
           ) : (
