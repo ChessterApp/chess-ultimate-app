@@ -125,6 +125,9 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
   const signedIn = mounted && !!isSignedIn
   const desktopHidden = tabRoot || isWorkspaceRoute(pathname)
   const dark = isDarkRoute(pathname)
+  // Chess Empire: brand mark and avatar at 36px (50% over the 24px default), still inside the 44px tap target.
+  const mark = ce ? 'h-9 w-9' : 'h-6 w-6'
+  const markPx = ce ? 36 : 24
 
   const goBack = (e: MouseEvent<HTMLAnchorElement>) => {
     if (visited.length < 2) return // deep link: follow the href to the parent
@@ -166,9 +169,9 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
             >
               {branding.logoMarkUrl || branding.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={24} height={24} className="h-6 w-6 rounded object-contain" />
+                <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={markPx} height={markPx} className={`${mark} rounded object-contain`} />
               ) : (
-                <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={24} height={24} className="h-6 w-6" unoptimized />
+                <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={markPx} height={markPx} className={mark} unoptimized />
               )}
             </Link>
           )}
@@ -197,20 +200,20 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
               {ce && user && !user.hasImage ? (
                 <span
                   data-testid="app-header-initial"
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white"
+                  className={`flex ${mark} items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white`}
                 >
                   {userInitial(user)}
                 </span>
               ) : user?.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.imageUrl} alt="" className="h-6 w-6 rounded-full object-cover" />
+                <img src={user.imageUrl} alt="" className={`${mark} rounded-full object-cover`} />
               ) : (
                 <span
-                  className={`flex h-6 w-6 items-center justify-center rounded-full ${
+                  className={`flex ${mark} items-center justify-center rounded-full ${
                     ce ? 'bg-[var(--brand-100)] text-[var(--brand-600)]' : 'bg-gray-200 text-gray-500'
                   }`}
                 >
-                  <User className="h-4 w-4" aria-hidden />
+                  <User className={ce ? 'h-5 w-5' : 'h-4 w-4'} aria-hidden />
                 </span>
               )}
             </Link>

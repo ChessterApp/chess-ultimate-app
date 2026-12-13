@@ -223,22 +223,46 @@ describe('AppHeader sizes', () => {
     expect(logo.getAttribute('width')).toBe('24');
   });
 
-  it('renders the avatar photo, the CE initial and the fallback at 24px in a 44px target', () => {
+  const is36 = (el: Element | null | undefined) => {
+    expect(el, 'element').toBeTruthy()
+    expect(el!.getAttribute('class')).toMatch(/(^|\s)h-9(\s|$)/)
+    expect(el!.getAttribute('class')).toMatch(/(^|\s)w-9(\s|$)/)
+  }
+
+  it('renders the avatar photo at 24px in a 44px target', () => {
     renderAt('/dashboard');
     const avatar = screen.getByTestId('app-header-avatar');
     expect(avatar.className).toContain('h-11 w-11');
     is24(avatar.querySelector('img'));
-    cleanup();
-    site.theme = 'chess-empire';
-    auth.user = { ...ME, hasImage: false };
-    renderAt('/dashboard');
-    is24(screen.getByTestId('app-header-initial'));
     cleanup();
     auth.user = null;
     renderAt('/dashboard');
     const fallback = screen.getByTestId('app-header-avatar').querySelector('span');
     is24(fallback);
     expect(fallback!.querySelector('svg')!.getAttribute('class')).toContain('h-4 w-4');
+  });
+
+  // Chess Empire: logo and avatar 50% larger (36px), still inside the 44px tap targets.
+  it('renders the CE logo, avatar photo, initial and fallback at 36px', () => {
+    site.theme = 'chess-empire';
+    renderAt('/dashboard');
+    const logo = screen.getByAltText('Chesster');
+    is36(logo);
+    expect(logo.getAttribute('width')).toBe('36');
+    expect(logo.parentElement!.className).toContain('h-11 w-11');
+    const avatar = screen.getByTestId('app-header-avatar');
+    expect(avatar.className).toContain('h-11 w-11');
+    is36(avatar.querySelector('img'));
+    cleanup();
+    auth.user = { ...ME, hasImage: false };
+    renderAt('/dashboard');
+    is36(screen.getByTestId('app-header-initial'));
+    cleanup();
+    auth.user = null;
+    renderAt('/dashboard');
+    const fallback = screen.getByTestId('app-header-avatar').querySelector('span');
+    is36(fallback);
+    expect(fallback!.querySelector('svg')!.getAttribute('class')).toContain('h-5 w-5');
   });
 
   it('keeps the 48px bar with a 15px semibold title', () => {
