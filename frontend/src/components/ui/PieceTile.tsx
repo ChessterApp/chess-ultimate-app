@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { ComponentType, ReactNode } from 'react'
+import type { ComponentType, CSSProperties, ReactNode } from 'react'
 
 export type ChessPiece = 'knight' | 'king' | 'rook' | 'pawn'
 
@@ -60,17 +60,21 @@ export function ChessPieceArt({ piece, className }: { piece: ChessPiece; classNa
  * Chess Empire quick-action tile: gold-ringed icon top-left, bold label bottom-left, a large
  * outline piece bleeding off the bottom-right corner behind the label. The label is kept clear of
  * the piece by `[data-ce-tile-label]`'s max-width (globals.css), so long RU/KZ labels wrap instead.
+ * `sweep` (0-based position in the row) staggers the gold light sweep so the tiles shine one at a
+ * time: knight → king → rook → pawn, then a long rest (`[data-ce-tile-sweep]`, globals.css).
  */
 export function PieceTile({
   href,
   label,
   icon: Icon,
   piece,
+  sweep = 0,
 }: {
   href: string
   label: string
   icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
   piece: ChessPiece
+  sweep?: number
 }) {
   return (
     <Link
@@ -86,6 +90,13 @@ export function PieceTile({
         {label}
       </span>
       <ChessPieceArt piece={piece} className="pointer-events-none absolute" />
+      {/* Gold light sweep, drawn over the piece so the outline catches it. Decorative only. */}
+      <span
+        aria-hidden="true"
+        data-ce-tile-sweep
+        style={{ '--ce-sweep-i': sweep } as CSSProperties}
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2"
+      />
     </Link>
   )
 }

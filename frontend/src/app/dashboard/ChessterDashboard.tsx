@@ -393,8 +393,8 @@ export default function ChessterDashboard({
         <div className="mb-8 md:col-span-2 lg:col-span-3">
           <h2 className="text-lg font-bold text-gray-900 mb-4">{t('dashboard.quickActions')}</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 stagger-children">
-            {analysisTools.map((tool) => ce ? (
-              <PieceTile key={tool.id} href={tool.href} label={tool.title} icon={tool.icon} piece={tool.piece} />
+            {analysisTools.map((tool, i) => ce ? (
+              <PieceTile key={tool.id} href={tool.href} label={tool.title} icon={tool.icon} piece={tool.piece} sweep={i} />
             ) : (
               <Link
                 key={tool.id}

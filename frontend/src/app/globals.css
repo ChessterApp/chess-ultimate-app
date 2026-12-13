@@ -1878,6 +1878,28 @@ html[data-theme="chess-empire"] [data-ce-piece] * {
   vector-effect: non-scaling-stroke;
 }
 
+/* Gold light cascade over the quick-action tiles (Alex, 2026-12-13): the tournament CTA's shimmer,
+   recoloured gold and slowed. One 14s cycle: each tile sweeps for ~1.2s, 1.5s apart
+   (knight → king → rook → pawn), then all four rest ~8s so the orange tournament banner stays the
+   loudest thing on the page. `--ce-sweep-i` is the tile's position (PieceTile `sweep`). */
+@keyframes ce-tile-sweep {
+  0% { transform: translateX(0) skewX(-12deg); opacity: 1; }
+  8.5% { transform: translateX(300%) skewX(-12deg); opacity: 1; }
+  8.6%, 100% { transform: translateX(300%) skewX(-12deg); opacity: 0; }
+}
+html[data-theme="chess-empire"] [data-ce-tile-sweep] {
+  background-image: linear-gradient(90deg, transparent, rgb(194 165 128 / 0.22) 30%, rgb(255 244 214 / 0.75) 50%, rgb(194 165 128 / 0.22) 70%, transparent);
+  opacity: 0;
+  animation: ce-tile-sweep 14s ease-in-out infinite;
+  animation-delay: calc(1s + var(--ce-sweep-i, 0) * 1.5s);
+}
+html.dark[data-theme="chess-empire"] [data-ce-tile-sweep] {
+  background-image: linear-gradient(90deg, transparent, rgb(194 165 128 / 0.14) 30%, rgb(194 165 128 / 0.38) 50%, rgb(194 165 128 / 0.14) 70%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="chess-empire"] [data-ce-tile-sweep] { animation: none; }
+}
+
 html[data-theme="chess-empire"] [data-ce-streak] {
   background-color: var(--ce-parchment) !important;
   background-image: linear-gradient(120deg, var(--ce-parchment), var(--ce-blush));

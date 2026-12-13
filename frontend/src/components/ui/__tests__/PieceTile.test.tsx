@@ -50,3 +50,29 @@ describe('PieceTile', () => {
     expect(piece.getAttribute('class')).not.toMatch(/\bz-/)
   })
 })
+
+describe('PieceTile gold light sweep', () => {
+  it('draws a decorative sweep over the piece, under the label', () => {
+    const { container } = render(<PieceTile href="/games" label="Мини-игры" icon={Gamepad2} piece="knight" />)
+    const sweep = container.querySelector('[data-ce-tile-sweep]') as HTMLElement
+    expect(sweep).not.toBeNull()
+    expect(sweep.getAttribute('aria-hidden')).toBe('true')
+    expect(sweep.getAttribute('class')).toMatch(/\bpointer-events-none\b/)
+    expect(sweep.getAttribute('class')).not.toMatch(/\bz-/)
+    // Drawn after the piece so the gold outline catches the light.
+    const piece = container.querySelector('[data-ce-piece]')!
+    expect(piece.compareDocumentPosition(sweep) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it.each([0, 1, 2, 3])('staggers tile %i so the tiles shine one at a time', (i) => {
+    const { container } = render(<PieceTile href="/x" label="x" icon={Gamepad2} piece="rook" sweep={i} />)
+    const sweep = container.querySelector('[data-ce-tile-sweep]') as HTMLElement
+    expect(sweep.style.getPropertyValue('--ce-sweep-i')).toBe(String(i))
+  })
+
+  it('defaults to the first slot', () => {
+    const { container } = render(<PieceTile href="/x" label="x" icon={Gamepad2} piece="pawn" />)
+    const sweep = container.querySelector('[data-ce-tile-sweep]') as HTMLElement
+    expect(sweep.style.getPropertyValue('--ce-sweep-i')).toBe('0')
+  })
+})

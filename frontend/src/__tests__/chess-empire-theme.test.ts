@@ -416,3 +416,23 @@ describe('Chess Empire theme', () => {
     }
   })
 })
+
+describe('quick-action tile gold light cascade', () => {
+  const css = readFileSync(join(ROOT, 'src/app/globals.css'), 'utf8')
+  const rules = [...css.matchAll(/([^{}]*\[data-ce-tile-sweep\][^{}]*)\{([^}]*)\}/g)]
+
+  it('is scoped to the Chess Empire theme only', () => {
+    expect(rules.length).toBeGreaterThan(0)
+    for (const [, selector] of rules) expect(selector).toMatch(/html(\.dark)?\[data-theme="chess-empire"\]/)
+  })
+
+  it('runs one tile at a time on a slow cycle, slower than the 3s tournament shimmer', () => {
+    const base = rules.find(([, sel]) => !sel.includes('.dark'))![2]
+    expect(base).toMatch(/animation:\s*ce-tile-sweep 14s/)
+    expect(base).toMatch(/animation-delay:\s*calc\(1s \+ var\(--ce-sweep-i, 0\) \* 1\.5s\)/)
+  })
+
+  it('switches off under prefers-reduced-motion', () => {
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*html\[data-theme="chess-empire"\] \[data-ce-tile-sweep\] \{ animation: none; \}/)
+  })
+})
