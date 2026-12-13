@@ -8,6 +8,9 @@
  * banner is clickable; the "Register" pill on the right is purely visual.
  * A pure-CSS diagonal shimmer (see `.tournament-cta-shimmer` in globals.css)
  * sweeps across it and is disabled under `prefers-reduced-motion`.
+ *
+ * Deliberately NOT an S2 gold-line card (no data-ce-card / data-ce-icon):
+ * Alex asked on 2026-12-13 to keep the orange band and its shimmer on CE.
  */
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -19,7 +22,6 @@ export default function TournamentCtaBanner({ className = '' }: { className?: st
     <Link
       href="/tournaments"
       data-testid="empire-tournament-cta"
-      data-ce-card
       className={`relative overflow-hidden block rounded-2xl shadow-sm bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-900 transition hover:shadow-md ${className}`}
     >
       {/* Diagonal shimmer sweep — decorative, never intercepts the click. */}
@@ -29,7 +31,6 @@ export default function TournamentCtaBanner({ className = '' }: { className?: st
       />
       <div className="relative p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
         <div
-          data-ce-icon
           className="w-12 h-12 rounded-xl grid place-items-center bg-white/25 shrink-0"
           aria-hidden="true"
         >

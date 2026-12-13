@@ -1815,17 +1815,6 @@ html[data-theme="chess-empire"] [data-ce-card="tint"] {
 html.dark[data-theme="chess-empire"] [data-ce-card="tint"] {
   border-color: var(--ce-gold-line) !important;
 }
-/* The tournament banner's ink was made for its amber band: light ink on the dark card. */
-html.dark[data-theme="chess-empire"] [data-ce-card].text-slate-900 {
-  color: var(--ce-s2-label);
-}
-html.dark[data-theme="chess-empire"] [data-ce-card] .text-slate-800 {
-  color: var(--ce-s2-muted);
-}
-html[data-theme="chess-empire"] [data-ce-card] .tournament-cta-shimmer {
-  display: none;
-}
-
 html[data-theme="chess-empire"] [data-ce-icon] {
   background-color: var(--ce-parchment) !important;
   box-shadow: inset 0 0 0 1.5px var(--ce-gold-line);
