@@ -1761,6 +1761,23 @@ html[data-theme="chess-empire"] :is([data-ce-s2-hero="panel"], [data-ce-s2-hero=
 html[data-theme="chess-empire"] [data-ce-s2-hero="panel"] {
   padding: 20px;
 }
+/* Full-width tops (home, /learn, /profile, /settings): same gold-line card as the Mini-games header
+   (Alex, 2026-12-13). The band goes clear; its single inner container becomes the card. */
+html[data-theme="chess-empire"] [data-ce-s2-hero]:not([data-ce-s2-hero="panel"], [data-ce-s2-hero="card"]) {
+  background: none;
+  border-radius: 0;
+  padding: 8px 0 0;
+}
+html[data-theme="chess-empire"] [data-ce-s2-hero]:not([data-ce-s2-hero="panel"], [data-ce-s2-hero="card"]) > div {
+  width: calc(100% - 32px);
+  padding: 20px;
+  background-color: var(--ce-parchment);
+  background-image: var(--ce-checker);
+  background-size: 48px 48px;
+  border-radius: 24px;
+  border: 1.5px solid var(--ce-gold-line);
+  box-shadow: var(--ce-card-shadow);
+}
 /* Heroes built for the dark slate band (Empire homes): dark text and dark league steps here. */
 /* (Not the league letter: it keeps its inline tier tint on the burgundy badge below.) */
 html[data-theme="chess-empire"] [data-ce-s2-hero] :is(.text-white, .ce-heading):not([data-testid="empire-league-value"][style]) {

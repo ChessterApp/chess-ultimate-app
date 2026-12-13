@@ -462,3 +462,27 @@ describe('Learning Journey card matches the quick-action tiles', () => {
     expect(body('[data-ce-journey]')).toMatch(/padding:\s*1\.5rem/)
   })
 })
+
+describe('every page top wears the Mini-games gold-line card', () => {
+  const css = readFileSync(join(ROOT, 'src/app/globals.css'), 'utf8')
+  const bare = 'html[data-theme="chess-empire"] [data-ce-s2-hero]:not([data-ce-s2-hero="panel"], [data-ce-s2-hero="card"])'
+  const rule = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)))
+
+  it('the full-width band goes clear and its inner container gets the gold line', () => {
+    expect(rule(bare)).toMatch(/background:\s*none/)
+    const card = rule(`${bare} > div`)
+    expect(card).toMatch(/border:\s*1\.5px solid var\(--ce-gold-line\)/)
+    expect(card).toMatch(/border-radius:\s*24px/)
+    expect(card).toMatch(/background-color:\s*var\(--ce-parchment\)/)
+  })
+
+  it.each([
+    'src/app/dashboard/ChessterDashboard.tsx',
+    'src/app/learn/LearnClient.tsx',
+    'src/app/profile/page.tsx',
+    'src/app/settings/page.tsx',
+  ])('%s top has a single inner container', (file) => {
+    const src = readFileSync(join(ROOT, file), 'utf8')
+    expect(src).toMatch(/<div data-ce-s2-hero>\s*<div className="max-w-/)
+  })
+})
