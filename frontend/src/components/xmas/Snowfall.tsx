@@ -67,8 +67,8 @@ export default function Snowfall({ tint }: { tint: string }) {
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
       g.clearRect(0, 0, W, H);
-      g.shadowColor = 'rgba(60,30,90,.25)';
-      g.shadowBlur = 3;
+      g.shadowColor = 'rgba(30,20,50,.55)';
+      g.shadowBlur = 4;
       for (const f of flakes) {
         f.p += dt * 1.1;
         f.y += f.v * dt;

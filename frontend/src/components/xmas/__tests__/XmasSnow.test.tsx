@@ -44,15 +44,15 @@ afterEach(() => {
 });
 
 describe('XmasSnow', () => {
-  it('snows in the window with the lavender Chesster tint', () => {
+  it('snows white in the window on Chesster', () => {
     render(<XmasSnow />);
-    expect(screen.getByTestId('xmas-snow').getAttribute('data-tint')).toBe('167,139,250');
+    expect(screen.getByTestId('xmas-snow').getAttribute('data-tint')).toBe('255,255,255');
   });
 
-  it('uses the gold tint on Chess Empire', () => {
+  it('snows white on Chess Empire too', () => {
     site.theme = 'chess-empire';
     render(<XmasSnow />);
-    expect(screen.getByTestId('xmas-snow').getAttribute('data-tint')).toBe('194,165,128');
+    expect(screen.getByTestId('xmas-snow').getAttribute('data-tint')).toBe('255,255,255');
   });
 
   it('is off outside the window (Dec 12)', () => {

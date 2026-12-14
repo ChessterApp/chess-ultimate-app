@@ -3,16 +3,14 @@
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useSiteTheme } from '@/theme/SiteThemeContext';
 import { resolveXmasOverride, shouldShowSnow } from '@/lib/xmas';
 
 // Client-only and fetched after mount, so first paint carries none of it.
 const Snowfall = dynamic(() => import('./Snowfall'), { ssr: false });
 
-// Brand tints, not white: most signed-in pages are white/light grey, where
-// white or cream flakes were invisible. These still read on the purple hero.
-const CHESSTER_TINT = '167,139,250';
-const CHESS_EMPIRE_TINT = '194,165,128';
+// Pure white on both sites (Alex's call). Snowfall's dark halo keeps the
+// flakes visible on white/light-grey signed-in pages.
+const SNOW_TINT = '255,255,255';
 
 function sessionStore(): Storage | null {
   try {
@@ -25,7 +23,6 @@ function sessionStore(): Storage | null {
 /** Holiday snowfall over the whole app, gated by date window, route, preview override and reduced motion. */
 export default function XmasSnow() {
   const pathname = usePathname();
-  const ce = useSiteTheme() === 'chess-empire';
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -44,5 +41,5 @@ export default function XmasSnow() {
     return () => reduce?.removeEventListener?.('change', update);
   }, [pathname]);
 
-  return on ? <Snowfall tint={ce ? CHESS_EMPIRE_TINT : CHESSTER_TINT} /> : null;
+  return on ? <Snowfall tint={SNOW_TINT} /> : null;
 }
