@@ -4,7 +4,6 @@ import {
   XMAS_BURST_EVENT,
   XMAS_STORAGE_KEY,
   burstFromElement,
-  isXmasExcludedRoute,
   isXmasWindow,
   resolveXmasOverride,
   shouldShowSnow,
@@ -26,30 +25,6 @@ describe('isXmasWindow (local time)', () => {
     ['Jul 1', local(2026, 7, 1), false],
   ])('%s → %s', (_label, date, expected) => {
     expect(isXmasWindow(date)).toBe(expected);
-  });
-});
-
-describe('isXmasExcludedRoute', () => {
-  it.each([
-    '/play',
-    '/play/bot',
-    '/game',
-    '/game/123',
-    '/puzzles',
-    '/puzzles/daily',
-    '/puzzle',
-    '/games/tug-of-war',
-    '/games/puzzlerush',
-    '/analysis',
-    '/analyze',
-    '/position',
-    '/position/abc',
-  ])('%s is snow-free', (path) => {
-    expect(isXmasExcludedRoute(path)).toBe(true);
-  });
-
-  it.each(['/dashboard', '/games', '/learn', '/coach', '/profile', '/gamesx', '/player', '/'])('%s keeps the snow', (path) => {
-    expect(isXmasExcludedRoute(path)).toBe(false);
   });
 });
 
@@ -91,7 +66,7 @@ describe('resolveXmasOverride', () => {
 describe('shouldShowSnow', () => {
   const inWindow = local(2026, 12, 20);
   const outOfWindow = local(2026, 12, 12);
-  const base = { pathname: '/dashboard', override: null, reducedMotion: false } as const;
+  const base = { override: null, reducedMotion: false } as const;
 
   it('follows the date window by default', () => {
     expect(shouldShowSnow({ ...base, now: inWindow })).toBe(true);
@@ -101,11 +76,6 @@ describe('shouldShowSnow', () => {
   it('override on/off replaces the date check', () => {
     expect(shouldShowSnow({ ...base, now: outOfWindow, override: 'on' })).toBe(true);
     expect(shouldShowSnow({ ...base, now: inWindow, override: 'off' })).toBe(false);
-  });
-
-  it('excluded routes stay off, even with ?xmas=on', () => {
-    expect(shouldShowSnow({ ...base, now: inWindow, pathname: '/play' })).toBe(false);
-    expect(shouldShowSnow({ ...base, now: inWindow, pathname: '/game/1', override: 'on' })).toBe(false);
   });
 
   it('prefers-reduced-motion stays off, even with ?xmas=on', () => {

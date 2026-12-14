@@ -20,7 +20,7 @@ function sessionStore(): Storage | null {
   }
 }
 
-/** Holiday snowfall over the whole app, gated by date window, route, preview override and reduced motion. */
+/** Holiday snowfall over every page, gated by date window, preview override and reduced motion. */
 export default function XmasSnow() {
   const pathname = usePathname();
   const [on, setOn] = useState(false);
@@ -31,7 +31,6 @@ export default function XmasSnow() {
       setOn(
         shouldShowSnow({
           now: new Date(),
-          pathname,
           override: resolveXmasOverride(window.location.search, sessionStore()),
           reducedMotion: !!reduce?.matches,
         }),
@@ -39,6 +38,7 @@ export default function XmasSnow() {
     update();
     reduce?.addEventListener?.('change', update);
     return () => reduce?.removeEventListener?.('change', update);
+    // pathname: re-check the ?xmas= override after client navigation.
   }, [pathname]);
 
   return on ? <Snowfall tint={SNOW_TINT} /> : null;

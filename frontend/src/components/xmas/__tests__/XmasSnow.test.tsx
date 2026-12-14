@@ -79,12 +79,12 @@ describe('XmasSnow', () => {
     expect(screen.queryByTestId('xmas-snow')).toBeNull();
   });
 
-  it('turns off when navigating onto a board screen', () => {
+  it.each(['/play', '/game/123', '/puzzles', '/games/tug-of-war', '/analysis'])('keeps snowing on board screens (%s)', (path) => {
     const { rerender } = render(<XmasSnow />);
     expect(screen.getByTestId('xmas-snow')).toBeTruthy();
-    nav.pathname = '/play';
+    nav.pathname = path;
     act(() => rerender(<XmasSnow />));
-    expect(screen.queryByTestId('xmas-snow')).toBeNull();
+    expect(screen.getByTestId('xmas-snow')).toBeTruthy();
   });
 
   it('is off with prefers-reduced-motion: reduce', () => {
