@@ -1,7 +1,7 @@
 """Voice Mode minutes ledger — per-user, per-calendar-month (UTC) metering.
 
 Voice Mode is metered by minutes: by default every user gets 30 minutes per
-calendar month, a Chess Empire ``school`` student 15 (see
+calendar month, a Chess Empire ``school`` student 15, a paying one (``school_plus``) 30 (see
 :func:`tier_limit_seconds` / the ``VOICE_MINUTES_*`` env vars). Text chat time
 is metered apart, in ``src/text_quota.py``.
 
@@ -33,8 +33,9 @@ logger = logging.getLogger("hermes.voice_quota")
 _DEFAULT_MINUTES = 30
 
 # Tiers whose default differs from the free allowance: Chess Empire branch
-# students (``school``) get 15 minutes a month.
-_TIER_DEFAULT_MINUTES = {"school": 15}
+# students (``school``) get 15 minutes a month, those who also pay for a
+# personal plan (``school_plus``) 30 — explicit, so VOICE_MINUTES_FREE never moves it.
+_TIER_DEFAULT_MINUTES = {"school": 15, "school_plus": 30}
 
 # Cap a single heartbeat delta so a bad/replayed client beacon can't inflate
 # usage: at most 2 minutes of spoken time can be booked by one heartbeat.
@@ -58,7 +59,7 @@ def _tier_env(tier: str) -> str:
 def tier_limit_seconds(tier: str) -> Optional[int]:
     """Resolve a tier's monthly voice allowance to seconds.
 
-    Reads ``VOICE_MINUTES_<TIER>`` (default 30, ``school`` 15). Returns ``None``
+    Reads ``VOICE_MINUTES_<TIER>`` (default 30, ``school`` 15, ``school_plus`` 30). Returns ``None``
     when the tier is unlimited (env value ``0`` or ``unlimited``).
     """
     raw = os.environ.get(_tier_env(tier))

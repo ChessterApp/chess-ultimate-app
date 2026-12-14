@@ -19,7 +19,7 @@ from typing import Optional
 from fastapi import HTTPException, Request
 
 # Tier limits: max requests per 60-second window. Abuse guard only — NOT a
-# product quota (that is src/text_quota.py: monthly text time, school tier only).
+# product quota (that is src/text_quota.py: text time for the school / school_plus tiers).
 TIER_LIMITS = {
     "free": 30,
     "premium": 60,

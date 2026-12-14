@@ -10,11 +10,14 @@
  * `chess_empire` link) always gets the `pro` tier, whatever their personal plan
  * — every CE coach is unlimited (Alex, 2026-12-09). Users with an active `vip` personal subscription (`subscriptions.plan_type`,
  * granted manually by ops) get the `pro` tier — Hermes pairs it with
- * `VOICE_MINUTES_PRO=unlimited` for unrestricted coaching. Any other active
- * personal plan keeps the default tier. Without a personal plan, a student with
- * a verified Chess Empire branch link gets the `school` tier (Hermes: 15 voice
- * min + 300 text-chat min a month; the backend caps Puzzle Rush/Tug of War at
- * 3 starts a day — backend/services/game_tickets.py mirrors this rule).
+ * `VOICE_MINUTES_PRO=unlimited` for unrestricted coaching. A student with a
+ * verified Chess Empire branch link who also has any other active personal plan
+ * gets `school_plus` (Hermes: 30 voice min a month + 120 text-chat min an Almaty
+ * day; every app feature unlimited — Alex, 2026-12-14); any other active
+ * personal plan keeps the default tier. Without a personal plan, a CE student
+ * gets the `school` tier (Hermes: 15 voice min + 300 text-chat min a month; the
+ * backend caps Puzzle Rush/Tug of War at 3 starts a day —
+ * backend/services/game_tickets.py mirrors this rule, a paid plan lifts it).
  * Everyone else gets the env `COACH_DEFAULT_TIER` (default `'free'`) so ops can
  * flip behavior without a code change. Mapping paid Whop plans to tiers slots in here later (see the
  * TODO), without touching any of the callers.
@@ -28,9 +31,9 @@
 import { getPersonalSubscription } from '@/lib/personal-subscription';
 import { getVerifiedMembersForUser } from '@/lib/chess-empire-member';
 
-export type SubscriptionTier = 'free' | 'premium' | 'pro' | 'school';
+export type SubscriptionTier = 'free' | 'premium' | 'pro' | 'school' | 'school_plus';
 
-/** Tiers ops may set as `COACH_DEFAULT_TIER`; `school` is only ever resolved from a branch link. */
+/** Tiers ops may set as `COACH_DEFAULT_TIER`; `school`/`school_plus` are only ever resolved from a branch link. */
 const VALID_TIERS: readonly SubscriptionTier[] = ['free', 'premium', 'pro'];
 
 /** Manually granted plan that unlocks the top coach tier. */
@@ -82,7 +85,8 @@ export async function resolveUserTier(
     // TODO(billing): map paid Whop plans to tiers once billing tiers are defined.
     let tier: SubscriptionTier;
     if (link === 'coach') tier = 'pro';
-    else if (sub.active) tier = sub.plan?.toLowerCase() === VIP_PLAN ? 'pro' : defaultTier();
+    else if (sub.active && sub.plan?.toLowerCase() === VIP_PLAN) tier = 'pro';
+    else if (sub.active) tier = link === 'student' ? 'school_plus' : defaultTier();
     else tier = link === 'student' ? 'school' : defaultTier();
     if (tierCache.size >= TIER_CACHE_MAX) tierCache.clear();
     tierCache.set(userId, { tier, until: now + TIER_TTL_MS });

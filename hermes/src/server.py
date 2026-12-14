@@ -2656,7 +2656,10 @@ async def _small_talk_stream(body, session, user_id: str, turn_id: str, prompt_v
 
 
 async def _enforce_text_quota(user_id: str, tier: str) -> None:
-    """Refuse a text turn once the month's text time is used up (429 ``text_quota_exceeded``), else book it."""
+    """Refuse a text turn once the period's text time is used up (429 ``text_quota_exceeded``), else book it.
+
+    The 429 carries ``period`` (``"month"`` or ``"day"``) and ``resets_at``; ``month_key`` stays for back-compat
+    (it is the day bucket ``dYYYY-MM-DD`` for a daily tier)."""
     exhausted = await asyncio.to_thread(text_quota_ledger.check_exhausted, user_id, tier)
     if exhausted is not None:
         log_event(
@@ -2666,18 +2669,18 @@ async def _enforce_text_quota(user_id: str, tier: str) -> None:
             user_id=user_id,
             ok=False,
             error_code="text_quota_exceeded",
-            payload={k: exhausted[k] for k in ("used_seconds", "limit_seconds", "month_key")},
+            payload={k: exhausted[k] for k in ("used_seconds", "limit_seconds", "month_key", "period")},
         )
         raise HTTPException(
             status_code=429,
             detail={
                 "error": "text_quota_exceeded",
-                "message": "Monthly coach chat time is used up.",
+                "message": f"{'Daily' if exhausted['period'] == 'day' else 'Monthly'} coach chat time is used up.",
                 "tier": tier,
-                **{k: exhausted[k] for k in ("used_seconds", "limit_seconds", "month_key")},
+                **{k: exhausted[k] for k in ("used_seconds", "limit_seconds", "month_key", "period", "resets_at")},
             },
         )
-    await asyncio.to_thread(text_quota_ledger.record_message, user_id)
+    await asyncio.to_thread(text_quota_ledger.record_message, user_id, tier)
 
 
 async def _heard_stream(frames: list):
@@ -2747,7 +2750,7 @@ async def _coach_chat_turn(body: CoachChatRequest, request: Request):
     # Rate limiting
     await enforce_rate_limit(request)
 
-    # Monthly text-chat time (src/text_quota.py): only limited tiers (a Chess Empire school student) are read and
+    # Text-chat time (src/text_quota.py): only limited tiers (Chess Empire school / school_plus students) are read and
     # booked; a spoken turn is voice, metered by its minutes instead.
     tier = get_user_tier(request)
     if not body.speech and text_quota_ledger.is_limited(tier):

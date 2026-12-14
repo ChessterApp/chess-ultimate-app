@@ -37,6 +37,28 @@ describe('classifyHermesError', () => {
     }
   });
 
+  it("reads Hermes's daily text-quota refusal (school_plus) as the daily code, with daily copy in every language", async () => {
+    const body = { detail: { error: 'text_quota_exceeded', message: 'Daily coach chat time is used up.',
+      tier: 'school_plus', used_seconds: 7200, limit_seconds: 7200, month_key: 'd2026-12-14', period: 'day',
+      resets_at: '2026-12-14T19:00:00Z' } };
+    expect(classifyHermesError(429, body)).toEqual({
+      code: 'text_quota_exceeded_daily', message: 'Daily coach chat time is used up.',
+    });
+    const frame = await hermesErrorFrame(new Response(JSON.stringify(body), { status: 429 }));
+    expect(frame).toEqual({ error: 'Daily coach chat time is used up.', error_code: 'text_quota_exceeded_daily' });
+    expect(coachErrorText(translator(en), 'text_quota_exceeded_daily')).toBe(
+      'Your coach chat time for today is used up — it comes back tomorrow.',
+    );
+    for (const messages of [ru, kz]) {
+      const daily = coachErrorText(translator(messages), 'text_quota_exceeded_daily');
+      expect(daily).not.toBe(coachErrorText(translator(en), 'text_quota_exceeded_daily'));
+      expect(daily).not.toBe(coachErrorText(translator(messages), 'text_quota_exceeded'));
+    }
+    // a monthly refusal (period month or none) keeps the monthly code
+    const monthly = { detail: { ...body.detail, period: 'month', month_key: '2026-12' } };
+    expect(classifyHermesError(429, monthly).code).toBe('text_quota_exceeded');
+  });
+
   it('reads a string detail and the known game refusals', () => {
     expect(classifyHermesError(404, { detail: 'Game not found' }).code).toBe('not_found');
     expect(classifyHermesError(400, { detail: 'It is not your move.' }).code).toBe('not_your_move');

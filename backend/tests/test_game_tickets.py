@@ -129,6 +129,17 @@ def test_vip_or_personal_subscription_wins_over_school(db, plan):
     assert claim_start('u1', 'tug_of_war', NOON)['plan'] == 'standard'
 
 
+def test_paid_ce_student_school_plus_has_unlimited_starts(db):
+    # school_plus (coach tier, subscription-tier.ts): a CE student who also pays — games stay unlimited
+    db.members['u1'] = [ce_member()]
+    db.subs['u1'] = sub('yearly')
+    assert game_tickets.resolve_plan(db, 'u1')['school'] is False
+    for game in ('puzzle_rush', 'tug_of_war'):
+        assert starts('u1', game, 10) == list(range(1, 11))
+        ticket = claim_start('u1', game, NOON)
+        assert (ticket['plan'], ticket['limit'], ticket['remaining']) == ('standard', None, None)
+
+
 def test_ce_coach_is_never_on_the_school_plan(db):
     db.members['coach'] = [ce_member(role='coach')]
     assert game_tickets.resolve_plan(db, 'coach') == {'restricted': False, 'reason': None, 'school': False}

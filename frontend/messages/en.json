@@ -2518,7 +2518,8 @@
     "puzzleShowSolutionMessage": "I give up — show me the solution of this puzzle.",
     "newSessionDuringGame": "The game is still on",
     "newSessionDuringGameText": "Start a new session? This game will end.",
-    "errorTextQuotaExceeded": "Your coach chat time for this month is used up. It renews on the 1st of next month."
+    "errorTextQuotaExceeded": "Your coach chat time for this month is used up. It renews on the 1st of next month.",
+    "errorTextQuotaExceededDaily": "Your coach chat time for today is used up — it comes back tomorrow."
   },
   "gameEnd": {
     "winTitle": "Checkmate! You win!",

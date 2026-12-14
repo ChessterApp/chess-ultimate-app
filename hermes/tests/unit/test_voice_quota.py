@@ -21,7 +21,7 @@ def _no_supabase(monkeypatch):
     """Force the in-memory fallback: unset Supabase creds for every test."""
     monkeypatch.delenv("SUPABASE_URL", raising=False)
     monkeypatch.delenv("SUPABASE_SERVICE_KEY", raising=False)
-    for tier in ("FREE", "PREMIUM", "PRO", "SCHOOL"):
+    for tier in ("FREE", "PREMIUM", "PRO", "SCHOOL", "SCHOOL_PLUS"):
         monkeypatch.delenv(f"VOICE_MINUTES_{tier}", raising=False)
     yield
 
@@ -36,6 +36,13 @@ class TestTierLimits:
 
     def test_school_gets_15_minutes(self):
         assert tier_limit_seconds("school") == 15 * 60
+
+    def test_school_plus_gets_30_minutes_a_month(self, monkeypatch):
+        assert tier_limit_seconds("school_plus") == 30 * 60
+        monkeypatch.setenv("VOICE_MINUTES_FREE", "10")
+        assert tier_limit_seconds("school_plus") == 30 * 60
+        monkeypatch.setenv("VOICE_MINUTES_SCHOOL_PLUS", "45")
+        assert tier_limit_seconds("school_plus") == 45 * 60
 
     def test_school_ignores_the_free_override(self, monkeypatch):
         monkeypatch.setenv("VOICE_MINUTES_FREE", "10")
