@@ -13,17 +13,24 @@ const BURST_COUNT = 26;
 const BURST_LIFE = 1.4;
 const GRAVITY = 220;
 const TAU = Math.PI * 2;
-// Reduced motion: a third of the flakes, falling at a third of the speed, no sway, no burst.
-const CALM_SHARE = 1 / 3;
-const CALM_SPEED = 1 / 3;
+// LAYERS counts are for a phone-sized screen; bigger screens get more flakes so
+// every device shows the same density (Alex: same speed and intensity everywhere).
+const REF_AREA = 400 * 800;
+const MAX_SCALE = 10;
 
-type Flake = { a: number; x: number; y: number; r: number; v: number; p: number };
+type Flake = { layer: number; a: number; x: number; y: number; r: number; v: number; p: number };
 type Particle = { x: number; y: number; vx: number; vy: number; r: number; life: number };
 
 const between = ([lo, hi]: readonly [number, number]) => lo + Math.random() * (hi - lo);
 
-/** Full-screen snowfall canvas plus the logo snow burst. `tint` is an "r,g,b" string; `calm` is the reduced-motion version. */
-export default function Snowfall({ tint, calm = false }: { tint: string; calm?: boolean }) {
+/** Flakes per layer for a W×H screen, keeping the phone density. */
+export function layerCounts(W: number, H: number): number[] {
+  const scale = Math.min(MAX_SCALE, (W * H) / REF_AREA);
+  return LAYERS.map((L) => Math.max(1, Math.round(L.n * scale)));
+}
+
+/** Full-screen snowfall canvas plus the logo snow burst. `tint` is an "r,g,b" string. */
+export default function Snowfall({ tint }: { tint: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -33,6 +40,21 @@ export default function Snowfall({ tint, calm = false }: { tint: string; calm?: 
 
     let W = 0;
     let H = 0;
+    let flakes: Flake[] = [];
+    // Add or drop flakes per layer to keep the density after a resize/rotation.
+    const fill = () => {
+      layerCounts(W, H).forEach((want, layer) => {
+        const L = LAYERS[layer];
+        const have = flakes.filter((f) => f.layer === layer);
+        if (have.length > want) {
+          const drop = new Set(have.slice(want));
+          flakes = flakes.filter((f) => !drop.has(f));
+        }
+        for (let i = have.length; i < want; i++) {
+          flakes.push({ layer, a: L.a, x: Math.random() * W, y: Math.random() * H, r: between(L.r), v: between(L.v), p: Math.random() * TAU });
+        }
+      });
+    };
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
       W = window.innerWidth;
@@ -40,23 +62,13 @@ export default function Snowfall({ tint, calm = false }: { tint: string; calm?: 
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fill();
     };
     resize();
 
-    const flakes: Flake[] = LAYERS.flatMap((L) =>
-      Array.from({ length: calm ? Math.round(L.n * CALM_SHARE) : L.n }, () => ({
-        a: L.a,
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: between(L.r),
-        v: between(L.v) * (calm ? CALM_SPEED : 1),
-        p: Math.random() * TAU,
-      })),
-    );
     const burst: Particle[] = [];
 
     const onBurst = (e: Event) => {
-      if (calm) return;
       const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
       for (let i = 0; i < BURST_COUNT; i++) {
         const angle = Math.random() * TAU;
@@ -76,7 +88,7 @@ export default function Snowfall({ tint, calm = false }: { tint: string; calm?: 
       for (const f of flakes) {
         f.p += dt * 1.1;
         f.y += f.v * dt;
-        if (!calm) f.x += Math.sin(f.p) * SWAY * dt;
+        f.x += Math.sin(f.p) * SWAY * dt;
         if (f.y > H + 10) {
           f.y = -10;
           f.x = Math.random() * W;
@@ -125,7 +137,7 @@ export default function Snowfall({ tint, calm = false }: { tint: string; calm?: 
       window.removeEventListener(XMAS_BURST_EVENT, onBurst);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [tint, calm]);
+  }, [tint]);
 
   return (
     <canvas

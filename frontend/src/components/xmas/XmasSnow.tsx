@@ -20,28 +20,20 @@ function sessionStore(): Storage | null {
   }
 }
 
-/** Holiday snowfall over every page, gated by date window and preview override; reduced motion gets the calm version. */
+/** Holiday snowfall over every page, gated by date window and preview override. Same snow on every device, Reduce Motion included (Alex's call). */
 export default function XmasSnow() {
   const pathname = usePathname();
   const [on, setOn] = useState(false);
-  const [calm, setCalm] = useState(false);
 
   useEffect(() => {
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      setOn(
-        shouldShowSnow({
-          now: new Date(),
-          override: resolveXmasOverride(window.location.search, sessionStore()),
-        }),
-      );
-      setCalm(!!reduce?.matches);
-    };
-    update();
-    reduce?.addEventListener?.('change', update);
-    return () => reduce?.removeEventListener?.('change', update);
+    setOn(
+      shouldShowSnow({
+        now: new Date(),
+        override: resolveXmasOverride(window.location.search, sessionStore()),
+      }),
+    );
     // pathname: re-check the ?xmas= override after client navigation.
   }, [pathname]);
 
-  return on ? <Snowfall tint={SNOW_TINT} calm={calm} /> : null;
+  return on ? <Snowfall tint={SNOW_TINT} /> : null;
 }

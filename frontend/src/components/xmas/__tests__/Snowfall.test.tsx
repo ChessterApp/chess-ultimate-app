@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import Snowfall from '../Snowfall';
+import Snowfall, { layerCounts } from '../Snowfall';
 import { XMAS_BURST_EVENT } from '@/lib/xmas';
 
 let frames: Map<number, FrameRequestCallback>;
@@ -92,13 +92,31 @@ describe('Snowfall', () => {
     expect(ctx.arc).toHaveBeenCalledTimes(50);
   });
 
-  it('calm (reduced motion) draws a third of the flakes and ignores the burst', () => {
-    render(<Snowfall tint="255,255,255" calm />);
+  it('keeps the phone flake density on iPad and desktop screens', () => {
+    const density = (w: number, h: number) => layerCounts(w, h).reduce((a, b) => a + b, 0) / (w * h);
+    const phone = density(400, 800);
+    for (const [w, h] of [[390, 844], [820, 1180], [1024, 1366], [1366, 1024], [1440, 900], [1920, 1080]]) {
+      expect(density(w, h) / phone).toBeGreaterThan(0.95);
+      expect(density(w, h) / phone).toBeLessThan(1.05);
+    }
+  });
+
+  it('caps the flake count on very large screens', () => {
+    expect(layerCounts(7680, 4320)).toEqual([300, 200]);
+  });
+
+  it('adds flakes when the window grows and drops them when it shrinks', () => {
+    render(<Snowfall tint="255,255,255" />);
+    window.innerWidth = 800;
+    window.dispatchEvent(new Event('resize'));
+    ctx.arc.mockClear();
     runFrame(16);
-    window.dispatchEvent(new CustomEvent(XMAS_BURST_EVENT, { detail: { x: 30, y: 30 } }));
+    expect(ctx.arc).toHaveBeenCalledTimes(100);
+    window.innerWidth = 400;
+    window.dispatchEvent(new Event('resize'));
     ctx.arc.mockClear();
     runFrame(32);
-    expect(ctx.arc).toHaveBeenCalledTimes(10 + 7);
+    expect(ctx.arc).toHaveBeenCalledTimes(50);
   });
 
   it('pauses while the document is hidden and resumes when visible', () => {
