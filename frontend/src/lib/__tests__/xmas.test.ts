@@ -14,8 +14,9 @@ const local = (y: number, m: number, d: number, h = 0, min = 0) => new Date(y, m
 
 describe('isXmasWindow (local time)', () => {
   it.each([
-    ['Dec 14 23:59', local(2026, 12, 14, 23, 59), false],
-    ['Dec 15 00:00', local(2026, 12, 15, 0, 0), true],
+    ['Dec 12 23:59', local(2026, 12, 12, 23, 59), false],
+    ['Dec 13 00:00', local(2026, 12, 13, 0, 0), true],
+    ['Dec 14 (launch day)', local(2026, 12, 14, 9, 36), true],
     ['Dec 31 23:59', local(2026, 12, 31, 23, 59), true],
     ['Jan 1 00:00 (across the year boundary)', local(2027, 1, 1, 0, 0), true],
     ['Jan 7 23:59', local(2027, 1, 7, 23, 59), true],
@@ -88,7 +89,7 @@ describe('resolveXmasOverride', () => {
 
 describe('shouldShowSnow', () => {
   const inWindow = local(2026, 12, 20);
-  const outOfWindow = local(2026, 12, 13);
+  const outOfWindow = local(2026, 12, 12);
   const base = { pathname: '/dashboard', override: null, reducedMotion: false } as const;
 
   it('follows the date window by default', () => {

@@ -26,11 +26,11 @@ export const XMAS_BURST_EVENT = 'chesster:xmas-burst';
 
 export type XmasOverride = 'on' | 'off' | null;
 
-/** Dec 15 00:00 through Jan 7 23:59, in the user's local time. */
+/** Dec 13 00:00 through Jan 7 23:59, in the user's local time (Dec 13 so it is already on in every timezone at launch). */
 export function isXmasWindow(now: Date): boolean {
   const month = now.getMonth();
   const day = now.getDate();
-  return (month === 11 && day >= 15) || (month === 0 && day <= 7);
+  return (month === 11 && day >= 13) || (month === 0 && day <= 7);
 }
 
 export function isXmasExcludedRoute(pathname: string | null | undefined): boolean {
