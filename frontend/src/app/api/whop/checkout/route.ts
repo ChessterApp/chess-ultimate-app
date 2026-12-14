@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from '@clerk/nextjs/server';
+import { createWhopCheckoutUrl } from '@/lib/whop-checkout';
 
 const VALID_PLANS = new Set([
   process.env.NEXT_PUBLIC_WHOP_WEEKLY_PLAN,
@@ -8,6 +9,12 @@ const VALID_PLANS = new Set([
 ]);
 
 export async function POST(req: NextRequest) {
+  // Checkout must carry the Clerk id so the webhook can link the membership.
+  const { userId } = await auth();
+  if (!userId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const { planId } = await req.json();
 
@@ -15,19 +22,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
     }
 
-    const redirectUrl = encodeURIComponent("https://chesster.io/upgrade/success");
-    
-    // Try to get Clerk user ID to pass as metadata
-    let checkoutUrl = `https://whop.com/checkout/${planId}?d=${redirectUrl}`;
-    
-    try {
-      const { userId } = await auth();
-      if (userId) {
-        checkoutUrl += `&metadata[clerk_user_id]=${encodeURIComponent(userId)}`;
-      }
-    } catch {
-      // Not authenticated — still allow checkout
-    }
+    const checkoutUrl = await createWhopCheckoutUrl({
+      planId,
+      metadata: { clerk_user_id: userId },
+      redirectUrl: "https://chesster.io/upgrade/success",
+    });
 
     return NextResponse.json({ checkoutUrl });
   } catch {

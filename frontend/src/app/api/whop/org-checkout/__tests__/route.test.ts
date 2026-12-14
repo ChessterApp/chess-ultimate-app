@@ -13,9 +13,13 @@ describe('POST /api/whop/org-checkout', () => {
     vi.clearAllMocks();
     process.env.NEXT_PUBLIC_WHOP_ORG_GROWTH_MONTHLY = 'plan_growth_monthly_test';
     process.env.NEXT_PUBLIC_WHOP_ORG_STARTER_ANNUAL = 'plan_starter_annual_test';
+    // Default: no API key → plain-URL fallback (asserted by the URL tests below).
+    process.env.WHOP_API_KEY = '';
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
     process.env = { ...originalEnv };
   });
@@ -124,5 +128,42 @@ describe('POST /api/whop/org-checkout', () => {
     expect(r.status).toBe(200);
     const body = await r.json();
     expect(body.checkoutUrl).not.toContain('metadata[sso_enabled]');
+  });
+
+  it('returns the purchase_url of a v1 checkout configuration with org metadata', async () => {
+    (auth as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({ userId: 'user_xyz' });
+    process.env.WHOP_API_KEY = 'whop_key';
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ purchase_url: 'https://whop.com/checkout/ch_org' }), { status: 200 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { POST } = await import('../route');
+    const r = await POST(req({ tier: 'growth', billing_cycle: 'monthly', org_id: 'org_abc' }) as never);
+    expect(r.status).toBe(200);
+    expect((await r.json()).checkoutUrl).toBe('https://whop.com/checkout/ch_org');
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://api.whop.com/api/v1/checkout_configurations');
+    expect(JSON.parse(init.body)).toEqual({
+      plan_id: 'plan_growth_monthly_test',
+      metadata: {
+        kind: 'org_subscription',
+        org_id: 'org_abc',
+        tier: 'growth',
+        billing_cycle: 'monthly',
+        clerk_user_id: 'user_xyz',
+      },
+      redirect_url: 'https://chesster.io/for-schools/start/brand?status=paid',
+    });
+  });
+
+  it('falls back to the plain checkout URL when the API fails', async () => {
+    (auth as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({ userId: 'user_xyz' });
+    process.env.WHOP_API_KEY = 'whop_key';
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 502 })));
+    const { POST } = await import('../route');
+    const r = await POST(req({ tier: 'growth', billing_cycle: 'monthly', org_id: 'org_abc' }) as never);
+    const body = await r.json();
+    expect(body.checkoutUrl).toContain('whop.com/checkout/plan_growth_monthly_test');
+    expect(body.checkoutUrl).toContain('metadata[org_id]=org_abc');
   });
 });

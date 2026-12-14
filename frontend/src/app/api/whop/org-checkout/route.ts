@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
+import { createWhopCheckoutUrl } from '@/lib/whop-checkout';
 
 // PRD §6.1 — Org-level Whop checkout.
 // Mirrors the individual checkout at ../checkout/route.ts but stamps
 // metadata.kind='org_subscription' so the webhook can branch into the
-// organization_billing path.
+// organization_billing path. Metadata rides on a server-side v1 checkout
+// configuration (see lib/whop-checkout.ts).
 
 type TierId = 'starter' | 'growth' | 'pro' | 'enterprise';
 type BillingCycle = 'monthly' | 'annual';
@@ -58,23 +60,25 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const redirectUrl = encodeURIComponent(
-    'https://chesster.io/for-schools/start/brand?status=paid',
-  );
-
-  let checkoutUrl = `https://whop.com/checkout/${planId}?d=${redirectUrl}`;
-  checkoutUrl += `&metadata[kind]=${encodeURIComponent('org_subscription')}`;
-  checkoutUrl += `&metadata[org_id]=${encodeURIComponent(org_id)}`;
-  checkoutUrl += `&metadata[tier]=${encodeURIComponent(tier)}`;
-  checkoutUrl += `&metadata[billing_cycle]=${encodeURIComponent(billing_cycle)}`;
-  checkoutUrl += `&metadata[clerk_user_id]=${encodeURIComponent(userId)}`;
-
+  const metadata: Record<string, string> = {
+    kind: 'org_subscription',
+    org_id,
+    tier,
+    billing_cycle,
+    clerk_user_id: userId,
+  };
   // Enterprise self-serve: stamp the SSO toggle into metadata so the webhook
   // can flip the SSO-stub flag on the org. UI sends `sso_enabled` from the
   // enterprise tier card. Other tiers ignore the field.
   if (tier === 'enterprise' && sso_enabled === true) {
-    checkoutUrl += `&metadata[sso_enabled]=true`;
+    metadata.sso_enabled = 'true';
   }
+
+  const checkoutUrl = await createWhopCheckoutUrl({
+    planId,
+    metadata,
+    redirectUrl: 'https://chesster.io/for-schools/start/brand?status=paid',
+  });
 
   return NextResponse.json({ checkoutUrl, planId });
 }

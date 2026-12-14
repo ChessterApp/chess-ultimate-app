@@ -1,23 +1,33 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { clerkClient } from '@clerk/nextjs/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { invalidateAccessCache } from '@/lib/access-cache';
+import { ACTIVE_STATUSES } from '@/lib/subscription-status';
 import { verifyWhopSignature } from './verify';
+import { mapStatus, parseWhopEvent, planTypeFor, type WhopEvent } from './parse';
 import { isRefundEvent, processRefundPayload } from '@/lib/refunds';
 
-// PRD §6.1 — Whop webhook handler with HMAC SHA-256 signature verification.
+// PRD §6.1 — Whop v1 webhook handler (Standard Webhooks signatures).
 //
 // We read the raw text body before parsing JSON so the signature check works
 // on the exact bytes Whop signed. JSON.parse only after verification passes.
 
+const SUBSCRIPTION_EVENTS = new Set([
+  'membership.activated',
+  'membership.deactivated',
+  'membership.updated',
+  'payment.succeeded',
+]);
+
 export async function POST(req: NextRequest) {
   const rawBody = await req.text();
-  const sigHeader =
-    req.headers.get('x-whop-signature') ||
-    req.headers.get('whop-signature');
-
   const verifyRes = verifyWhopSignature(
     rawBody,
-    sigHeader,
+    {
+      id: req.headers.get('webhook-id'),
+      timestamp: req.headers.get('webhook-timestamp'),
+      signature: req.headers.get('webhook-signature'),
+    },
     process.env.WHOP_WEBHOOK_SECRET,
   );
 
@@ -44,133 +54,213 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'bad_json' }, { status: 400 });
   }
 
+  const event = parseWhopEvent(body);
   try {
-    const event =
-      (body.action as string) || (body.event as string) || 'unknown';
-    const membership = (body.data as Record<string, unknown>) || {};
-    const metadata =
-      (membership.metadata as Record<string, unknown> | undefined) || {};
-
     console.log(
       '[Whop Webhook]',
-      event,
+      event.type,
       'kind=',
-      metadata.kind,
+      event.metadata.kind,
       JSON.stringify(body).slice(0, 300),
     );
 
-    if (isRefundEvent(event)) {
-      return await handleRefund(body);
+    if (isRefundEvent(event.type)) {
+      const res = await handleRefund(body);
+      await logEvent(event.type, body, null);
+      return res;
     }
 
-    const kind = (metadata.kind as string) || 'individual';
-
-    if (kind === 'org_subscription') {
-      return await handleOrgSubscription(membership, metadata, event, body);
+    if (!SUBSCRIPTION_EVENTS.has(event.type)) {
+      console.log('[Whop Webhook] ignoring unhandled event type', event.type);
+      await logEvent(event.type, body, null);
+      return NextResponse.json({ ok: true, ignored: event.type });
     }
 
-    // Default: individual subscription (existing behavior)
-    return await handleIndividualSubscription(membership, event, body);
+    if (event.metadata.kind === 'org_subscription') {
+      const res = await handleOrgSubscription(event, body);
+      await logEvent(event.type, body, null);
+      return res;
+    }
+
+    return await handleIndividualSubscription(event, body);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'unknown';
     console.error('[Whop Webhook] Error:', msg);
+    await logEvent(event.type, body, null);
     return NextResponse.json({ ok: false, error: msg }, { status: 500 });
   }
 }
 
-// ─── Individual subscription path (existing flow) ──────────────────────────
+/** Record every verified event. Never throws — logging must not 500 the hook. */
+async function logEvent(
+  eventType: string,
+  body: Record<string, unknown>,
+  subscriptionId: string | null,
+) {
+  try {
+    const { error } = await supabaseAdmin.from('subscription_events').insert({
+      subscription_id: subscriptionId,
+      event_type: eventType,
+      event_data: body,
+    });
+    if (error) console.error('[Whop Webhook] event log error:', error);
+  } catch (err) {
+    console.error('[Whop Webhook] event log threw:', err);
+  }
+}
+
+// ─── Individual subscription path ───────────────────────────────────────────
+
+type SubscriptionRow = { id: string; clerk_user_id: string | null };
+
+const isLinked = (clerkUserId: string | null | undefined): clerkUserId is string =>
+  !!clerkUserId && clerkUserId !== 'unknown';
+
+async function findSubscription(
+  column: 'whop_membership_id' | 'clerk_user_id',
+  value: string,
+): Promise<SubscriptionRow | null> {
+  const { data } = await supabaseAdmin
+    .from('subscriptions')
+    .select('id, clerk_user_id')
+    .eq(column, value)
+    .maybeSingle();
+  return (data as SubscriptionRow | null) ?? null;
+}
 
 async function handleIndividualSubscription(
-  membership: Record<string, unknown>,
-  event: string,
+  event: WhopEvent,
   body: Record<string, unknown>,
 ) {
-  const membershipId = membership.id as string | undefined;
-  const metadata = (membership.metadata as Record<string, unknown>) || {};
-  const userId =
-    (metadata.clerk_user_id as string | undefined) ||
-    ((membership.discord as Record<string, unknown> | undefined)?.id as
-      | string
-      | undefined);
-  const planId = membership.plan_id as string | undefined;
-  const status = membership.status as string | undefined;
-  const whopUserId = membership.user_id as string | undefined;
-
+  const { membershipId, planId } = event;
   if (!membershipId) {
+    await logEvent(event.type, body, null);
     return NextResponse.json({ ok: true, message: 'No membership ID, skipped' });
   }
 
-  const statusMap: Record<string, string> = {
-    active: 'active',
-    trialing: 'trialing',
-    past_due: 'past_due',
-    completed: 'active',
-    expired: 'expired',
-    cancelled: 'canceled',
+  const fields: Record<string, unknown> = {
+    whop_membership_id: membershipId,
+    status: mapStatus(event.type, event.status),
+    updated_at: new Date().toISOString(),
   };
-  const mappedStatus = statusMap[status || ''] || status || 'inactive';
+  if (event.whopUserId) fields.whop_user_id = event.whopUserId;
+  if (planId) {
+    fields.plan_id = planId;
+    fields.plan_type = planTypeFor(planId);
+  }
+  if (fields.status === 'canceled') fields.canceled_at = fields.updated_at;
 
-  const planTypeMap: Record<string, string> = {
-    plan_2PeIExuNwZt4h: 'weekly',
-    plan_wLEg6HdpROrne: 'monthly',
-    plan_U4dKEGLY0rEzs: 'yearly',
-  };
-  const planType = planTypeMap[planId || ''] || 'unknown';
+  // Renewals and status changes usually carry no clerk id: the existing row's
+  // link is the source of truth and is never overwritten.
+  let row = await findSubscription('whop_membership_id', membershipId);
+  let clerkUserId = isLinked(row?.clerk_user_id) ? row.clerk_user_id : null;
+  if (!clerkUserId) {
+    clerkUserId = await resolveClerkUserId(event);
+    if (clerkUserId) fields.clerk_user_id = clerkUserId;
+  }
 
-  const { error: upsertError } = await supabaseAdmin
-    .from('subscriptions')
-    .upsert(
-      {
-        whop_membership_id: membershipId,
-        clerk_user_id: userId || 'unknown',
-        whop_user_id: whopUserId,
-        plan_id: planId,
-        plan_type: planType,
-        status: mappedStatus,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'whop_membership_id' },
+  if (!row && !clerkUserId) {
+    console.error(
+      '[Whop Webhook] UNLINKED membership — no clerk user resolved, no row written',
+      membershipId,
+      event.type,
     );
-
-  if (upsertError) {
-    console.error('[Whop Webhook] Upsert error:', upsertError);
+    await logEvent(event.type, body, null);
+    return NextResponse.json({ ok: true, kind: 'individual', linked: false });
   }
+
+  // A returning subscriber already owns a row (clerk_user_id is unique):
+  // move it onto the new membership instead of inserting a duplicate — but
+  // only for a live membership, so a stray deactivation of some other
+  // membership can't take over the user's current plan.
+  if (!row && clerkUserId) {
+    row = await findSubscription('clerk_user_id', clerkUserId);
+    if (row && !ACTIVE_STATUSES.has(fields.status as string)) {
+      console.warn('[Whop Webhook] not moving user row onto inactive membership', membershipId);
+      await logEvent(event.type, body, null);
+      return NextResponse.json({ ok: true, kind: 'individual', linked: false });
+    }
+  }
+
+  const { data: written, error } = row
+    ? await supabaseAdmin
+        .from('subscriptions')
+        .update(fields)
+        .eq('id', row.id)
+        .select('id')
+        .maybeSingle()
+    : await supabaseAdmin
+        .from('subscriptions')
+        .insert({ plan_id: 'unknown', ...fields })
+        .select('id')
+        .maybeSingle();
+  if (error) console.error('[Whop Webhook] subscription write error:', error);
+
   // A personal plan overrides a frozen/expired school membership.
-  invalidateAccessCache(userId);
+  invalidateAccessCache(clerkUserId);
 
-  const { data: sub } = await supabaseAdmin
-    .from('subscriptions')
-    .select('id')
-    .eq('whop_membership_id', membershipId)
-    .single();
-
-  if (sub) {
-    await supabaseAdmin.from('subscription_events').insert({
-      subscription_id: sub.id,
-      event_type: event,
-      event_data: body,
-    });
-  }
-
-  return NextResponse.json({ ok: true, kind: 'individual' });
+  const subscriptionId = (written as { id: string } | null)?.id ?? row?.id ?? null;
+  await logEvent(event.type, body, subscriptionId);
+  return NextResponse.json({ ok: true, kind: 'individual', linked: true });
 }
 
-// ─── Org subscription path (new — PRD §6.1) ─────────────────────────────────
+/**
+ * Event metadata → Whop user email → Clerk user with that email.
+ * (The existing-row step happens in the caller.)
+ */
+async function resolveClerkUserId(event: WhopEvent): Promise<string | null> {
+  const fromMetadata = event.metadata.clerk_user_id;
+  if (typeof fromMetadata === 'string' && isLinked(fromMetadata)) return fromMetadata;
+
+  const email = event.email || (await fetchWhopEmail(event));
+  if (!email) return null;
+  try {
+    const clerk = await clerkClient();
+    const { data } = await clerk.users.getUserList({ emailAddress: [email], limit: 2 });
+    if (data.length === 1) return data[0].id;
+    if (data.length > 1) console.error('[Whop Webhook] ambiguous Clerk email match', email);
+  } catch (err) {
+    console.error('[Whop Webhook] Clerk email lookup failed:', err);
+  }
+  return null;
+}
+
+async function fetchWhopEmail(event: WhopEvent): Promise<string | undefined> {
+  const apiKey = process.env.WHOP_API_KEY;
+  if (!apiKey) return undefined;
+  const memberId = (event.data.member as Record<string, unknown> | undefined)?.id;
+  const paths = [
+    typeof memberId === 'string' ? `members/${memberId}` : null,
+    event.whopUserId ? `users/${event.whopUserId}` : null,
+  ];
+  for (const path of paths) {
+    if (!path) continue;
+    try {
+      const res = await fetch(`https://api.whop.com/api/v1/${path}`, {
+        headers: { Authorization: `Bearer ${apiKey}` },
+      });
+      if (!res.ok) continue;
+      const json = (await res.json()) as Record<string, unknown>;
+      const email =
+        json.email ?? (json.user as Record<string, unknown> | undefined)?.email;
+      if (typeof email === 'string' && email) return email;
+    } catch (err) {
+      console.warn('[Whop Webhook] Whop user lookup failed:', path, err);
+    }
+  }
+  return undefined;
+}
+
+// ─── Org subscription path (PRD §6.1) ───────────────────────────────────────
 
 async function handleOrgSubscription(
-  membership: Record<string, unknown>,
-  metadata: Record<string, unknown>,
-  event: string,
+  { type: event, metadata, membershipId, status, whopUserId, planId }: WhopEvent,
   body: Record<string, unknown>,
 ) {
-  const membershipId = membership.id as string | undefined;
   const orgId = metadata.org_id as string | undefined;
   const tier = (metadata.tier as string | undefined) || 'starter';
   const billingCycle =
     (metadata.billing_cycle as string | undefined) || 'monthly';
-  const status = membership.status as string | undefined;
-  const whopUserId = membership.user_id as string | undefined;
-  const planId = membership.plan_id as string | undefined;
 
   if (!orgId || !membershipId) {
     console.warn('[Whop Webhook] org_subscription missing org_id/membership');
@@ -180,12 +270,12 @@ async function handleOrgSubscription(
   }
 
   // PRD §11.2 #8 — annual prorate.
-  // For `subscription.updated` we honour the new plan + cycle and reflect the
+  // For `membership.updated` we honour the new plan + cycle and reflect the
   // prorated next-charge amount (when Whop sends it) into organization_billing.
-  // For `subscription.canceled` we keep the row (audit) but suspend the org.
-  const isUpdated = event === 'subscription.updated';
+  // On deactivation / cancel we keep the row (audit) but suspend the org.
+  const isUpdated = event === 'membership.updated';
   const isCanceled =
-    event === 'subscription.canceled' || event === 'subscription.cancelled';
+    event === 'membership.deactivated' || mapStatus(event, status) === 'canceled';
 
   const orgStatus = computeOrgStatus(event, status);
   const proratedNextCharge = extractProratedAmount(body);
@@ -231,9 +321,7 @@ async function handleOrgSubscription(
 }
 
 export function computeOrgStatus(event: string, whopStatus?: string): string {
-  if (event === 'subscription.canceled' || event === 'subscription.cancelled') {
-    return 'suspended';
-  }
+  if (event === 'membership.deactivated') return 'suspended';
   if (
     whopStatus === 'active' ||
     whopStatus === 'completed' ||

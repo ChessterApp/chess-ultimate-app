@@ -1,61 +1,93 @@
 import crypto from 'crypto';
 import { describe, it, expect } from 'vitest';
-import { verifyWhopSignature } from '../verify';
+import { signWebhook, verifyWhopSignature } from '../verify';
 
-const SECRET = 'whsec_test_phase1';
-const BODY = JSON.stringify({ action: 'membership.went_valid', data: { id: 'mem_1' } });
+// Standard Webhooks published test vector.
+const SPEC_SECRET = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
+const SPEC_ID = 'msg_p5jXN8AQM9LWM0D4loKWxJek';
+const SPEC_TS = '1614265330';
+const SPEC_BODY = '{"test": 2432232314}';
+const SPEC_SIG = 'g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=';
 
-function sign(body: string, secret: string): string {
-  return crypto.createHmac('sha256', secret).update(body, 'utf8').digest('hex');
+// Whop-style `ws_…` secret: the whole string is the key (UTF-8 bytes).
+const WS_SECRET = 'ws_test_secret_123';
+const WS_SIG = '6Hcr+rMYnGWPWvXBAvXF/y4vsR01QyRTPlwvuBjJAtc=';
+
+const NOW = Number(SPEC_TS);
+
+function headers(signature: string | null, id: string | null = SPEC_ID, timestamp: string | null = SPEC_TS) {
+  return { id, timestamp, signature };
 }
 
+describe('signWebhook', () => {
+  it('matches the Standard Webhooks test vector (whsec_ key is base64)', () => {
+    expect(signWebhook(SPEC_SECRET, SPEC_ID, SPEC_TS, SPEC_BODY)).toBe(SPEC_SIG);
+  });
+
+  it('uses a ws_ secret as raw UTF-8 key bytes', () => {
+    const computed = crypto
+      .createHmac('sha256', Buffer.from(WS_SECRET, 'utf8'))
+      .update(`${SPEC_ID}.${SPEC_TS}.${SPEC_BODY}`)
+      .digest('base64');
+    expect(computed).toBe(WS_SIG);
+    expect(signWebhook(WS_SECRET, SPEC_ID, SPEC_TS, SPEC_BODY)).toBe(WS_SIG);
+  });
+});
+
 describe('verifyWhopSignature', () => {
-  it('accepts a valid signature', () => {
-    const sig = sign(BODY, SECRET);
-    const res = verifyWhopSignature(BODY, sig, SECRET);
-    expect(res.ok).toBe(true);
+  it('accepts the known-good vector', () => {
+    expect(verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`), SPEC_SECRET, NOW)).toEqual({ ok: true });
   });
 
-  it('accepts a valid signature with sha256= prefix', () => {
-    const sig = `sha256=${sign(BODY, SECRET)}`;
-    const res = verifyWhopSignature(BODY, sig, SECRET);
-    expect(res.ok).toBe(true);
+  it('accepts a ws_ secret signature', () => {
+    expect(verifyWhopSignature(SPEC_BODY, headers(`v1,${WS_SIG}`), WS_SECRET, NOW)).toEqual({ ok: true });
   });
 
-  it('rejects an invalid signature', () => {
-    const res = verifyWhopSignature(BODY, 'deadbeef', SECRET);
-    expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.reason).toBe('bad_signature');
+  it('accepts when any of several space-separated signatures matches', () => {
+    const sig = `v1,bm90LXRoZS1zaWc= v2,${SPEC_SIG} v1,${SPEC_SIG}`;
+    expect(verifyWhopSignature(SPEC_BODY, headers(sig), SPEC_SECRET, NOW).ok).toBe(true);
   });
 
-  it('rejects when the body has been tampered', () => {
-    const sig = sign(BODY, SECRET);
-    const tampered = BODY.replace('mem_1', 'mem_evil');
-    const res = verifyWhopSignature(tampered, sig, SECRET);
-    expect(res.ok).toBe(false);
+  it('rejects a non-v1 version prefix', () => {
+    const res = verifyWhopSignature(SPEC_BODY, headers(`v2,${SPEC_SIG}`), SPEC_SECRET, NOW);
+    expect(res).toEqual({ ok: false, reason: 'bad_signature' });
   });
 
-  it('rejects when signature header is missing', () => {
-    const res = verifyWhopSignature(BODY, null, SECRET);
-    expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.reason).toBe('no_signature');
+  it('rejects a tampered body', () => {
+    const res = verifyWhopSignature('{"test": 1}', headers(`v1,${SPEC_SIG}`), SPEC_SECRET, NOW);
+    expect(res).toEqual({ ok: false, reason: 'bad_signature' });
   });
 
-  it('fails closed when env secret is missing', () => {
-    const sig = sign(BODY, SECRET);
-    const res = verifyWhopSignature(BODY, sig, undefined);
-    expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.reason).toBe('no_secret');
+  it('rejects a tampered webhook-id', () => {
+    const res = verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`, 'msg_other'), SPEC_SECRET, NOW);
+    expect(res).toEqual({ ok: false, reason: 'bad_signature' });
   });
 
-  it('fails closed when env secret is empty string', () => {
-    const res = verifyWhopSignature(BODY, 'abc', '');
-    expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.reason).toBe('no_secret');
+  it('rejects a timestamp more than 5 minutes off (either direction)', () => {
+    const sig = headers(`v1,${SPEC_SIG}`);
+    expect(verifyWhopSignature(SPEC_BODY, sig, SPEC_SECRET, NOW + 301)).toEqual({ ok: false, reason: 'stale_timestamp' });
+    expect(verifyWhopSignature(SPEC_BODY, sig, SPEC_SECRET, NOW - 301)).toEqual({ ok: false, reason: 'stale_timestamp' });
+    expect(verifyWhopSignature(SPEC_BODY, sig, SPEC_SECRET, NOW + 299).ok).toBe(true);
   });
 
-  it('handles non-hex garbage in signature header without throwing', () => {
-    const res = verifyWhopSignature(BODY, '~~not-hex~~', SECRET);
-    expect(res.ok).toBe(false);
+  it('rejects a non-numeric timestamp', () => {
+    const res = verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`, SPEC_ID, 'yesterday'), SPEC_SECRET, NOW);
+    expect(res).toEqual({ ok: false, reason: 'stale_timestamp' });
+  });
+
+  it('rejects when any of the three headers is missing', () => {
+    expect(verifyWhopSignature(SPEC_BODY, headers(null), SPEC_SECRET, NOW)).toEqual({ ok: false, reason: 'no_signature' });
+    expect(verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`, null), SPEC_SECRET, NOW)).toEqual({ ok: false, reason: 'no_signature' });
+    expect(verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`, SPEC_ID, null), SPEC_SECRET, NOW)).toEqual({ ok: false, reason: 'no_signature' });
+  });
+
+  it('fails closed when the secret is missing or empty', () => {
+    expect(verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`), undefined, NOW)).toEqual({ ok: false, reason: 'no_secret' });
+    expect(verifyWhopSignature(SPEC_BODY, headers(`v1,${SPEC_SIG}`), '', NOW)).toEqual({ ok: false, reason: 'no_secret' });
+  });
+
+  it('handles garbage signature entries without throwing', () => {
+    const res = verifyWhopSignature(SPEC_BODY, headers('~~not-base64~~ v1 ,,'), SPEC_SECRET, NOW);
+    expect(res).toEqual({ ok: false, reason: 'bad_signature' });
   });
 });

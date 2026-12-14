@@ -19,10 +19,14 @@ export function isRefundEvent(name: string | null | undefined): boolean {
 
 export function extractEventId(payload: Record<string, unknown>): string | null {
   if (!payload || typeof payload !== 'object') return null;
+  const data = (payload.data as Record<string, unknown>) || {};
   const candidates = [
     payload.event_id,
+    // v1 (`type` field): top-level `id` is the delivery message id, so key on
+    // the refund object to keep refund.created + refund.updated as one row.
+    payload.type ? data.id : undefined,
     payload.id,
-    ((payload.data as Record<string, unknown>) || {}).event_id,
+    data.event_id,
   ];
   for (const c of candidates) {
     if (typeof c === 'string' && c.trim()) return c.trim();
@@ -32,15 +36,14 @@ export function extractEventId(payload: Record<string, unknown>): string | null 
 
 export function extractOrgId(payload: Record<string, unknown>): string | null {
   const data = (payload.data as Record<string, unknown>) || {};
-  const dataMeta = (data.metadata as Record<string, unknown>) || {};
-  for (const key of ['org_id', 'organization_id']) {
-    const v = dataMeta[key];
-    if (typeof v === 'string' && v) return v;
-  }
-  const topMeta = (payload.metadata as Record<string, unknown>) || {};
-  for (const key of ['org_id', 'organization_id']) {
-    const v = topMeta[key];
-    if (typeof v === 'string' && v) return v;
+  const payment = (data.payment as Record<string, unknown>) || {};
+  // v1 refunds carry the checkout metadata on the embedded payment.
+  for (const meta of [data.metadata, payload.metadata, payment.metadata]) {
+    const m = (meta as Record<string, unknown>) || {};
+    for (const key of ['org_id', 'organization_id']) {
+      const v = m[key];
+      if (typeof v === 'string' && v) return v;
+    }
   }
   return null;
 }
@@ -127,9 +130,11 @@ export async function processRefundPayload(
   }
 
   const data = (payload.data as Record<string, unknown>) || {};
+  const payment = (data.payment as Record<string, unknown>) || {};
   const membershipId =
     (data.membership_id as string | undefined) ||
     (data.whop_membership_id as string | undefined) ||
+    (((payment.membership as Record<string, unknown>) || {}).id as string | undefined) ||
     null;
   const currency = ((data.currency as string) || 'usd').toLowerCase();
   const reason = (data.reason as string | undefined) || null;

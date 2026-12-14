@@ -36,6 +36,12 @@ export default function PlanPicker() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ planId }),
       });
+      if (res.status === 401) {
+        // Checkout needs the Clerk id — sign in, then come back here.
+        const back = window.location.pathname + window.location.search;
+        window.location.href = `/sign-in?redirect_url=${encodeURIComponent(back)}`;
+        return;
+      }
       const data = await res.json();
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;

@@ -6,6 +6,7 @@
  *   - continue audience shows the paused headline + contact-school block
  *   - plans audience (bare /upgrade) shows the generic upgrade copy
  *   - subscribing POSTs the selected plan to /api/whop/checkout and redirects
+ *   - a signed-out 401 sends the user to sign-in and back
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
@@ -51,7 +52,7 @@ describe('UpgradeContent', () => {
 describe('PlanPicker checkout', () => {
   beforeEach(() => {
     Object.defineProperty(window, 'location', {
-      value: { href: '' },
+      value: { href: '', pathname: '/upgrade/expired', search: '?from=paywall' },
       writable: true,
     });
   });
@@ -76,6 +77,21 @@ describe('PlanPicker checkout', () => {
     expect(body.planId).toBe('plan_year');
     await waitFor(() => {
       expect(window.location.href).toBe('https://whop.com/checkout/plan_year');
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it('sends a signed-out user (401) to sign-in with a redirect back', async () => {
+    const fetchMock = vi.fn(async () => ({ status: 401, json: async () => ({ error: 'Unauthorized' }) }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<UpgradeContent audience="expired" />);
+    fireEvent.click(screen.getByText('upgrade.startYearly'));
+
+    await waitFor(() => {
+      expect(window.location.href).toBe(
+        `/sign-in?redirect_url=${encodeURIComponent('/upgrade/expired?from=paywall')}`,
+      );
     });
     vi.unstubAllGlobals();
   });

@@ -182,3 +182,45 @@ describe('processRefundPayload — idempotency', () => {
     expect(c.refunds[0].raw_payload).toEqual(REFUND_PAYLOAD);
   });
 });
+
+describe('Whop v1 refund shape', () => {
+  const V1_REFUND = {
+    id: 'msg_delivery_1',
+    api_version: 'v1',
+    type: 'refund.created',
+    data: {
+      id: 'rfnd_123',
+      amount: 49.9,
+      currency: 'usd',
+      status: 'succeeded',
+      payment: {
+        id: 'pay_1',
+        membership: { id: 'mem_v1' },
+        metadata: { kind: 'org_subscription', org_id: 'org-v1' },
+      },
+    },
+  };
+
+  it('keys on the refund object, not the delivery message id', () => {
+    expect(extractEventId(V1_REFUND)).toBe('rfnd_123');
+    expect(extractEventId({ ...V1_REFUND, id: 'msg_delivery_2', type: 'refund.updated' })).toBe('rfnd_123');
+  });
+
+  it('reads org id from the embedded payment metadata and amount in dollars', () => {
+    expect(extractOrgId(V1_REFUND)).toBe('org-v1');
+    expect(extractAmountCents(V1_REFUND)).toBe(4990);
+  });
+
+  it('records the membership from the embedded payment', async () => {
+    const insertRefund = vi.fn(async () => {});
+    await processRefundPayload(V1_REFUND, {
+      selectExisting: async () => null,
+      insertRefund,
+      insertAudit: async () => {},
+      stampBilling: async () => {},
+    });
+    expect(insertRefund).toHaveBeenCalledWith(
+      expect.objectContaining({ whop_event_id: 'rfnd_123', whop_membership_id: 'mem_v1', amount_cents: 4990 }),
+    );
+  });
+});

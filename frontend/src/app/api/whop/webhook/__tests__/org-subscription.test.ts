@@ -1,25 +1,23 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import crypto from 'crypto';
-
+import { signedRequest, TEST_SECRET } from './whop-v1-test-utils';
 import { computeOrgStatus, extractProratedAmount } from '../route';
 
 // PRD §11.2 #8 — annual prorate / org-subscription webhook tests.
 
 describe('computeOrgStatus', () => {
-  it('returns suspended for subscription.canceled', () => {
-    expect(computeOrgStatus('subscription.canceled', 'active')).toBe('suspended');
-    expect(computeOrgStatus('subscription.cancelled', 'active')).toBe('suspended');
+  it('returns suspended for membership.deactivated', () => {
+    expect(computeOrgStatus('membership.deactivated', 'active')).toBe('suspended');
   });
 
   it('returns active for active/trialing/completed', () => {
-    expect(computeOrgStatus('subscription.updated', 'active')).toBe('active');
-    expect(computeOrgStatus('subscription.updated', 'trialing')).toBe('active');
-    expect(computeOrgStatus('membership.went_valid', 'completed')).toBe('active');
+    expect(computeOrgStatus('membership.updated', 'active')).toBe('active');
+    expect(computeOrgStatus('membership.updated', 'trialing')).toBe('active');
+    expect(computeOrgStatus('payment.succeeded', 'completed')).toBe('active');
   });
 
   it('returns suspended for unknown statuses', () => {
-    expect(computeOrgStatus('subscription.updated', 'paused')).toBe('suspended');
-    expect(computeOrgStatus('subscription.updated', undefined)).toBe('suspended');
+    expect(computeOrgStatus('membership.updated', 'paused')).toBe('suspended');
+    expect(computeOrgStatus('membership.updated', undefined)).toBe('suspended');
   });
 });
 
@@ -55,12 +53,16 @@ describe('extractProratedAmount', () => {
 
 // ─── End-to-end webhook tests for subscription.updated + canceled ────────
 
-const supabaseCalls: Record<string, unknown[]> = { upsert: [], update: [] };
+const supabaseCalls: Record<string, unknown[]> = { upsert: [], update: [], insert: [] };
 
 vi.mock('@/lib/supabase-admin', () => {
   const builder = {
     upsert: (row: unknown) => {
       supabaseCalls.upsert.push(row);
+      return Promise.resolve({ error: null });
+    },
+    insert: (row: unknown) => {
+      supabaseCalls.insert.push(row);
       return Promise.resolve({ error: null });
     },
     update: (patch: unknown) => {
@@ -77,26 +79,14 @@ vi.mock('@/lib/supabase-admin', () => {
   };
 });
 
-function signedRequest(body: Record<string, unknown>): Request {
-  const raw = JSON.stringify(body);
-  const sig = crypto.createHmac('sha256', 'test-secret').update(raw).digest('hex');
-  return new Request('http://localhost/api/whop/webhook', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Whop-Signature': sig,
-    },
-    body: raw,
-  });
-}
-
-describe('Whop webhook — subscription.updated + canceled', () => {
+describe('Whop v1 webhook — org membership.updated + deactivated', () => {
   const originalEnv = { ...process.env };
 
   beforeEach(() => {
     supabaseCalls.upsert.length = 0;
     supabaseCalls.update.length = 0;
-    process.env.WHOP_WEBHOOK_SECRET = 'test-secret';
+    supabaseCalls.insert.length = 0;
+    process.env.WHOP_WEBHOOK_SECRET = TEST_SECRET;
   });
 
   afterEach(() => {
@@ -104,14 +94,14 @@ describe('Whop webhook — subscription.updated + canceled', () => {
     process.env = { ...originalEnv };
   });
 
-  it('records prorate amount on subscription.updated', async () => {
+  it('records prorate amount on membership.updated', async () => {
     const { POST } = await import('../route');
     const body = {
-      action: 'subscription.updated',
+      type: 'membership.updated',
       data: {
         id: 'mem_123',
         status: 'active',
-        plan_id: 'plan_pro_annual',
+        plan: { id: 'plan_pro_annual' },
         metadata: {
           kind: 'org_subscription',
           org_id: 'org_abc',
@@ -130,16 +120,20 @@ describe('Whop webhook — subscription.updated + canceled', () => {
     expect(upserted.plan).toBe('pro');
     expect(upserted.billing_cycle).toBe('annual');
     expect(upserted.next_charge_amount_cents).toBe(24500);
+    expect(upserted.whop_plan_id).toBe('plan_pro_annual');
+    expect(supabaseCalls.insert).toContainEqual(
+      expect.objectContaining({ event_type: 'membership.updated', subscription_id: null }),
+    );
   });
 
-  it('suspends the org on subscription.canceled', async () => {
+  it('suspends the org on membership.deactivated (canceled)', async () => {
     const { POST } = await import('../route');
     const body = {
-      action: 'subscription.canceled',
+      type: 'membership.deactivated',
       data: {
         id: 'mem_456',
-        status: 'cancelled',
-        plan_id: 'plan_growth_monthly',
+        status: 'canceled',
+        plan: { id: 'plan_growth_monthly' },
         metadata: {
           kind: 'org_subscription',
           org_id: 'org_def',
