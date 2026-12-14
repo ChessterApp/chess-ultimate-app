@@ -20,6 +20,7 @@ vi.mock('../PendingConfirmBanner', () => ({
 
 import EmpireHomePage from '../EmpireHomePage';
 import type { CEStudentProfile } from '@/lib/chess-empire-client';
+import type { InAppProgress } from '@/lib/in-app-progress';
 
 const emptyRank = {
   branch_rank: null,
@@ -562,5 +563,95 @@ describe('EmpireHomePage — legion standing widget (§9.2)', () => {
     });
     const { queryByTestId } = renderIntl(ui);
     expect(queryByTestId('empire-legion-standing')).toBeNull();
+  });
+});
+
+describe('EmpireHomePage — in-app progress (Online branch)', () => {
+  const levels = [
+    { level: 1, title: 'Chess Basics', completed: 30, total: 30 },
+    { level: 2, title: 'Checkmate Patterns', completed: 25, total: 25 },
+    { level: 3, title: 'Chess Tactics', completed: 30, total: 30 },
+    { level: 4, title: 'Advanced Tactics', completed: 24, total: 24 },
+    { level: 5, title: 'Mate in 3 Moves', completed: 6, total: 37 },
+    { level: 6, title: 'Winning the Queen', completed: 0, total: 20 },
+    { level: 7, title: 'Pins & Endgames', completed: 0, total: 20 },
+  ];
+  const onlineProfile = { ...aliProfile, branch_name: 'Online', current_level: 1, current_lesson: 1 };
+
+  function renderInApp(inAppProgress: InAppProgress) {
+    return renderIntl(
+      React.createElement(EmpireHomePage, {
+        state: 'verified',
+        studentDisplayName: 'Aizhan',
+        profile: onlineProfile,
+        ratings: [],
+        rank: emptyRank,
+        inAppProgress,
+      }),
+    );
+  }
+
+  it('shows the in-app level, X / Y within the level, one segment per course and the next-level copy', () => {
+    const { getByTestId, queryByTestId } = renderInApp({
+      currentLevel: 5,
+      levels,
+      completedLessons: 115,
+      totalLessons: 186,
+    });
+    expect(getByTestId('empire-progress-level').textContent).toBe('5');
+    expect(getByTestId('empire-progress-current').textContent).toBe('6');
+    expect(getByTestId('empire-progress-total').textContent).toBe(' / 37');
+    for (let i = 1; i <= 7; i++) {
+      expect(getByTestId(`empire-progress-segment-${i}`)).toBeTruthy();
+    }
+    expect(queryByTestId('empire-progress-segment-8')).toBeNull();
+    const seg5 = getByTestId('empire-progress-segment-5');
+    expect(seg5.querySelector('[data-testid="empire-progress-segment-current"]')).toBeTruthy();
+    expect(seg5.getAttribute('title')).toBe('Mate in 3 Moves · 6 / 37');
+    expect(getByTestId('empire-progress-segment-fill-4').style.width).toBe('100%');
+    expect(getByTestId('empire-progress-segment-fill-6').style.width).toBe('0%');
+    expect(getByTestId('empire-progress-bar').getAttribute('aria-valuenow')).toBe('62');
+    const card = getByTestId('empire-progress').textContent ?? '';
+    expect(card).toContain(tr('empire')('lessonsUntilNextLevel', { count: 31, nextLevel: 6 }));
+    expect(card).not.toContain(tr('empire')('lessonsRemaining', { count: 119 }));
+  });
+
+  it('final level → lessons left in it; all done → complete copy', () => {
+    const last = levels.map((l) => ({ ...l, completed: l.total }));
+    last[6] = { ...last[6], completed: 15 };
+    const { getByTestId, unmount } = renderInApp({
+      currentLevel: 7,
+      levels: last,
+      completedLessons: 0,
+      totalLessons: 0,
+    });
+    expect(getByTestId('empire-progress').textContent).toContain(
+      tr('empire')('lessonsLeftInFinalLevel', { count: 5 }),
+    );
+    unmount();
+
+    const done = levels.map((l) => ({ ...l, completed: l.total }));
+    const r = renderInApp({ currentLevel: 7, levels: done, completedLessons: 186, totalLessons: 186 });
+    expect(r.getByTestId('empire-progress').textContent).toContain(tr('empire')('allLevelsComplete'));
+  });
+
+  it('without inAppProgress the CE card renders exactly as before', () => {
+    const { getByTestId } = renderIntl(
+      React.createElement(EmpireHomePage, {
+        state: 'verified',
+        studentDisplayName: 'Ali',
+        profile: aliProfile,
+        ratings: [],
+        rank: emptyRank,
+        inAppProgress: null,
+      }),
+    );
+    expect(getByTestId('empire-progress-level').textContent).toBe('7');
+    expect(getByTestId('empire-progress-current').textContent).toBe('94');
+    expect(getByTestId('empire-progress-total').textContent).toBe(' / 120');
+    expect(getByTestId('empire-progress-segment-8')).toBeTruthy();
+    expect(getByTestId('empire-progress').textContent).toContain(
+      tr('empire')('lessonsUntilNextLevel', { count: 11, nextLevel: 8 }),
+    );
   });
 });

@@ -15,6 +15,9 @@
  * Best-effort throughout: full-access members short-circuit before any fetch,
  * and any failure resolves to an open state (no ceiling) so a transient backend
  * blip never locks a member out of Learn.
+ *
+ * `loadInAppProgress` reuses the same two fetchers to show Online-branch
+ * Chess Empire students their real Learn levels on the home card.
  */
 import 'server-only';
 import { auth } from '@clerk/nextjs/server';
@@ -26,6 +29,11 @@ import {
   slugifyTitle,
   type GatingCourse,
 } from '@/lib/learn-gating';
+import {
+  buildInAppProgress,
+  type InAppCourseProgress,
+  type InAppProgress,
+} from '@/lib/in-app-progress';
 
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:5001';
 const DEFAULT_LOCALE = 'ru';
@@ -77,8 +85,8 @@ export async function resolveLearnCeiling(): Promise<LearnCeiling> {
     const locale = cookieStore.get('NEXT_LOCALE')?.value || DEFAULT_LOCALE;
 
     const [rawCourses, progressMap] = await Promise.all([
-      fetchCourses(locale),
-      fetchProgress(getToken),
+      fetchCourses(locale).then((c) => c ?? []),
+      fetchProgress(getToken).then((p) => p ?? {}),
     ]);
     if (rawCourses.length === 0) {
       return { policy, ceiling: undefined, courses: [] };
@@ -109,28 +117,54 @@ export async function resolveLearnCeiling(): Promise<LearnCeiling> {
   }
 }
 
-async function fetchCourses(locale: string): Promise<BackendCourse[]> {
+/**
+ * The signed-in user's Learn progress as levels (courses = levels), for the
+ * Online-branch Chess Empire home card. Throws when the course list or the
+ * progress can't be read, so the caller can fall back to the CE card instead
+ * of showing a wrong Level 1.
+ */
+export async function loadInAppProgress(): Promise<InAppProgress | null> {
+  const { userId, getToken } = await auth();
+  if (!userId) throw new Error('no Clerk session');
+
+  const cookieStore = await cookies();
+  const locale = cookieStore.get('NEXT_LOCALE')?.value || DEFAULT_LOCALE;
+
+  const [rawCourses, progressMap] = await Promise.all([
+    fetchCourses(locale),
+    fetchProgress(getToken),
+  ]);
+  if (!rawCourses) throw new Error('course list unavailable');
+  if (!progressMap) throw new Error('course progress unavailable');
+
+  const sorted = [...rawCourses].sort((a, b) => a.order_index - b.order_index);
+  return buildInAppProgress(sorted, progressMap);
+}
+
+/** null when the backend answers non-2xx or with a non-array body. */
+async function fetchCourses(locale: string): Promise<BackendCourse[] | null> {
   const res = await fetch(`${BACKEND_URL}/api/courses?locale=${locale}`, {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     next: { revalidate: COURSES_REVALIDATE_S },
   });
-  if (!res.ok) return [];
+  if (!res.ok) return null;
   const data = await res.json();
-  return Array.isArray(data) ? (data as BackendCourse[]) : [];
+  return Array.isArray(data) ? (data as BackendCourse[]) : null;
 }
 
+/** null without a token, or when the backend answers non-2xx / non-object. */
 async function fetchProgress(
   getToken: () => Promise<string | null>,
-): Promise<Record<string, { progress: number }>> {
+): Promise<Record<string, InAppCourseProgress> | null> {
   const token = await getToken();
-  if (!token) return {};
+  if (!token) return null;
   const res = await fetch(`${BACKEND_URL}/api/courses/progress`, {
     headers: { Authorization: `Bearer ${token}` },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
-  if (!res.ok) return {};
+  if (!res.ok) return null;
   const data = await res.json();
   return data && typeof data === 'object'
-    ? (data as Record<string, { progress: number }>)
-    : {};
+    ? (data as Record<string, InAppCourseProgress>)
+    : null;
 }

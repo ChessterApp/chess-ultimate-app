@@ -105,6 +105,17 @@ vi.mock('@/lib/gamification/standings-store', () => ({
   buildCurrentStandingsCached: vi.fn(async () => standingsStore.current),
 }));
 
+const inAppFixture = {
+  currentLevel: 5,
+  levels: [{ level: 5, title: 'Mate in 3 Moves', completed: 6, total: 37 }],
+  completedLessons: 115,
+  totalLessons: 200,
+};
+const loadInAppProgress = vi.fn(async () => inAppFixture);
+vi.mock('@/lib/learn-ceiling-server', () => ({
+  loadInAppProgress: () => loadInAppProgress(),
+}));
+
 import { loadEmpireHomeData, toEmpireHomeJson } from '../empire-home-data';
 
 beforeEach(() => {
@@ -284,5 +295,48 @@ describe('loadEmpireHomeData — one parallel round for a verified student (Nav 
     releaseProfile();
     const data = await p;
     expect(data.kind).toBe('student');
+  });
+});
+
+describe('loadEmpireHomeData — Online-branch in-app progress', () => {
+  it('branch students keep CE progress and never fetch in-app progress', async () => {
+    const data = await loadEmpireHomeData('org-1', 'user-1');
+    if (data.kind !== 'student') throw new Error('expected student');
+    expect(data.inAppProgress).toBeNull();
+    expect(loadInAppProgress).not.toHaveBeenCalled();
+  });
+
+  it('Online-branch students get their in-app progress', async () => {
+    getStudentProfile.mockResolvedValueOnce({ ...fullProfile, branch_name: ' online ' });
+    const data = await loadEmpireHomeData('org-1', 'user-1');
+    if (data.kind !== 'student') throw new Error('expected student');
+    expect(data.inAppProgress).toEqual(inAppFixture);
+    expect(loadInAppProgress).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to CE progress (null) and logs when the fetch fails', async () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    getStudentProfile.mockResolvedValueOnce({ ...fullProfile, branch_name: 'Online' });
+    loadInAppProgress.mockRejectedValueOnce(new Error('backend down'));
+    const data = await loadEmpireHomeData('org-1', 'user-1');
+    if (data.kind !== 'student') throw new Error('expected student');
+    expect(data.inAppProgress).toBeNull();
+    expect(data.profile.current_level).toBe(3);
+    expect(errSpy).toHaveBeenCalledWith(
+      '[empire-home] in-app progress fetch failed',
+      expect.any(Error),
+    );
+    errSpy.mockRestore();
+  });
+
+  it('toEmpireHomeJson includes inAppProgress', async () => {
+    getStudentProfile.mockResolvedValueOnce({ ...fullProfile, branch_name: 'Online' });
+    const json = toEmpireHomeJson(await loadEmpireHomeData('org-1', 'user-1'));
+    expect(json.inAppProgress).toEqual(inAppFixture);
+  });
+
+  it('toEmpireHomeJson sends inAppProgress: null for branch students', async () => {
+    const json = toEmpireHomeJson(await loadEmpireHomeData('org-1', 'user-1'));
+    expect(json.inAppProgress).toBeNull();
   });
 });

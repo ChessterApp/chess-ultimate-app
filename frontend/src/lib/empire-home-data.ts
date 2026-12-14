@@ -41,6 +41,8 @@ import {
 } from '@/lib/gamification/standings';
 import type { GamificationProfile } from '@/lib/gamification/profile';
 import { computeCoachStats, type CoachHomeStats } from '@/lib/empire-coach-stats';
+import { isOnlineBranch, type InAppProgress } from '@/lib/in-app-progress';
+import { loadInAppProgress } from '@/lib/learn-ceiling-server';
 
 export interface EmpireCoachHomeData {
   displayName: string | null;
@@ -64,6 +66,12 @@ export interface EmpireStudentHomeData {
   legionStanding: Omit<LegionStanding, 'members'> | null;
   topNProximity: StudentProximity | null;
   topN: number;
+  /**
+   * Online-branch students only: their real Learn progress (courses = levels),
+   * shown instead of the CE level/lesson. null for branch students and when
+   * the backend fetch failed (the card falls back to the CE profile).
+   */
+  inAppProgress: InAppProgress | null;
 }
 
 export type EmpireHomeData =
@@ -173,7 +181,7 @@ export async function loadEmpireHomeData(
     return { kind: 'pending_confirm', studentDisplayName: resolveStudentDisplayName(profile) };
   }
 
-  const [profile, ratings, rank, gamification, achievements, standingsBundle] = await Promise.all([
+  const [profile, ratings, rank, gamification, achievements, standingsBundle, inAppProgress] = await Promise.all([
     profileP,
     getStudentRatings(studentId, 30).catch((err) => {
       console.error('[empire-home] ratings fetch failed', err);
@@ -201,6 +209,16 @@ export async function loadEmpireHomeData(
       console.error('[empire-home] standings fetch failed', err);
       return null;
     }),
+    // Online-branch students have no coach advancing their CE level — read
+    // their real Learn progress instead. Starts as soon as the profile lands.
+    profileP.then((p) =>
+      isOnlineBranch(p.branch_name)
+        ? loadInAppProgress().catch((err) => {
+            console.error('[empire-home] in-app progress fetch failed', err);
+            return null;
+          })
+        : null,
+    ),
   ]);
 
   const studentDisplayName = resolveStudentDisplayName(profile);
@@ -243,6 +261,7 @@ export async function loadEmpireHomeData(
     legionStanding,
     topNProximity,
     topN,
+    inAppProgress,
   };
 }
 
@@ -304,6 +323,7 @@ export function toEmpireHomeJson(data: EmpireHomeData): Record<string, unknown> 
       legionStanding: data.legionStanding,
       topNProximity: data.topNProximity,
       topN: data.topN,
+      inAppProgress: data.inAppProgress,
     };
   }
   return { ...data };

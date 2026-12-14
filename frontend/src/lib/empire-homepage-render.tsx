@@ -187,6 +187,7 @@ export async function renderEmpireHomepage(
             legionStanding={data.legionStanding}
             topNProximity={data.topNProximity}
             topN={data.topN}
+            inAppProgress={data.inAppProgress}
           />
         ),
       };

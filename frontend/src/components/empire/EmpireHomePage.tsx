@@ -28,6 +28,7 @@ import type {
   CEStudentRank,
 } from '@/lib/chess-empire-client';
 import type { GamificationProfile } from '@/lib/gamification/profile';
+import type { InAppProgress } from '@/lib/in-app-progress';
 import type { LegionStanding, StudentProximity } from '@/lib/gamification/standings';
 import Achievements from './Achievements';
 import PendingConfirmBanner from './PendingConfirmBanner';
@@ -56,6 +57,11 @@ interface VerifiedProps {
   topNProximity?: StudentProximity | null;
   /** Season Top-N size, for the proximity copy. */
   topN?: number;
+  /**
+   * Online-branch students: real Learn progress (courses = levels). When set,
+   * the progress card shows it instead of the CE level/lesson.
+   */
+  inAppProgress?: InAppProgress | null;
 }
 
 interface PendingConfirmProps {
@@ -227,6 +233,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
     legionStanding = null,
     topNProximity = null,
     topN = 5,
+    inAppProgress = null,
   } = props;
 
   const gam = gamification && gamification.linked ? gamification : null;
@@ -280,9 +287,37 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
   const lessonsUntilNextLevel = isFinalLevel
     ? lessonsRemaining
     : Math.max(0, currentLevel * LESSONS_PER_LEVEL - currentLesson);
-  const progressCopy = isFinalLevel
+  const ceProgressCopy = isFinalLevel
     ? t('lessonsRemaining', { count: lessonsRemaining })
     : t('lessonsUntilNextLevel', { count: lessonsUntilNextLevel, nextLevel });
+
+  // Online-branch students: the card reads their in-app Learn levels instead.
+  const inAppLevel = inAppProgress
+    ? inAppProgress.levels[inAppProgress.currentLevel - 1]
+    : null;
+  const inAppLeft = inAppLevel ? Math.max(0, inAppLevel.total - inAppLevel.completed) : 0;
+  const inAppIsFinal =
+    inAppProgress != null && inAppProgress.currentLevel >= inAppProgress.levels.length;
+
+  const progressLevel = inAppProgress ? inAppProgress.currentLevel : (profile.current_level ?? '—');
+  const progressLesson = inAppLevel ? inAppLevel.completed : currentLesson;
+  const progressTotal = inAppLevel ? inAppLevel.total : totalLessons;
+  const progressPercent = inAppProgress
+    ? inAppProgress.totalLessons > 0
+      ? Math.round((inAppProgress.completedLessons / inAppProgress.totalLessons) * 100)
+      : 0
+    : Math.round((currentLesson / totalLessons) * 100);
+  const progressCopy = !inAppProgress
+    ? ceProgressCopy
+    : !inAppIsFinal
+      ? t('lessonsUntilNextLevel', { count: inAppLeft, nextLevel: inAppProgress.currentLevel + 1 })
+      : inAppLeft > 0
+        ? t('lessonsLeftInFinalLevel', { count: inAppLeft })
+        : t('allLevelsComplete');
+  const labelLevels = inAppProgress
+    ? inAppProgress.levels.map((l) => l.level)
+    : Array.from({ length: 8 }, (_, i) => i + 1);
+  const labelCurrent = inAppProgress ? inAppProgress.currentLevel : currentLevel;
 
   const razryad = profile.razryad ?? null;
   const branchName = profile.branch_name ?? null;
@@ -561,7 +596,7 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                   className="ce-heading text-2xl font-bold"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
-                  {profile.current_level ?? '—'}
+                  {progressLevel}
                 </span>
               </div>
             </div>
@@ -574,22 +609,53 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
                 style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 <span data-testid="empire-progress-current" className="font-bold">
-                  {currentLesson}
+                  {progressLesson}
                 </span>
-                <span className="text-slate-400"> / {totalLessons}</span>
+                <span data-testid="empire-progress-total" className="text-slate-400"> / {progressTotal}</span>
               </div>
             </div>
           </div>
           <div
             data-testid="empire-progress-bar"
             role="progressbar"
-            aria-valuenow={Math.round((currentLesson / totalLessons) * 100)}
+            aria-valuenow={progressPercent}
             aria-valuemin={0}
             aria-valuemax={100}
             className="mt-4"
           >
             <div className="flex gap-1.5">
-              {Array.from({ length: 8 }, (_, s) => {
+              {inAppProgress ? inAppProgress.levels.map((l) => {
+                const isCurrent = l.level === inAppProgress.currentLevel;
+                const pct = l.total > 0 ? Math.min(100, (l.completed / l.total) * 100) : 0;
+                return (
+                  <div
+                    key={l.level}
+                    data-testid={`empire-progress-segment-${l.level}`}
+                    title={`${l.title} · ${l.completed} / ${l.total}`}
+                    className={`flex-1 p-0.5 rounded-md ${
+                      isCurrent ? 'ring-2 ring-emerald-500/50 bg-emerald-50/60' : ''
+                    }`}
+                  >
+                    {isCurrent && (
+                      <span
+                        data-testid="empire-progress-segment-current"
+                        className="sr-only"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div className="h-2.5 rounded-sm overflow-hidden" style={{ background: '#E5E7EB' }}>
+                      <div
+                        data-testid={`empire-progress-segment-fill-${l.level}`}
+                        className="h-full rounded-sm"
+                        style={{
+                          width: `${pct}%`,
+                          background: `linear-gradient(90deg, ${ACCENT_DIM}, ${ACCENT})`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              }) : Array.from({ length: 8 }, (_, s) => {
                 const level = s + 1;
                 const isCurrent = level === currentLevel;
                 return (
@@ -628,17 +694,16 @@ export default function EmpireHomePage(props: EmpireHomePageProps) {
               })}
             </div>
             <div className="mt-2 flex gap-1.5">
-              {Array.from({ length: 8 }, (_, i) => {
-                const level = i + 1;
+              {labelLevels.map((level) => {
                 const cls =
-                  level === currentLevel
+                  level === labelCurrent
                     ? 'text-emerald-600 font-bold'
-                    : level < currentLevel
+                    : level < labelCurrent
                       ? 'text-slate-700'
                       : 'text-slate-400';
                 return (
                   <div
-                    key={i}
+                    key={level}
                     className={`flex-1 text-center text-[11px] ${cls}`}
                   >
                     {level}

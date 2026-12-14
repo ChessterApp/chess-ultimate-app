@@ -19,7 +19,7 @@ vi.mock('next/headers', () => ({
   cookies: async () => ({ get: () => ({ value: 'en' }) }),
 }));
 
-import { resolveLearnCeiling } from '../learn-ceiling-server';
+import { loadInAppProgress, resolveLearnCeiling } from '../learn-ceiling-server';
 
 const fetchMock = vi.fn();
 
@@ -56,5 +56,47 @@ describe('resolveLearnCeiling caching', () => {
     expect(coursesCall[1].next).toEqual({ revalidate: 300 });
     expect(progressCall[0]).toContain('/api/courses/progress');
     expect(progressCall[1].next).toBeUndefined();
+  });
+});
+
+describe('loadInAppProgress', () => {
+  it('maps the order_index-sorted courses to levels', async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      url.includes('/api/courses/progress')
+        ? json({
+            c1: { completedLessons: 3, totalLessons: 3, progress: 100 },
+            c2: { completedLessons: 1, totalLessons: 4, progress: 25 },
+          })
+        : json([
+            { id: 'c2', title: 'Two', order_index: 2 },
+            { id: 'c1', title: 'One', order_index: 1 },
+          ]),
+    );
+    const result = await loadInAppProgress();
+    expect(result).toEqual({
+      currentLevel: 2,
+      levels: [
+        { level: 1, title: 'One', completed: 3, total: 3 },
+        { level: 2, title: 'Two', completed: 1, total: 4 },
+      ],
+      completedLessons: 4,
+      totalLessons: 7,
+    });
+  });
+
+  it('throws when the progress fetch fails (caller falls back to CE)', async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      url.includes('/api/courses/progress')
+        ? { ok: false, json: async () => ({}) }
+        : json([{ id: 'c1', title: 'One', order_index: 1 }]),
+    );
+    await expect(loadInAppProgress()).rejects.toThrow(/progress unavailable/);
+  });
+
+  it('throws when the course list fetch fails', async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      url.includes('/api/courses/progress') ? json({}) : { ok: false, json: async () => [] },
+    );
+    await expect(loadInAppProgress()).rejects.toThrow(/course list unavailable/);
   });
 });

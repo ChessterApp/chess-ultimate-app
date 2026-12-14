@@ -2029,6 +2029,8 @@
     "lessonLabel": "Lesson",
     "lessonsRemaining": "{count} lessons remaining until the next razryad",
     "lessonsUntilNextLevel": "{count} lessons until Level {nextLevel}",
+    "lessonsLeftInFinalLevel": "{count} lessons left in the final level",
+    "allLevelsComplete": "All levels complete!",
     "trendTitle": "Rating trend",
     "trendSubtitle": "Last 6 months",
     "tournamentCtaTitle": "Tournament Registration",

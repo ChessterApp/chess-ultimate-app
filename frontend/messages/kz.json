@@ -2029,6 +2029,8 @@
     "lessonLabel": "Сабақ",
     "lessonsRemaining": "Келесі разрядқа дейін {count} сабақ қалды",
     "lessonsUntilNextLevel": "{nextLevel}-деңгейге дейін {count} сабақ қалды",
+    "lessonsLeftInFinalLevel": "Соңғы деңгейде {count} сабақ қалды",
+    "allLevelsComplete": "Барлық деңгейлер өтілді!",
     "trendTitle": "Рейтинг динамикасы",
     "trendSubtitle": "Соңғы 6 ай",
     "tournamentCtaTitle": "Турнирге тіркелу",
