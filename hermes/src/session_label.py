@@ -14,7 +14,12 @@ The label is the first thing the student said in their own words:
     «1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1», tester 28.11: «ребёнку такое название ничего не скажет»);
   * a session that began as a game against the coach is named by the game (its opening and result, the same in
     every language): what is written during the game — the hint button's request, «оцени позицию» — is about a move
-    of it, not about the session.
+    of it, not about the session;
+  * a session that began with a game brought to the board — a link to it or its record — is that game's as well, by
+    its players: what is said after it is asked about the game. The session of a Chess.com link was «Hikaru –
+    Gravity_Chess» until the button under the coach's answer wrote «Разбери эту партию», and bore the button's words
+    from then on — «в списке сессий потом не понять, где какая партия» (tester 14.12). A position is not a game: the
+    question asked about it tells more than «Позиция, ход белых», and names the session as before.
 """
 
 from __future__ import annotations
@@ -174,12 +179,29 @@ def label(session) -> str:
             # «разбери эту партию https://www.chess.com/game/live/978…»: the session is the game's — its players once
             # it is on a board, else the site it is from — not a sentence with an address in it (30.11).
             return (paste_label(linked, session, _language(session)) or worded[1])[:LABEL_CHARS]
+        first = next((text for _, text in said if text), "")
+        if first is not worded[1] and _game_brought(first):
+            # The session began with a game put on the board; the words came after it and are about it (14.12).
+            named = paste_label(first, session, _language(session))
+            if named:
+                return named[:LABEL_CHARS]
         return worded[1][:LABEL_CHARS]
     pasted = next((text for _, text in said if text), "")
     if pasted:
         return (paste_label(pasted, session, _language(session)) or " ".join(pasted.split()))[:LABEL_CHARS]
     last = messages[-1] if messages else None
     return (getattr(last, "content", "") or "")[:LABEL_CHARS] if last is not None else ""
+
+
+def _game_brought(text: str) -> bool:
+    """*text* is a game put on the board and nothing else: its record, or a Lichess / Chess.com link to it. Not a
+    position, and not a link to anything else — «Партия по ссылке» for a video's address would outrank the question
+    asked about it."""
+    if not text or _FEN.match(text):
+        return False
+    if _URL.match(text):
+        return bool(_game_link_in(text))
+    return is_board_paste(text)
 
 
 def _game_link_in(text: str) -> str:
