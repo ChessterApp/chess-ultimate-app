@@ -92,6 +92,15 @@ describe('Snowfall', () => {
     expect(ctx.arc).toHaveBeenCalledTimes(50);
   });
 
+  it('calm (reduced motion) draws a third of the flakes and ignores the burst', () => {
+    render(<Snowfall tint="255,255,255" calm />);
+    runFrame(16);
+    window.dispatchEvent(new CustomEvent(XMAS_BURST_EVENT, { detail: { x: 30, y: 30 } }));
+    ctx.arc.mockClear();
+    runFrame(32);
+    expect(ctx.arc).toHaveBeenCalledTimes(10 + 7);
+  });
+
   it('pauses while the document is hidden and resumes when visible', () => {
     render(<Snowfall tint="255,255,255" />);
     expect(frames.size).toBe(1);

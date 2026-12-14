@@ -13,14 +13,17 @@ const BURST_COUNT = 26;
 const BURST_LIFE = 1.4;
 const GRAVITY = 220;
 const TAU = Math.PI * 2;
+// Reduced motion: a third of the flakes, falling at a third of the speed, no sway, no burst.
+const CALM_SHARE = 1 / 3;
+const CALM_SPEED = 1 / 3;
 
 type Flake = { a: number; x: number; y: number; r: number; v: number; p: number };
 type Particle = { x: number; y: number; vx: number; vy: number; r: number; life: number };
 
 const between = ([lo, hi]: readonly [number, number]) => lo + Math.random() * (hi - lo);
 
-/** Full-screen snowfall canvas plus the logo snow burst. `tint` is an "r,g,b" string. */
-export default function Snowfall({ tint }: { tint: string }) {
+/** Full-screen snowfall canvas plus the logo snow burst. `tint` is an "r,g,b" string; `calm` is the reduced-motion version. */
+export default function Snowfall({ tint, calm = false }: { tint: string; calm?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -41,18 +44,19 @@ export default function Snowfall({ tint }: { tint: string }) {
     resize();
 
     const flakes: Flake[] = LAYERS.flatMap((L) =>
-      Array.from({ length: L.n }, () => ({
+      Array.from({ length: calm ? Math.round(L.n * CALM_SHARE) : L.n }, () => ({
         a: L.a,
         x: Math.random() * W,
         y: Math.random() * H,
         r: between(L.r),
-        v: between(L.v),
+        v: between(L.v) * (calm ? CALM_SPEED : 1),
         p: Math.random() * TAU,
       })),
     );
     const burst: Particle[] = [];
 
     const onBurst = (e: Event) => {
+      if (calm) return;
       const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
       for (let i = 0; i < BURST_COUNT; i++) {
         const angle = Math.random() * TAU;
@@ -72,7 +76,7 @@ export default function Snowfall({ tint }: { tint: string }) {
       for (const f of flakes) {
         f.p += dt * 1.1;
         f.y += f.v * dt;
-        f.x += Math.sin(f.p) * SWAY * dt;
+        if (!calm) f.x += Math.sin(f.p) * SWAY * dt;
         if (f.y > H + 10) {
           f.y = -10;
           f.x = Math.random() * W;
@@ -121,7 +125,7 @@ export default function Snowfall({ tint }: { tint: string }) {
       window.removeEventListener(XMAS_BURST_EVENT, onBurst);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [tint]);
+  }, [tint, calm]);
 
   return (
     <canvas

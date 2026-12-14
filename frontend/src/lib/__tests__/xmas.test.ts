@@ -66,7 +66,7 @@ describe('resolveXmasOverride', () => {
 describe('shouldShowSnow', () => {
   const inWindow = local(2026, 12, 20);
   const outOfWindow = local(2026, 12, 12);
-  const base = { override: null, reducedMotion: false } as const;
+  const base = { override: null } as const;
 
   it('follows the date window by default', () => {
     expect(shouldShowSnow({ ...base, now: inWindow })).toBe(true);
@@ -78,10 +78,6 @@ describe('shouldShowSnow', () => {
     expect(shouldShowSnow({ ...base, now: inWindow, override: 'off' })).toBe(false);
   });
 
-  it('prefers-reduced-motion stays off, even with ?xmas=on', () => {
-    expect(shouldShowSnow({ ...base, now: inWindow, reducedMotion: true })).toBe(false);
-    expect(shouldShowSnow({ ...base, now: inWindow, reducedMotion: true, override: 'on' })).toBe(false);
-  });
 });
 
 describe('shouldShowXmasDecor', () => {

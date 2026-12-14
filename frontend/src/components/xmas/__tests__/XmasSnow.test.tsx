@@ -9,8 +9,8 @@ vi.mock('@/theme/SiteThemeContext', () => ({ useSiteTheme: () => site.theme }));
 // The real canvas is covered in Snowfall.test; here only whether/how it mounts.
 vi.mock('next/dynamic', () => ({
   default: () =>
-    function SnowfallStub({ tint }: { tint: string }) {
-      return <canvas data-testid="xmas-snow" data-tint={tint} />;
+    function SnowfallStub({ tint, calm }: { tint: string; calm?: boolean }) {
+      return <canvas data-testid="xmas-snow" data-tint={tint} data-calm={String(!!calm)} />;
     },
 }));
 
@@ -87,10 +87,14 @@ describe('XmasSnow', () => {
     expect(screen.getByTestId('xmas-snow')).toBeTruthy();
   });
 
-  it('is off with prefers-reduced-motion: reduce', () => {
+  it('still snows with prefers-reduced-motion: reduce (iPad Reduce Motion), in the calm version', () => {
     reduceMotion = true;
-    setUrl('?xmas=on');
     render(<XmasSnow />);
-    expect(screen.queryByTestId('xmas-snow')).toBeNull();
+    expect(screen.getByTestId('xmas-snow').getAttribute('data-calm')).toBe('true');
+  });
+
+  it('uses the full snowfall without reduced motion', () => {
+    render(<XmasSnow />);
+    expect(screen.getByTestId('xmas-snow').getAttribute('data-calm')).toBe('false');
   });
 });

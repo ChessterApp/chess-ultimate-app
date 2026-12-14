@@ -18,6 +18,7 @@ import { computeSignupGuard } from '@/lib/signup-guard'
 import { readPendingAnswers, type PendingOnboardingAnswers } from '@/lib/onboarding/pendingAnswers'
 import { brandFor } from '@/theme/brand'
 import { useSiteTheme } from '@/theme/SiteThemeContext'
+import XmasLogoHat from '@/components/xmas/XmasLogoHat'
 
 interface InvitePreview {
   firstName: string | null
@@ -516,23 +517,26 @@ export default function SignUpPage() {
         <LanguageSwitcher variant="auth" className="absolute top-4 right-4 z-50" />
         {/* Tenant-aware branding above the form */}
         <div className="text-center mb-4 md:mb-6">
-          <div className="bg-white rounded-full inline-flex items-center justify-center shadow-lg w-24 h-24 md:w-28 md:h-28 overflow-hidden">
-            {branding.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={branding.logoUrl}
-                alt={branding.name}
-                className="w-full h-full object-contain"
-              />
-            ) : (
-              <Image
-                src="/static/images/chesster-logo-v3.png"
-                alt={branding.name}
-                width={112}
-                height={112}
-                className="w-full h-full object-contain"
-              />
-            )}
+          <div className="relative inline-flex">
+            <div className="bg-white rounded-full inline-flex items-center justify-center shadow-lg w-24 h-24 md:w-28 md:h-28 overflow-hidden">
+              {branding.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={branding.logoUrl}
+                  alt={branding.name}
+                  className="w-full h-full object-contain"
+                />
+              ) : (
+                <Image
+                  src="/static/images/chesster-logo-v3.png"
+                  alt={branding.name}
+                  width={112}
+                  height={112}
+                  className="w-full h-full object-contain"
+                />
+              )}
+            </div>
+            {siteTheme === 'chess-empire' && <XmasLogoHat variant="badge" />}
           </div>
           <h1 className="text-2xl font-bold text-gray-800 mt-4">{heading}</h1>
           <p className="text-sm text-gray-500 mt-1">{t('auth.signUpSubtitle')}</p>

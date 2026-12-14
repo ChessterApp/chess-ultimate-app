@@ -35,17 +35,11 @@ export function resolveXmasOverride(search: string, storage: Storage | null): Xm
   }
 }
 
-/** Every page gets snow; reduced motion always wins, the override only replaces the date check. */
-export function shouldShowSnow({
-  now,
-  override,
-  reducedMotion,
-}: {
-  now: Date;
-  override: XmasOverride;
-  reducedMotion: boolean;
-}): boolean {
-  if (reducedMotion) return false;
+/**
+ * Every page on every device gets snow; the override only replaces the date check.
+ * Reduced motion (an iPad/iPhone/OS setting) gets the calm snowfall, not none.
+ */
+export function shouldShowSnow({ now, override }: { now: Date; override: XmasOverride }): boolean {
   if (override) return override === 'on';
   return isXmasWindow(now);
 }
