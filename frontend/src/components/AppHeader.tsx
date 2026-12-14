@@ -12,6 +12,7 @@ import { useBranding } from '@/contexts/OrganizationContext'
 import { useHydrated } from '@/hooks/useHydrated'
 import { useSiteTheme } from '@/theme/SiteThemeContext'
 import { burstFromElement } from '@/lib/xmas'
+import XmasLogoHat from '@/components/xmas/XmasLogoHat'
 import { isDarkRoute, isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
 
 /** Compact bar height (px) — the large title counts as scrolled away under it. */
@@ -171,8 +172,11 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
               className="flex h-11 w-11 items-center justify-center"
             >
               {branding.logoMarkUrl || branding.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={markPx} height={markPx} className={`${mark} rounded object-contain`} />
+                <span className={`relative ${mark}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={branding.logoMarkUrl || branding.logoUrl || ''} alt={branding.name} width={markPx} height={markPx} className={`${mark} rounded object-contain`} />
+                  {ce && <XmasLogoHat />}
+                </span>
               ) : (
                 <Image src="/static/images/chesster-logo-v3.png" alt={branding.name} width={markPx} height={markPx} className={mark} unoptimized />
               )}

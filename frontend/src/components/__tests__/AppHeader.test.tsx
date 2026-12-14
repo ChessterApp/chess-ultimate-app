@@ -222,6 +222,7 @@ describe('AppHeader sizes', () => {
     const logo = screen.getByAltText('Chesster');
     is24(logo);
     expect(logo.getAttribute('width')).toBe('24');
+    expect(logo.closest('a')!.className).toContain('h-11 w-11');
   });
 
   const is36 = (el: Element | null | undefined) => {
@@ -250,7 +251,7 @@ describe('AppHeader sizes', () => {
     const logo = screen.getByAltText('Chesster');
     is36(logo);
     expect(logo.getAttribute('width')).toBe('36');
-    expect(logo.parentElement!.className).toContain('h-11 w-11');
+    expect(logo.closest('a')!.className).toContain('h-11 w-11');
     const avatar = screen.getByTestId('app-header-avatar');
     expect(avatar.className).toContain('h-11 w-11');
     is36(avatar.querySelector('img'));
@@ -375,5 +376,39 @@ describe('AppHeader logo snow burst', () => {
 
     expect(bursts).toHaveLength(1);
     expect(click.defaultPrevented).toBe(false);
+  });
+});
+
+describe('AppHeader Chess Empire logo hat', () => {
+  beforeEach(() => {
+    branding.logoMarkUrl = 'https://cdn.example.com/ce/mark.png';
+    window.sessionStorage.clear();
+  });
+
+  it('puts the hat on the CE logo mark in the holiday window', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 20));
+    site.theme = 'chess-empire';
+    renderAt('/dashboard');
+    const hat = screen.getByTestId('xmas-logo-hat');
+    expect(hat.getAttribute('src')).toMatch(/xmas-ce-logo-hat-v\d+\.png$/);
+    expect(hat.getAttribute('aria-hidden')).toBe('true');
+    // Sits over the mark itself, inside the logo link.
+    expect(hat.parentElement).toBe(screen.getByAltText('Chesster').parentElement);
+    vi.useRealTimers();
+  });
+
+  it('no hat outside the window, or on Chesster', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 1, 1));
+    site.theme = 'chess-empire';
+    renderAt('/dashboard');
+    expect(screen.queryByTestId('xmas-logo-hat')).toBeNull();
+    cleanup();
+    vi.setSystemTime(new Date(2026, 11, 20));
+    site.theme = 'chesster';
+    renderAt('/dashboard');
+    expect(screen.queryByTestId('xmas-logo-hat')).toBeNull();
+    vi.useRealTimers();
   });
 });

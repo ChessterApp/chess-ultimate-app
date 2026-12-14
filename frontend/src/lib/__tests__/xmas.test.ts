@@ -8,6 +8,7 @@ import {
   isXmasWindow,
   resolveXmasOverride,
   shouldShowSnow,
+  shouldShowXmasDecor,
 } from '../xmas';
 
 const local = (y: number, m: number, d: number, h = 0, min = 0) => new Date(y, m - 1, d, h, min);
@@ -110,6 +111,15 @@ describe('shouldShowSnow', () => {
   it('prefers-reduced-motion stays off, even with ?xmas=on', () => {
     expect(shouldShowSnow({ ...base, now: inWindow, reducedMotion: true })).toBe(false);
     expect(shouldShowSnow({ ...base, now: inWindow, reducedMotion: true, override: 'on' })).toBe(false);
+  });
+});
+
+describe('shouldShowXmasDecor', () => {
+  it('follows the date window, the override wins, and board routes do not matter', () => {
+    expect(shouldShowXmasDecor({ now: local(2026, 12, 20), override: null })).toBe(true);
+    expect(shouldShowXmasDecor({ now: local(2027, 1, 8), override: null })).toBe(false);
+    expect(shouldShowXmasDecor({ now: local(2026, 11, 1), override: 'on' })).toBe(true);
+    expect(shouldShowXmasDecor({ now: local(2026, 12, 20), override: 'off' })).toBe(false);
   });
 });
 

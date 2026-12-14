@@ -31,6 +31,7 @@ import { isRouteAllowed, featureKeyForPath } from '@/lib/access-policy';
 import LockedFeatureModal from '@/components/access/LockedFeatureModal';
 import useMediaQuery from '@/hooks/useMediaQuery';
 import { burstFromElement } from '@/lib/xmas';
+import XmasLogoHat from '@/components/xmas/XmasLogoHat';
 
 interface SidebarItem {
   href: string;
@@ -234,14 +235,17 @@ export default function DesktopSidebar() {
         {branding.logoMarkUrl || branding.logoUrl ? (
           // Tenant logos live on Supabase Storage which isn't in next.config images.remotePatterns,
           // so use a plain <img> instead of next/image.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={branding.logoMarkUrl || branding.logoUrl || ''}
-            alt={branding.name}
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded object-contain"
-          />
+          <span className="relative h-10 w-10 shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={branding.logoMarkUrl || branding.logoUrl || ''}
+              alt={branding.name}
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded object-contain"
+            />
+            {isChessEmpire && <XmasLogoHat />}
+          </span>
         ) : (
           <Image
             src="/static/images/chesster-logo-v3.png"

@@ -76,6 +76,12 @@ export function shouldShowSnow({
   return isXmasWindow(now);
 }
 
+/** Static holiday decorations (logo hat): the date window or the `?xmas=` override; no route or motion gate. */
+export function shouldShowXmasDecor({ now, override }: { now: Date; override: XmasOverride }): boolean {
+  if (override) return override === 'on';
+  return isXmasWindow(now);
+}
+
 /** Fires the snow burst from the element's center; a no-op when the snowfall isn't mounted. */
 export function burstFromElement(el: Element): void {
   const rect = el.getBoundingClientRect();
