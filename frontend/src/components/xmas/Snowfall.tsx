@@ -17,8 +17,15 @@ const TAU = Math.PI * 2;
 // every device shows the same density (Alex: same speed and intensity everywhere).
 const REF_AREA = 400 * 800;
 const MAX_SCALE = 10;
+// Every 5th flake is a big six-armed ❄️ crystal, 5x the size of a plain flake (Alex).
+const CRYSTAL_EVERY = 5;
+const CRYSTAL_SCALE = 5;
+const CRYSTAL_SPIN = 0.35;
+// The crystal is drawn once into a sprite at this arm length, then scaled per flake.
+const SPRITE_ARM = 64;
+const SPRITE_SIZE = SPRITE_ARM * 2 + 24;
 
-type Flake = { layer: number; a: number; x: number; y: number; r: number; v: number; p: number };
+type Flake = { layer: number; a: number; x: number; y: number; r: number; v: number; p: number; crystal: boolean; rot: number; spin: number };
 type Particle = { x: number; y: number; vx: number; vy: number; r: number; life: number };
 
 const between = ([lo, hi]: readonly [number, number]) => lo + Math.random() * (hi - lo);
@@ -27,6 +34,42 @@ const between = ([lo, hi]: readonly [number, number]) => lo + Math.random() * (h
 export function layerCounts(W: number, H: number): number[] {
   const scale = Math.min(MAX_SCALE, (W * H) / REF_AREA);
   return LAYERS.map((L) => Math.max(1, Math.round(L.n * scale)));
+}
+
+/** Whether the i-th flake of a layer is drawn as a big crystal. */
+export const isCrystal = (i: number) => i % CRYSTAL_EVERY === CRYSTAL_EVERY - 1;
+
+/** Six-armed ❄️ crystal with two pairs of side branches per arm, in the snow tint. */
+function crystalSprite(tint: string): HTMLCanvasElement | null {
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = SPRITE_SIZE;
+  const c = sprite.getContext('2d');
+  if (!c) return null;
+  const R = SPRITE_ARM;
+  c.translate(SPRITE_SIZE / 2, SPRITE_SIZE / 2);
+  c.strokeStyle = `rgb(${tint})`;
+  c.lineWidth = R * 0.11;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.shadowColor = 'rgba(30,20,50,.55)';
+  c.shadowBlur = 8;
+  c.beginPath();
+  for (let k = 0; k < 6; k++) {
+    const t = (k * TAU) / 6 - Math.PI / 2;
+    const ray = (d: number, a: number, len: number) => {
+      const bx = Math.cos(t) * d;
+      const by = Math.sin(t) * d;
+      c.moveTo(bx, by);
+      c.lineTo(bx + Math.cos(t + a) * len, by + Math.sin(t + a) * len);
+    };
+    ray(0, 0, R);
+    for (const [d, len] of [[0.4, 0.3], [0.68, 0.22]]) {
+      ray(R * d, 0.9, R * len);
+      ray(R * d, -0.9, R * len);
+    }
+  }
+  c.stroke();
+  return sprite;
 }
 
 /** Full-screen snowfall canvas plus the logo snow burst. `tint` is an "r,g,b" string. */
@@ -51,7 +94,19 @@ export default function Snowfall({ tint }: { tint: string }) {
           flakes = flakes.filter((f) => !drop.has(f));
         }
         for (let i = have.length; i < want; i++) {
-          flakes.push({ layer, a: L.a, x: Math.random() * W, y: Math.random() * H, r: between(L.r), v: between(L.v), p: Math.random() * TAU });
+          const crystal = isCrystal(i);
+          flakes.push({
+            layer,
+            a: L.a,
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: between(L.r) * (crystal ? CRYSTAL_SCALE : 1),
+            v: between(L.v),
+            p: Math.random() * TAU,
+            crystal,
+            rot: Math.random() * TAU,
+            spin: (Math.random() < 0.5 ? -1 : 1) * CRYSTAL_SPIN,
+          });
         }
       });
     };
@@ -65,6 +120,7 @@ export default function Snowfall({ tint }: { tint: string }) {
       fill();
     };
     resize();
+    const sprite = crystalSprite(tint);
 
     const burst: Particle[] = [];
 
@@ -89,9 +145,23 @@ export default function Snowfall({ tint }: { tint: string }) {
         f.p += dt * 1.1;
         f.y += f.v * dt;
         f.x += Math.sin(f.p) * SWAY * dt;
-        if (f.y > H + 10) {
-          f.y = -10;
+        const pad = f.r + 10;
+        if (f.y > H + pad) {
+          f.y = -pad;
           f.x = Math.random() * W;
+        }
+        if (f.crystal) {
+          if (!sprite) continue;
+          f.rot += f.spin * dt;
+          const s = (f.r / SPRITE_ARM) * SPRITE_SIZE;
+          g.save();
+          g.globalAlpha = f.a;
+          g.shadowBlur = 0; // the sprite already carries its shadow
+          g.translate(f.x, f.y);
+          g.rotate(f.rot);
+          g.drawImage(sprite, -s / 2, -s / 2, s, s);
+          g.restore();
+          continue;
         }
         g.fillStyle = `rgba(${tint},${f.a})`;
         g.beginPath();

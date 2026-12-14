@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import Snowfall, { layerCounts } from '../Snowfall';
+import Snowfall, { isCrystal, layerCounts } from '../Snowfall';
 import { XMAS_BURST_EVENT } from '@/lib/xmas';
 
 let frames: Map<number, FrameRequestCallback>;
 let nextId: number;
-let ctx: { arc: ReturnType<typeof vi.fn>; fillStyles: string[]; setTransform: ReturnType<typeof vi.fn> } & Record<string, unknown>;
+let ctx: { arc: ReturnType<typeof vi.fn>; drawImage: ReturnType<typeof vi.fn>; fillStyles: string[]; setTransform: ReturnType<typeof vi.fn> } & Record<string, unknown>;
 
 function runFrame(t: number) {
   const pending = [...frames.values()];
@@ -36,6 +36,14 @@ beforeEach(() => {
     clearRect: vi.fn(),
     beginPath: vi.fn(),
     fill: vi.fn(),
+    drawImage: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    stroke: vi.fn(),
     set fillStyle(v: string) {
       fillStyles.push(v);
     },
@@ -65,11 +73,28 @@ describe('Snowfall', () => {
     expect(ctx.setTransform).toHaveBeenLastCalledWith(2, 0, 0, 2, 0, 0);
   });
 
-  it('draws the 50 Classic A flakes in the given tint each frame', () => {
+  it('draws the 50 Classic A flakes in the given tint each frame, every 5th as a crystal', () => {
     render(<Snowfall tint="246,240,230" />);
     runFrame(16);
-    expect(ctx.arc).toHaveBeenCalledTimes(50);
+    expect(ctx.arc).toHaveBeenCalledTimes(40);
+    expect(ctx.drawImage).toHaveBeenCalledTimes(10);
     expect(ctx.fillStyles.every((s) => s.startsWith('rgba(246,240,230,'))).toBe(true);
+  });
+
+  it('marks every 5th flake as a crystal', () => {
+    expect([0, 1, 2, 3, 4, 5, 9, 14].map(isCrystal)).toEqual([false, false, false, false, true, false, true, true]);
+  });
+
+  it('draws crystals at 5x the plain flake size', () => {
+    render(<Snowfall tint="255,255,255" />);
+    runFrame(16);
+    const plain = ctx.arc.mock.calls.map((c) => c[2] as number);
+    // drawImage(sprite, -s/2, -s/2, s, s): s scales with arm length; sprite is 152px for a 64px arm.
+    const arms = ctx.drawImage.mock.calls.map((c) => ((c[3] as number) * 64) / 152);
+    expect(Math.min(...plain)).toBeGreaterThanOrEqual(1.2);
+    expect(Math.max(...plain)).toBeLessThanOrEqual(4);
+    expect(Math.min(...arms)).toBeGreaterThanOrEqual(1.2 * 5 - 1e-9);
+    expect(Math.max(...arms)).toBeLessThanOrEqual(4 * 5 + 1e-9);
   });
 
   it('resizes the canvas on window resize', () => {
@@ -85,11 +110,11 @@ describe('Snowfall', () => {
     window.dispatchEvent(new CustomEvent(XMAS_BURST_EVENT, { detail: { x: 30, y: 30 } }));
     ctx.arc.mockClear();
     runFrame(32);
-    expect(ctx.arc).toHaveBeenCalledTimes(50 + 26);
+    expect(ctx.arc).toHaveBeenCalledTimes(40 + 26);
     for (let t = 82; t <= 1600; t += 50) runFrame(t);
     ctx.arc.mockClear();
     runFrame(1650);
-    expect(ctx.arc).toHaveBeenCalledTimes(50);
+    expect(ctx.arc).toHaveBeenCalledTimes(40);
   });
 
   it('keeps the phone flake density on iPad and desktop screens', () => {
@@ -111,12 +136,12 @@ describe('Snowfall', () => {
     window.dispatchEvent(new Event('resize'));
     ctx.arc.mockClear();
     runFrame(16);
-    expect(ctx.arc).toHaveBeenCalledTimes(100);
+    expect(ctx.arc).toHaveBeenCalledTimes(80);
     window.innerWidth = 400;
     window.dispatchEvent(new Event('resize'));
     ctx.arc.mockClear();
     runFrame(32);
-    expect(ctx.arc).toHaveBeenCalledTimes(50);
+    expect(ctx.arc).toHaveBeenCalledTimes(40);
   });
 
   it('pauses while the document is hidden and resumes when visible', () => {
