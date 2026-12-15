@@ -48,7 +48,7 @@ const COACH_AVATARS: Record<number, string> = {
   13: '/bots/ce-coach-13-avatar.webp?v=8a3fc09c',
   14: '/bots/ce-coach-14-avatar.webp?v=c672f5ce',
   15: '/bots/ce-coach-15-avatar.webp?v=69ea80a3',
-  16: '/bots/ce-coach-16-avatar.webp?v=185ad33d',
+  16: '/bots/ce-coach-16-avatar.webp?v=8f9e8765',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -150,7 +150,7 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   13: '/bots/ce-coach-13-tile.webp?v=95ac039a',
   14: '/bots/ce-coach-14-tile.webp?v=605c23b7',
   15: '/bots/ce-coach-15-tile.webp?v=86cc6029',
-  16: '/bots/ce-coach-16-tile.webp?v=dfe4eb5c',
+  16: '/bots/ce-coach-16-tile.webp?v=2fca97f5',
 }
 
 /**
