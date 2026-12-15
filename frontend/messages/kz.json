@@ -2677,6 +2677,11 @@
       "description": "Chess Empire жаттықтырушысы",
       "playStyle": "Жаттықтырушы"
     },
+    "ce-coach-15": {
+      "name": "Максут Саматович",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
     "collectSubtitle": "Әр кейіпкерден жеңіске жет!",
     "tiers": {
       "beginner": "Бастауыш",

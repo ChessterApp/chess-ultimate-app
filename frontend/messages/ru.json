@@ -2677,6 +2677,11 @@
       "description": "Тренер Chess Empire",
       "playStyle": "Тренер"
     },
+    "ce-coach-15": {
+      "name": "Максут Саматович",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
     "tiers": {
       "beginner": "Начинающий",
