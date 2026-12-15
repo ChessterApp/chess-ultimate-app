@@ -2688,6 +2688,8 @@
       "playStyle": "Coach"
     },
     "collectSubtitle": "Collect a win against every character!",
+    "groupCount": "{count, plural, one {# opponent} other {# opponents}}",
+    "groupCountCoaches": "{count, plural, one {# coach} other {# coaches}}",
     "tiers": {
       "beginner": "Beginner",
       "intermediate": "Intermediate",

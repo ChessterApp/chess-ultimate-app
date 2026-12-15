@@ -2688,6 +2688,8 @@
       "playStyle": "Жаттықтырушы"
     },
     "collectSubtitle": "Әр кейіпкерден жеңіске жет!",
+    "groupCount": "{count} қарсылас",
+    "groupCountCoaches": "{count} жаттықтырушы",
     "tiers": {
       "beginner": "Бастауыш",
       "intermediate": "Орта",

@@ -2688,6 +2688,8 @@
       "playStyle": "Тренер"
     },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
+    "groupCount": "{count, plural, one {# соперник} few {# соперника} many {# соперников} other {# соперника}}",
+    "groupCountCoaches": "{count, plural, one {# тренер} few {# тренера} many {# тренеров} other {# тренера}}",
     "tiers": {
       "beginner": "Начинающий",
       "intermediate": "Средний",
