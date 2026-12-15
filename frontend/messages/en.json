@@ -2667,6 +2667,11 @@
       "description": "Chess Empire coach",
       "playStyle": "Coach"
     },
+    "ce-coach-13": {
+      "name": "Erkezhan Erlankyzy",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
     "collectSubtitle": "Collect a win against every character!",
     "tiers": {
       "beginner": "Beginner",

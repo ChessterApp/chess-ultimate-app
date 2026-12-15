@@ -2667,6 +2667,11 @@
       "description": "Тренер Chess Empire",
       "playStyle": "Тренер"
     },
+    "ce-coach-13": {
+      "name": "Еркежан Ерланкызы",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
     "tiers": {
       "beginner": "Начинающий",

@@ -17,6 +17,7 @@ describe('botEngine', () => {
   })
 
   it('pins the FIDE-calibrated engine for each real coach', () => {
+    expect(botEngine(coach(13))).toEqual({ kind: 'maia', maiaInput: 2200 })
     expect(botEngine(coach(8))).toEqual({ kind: 'maia', maiaInput: 2600 })
     expect(botEngine(coach(2))).toEqual({ kind: 'maia', maiaInput: 2600 })
     expect(botEngine(coach(6))).toEqual({ kind: 'stockfish', uciElo: 1530 })

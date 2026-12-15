@@ -60,11 +60,11 @@ describe('CHESSTER_ROSTER', () => {
 });
 
 describe('EMPIRE_ROSTER', () => {
-  it('puts 12 coaches first with exact ids and ratings, then all 16 Chesster bots', () => {
+  it('puts 13 coaches first with exact ids and ratings, then all 16 Chesster bots', () => {
     const bots = getRosterBots(EMPIRE_ROSTER);
-    expect(bots).toHaveLength(28);
+    expect(bots).toHaveLength(29);
     expect(EMPIRE_ROSTER.sections[0].key).toBe('empireCoaches');
-    expect(bots.slice(0, 12).map((b) => [b.id, b.name, b.rating])).toEqual([
+    expect(bots.slice(0, 13).map((b) => [b.id, b.name, b.rating])).toEqual([
       ['ce-coach-01', 'C.B.', 2100],
       ['ce-coach-02', 'Nail Ildusovich', 1200],
       ['ce-coach-03', 'Eldar Kaldybekovich', 1720],
@@ -77,8 +77,9 @@ describe('EMPIRE_ROSTER', () => {
       ['ce-coach-10', 'Ali Alibekovich', 1500],
       ['ce-coach-11', 'Emir Maksatovich', 1600],
       ['ce-coach-12', 'Assylkhan Agbaevich', 2150],
+      ['ce-coach-13', 'Erkezhan Erlankyzy', 1000],
     ]);
-    expect(bots.slice(12).map((b) => b.id)).toEqual(LEGACY_IDS);
+    expect(bots.slice(13).map((b) => b.id)).toEqual(LEGACY_IDS);
     expect(EMPIRE_ROSTER.sections.slice(1)).toEqual(CHESSTER_ROSTER.sections);
   });
 
@@ -87,6 +88,7 @@ describe('EMPIRE_ROSTER', () => {
       'master', 'intermediate', 'advanced', 'intermediate',
       'master', 'intermediate', 'advanced', 'intermediate',
       'intermediate', 'intermediate', 'intermediate', 'master',
+      'beginner',
     ]);
     for (const coach of EMPIRE_COACHES) expect(coach.world).toBe(EMPIRE_COACH_WORLD);
   });
@@ -114,6 +116,8 @@ describe('EMPIRE_ROSTER', () => {
     expect(EMPIRE_COACHES[9].cardPhoto).toMatch(/^\/bots\/ce-coach-10-tile\.webp\?v=/);
     expect(EMPIRE_COACHES[11].avatar).toMatch(/^\/bots\/ce-coach-12-avatar\.webp\?v=/);
     expect(EMPIRE_COACHES[11].cardPhoto).toMatch(/^\/bots\/ce-coach-12-tile\.webp\?v=/);
+    expect(EMPIRE_COACHES[12].avatar).toMatch(/^\/bots\/ce-coach-13-avatar\.webp\?v=/);
+    expect(EMPIRE_COACHES[12].cardPhoto).toMatch(/^\/bots\/ce-coach-13-tile\.webp\?v=/);
   });
 
   it('versions every coach photo URL with its file content hash', () => {
@@ -146,9 +150,9 @@ describe('getNextStrongerBot', () => {
 
   it('steps coaches up by rating and stops at the strongest instead of dropping to Luna', () => {
     const next = (n: number) => getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[n - 1])?.id ?? null;
-    // Ratings: 1→2100 2→1200 3→1720 4→1600 5→2200 6→1460 7→1700 8→1100 9→1600 10→1500 11→1600 12→2150
-    expect([8, 2, 6, 10, 4, 9, 11, 7, 3, 1, 12].map(next)).toEqual([
-      'ce-coach-02', 'ce-coach-06', 'ce-coach-10', 'ce-coach-04', 'ce-coach-09',
+    // Ratings: 1→2100 2→1200 3→1720 4→1600 5→2200 6→1460 7→1700 8→1100 9→1600 10→1500 11→1600 12→2150 13→1000
+    expect([13, 8, 2, 6, 10, 4, 9, 11, 7, 3, 1, 12].map(next)).toEqual([
+      'ce-coach-08', 'ce-coach-02', 'ce-coach-06', 'ce-coach-10', 'ce-coach-04', 'ce-coach-09',
       'ce-coach-11', 'ce-coach-07', 'ce-coach-03', 'ce-coach-01', 'ce-coach-12', 'ce-coach-05',
     ]);
     expect(getNextStrongerBot(EMPIRE_ROSTER, EMPIRE_COACHES[4])).toBeNull();

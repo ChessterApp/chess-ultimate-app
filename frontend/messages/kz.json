@@ -2667,6 +2667,11 @@
       "description": "Chess Empire жаттықтырушысы",
       "playStyle": "Жаттықтырушы"
     },
+    "ce-coach-13": {
+      "name": "Еркежан Ерланқызы",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
     "collectSubtitle": "Әр кейіпкерден жеңіске жет!",
     "tiers": {
       "beginner": "Бастауыш",
