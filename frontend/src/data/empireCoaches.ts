@@ -48,6 +48,7 @@ const COACH_AVATARS: Record<number, string> = {
   13: '/bots/ce-coach-13-avatar.webp?v=8a3fc09c',
   14: '/bots/ce-coach-14-avatar.webp?v=c672f5ce',
   15: '/bots/ce-coach-15-avatar.webp?v=69ea80a3',
+  16: '/bots/ce-coach-16-avatar.webp?v=63165253',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -67,6 +68,7 @@ const COACH_NAMES: Record<number, string> = {
   13: 'Erkezhan Erlankyzy',
   14: 'Zarina Skandyrovna',
   15: 'Maksut Samatovich',
+  16: 'Alexander Olegovich',
 }
 
 /** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
@@ -86,6 +88,7 @@ const COACH_RATINGS: Record<number, number> = {
   13: 1000,
   14: 1000,
   15: 1581,
+  16: 2249,
 }
 
 /**
@@ -124,6 +127,10 @@ const COACH_ENGINES: Record<number, BotEngine> = {
   // No 1581 band was sampled; interpolating the 1400 and 1600 bands gives ACPL
   // ~31.6, which Stockfish hits between UCI_Elo 1500 (34.6) and 1600 (31.3).
   15: { kind: 'stockfish', uciElo: 1590 },
+  // 2249 is above the top sampled band (2200). Extending the 2100 (SF 2400) ->
+  // 2200 (SF 2450) step by 49 points gives ~2475; FIDE ACPL extrapolates to ~21.9,
+  // between Stockfish 2400 (23.0) and 2500 (20.7).
+  16: { kind: 'stockfish', uciElo: 2475 },
 }
 
 /** Full uncropped photos that fill the whole card tile. */
@@ -143,13 +150,14 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   13: '/bots/ce-coach-13-tile.webp?v=95ac039a',
   14: '/bots/ce-coach-14-tile.webp?v=605c23b7',
   15: '/bots/ce-coach-15-tile.webp?v=86cc6029',
+  16: '/bots/ce-coach-16-tile.webp?v=ca003151',
 }
 
 /**
  * Placeholder Chess Empire coaches: ids are stable and name-independent so
  * real names/photos can replace these later without breaking URLs or analytics.
  */
-export const EMPIRE_COACHES: Bot[] = Array.from({ length: 15 }, (_, i) => {
+export const EMPIRE_COACHES: Bot[] = Array.from({ length: 16 }, (_, i) => {
   const n = i + 1
   const rating = COACH_RATINGS[n] ?? 400 + i * 200
   return {

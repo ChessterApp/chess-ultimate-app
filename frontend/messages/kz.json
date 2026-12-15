@@ -2682,6 +2682,11 @@
       "description": "Chess Empire жаттықтырушысы",
       "playStyle": "Жаттықтырушы"
     },
+    "ce-coach-16": {
+      "name": "Александр Олегович",
+      "description": "Chess Empire жаттықтырушысы",
+      "playStyle": "Жаттықтырушы"
+    },
     "collectSubtitle": "Әр кейіпкерден жеңіске жет!",
     "tiers": {
       "beginner": "Бастауыш",

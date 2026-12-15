@@ -2682,6 +2682,11 @@
       "description": "Chess Empire coach",
       "playStyle": "Coach"
     },
+    "ce-coach-16": {
+      "name": "Alexander Olegovich",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
     "collectSubtitle": "Collect a win against every character!",
     "tiers": {
       "beginner": "Beginner",

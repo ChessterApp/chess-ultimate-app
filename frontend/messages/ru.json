@@ -2682,6 +2682,11 @@
       "description": "Тренер Chess Empire",
       "playStyle": "Тренер"
     },
+    "ce-coach-16": {
+      "name": "Александр Олегович",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
     "tiers": {
       "beginner": "Начинающий",

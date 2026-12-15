@@ -237,8 +237,8 @@ describe('GameEndModal next bot follows the active roster', () => {
 
   it('chess-empire: no weaker "stronger" bot after the top coach', () => {
     orgState.slug = 'chess-empire'
-    // Coach 5 (2200) is the strongest.
-    expect(tryStronger(EMPIRE_COACHES[4])).toBeNull()
+    // Coach 16 (2249) is the strongest.
+    expect(tryStronger(EMPIRE_COACHES[15])).toBeNull()
   })
 
   it('chess-empire: Chesster bots still climb their own ladder', () => {
