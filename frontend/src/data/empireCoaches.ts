@@ -46,6 +46,7 @@ const COACH_AVATARS: Record<number, string> = {
   11: '/bots/ce-coach-11-avatar.webp?v=fca108e7',
   12: '/bots/ce-coach-12-avatar.webp?v=31b5a2e7',
   13: '/bots/ce-coach-13-avatar.webp?v=8a3fc09c',
+  14: '/bots/ce-coach-14-avatar.webp?v=c672f5ce',
 }
 
 /** Real coach names by coach number; the rest keep "Coach N". */
@@ -63,6 +64,7 @@ const COACH_NAMES: Record<number, string> = {
   11: 'Emir Maksatovich',
   12: 'Assylkhan Agbaevich',
   13: 'Erkezhan Erlankyzy',
+  14: 'Zarina Skandyrovna',
 }
 
 /** Real coach ratings by coach number; the rest keep the 400 + 200-step ladder. */
@@ -80,6 +82,7 @@ const COACH_RATINGS: Record<number, number> = {
   11: 1600,
   12: 2150,
   13: 1000,
+  14: 1000,
 }
 
 /**
@@ -113,6 +116,8 @@ const COACH_ENGINES: Record<number, BotEngine> = {
   // which Maia's fitted curve hits at input 2200 (39.6). Maia blunders more than
   // FIDE players at every input (2.4% vs ~2.0% here), as with coaches 2 and 8.
   13: { kind: 'maia', maiaInput: 2200 },
+  // Same 1000 rating as coach 13, so the same Maia input.
+  14: { kind: 'maia', maiaInput: 2200 },
 }
 
 /** Full uncropped photos that fill the whole card tile. */
@@ -130,13 +135,14 @@ const COACH_CARD_PHOTOS: Record<number, string> = {
   11: '/bots/ce-coach-11-tile.webp?v=17960d3f',
   12: '/bots/ce-coach-12-tile.webp?v=2a1cc32c',
   13: '/bots/ce-coach-13-tile.webp?v=95ac039a',
+  14: '/bots/ce-coach-14-tile.webp?v=605c23b7',
 }
 
 /**
  * Placeholder Chess Empire coaches: ids are stable and name-independent so
  * real names/photos can replace these later without breaking URLs or analytics.
  */
-export const EMPIRE_COACHES: Bot[] = Array.from({ length: 13 }, (_, i) => {
+export const EMPIRE_COACHES: Bot[] = Array.from({ length: 14 }, (_, i) => {
   const n = i + 1
   const rating = COACH_RATINGS[n] ?? 400 + i * 200
   return {

@@ -2672,6 +2672,11 @@
       "description": "Тренер Chess Empire",
       "playStyle": "Тренер"
     },
+    "ce-coach-14": {
+      "name": "Зарина Скандыровна",
+      "description": "Тренер Chess Empire",
+      "playStyle": "Тренер"
+    },
     "collectSubtitle": "Одержи победу над каждым персонажем!",
     "tiers": {
       "beginner": "Начинающий",

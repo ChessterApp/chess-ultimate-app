@@ -2672,6 +2672,11 @@
       "description": "Chess Empire coach",
       "playStyle": "Coach"
     },
+    "ce-coach-14": {
+      "name": "Zarina Skandyrovna",
+      "description": "Chess Empire coach",
+      "playStyle": "Coach"
+    },
     "collectSubtitle": "Collect a win against every character!",
     "tiers": {
       "beginner": "Beginner",
