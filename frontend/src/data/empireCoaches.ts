@@ -53,7 +53,7 @@ const COACH_AVATARS: Record<number, string> = {
 
 /** Real coach names by coach number; the rest keep "Coach N". */
 const COACH_NAMES: Record<number, string> = {
-  1: 'C.B.',
+  1: 'Chingis Baurzhanovich',
   2: 'Nail Ildusovich',
   3: 'Eldar Kaldybekovich',
   4: 'Andrei Olegovich',
