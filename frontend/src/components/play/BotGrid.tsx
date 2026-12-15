@@ -1,11 +1,11 @@
 import React from 'react'
 import { Box, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import BotCard from './BotCard'
+import BotCard, { nameBannerFontSize } from './BotCard'
 import type { Bot, BotTier } from '@/data/bots'
 import { TIER_LABELS } from '@/data/bots'
 import { useBotRoster } from '@/hooks/useBotRoster'
-import { tierLabel, worldName } from '@/lib/botI18n'
+import { botName, tierLabel, worldName } from '@/lib/botI18n'
 import { displayFont, nunito } from '@/lib/fonts'
 
 interface BotGridProps {
@@ -26,6 +26,9 @@ export default function BotGrid({ selectedBotId, onSelectBot }: BotGridProps) {
 
         // Tier sections get a tier sub-label; branded sections (coaches) don't.
         const tier = isTier(key) ? key : null
+        // One name size per section, fitted to its longest word, so short names
+        // don't render bigger than their neighbours.
+        const nameFontSize = nameBannerFontSize(bots.map((b) => botName(t, b)).join(' '))
 
         return (
           <Box key={key} sx={{ mb: 5 }} data-testid={`roster-section-${key}`}>
@@ -110,6 +113,7 @@ export default function BotGrid({ selectedBotId, onSelectBot }: BotGridProps) {
                   bot={bot}
                   selected={selectedBotId === bot.id}
                   onClick={() => onSelectBot(bot)}
+                  nameFontSize={nameFontSize}
                 />
               ))}
             </Box>

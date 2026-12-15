@@ -26,8 +26,11 @@ vi.mock('next/font/google', () => ({
   Nunito: () => ({ style: { fontFamily: 'Nunito' }, variable: 'nunito', className: 'nunito' }),
 }));
 
-vi.mock('../BotCard', () => ({
-  default: ({ bot }: { bot: { id: string } }) => <div data-testid="bot-card" data-bot-id={bot.id} />,
+vi.mock('../BotCard', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../BotCard')>()),
+  default: ({ bot, nameFontSize }: { bot: { id: string }; nameFontSize?: string }) => (
+    <div data-testid="bot-card" data-bot-id={bot.id} data-name-size={nameFontSize} />
+  ),
 }));
 
 import BotGrid from '../BotGrid';
@@ -83,5 +86,17 @@ describe('BotGrid roster', () => {
     for (const label of Object.values(TIER_LABELS)) {
       expect(coaches.textContent).not.toContain(label);
     }
+  });
+
+  it('every card in a section shares one name size (no bigger short names)', () => {
+    orgState.slug = 'chess-empire';
+    const { container } = render(<BotGrid selectedBotId={null} onSelectBot={() => {}} />);
+    const coaches = container.querySelector('[data-testid="roster-section-empireCoaches"]')!;
+    const sizes = Array.from(coaches.querySelectorAll('[data-testid="bot-card"]')).map((el) =>
+      el.getAttribute('data-name-size'),
+    );
+    expect(sizes).toHaveLength(COACH_IDS.length);
+    expect(sizes[0]).toMatch(/^min\(32px/);
+    expect(new Set(sizes).size).toBe(1);
   });
 });

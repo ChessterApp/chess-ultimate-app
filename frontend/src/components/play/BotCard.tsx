@@ -13,6 +13,8 @@ interface BotCardProps {
   bot: Bot
   selected?: boolean
   onClick: () => void
+  /** Shared banner size so every card in a section matches; defaults to this card's own name. */
+  nameFontSize?: string
 }
 
 const INK = '#28324E'
@@ -27,7 +29,7 @@ export function nameBannerFontSize(name: string): string {
   return `min(32px, calc((100cqi - 32px) / ${(longestWord * 0.68).toFixed(2)}))`
 }
 
-export default function BotCard({ bot, selected = false, onClick }: BotCardProps) {
+export default function BotCard({ bot, selected = false, onClick, nameFontSize: sharedNameFontSize }: BotCardProps) {
   const t = useTranslations('bots')
   const world = bot.world ?? tierWorld(bot.tier)
   const name = botName(t, bot)
@@ -36,7 +38,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
   // distinct, everyone else inherits the world frame.
   const { main, deep, tint } = world.frame
   const signature = bot.colors ?? world.frame
-  const nameFontSize = nameBannerFontSize(name)
+  const nameFontSize = sharedNameFontSize ?? nameBannerFontSize(name)
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
