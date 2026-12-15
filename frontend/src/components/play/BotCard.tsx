@@ -20,6 +20,13 @@ const INK_SOFT = '#5C6784'
 const GOLD = '#FFC53D'
 const GOLD_TEXT = '#6B4A00'
 
+// Long patronymics ("Скандыровна") overflow narrow cards at 32px. Size the
+// banner so the longest word fits the card width (Rubik bold ≈ 0.65em/char).
+export function nameBannerFontSize(name: string): string {
+  const longestWord = Math.max(...name.split(/\s+/).map((w) => w.length))
+  return `min(32px, calc((100cqi - 32px) / ${(longestWord * 0.68).toFixed(2)}))`
+}
+
 export default function BotCard({ bot, selected = false, onClick }: BotCardProps) {
   const t = useTranslations('bots')
   const world = bot.world ?? tierWorld(bot.tier)
@@ -29,6 +36,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
   // distinct, everyone else inherits the world frame.
   const { main, deep, tint } = world.frame
   const signature = bot.colors ?? world.frame
+  const nameFontSize = nameBannerFontSize(name)
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -72,7 +80,7 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
       }}
     >
       {/* Card top: world scenery + art + rating pill + name banner */}
-      <Box sx={{ position: 'relative' }}>
+      <Box sx={{ position: 'relative', containerType: 'inline-size' }}>
         {bot.cardPhoto ? (
           /* Full-bleed photo: the whole tile is the uncropped picture */
           <Box
@@ -199,9 +207,11 @@ export default function BotCard({ bot, selected = false, onClick }: BotCardProps
             sx={{
               fontFamily: displayFont.style.fontFamily,
               fontWeight: 700,
-              fontSize: '32px',
+              fontSize: nameFontSize,
               lineHeight: 1.1,
               color: '#fff',
+              textAlign: 'center',
+              overflowWrap: 'anywhere',
             }}
           >
             {name}

@@ -27,7 +27,7 @@ vi.mock('next/font/google', () => ({
   Nunito: () => ({ style: { fontFamily: 'Nunito' }, variable: 'nunito', className: 'nunito' }),
 }));
 
-import BotCard from '../BotCard';
+import BotCard, { nameBannerFontSize } from '../BotCard';
 import BotAvatar from '../BotAvatar';
 import { BOTS } from '@/data/bots';
 import { EMPIRE_COACHES } from '@/data/empireCoaches';
@@ -48,6 +48,15 @@ describe('Coach card', () => {
     expect(screen.getByText(ruName)).toBeTruthy();
     expect(screen.queryByText(coach.name)).toBeNull();
     expect(screen.queryByTestId('bot-placeholder')).toBeNull();
+  });
+
+  it('centers the name and sizes it to the longest word', () => {
+    const zarina = EMPIRE_COACHES.find((c) => c.name === 'Zarina Skandyrovna')!;
+    render(<BotCard bot={zarina} onClick={() => {}} />);
+    expect(getComputedStyle(screen.getByText('Зарина Скандыровна')).textAlign).toBe('center');
+    // "Скандыровна" is 11 letters → divisor 11 × 0.68; capped at 32px
+    expect(nameBannerFontSize('Зарина Скандыровна')).toBe('min(32px, calc((100cqi - 32px) / 7.48))');
+    expect(nameBannerFontSize('C.B.')).toBe('min(32px, calc((100cqi - 32px) / 2.72))');
   });
 
   it('paints the Chess Empire world scenery', () => {
