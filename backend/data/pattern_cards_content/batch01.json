@@ -1,0 +1,972 @@
+{
+ "_note": "Batch 01: first 10 Ivory cards. Our own wording (no Chess Wisdom text). Moves in figurine notation so they read the same in EN/RU/KK.",
+ "cards": [
+  {
+   "card_id": "A1·1",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "e2",
+     "e4"
+    ]
+   ],
+   "marks": [],
+   "en": {
+    "title": "King's Pawn Opening",
+    "category": "Openings",
+    "idea": "1.e4 — the king's pawn steps two squares forward.",
+    "body": "Any game that starts with 1.e4 belongs to this family. The pawn stakes a claim in the centre, watches d5 and f5, and clears a path for the queen and the light-squared bishop.",
+    "list_label": "Black's main answers",
+    "list": [
+     [
+      "1…e5",
+      "Open Game"
+     ],
+     [
+      "1…c5",
+      "Sicilian"
+     ],
+     [
+      "1…e6",
+      "French"
+     ],
+     [
+      "1…c6",
+      "Caro-Kann"
+     ],
+     [
+      "1…d5",
+      "Scandinavian"
+     ],
+     [
+      "1…d6",
+      "Pirc"
+     ],
+     [
+      "1…g6",
+      "Modern"
+     ],
+     [
+      "1…♞f6",
+      "Alekhine"
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Дебют королевской пешки",
+    "category": "Дебюты",
+    "idea": "1.e4 — королевская пешка идёт на два поля вперёд.",
+    "body": "Любая партия, которая начинается ходом 1.e4, относится к этой семье. Пешка занимает центр, контролирует d5 и f5 и открывает дорогу ферзю и белопольному слону.",
+    "list_label": "Главные ответы чёрных",
+    "list": [
+     [
+      "1…e5",
+      "Открытые дебюты"
+     ],
+     [
+      "1…c5",
+      "Сицилианская"
+     ],
+     [
+      "1…e6",
+      "Французская"
+     ],
+     [
+      "1…c6",
+      "Каро-Канн"
+     ],
+     [
+      "1…d5",
+      "Скандинавская"
+     ],
+     [
+      "1…d6",
+      "Пирца-Уфимцева"
+     ],
+     [
+      "1…g6",
+      "Современная"
+     ],
+     [
+      "1…♞f6",
+      "Алехина"
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патша пешкасы дебюті",
+    "category": "Дебюттер",
+    "idea": "1.e4 — патша пешкасы екі шаршы алға жүреді.",
+    "body": "1.e4 жүрісімен басталатын кез келген партия осы топқа жатады. Пешка орталықты алады, d5 пен f5 шаршыларын бақылайды және уәзір мен ақ шаршылы пілге жол ашады.",
+    "list_label": "Қаралардың негізгі жауаптары",
+    "list": [
+     [
+      "1…e5",
+      "Ашық ойын"
+     ],
+     [
+      "1…c5",
+      "Сицилия"
+     ],
+     [
+      "1…e6",
+      "Француз"
+     ],
+     [
+      "1…c6",
+      "Каро-Канн"
+     ],
+     [
+      "1…d5",
+      "Скандинавия"
+     ],
+     [
+      "1…d6",
+      "Пирц"
+     ],
+     [
+      "1…g6",
+      "Заманауи"
+     ],
+     [
+      "1…♞f6",
+      "Алехин"
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A1·2",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "d2",
+     "d4"
+    ]
+   ],
+   "marks": [],
+   "en": {
+    "title": "Queen's Pawn Opening",
+    "category": "Openings",
+    "idea": "1.d4 — the queen's pawn takes the centre.",
+    "body": "Games that start with 1.d4 are usually calmer and more strategic than 1.e4 games. The queen guards the d4-pawn from move one, so White can build up slowly and squeeze.",
+    "list_label": "Black's main answers",
+    "list": [
+     [
+      "1…d5",
+      "Closed Game"
+     ],
+     [
+      "1…♞f6",
+      "Indian Defences"
+     ],
+     [
+      "1…f5",
+      "Dutch"
+     ],
+     [
+      "1…c5",
+      "Old Benoni"
+     ],
+     [
+      "1…e6",
+      "Horwitz"
+     ],
+     [
+      "1…g6",
+      "Modern"
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Дебют ферзевой пешки",
+    "category": "Дебюты",
+    "idea": "1.d4 — ферзевая пешка занимает центр.",
+    "body": "Партии после 1.e4 обычно острее, а после 1.d4 — спокойнее и стратегичнее. Ферзь защищает пешку d4 с первого хода, поэтому белые могут неторопливо усиливать позицию.",
+    "list_label": "Главные ответы чёрных",
+    "list": [
+     [
+      "1…d5",
+      "Закрытые дебюты"
+     ],
+     [
+      "1…♞f6",
+      "Индийские защиты"
+     ],
+     [
+      "1…f5",
+      "Голландская"
+     ],
+     [
+      "1…c5",
+      "Старая Бенони"
+     ],
+     [
+      "1…e6",
+      "Горвица"
+     ],
+     [
+      "1…g6",
+      "Современная"
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уәзір пешкасы дебюті",
+    "category": "Дебюттер",
+    "idea": "1.d4 — уәзір пешкасы орталықты алады.",
+    "body": "1.d4-тен басталған партиялар әдетте 1.e4 партияларынан сабырлы әрі стратегиялық болады. Уәзір d4 пешкасын бірінші жүрістен қорғайды, сондықтан ақтар позицияны асықпай күшейте алады.",
+    "list_label": "Қаралардың негізгі жауаптары",
+    "list": [
+     [
+      "1…d5",
+      "Жабық ойын"
+     ],
+     [
+      "1…♞f6",
+      "Үнді қорғаныстары"
+     ],
+     [
+      "1…f5",
+      "Голланд"
+     ],
+     [
+      "1…c5",
+      "Ескі Бенони"
+     ],
+     [
+      "1…e6",
+      "Горвиц"
+     ],
+     [
+      "1…g6",
+      "Заманауи"
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A1·3",
+   "hero": "knight",
+   "arrows": [
+    [
+     "g1",
+     "f3"
+    ]
+   ],
+   "marks": [],
+   "en": {
+    "title": "Flank Opening",
+    "category": "Openings",
+    "idea": "Aim at the centre from the side instead of stepping into it.",
+    "body": "White skips the big centre pawn on move one and points a knight or a wing pawn at the middle. The plan stays flexible: many of these games later turn into d4 or e4 structures.",
+    "list_label": "White's first moves",
+    "list": [
+     [
+      "1.♘f3",
+      "Réti"
+     ],
+     [
+      "1.c4",
+      "English"
+     ],
+     [
+      "1.g3",
+      "Hungarian"
+     ],
+     [
+      "1.b3",
+      "Larsen"
+     ],
+     [
+      "1.f4",
+      "Bird"
+     ],
+     [
+      "1.♘c3",
+      "Dunst"
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Фланговый дебют",
+    "category": "Дебюты",
+    "idea": "Давить на центр со стороны, а не занимать его сразу.",
+    "body": "Белые не ставят пешку в центр первым ходом, а направляют на него коня или фланговую пешку. План остаётся гибким: многие такие партии позже переходят в структуры с d4 или e4.",
+    "list_label": "Первые ходы белых",
+    "list": [
+     [
+      "1.♘f3",
+      "Рети"
+     ],
+     [
+      "1.c4",
+      "Английское"
+     ],
+     [
+      "1.g3",
+      "Венгерское"
+     ],
+     [
+      "1.b3",
+      "Ларсена"
+     ],
+     [
+      "1.f4",
+      "Берда"
+     ],
+     [
+      "1.♘c3",
+      "Дунста"
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қапталдағы дебют",
+    "category": "Дебюттер",
+    "idea": "Орталыққа бірден кірмей, оны шеттен бақылау.",
+    "body": "Ақтар бірінші жүрісте орталыққа пешка қоймайды, оның орнына атты немесе қаптал пешкасын орталыққа бағыттайды. Жоспар икемді: мұндай партиялар кейін көбіне d4 не e4 құрылымына ауысады.",
+    "list_label": "Ақтардың алғашқы жүрістері",
+    "list": [
+     [
+      "1.♘f3",
+      "Рети"
+     ],
+     [
+      "1.c4",
+      "Ағылшын"
+     ],
+     [
+      "1.g3",
+      "Венгр"
+     ],
+     [
+      "1.b3",
+      "Ларсен"
+     ],
+     [
+      "1.f4",
+      "Берд"
+     ],
+     [
+      "1.♘c3",
+      "Дунст"
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A1·4",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "b2",
+     "b4"
+    ]
+   ],
+   "marks": [],
+   "en": {
+    "title": "Irregular Opening",
+    "category": "Openings",
+    "idea": "A rare first move that steps out of the usual theory.",
+    "body": "Some of these moves are fair surprise weapons; others hand over the centre or loosen the king. Facing one, Black rarely needs anything special: take the centre and develop.",
+    "list_label": "Examples",
+    "list": [
+     [
+      "1.b4",
+      "Polish"
+     ],
+     [
+      "1.a3",
+      "Anderssen"
+     ],
+     [
+      "1.e3",
+      "Van 't Kruijs"
+     ],
+     [
+      "1.d3",
+      "Mieses"
+     ],
+     [
+      "1.g4",
+      "Grob"
+     ],
+     [
+      "1.h4",
+      "Kádas"
+     ],
+     [
+      "1.♘h3",
+      "Amar"
+     ],
+     [
+      "1.f3",
+      "Barnes"
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Редкий дебют",
+    "category": "Дебюты",
+    "idea": "Необычный первый ход, уводящий партию от теории.",
+    "body": "Некоторые из этих ходов — неплохое оружие для сюрприза, другие отдают центр или ослабляют короля. Против них чёрным обычно хватает простого: занять центр и развить фигуры.",
+    "list_label": "Примеры",
+    "list": [
+     [
+      "1.b4",
+      "Сокольского"
+     ],
+     [
+      "1.a3",
+      "Андерсена"
+     ],
+     [
+      "1.e3",
+      "Ван-т-Крейса"
+     ],
+     [
+      "1.d3",
+      "Мизеса"
+     ],
+     [
+      "1.g4",
+      "Гроба"
+     ],
+     [
+      "1.h4",
+      "Кадаша"
+     ],
+     [
+      "1.♘h3",
+      "Амара"
+     ],
+     [
+      "1.f3",
+      "Барнса"
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Сирек дебют",
+    "category": "Дебюттер",
+    "idea": "Партияны теориядан алып кететін ерекше алғашқы жүріс.",
+    "body": "Бұл жүрістердің кейбірі күтпеген қару ретінде жақсы, ал басқалары орталықты береді немесе патшаны әлсіретеді. Оларға қарсы қараларға қарапайым жол жеткілікті: орталықты алып, фигураларды шығару.",
+    "list_label": "Мысалдар",
+    "list": [
+     [
+      "1.b4",
+      "Сокольский"
+     ],
+     [
+      "1.a3",
+      "Андерсен"
+     ],
+     [
+      "1.e3",
+      "Ван-т-Крейс"
+     ],
+     [
+      "1.d3",
+      "Мизес"
+     ],
+     [
+      "1.g4",
+      "Гроб"
+     ],
+     [
+      "1.h4",
+      "Кадаш"
+     ],
+     [
+      "1.♘h3",
+      "Амар"
+     ],
+     [
+      "1.f3",
+      "Барнс"
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C1·1",
+   "hero": "queen",
+   "arrows": [],
+   "marks": [
+    "g4",
+    "e7",
+    "f6"
+   ],
+   "en": {
+    "title": "Material Advantage",
+    "category": "Material",
+    "idea": "More points on the board means a material advantage.",
+    "body": "Count with the usual scale: pawn 1, knight and bishop 3, rook 5, queen 9. Here White's queen (9) faces Black's knight and pawn (4), so White is five points up — usually enough to win.",
+    "tips": [
+     [
+      "When you are ahead",
+      [
+       "Trade pieces, keep pawns",
+       "Take away their tricks first",
+       "No rush: improve every piece"
+      ]
+     ],
+     [
+      "When you are behind",
+      [
+       "Keep pieces on, stir things up",
+       "Stay active, never just wait",
+       "Trade pawns to save a draw"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Материальный перевес",
+    "category": "Материал",
+    "idea": "Больше очков на доске — значит, у вас материальный перевес.",
+    "body": "Считайте по привычной шкале: пешка 1, конь и слон 3, ладья 5, ферзь 9. Здесь у белых ферзь (9) против коня и пешки чёрных (4) — перевес в пять очков, обычно этого хватает для победы.",
+    "tips": [
+     [
+      "Если вы впереди",
+      [
+       "Меняйте фигуры, а не пешки",
+       "Сначала уберите ловушки",
+       "Не спешите: улучшайте фигуры"
+      ]
+     ],
+     [
+      "Если вы позади",
+      [
+       "Сохраняйте фигуры, обостряйте",
+       "Будьте активны, не ждите",
+       "Меняйте пешки ради ничьей"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Материалдық артықшылық",
+    "category": "Материал",
+    "idea": "Тақтада ұпайың көп болса — материалдық артықшылық сенде.",
+    "body": "Әдеттегі шкаламен сана: пешка 1, ат пен піл 3, тура 5, уәзір 9. Мұнда ақтардың уәзірі (9) қаралардың аты мен пешкасына (4) қарсы тұр — бес ұпай артық, бұл әдетте жеңіске жетеді.",
+    "tips": [
+     [
+      "Алда болсаң",
+      [
+       "Пешканы емес, фигураны айырбаста",
+       "Алдымен қарсылас тұзағын жап",
+       "Асықпа: әр фигураны жақсарт"
+      ]
+     ],
+     [
+      "Артта болсаң",
+      [
+       "Фигураларды сақта, ойынды шиеленістір",
+       "Белсенді бол, күтіп отырма",
+       "Тең ойын үшін пешкаларды айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·3",
+   "hero": "rook",
+   "arrows": [
+    [
+     "d3",
+     "d6"
+    ]
+   ],
+   "marks": [],
+   "en": {
+    "title": "Connected Rooks",
+    "category": "Rooks",
+    "idea": "Two rooks on one line, nothing between them: they guard each other.",
+    "body": "On d6 and d3 the white rooks protect each other, so the black queen finds no loose target. A pair of rooks does the most damage along an open file or deep in the opponent's camp.",
+    "tips": [
+     [
+      "With connected rooks",
+      [
+       "Double them on an open file",
+       "Break into the 7th rank together"
+      ]
+     ],
+     [
+      "Against them",
+      [
+       "Cut the line: block it or chase one rook",
+       "Offer a trade of one rook"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Связанные ладьи",
+    "category": "Ладьи",
+    "idea": "Две ладьи на одной линии без фигур между ними защищают друг друга.",
+    "body": "На d6 и d3 белые ладьи прикрывают друг друга, и чёрному ферзю не на что напасть. Пара ладей опаснее всего на открытой линии или в лагере соперника.",
+    "tips": [
+     [
+      "Со связанными ладьями",
+      [
+       "Сдвойте их на открытой линии",
+       "Вторгайтесь вместе на 7-ю"
+      ]
+     ],
+     [
+      "Против них",
+      [
+       "Разорвите линию: перекройте или прогоните ладью",
+       "Предложите размен одной ладьи"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Байланысқан туралар",
+    "category": "Туралар",
+    "idea": "Бір сызықта, араларында фигура жоқ екі тура бірін-бірі қорғайды.",
+    "body": "d6 пен d3-тегі ақ туралар бірін-бірі қорғап тұр, сондықтан қара уәзірге оңай нысана жоқ. Жұп туралар ашық сызықта немесе қарсылас лагерінде ең қауіпті.",
+    "tips": [
+     [
+      "Байланысқан туралармен",
+      [
+       "Оларды ашық сызықта қосарла",
+       "7-горизонтальға бірге кір"
+      ]
+     ],
+     [
+      "Оларға қарсы",
+      [
+       "Сызықты үз: жап немесе бір тураны қу",
+       "Бір тураны айырбастауды ұсын"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·5",
+   "hero": "rook",
+   "arrows": [
+    [
+     "a1",
+     "e1"
+    ]
+   ],
+   "marks": [
+    "c8"
+   ],
+   "en": {
+    "title": "Non-Connected Rooks",
+    "category": "Rooks",
+    "idea": "A piece stands between the rooks, so they can't help each other.",
+    "body": "Black's bishop on c8 cuts the a8-rook off from the e8-rook. White uses the moment: 1.♖ae1 challenges the open e-file, where the e8-rook has no partner behind it.",
+    "tips": [
+     [
+      "Against loose rooks",
+      [
+       "Hit the rook that has no backup",
+       "Grab the open file first"
+      ]
+     ],
+     [
+      "If yours are loose",
+      [
+       "Finish development so they meet",
+       "No time? Give each its own open file"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Несвязанные ладьи",
+    "category": "Ладьи",
+    "idea": "Между ладьями стоит фигура, и они не могут помочь друг другу.",
+    "body": "Чёрный слон c8 отрезает ладью a8 от ладьи e8. Белые пользуются моментом: 1.♖ae1 оспаривает открытую линию «e», где у ладьи e8 нет напарника.",
+    "tips": [
+     [
+      "Против несвязанных ладей",
+      [
+       "Бейте ладью без поддержки",
+       "Первыми займите открытую линию"
+      ]
+     ],
+     [
+      "Если ваши не связаны",
+      [
+       "Закончите развитие, чтобы их соединить",
+       "Нет времени? Каждой — свою линию"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Байланыспаған туралар",
+    "category": "Туралар",
+    "idea": "Туралардың арасында фигура тұр, сондықтан олар бір-біріне көмектесе алмайды.",
+    "body": "c8-дегі қара піл a8 турасын e8 турасынан бөліп тұр. Ақтар сәтті пайдаланады: 1.♖ae1 ашық «e» сызығына таласады, ал e8 турасының серігі жоқ.",
+    "tips": [
+     [
+      "Бос тұрған тураларға қарсы",
+      [
+       "Қолдауы жоқ тураға шабуыл жаса",
+       "Ашық сызықты бірінші ал"
+      ]
+     ],
+     [
+      "Өз тураларың бос болса",
+      [
+       "Оларды қосу үшін фигураларды шығар",
+       "Уақыт жоқ па? Әрқайсысына ашық сызық"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C4·3",
+   "hero": "king",
+   "arrows": [],
+   "marks": [
+    "e8"
+   ],
+   "en": {
+    "title": "King Not Yet Castled",
+    "category": "King safety",
+    "idea": "A king left in the centre is a target.",
+    "body": "Black's king still sits on e8, while White's pieces are out and the rooks already stand on b1 and e1. Once White breaks open the centre, every line can lead straight to the black king.",
+    "tips": [
+     [
+      "Against an uncastled king",
+      [
+       "Open the centre with pawn breaks",
+       "Stop castling: control its squares",
+       "Bring every piece into play"
+      ]
+     ],
+     [
+      "If yours is uncastled",
+      [
+       "Castle before trouble starts",
+       "Keep the centre closed till then"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Король не рокирован",
+    "category": "Безопасность короля",
+    "idea": "Король, оставшийся в центре, — мишень.",
+    "body": "Чёрный король всё ещё на e8, а белые фигуры уже развиты, и ладьи стоят на b1 и e1. Стоит белым вскрыть центр — и любая линия может привести прямо к чёрному королю.",
+    "tips": [
+     [
+      "Против нерокированного короля",
+      [
+       "Вскрывайте центр пешечными ударами",
+       "Мешайте рокировке: держите её поля",
+       "Вводите в игру все фигуры"
+      ]
+     ],
+     [
+      "Если ваш не рокирован",
+      [
+       "Рокируйте, пока не поздно",
+       "До тех пор держите центр закрытым"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патша рокировка жасамаған",
+    "category": "Патша қауіпсіздігі",
+    "idea": "Орталықта қалған патша — нысана.",
+    "body": "Қара патша әлі e8-де, ал ақтардың фигуралары шығып қойған, туралары b1 мен e1-де тұр. Ақтар орталықты ашса болды, кез келген сызық тура қара патшаға апаруы мүмкін.",
+    "tips": [
+     [
+      "Рокировка жасамаған патшаға қарсы",
+      [
+       "Орталықты пешка соққысымен аш",
+       "Рокировкаға кедергі жаса",
+       "Барлық фигураны ойынға қос"
+      ]
+     ],
+     [
+      "Өз патшаң орталықта болса",
+      [
+       "Қауіп туғанша рокировка жаса",
+       "Оған дейін орталықты жабық ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D1·2",
+   "hero": "knight",
+   "arrows": [],
+   "marks": [
+    "c4",
+    "c3",
+    "e3",
+    "f3",
+    "e2",
+    "d1"
+   ],
+   "en": {
+    "title": "Lead in Development",
+    "category": "Development",
+    "idea": "More pieces in the game than your opponent: a lead in development.",
+    "body": "White has five pieces out, a castled king and a rook on the d-file. Black still keeps the queen, the c8-bishop and both rooks at home, with the king in the centre. White must act before Black catches up.",
+    "tips": [
+     [
+      "When you are ahead",
+      [
+       "Act now: the lead fades",
+       "Open the position",
+       "Avoid trades that help them"
+      ]
+     ],
+     [
+      "When you are behind",
+      [
+       "Keep the position closed",
+       "Trade their best piece",
+       "Finish developing, then castle"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Перевес в развитии",
+    "category": "Развитие",
+    "idea": "У вас в игре больше фигур, чем у соперника, — это перевес в развитии.",
+    "body": "У белых развиты пять фигур, король рокирован, ладья на линии «d». У чёрных ферзь, слон c8 и обе ладьи ещё дома, а король в центре. Белым надо действовать, пока чёрные не догнали.",
+    "tips": [
+     [
+      "Если вы впереди",
+      [
+       "Действуйте сразу",
+       "Вскрывайте позицию",
+       "Не меняйте фигуры зря"
+      ]
+     ],
+     [
+      "Если вы отстаёте",
+      [
+       "Держите позицию закрытой",
+       "Меняйте их лучшую фигуру",
+       "Развейтесь и рокируйте"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Дамудағы басымдық",
+    "category": "Даму",
+    "idea": "Ойындағы фигураларың қарсыластан көп — бұл дамудағы басымдық.",
+    "body": "Ақтардың бес фигурасы шыққан, патшасы рокировка жасаған, турасы «d» сызығында. Қаралардың уәзірі, c8 пілі мен екі турасы әлі орнында, патшасы орталықта. Ақтар қаралар қуып жеткенше әрекет етуі керек.",
+    "tips": [
+     [
+      "Алда болсаң",
+      [
+       "Дереу әрекет ет",
+       "Позицияны аш",
+       "Артық айырбас жасама"
+      ]
+     ],
+     [
+      "Артта болсаң",
+      [
+       "Позицияны жабық ұста",
+       "Оның ең мықты фигурасын айырбаста",
+       "Фигураларды шығарып, рокировка жаса"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D2·1",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "g2",
+     "g4"
+    ]
+   ],
+   "marks": [
+    "h5"
+   ],
+   "en": {
+    "title": "Pieces with Few Escape Squares",
+    "category": "Tactics",
+    "idea": "A piece with nowhere to run is a target.",
+    "body": "Black's knight on h5 is boxed in: f6 and g7 hold its own pawns, the bishop covers f4 and the h2-pawn covers g3. 1.g4 attacks the knight and it cannot be saved.",
+    "tips": [
+     [
+      "Hunting a stuck piece",
+      [
+       "Look for pieces on the edge",
+       "Take the last square, then attack"
+      ]
+     ],
+     [
+      "If yours is stuck",
+      [
+       "Give it an exit in time",
+       "Trade it, or give a pawn to free it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Фигура без отступления",
+    "category": "Тактика",
+    "idea": "Фигура, которой некуда уйти, — мишень.",
+    "body": "Чёрный конь h5 зажат: на f6 и g7 стоят его же пешки, поле f4 держит слон, а g3 — пешка h2. Ход 1.g4 нападает на коня, и спасти его уже нельзя.",
+    "tips": [
+     [
+      "Охота на зажатую фигуру",
+      [
+       "Ищите фигуры на краю доски",
+       "Отнимите последнее поле — и атакуйте"
+      ]
+     ],
+     [
+      "Если ваша зажата",
+      [
+       "Вовремя дайте ей выход",
+       "Разменяйте её или отдайте пешку"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Шегінер жері аз фигура",
+    "category": "Тактика",
+    "idea": "Қашар жері жоқ фигура — нысана.",
+    "body": "h5-тегі қара ат қамалып қалған: f6 пен g7-де өз пешкалары тұр, f4-ті піл, ал g3-ті h2 пешкасы бақылайды. 1.g4 атқа шабуыл жасайды, оны құтқару мүмкін емес.",
+    "tips": [
+     [
+      "Қамалған фигураны аулау",
+      [
+       "Тақта шетіндегі фигураларды ізде",
+       "Соңғы шаршыны ал да, шабуыл жаса"
+      ]
+     ],
+     [
+      "Өз фигураң қамалса",
+      [
+       "Оған уақытында жол аш",
+       "Айырбаста немесе пешка бер"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
