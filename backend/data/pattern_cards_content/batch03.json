@@ -1,0 +1,960 @@
+{
+ "_note": "Batch 03: last 12 Ivory cards (endgames, saving resources, first mates). Our own wording (no Chess Wisdom text). Moves engine-checked (Stockfish d20).",
+ "cards": [
+  {
+   "card_id": "I1·3",
+   "hero": "king",
+   "arrows": [
+    [
+     "h2",
+     "h3"
+    ]
+   ],
+   "marks": [
+    "h2",
+    "d5"
+   ],
+   "en": {
+    "title": "Luft for the King",
+    "category": "King safety",
+    "idea": "Give your king a window before the back rank turns into a trap.",
+    "body": "Grabbing the bishop at once fails: 1.♖xd5? ♛xd5! 2.♖xd5 ♜e1+ 3.♕xe1 ♜xe1#. First 1.h3 opens h2 for the king, and only then is the d5-bishop really in trouble.",
+    "tips": [
+     [
+      "When to make luft",
+      [
+       "When only your king guards the back rank",
+       "Before the heavy pieces come off"
+      ]
+     ],
+     [
+      "Which pawn",
+      [
+       "The h-pawn usually weakens the least",
+       "Don't leave holes next to the king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Форточка для короля",
+    "category": "Безопасность короля",
+    "idea": "Дайте королю форточку, пока последняя горизонталь не стала ловушкой.",
+    "body": "Сразу брать слона нельзя: 1.♖xd5? ♛xd5! 2.♖xd5 ♜e1+ 3.♕xe1 ♜xe1#. Сначала 1.h3 освобождает поле h2 для короля, и только после этого слону d5 действительно грозит опасность.",
+    "tips": [
+     [
+      "Когда делать форточку",
+      [
+       "Когда последний ряд охраняет только король",
+       "До размена тяжёлых фигур"
+      ]
+     ],
+     [
+      "Какой пешкой",
+      [
+       "Пешка h обычно ослабляет меньше всего",
+       "Не оставляйте дыр рядом с королём"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патшаға желдеткіш",
+    "category": "Патша қауіпсіздігі",
+    "idea": "Соңғы қатар тұзаққа айналмай тұрып, патшаға желдеткіш аш.",
+    "body": "Пілді бірден алуға болмайды: 1.♖xd5? ♛xd5! 2.♖xd5 ♜e1+ 3.♕xe1 ♜xe1#. Алдымен 1.h3 патшаға h2 шаршысын босатады, тек содан кейін ғана d5-тегі піл шынымен қауіпте қалады.",
+    "tips": [
+     [
+      "Желдеткішті қашан ашу керек",
+      [
+       "Соңғы қатарды тек патша қорғағанда",
+       "Ауыр фигуралар айырбасталмай тұрып"
+      ]
+     ],
+     [
+      "Қай пешкамен",
+      [
+       "Әдетте h-пешка ең аз әлсіретеді",
+       "Патшаның жанында тесік қалдырма"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·6",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h5",
+     "e8"
+    ]
+   ],
+   "marks": [
+    "g8",
+    "h7"
+   ],
+   "en": {
+    "title": "Perpetual Check",
+    "category": "Saving the game",
+    "idea": "Even in a lost position, an endless chain of checks can save the draw.",
+    "body": "Black is far better, but the king on g8 has little cover. 1.♕e8+ ♚h7 2.♕h5+ ♚g8 3.♕e8+ and the checks never run out. Black cannot hide, so the game is drawn.",
+    "tips": [
+     [
+      "Finding it",
+      [
+       "Look for a king with few safe squares",
+       "Make sure every check can be repeated"
+      ]
+     ],
+     [
+      "Avoiding it",
+      [
+       "Keep a piece ready to block checks",
+       "Don't strip your king of pawn cover"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Вечный шах",
+    "category": "Спасение партии",
+    "idea": "Даже в проигранной позиции бесконечные шахи могут спасти ничью.",
+    "body": "У чёрных большой перевес, но у короля g8 мало защитников. 1.♕e8+ ♚h7 2.♕h5+ ♚g8 3.♕e8+ — и шахи не кончаются. Укрыться чёрным негде, поэтому ничья.",
+    "tips": [
+     [
+      "Как найти",
+      [
+       "Ищите короля, у которого мало полей",
+       "Проверьте, можно ли повторять каждый шах"
+      ]
+     ],
+     [
+      "Как избежать",
+      [
+       "Держите фигуру, чтобы закрываться от шахов",
+       "Не оставляйте короля без пешечного прикрытия"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Мәңгілік шах",
+    "category": "Партияны құтқару",
+    "idea": "Ұтылып жатсаң да, шексіз шахтар тең ойынды сақтап қала алады.",
+    "body": "Қараның артықшылығы зор, бірақ g8-дегі патшаны қорғайтын фигура аз. 1.♕e8+ ♚h7 2.♕h5+ ♚g8 3.♕e8+ — шахтар тоқтамайды. Қараның тығылатын жері жоқ, сондықтан тең ойын.",
+    "tips": [
+     [
+      "Қалай табу керек",
+      [
+       "Қашатын шаршысы аз патшаны ізде",
+       "Әр шахты қайталауға бола ма, тексер"
+      ]
+     ],
+     [
+      "Қалай болдырмау керек",
+      [
+       "Шахтан жабылатын фигураны дайын ұста",
+       "Патшаны пешкаларсыз қалдырма"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·9",
+   "hero": "queen",
+   "arrows": [
+    [
+     "b3",
+     "h3"
+    ]
+   ],
+   "marks": [
+    "h7",
+    "g8"
+   ],
+   "en": {
+    "title": "Threefold Repetition",
+    "category": "Saving the game",
+    "idea": "The same position three times with the same side to move: either player may claim a draw.",
+    "body": "Black is better, so White aims for a repeat. 1.♕h3+ ♜h5 2.♕b3 threatens ♕g8#, and Black's best is to go back with 2…♜d5. Then 3.♕h3+ again, and the position keeps returning.",
+    "tips": [
+     [
+      "Claiming it",
+      [
+       "The moves in between don't have to match",
+       "Same pieces, same squares, same side to move"
+      ]
+     ],
+     [
+      "When you are better",
+      [
+       "Change the position before the third time",
+       "Keep track of positions you have seen"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Троекратное повторение",
+    "category": "Спасение партии",
+    "idea": "Одна и та же позиция трижды при той же очереди хода — любой игрок может потребовать ничью.",
+    "body": "У чёрных перевес, поэтому белые идут на повторение. 1.♕h3+ ♜h5 2.♕b3 грозит ♕g8#, и лучшее для чёрных — вернуться 2…♜d5. Затем снова 3.♕h3+, и позиция повторяется.",
+    "tips": [
+     [
+      "Как потребовать",
+      [
+       "Ходы между повторами могут быть разными",
+       "Те же фигуры, те же поля, та же очередь хода"
+      ]
+     ],
+     [
+      "Когда вы лучше",
+      [
+       "Меняйте позицию до третьего повтора",
+       "Следите за позициями, которые уже были"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Үш рет қайталау",
+    "category": "Партияны құтқару",
+    "idea": "Бір позиция үш рет қайталанып, жүріс кезегі сол жақта болса, кез келген ойыншы тең ойынды талап ете алады.",
+    "body": "Қараның артықшылығы бар, сондықтан ақ қайталауға барады. 1.♕h3+ ♜h5 2.♕b3 ♕g8# қаупін төндіреді, ал қара үшін ең жақсысы — 2…♜d5 қайту. Сосын тағы 3.♕h3+, позиция қайталана береді.",
+    "tips": [
+     [
+      "Қалай талап ету керек",
+      [
+       "Арадағы жүрістер әртүрлі болуы мүмкін",
+       "Сол фигуралар, сол шаршылар, сол жүріс кезегі"
+      ]
+     ],
+     [
+      "Артықшылығың болса",
+      [
+       "Үшінші қайталауға дейін позицияны өзгерт",
+       "Болған позицияларды қадағала"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·11",
+   "hero": "rook",
+   "arrows": [
+    [
+     "h8",
+     "a8"
+    ]
+   ],
+   "marks": [
+    "h1"
+   ],
+   "en": {
+    "title": "Stalemate",
+    "category": "Saving the game",
+    "idea": "No legal move and no check: the game ends in a draw on the spot.",
+    "body": "Black is winning easily, but 1.♖a8+! sets a trap. The king has to take, 1…♚xa8, and now White has no legal move: the queen has the king on h1 boxed in. Stalemate, a draw.",
+    "tips": [
+     [
+      "Saving with stalemate",
+      [
+       "Get rid of your last pieces that can move",
+       "Look for a king with no squares"
+      ]
+     ],
+     [
+      "When you are winning",
+      [
+       "Always leave the enemy king a move",
+       "Watch for desperate sacrifices"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пат",
+    "category": "Спасение партии",
+    "idea": "Ходов нет, а шаха тоже нет — партия сразу заканчивается вничью.",
+    "body": "Чёрные легко выигрывают, но 1.♖a8+! ставит ловушку. Король обязан взять: 1…♚xa8, и у белых не остаётся ходов — ферзь запер короля h1. Пат, ничья.",
+    "tips": [
+     [
+      "Спасение патом",
+      [
+       "Избавьтесь от последних фигур, которые могут ходить",
+       "Ищите положение, где королю некуда идти"
+      ]
+     ],
+     [
+      "Когда выигрываете",
+      [
+       "Всегда оставляйте чужому королю ход",
+       "Остерегайтесь отчаянных жертв"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пат",
+    "category": "Партияны құтқару",
+    "idea": "Жүріс жоқ, шах та жоқ — партия бірден тең аяқталады.",
+    "body": "Қара оңай жеңіп жатыр, бірақ 1.♖a8+! тұзақ құрады. Патша алуға мәжбүр: 1…♚xa8, енді ақтың бірде-бір жүрісі қалмайды — уәзір h1-дегі патшаны қамап тастаған. Пат, тең ойын.",
+    "tips": [
+     [
+      "Патпен құтылу",
+      [
+       "Жүре алатын соңғы фигураларыңнан арыл",
+       "Патшаның баратын жері жоқ жағдайды ізде"
+      ]
+     ],
+     [
+      "Жеңіп жатқанда",
+      [
+       "Қарсылас патшасына әрқашан жүріс қалдыр",
+       "Шарасыз құрбандықтардан сақ бол"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·12",
+   "hero": "king",
+   "arrows": [
+    [
+     "e5",
+     "d4"
+    ]
+   ],
+   "marks": [
+    "a4",
+    "a1",
+    "d1",
+    "d4"
+   ],
+   "en": {
+    "title": "King Inside the Square",
+    "category": "Endgame",
+    "idea": "Draw a square from the pawn to its promotion rank: if your king can step in, it catches the pawn.",
+    "body": "The a4-pawn's square runs a4–a1–d1–d4. 1.♔d4 steps inside, and the king arrives in time: 1…a3 2.♔c3 a2 3.♔b2 and the pawn is lost. With Black to move, 1…a3 would win the race.",
+    "tips": [
+     [
+      "Drawing the square",
+      [
+       "Count from the pawn to the last rank",
+       "A pawn on its first square can move two: start one rank higher"
+      ]
+     ],
+     [
+      "Using it",
+      [
+       "Step in with your very first move",
+       "Check it before trading into a pawn ending"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Король в квадрате",
+    "category": "Эндшпиль",
+    "idea": "Постройте квадрат от пешки до поля превращения: если король может в него войти, он догонит пешку.",
+    "body": "Квадрат пешки a4 — это a4–a1–d1–d4. 1.♔d4 входит в него, и король успевает: 1…a3 2.♔c3 a2 3.♔b2, пешка гибнет. Если бы ход был за чёрными, 1…a3 выиграло бы гонку.",
+    "tips": [
+     [
+      "Как строить квадрат",
+      [
+       "Считайте от пешки до последней горизонтали",
+       "Пешка с начального поля ходит на два: начинайте на ряд выше"
+      ]
+     ],
+     [
+      "Как пользоваться",
+      [
+       "Входите в квадрат первым же ходом",
+       "Проверяйте его перед разменом в пешечный эндшпиль"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Квадрат ішіндегі патша",
+    "category": "Эндшпиль",
+    "idea": "Пешкадан айналу шаршысына дейін квадрат сыз: патша оған кіре алса, пешканы қуып жетеді.",
+    "body": "a4 пешкасының квадраты — a4–a1–d1–d4. 1.♔d4 оның ішіне кіреді, патша үлгереді: 1…a3 2.♔c3 a2 3.♔b2, пешка құриды. Егер жүріс қарада болса, 1…a3 жарысты ұтар еді.",
+    "tips": [
+     [
+      "Квадратты қалай сызу керек",
+      [
+       "Пешкадан соңғы қатарға дейін сана",
+       "Бастапқы шаршыдағы пешка екі жүреді: бір қатар жоғарыдан баста"
+      ]
+     ],
+     [
+      "Қалай пайдалану керек",
+      [
+       "Квадратқа бірінші жүрістен кір",
+       "Пешкалы эндшпильге айырбастар алдында тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J1·1",
+   "hero": "knight",
+   "arrows": [
+    [
+     "f3",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "d1",
+    "f7"
+   ],
+   "en": {
+    "title": "Légal's Mate",
+    "category": "Checkmate",
+    "idea": "Give up the queen when the minor pieces can mate the king in its own camp.",
+    "body": "The f3-knight looks pinned, but 1.♘xe5! ignores it. If Black grabs the queen, 1…♝xd1?, then 2.♗xf7+ ♚e7 3.♘d5#. After the calmer 1…dxe5 2.♕xh5 White is simply a pawn up.",
+    "tips": [
+     [
+      "The mating net",
+      [
+       "The bishop checks on f7, the knights shut the door",
+       "Black's own pieces block the king"
+      ]
+     ],
+     [
+      "Avoiding it",
+      [
+       "Count the checks before taking a queen",
+       "Ask why your opponent is giving the queen away"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Легаля",
+    "category": "Мат",
+    "idea": "Отдайте ферзя, если лёгкие фигуры могут заматовать короля в его же лагере.",
+    "body": "Конь f3 вроде бы связан, но 1.♘xe5! не обращает на это внимания. Если чёрные заберут ферзя, 1…♝xd1?, то 2.♗xf7+ ♚e7 3.♘d5#. После более спокойного 1…dxe5 2.♕xh5 у белых просто лишняя пешка.",
+    "tips": [
+     [
+      "Матовая сеть",
+      [
+       "Слон шахует с f7, кони закрывают поля",
+       "Чёрные фигуры мешают своему королю"
+      ]
+     ],
+     [
+      "Как избежать",
+      [
+       "Прежде чем брать ферзя, посчитайте шахи",
+       "Спросите себя, зачем соперник отдаёт ферзя"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Легаль маты",
+    "category": "Мат",
+    "idea": "Жеңіл фигуралар патшаны өз лагерінде мат қыла алса, уәзірді бер.",
+    "body": "f3-тегі ат байлаулы сияқты, бірақ 1.♘xe5! оған қарамайды. Егер қара уәзірді алса, 1…♝xd1?, онда 2.♗xf7+ ♚e7 3.♘d5#. Сабырлырақ 1…dxe5 2.♕xh5 жүрістерінен кейін ақта бір артық пешка қалады.",
+    "tips": [
+     [
+      "Мат торы",
+      [
+       "Піл f7-ден шах береді, аттар шаршыларды жабады",
+       "Қараның өз фигуралары патшасына кедергі"
+      ]
+     ],
+     [
+      "Қалай болдырмау керек",
+      [
+       "Уәзірді алмас бұрын шахтарды сана",
+       "Қарсылас уәзірді неге беріп жатыр, ойлан"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J1·2",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h5",
+     "f7"
+    ]
+   ],
+   "marks": [
+    "f7"
+   ],
+   "en": {
+    "title": "Scholar's Mate",
+    "category": "Checkmate",
+    "idea": "Queen and bishop team up on f7, the weakest square next to an uncastled king.",
+    "body": "After 1.e4 e5 2.♕h5 ♞c6 3.♗c4 ♞f6?? Black hits the queen but forgets about f7. 4.♕xf7#: the bishop guards the queen, and the king has nowhere to go.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Queen on f7 (or f2 when Black does it)",
+       "Bishop backing it up on the diagonal"
+      ]
+     ],
+     [
+      "Stopping it",
+      [
+       "Cover f7 with 3…g6 or 3…♛e7",
+       "Develop and castle early"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Детский мат",
+    "category": "Мат",
+    "idea": "Ферзь и слон вместе бьют по f7 — самому слабому полю рядом с нерокированным королём.",
+    "body": "После 1.e4 e5 2.♕h5 ♞c6 3.♗c4 ♞f6?? чёрные нападают на ферзя, но забывают про f7. 4.♕xf7# — слон защищает ферзя, и королю некуда уйти.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ферзь на f7 (у чёрных — на f2)",
+       "Слон поддерживает его по диагонали"
+      ]
+     ],
+     [
+      "Как защититься",
+      [
+       "Закройте f7: 3…g6 или 3…♛e7",
+       "Развивайте фигуры и рокируйте пораньше"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Балалар маты",
+    "category": "Мат",
+    "idea": "Уәзір мен піл бірігіп f7-ге соғады — рокировка жасамаған патшаның жанындағы ең әлсіз шаршы.",
+    "body": "1.e4 e5 2.♕h5 ♞c6 3.♗c4 ♞f6?? жүрістерінен кейін қара уәзірге шабуыл жасайды, бірақ f7-ді ұмытады. 4.♕xf7# — піл уәзірді қорғайды, ал патшаның баратын жері жоқ.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Уәзір f7-де (қарада — f2-де)",
+       "Піл оны диагональ бойымен қорғайды"
+      ]
+     ],
+     [
+      "Қалай қорғану керек",
+      [
+       "f7-ді жап: 3…g6 немесе 3…♛e7",
+       "Фигураларды дамытып, ертерек рокировка жаса"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·1",
+   "hero": "rook",
+   "arrows": [
+    [
+     "b6",
+     "b8"
+    ]
+   ],
+   "marks": [
+    "f8"
+   ],
+   "en": {
+    "title": "Ladder Mate",
+    "category": "Checkmate",
+    "idea": "Two rooks take turns giving check and push the king to the edge, one rank at a time.",
+    "body": "The rook on a7 already seals off the seventh rank. 1.♖b8# checks along the eighth, and the king has no square left. Before this, the two rooks climbed the board in the same way, rank by rank.",
+    "tips": [
+     [
+      "How to climb",
+      [
+       "One rook holds a rank, the other checks on the next",
+       "Keep both rooks far from the enemy king"
+      ]
+     ],
+     [
+      "Works with",
+      [
+       "Two rooks",
+       "A queen and a rook"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Линейный мат",
+    "category": "Мат",
+    "idea": "Две ладьи по очереди дают шахи и оттесняют короля к краю доски, ряд за рядом.",
+    "body": "Ладья a7 уже отрезала седьмую горизонталь. 1.♖b8# даёт шах по восьмой, и у короля не остаётся полей. До этого ладьи точно так же поднимались по доске, по одному ряду за раз.",
+    "tips": [
+     [
+      "Как подниматься",
+      [
+       "Одна ладья держит ряд, другая шахует на следующем",
+       "Держите ладьи подальше от чужого короля"
+      ]
+     ],
+     [
+      "Работает с",
+      [
+       "Двумя ладьями",
+       "Ферзём и ладьёй"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Сатылы мат",
+    "category": "Мат",
+    "idea": "Екі тура кезектесіп шах беріп, патшаны қатар-қатармен тақта шетіне ығыстырады.",
+    "body": "a7-дегі тура жетінші қатарды кесіп тастаған. 1.♖b8# сегізінші қатар бойымен шах береді, патшаның баратын шаршысы қалмайды. Бұған дейін туралар тақта бойымен дәл осылай, бір-бір қатардан көтерілген.",
+    "tips": [
+     [
+      "Қалай көтерілу керек",
+      [
+       "Бір тура қатарды ұстайды, екіншісі келесі қатарда шах береді",
+       "Екі тураны да қарсылас патшасынан алыс ұста"
+      ]
+     ],
+     [
+      "Немен жұмыс істейді",
+      [
+       "Екі тура",
+       "Уәзір мен тура"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·2",
+   "hero": "rook",
+   "arrows": [
+    [
+     "g6",
+     "h6"
+    ]
+   ],
+   "marks": [
+    "h8"
+   ],
+   "en": {
+    "title": "Box Mate",
+    "category": "Checkmate",
+    "idea": "Rook and king squeeze the enemy king into a shrinking area until it is mated.",
+    "body": "The black king is stuck in the corner, and the white king takes away g7 and g8. 1.♖h6# checks down the h-file, and there is nowhere left to run.",
+    "tips": [
+     [
+      "The squeeze",
+      [
+       "Cut the king off along a line with the rook",
+       "Bring your own king closer"
+      ]
+     ],
+     [
+      "Careful",
+      [
+       "Keep the rook away from the enemy king",
+       "Leave the king a move: avoid stalemate"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат в коробке",
+    "category": "Мат",
+    "idea": "Ладья и король загоняют чужого короля во всё меньшую область, пока не поставят мат.",
+    "body": "Чёрный король застрял в углу, а белый король отнимает поля g7 и g8. 1.♖h6# — шах по вертикали h, и бежать больше некуда.",
+    "tips": [
+     [
+      "Сжатие",
+      [
+       "Отрезайте короля ладьёй по линии",
+       "Подводите своего короля ближе"
+      ]
+     ],
+     [
+      "Осторожно",
+      [
+       "Не ставьте ладью рядом с чужим королём",
+       "Оставляйте королю ход — не допускайте пата"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "«Қорап» маты",
+    "category": "Мат",
+    "idea": "Тура мен патша қарсылас патшасын барған сайын тарылатын аймаққа қамап, мат қояды.",
+    "body": "Қара патша бұрышта қамалып қалған, ал ақ патша g7 және g8 шаршыларын алып тұр. 1.♖h6# — h-сызық бойымен шах, қашатын жер қалмады.",
+    "tips": [
+     [
+      "Қысу",
+      [
+       "Патшаны турамен сызық бойымен кесіп таста",
+       "Өз патшаңды жақындат"
+      ]
+     ],
+     [
+      "Абай бол",
+      [
+       "Тураны қарсылас патшасының жанына қойма",
+       "Патшаға жүріс қалдыр — патқа жол берме"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J4·7",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h7",
+     "d7"
+    ]
+   ],
+   "marks": [
+    "d8"
+   ],
+   "en": {
+    "title": "Kiss of Death Mate",
+    "category": "Checkmate",
+    "idea": "The queen mates from right next to the king, with a friend guarding her.",
+    "body": "1.♕d7# lands next to the black king. The white king on d6 protects the queen, so she can't be taken, and every escape square is covered.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Queen touching the enemy king",
+       "Another piece guarding the queen"
+      ]
+     ],
+     [
+      "Typical helpers",
+      [
+       "Your own king",
+       "A pawn or a knight"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат «поцелуй смерти»",
+    "category": "Мат",
+    "idea": "Ферзь ставит мат вплотную к королю под защитой другой фигуры.",
+    "body": "1.♕d7# — ферзь встаёт рядом с чёрным королём. Король d6 защищает ферзя, взять его нельзя, а все поля отступления под боем.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ферзь вплотную к чужому королю",
+       "Другая фигура защищает ферзя"
+      ]
+     ],
+     [
+      "Обычные помощники",
+      [
+       "Ваш король",
+       "Пешка или конь"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "«Ажал сүйісі» маты",
+    "category": "Мат",
+    "idea": "Уәзір басқа фигураның қорғауымен патшаның дәл жанында мат қояды.",
+    "body": "1.♕d7# — уәзір қара патшаның жанына тұрады. d6-дағы патша уәзірді қорғайды, оны алуға болмайды, ал шегінетін шаршылардың бәрі бақылауда.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Уәзір қарсылас патшасының дәл жанында",
+       "Басқа фигура уәзірді қорғайды"
+      ]
+     ],
+     [
+      "Әдеттегі көмекшілер",
+      [
+       "Өз патшаң",
+       "Пешка немесе ат"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·3",
+   "hero": "rook",
+   "arrows": [
+    [
+     "f1",
+     "f8"
+    ]
+   ],
+   "marks": [
+    "b8"
+   ],
+   "en": {
+    "title": "Back Rank Mate",
+    "category": "Checkmate",
+    "idea": "A king walled in by its own pawns can be mated on its home rank.",
+    "body": "The pawns on a7, b7 and c7 lock in their own king. 1.♖f8# checks along the eighth rank, and nothing can block or capture. One free square would have saved Black.",
+    "tips": [
+     [
+      "Attacking",
+      [
+       "Look for kings with no luft",
+       "Remove the pieces guarding the back rank"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Make luft with a pawn move",
+       "Keep a rook or queen on the back rank"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат на последней горизонтали",
+    "category": "Мат",
+    "idea": "Короля, запертого своими пешками, можно заматовать на его первой горизонтали.",
+    "body": "Пешки a7, b7 и c7 заперли своего короля. 1.♖f8# — шах по восьмой горизонтали, закрыться или взять ладью нечем. Одно свободное поле спасло бы чёрных.",
+    "tips": [
+     [
+      "В атаке",
+      [
+       "Ищите королей без форточки",
+       "Уберите фигуры, охраняющие последний ряд"
+      ]
+     ],
+     [
+      "В защите",
+      [
+       "Сделайте форточку ходом пешки",
+       "Держите ладью или ферзя на последнем ряду"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Соңғы қатардағы мат",
+    "category": "Мат",
+    "idea": "Өз пешкалары қамаған патшаға бастапқы қатарында мат қоюға болады.",
+    "body": "a7, b7 және c7 пешкалары өз патшасын қамап тастаған. 1.♖f8# — сегізінші қатар бойымен шах, жабатын да, тураны алатын да фигура жоқ. Бір бос шаршы қараны құтқарар еді.",
+    "tips": [
+     [
+      "Шабуылда",
+      [
+       "Желдеткіші жоқ патшаларды ізде",
+       "Соңғы қатарды қорғайтын фигураларды алып таста"
+      ]
+     ],
+     [
+      "Қорғанда",
+      [
+       "Пешка жүрісімен желдеткіш аш",
+       "Соңғы қатарда тура немесе уәзір ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J1·3",
+   "hero": "queen",
+   "arrows": [
+    [
+     "d1",
+     "h5"
+    ]
+   ],
+   "marks": [
+    "e8"
+   ],
+   "en": {
+    "title": "Fool's Mate",
+    "category": "Checkmate",
+    "idea": "Loosening the pawns in front of your king can lose the game in a few moves.",
+    "body": "After 1.e4 f6? 2.d4 g5?? the h5–e8 diagonal is wide open. 3.♕h5#: the king is hemmed in by its own pieces. The shortest game of all goes the other way round: 1.f3 e5 2.g4 ♛h4#.",
+    "tips": [
+     [
+      "The lesson",
+      [
+       "Don't rush the f- and g-pawns early",
+       "Develop knights and bishops first"
+      ]
+     ],
+     [
+      "Spotting it",
+      [
+       "Look at the diagonal to the enemy king",
+       "Check which pawns have left it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Дурацкий мат",
+    "category": "Мат",
+    "idea": "Ослабив пешки перед своим королём, можно проиграть за пару ходов.",
+    "body": "После 1.e4 f6? 2.d4 g5?? диагональ h5–e8 открыта. 3.♕h5# — король зажат своими же фигурами. Самая короткая партия бывает и с другим цветом: 1.f3 e5 2.g4 ♛h4#.",
+    "tips": [
+     [
+      "Урок",
+      [
+       "Не спешите двигать пешки f и g",
+       "Сначала развивайте коней и слонов"
+      ]
+     ],
+     [
+      "Как заметить",
+      [
+       "Смотрите на диагональ к чужому королю",
+       "Проверьте, какие пешки её открыли"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ақымақ маты",
+    "category": "Мат",
+    "idea": "Патшаның алдындағы пешкаларды әлсіретсең, бірнеше жүрісте ұтылуың мүмкін.",
+    "body": "1.e4 f6? 2.d4 g5?? жүрістерінен кейін h5–e8 диагоналі ашық. 3.♕h5# — патша өз фигураларының арасында қысылып қалған. Ең қысқа партия басқа түспен де болады: 1.f3 e5 2.g4 ♛h4#.",
+    "tips": [
+     [
+      "Сабақ",
+      [
+       "f және g пешкаларын асығып жүрме",
+       "Алдымен аттар мен пілдерді дамыт"
+      ]
+     ],
+     [
+      "Қалай байқау керек",
+      [
+       "Қарсылас патшасына баратын диагональға қара",
+       "Оны қай пешкалар ашып бергенін тексер"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
