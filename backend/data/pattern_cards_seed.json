@@ -1,0 +1,1522 @@
+[
+ {
+  "card_id": "A1·1",
+  "group_code": "A1",
+  "seq": 1,
+  "level": "ivory",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+  "title_en": "King's Pawn Opening"
+ },
+ {
+  "card_id": "A1·2",
+  "group_code": "A1",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+  "title_en": "Queen's Pawn Opening"
+ },
+ {
+  "card_id": "A1·3",
+  "group_code": "A1",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+  "title_en": "Flank Opening"
+ },
+ {
+  "card_id": "A1·4",
+  "group_code": "A1",
+  "seq": 4,
+  "level": "ivory",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+  "title_en": "Irregular Opening"
+ },
+ {
+  "card_id": "A2·1",
+  "group_code": "A2",
+  "seq": 1,
+  "level": "gold",
+  "fen": "3r1k2/3bq1p1/1ppp3p/p7/4Q3/P4B1P/1PP2PP1/2R3K1",
+  "title_en": "Pawn Islands"
+ },
+ {
+  "card_id": "A2·2",
+  "group_code": "A2",
+  "seq": 2,
+  "level": "royal",
+  "fen": "r2q1rk1/p2n1p1p/3p1np1/1p1Pp3/1P2P3/PN3P1P/4N1P1/R2QR2K",
+  "title_en": "Pawn Chain Pointing to the Queenside"
+ },
+ {
+  "card_id": "A3·1",
+  "group_code": "A3",
+  "seq": 1,
+  "level": "gold",
+  "fen": "8/1p2k1pp/2p2p2/2p2P2/2P1PKP1/1P6/7P/8",
+  "title_en": "Non-Isolated Doubled Pawns"
+ },
+ {
+  "card_id": "A2·3",
+  "group_code": "A2",
+  "seq": 3,
+  "level": "royal",
+  "fen": "6k1/8/p3p1p1/5p1p/PP6/5PP1/7P/6K1",
+  "title_en": "Queenside Pawn Majority"
+ },
+ {
+  "card_id": "A2·4",
+  "group_code": "A2",
+  "seq": 4,
+  "level": "royal",
+  "fen": "2rq1rk1/pbnn1pp1/1p2p2p/3pP3/2pP4/2P1N3/PP1NBPPP/R2Q1RK1",
+  "title_en": "Pawn Chain Pointing to the Kingside"
+ },
+ {
+  "card_id": "A3·2",
+  "group_code": "A3",
+  "seq": 2,
+  "level": "gold",
+  "fen": "1r4k1/5qpp/5b2/1p1p4/3p4/1Q1N4/1P3PPP/3R2K1",
+  "title_en": "Isolated Doubled Pawns"
+ },
+ {
+  "card_id": "A2·5",
+  "group_code": "A2",
+  "seq": 5,
+  "level": "royal",
+  "fen": "5k2/p2n2pp/1p3p2/1P6/4P3/4BPP1/4K2P/8",
+  "title_en": "Kingside Pawn Majority"
+ },
+ {
+  "card_id": "A3·3",
+  "group_code": "A3",
+  "seq": 3,
+  "level": "gold",
+  "fen": "r1rqb1k1/p3np2/2p2bpp/3pN3/3P4/P1R1PN1P/2Q1BPP1/R5K1",
+  "title_en": "Backward Pawn"
+ },
+ {
+  "card_id": "A3·4",
+  "group_code": "A3",
+  "seq": 4,
+  "level": "gold",
+  "fen": "3r2k1/8/p5pb/1p1p1p2/8/P1P3P1/1PK4P/3R1B2",
+  "title_en": "Isolated Pawn"
+ },
+ {
+  "card_id": "A3·5",
+  "group_code": "A3",
+  "seq": 5,
+  "level": "royal",
+  "fen": "3r4/3r1ppk/p6p/2pp3P/8/1P3PP1/P2RP1K1/3R4",
+  "title_en": "Hanging Pawns"
+ },
+ {
+  "card_id": "A4·1",
+  "group_code": "A4",
+  "seq": 1,
+  "level": "royal",
+  "fen": "8/5k2/1p5p/2pP1P2/8/1P6/2P5/2K5",
+  "title_en": "Split Passed Pawns"
+ },
+ {
+  "card_id": "A4·2",
+  "group_code": "A4",
+  "seq": 2,
+  "level": "gold",
+  "fen": "8/8/3k2p1/7p/3K4/1P5P/6P1/8",
+  "title_en": "Outside Passed Pawn"
+ },
+ {
+  "card_id": "A4·3",
+  "group_code": "A4",
+  "seq": 3,
+  "level": "royal",
+  "fen": "r2q1rk1/p4pbp/1p4p1/3P4/8/6BP/PQ3PP1/3RR1K1",
+  "title_en": "Isolated Passed Pawn"
+ },
+ {
+  "card_id": "A4·4",
+  "group_code": "A4",
+  "seq": 4,
+  "level": "gold",
+  "fen": "8/5k2/8/8/p4Pp1/6P1/4K3/8",
+  "title_en": "Protected Passed Pawn"
+ },
+ {
+  "card_id": "A3·6",
+  "group_code": "A3",
+  "seq": 6,
+  "level": "royal",
+  "fen": "rnb1kb1r/pp2pppp/1qp2n2/3p4/3P1B2/P1N1P3/1PP2PPP/R2QKBNR",
+  "title_en": "Poisoned Pawn"
+ },
+ {
+  "card_id": "A4·5",
+  "group_code": "A4",
+  "seq": 5,
+  "level": "gold",
+  "fen": "r1r3k1/3q1pp1/6bp/p1P5/1p1P4/1P6/PB1QBPP1/2R2K2",
+  "title_en": "Connected Passed Pawns"
+ },
+ {
+  "card_id": "A4·6",
+  "group_code": "A4",
+  "seq": 6,
+  "level": "gold",
+  "fen": "3q2k1/r2P1pp1/pp5p/5Q2/P7/6P1/5P1P/3R2K1",
+  "title_en": "Advanced Passed Pawn"
+ },
+ {
+  "card_id": "A3·7",
+  "group_code": "A3",
+  "seq": 7,
+  "level": "royal",
+  "fen": "2n1b1k1/p1r2p1p/3q1Pp1/1p1P4/4B3/P3QP2/1B4KP/3R4",
+  "title_en": "Wedge Pawn"
+ },
+ {
+  "card_id": "A4·7",
+  "group_code": "A4",
+  "seq": 7,
+  "level": "noir",
+  "fen": "5K2/7P/8/8/3q4/8/8/1k6",
+  "title_en": "Rook's Pawn"
+ },
+ {
+  "card_id": "A5·1",
+  "group_code": "A5",
+  "seq": 1,
+  "level": "noir",
+  "fen": "8/8/3k4/3rb3/5n2/8/3R3K/4Q3",
+  "title_en": "Winnable Pieces-Only Endgame"
+ },
+ {
+  "card_id": "A5·2",
+  "group_code": "A5",
+  "seq": 2,
+  "level": "noir",
+  "fen": "k7/8/2r3b1/6N1/3B1N2/3K4/8/8",
+  "title_en": "Drawable Pieces-Only Endgame"
+ },
+ {
+  "card_id": "A4·8",
+  "group_code": "A4",
+  "seq": 8,
+  "level": "noir",
+  "fen": "6K1/8/6P1/3n4/k7/8/8/8",
+  "title_en": "Knight's Pawn"
+ },
+ {
+  "card_id": "A5·3",
+  "group_code": "A5",
+  "seq": 3,
+  "level": "noir",
+  "fen": "8/5k2/5r2/8/8/R6P/5K2/6B1",
+  "title_en": "Winnable Pieces and Pawns Endgame"
+ },
+ {
+  "card_id": "A5·4",
+  "group_code": "A5",
+  "seq": 4,
+  "level": "noir",
+  "fen": "8/5kb1/5r2/8/7p/R7/5K2/8",
+  "title_en": "Drawable Pieces and Pawns Endgame"
+ },
+ {
+  "card_id": "A4·9",
+  "group_code": "A4",
+  "seq": 9,
+  "level": "noir",
+  "fen": "8/K1P5/2q5/8/3k4/8/8/8",
+  "title_en": "Bishop's Pawn"
+ },
+ {
+  "card_id": "A5·5",
+  "group_code": "A5",
+  "seq": 5,
+  "level": "noir",
+  "fen": "8/1q6/2k5/8/3P1K1Q/8/8/8",
+  "title_en": "Winnable Pawn Endgame"
+ },
+ {
+  "card_id": "A5·6",
+  "group_code": "A5",
+  "seq": 6,
+  "level": "noir",
+  "fen": "8/8/8/2p2q2/2k5/8/7Q/1K6",
+  "title_en": "Drawable Pawn Endgame"
+ },
+ {
+  "card_id": "B1·1",
+  "group_code": "B1",
+  "seq": 1,
+  "level": "gold",
+  "fen": "2r2rk1/pp2bn1p/1qn1p1p1/3pPp2/3P1P2/P5N1/1P1BN1PP/2RQ1RK1",
+  "title_en": "Closed Center"
+ },
+ {
+  "card_id": "B1·2",
+  "group_code": "B1",
+  "seq": 2,
+  "level": "gold",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQK2R",
+  "title_en": "Strong Pawn Center"
+ },
+ {
+  "card_id": "B2·1",
+  "group_code": "B2",
+  "seq": 1,
+  "level": "royal",
+  "fen": "r3nrk1/3qbpp1/2p3b1/p2pP2p/P2P3P/1PB3Q1/1N2B2K/2R2R2",
+  "title_en": "Kingside Space Advantage"
+ },
+ {
+  "card_id": "B1·3",
+  "group_code": "B1",
+  "seq": 3,
+  "level": "gold",
+  "fen": "4k2r/2r1bppp/pn3q2/1p6/3p4/5B2/PPP2PPP/R1BQR1K1",
+  "title_en": "Open Center"
+ },
+ {
+  "card_id": "B1·4",
+  "group_code": "B1",
+  "seq": 4,
+  "level": "royal",
+  "fen": "1r1qk2r/p2nbppp/3p4/4p3/1P4b1/P3P1P1/2Q1NPBP/R1B2RK1",
+  "title_en": "Center Controlled Indirectly"
+ },
+ {
+  "card_id": "B2·2",
+  "group_code": "B2",
+  "seq": 2,
+  "level": "gold",
+  "fen": "r1bn1rk1/ppbp1ppp/2pq3n/3Pp3/Q1P1P2B/5N2/PN2BPPP/R4RK1",
+  "title_en": "Central Space Advantage"
+ },
+ {
+  "card_id": "B1·5",
+  "group_code": "B1",
+  "seq": 5,
+  "level": "royal",
+  "fen": "3q1k2/2p1nrbp/1p1p2p1/p2N4/4QP2/1P1B2P1/P1P3KP/4R3",
+  "title_en": "Center Occupied by Pieces"
+ },
+ {
+  "card_id": "B2·3",
+  "group_code": "B2",
+  "seq": 3,
+  "level": "royal",
+  "fen": "1rbq1rk1/1ppnbpp1/p3pn1p/P1Pp4/3P3B/2N1PN2/4BPPP/2RQK2R",
+  "title_en": "Queenside Space Advantage"
+ },
+ {
+  "card_id": "B3·1",
+  "group_code": "B3",
+  "seq": 1,
+  "level": "royal",
+  "fen": "3r4/4bkp1/1p1p3p/2p5/2P5/2NP4/5PPP/3R1K2",
+  "title_en": "Weak Squares"
+ },
+ {
+  "card_id": "B3·2",
+  "group_code": "B3",
+  "seq": 2,
+  "level": "gold",
+  "fen": "2rr1bk1/pp3p1p/3p2pq/3Np3/4P1PP/P4P2/1P6/1K1R1Q1R",
+  "title_en": "Outpost"
+ },
+ {
+  "card_id": "B3·3",
+  "group_code": "B3",
+  "seq": 3,
+  "level": "royal",
+  "fen": "8/5P2/pk5B/5p2/1q5p/7P/6P1/6NK",
+  "title_en": "Control of Promotion Square"
+ },
+ {
+  "card_id": "B4·1",
+  "group_code": "B4",
+  "seq": 1,
+  "level": "gold",
+  "fen": "r2r1k2/2p5/1p1b1pp1/pP1p1b1p/P2P3P/2RNP1P1/4BP2/2R3K1",
+  "title_en": "Control of Half-Open File"
+ },
+ {
+  "card_id": "B3·4",
+  "group_code": "B3",
+  "seq": 4,
+  "level": "royal",
+  "fen": "1q1r2k1/1p3pbp/6p1/8/3p4/PQ1N1P2/1P4PP/1K5R",
+  "title_en": "Pawn Blockade"
+ },
+ {
+  "card_id": "B3·5",
+  "group_code": "B3",
+  "seq": 5,
+  "level": "royal",
+  "fen": "1r5k/2q1b2r/6p1/2pBp1P1/2Pp3P/3P2N1/4Q1K1/7R",
+  "title_en": "Control of Color Complex"
+ },
+ {
+  "card_id": "B4·2",
+  "group_code": "B4",
+  "seq": 2,
+  "level": "royal",
+  "fen": "8/8/8/8/3pk3/1R6/7r/3K4",
+  "title_en": "Control of Key Rank"
+ },
+ {
+  "card_id": "B3·6",
+  "group_code": "B3",
+  "seq": 6,
+  "level": "royal",
+  "fen": "2rq2k1/ppn1rppp/1b6/3p4/4p3/1QB1P1PP/PPN2RP1/3R2K1",
+  "title_en": "Control of Key Square"
+ },
+ {
+  "card_id": "B4·3",
+  "group_code": "B4",
+  "seq": 3,
+  "level": "gold",
+  "fen": "r3rk2/5pp1/p1p2n1p/1p5q/4P3/2NR1PP1/PP1Q2KP/2R5",
+  "title_en": "Control of Open File"
+ },
+ {
+  "card_id": "B4·4",
+  "group_code": "B4",
+  "seq": 4,
+  "level": "royal",
+  "fen": "2r2rk1/1b2qpp1/2p2n1p/1p1p4/1P1Q2N1/4P3/1B3PPP/2R1R1K1",
+  "title_en": "Control of Key Diagonal"
+ },
+ {
+  "card_id": "C1·1",
+  "group_code": "C1",
+  "seq": 1,
+  "level": "ivory",
+  "fen": "3r2k1/p2rn1pp/1p3p2/2p5/2P3Q1/P1P5/1R3KPP/1R6",
+  "title_en": "Material Advantage"
+ },
+ {
+  "card_id": "C1·2",
+  "group_code": "C1",
+  "seq": 2,
+  "level": "noir",
+  "fen": "5rk1/pq4pp/5p2/2p1p3/4P3/Q1N3B1/1PP3PP/K7",
+  "title_en": "Rook vs. Two Minor Pieces"
+ },
+ {
+  "card_id": "C1·3",
+  "group_code": "C1",
+  "seq": 3,
+  "level": "noir",
+  "fen": "6k1/1p4p1/p3pp1p/3n4/8/Q4PP1/1P2P1KP/2r5",
+  "title_en": "Queen vs. Rook and Minor Piece"
+ },
+ {
+  "card_id": "C1·4",
+  "group_code": "C1",
+  "seq": 4,
+  "level": "noir",
+  "fen": "8/rp1p1kp1/4p2p/1R6/5P2/5NK1/7P/8",
+  "title_en": "Minor Piece vs. Pawns"
+ },
+ {
+  "card_id": "C1·5",
+  "group_code": "C1",
+  "seq": 5,
+  "level": "noir",
+  "fen": "7r/4p3/1kprp1p1/6P1/8/PKP2Q2/1P6/8",
+  "title_en": "Queen vs. Two Rooks"
+ },
+ {
+  "card_id": "C2·1",
+  "group_code": "C2",
+  "seq": 1,
+  "level": "gold",
+  "fen": "4qrk1/1b5p/p3p1p1/1p1pN3/1P1QnP2/2PB2P1/6KP/2R5",
+  "title_en": "Strong Knight"
+ },
+ {
+  "card_id": "C1·6",
+  "group_code": "C1",
+  "seq": 6,
+  "level": "noir",
+  "fen": "8/p1q2k1p/1p1p2p1/4np2/1PPQ4/4R3/P5PP/6K1",
+  "title_en": "Rook vs. Minor Piece (and Pawns)"
+ },
+ {
+  "card_id": "C1·7",
+  "group_code": "C1",
+  "seq": 7,
+  "level": "noir",
+  "fen": "8/2q4k/p3p2p/4Np2/P7/1P1NB1P1/2P2K2/8",
+  "title_en": "Queen vs. Three Minor Pieces"
+ },
+ {
+  "card_id": "C2·2",
+  "group_code": "C2",
+  "seq": 2,
+  "level": "royal",
+  "fen": "6k1/5p2/6p1/n4pb1/8/1P3BP1/P3N3/3K4",
+  "title_en": "Problematic Knight"
+ },
+ {
+  "card_id": "C2·3",
+  "group_code": "C2",
+  "seq": 3,
+  "level": "royal",
+  "fen": "5rk1/3R1pp1/5p1p/p7/PbB1P3/1P2KP2/5P2/8",
+  "title_en": "Strong Bishop"
+ },
+ {
+  "card_id": "C2·4",
+  "group_code": "C2",
+  "seq": 4,
+  "level": "royal",
+  "fen": "4q1k1/r2n2p1/p3p2p/2p1P3/2Bp1P2/Q6P/P5P1/1R3K2",
+  "title_en": "Superior Bishop vs. Inferior Knight"
+ },
+ {
+  "card_id": "C2·5",
+  "group_code": "C2",
+  "seq": 5,
+  "level": "royal",
+  "fen": "2b5/1k2r2p/p1p3pP/P2p1p2/1P1P4/1B3PP1/6K1/2R5",
+  "title_en": "Bishops of Same Color"
+ },
+ {
+  "card_id": "C2·6",
+  "group_code": "C2",
+  "seq": 6,
+  "level": "gold",
+  "fen": "2kr3r/ppqbnpp1/2n1p2p/2ppP3/3P4/P1PB1NP1/1P1N1P1P/R2Q1RK1",
+  "title_en": "Problematic Bishop"
+ },
+ {
+  "card_id": "C2·7",
+  "group_code": "C2",
+  "seq": 7,
+  "level": "gold",
+  "fen": "8/1p1n1pk1/pb4p1/4p2p/2B5/P1B1P1PP/1P3PK1/8",
+  "title_en": "Bishop Pair"
+ },
+ {
+  "card_id": "C3·1",
+  "group_code": "C3",
+  "seq": 1,
+  "level": "royal",
+  "fen": "3R1bk1/pr4p1/1n4p1/6N1/5p1P/P4P2/2N3P1/7K",
+  "title_en": "Strong Rook"
+ },
+ {
+  "card_id": "C2·8",
+  "group_code": "C2",
+  "seq": 8,
+  "level": "royal",
+  "fen": "1rb3k1/7p/4p1p1/2NpP3/p2P1P2/P1r5/4RRPK/8",
+  "title_en": "Superior Knight vs. Inferior Bishop"
+ },
+ {
+  "card_id": "C2·9",
+  "group_code": "C2",
+  "seq": 9,
+  "level": "royal",
+  "fen": "8/4b3/8/3B4/5pk1/6p1/7p/7K",
+  "title_en": "Bishops of Opposite Color"
+ },
+ {
+  "card_id": "C3·2",
+  "group_code": "C3",
+  "seq": 2,
+  "level": "royal",
+  "fen": "8/1p5p/3p1kp1/1r1Pp3/1P2P3/P5P1/4K3/1R6",
+  "title_en": "Problematic Rook"
+ },
+ {
+  "card_id": "C3·3",
+  "group_code": "C3",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "8/4k3/3R4/1q1b3p/3b4/P2R3P/3K4/8",
+  "title_en": "Connected Rooks"
+ },
+ {
+  "card_id": "C3·4",
+  "group_code": "C3",
+  "seq": 4,
+  "level": "gold",
+  "fen": "6k1/5p1p/5pp1/8/1P6/6P1/3r1P1P/1R4K1",
+  "title_en": "Rook Behind Passed Pawn"
+ },
+ {
+  "card_id": "C4·1",
+  "group_code": "C4",
+  "seq": 1,
+  "level": "royal",
+  "fen": "8/k2n2p1/5p2/2p5/4KP2/8/6PP/4N3",
+  "title_en": "Strong King"
+ },
+ {
+  "card_id": "C3·5",
+  "group_code": "C3",
+  "seq": 5,
+  "level": "ivory",
+  "fen": "r1b1r3/1ppn1p1k/p5pp/8/3P4/1P3N2/PB3PPP/R4RK1",
+  "title_en": "Non-Connected Rooks"
+ },
+ {
+  "card_id": "C3·6",
+  "group_code": "C3",
+  "seq": 6,
+  "level": "royal",
+  "fen": "4q1k1/pr3ppn/4p2p/1p1n3b/1P1Q4/P4NP1/4PPBP/1N1R2K1",
+  "title_en": "Strong Queen"
+ },
+ {
+  "card_id": "C4·2",
+  "group_code": "C4",
+  "seq": 2,
+  "level": "royal",
+  "fen": "2rq2k1/1n1b1p2/p2p3p/1p1P2p1/1P6/P2B1NQ1/2P3PP/2R4K",
+  "title_en": "King with Weak Cover"
+ },
+ {
+  "card_id": "C3·7",
+  "group_code": "C3",
+  "seq": 7,
+  "level": "gold",
+  "fen": "1r4k1/1b1R1ppp/1pn1p3/pN6/8/1PP3P1/1P2BP1P/6K1",
+  "title_en": "Rook on the Seventh Rank"
+ },
+ {
+  "card_id": "C3·8",
+  "group_code": "C3",
+  "seq": 8,
+  "level": "royal",
+  "fen": "2kr1r2/p1pn1bpp/qp1p1p2/3P4/2P1P3/4BB2/P1Q3PP/RR4K1",
+  "title_en": "Problematic Queen"
+ },
+ {
+  "card_id": "C4·3",
+  "group_code": "C4",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "rnb1k1nr/1p3pbp/p1ppp1p1/q5B1/2BPP3/2N2N2/P1PQ1PPP/1R2R1K1",
+  "title_en": "King Not Yet Castled"
+ },
+ {
+  "card_id": "C4·4",
+  "group_code": "C4",
+  "seq": 4,
+  "level": "royal",
+  "fen": "2rq1rk1/pb1nppbp/1p1p1np1/8/3NP3/2N1BP2/PPPQ2PP/1K1R1B1R",
+  "title_en": "Kings Castled on Opposite Sides"
+ },
+ {
+  "card_id": "D1·1",
+  "group_code": "D1",
+  "seq": 1,
+  "level": "royal",
+  "fen": "3q1rk1/pp1bppbp/3p1np1/8/2rNP2P/2N1BP2/PPPQ2P1/2KR3R",
+  "title_en": "Attack on the Kingside"
+ },
+ {
+  "card_id": "D2·1",
+  "group_code": "D2",
+  "seq": 1,
+  "level": "ivory",
+  "fen": "r1bq1rk1/pp1nb1pp/3p1p2/2pP3n/2P1P3/2NBBN2/PP4PP/R2QK2R",
+  "title_en": "Pieces with Few Escape Squares"
+ },
+ {
+  "card_id": "D1·2",
+  "group_code": "D1",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "r1bqk2r/pp2bppp/2np1n2/4p3/2B1P3/2N1BN2/PP2QPPP/R2R2K1",
+  "title_en": "Lead in Development"
+ },
+ {
+  "card_id": "D1·3",
+  "group_code": "D1",
+  "seq": 3,
+  "level": "royal",
+  "fen": "r2q1rk1/ppp4p/1nn1b3/2b1ppp1/8/2NPPN2/PPQ1BPPP/R1BR2K1",
+  "title_en": "Attack in the Center"
+ },
+ {
+  "card_id": "D2·2",
+  "group_code": "D2",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "5rk1/1r3ppp/1b6/8/1Q6/3B4/q4PPP/3R1RK1",
+  "title_en": "Pieces with Weak Protection"
+ },
+ {
+  "card_id": "D1·4",
+  "group_code": "D1",
+  "seq": 4,
+  "level": "royal",
+  "fen": "3q1rk1/1ppbn1bp/3p1np1/3Pp3/1PP1P3/2N1B3/3NB1PP/Q4RK1",
+  "title_en": "Attack on the Queenside"
+ },
+ {
+  "card_id": "D2·3",
+  "group_code": "D2",
+  "seq": 3,
+  "level": "royal",
+  "fen": "k3r3/6p1/3q4/4pp2/p7/P1Q3PP/1PP3P1/1K3R2",
+  "title_en": "Problematic King"
+ },
+ {
+  "card_id": "D2·4",
+  "group_code": "D2",
+  "seq": 4,
+  "level": "gold",
+  "fen": "r3qr1k/p1p2pp1/p3p2p/3b1n2/8/P1N5/1PPB2PP/R3QRK1",
+  "title_en": "Problematic Defenders"
+ },
+ {
+  "card_id": "D2·5",
+  "group_code": "D2",
+  "seq": 5,
+  "level": "royal",
+  "fen": "r3r1k1/1bp1bpp1/pp5p/3q3n/8/1P2BNPP/1PP2PB1/R1Q2RK1",
+  "title_en": "Promising Alignments"
+ },
+ {
+  "card_id": "D4·1",
+  "group_code": "D4",
+  "seq": 1,
+  "level": "noir",
+  "fen": null,
+  "title_en": "Pushing Hard for the Win"
+ },
+ {
+  "card_id": "D4·2",
+  "group_code": "D4",
+  "seq": 2,
+  "level": "noir",
+  "fen": null,
+  "title_en": "Energy Running Out"
+ },
+ {
+  "card_id": "D2·6",
+  "group_code": "D2",
+  "seq": 6,
+  "level": "royal",
+  "fen": "8/5kpp/1pp1Rp2/5R1P/1Pn1N1P1/5PK1/8/8",
+  "title_en": "Promising Knight Squares"
+ },
+ {
+  "card_id": "D4·3",
+  "group_code": "D4",
+  "seq": 3,
+  "level": "noir",
+  "fen": null,
+  "title_en": "Aware of the Coming Loss"
+ },
+ {
+  "card_id": "D4·4",
+  "group_code": "D4",
+  "seq": 4,
+  "level": "noir",
+  "fen": null,
+  "title_en": "Time Pressure"
+ },
+ {
+  "card_id": "D4·5",
+  "group_code": "D4",
+  "seq": 5,
+  "level": "noir",
+  "fen": null,
+  "title_en": "Surprised by the Last Move"
+ },
+ {
+  "card_id": "D4·6",
+  "group_code": "D4",
+  "seq": 6,
+  "level": "noir",
+  "fen": null,
+  "title_en": "Stuck in the Past"
+ },
+ {
+  "card_id": "E1·1",
+  "group_code": "E1",
+  "seq": 1,
+  "level": "ivory",
+  "fen": "1k5r/ppp2p2/5npp/8/8/P7/1PP3PP/1K2B1R1",
+  "title_en": "Pin"
+ },
+ {
+  "card_id": "E1·2",
+  "group_code": "E1",
+  "seq": 2,
+  "level": "gold",
+  "fen": "1r1k3r/1p1p1pbp/p5pn/8/8/P1PR1N1P/1PN2PP1/5RK1",
+  "title_en": "Battery"
+ },
+ {
+  "card_id": "E1·3",
+  "group_code": "E1",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "5rk1/5pp1/3q3p/8/8/3B2P1/PP3P1P/3R2K1",
+  "title_en": "Discovered Attack"
+ },
+ {
+  "card_id": "E1·4",
+  "group_code": "E1",
+  "seq": 4,
+  "level": "ivory",
+  "fen": "1r4k1/p5pp/1n1q1p2/1p6/8/6PQ/PP1B1P1P/5R1K",
+  "title_en": "Skewer"
+ },
+ {
+  "card_id": "E1·5",
+  "group_code": "E1",
+  "seq": 5,
+  "level": "royal",
+  "fen": "1r3k2/p1rqn1p1/Ppn1p2p/1B1pPp2/1P1P1P2/2R1QN2/2R3PP/6K1",
+  "title_en": "Alekhine's Gun"
+ },
+ {
+  "card_id": "E1·6",
+  "group_code": "E1",
+  "seq": 6,
+  "level": "ivory",
+  "fen": "5k2/pb4pp/2q3p1/8/8/P4N2/1PP3PP/R4RK1",
+  "title_en": "Discovered Check"
+ },
+ {
+  "card_id": "E1·7",
+  "group_code": "E1",
+  "seq": 7,
+  "level": "gold",
+  "fen": "3k4/2prpp2/rq5p/6p1/3P1bP1/R1P2Q1P/2B5/3R1K2",
+  "title_en": "X-Ray Attack Defense"
+ },
+ {
+  "card_id": "E1·8",
+  "group_code": "E1",
+  "seq": 8,
+  "level": "royal",
+  "fen": "8/k1p2q2/3p1N2/p7/Q1nP4/P7/1rP5/K4R2",
+  "title_en": "Interference"
+ },
+ {
+  "card_id": "E1·9",
+  "group_code": "E1",
+  "seq": 9,
+  "level": "ivory",
+  "fen": "5q1k/p4bp1/1pp2p2/8/P3P2N/1P4P1/5PP1/4K2R",
+  "title_en": "Double Check"
+ },
+ {
+  "card_id": "E1·10",
+  "group_code": "E1",
+  "seq": 10,
+  "level": "royal",
+  "fen": "5nk1/pb3pp1/1pp4p/8/3B2R1/qP3NPP/p4PK1/8",
+  "title_en": "Windmill"
+ },
+ {
+  "card_id": "E2·1",
+  "group_code": "E2",
+  "seq": 1,
+  "level": "gold",
+  "fen": "1r4k1/1b4pp/5p2/8/8/6P1/3B1P1K/1R6",
+  "title_en": "Deflection"
+ },
+ {
+  "card_id": "E2·2",
+  "group_code": "E2",
+  "seq": 2,
+  "level": "gold",
+  "fen": "3r4/4q1pp/pp1p4/3p4/8/PQ1B3P/1P3PP1/k3rNK1",
+  "title_en": "Clearance"
+ },
+ {
+  "card_id": "E2·3",
+  "group_code": "E2",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "3q3k/1b4b1/1pnN2p1/4r3/8/BP5P/5PP1/3Q1RK1",
+  "title_en": "Fork"
+ },
+ {
+  "card_id": "E2·4",
+  "group_code": "E2",
+  "seq": 4,
+  "level": "gold",
+  "fen": "1Q5r/r4pkp/5npn/6B1/q7/PN6/1PP5/2K1R3",
+  "title_en": "Decoy"
+ },
+ {
+  "card_id": "E2·5",
+  "group_code": "E2",
+  "seq": 5,
+  "level": "gold",
+  "fen": "6k1/1q3pp1/6p1/p6r/3Q3R/6rP/6P1/5BK1",
+  "title_en": "Intermezzo"
+ },
+ {
+  "card_id": "E2·6",
+  "group_code": "E2",
+  "seq": 6,
+  "level": "ivory",
+  "fen": "2r2rk1/5ppp/4q3/p1n2N2/Pp6/1P5P/5PP1/1RQ2RK1",
+  "title_en": "Double Attack"
+ },
+ {
+  "card_id": "E2·7",
+  "group_code": "E2",
+  "seq": 7,
+  "level": "gold",
+  "fen": "8/pp1q3k/6p1/3N3p/1pP5/1Pb3QP/5PP1/1K6",
+  "title_en": "Capture the Defender"
+ },
+ {
+  "card_id": "E1·11",
+  "group_code": "E1",
+  "seq": 11,
+  "level": "royal",
+  "fen": "1k2r3/1pp3p1/p3q2p/8/2P5/1P2Q1P1/2P2P1P/3R2K1",
+  "title_en": "Hook and Ladder"
+ },
+ {
+  "card_id": "E2·8",
+  "group_code": "E2",
+  "seq": 8,
+  "level": "gold",
+  "fen": "7k/1p1qn1p1/5p2/r7/4Q3/2P3P1/p1P2P1P/R3B1K1",
+  "title_en": "Gain of Tempo"
+ },
+ {
+  "card_id": "E3·1",
+  "group_code": "E3",
+  "seq": 1,
+  "level": "royal",
+  "fen": "5rrk/6pp/8/2b1N3/pp6/1n4P1/1PR2PK1/4R3",
+  "title_en": "Knight Sacrifice"
+ },
+ {
+  "card_id": "E3·2",
+  "group_code": "E3",
+  "seq": 2,
+  "level": "royal",
+  "fen": "3b2k1/1p1r2p1/p1q3P1/6nQ/8/8/PP6/1K3R2",
+  "title_en": "Queen Sacrifice"
+ },
+ {
+  "card_id": "E2·9",
+  "group_code": "E2",
+  "seq": 9,
+  "level": "royal",
+  "fen": "8/2k1P1q1/8/8/8/5P1b/7P/7K",
+  "title_en": "Underpromotion"
+ },
+ {
+  "card_id": "E3·3",
+  "group_code": "E3",
+  "seq": 3,
+  "level": "royal",
+  "fen": "4r1k1/p3q2p/1pb1p1pP/2p1Q1P1/3p2B1/P7/1R6/3K4",
+  "title_en": "Bishop Sacrifice"
+ },
+ {
+  "card_id": "E3·4",
+  "group_code": "E3",
+  "seq": 4,
+  "level": "royal",
+  "fen": "2r2rk1/1bq1bpp1/1p2pn1p/p1p1N3/P2P4/1PPQB1P1/2B4P/3R1RK1",
+  "title_en": "Exchange Sacrifice"
+ },
+ {
+  "card_id": "E3·5",
+  "group_code": "E3",
+  "seq": 5,
+  "level": "royal",
+  "fen": "8/p3n3/k3p2p/P3P1p1/1P1P4/1K3Q2/8/4B1q1",
+  "title_en": "Pawn Sacrifice"
+ },
+ {
+  "card_id": "E3·6",
+  "group_code": "E3",
+  "seq": 6,
+  "level": "royal",
+  "fen": "3r1k2/3P2pp/4Qp2/3p4/1q1Pp3/4P1P1/r5BP/5RK1",
+  "title_en": "Rook Sacrifice"
+ },
+ {
+  "card_id": "E3·7",
+  "group_code": "E3",
+  "seq": 7,
+  "level": "royal",
+  "fen": "2r4k/b5pp/8/2q5/p1Bp2P1/P2Qn2P/6P1/2R3NK",
+  "title_en": "Desperado Sacrifice"
+ },
+ {
+  "card_id": "E3·8",
+  "group_code": "E3",
+  "seq": 8,
+  "level": "royal",
+  "fen": "r1bq1rk1/pp1n1ppp/2n1p3/2ppP3/3P2Q1/2PB1N2/PP3PPP/R1B1K2R",
+  "title_en": "Greek Gift"
+ },
+ {
+  "card_id": "F1·1",
+  "group_code": "F1",
+  "seq": 1,
+  "level": "gold",
+  "fen": "8/8/5k2/P7/7p/8/2K5/8",
+  "title_en": "Pawn Race"
+ },
+ {
+  "card_id": "F1·2",
+  "group_code": "F1",
+  "seq": 2,
+  "level": "royal",
+  "fen": "4rrk1/pp1q1pbp/2p3p1/3p4/3P4/3NPQ2/PP3PPP/2R1R1K1",
+  "title_en": "Minority Attack"
+ },
+ {
+  "card_id": "F1·3",
+  "group_code": "F1",
+  "seq": 3,
+  "level": "royal",
+  "fen": "2qrr1k1/1pb2ppn/2p4p/p1P4P/P2P1PP1/1P3N2/1KR3Q1/2B4R",
+  "title_en": "Pawn Break"
+ },
+ {
+  "card_id": "F1·4",
+  "group_code": "F1",
+  "seq": 4,
+  "level": "royal",
+  "fen": "r1bq1rk1/pp1pnpbp/2n3p1/2p1p3/4P3/2NPN1P1/PPPBQPBP/2K2RR1",
+  "title_en": "Pawn Storm"
+ },
+ {
+  "card_id": "F1·5",
+  "group_code": "F1",
+  "seq": 5,
+  "level": "noir",
+  "fen": "rnb1k2r/ppp2ppp/1b6/3qp3/1PB5/P2P4/2P1NPPP/R1BQKB1R",
+  "title_en": "Noah's Ark"
+ },
+ {
+  "card_id": "F1·6",
+  "group_code": "F1",
+  "seq": 6,
+  "level": "royal",
+  "fen": "8/5ppp/8/5PPP/8/1k6/8/2K5",
+  "title_en": "Pawn Breakthrough"
+ },
+ {
+  "card_id": "F1·7",
+  "group_code": "F1",
+  "seq": 7,
+  "level": "noir",
+  "fen": "8/7p/1Kp5/2Pk1p1P/8/5P1P/8/8",
+  "title_en": "Reserve Tempi"
+ },
+ {
+  "card_id": "G1·1",
+  "group_code": "G1",
+  "seq": 1,
+  "level": "royal",
+  "fen": "2bqr1k1/1p2rppn/2p4p/2P1p3/3pP3/PR1P1NNP/2Q2PP1/R5K1",
+  "title_en": "Knight Maneuver"
+ },
+ {
+  "card_id": "G1·2",
+  "group_code": "G1",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "1r3rk1/p1p2ppp/2pp4/4q2n/4P3/1P5P/P1P2PP1/1RBQR1K1",
+  "title_en": "Fianchetto"
+ },
+ {
+  "card_id": "G1·3",
+  "group_code": "G1",
+  "seq": 3,
+  "level": "noir",
+  "fen": "5k2/5N2/5K2/5B2/8/8/8/8",
+  "title_en": "Knight and Bishop W-Maneuver"
+ },
+ {
+  "card_id": "I1·1",
+  "group_code": "I1",
+  "seq": 1,
+  "level": "noir",
+  "fen": "8/8/8/2p5/5R2/kp6/pn4K1/7Q",
+  "title_en": "Zugzwang"
+ },
+ {
+  "card_id": "G1·4",
+  "group_code": "G1",
+  "seq": 4,
+  "level": "noir",
+  "fen": "8/8/2K5/4kP2/P2p4/1Bp5/8/6b1",
+  "title_en": "Principle of One Diagonal"
+ },
+ {
+  "card_id": "G1·5",
+  "group_code": "G1",
+  "seq": 5,
+  "level": "royal",
+  "fen": "8/3rnp1p/b3p1p1/p1p1B1k1/1p2R3/1P1P2P1/1NP2PBP/5K2",
+  "title_en": "Mating Net"
+ },
+ {
+  "card_id": "I1·2",
+  "group_code": "I1",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "8/3k2p1/1p3p2/1P3P2/4K1P1/8/8/8",
+  "title_en": "Opposition"
+ },
+ {
+  "card_id": "G1·6",
+  "group_code": "G1",
+  "seq": 6,
+  "level": "noir",
+  "fen": "2KB4/8/1Pk5/8/8/8/7b/8",
+  "title_en": "Centurini Position"
+ },
+ {
+  "card_id": "I1·3",
+  "group_code": "I1",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "3qr1k1/p3rppp/1p6/3b4/8/1PQR4/P4PPP/1B1R2K1",
+  "title_en": "Luft for the King"
+ },
+ {
+  "card_id": "I1·4",
+  "group_code": "I1",
+  "seq": 4,
+  "level": "noir",
+  "fen": "8/1p1k4/1P6/2PK4/8/8/8/8",
+  "title_en": "Triangulation"
+ },
+ {
+  "card_id": "I1·5",
+  "group_code": "I1",
+  "seq": 5,
+  "level": "noir",
+  "fen": "8/1k6/8/2K5/2P5/8/8/8",
+  "title_en": "Outflanking"
+ },
+ {
+  "card_id": "I1·6",
+  "group_code": "I1",
+  "seq": 6,
+  "level": "ivory",
+  "fen": "6k1/6p1/5b2/2ppn2Q/4p3/4B1P1/P1q2P2/6K1",
+  "title_en": "Perpetual Check"
+ },
+ {
+  "card_id": "I1·7",
+  "group_code": "I1",
+  "seq": 7,
+  "level": "gold",
+  "fen": "8/4k3/8/8/6K1/4P3/8/8",
+  "title_en": "Key Squares in Front of Pawn"
+ },
+ {
+  "card_id": "I1·8",
+  "group_code": "I1",
+  "seq": 8,
+  "level": "noir",
+  "fen": "8/7p/3K3P/8/8/5k2/8/8",
+  "title_en": "Shouldering"
+ },
+ {
+  "card_id": "I1·9",
+  "group_code": "I1",
+  "seq": 9,
+  "level": "ivory",
+  "fen": "5n2/r1p1N1pk/qpp3p1/3r4/5B2/1Q6/p5PP/6NK",
+  "title_en": "Threefold Repetition"
+ },
+ {
+  "card_id": "I1·10",
+  "group_code": "I1",
+  "seq": 10,
+  "level": "noir",
+  "fen": "5k2/1R6/4P3/4Kp2/r7/8/8/8",
+  "title_en": "Umbrella Technique"
+ },
+ {
+  "card_id": "I1·11",
+  "group_code": "I1",
+  "seq": 11,
+  "level": "ivory",
+  "fen": "7R/kp6/1b6/8/8/8/5q2/7K",
+  "title_en": "Stalemate"
+ },
+ {
+  "card_id": "I1·12",
+  "group_code": "I1",
+  "seq": 12,
+  "level": "ivory",
+  "fen": "8/8/6k1/4K3/p7/8/8/8",
+  "title_en": "King Inside the Square"
+ },
+ {
+  "card_id": "I1·13",
+  "group_code": "I1",
+  "seq": 13,
+  "level": "noir",
+  "fen": "4k3/2p5/2Pp4/5K2/8/8/8/8",
+  "title_en": "Corresponding Squares"
+ },
+ {
+  "card_id": "I1·14",
+  "group_code": "I1",
+  "seq": 14,
+  "level": "noir",
+  "fen": "2R5/8/8/3q4/4k3/8/3P4/3K4",
+  "title_en": "Fortress"
+ },
+ {
+  "card_id": "H1·1",
+  "group_code": "H1",
+  "seq": 1,
+  "level": "royal",
+  "fen": "2n1r3/ppr1q1kp/1n1p2p1/2p1p3/2P1R3/1P3NP1/1P1Q1PBP/3R2K1",
+  "title_en": "Rook Swing"
+ },
+ {
+  "card_id": "H1·2",
+  "group_code": "H1",
+  "seq": 2,
+  "level": "gold",
+  "fen": "1K6/1P2k3/8/8/8/8/r7/3R4",
+  "title_en": "Lucena Position"
+ },
+ {
+  "card_id": "I1·15",
+  "group_code": "I1",
+  "seq": 15,
+  "level": "noir",
+  "fen": "7K/8/k1P5/7p/8/8/8/8",
+  "title_en": "Réti's Manoeuvre"
+ },
+ {
+  "card_id": "H1·3",
+  "group_code": "H1",
+  "seq": 3,
+  "level": "gold",
+  "fen": "8/R7/8/8/4pk2/8/7r/4K3",
+  "title_en": "Philidor Position"
+ },
+ {
+  "card_id": "H1·4",
+  "group_code": "H1",
+  "seq": 4,
+  "level": "noir",
+  "fen": "8/8/1KP5/3r4/8/8/8/k7",
+  "title_en": "Saavedra Position"
+ },
+ {
+  "card_id": "H1·5",
+  "group_code": "H1",
+  "seq": 5,
+  "level": "royal",
+  "fen": "2b2rk1/1p3ppp/1p1qpn2/3pN3/1P1P1P2/2PB4/1P2Q1PP/5R1K",
+  "title_en": "Rook Lift"
+ },
+ {
+  "card_id": "H1·6",
+  "group_code": "H1",
+  "seq": 6,
+  "level": "noir",
+  "fen": "2R5/8/8/4k3/8/7p/1K6/7r",
+  "title_en": "Vancura Position"
+ },
+ {
+  "card_id": "J2·1",
+  "group_code": "J2",
+  "seq": 1,
+  "level": "gold",
+  "fen": "8/8/R7/5bkp/8/6KP/8/8",
+  "title_en": "Pawn Mate"
+ },
+ {
+  "card_id": "J1·1",
+  "group_code": "J1",
+  "seq": 1,
+  "level": "ivory",
+  "fen": "r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R",
+  "title_en": "Légal's Mate"
+ },
+ {
+  "card_id": "J2·2",
+  "group_code": "J2",
+  "seq": 2,
+  "level": "royal",
+  "fen": "2q1rrk1/5p2/1pp1p3/2b1B1Np/4BP2/8/6PP/5R1K",
+  "title_en": "Blackburne's Mate"
+ },
+ {
+  "card_id": "J2·3",
+  "group_code": "J2",
+  "seq": 3,
+  "level": "gold",
+  "fen": "6rk/6pp/7N/8/8/8/8/6K1",
+  "title_en": "Smothered Mate"
+ },
+ {
+  "card_id": "J2·4",
+  "group_code": "J2",
+  "seq": 4,
+  "level": "royal",
+  "fen": "5nk1/5ppp/8/3N2N1/8/8/8/4K3",
+  "title_en": "Double Knight Mate"
+ },
+ {
+  "card_id": "J3·1",
+  "group_code": "J3",
+  "seq": 1,
+  "level": "gold",
+  "fen": "7k/8/5N2/8/8/8/6R1/4K3",
+  "title_en": "Arabian Mate"
+ },
+ {
+  "card_id": "J2·5",
+  "group_code": "J2",
+  "seq": 5,
+  "level": "gold",
+  "fen": "7k/7p/3N4/8/8/8/8/4K1R1",
+  "title_en": "Corner Mate"
+ },
+ {
+  "card_id": "J2·6",
+  "group_code": "J2",
+  "seq": 6,
+  "level": "royal",
+  "fen": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR",
+  "title_en": "Réti's Mate"
+ },
+ {
+  "card_id": "J3·2",
+  "group_code": "J3",
+  "seq": 2,
+  "level": "gold",
+  "fen": "R7/4kp2/5N2/4P3/8/8/8/6K1",
+  "title_en": "Hook Mate"
+ },
+ {
+  "card_id": "J3·3",
+  "group_code": "J3",
+  "seq": 3,
+  "level": "noir",
+  "fen": "8/1R6/7k/5Q2/8/8/8/6K1",
+  "title_en": "Killbox Mate"
+ },
+ {
+  "card_id": "J3·4",
+  "group_code": "J3",
+  "seq": 4,
+  "level": "gold",
+  "fen": "4k3/5p2/8/8/7B/8/8/3R2K1",
+  "title_en": "Opera Mate"
+ },
+ {
+  "card_id": "J4·1",
+  "group_code": "J4",
+  "seq": 1,
+  "level": "gold",
+  "fen": "5rk1/6p1/6P1/8/8/7Q/8/6K1",
+  "title_en": "Damiano Mate"
+ },
+ {
+  "card_id": "J3·5",
+  "group_code": "J3",
+  "seq": 5,
+  "level": "royal",
+  "fen": "6k1/6P1/5K2/8/8/8/7R/8",
+  "title_en": "Anderssen's Mate"
+ },
+ {
+  "card_id": "J3·6",
+  "group_code": "J3",
+  "seq": 6,
+  "level": "noir",
+  "fen": "5k2/R7/4PN2/8/8/8/6K1/8",
+  "title_en": "Vukovic's Mate"
+ },
+ {
+  "card_id": "J4·2",
+  "group_code": "J4",
+  "seq": 2,
+  "level": "noir",
+  "fen": "6k1/5p1p/5PpQ/8/8/8/8/6K1",
+  "title_en": "Lolli's Mate"
+ },
+ {
+  "card_id": "J3·7",
+  "group_code": "J3",
+  "seq": 7,
+  "level": "noir",
+  "fen": "4k3/4pp2/8/B7/8/8/8/3R2K1",
+  "title_en": "Mayet's Mate"
+ },
+ {
+  "card_id": "J3·8",
+  "group_code": "J3",
+  "seq": 8,
+  "level": "noir",
+  "fen": "2r2rk1/1R5R/8/8/8/8/8/6K1",
+  "title_en": "Blind Swine Mate"
+ },
+ {
+  "card_id": "J4·3",
+  "group_code": "J4",
+  "seq": 3,
+  "level": "gold",
+  "fen": "8/8/3p4/4k3/3p4/8/5Q2/5RK1",
+  "title_en": "Swallow's Tail Mate"
+ },
+ {
+  "card_id": "J4·4",
+  "group_code": "J4",
+  "seq": 4,
+  "level": "gold",
+  "fen": "5Q2/8/8/3pk3/4p3/8/8/5RK1",
+  "title_en": "Dovetail Mate"
+ },
+ {
+  "card_id": "J1·2",
+  "group_code": "J1",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
+  "title_en": "Scholar's Mate"
+ },
+ {
+  "card_id": "J5·1",
+  "group_code": "J5",
+  "seq": 1,
+  "level": "ivory",
+  "fen": "5k2/R7/1R6/8/8/8/8/6K1",
+  "title_en": "Ladder Mate"
+ },
+ {
+  "card_id": "J4·5",
+  "group_code": "J4",
+  "seq": 5,
+  "level": "noir",
+  "fen": "8/5p2/5k2/Q5R1/8/8/8/5K2",
+  "title_en": "Triangle Mate"
+ },
+ {
+  "card_id": "J4·6",
+  "group_code": "J4",
+  "seq": 6,
+  "level": "noir",
+  "fen": "1Q6/5Bpk/7p/8/8/8/8/6K1",
+  "title_en": "Max Lange's Mate"
+ },
+ {
+  "card_id": "J5·2",
+  "group_code": "J5",
+  "seq": 2,
+  "level": "ivory",
+  "fen": "7k/5K2/6R1/8/8/8/8/8",
+  "title_en": "Box Mate"
+ },
+ {
+  "card_id": "J4·7",
+  "group_code": "J4",
+  "seq": 7,
+  "level": "ivory",
+  "fen": "3k4/7Q/3K4/8/8/8/8/8",
+  "title_en": "Kiss of Death Mate"
+ },
+ {
+  "card_id": "J5·3",
+  "group_code": "J5",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "1k6/ppp5/8/8/8/8/8/5RK1",
+  "title_en": "Back Rank Mate"
+ },
+ {
+  "card_id": "J5·4",
+  "group_code": "J5",
+  "seq": 4,
+  "level": "gold",
+  "fen": "8/4N1pk/8/8/8/5K2/8/5R2",
+  "title_en": "Anastasia's Mate"
+ },
+ {
+  "card_id": "J5·5",
+  "group_code": "J5",
+  "seq": 5,
+  "level": "royal",
+  "fen": "5rk1/5p1p/8/8/3B4/8/8/4K2R",
+  "title_en": "Pillsbury's Mate"
+ },
+ {
+  "card_id": "J5·6",
+  "group_code": "J5",
+  "seq": 6,
+  "level": "royal",
+  "fen": "7k/2B4p/8/8/8/8/8/5KR1",
+  "title_en": "Morphy's Mate"
+ },
+ {
+  "card_id": "J1·3",
+  "group_code": "J1",
+  "seq": 3,
+  "level": "ivory",
+  "fen": "rnbqkbnr/ppppp2p/5p2/6p1/3PP3/8/PPP2PPP/RNBQKBNR",
+  "title_en": "Fool's Mate"
+ },
+ {
+  "card_id": "J5·7",
+  "group_code": "J5",
+  "seq": 7,
+  "level": "gold",
+  "fen": "3rkr2/8/7Q/8/8/8/8/6K1",
+  "title_en": "Epaulettes Mate"
+ },
+ {
+  "card_id": "J5·8",
+  "group_code": "J5",
+  "seq": 8,
+  "level": "gold",
+  "fen": "4rk2/4n3/8/3B4/5B2/8/8/6K1",
+  "title_en": "Boden's Mate"
+ },
+ {
+  "card_id": "J5·9",
+  "group_code": "J5",
+  "seq": 9,
+  "level": "royal",
+  "fen": "k7/7p/1K6/4BB2/8/8/8/8",
+  "title_en": "Two Bishops Mate"
+ },
+ {
+  "card_id": "J5·10",
+  "group_code": "J5",
+  "seq": 10,
+  "level": "gold",
+  "fen": "7k/6p1/8/3B4/8/4R3/8/6K1",
+  "title_en": "Greco's Mate"
+ },
+ {
+  "card_id": "J5·11",
+  "group_code": "J5",
+  "seq": 11,
+  "level": "noir",
+  "fen": "6k1/8/7Q/8/6B1/8/8/4K3",
+  "title_en": "Balestra Mate"
+ }
+]
