@@ -1,0 +1,848 @@
+{
+ "_note": "Batch 12: Royal cards 31-40 (C4·2...E1·5). Our own wording. Lines replayed + Stockfish d16-20; boards checked vs originals.",
+ "cards": [
+  {
+   "card_id": "C4·2",
+   "hero": "king",
+   "arrows": [
+    [
+     "h2",
+     "h4"
+    ]
+   ],
+   "marks": [
+    "g5",
+    "h6"
+   ],
+   "en": {
+    "title": "King with Weak Cover",
+    "category": "King safety",
+    "idea": "Once a king's shelter pawns have moved up or been traded, every open line leads straight to it.",
+    "body": "The g5- and h6-pawns have run forward and left holes around the g8-king. White's queen, knight and d3-bishop already point that way, and 1.h4 hits the g5-pawn to pry the kingside open.",
+    "tips": [
+     [
+      "Against it",
+      [
+       "Bring more pieces towards the king",
+       "Open lines with pawn breaks",
+       "Keep pieces on: trades help the defender"
+      ]
+     ],
+     [
+      "If it's yours",
+      [
+       "Swap off the attacking pieces",
+       "Pull defenders back to the king",
+       "Walk the king to a safer spot"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Король с плохим прикрытием",
+    "category": "Безопасность короля",
+    "idea": "Когда пешки прикрытия короля ушли вперёд или разменялись, каждая открытая линия ведёт прямо к нему.",
+    "body": "Пешки g5 и h6 убежали вперёд и оставили дыры вокруг короля g8. Белые ферзь, конь и слон d3 уже смотрят туда, а 1.h4 бьёт по пешке g5, чтобы вскрыть королевский фланг.",
+    "tips": [
+     [
+      "Против него",
+      [
+       "Подтягивайте к королю больше фигур",
+       "Вскрывайте линии пешечными ударами",
+       "Не меняйте фигуры: размены помогают защите"
+      ]
+     ],
+     [
+      "Если он ваш",
+      [
+       "Меняйте атакующие фигуры",
+       "Возвращайте защитников к королю",
+       "Уводите короля в более безопасное место"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қорғанысы әлсіз патша",
+    "category": "Патша қауіпсіздігі",
+    "idea": "Патшаның алдындағы пешкалар алға кетсе не жоғалса, әр ашық сызық тура соған апарады.",
+    "body": "g5 және h6 пешкалары алға кетіп, g8-дегі патшаның айналасында тесіктер қалдырды. Ақтардың уәзірі, аты және d3-тегі пілі сол жаққа қарап тұр, ал 1.h4 патша қапталын ашу үшін g5 пешкасын соғады.",
+    "tips": [
+     [
+      "Оған қарсы",
+      [
+       "Патшаға көбірек фигура жақындат",
+       "Сызықтарды пешка соққыларымен аш",
+       "Фигураларды айырбастама: айырбас қорғанушыға көмектеседі"
+      ]
+     ],
+     [
+      "Ол сенікі болса",
+      [
+       "Шабуылдаушы фигураларды айырбаста",
+       "Қорғаушыларды патшаға қайтар",
+       "Патшаны қауіпсізірек жерге апар"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·8",
+   "hero": "queen",
+   "arrows": [
+    [
+     "a2",
+     "a4"
+    ]
+   ],
+   "marks": [
+    "a6"
+   ],
+   "en": {
+    "title": "Problematic Queen",
+    "category": "Queen",
+    "idea": "A queen pushed to the edge and hemmed in by its own pawns is worth far less than her name.",
+    "body": "Black's queen on a6 sits behind its own b6-pawn, cut off from the centre and the kingside. White plays 1.a4 and a5, prising open lines against the c8-king while the queen only watches.",
+    "tips": [
+     [
+      "Against it",
+      [
+       "Take its squares away with pawns",
+       "Watch for a chance to trap it",
+       "Strike on the side it can't reach"
+      ]
+     ],
+     [
+      "If it's yours",
+      [
+       "Bring it back to an active square, ideally with tempo",
+       "Trade it if it has no future"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Плохой ферзь",
+    "category": "Ферзь",
+    "idea": "Ферзь, загнанный на край и зажатый своими пешками, стоит гораздо меньше, чем обычно.",
+    "body": "Чёрный ферзь a6 стоит за своей пешкой b6, отрезанный от центра и королевского фланга. Белые играют 1.a4 и a5, вскрывая линии против короля c8, а ферзь лишь наблюдает.",
+    "tips": [
+     [
+      "Против него",
+      [
+       "Отнимайте у него поля пешками",
+       "Ищите момент, чтобы поймать его",
+       "Играйте на фланге, куда он не дотянется"
+      ]
+     ],
+     [
+      "Если он ваш",
+      [
+       "Возвращайте его на активное поле, лучше с темпом",
+       "Меняйте его, если у него нет будущего"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Нашар уәзір",
+    "category": "Уәзір",
+    "idea": "Шетке ығыстырылып, өз пешкаларымен қамалған уәзір әдеттегіден әлдеқайда арзан.",
+    "body": "a6-дағы қара уәзір өз b6 пешкасының артында тұр, орталық пен патша қапталынан кесілген. Ақтар 1.a4 және a5 ойнап, c8-дегі патшаға қарсы сызықтарды ашады, ал уәзір тек қарап тұрады.",
+    "tips": [
+     [
+      "Оған қарсы",
+      [
+       "Оның шаршыларын пешкалармен ал",
+       "Оны ұстап алатын сәтті күт",
+       "Ол жете алмайтын қапталда ойна"
+      ]
+     ],
+     [
+      "Ол сенікі болса",
+      [
+       "Оны белсенді шаршыға қайтар, мүмкін болса темппен",
+       "Болашағы жоқ болса, оны айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C4·4",
+   "hero": "king",
+   "arrows": [
+    [
+     "g2",
+     "g4"
+    ]
+   ],
+   "marks": [
+    "b1",
+    "g8"
+   ],
+   "en": {
+    "title": "Kings Castled on Opposite Sides",
+    "category": "King safety",
+    "idea": "With the kings on different wings, both sides can storm with pawns, and the faster attack usually wins.",
+    "body": "White's king is on b1 and Black's on g8, so each side can push pawns at the other king without loosening its own shelter. Speed is everything: White starts at once with 1.g4, aiming for h4–h5 to open lines against g8.",
+    "tips": [
+     [
+      "Your plan",
+      [
+       "Throw pawns at the enemy king",
+       "Gain time by hitting pieces with pawn pushes",
+       "Move pieces over to the attacking wing"
+      ]
+     ],
+     [
+      "Watch out",
+      [
+       "Leave the pawns in front of your own king alone",
+       "A sacrifice that opens a file is often worth it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Разносторонние рокировки",
+    "category": "Безопасность короля",
+    "idea": "Когда короли на разных флангах, обе стороны могут штурмовать пешками, и обычно побеждает более быстрая атака.",
+    "body": "Белый король на b1, чёрный на g8, поэтому каждая сторона может двигать пешки на чужого короля, не ослабляя своё укрытие. Всё решает скорость: белые сразу начинают ходом 1.g4, готовя h4–h5, чтобы вскрыть линии против g8.",
+    "tips": [
+     [
+      "Ваш план",
+      [
+       "Бросайте пешки на чужого короля",
+       "Выигрывайте темпы, нападая пешками на фигуры",
+       "Перебрасывайте фигуры на фланг атаки"
+      ]
+     ],
+     [
+      "Осторожно",
+      [
+       "Не трогайте пешки перед своим королём",
+       "Жертва, вскрывающая линию, часто того стоит"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Әр жаққа рокировка",
+    "category": "Патша қауіпсіздігі",
+    "idea": "Патшалар әр қапталда болса, екі жақ та пешкамен шабуылдай алады, әдетте жылдамырақ шабуыл ұтады.",
+    "body": "Ақ патша b1-де, қара патша g8-де, сондықтан әр тарап өз қорғанысын әлсіретпей, қарсылас патшасына пешкаларын жылжыта алады. Бәрін жылдамдық шешеді: ақтар бірден 1.g4 жүрісімен бастап, g8-ге қарсы сызықтарды ашу үшін h4–h5-ке дайындалады.",
+    "tips": [
+     [
+      "Жоспарың",
+      [
+       "Қарсылас патшасына пешкаларды жібер",
+       "Пешкамен фигураларға шабуыл жасап, темп ұт",
+       "Фигураларды шабуыл қапталына ауыстыр"
+      ]
+     ],
+     [
+      "Абай бол",
+      [
+       "Өз патшаңның алдындағы пешкаларды қозғама",
+       "Сызықты ашатын құрбандық жиі тұрарлық"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D1·1",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "h4",
+     "h5"
+    ],
+    [
+     "g2",
+     "g4"
+    ]
+   ],
+   "marks": [],
+   "en": {
+    "title": "Attack on the Kingside",
+    "category": "Attack",
+    "idea": "A kingside attack aims your pieces and pawns at the castled king, so your opponent is busy defending instead of playing.",
+    "body": "White's king is safe on c1, so the kingside pawns are free to run. 1.h5! offers a pawn: after 1...♘xh5 2.g4 the knight is chased off and the h-file opens towards Black's king. Starting with 1.g4 is also strong.",
+    "tips": [
+     [
+      "When attacking",
+      [
+       "Push pawns to tear open files",
+       "Line up rooks and queen on the open files",
+       "Shut down counterplay in the centre and on the other wing"
+      ]
+     ],
+     [
+      "When defending",
+      [
+       "Avoid new weaknesses near your king",
+       "Hit back in the centre or on the other wing"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Атака на королевском фланге",
+    "category": "Атака",
+    "idea": "Атака на королевском фланге направляет фигуры и пешки на рокированного короля, и соперник занят защитой, а не своей игрой.",
+    "body": "Белый король надёжно стоит на c1, и пешки королевского фланга могут свободно идти вперёд. 1.h5! предлагает пешку: после 1...♘xh5 2.g4 конь прогнан, а линия h вскрывается к чёрному королю. Начать с 1.g4 тоже сильно.",
+    "tips": [
+     [
+      "Атакуя",
+      [
+       "Двигайте пешки, чтобы вскрыть линии",
+       "Ставьте ладьи и ферзя на открытые линии",
+       "Гасите контригру в центре и на другом фланге"
+      ]
+     ],
+     [
+      "Защищаясь",
+      [
+       "Не создавайте новых слабостей у своего короля",
+       "Отвечайте ударом в центре или на другом фланге"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патша қапталындағы шабуыл",
+    "category": "Шабуыл",
+    "idea": "Патша қапталындағы шабуыл фигуралар мен пешкаларды рокировка жасаған патшаға бағыттайды, ал қарсылас өз ойынын емес, қорғанысты ойлайды.",
+    "body": "Ақ патша c1-де қауіпсіз тұр, сондықтан патша қапталының пешкалары еркін алға жүре алады. 1.h5! пешка ұсынады: 1...♘xh5 2.g4-тен кейін ат қуылады, ал h сызығы қара патшаға қарай ашылады. 1.g4-тен бастау да күшті.",
+    "tips": [
+     [
+      "Шабуылдағанда",
+      [
+       "Сызықтарды ашу үшін пешкаларды жылжыт",
+       "Тура мен уәзірді ашық сызықтарға қой",
+       "Орталық пен басқа қапталдағы қарсы ойынды тоқтат"
+      ]
+     ],
+     [
+      "Қорғанғанда",
+      [
+       "Патшаңның жанында жаңа әлсіздік жасама",
+       "Орталықта не басқа қапталда соққымен жауап бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D1·3",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "d3",
+     "d4"
+    ]
+   ],
+   "marks": [
+    "c5",
+    "e5"
+   ],
+   "en": {
+    "title": "Attack in the Center",
+    "category": "Attack",
+    "idea": "A central attack opens the middle of the board while the opponent is busy elsewhere, so your pieces get there first.",
+    "body": "Black has pushed the e-, f- and g-pawns, which loosens the king and leaves the centre thin. White hits back in the middle with 1.d4, attacking e5 and the c5-bishop at once. After 1...exd4 2.♘b5 White soon wins the pawn back with the better game.",
+    "tips": [
+     [
+      "When attacking",
+      [
+       "Use pawn breaks to open central files",
+       "Bring the rooks to the d- and e-files",
+       "Shut down counterplay on the wings"
+      ]
+     ],
+     [
+      "When defending",
+      [
+       "Keep your central pawns solid",
+       "Hit back on a wing to pull the attacker away"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Атака в центре",
+    "category": "Атака",
+    "idea": "Атака в центре вскрывает середину доски, пока соперник занят в другом месте, и ваши фигуры успевают туда первыми.",
+    "body": "Чёрные двинули пешки e, f и g: король ослаблен, а центр стал тонким. Белые наносят удар в центре — 1.d4, нападая сразу на e5 и слона c5. После 1...exd4 2.♘b5 белые скоро вернут пешку с лучшей игрой.",
+    "tips": [
+     [
+      "Атакуя",
+      [
+       "Вскрывайте центральные линии пешечными ударами",
+       "Ставьте ладьи на линии d и e",
+       "Гасите контригру на флангах"
+      ]
+     ],
+     [
+      "Защищаясь",
+      [
+       "Держите центральные пешки прочно",
+       "Отвечайте на фланге, чтобы отвлечь атакующего"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Орталықтағы шабуыл",
+    "category": "Шабуыл",
+    "idea": "Орталықтағы шабуыл қарсылас басқа жерде бос емес кезде тақтаның ортасын ашады, ал сенің фигураларың онда бірінші жетеді.",
+    "body": "Қаралар e, f және g пешкаларын жылжытты: патша әлсіреп, орталық жұқарды. Ақтар орталықта соққы береді — 1.d4, бірден e5-ке де, c5-тегі пілге де шабуыл жасайды. 1...exd4 2.♘b5-тен кейін ақтар көп ұзамай пешканы қайтарып, жақсырақ ойынға ие болады.",
+    "tips": [
+     [
+      "Шабуылдағанда",
+      [
+       "Орталық сызықтарды пешка соққыларымен аш",
+       "Тураларды d және e сызықтарына қой",
+       "Қапталдардағы қарсы ойынды тоқтат"
+      ]
+     ],
+     [
+      "Қорғанғанда",
+      [
+       "Орталық пешкаларды берік ұста",
+       "Шабуылдаушыны алаңдату үшін қапталда жауап бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D1·4",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "c4",
+     "c5"
+    ],
+    [
+     "a1",
+     "a7"
+    ]
+   ],
+   "marks": [
+    "c7",
+    "a7"
+   ],
+   "en": {
+    "title": "Attack on the Queenside",
+    "category": "Attack",
+    "idea": "A queenside attack uses pawns and pieces on the far wing, away from the castled kings, to open files and win space.",
+    "body": "White's b- and c-pawns are ready to roll. 1.c5 hits d6 and prepares to open the c-file against c7, while the a1-queen can jump to a7 next. Black's pieces are grouped for the kingside and are slow to come back.",
+    "tips": [
+     [
+      "When attacking",
+      [
+       "Push pawns to open files on that wing",
+       "Double rooks on the file you open",
+       "Shut down counterplay in the centre and on the kingside"
+      ]
+     ],
+     [
+      "When defending",
+      [
+       "Don't create new weak pawns on that wing",
+       "Hit back in the centre or on the kingside"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Атака на ферзевом фланге",
+    "category": "Атака",
+    "idea": "Атака на ферзевом фланге ведётся пешками и фигурами вдали от рокированных королей, чтобы вскрыть линии и захватить пространство.",
+    "body": "Пешки b и c белых готовы к наступлению. 1.c5 бьёт по d6 и готовит вскрытие линии c против c7, а ферзь a1 следующим ходом может прыгнуть на a7. Фигуры чёрных собраны для королевского фланга и медленно возвращаются.",
+    "tips": [
+     [
+      "Атакуя",
+      [
+       "Двигайте пешки, чтобы вскрыть линии на этом фланге",
+       "Сдваивайте ладьи на вскрытой линии",
+       "Гасите контригру в центре и на королевском фланге"
+      ]
+     ],
+     [
+      "Защищаясь",
+      [
+       "Не создавайте новых слабых пешек на этом фланге",
+       "Отвечайте в центре или на королевском фланге"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уәзір қапталындағы шабуыл",
+    "category": "Шабуыл",
+    "idea": "Уәзір қапталындағы шабуыл сызықтарды ашып, кеңістік алу үшін рокировка жасаған патшалардан алыста пешкалар мен фигуралармен жүргізіледі.",
+    "body": "Ақтардың b және c пешкалары алға жүруге дайын. 1.c5 d6-ны соғып, c7-ге қарсы c сызығын ашуға дайындайды, ал a1-дегі уәзір келесі жүрісте a7-ге секіре алады. Қаралардың фигуралары патша қапталына жиналған, қайтуы баяу.",
+    "tips": [
+     [
+      "Шабуылдағанда",
+      [
+       "Сол қапталдағы сызықтарды ашу үшін пешкаларды жылжыт",
+       "Ашылған сызықта тураларды қосарла",
+       "Орталық пен патша қапталындағы қарсы ойынды тоқтат"
+      ]
+     ],
+     [
+      "Қорғанғанда",
+      [
+       "Сол қапталда жаңа әлсіз пешка жасама",
+       "Орталықта не патша қапталында жауап бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D2·3",
+   "hero": "queen",
+   "arrows": [
+    [
+     "c3",
+     "a5"
+    ],
+    [
+     "b5",
+     "e8"
+    ]
+   ],
+   "marks": [
+    "a8",
+    "e8"
+   ],
+   "en": {
+    "title": "Problematic King",
+    "category": "Tactics",
+    "idea": "An exposed king with few defenders is a signal to look for checks and tactics.",
+    "body": "Black's king on a8 has no pawn shield, and the e8-rook is loose. White uses checks: 1.♕a5+ ♔b8 2.♕b5+, and wherever the king goes, 3.♕xe8 wins the rook. Blocking with the queen only loses the queen.",
+    "tips": [
+     [
+      "If the enemy king is weak",
+      [
+       "Look for checks that also hit a loose piece",
+       "Open lines towards it with pawns or a sacrifice"
+      ]
+     ],
+     [
+      "If it's yours",
+      [
+       "Keep your pieces off lines through your king",
+       "Trade queens to kill the attack",
+       "Find counterplay"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Плохой король",
+    "category": "Тактика",
+    "idea": "Открытый король с малым числом защитников — сигнал искать шахи и тактику.",
+    "body": "У чёрного короля a8 нет пешечного прикрытия, а ладья e8 не защищена. Белые используют шахи: 1.♕a5+ ♔b8 2.♕b5+, и куда бы ни пошёл король, 3.♕xe8 выигрывает ладью. Закрыться ферзём — значит просто потерять ферзя.",
+    "tips": [
+     [
+      "Если чужой король слаб",
+      [
+       "Ищите шахи, которые заодно бьют незащищённую фигуру",
+       "Вскрывайте к нему линии пешками или жертвой"
+      ]
+     ],
+     [
+      "Если он ваш",
+      [
+       "Не ставьте фигуры на линии, идущие через короля",
+       "Меняйте ферзей, чтобы погасить атаку",
+       "Ищите контригру"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Нашар патша",
+    "category": "Тактика",
+    "idea": "Қорғаушысы аз, ашық тұрған патша — шах пен тактика іздеу керек деген белгі.",
+    "body": "a8-дегі қара патшаның пешка қорғанысы жоқ, ал e8-дегі тура қорғалмаған. Ақтар шахтарды пайдаланады: 1.♕a5+ ♔b8 2.♕b5+, патша қайда барса да, 3.♕xe8 тураны ұтады. Уәзірмен жабылу тек уәзірді жоғалтады.",
+    "tips": [
+     [
+      "Қарсылас патшасы әлсіз болса",
+      [
+       "Қорғалмаған фигураны да соғатын шахтарды ізде",
+       "Оған қарай сызықтарды пешкамен не құрбандықпен аш"
+      ]
+     ],
+     [
+      "Ол сенікі болса",
+      [
+       "Патшаң арқылы өтетін сызықтарға фигура қойма",
+       "Шабуылды өшіру үшін уәзірлерді айырбаста",
+       "Қарсы ойын ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D2·5",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "f3",
+     "e1"
+    ],
+    [
+     "g2",
+     "a8"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "b7"
+   ],
+   "en": {
+    "title": "Promising Alignments",
+    "category": "Tactics",
+    "idea": "When enemy pieces stand on one line with your piece, look for a way to clear that line.",
+    "body": "The g2-bishop, the d5-queen, the b7-bishop and the a8-rook all stand on one diagonal, and only White's own f3-knight is in the way. 1.♘e1 clears it: the queen is attacked and has to move, and 2.♗xb7 then wins a piece.",
+    "tips": [
+     [
+      "If you spot one",
+      [
+       "Look for a move that opens the line with a threat",
+       "Check every reply before you go for it",
+       "Watch for counterattacks"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Get your pieces off the line",
+       "Guard any loose piece on it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Выгодные линии",
+    "category": "Тактика",
+    "idea": "Когда фигуры соперника стоят на одной линии с вашей фигурой, ищите способ эту линию открыть.",
+    "body": "Слон g2, ферзь d5, слон b7 и ладья a8 стоят на одной диагонали, и мешает только свой конь f3. 1.♘e1 освобождает её: ферзь атакован и должен уйти, а затем 2.♗xb7 выигрывает фигуру.",
+    "tips": [
+     [
+      "Если вы её видите",
+      [
+       "Ищите ход, открывающий линию с угрозой",
+       "Проверьте все ответы, прежде чем решиться",
+       "Помните о контратаке"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Уводите свои фигуры с линии",
+       "Защищайте незащищённые фигуры на ней"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Тиімді сызықтар",
+    "category": "Тактика",
+    "idea": "Қарсылас фигуралары сенің фигураңмен бір сызықта тұрса, ол сызықты ашудың жолын ізде.",
+    "body": "g2-дегі піл, d5-тегі уәзір, b7-дегі піл және a8-дегі тура бір диагональда тұр, тек ақтардың өз f3-тегі аты кедергі. 1.♘e1 оны босатады: уәзірге шабуыл жасалып, ол кетуге мәжбүр, сосын 2.♗xb7 фигура ұтады.",
+    "tips": [
+     [
+      "Оны байқасаң",
+      [
+       "Сызықты қауіппен ашатын жүрісті ізде",
+       "Шешім қабылдамас бұрын барлық жауапты тексер",
+       "Қарсы шабуылды ұмытпа"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Өз фигураларыңды сызықтан алып кет",
+       "Ондағы қорғалмаған фигураларды қорға"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D2·6",
+   "hero": "knight",
+   "arrows": [
+    [
+     "e4",
+     "g5"
+    ]
+   ],
+   "marks": [
+    "g5",
+    "f7",
+    "e6"
+   ],
+   "en": {
+    "title": "Promising Knight Squares",
+    "category": "Tactics",
+    "idea": "Check every square your knight can reach: one of them may give a fork or a check that can't be met.",
+    "body": "1.♘g5+ is a check Black can't answer by capturing: the f6-pawn is pinned by the f5-rook, and the knight now guards e6, so the king can't take the rook. 1...♔g8 runs into 2.♖e8#, and after 1...♔f8 2.♘xh7+ White picks up pawns with a winning attack.",
+    "tips": [
+     [
+      "If you spot them",
+      [
+       "Look for pieces at forking distance",
+       "Check what the knight guards after it lands",
+       "Watch for counterplay"
+      ]
+     ],
+     [
+      "Against them",
+      [
+       "Keep king and pieces off squares a knight can fork",
+       "Take away the knight's best landing squares"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Выгодные поля коня",
+    "category": "Тактика",
+    "idea": "Проверьте все поля, куда может прыгнуть ваш конь: одно из них может дать вилку или шах без хорошего ответа.",
+    "body": "1.♘g5+ — шах, от которого нельзя избавиться взятием: пешка f6 связана ладьёй f5, а конь теперь защищает e6, поэтому король не может взять ладью. 1...♔g8 нарывается на 2.♖e8#, а после 1...♔f8 2.♘xh7+ белые забирают пешки с решающей атакой.",
+    "tips": [
+     [
+      "Если вы их видите",
+      [
+       "Ищите фигуры на расстоянии вилки",
+       "Проверьте, что конь защищает после прыжка",
+       "Помните о контригре"
+      ]
+     ],
+     [
+      "Против них",
+      [
+       "Не ставьте короля и фигуры на поля вилки",
+       "Отнимайте у коня лучшие поля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Аттың тиімді шаршылары",
+    "category": "Тактика",
+    "idea": "Атың секіре алатын әр шаршыны тексер: солардың бірі айыр не жауабы жоқ шах беруі мүмкін.",
+    "body": "1.♘g5+ — алып тастау арқылы құтылуға болмайтын шах: f6 пешкасы f5-тегі турамен байланған, ал ат енді e6-ны қорғайды, сондықтан патша тураны ала алмайды. 1...♔g8 2.♖e8#-ке ұрынады, ал 1...♔f8 2.♘xh7+-тен кейін ақтар шешуші шабуылмен пешкаларды алады.",
+    "tips": [
+     [
+      "Оларды байқасаң",
+      [
+       "Айыр қашықтығындағы фигураларды ізде",
+       "Ат түскеннен кейін нені қорғайтынын тексер",
+       "Қарсы ойынды ұмытпа"
+      ]
+     ],
+     [
+      "Оларға қарсы",
+      [
+       "Патша мен фигураларды айыр шаршыларына қойма",
+       "Аттан ең жақсы шаршыларын ал"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E1·5",
+   "hero": "queen",
+   "arrows": [
+    [
+     "e3",
+     "c1"
+    ]
+   ],
+   "marks": [
+    "c6",
+    "c7"
+   ],
+   "en": {
+    "title": "Alekhine's Gun",
+    "category": "Tactics",
+    "idea": "Two rooks with the queen lined up behind them on one file make the heaviest battery in chess.",
+    "body": "White's rooks are already doubled on the c-file. 1.♕c1 puts the queen behind them, and all three now bear down on c6 and c7. Black can't hold the c6-knight for long and is soon overwhelmed. The formation is named after Alekhine, who used it to beat Nimzowitsch at San Remo in 1930.",
+    "tips": [
+     [
+      "If you have it",
+      [
+       "Aim it at a pinned or weak piece",
+       "Add more attackers on the same target"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade off one piece of the battery",
+       "Add defenders or move the target away"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пушка Алехина",
+    "category": "Тактика",
+    "idea": "Две ладьи и ферзь позади них на одной линии — самая тяжёлая батарея в шахматах.",
+    "body": "Белые ладьи уже сдвоены по линии c. 1.♕c1 ставит ферзя позади них, и теперь все три давят на c6 и c7. Чёрные не удержат коня c6 надолго и скоро будут смяты. Построение названо в честь Алехина, который так победил Нимцовича в Сан-Ремо в 1930 году.",
+    "tips": [
+     [
+      "Если она у вас",
+      [
+       "Направляйте её на связанную или слабую фигуру",
+       "Добавляйте атакующих на ту же цель"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Разменяйте одну из фигур батареи",
+       "Добавляйте защитников или уводите цель"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Алехин зеңбірегі",
+    "category": "Тактика",
+    "idea": "Бір сызықта екі тура және олардың артындағы уәзір — шахматтағы ең ауыр батарея.",
+    "body": "Ақтардың туралары c сызығында қосарланып қойған. 1.♕c1 уәзірді олардың артына қояды, енді үшеуі де c6 пен c7-ні қысады. Қаралар c6-дағы атты ұзақ ұстап тұра алмайды және көп ұзамай жеңіледі. Бұл құрылым Алехиннің атымен аталады: ол 1930 жылы Сан-Ремода Нимцовичті осылай ұтқан.",
+    "tips": [
+     [
+      "Ол сенде болса",
+      [
+       "Оны байланған не әлсіз фигураға бағытта",
+       "Сол нысанаға тағы шабуылдаушы қос"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Батареяның бір фигурасын айырбаста",
+       "Қорғаушы қос не нысананы алып кет"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
