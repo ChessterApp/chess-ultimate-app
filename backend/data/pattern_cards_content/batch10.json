@@ -1,0 +1,795 @@
+{
+ "_note": "Batch 10: Royal cards 11-20 (B1·4...B4·4). Our own wording. Lines replayed + Stockfish d16; boards checked vs originals.",
+ "cards": [
+  {
+   "card_id": "B1·4",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ],
+    [
+     "c1",
+     "b2"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "e5"
+   ],
+   "en": {
+    "title": "Center Controlled Indirectly",
+    "category": "Center",
+    "idea": "You can rule the centre from a distance, with pieces aimed at it instead of pawns standing on it.",
+    "body": "White has no pawn on d4 or e4, yet the g2-bishop, the c2-queen and the knights all point at the middle. Black's e5-pawn stands there alone and becomes a target. White plays 1.♘c3, heading for d5, and can add ♗b2 to hit e5.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Aim your pieces at the central squares",
+       "Strike at the enemy centre when the time is right"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Make sure your central pawns stay guarded",
+       "Don't push them so far that they come loose"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Косвенный контроль центра",
+    "category": "Центр",
+    "idea": "Центром можно владеть издалека — фигурами, нацеленными на него, а не пешками на нём.",
+    "body": "У белых нет пешек на d4 и e4, но слон g2, ферзь c2 и кони смотрят в центр. Пешка e5 чёрных стоит там одна и становится мишенью. Белые играют 1.♘c3 с прицелом на d5 и могут добавить ♗b2 против e5.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Нацеливайте фигуры на центральные поля",
+       "Бейте по чужому центру в нужный момент"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Следите, чтобы центральные пешки были защищены",
+       "Не продвигайте их так далеко, что они повиснут"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Орталықты жанама бақылау",
+    "category": "Орталық",
+    "idea": "Орталықты алыстан да билеуге болады — оның үстінде тұрған пешкалармен емес, оған бағытталған фигуралармен.",
+    "body": "Ақтардың d4 пен e4-те пешкасы жоқ, бірақ g2-дегі піл, c2-дегі уәзір және аттар орталыққа қарап тұр. Қаралардың e5 пешкасы онда жалғыз тұрып, нысанаға айналады. Ақтар d5-ке бет алып 1.♘c3 ойнайды, сосын e5-ке қарсы ♗b2-ні қоса алады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Фигураларыңды орталық шаршыларға бағытта",
+       "Қолайлы сәтте қарсыластың орталығына соқ"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Орталық пешкаларың қорғаулы болсын",
+       "Оларды тым алға жіберіп, қорғаусыз қалдырма"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B1·5",
+   "hero": "knight",
+   "arrows": [],
+   "marks": [
+    "d5",
+    "e4"
+   ],
+   "en": {
+    "title": "Center Occupied by Pieces",
+    "category": "Center",
+    "idea": "With the central pawns gone, pieces can take the middle squares and work in every direction.",
+    "body": "The central pawns have left the board, and White's knight and queen sit on d5 and e4. From d5 the knight hits c7, e7 and f6, and the queen covers both wings from e4. Black's best answer is to chase them with pawns, for example ...c6.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Support central pieces with pawns",
+       "Watch for tactics: central pieces create them"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Kick central pieces away with pawn moves",
+       "Trade off the strongest one"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Центр, занятый фигурами",
+    "category": "Центр",
+    "idea": "Когда центральных пешек нет, фигуры занимают середину доски и действуют во все стороны.",
+    "body": "Центральные пешки ушли с доски, и белые конь и ферзь стоят на d5 и e4. Конь с d5 бьёт c7, e7 и f6, а ферзь с e4 держит оба фланга. Лучший ответ чёрных — прогнать их пешками, например ...c6.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Поддерживайте центральные фигуры пешками",
+       "Ищите тактику: централизованные фигуры её создают"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Прогоняйте фигуры из центра пешками",
+       "Меняйте самую сильную из них"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Фигуралар алған орталық",
+    "category": "Орталық",
+    "idea": "Орталық пешкалар кеткенде, фигуралар тақтаның ортасын алып, жан-жаққа әрекет етеді.",
+    "body": "Орталық пешкалар тақтадан кетті, ал ақтардың аты мен уәзірі d5 пен e4-те тұр. d5-тен ат c7, e7 және f6-ны соғады, ал e4-тегі уәзір екі қапталды да бақылайды. Қаралардың ең жақсы жауабы — оларды пешкамен қуу, мысалы, ...c6.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Орталықтағы фигураларды пешкамен қолда",
+       "Тактиканы ізде: орталықтағы фигуралар оны тудырады"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Орталықтағы фигураларды пешка жүрісімен қу",
+       "Ең күштісін айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B2·3",
+   "hero": "pawn",
+   "arrows": [],
+   "marks": [
+    "a5",
+    "c5"
+   ],
+   "en": {
+    "title": "Queenside Space Advantage",
+    "category": "Space",
+    "idea": "Pawns pushed far up the queenside give you room there, but the front pawns also need looking after.",
+    "body": "White's pawns on a5 and c5 claim the queenside and keep Black's pieces back. Space has a price, though: the furthest pawns are the easiest to hit. After 1.♗d3 c6 Black's queen can go after a5, so White has to keep both pawns guarded.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Avoid trades that give the opponent air",
+       "Keep the advanced pawns protected"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade a few pieces to breathe",
+       "Attack the most advanced pawns"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Перевес в пространстве на ферзевом фланге",
+    "category": "Пространство",
+    "idea": "Пешки, продвинутые на ферзевом фланге, дают простор, но за передовыми пешками нужно следить.",
+    "body": "Пешки белых на a5 и c5 захватывают ферзевый фланг и сдерживают фигуры чёрных. Но у пространства есть цена: самые далёкие пешки легче всего атаковать. После 1.♗d3 c6 чёрный ферзь может напасть на a5, и белым нужно держать обе пешки под защитой.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Избегайте размен, которые освобождают соперника",
+       "Держите передовые пешки под защитой"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Разменяйте пару фигур, чтобы стало свободнее",
+       "Атакуйте самые продвинутые пешки"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уәзір қапталындағы кеңістік артықшылығы",
+    "category": "Кеңістік",
+    "idea": "Уәзір қапталында алға жылжыған пешкалар кеңістік береді, бірақ алдыңғы пешкаларды қадағалау керек.",
+    "body": "Ақтардың a5 пен c5-тегі пешкалары уәзір қапталын алып, қара фигураларды ұстап тұр. Бірақ кеңістіктің де бағасы бар: ең алдыңғы пешкаларға шабуыл жасау оңай. 1.♗d3 c6-дан кейін қара уәзір a5-ке шабуыл жасай алады, сондықтан ақтар екі пешканы да қорғауда ұстауы керек.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Қарсыласқа еркіндік беретін айырбастан қаш",
+       "Алдыңғы пешкаларды қорғауда ұста"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Еркін болу үшін бірнеше фигураны айырбаста",
+       "Ең алға шыққан пешкаларға шабуыл жаса"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B3·1",
+   "hero": "knight",
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "b5",
+    "d5"
+   ],
+   "en": {
+    "title": "Weak Squares",
+    "category": "Squares and files",
+    "idea": "A square no pawn can ever guard again is a home waiting for an enemy piece.",
+    "body": "After ...c5, Black has no pawn that can reach b5 or d5. Those two holes are perfect posts for White's knight: 1.♘d5 lands on one of them at once, hitting b6 and e7, and no black pawn can drive it away.",
+    "tips": [
+     [
+      "Against them",
+      [
+       "Put a piece on the hole",
+       "Stop the opponent from covering it with pieces"
+      ]
+     ],
+     [
+      "If they're yours",
+      [
+       "Guard the holes before the enemy arrives",
+       "Trade off the piece that wants them"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Слабые поля",
+    "category": "Поля и линии",
+    "idea": "Поле, которое уже никогда не защитит пешка, — готовый дом для чужой фигуры.",
+    "body": "После ...c5 у чёрных не осталось пешек, которые могли бы контролировать b5 или d5. Эти две дыры — идеальные пункты для белого коня: 1.♘d5 сразу занимает одну из них, нападает на b6 и e7, и ни одна чёрная пешка его не прогонит.",
+    "tips": [
+     [
+      "Против них",
+      [
+       "Поставьте фигуру в дыру",
+       "Не дайте сопернику прикрыть её фигурами"
+      ]
+     ],
+     [
+      "Если они ваши",
+      [
+       "Прикройте дыры, пока соперник не пришёл",
+       "Меняйте фигуру, которая к ним стремится"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Әлсіз шаршылар",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Ешбір пешка енді қорғай алмайтын шаршы — қарсылас фигурасына дайын үй.",
+    "body": "...c5-тен кейін қараларда b5 не d5-ті бақылай алатын пешка қалмады. Бұл екі ойық ақ ат үшін тамаша орын: 1.♘d5 бірден соның біріне тұрып, b6 пен e7-ге шабуыл жасайды, ал оны бірде-бір қара пешка қуып жібере алмайды.",
+    "tips": [
+     [
+      "Оларға қарсы",
+      [
+       "Ойыққа фигура қой",
+       "Қарсыласқа оны фигуралармен жабуға мүмкіндік берме"
+      ]
+     ],
+     [
+      "Олар сенікі болса",
+      [
+       "Қарсылас келмей тұрып ойықтарды жап",
+       "Оларға ұмтылған фигураны айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B3·3",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "h6",
+     "f8"
+    ]
+   ],
+   "marks": [
+    "f8"
+   ],
+   "en": {
+    "title": "Control of Promotion Square",
+    "category": "Squares and files",
+    "idea": "If your piece covers the square where the pawn queens, the defender can't stand there.",
+    "body": "Black needs a piece on f8 to stop the pawn, and the h6-bishop rules that square out. The pawn queens, and even 1.f8=♕ ♕xf8 2.♗xf8 only leaves White a whole piece up in the ending.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Cover the queening square with a piece",
+       "Be ready to give material to get the pawn through"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Go after the piece that guards the square",
+       "Blockade the pawn earlier, before it gets there"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Контроль поля превращения",
+    "category": "Поля и линии",
+    "idea": "Если ваша фигура бьёт поле превращения, защитник не может на нём встать.",
+    "body": "Чёрные хотели бы поставить фигуру на f8, но слон h6 держит это поле. Пешка превращается, и даже после 1.f8=♕ ♕xf8 2.♗xf8 белые остаются в эндшпиле с лишней фигурой.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Держите поле превращения фигурой",
+       "Будьте готовы отдать материал ради прохода пешки"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Атакуйте фигуру, которая держит поле",
+       "Блокируйте пешку раньше, пока она не дошла"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Айналу шаршысын бақылау",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Пешка айналатын шаршыны фигураң соғып тұрса, қорғаушы онда тұра алмайды.",
+    "body": "Қаралар f8-ге фигура қойғысы келер еді, бірақ h6-дағы піл ол шаршыны бақылайды. Пешка айналады, тіпті 1.f8=♕ ♕xf8 2.♗xf8-ден кейін де ақтар эндшпильде бір фигура артық қалады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Айналу шаршысын фигурамен бақыла",
+       "Пешканы өткізу үшін материал беруге дайын бол"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Шаршыны бақылап тұрған фигураға шабуыл жаса",
+       "Пешканы ертерек, ол жетпей тұрып бөге"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B3·4",
+   "hero": "knight",
+   "arrows": [],
+   "marks": [
+    "d3",
+    "d4"
+   ],
+   "en": {
+    "title": "Pawn Blockade",
+    "category": "Squares and files",
+    "idea": "A piece parked right in front of an enemy pawn stops it for good, and a knight does that job best.",
+    "body": "The knight on d3 stands right in front of the d4-pawn and stops it cold. Black has no c- or e-pawn, so nothing can ever chase the knight away. A knight blockades well because it still jumps to every square it wants, pawn or no pawn.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Blockade with a knight when you can",
+       "Make the blockading square safe from pawns"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Bring a pawn up to attack the blockader",
+       "Trade it off, then push the pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Блокада пешки",
+    "category": "Поля и линии",
+    "idea": "Фигура прямо перед чужой пешкой останавливает её надолго, и лучше всех с этим справляется конь.",
+    "body": "Конь d3 стоит прямо перед пешкой d4 и намертво её останавливает. У чёрных нет пешек c и e, поэтому прогнать коня нечем. Конь — хороший блокёр: пешка перед ним не мешает ему прыгать куда угодно.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Блокируйте конём, если можно",
+       "Сделайте поле блокады недоступным для пешек"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Подведите пешку, чтобы атаковать блокёра",
+       "Разменяйте его, затем двигайте пешку"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешканы бөгеу",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Қарсылас пешкасының дәл алдына қойылған фигура оны ұзақ уақытқа тоқтатады, ал мұны ат бәрінен жақсы істейді.",
+    "body": "d3-тегі ат d4 пешкасының дәл алдында тұрып, оны мүлдем тоқтатады. Қараларда c және e пешкалары жоқ, сондықтан атты қуатын ешнәрсе жоқ. Ат жақсы бөгеуші: алдындағы пешка оның қалаған шаршыға секіруіне кедергі емес.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Мүмкін болса, атпен бөге",
+       "Бөгеу шаршысын пешкалар жете алмайтын ет"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Бөгеушіге шабуыл жасау үшін пешка жақындат",
+       "Оны айырбастап, сосын пешканы жылжыт"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B3·5",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "h4",
+     "h5"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "f5",
+    "g6",
+    "e4"
+   ],
+   "en": {
+    "title": "Control of Color Complex",
+    "category": "Squares and files",
+    "idea": "If the opponent has no bishop for one colour, the squares of that colour become yours.",
+    "body": "Black's only bishop runs on dark squares, so the light squares belong to White. The d5-bishop sits there untouchable, and 1.h5 starts to break open g6, another light square that no black bishop can defend.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Trade off pieces that can fight for your colour",
+       "Invade on the squares you control"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade off the piece that rules those squares",
+       "Use pawn breaks to change the picture"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Контроль комплекса полей одного цвета",
+    "category": "Поля и линии",
+    "idea": "Если у соперника нет слона нужного цвета, поля этого цвета становятся вашими.",
+    "body": "Единственный слон чёрных ходит по тёмным полям, поэтому белые поля принадлежат белым. Слон d5 стоит там неуязвимо, а 1.h5 начинает вскрывать g6 — ещё одно белое поле, которое чёрному слону не защитить.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Меняйте фигуры, которые могут бороться за ваш цвет",
+       "Вторгайтесь по полям, которые вы держите"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Меняйте фигуру, которая владеет этими полями",
+       "Меняйте картину пешечными подрывами"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Бір түсті шаршыларды бақылау",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Қарсыласта бір түстің пілі болмаса, сол түстің шаршылары сенікі болады.",
+    "body": "Қаралардың жалғыз пілі қара шаршылармен жүреді, сондықтан ақ шаршылар ақтарға тиесілі. d5-тегі піл онда алынбай тұр, ал 1.h5 g6-ны аша бастайды — бұл да қара піл қорғай алмайтын ақ шаршы.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Сенің түсің үшін күресе алатын фигураларды айырбаста",
+       "Бақылаған шаршыларың арқылы ішке кір"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Сол шаршыларды билеген фигураны айырбаста",
+       "Пешка соққыларымен жағдайды өзгерт"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B4·2",
+   "hero": "rook",
+   "arrows": [
+    [
+     "b3",
+     "h3"
+    ]
+   ],
+   "marks": [
+    "d4",
+    "e4"
+   ],
+   "en": {
+    "title": "Control of Key Rank",
+    "category": "Squares and files",
+    "idea": "A rook sitting on one rank can stop the enemy king from ever crossing it.",
+    "body": "The rook on b3 holds the third rank, so the black king can't step onto it. Without its king to lead the way, Black's pawn and rook get nowhere, and White holds the draw.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Use the rank to cut off the enemy king",
+       "Hit loose pawns along that rank"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Bring your own rook to fight for the rank",
+       "Trade rooks when that frees your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Контроль ключевой горизонтали",
+    "category": "Поля и линии",
+    "idea": "Ладья на горизонтали может навсегда отрезать чужого короля.",
+    "body": "Ладья b3 держит третью горизонталь, и чёрный король не может на неё встать. Без короля впереди пешка и ладья чёрных ничего не добиваются, и белые удерживают ничью.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Отрезайте горизонталью чужого короля",
+       "Атакуйте слабые пешки вдоль неё"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Ставьте свою ладью, чтобы оспорить горизонталь",
+       "Меняйте ладьи, если это освобождает короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Негізгі көлденеңді бақылау",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Бір көлденеңде тұрған тура қарсылас патшасын одан мүлдем өткізбеуі мүмкін.",
+    "body": "b3-тегі тура үшінші көлденеңді ұстап тұр, сондықтан қара патша оған баса алмайды. Алдында патшасы жоқ қаралардың пешкасы мен турасы ештеңе істей алмайды, ал ақтар тепе-теңдікті сақтайды.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Көлденеңмен қарсылас патшасын кес",
+       "Оның бойындағы әлсіз пешкаларға шабуыл жаса"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Көлденең үшін өз тураңды қой",
+       "Патшаңды босататын болса, тураларды айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B3·6",
+   "hero": "knight",
+   "arrows": [
+    [
+     "c3",
+     "d4"
+    ]
+   ],
+   "marks": [
+    "d4"
+   ],
+   "en": {
+    "title": "Control of Key Square",
+    "category": "Squares and files",
+    "idea": "Hold the one square that matters, and the opponent's plans stop there.",
+    "body": "Everything turns on d4. The c3-bishop, the c2-knight and the d1-rook all cover it, so the d5-pawn can't advance and Black's pieces can't use the square. The best home for a piece there is a knight: 1.♗d4 ♗xd4 2.♘xd4.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Plant your best piece on that square",
+       "Keep it guarded several times over"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade off the pieces that hold it",
+       "Look for tactics while they're busy guarding it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Контроль ключевого поля",
+    "category": "Поля и линии",
+    "idea": "Держите одно поле, которое решает всё, и планы соперника на нём и закончатся.",
+    "body": "Всё решает поле d4. Слон c3, конь c2 и ладья d1 бьют его, поэтому пешка d5 не может двинуться, а фигуры чёрных не могут туда встать. Лучшая фигура для этого поля — конь: 1.♗d4 ♗xd4 2.♘xd4.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Поставьте на ключевое поле сильную фигуру",
+       "Защищайте его несколько раз"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Меняйте фигуры, которые его держат",
+       "Ищите тактику, пока они заняты защитой поля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Негізгі шаршыны бақылау",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Бәрін шешетін бір шаршыны ұста — қарсыластың жоспарлары сонда тоқтайды.",
+    "body": "Бәрі d4-ке байланысты. c3-тегі піл, c2-дегі ат және d1-дегі тура оны соғады, сондықтан d5 пешкасы жылжи алмайды, ал қара фигуралар ол шаршыға тұра алмайды. Ол шаршыға ең жақсы фигура — ат: 1.♗d4 ♗xd4 2.♘xd4.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Негізгі шаршыға күшті фигура қой",
+       "Оны бірнеше рет қорға"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оны ұстап тұрған фигураларды айырбаста",
+       "Олар қорғаумен бос емес кезде тактика ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B4·4",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "b2",
+     "g7"
+    ]
+   ],
+   "marks": [
+    "d4",
+    "f6",
+    "g7"
+   ],
+   "en": {
+    "title": "Control of Key Diagonal",
+    "category": "Squares and files",
+    "idea": "A bishop and queen lined up on one long diagonal can tear at the castled king.",
+    "body": "The b2-bishop and d4-queen both aim down the long diagonal at g7. Only the f6-knight stands in the way, and the g4-knight attacks it too. 1.♘xf6+ ♕xf6 2.♕xf6 gxf6 3.♗xf6 wins a pawn and strips the black king's cover.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Line up queen and bishop on the diagonal",
+       "Remove the piece that blocks it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade off the bishop that rules the diagonal",
+       "Block it with a pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Контроль ключевой диагонали",
+    "category": "Поля и линии",
+    "idea": "Слон и ферзь на одной длинной диагонали способны разбить рокировку.",
+    "body": "Слон b2 и ферзь d4 вместе бьют по длинной диагонали в сторону g7. На пути стоит только конь f6, а белый конь g4 тоже на него нападает. 1.♘xf6+ ♕xf6 2.♕xf6 gxf6 3.♗xf6 выигрывает пешку и оголяет чёрного короля.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Выстраивайте ферзя и слона на диагонали",
+       "Убирайте фигуру, которая её перекрывает"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Меняйте слона, который владеет диагональю",
+       "Перекройте её пешкой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Негізгі диагональды бақылау",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Бір ұзын диагональда тұрған піл мен уәзір рокировканы бұза алады.",
+    "body": "b2-дегі піл мен d4-тегі уәзір ұзын диагональ бойымен g7-ге қарай соғады. Жолда тек f6-дағы ат тұр, ал g4-тегі ақ ат та оған шабуыл жасап тұр. 1.♘xf6+ ♕xf6 2.♕xf6 gxf6 3.♗xf6 пешка ұтып, қара патшаның қорғанын ашады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Уәзір мен пілді диагональға тіз",
+       "Оны жауып тұрған фигураны алып таста"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Диагональды билеген пілді айырбаста",
+       "Оны пешкамен жап"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
