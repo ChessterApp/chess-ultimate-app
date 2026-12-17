@@ -1,0 +1,838 @@
+{
+ "_note": "Batch 13: Royal cards 41-50 (E1·8...E3·6). Our own wording. Every reply in forcing lines checked with Stockfish d14-18; boards checked vs originals.",
+ "cards": [
+  {
+   "card_id": "E1·8",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "d4",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "c4"
+   ],
+   "en": {
+    "title": "Interference",
+    "category": "Tactics",
+    "idea": "Drop a piece or pawn onto the line that links two enemy pieces, and one of them suddenly stops guarding the other.",
+    "body": "Black's f7-queen guards the c4-knight along the diagonal. 1.d5 steps right into that line: the knight loses its defender, and taking on d5 doesn't help because the f6-knight covers d5. White wins the knight next with ♕xc4.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Look for one square both enemy lines pass through",
+       "Cash in at once: win the loose piece"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Move the piece that lost its guard",
+       "Look for a counter-attack that changes the picture"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Перекрытие",
+    "category": "Тактика",
+    "idea": "Поставьте фигуру или пешку на линию между двумя фигурами соперника, и одна из них вдруг перестаёт защищать другую.",
+    "body": "Ферзь f7 защищает коня c4 по диагонали. 1.d5 встаёт прямо на эту линию: конь теряет защиту, а взятие на d5 не помогает, потому что поле d5 бьёт конь f6. Следующим ходом белые забирают коня — ♕xc4.",
+    "tips": [
+     [
+      "Используя его",
+      [
+       "Ищите поле, через которое проходят обе линии соперника",
+       "Пользуйтесь сразу: забирайте незащищённую фигуру"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Уводите фигуру, оставшуюся без защиты",
+       "Ищите контратаку, которая меняет картину"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Бөгеу",
+    "category": "Тактика",
+    "idea": "Қарсыластың екі фигурасының арасындағы сызыққа фигура не пешка қой, сонда біреуі екіншісін қорғауды кенеттен тоқтатады.",
+    "body": "f7-дегі уәзір c4-тегі атты диагональ бойымен қорғайды. 1.d5 дәл сол сызыққа тұрады: ат қорғаусыз қалады, ал d5-ті алу көмектеспейді, себебі d5-ті f6-дағы ат соғады. Келесі жүрісте ақтар атты алады — ♕xc4.",
+    "tips": [
+     [
+      "Оны қолданғанда",
+      [
+       "Қарсыластың екі сызығы да өтетін шаршыны ізде",
+       "Бірден пайдалан: қорғалмаған фигураны ал"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Қорғаусыз қалған фигураны алып кет",
+       "Жағдайды өзгертетін қарсы шабуыл ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E1·10",
+   "hero": "rook",
+   "arrows": [
+    [
+     "g4",
+     "g7"
+    ],
+    [
+     "d4",
+     "h8"
+    ]
+   ],
+   "marks": [
+    "g7",
+    "f7",
+    "b7",
+    "a7",
+    "a3"
+   ],
+   "en": {
+    "title": "Windmill",
+    "category": "Tactics",
+    "idea": "A rook and bishop take turns: the rook checks, then steps aside with discovered check, and grabs something every time.",
+    "body": "1.♖xg7+ ♔h8 2.♖xf7+ is discovered check from the d4-bishop, so Black has no time for anything else. The rook swings back to g7 with check, then takes on b7 and a7 the same way, and finally collects the queen with ♖xa3.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Check that the king can't escape the cycle",
+       "Plan the order of captures before you start"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep your king off the discovered-check line",
+       "Give back material early to stop the rotation"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мельница",
+    "category": "Тактика",
+    "idea": "Ладья и слон работают по очереди: ладья шахует, затем отходит со вскрытым шахом и каждый раз что-то забирает.",
+    "body": "1.♖xg7+ ♔h8 2.♖xf7+ — вскрытый шах слоном d4, и у чёрных нет времени ни на что другое. Ладья с шахом возвращается на g7, так же берёт на b7 и a7 и в конце забирает ферзя — ♖xa3.",
+    "tips": [
+     [
+      "Используя её",
+      [
+       "Убедитесь, что король не вырвется из круга",
+       "Продумайте порядок взятий заранее"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Уводите короля с линии вскрытого шаха",
+       "Отдайте материал, чтобы прервать круг пораньше"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Диірмен",
+    "category": "Тактика",
+    "idea": "Тура мен піл кезектесіп жұмыс істейді: тура шах береді, сосын ашық шахпен шегініп, әр жолы бірдеңе алады.",
+    "body": "1.♖xg7+ ♔h8 2.♖xf7+ — d4-тегі пілдің ашық шахы, қараларда басқа ештеңеге уақыт жоқ. Тура шахпен g7-ге қайтып, b7 мен a7-ні де осылай алады, соңында ♖xa3 уәзірді жинап алады.",
+    "tips": [
+     [
+      "Оны қолданғанда",
+      [
+       "Патша шеңберден шыға алмайтынына көз жеткіз",
+       "Алу ретін алдын ала ойла"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаны ашық шах сызығынан алып кет",
+       "Шеңберді ерте үзу үшін материал бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E1·11",
+   "hero": "rook",
+   "arrows": [
+    [
+     "d1",
+     "d8"
+    ],
+    [
+     "e3",
+     "e6"
+    ]
+   ],
+   "marks": [
+    "e8",
+    "e6"
+   ],
+   "en": {
+    "title": "Hook and Ladder",
+    "category": "Tactics",
+    "idea": "If a rook is the only guard of its queen, drag the rook away and the queen falls.",
+    "body": "The e8-rook is all that holds the e6-queen. 1.♖d8+ forces it to choose: after 1...♖xd8 2.♕xe6 the queen is gone, and blocking with 1...♕c8 just loses the rook to 2.♕xe8.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Find the single piece that guards a big target",
+       "Lure it away with a check or capture"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Give valuable pieces more than one defender",
+       "Keep your back rank covered"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Крюк и лестница",
+    "category": "Тактика",
+    "idea": "Если ферзя защищает только ладья, отвлеките ладью, и ферзь падёт.",
+    "body": "Ферзя e6 держит только ладья e8. 1.♖d8+ ставит её перед выбором: после 1...♖xd8 2.♕xe6 ферзя нет, а закрыться 1...♕c8 — значит отдать ладью после 2.♕xe8.",
+    "tips": [
+     [
+      "Используя его",
+      [
+       "Найдите единственного защитника крупной цели",
+       "Отвлеките его шахом или взятием"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Давайте ценным фигурам больше одного защитника",
+       "Держите последнюю горизонталь под защитой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ілмек пен баспалдақ",
+    "category": "Тактика",
+    "idea": "Уәзірді тек тура қорғаса, тураны алаңдат, сонда уәзір құлайды.",
+    "body": "e6-дағы уәзірді тек e8-дегі тура ұстап тұр. 1.♖d8+ оны таңдау алдына қояды: 1...♖xd8 2.♕xe6-дан кейін уәзір жоқ, ал 1...♕c8-мен жабылу 2.♕xe8-ден кейін тураны береді.",
+    "tips": [
+     [
+      "Оны қолданғанда",
+      [
+       "Ірі нысананың жалғыз қорғаушысын тап",
+       "Оны шахпен не алумен алаңдат"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Құнды фигураларға бірнеше қорғаушы бер",
+       "Соңғы көлденеңді қорғаулы ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E3·1",
+   "hero": "knight",
+   "arrows": [
+    [
+     "e5",
+     "g6"
+    ],
+    [
+     "e1",
+     "h1"
+    ]
+   ],
+   "marks": [
+    "g6",
+    "h1"
+   ],
+   "en": {
+    "title": "Knight Sacrifice",
+    "category": "Sacrifices",
+    "idea": "Giving up a knight can pay off at once with mate, or slowly with squares, pawns and attack.",
+    "body": "Here it pays at once: 1.♘g6+ forces 1...hxg6, because the king has nowhere to go, and that opens the h-file. 2.♖h1# is mate. A positional knight sacrifice is different: you give the piece for a strong outpost or a group of pawns and play on intuition.",
+    "tips": [
+     [
+      "Tactical sacrifice",
+      [
+       "Calculate it to the end first",
+       "It pays back at once: mate or material"
+      ]
+     ],
+     [
+      "Positional sacrifice",
+      [
+       "You get lasting pluses: activity, squares, an open king",
+       "Trust your judgement, then keep the pressure on"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Жертва коня",
+    "category": "Жертвы",
+    "idea": "Отданный конь может окупиться сразу матом или постепенно — полями, пешками и атакой.",
+    "body": "Здесь он окупается сразу: 1.♘g6+ вынуждает 1...hxg6, потому что королю некуда идти, и линия h вскрывается. 2.♖h1# — мат. Позиционная жертва коня другая: фигуру отдают за сильный форпост или массу пешек и играют по интуиции.",
+    "tips": [
+     [
+      "Тактическая жертва",
+      [
+       "Сначала рассчитайте её до конца",
+       "Она окупается сразу: мат или материал"
+      ]
+     ],
+     [
+      "Позиционная жертва",
+      [
+       "Вы получаете долгие плюсы: активность, поля, открытого короля",
+       "Доверьтесь оценке и не ослабляйте давление"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ат құрбандығы",
+    "category": "Құрбандықтар",
+    "idea": "Берілген ат бірден матпен не бірте-бірте шаршылар, пешкалар және шабуылмен ақталуы мүмкін.",
+    "body": "Мұнда ол бірден ақталады: 1.♘g6+ 1...hxg6-ны мәжбүрлейді, себебі патшаның баратын жері жоқ, ал h сызығы ашылады. 2.♖h1# — мат. Атты позициялық құрбандыққа беру басқаша: фигураны күшті форпост не көп пешка үшін беріп, түйсікпен ойнайды.",
+    "tips": [
+     [
+      "Тактикалық құрбандық",
+      [
+       "Алдымен оны соңына дейін есепте",
+       "Ол бірден ақталады: мат не материал"
+      ]
+     ],
+     [
+      "Позициялық құрбандық",
+      [
+       "Ұзақ артықшылық аласың: белсенділік, шаршылар, ашық патша",
+       "Бағалауыңа сеніп, қысымды босатпа"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E3·2",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h5",
+     "h8"
+    ],
+    [
+     "f1",
+     "f8"
+    ]
+   ],
+   "marks": [
+    "h8",
+    "f8"
+   ],
+   "en": {
+    "title": "Queen Sacrifice",
+    "category": "Sacrifices",
+    "idea": "Even the queen can be given up when the reward is mate or a position that plays itself.",
+    "body": "1.♕h8+! The king must take, since f7 is covered by the g6-pawn. After 1...♔xh8 2.♖f8# the king is mated: g7 is blocked and h7 is guarded. Positional queen sacrifices also happen, giving her up for pieces, squares and a lasting initiative.",
+    "tips": [
+     [
+      "Tactical sacrifice",
+      [
+       "Calculate it to the end first",
+       "It pays back at once: mate or material"
+      ]
+     ],
+     [
+      "Positional sacrifice",
+      [
+       "You get lasting pluses: activity, squares, an open king",
+       "Trust your judgement, then keep the pressure on"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Жертва ферзя",
+    "category": "Жертвы",
+    "idea": "Даже ферзя можно отдать, если наградой будет мат или позиция, которая играет сама.",
+    "body": "1.♕h8+! Король обязан взять, ведь f7 бьёт пешка g6. После 1...♔xh8 2.♖f8# король заматован: g7 занято, а h7 под боем. Бывают и позиционные жертвы ферзя — за фигуры, поля и долгую инициативу.",
+    "tips": [
+     [
+      "Тактическая жертва",
+      [
+       "Сначала рассчитайте её до конца",
+       "Она окупается сразу: мат или материал"
+      ]
+     ],
+     [
+      "Позиционная жертва",
+      [
+       "Вы получаете долгие плюсы: активность, поля, открытого короля",
+       "Доверьтесь оценке и не ослабляйте давление"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уәзір құрбандығы",
+    "category": "Құрбандықтар",
+    "idea": "Сыйы мат не өзі ойнайтын позиция болса, тіпті уәзірді де беруге болады.",
+    "body": "1.♕h8+! Патша алуға міндетті, себебі f7-ді g6 пешкасы соғады. 1...♔xh8 2.♖f8#-тен кейін патша мат: g7 бос емес, ал h7 соғылып тұр. Уәзірді позициялық құрбандыққа беру де болады — фигуралар, шаршылар және ұзақ бастама үшін.",
+    "tips": [
+     [
+      "Тактикалық құрбандық",
+      [
+       "Алдымен оны соңына дейін есепте",
+       "Ол бірден ақталады: мат не материал"
+      ]
+     ],
+     [
+      "Позициялық құрбандық",
+      [
+       "Ұзақ артықшылық аласың: белсенділік, шаршылар, ашық патша",
+       "Бағалауыңа сеніп, қысымды босатпа"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·9",
+   "hero": "knight",
+   "arrows": [
+    [
+     "e7",
+     "e8"
+    ]
+   ],
+   "marks": [
+    "e8",
+    "c7",
+    "g7"
+   ],
+   "en": {
+    "title": "Underpromotion",
+    "category": "Tactics",
+    "idea": "Sometimes the best new piece is not a queen but a knight, a rook or a bishop.",
+    "body": "1.e8=♕?? loses to 1...♕g2#, since the h3-bishop backs the queen up. 1.e8=♘+! is check and forks the c7-king and the g7-queen. After 2.♘xg7 White has knight and two pawns against a bishop, with good chances to win.",
+    "tips": [
+     [
+      "Why underpromote",
+      [
+       "A knight can give a fork or a check a queen can't",
+       "A rook or bishop can avoid stalemate"
+      ]
+     ],
+     [
+      "Habit to build",
+      [
+       "Before promoting, check every piece, not just the queen",
+       "Look at the opponent's checks first"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Слабое превращение",
+    "category": "Тактика",
+    "idea": "Иногда конь, ладья или слон — лучшая новая фигура, чем ферзь.",
+    "body": "1.e8=♕?? проигрывает после 1...♕g2#, ведь ферзя поддерживает слон h3. 1.e8=♘+! — шах и вилка королю c7 и ферзю g7. После 2.♘xg7 у белых конь и две пешки против слона и хорошие шансы на победу.",
+    "tips": [
+     [
+      "Зачем это нужно",
+      [
+       "Конь даёт вилку или шах, недоступный ферзю",
+       "Ладья или слон помогают избежать пата"
+      ]
+     ],
+     [
+      "Полезная привычка",
+      [
+       "Перед превращением проверяйте все фигуры, а не только ферзя",
+       "Сначала посмотрите на шахи соперника"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Әлсіз айналу",
+    "category": "Тактика",
+    "idea": "Кейде ат, тура не піл уәзірден гөрі жақсы жаңа фигура болады.",
+    "body": "1.e8=♕?? 1...♕g2#-тен ұтылады, себебі уәзірді h3-тегі піл қолдайды. 1.e8=♘+! — шах әрі c7-дегі патша мен g7-дегі уәзірге айыр. 2.♘xg7-ден кейін ақтарда пілге қарсы ат пен екі пешка бар, ұту мүмкіндігі жақсы.",
+    "tips": [
+     [
+      "Не үшін керек",
+      [
+       "Ат уәзір бере алмайтын айыр не шах береді",
+       "Тура не піл паттан құтқарады"
+      ]
+     ],
+     [
+      "Пайдалы әдет",
+      [
+       "Айналмас бұрын уәзірді ғана емес, барлық фигураны тексер",
+       "Алдымен қарсыластың шахтарына қара"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E3·3",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "g4",
+     "e6"
+    ]
+   ],
+   "marks": [
+    "e6",
+    "g7",
+    "h8"
+   ],
+   "en": {
+    "title": "Bishop Sacrifice",
+    "category": "Sacrifices",
+    "idea": "A bishop given up to rip open the king's shelter can bring mate or a lasting attack.",
+    "body": "1.♗xe6+! hits the king, and every answer gets mated at once: after 1...♕xe6 or 1...♕f7 comes 2.♕g7#, and 1...♔f8 2.♕h8#. The h6- and g5-pawns make the dark squares near Black's king deadly. A positional bishop sacrifice, like the Greek Gift, aims for a long attack instead.",
+    "tips": [
+     [
+      "Tactical sacrifice",
+      [
+       "Calculate it to the end first",
+       "It pays back at once: mate or material"
+      ]
+     ],
+     [
+      "Positional sacrifice",
+      [
+       "You get lasting pluses: activity, squares, an open king",
+       "Trust your judgement, then keep the pressure on"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Жертва слона",
+    "category": "Жертвы",
+    "idea": "Слон, отданный ради вскрытия укрытия короля, может принести мат или долгую атаку.",
+    "body": "1.♗xe6+! — шах, и любой ответ сразу ведёт к мату: после 1...♕xe6 или 1...♕f7 следует 2.♕g7#, а на 1...♔f8 — 2.♕h8#. Пешки h6 и g5 делают тёмные поля у чёрного короля смертельными. Позиционная жертва слона, например «греческий дар», рассчитана на долгую атаку.",
+    "tips": [
+     [
+      "Тактическая жертва",
+      [
+       "Сначала рассчитайте её до конца",
+       "Она окупается сразу: мат или материал"
+      ]
+     ],
+     [
+      "Позиционная жертва",
+      [
+       "Вы получаете долгие плюсы: активность, поля, открытого короля",
+       "Доверьтесь оценке и не ослабляйте давление"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Піл құрбандығы",
+    "category": "Құрбандықтар",
+    "idea": "Патшаның қорғанысын ашу үшін берілген піл мат не ұзақ шабуыл әкелуі мүмкін.",
+    "body": "1.♗xe6+! — шах, әр жауап бірден матқа апарады: 1...♕xe6 не 1...♕f7-ден кейін 2.♕g7#, ал 1...♔f8-ге 2.♕h8#. h6 пен g5 пешкалары қара патшаның жанындағы қара шаршыларды өлімші етеді. Пілді позициялық құрбандыққа беру, мысалы «грек сыйлығы», ұзақ шабуылға арналған.",
+    "tips": [
+     [
+      "Тактикалық құрбандық",
+      [
+       "Алдымен оны соңына дейін есепте",
+       "Ол бірден ақталады: мат не материал"
+      ]
+     ],
+     [
+      "Позициялық құрбандық",
+      [
+       "Ұзақ артықшылық аласың: белсенділік, шаршылар, ашық патша",
+       "Бағалауыңа сеніп, қысымды босатпа"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E3·4",
+   "hero": "rook",
+   "arrows": [
+    [
+     "f1",
+     "f6"
+    ],
+    [
+     "d3",
+     "h7"
+    ]
+   ],
+   "marks": [
+    "f6",
+    "h7"
+   ],
+   "en": {
+    "title": "Exchange Sacrifice",
+    "category": "Sacrifices",
+    "idea": "Trading a rook for a knight or bishop is often worth it when that piece is a key defender.",
+    "body": "The f6-knight is the only guard of h7. 1.♖xf6! removes it: almost every reply allows 2.♕h7#, and the rest only delay mate by a few moves. Positional exchange sacrifices are common too, giving a rook for a knight or bishop to gain strong passed pawns or dark squares.",
+    "tips": [
+     [
+      "Tactical sacrifice",
+      [
+       "Calculate it to the end first",
+       "It pays back at once: mate or material"
+      ]
+     ],
+     [
+      "Positional sacrifice",
+      [
+       "You get lasting pluses: activity, squares, an open king",
+       "Trust your judgement, then keep the pressure on"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Жертва качества",
+    "category": "Жертвы",
+    "idea": "Отдать ладью за лёгкую фигуру часто стоит, если эта фигура — главный защитник.",
+    "body": "Конь f6 — единственный защитник h7. 1.♖xf6! убирает его: почти любой ответ допускает 2.♕h7#, а остальные лишь на несколько ходов оттягивают мат. Позиционные жертвы качества тоже обычны — ладью отдают за коня или слона ради сильных проходных или тёмных полей.",
+    "tips": [
+     [
+      "Тактическая жертва",
+      [
+       "Сначала рассчитайте её до конца",
+       "Она окупается сразу: мат или материал"
+      ]
+     ],
+     [
+      "Позиционная жертва",
+      [
+       "Вы получаете долгие плюсы: активность, поля, открытого короля",
+       "Доверьтесь оценке и не ослабляйте давление"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Сапа құрбандығы",
+    "category": "Құрбандықтар",
+    "idea": "Ол фигура басты қорғаушы болса, тураны жеңіл фигураға беру жиі тұрарлық.",
+    "body": "f6-дағы ат — h7-нің жалғыз қорғаушысы. 1.♖xf6! оны алып тастайды: кез келген дерлік жауап 2.♕h7#-ке жол береді, қалғандары матты бірнеше жүріске ғана кейінге қалдырады. Позициялық сапа құрбандығы да жиі кездеседі — тураны күшті өтпелі пешкалар не қара шаршылар үшін атқа не пілге береді.",
+    "tips": [
+     [
+      "Тактикалық құрбандық",
+      [
+       "Алдымен оны соңына дейін есепте",
+       "Ол бірден ақталады: мат не материал"
+      ]
+     ],
+     [
+      "Позициялық құрбандық",
+      [
+       "Ұзақ артықшылық аласың: белсенділік, шаршылар, ашық патша",
+       "Бағалауыңа сеніп, қысымды босатпа"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E3·5",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "b4",
+     "b5"
+    ],
+    [
+     "f3",
+     "b7"
+    ]
+   ],
+   "marks": [
+    "b5",
+    "b7"
+   ],
+   "en": {
+    "title": "Pawn Sacrifice",
+    "category": "Sacrifices",
+    "idea": "A single pawn is the cheapest thing to give, and it can buy mate, time or open lines.",
+    "body": "1.b5+! The king's only move is to take: 1...♔xb5. That opens the long diagonal for the f3-queen, and 2.♕b7# is mate. Pawns are also given up for the long run: an opening pawn offer of this kind is a gambit.",
+    "tips": [
+     [
+      "Tactical sacrifice",
+      [
+       "Calculate it to the end first",
+       "It pays back at once: mate or material"
+      ]
+     ],
+     [
+      "Positional sacrifice",
+      [
+       "You get lasting pluses: activity, squares, an open king",
+       "Trust your judgement, then keep the pressure on"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Жертва пешки",
+    "category": "Жертвы",
+    "idea": "Пешку отдать дешевле всего, а купить она может мат, время или открытые линии.",
+    "body": "1.b5+! Единственный ход короля — взять: 1...♔xb5. Это открывает длинную диагональ ферзю f3, и 2.♕b7# — мат. Пешки отдают и на перспективу: в дебюте такая жертва называется гамбитом.",
+    "tips": [
+     [
+      "Тактическая жертва",
+      [
+       "Сначала рассчитайте её до конца",
+       "Она окупается сразу: мат или материал"
+      ]
+     ],
+     [
+      "Позиционная жертва",
+      [
+       "Вы получаете долгие плюсы: активность, поля, открытого короля",
+       "Доверьтесь оценке и не ослабляйте давление"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешка құрбандығы",
+    "category": "Құрбандықтар",
+    "idea": "Пешканы беру бәрінен арзан, ал ол мат, уақыт не ашық сызықтар сатып алуы мүмкін.",
+    "body": "1.b5+! Патшаның жалғыз жүрісі — алу: 1...♔xb5. Бұл f3-тегі уәзірге ұзын диагональды ашады, және 2.♕b7# — мат. Пешкаларды алысқа есеппен де береді: дебютте мұндай құрбандық гамбит деп аталады.",
+    "tips": [
+     [
+      "Тактикалық құрбандық",
+      [
+       "Алдымен оны соңына дейін есепте",
+       "Ол бірден ақталады: мат не материал"
+      ]
+     ],
+     [
+      "Позициялық құрбандық",
+      [
+       "Ұзақ артықшылық аласың: белсенділік, шаршылар, ашық патша",
+       "Бағалауыңа сеніп, қысымды босатпа"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E3·6",
+   "hero": "rook",
+   "arrows": [
+    [
+     "f1",
+     "f6"
+    ],
+    [
+     "e6",
+     "d8"
+    ]
+   ],
+   "marks": [
+    "f6",
+    "d8"
+   ],
+   "en": {
+    "title": "Rook Sacrifice",
+    "category": "Sacrifices",
+    "idea": "A rook given up to break open the king can win back even more a few moves later.",
+    "body": "1.♖xf6+! gxf6 2.♕xf6+ ♔g8 3.♕xd8+ wins back the rook, and White ends up a pawn ahead with the d7-pawn one step from queening. Positional rook sacrifices exist too, giving the rook for lasting activity against an exposed king.",
+    "tips": [
+     [
+      "Tactical sacrifice",
+      [
+       "Calculate it to the end first",
+       "It pays back at once: mate or material"
+      ]
+     ],
+     [
+      "Positional sacrifice",
+      [
+       "You get lasting pluses: activity, squares, an open king",
+       "Trust your judgement, then keep the pressure on"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Жертва ладьи",
+    "category": "Жертвы",
+    "idea": "Ладья, отданная ради вскрытия короля, через несколько ходов может вернуть даже больше.",
+    "body": "1.♖xf6+! gxf6 2.♕xf6+ ♔g8 3.♕xd8+ отыгрывает ладью, и белые остаются с лишней пешкой, а пешка d7 в шаге от превращения. Бывают и позиционные жертвы ладьи — ради долгой активности против открытого короля.",
+    "tips": [
+     [
+      "Тактическая жертва",
+      [
+       "Сначала рассчитайте её до конца",
+       "Она окупается сразу: мат или материал"
+      ]
+     ],
+     [
+      "Позиционная жертва",
+      [
+       "Вы получаете долгие плюсы: активность, поля, открытого короля",
+       "Доверьтесь оценке и не ослабляйте давление"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Тура құрбандығы",
+    "category": "Құрбандықтар",
+    "idea": "Патшаны ашу үшін берілген тура бірнеше жүрістен кейін одан да көпті қайтаруы мүмкін.",
+    "body": "1.♖xf6+! gxf6 2.♕xf6+ ♔g8 3.♕xd8+ тураны қайтарады, ақтар бір пешка артық қалады, ал d7 пешкасы айналуға бір қадам жерде. Тураны позициялық құрбандыққа беру де болады — ашық патшаға қарсы ұзақ белсенділік үшін.",
+    "tips": [
+     [
+      "Тактикалық құрбандық",
+      [
+       "Алдымен оны соңына дейін есепте",
+       "Ол бірден ақталады: мат не материал"
+      ]
+     ],
+     [
+      "Позициялық құрбандық",
+      [
+       "Ұзақ артықшылық аласың: белсенділік, шаршылар, ашық патша",
+       "Бағалауыңа сеніп, қысымды босатпа"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
