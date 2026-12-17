@@ -1,0 +1,785 @@
+{
+ "_note": "Batch 05: Gold cards 11-20 (center, outposts, files, minor pieces, rook behind passer). Our own wording (no Chess Wisdom text). Moves engine-checked (Stockfish d18); all 10 boards zoom-checked vs originals.",
+ "cards": [
+  {
+   "card_id": "B1·2",
+   "hero": "pawn",
+   "arrows": [],
+   "marks": [
+    "d4",
+    "e4"
+   ],
+   "en": {
+    "title": "Strong Pawn Center",
+    "category": "Center",
+    "idea": "Two pawns side by side in the middle take squares away from every enemy piece.",
+    "body": "White's pawns on d4 and e4 cover c5, d5, e5 and f5, so Black's pieces can't settle there. If Black waits, e4–e5 will kick the f6-knight. That is why Black has to hit back at the center soon, for example with ...c5.",
+    "tips": [
+     [
+      "With the center",
+      [
+       "Guard the pawns with pieces",
+       "Push one only when it gains something"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Strike at it with your own pawns",
+       "Press on it from a distance with bishops and rooks"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный пешечный центр",
+    "category": "Центр",
+    "idea": "Две пешки рядом в центре отнимают поля у всех фигур соперника.",
+    "body": "Пешки белых d4 и e4 бьют поля c5, d5, e5 и f5, и чёрным фигурам там не закрепиться. Если чёрные будут медлить, ход e4–e5 прогонит коня f6. Поэтому чёрным нужно поскорее контратаковать центр, например ходом ...c5.",
+    "tips": [
+     [
+      "Когда центр ваш",
+      [
+       "Защищайте пешки фигурами",
+       "Двигайте пешку, только когда это что-то даёт"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Подрывайте его своими пешками",
+       "Давите на него издалека слонами и ладьями"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Мықты пешка орталығы",
+    "category": "Орталық",
+    "idea": "Орталықта қатар тұрған екі пешка қарсыластың барлық фигурасынан шаршыларды тартып алады.",
+    "body": "Ақтардың d4 және e4 пешкалары c5, d5, e5 және f5 шаршыларын бақылайды, сондықтан қара фигуралар ол жерге орныға алмайды. Қаралар баяу ойнаса, e4–e5 жүрісі f6-дағы атты қуып жібереді. Сол себепті қаралар орталыққа тез қарсы соққы беруі керек, мысалы ...c5 жүрісімен.",
+    "tips": [
+     [
+      "Орталық сенікі болса",
+      [
+       "Пешкаларды фигуралармен қорға",
+       "Пешканы пайдасы болғанда ғана жылжыт"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оны өз пешкаларыңмен бұз",
+       "Оған пілдер мен туралармен алыстан қысым жаса"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B1·3",
+   "hero": "rook",
+   "arrows": [
+    [
+     "e1",
+     "e4"
+    ]
+   ],
+   "marks": [
+    "d4",
+    "d5",
+    "e4",
+    "e5"
+   ],
+   "en": {
+    "title": "Open Center",
+    "category": "Center",
+    "idea": "With no pawns in the middle, pieces fly across the board and the faster side wins.",
+    "body": "Only one pawn is left in the center, and Black's king is still on e8 with the e-file open. 1.♖e4 attacks the d4-pawn and stays on the file aimed at the king. White's pieces are already in play, while Black has to hurry the king to safety.",
+    "tips": [
+     [
+      "In an open center",
+      [
+       "Bring out bishops and rooks fast",
+       "Look for checks, captures and sacrifices"
+      ]
+     ],
+     [
+      "Safety",
+      [
+       "Get your king out of the middle early",
+       "In the endgame, march the king to the center"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Открытый центр",
+    "category": "Центр",
+    "idea": "Когда в центре нет пешек, фигуры свободно летают по доске, и выигрывает тот, кто быстрее.",
+    "body": "В центре осталась одна пешка, а чёрный король всё ещё на e8, и вертикаль e открыта. 1.♖e4 нападает на пешку d4 и остаётся на линии, направленной на короля. Фигуры белых уже в игре, а чёрным надо срочно увести короля в безопасное место.",
+    "tips": [
+     [
+      "В открытом центре",
+      [
+       "Быстро выводите слонов и ладей",
+       "Ищите шахи, взятия и жертвы"
+      ]
+     ],
+     [
+      "Безопасность",
+      [
+       "Рано уводите короля из центра",
+       "В эндшпиле ведите короля в центр"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ашық орталық",
+    "category": "Орталық",
+    "idea": "Орталықта пешка болмаса, фигуралар тақтада еркін жүреді, ал жылдамырақ жақ жеңеді.",
+    "body": "Орталықта бір ғана пешка қалды, ал қара патша әлі e8-де тұр және e-сызығы ашық. 1.♖e4 d4 пешкасына шабуыл жасайды және патшаға бағытталған сызықта қалады. Ақтардың фигуралары ойынға кірген, ал қаралар патшасын тезірек қауіпсіз жерге апаруы керек.",
+    "tips": [
+     [
+      "Ашық орталықта",
+      [
+       "Пілдер мен тураларды тез шығар",
+       "Шах, алу және құрбандық ізде"
+      ]
+     ],
+     [
+      "Қауіпсіздік",
+      [
+       "Патшаңды орталықтан ерте әкет",
+       "Эндшпильде патшаны орталыққа апар"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B2·2",
+   "hero": "pawn",
+   "arrows": [],
+   "marks": [
+    "c4",
+    "d5",
+    "e4"
+   ],
+   "en": {
+    "title": "Central Space Advantage",
+    "category": "Center",
+    "idea": "Pawns that reach further give your pieces more room and the enemy's less.",
+    "body": "White's pawns on c4, d5 and e4 stand further up the board than Black's on c6, d7 and e5. Behind them White's pieces move freely, while Black's knights are stuck on d8 and h6. 1.♕c2 keeps every piece on the board: trades only help the side that is short of room.",
+    "tips": [
+     [
+      "With more space",
+      [
+       "Avoid trades",
+       "Stop counterplay on the wings"
+      ]
+     ],
+     [
+      "With less space",
+      [
+       "Trade a few pieces",
+       "Attack the most advanced pawns"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пространство в центре",
+    "category": "Центр",
+    "idea": "Пешки, ушедшие дальше вперёд, дают вашим фигурам больше места, а фигурам соперника — меньше.",
+    "body": "Пешки белых c4, d5 и e4 продвинуты дальше, чем чёрные c6, d7 и e5. За ними белые фигуры ходят свободно, а чёрные кони застряли на d8 и h6. 1.♕c2 сохраняет все фигуры на доске: размены выгодны только тому, кому тесно.",
+    "tips": [
+     [
+      "Когда места больше",
+      [
+       "Избегайте разменов",
+       "Гасите контригру на флангах"
+      ]
+     ],
+     [
+      "Когда места меньше",
+      [
+       "Разменяйте пару фигур",
+       "Атакуйте самые продвинутые пешки"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Орталықтағы кеңістік",
+    "category": "Орталық",
+    "idea": "Алға көбірек озған пешкалар сенің фигураларыңа көбірек, ал қарсыластыкіне азырақ орын береді.",
+    "body": "Ақтардың c4, d5 және e4 пешкалары қаралардың c6, d7 және e5 пешкаларынан алдырақ тұр. Олардың артында ақ фигуралар еркін жүреді, ал қара аттар d8 пен h6-да қамалып қалған. 1.♕c2 барлық фигураны тақтада қалдырады: айырбас тек тар жерде отырған жаққа тиімді.",
+    "tips": [
+     [
+      "Кеңістік көп болса",
+      [
+       "Айырбастан қаш",
+       "Қапталдағы қарсы ойынды тоқтат"
+      ]
+     ],
+     [
+      "Кеңістік аз болса",
+      [
+       "Бірнеше фигураны айырбаста",
+       "Ең алға озған пешкаларға шабуыл жаса"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B3·2",
+   "hero": "knight",
+   "arrows": [],
+   "marks": [
+    "d5"
+   ],
+   "en": {
+    "title": "Outpost",
+    "category": "Squares and files",
+    "idea": "A square the enemy pawns can never attack is the perfect home for a knight.",
+    "body": "The knight on d5 is guarded by the e4-pawn, and no black pawn can ever reach it: there is no c-pawn, and the d6- and e5-pawns can't go back. Black has no light-squared bishop either. 1.g5 chases the queen and covers f6, so the knight can jump in there with check.",
+    "tips": [
+     [
+      "With an outpost",
+      [
+       "Put a knight on it",
+       "Trade off the pieces that could challenge it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Attack the pawn that guards it",
+       "Trade the piece that sits on it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Форпост",
+    "category": "Поля и линии",
+    "idea": "Поле, которое вражеские пешки никогда не атакуют, — идеальный дом для коня.",
+    "body": "Коня d5 защищает пешка e4, а чёрные пешки до него никогда не дотянутся: пешки c нет, а пешки d6 и e5 назад не ходят. Белопольного слона у чёрных тоже нет. 1.g5 прогоняет ферзя и берёт под контроль поле f6, куда конь прыгнет с шахом.",
+    "tips": [
+     [
+      "Когда форпост ваш",
+      [
+       "Поставьте на него коня",
+       "Меняйте фигуры, которые могут его оспорить"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Атакуйте пешку, которая его защищает",
+       "Разменяйте фигуру, стоящую на нём"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Форпост",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Қарсылас пешкалары ешқашан шабуыл жасай алмайтын шаршы — атқа ең жақсы үй.",
+    "body": "d5-тегі атты e4 пешкасы қорғап тұр, ал қара пешкалар оған ешқашан жете алмайды: c-пешка жоқ, ал d6 пен e5 пешкалары артқа жүрмейді. Қаралардың ақ шаршылы пілі де жоқ. 1.g5 уәзірді қуып, f6 шаршысын бақылауға алады — ат сол жерге шахпен секіреді.",
+    "tips": [
+     [
+      "Форпост сенікі болса",
+      [
+       "Оған ат қой",
+       "Оған таласатын фигураларды айырбаста"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оны қорғайтын пешкаға шабуыл жаса",
+       "Онда тұрған фигураны айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B4·1",
+   "hero": "rook",
+   "arrows": [
+    [
+     "c3",
+     "c7"
+    ]
+   ],
+   "marks": [
+    "c7"
+   ],
+   "en": {
+    "title": "Half-Open File",
+    "category": "Squares and files",
+    "idea": "A file with only an enemy pawn on it is a ready-made road for your rooks.",
+    "body": "The c-file holds no white pawn, only Black's c7-pawn, and both white rooks are already on it. The pawn's only defender is the bishop on d6. 1.♘f4 offers to trade that bishop: after 1...♗xf4 2.gxf4 nothing guards c7 any more.",
+    "tips": [
+     [
+      "When it's yours",
+      [
+       "Double rooks, or add the queen",
+       "Aim at the pawn at the end of the file"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Guard the target pawn",
+       "Put a piece in the way to close the file"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Полуоткрытая вертикаль",
+    "category": "Поля и линии",
+    "idea": "Вертикаль, где стоит только пешка соперника, — готовая дорога для ваших ладей.",
+    "body": "На вертикали c нет белых пешек, только чёрная пешка c7, и обе белые ладьи уже там. Защищает пешку только слон d6. 1.♘f4 предлагает его разменять: после 1...♗xf4 2.gxf4 пешку c7 больше никто не защищает.",
+    "tips": [
+     [
+      "Когда она ваша",
+      [
+       "Сдвойте ладьи или добавьте ферзя",
+       "Цельтесь в пешку на этой линии"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Защитите пешку-мишень",
+       "Закройте линию, поставив на неё фигуру"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Жартылай ашық сызық",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Тек қарсылас пешкасы тұрған сызық — туралар үшін дайын жол.",
+    "body": "c-сызығында ақ пешка жоқ, тек қаралардың c7 пешкасы бар, ал ақтардың екі турасы да сол жерде. Пешканы тек d6-дағы піл қорғайды. 1.♘f4 сол пілді айырбастауды ұсынады: 1...♗xf4 2.gxf4 кейін c7 пешкасын ешкім қорғамайды.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Тураларды қосарла немесе уәзірді қос",
+       "Сызықтағы пешканы нысанаға ал"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Нысана пешканы қорға",
+       "Сызықты фигурамен жап"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B4·3",
+   "hero": "rook",
+   "arrows": [
+    [
+     "d3",
+     "d6"
+    ]
+   ],
+   "marks": [
+    "c6"
+   ],
+   "en": {
+    "title": "Open File",
+    "category": "Squares and files",
+    "idea": "A file with no pawns belongs to whoever gets a rook there first.",
+    "body": "No pawns stand on the d-file, and White already owns it: rook in front, queen behind. Black's rooks are far away on a8 and e8. 1.♖d6 breaks into Black's half and attacks the c6-pawn, which nothing defends.",
+    "tips": [
+     [
+      "When it's yours",
+      [
+       "Double your rooks on it",
+       "Break in to the 7th or 8th rank"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Challenge it with your own rook",
+       "Cover the squares where enemy rooks could land"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Открытая вертикаль",
+    "category": "Поля и линии",
+    "idea": "Вертикаль без пешек принадлежит тому, кто первым поставит туда ладью.",
+    "body": "На вертикали d нет пешек, и белые уже владеют ею: ладья впереди, ферзь за ней. Чёрные ладьи далеко — на a8 и e8. 1.♖d6 вторгается в лагерь чёрных и нападает на незащищённую пешку c6.",
+    "tips": [
+     [
+      "Когда она ваша",
+      [
+       "Сдвойте на ней ладьи",
+       "Врывайтесь на 7-ю или 8-ю горизонталь"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Оспорьте её своей ладьёй",
+       "Закройте поля, куда могут вторгнуться ладьи"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ашық сызық",
+    "category": "Шаршылар мен сызықтар",
+    "idea": "Пешкасыз сызық оған бірінші тура қойған жаққа тиесілі.",
+    "body": "d-сызығында пешка жоқ, ал ақтар оны иеленіп алған: алда тура, артында уәзір. Қара туралар алыста — a8 пен e8-де. 1.♖d6 қаралардың жағына басып кіріп, қорғалмаған c6 пешкасына шабуыл жасайды.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Тураларды сол сызықта қосарла",
+       "7- не 8-қатарға басып кір"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оған өз тураңды қой",
+       "Қарсылас туралары кіретін шаршыларды жап"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·1",
+   "hero": "knight",
+   "arrows": [],
+   "marks": [
+    "e5"
+   ],
+   "en": {
+    "title": "Strong Knight",
+    "category": "Minor pieces",
+    "idea": "A knight in the middle that no pawn can chase away runs the whole board.",
+    "body": "No black pawn can ever attack e5: the d-pawn has already gone too far, and there is no f-pawn. From e5 the knight reaches c6, d7, f7 and g6, so Black's pieces must keep watching those squares. 1.♗xe4 dxe4 removes Black's only knight, and White's knight has no rival left.",
+    "tips": [
+     [
+      "When it's yours",
+      [
+       "Keep it in the center",
+       "Build your attack around it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Take away its support squares with pawns",
+       "Trade it for a bishop"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный конь",
+    "category": "Лёгкие фигуры",
+    "idea": "Конь в центре, которого не прогнать пешкой, управляет всей доской.",
+    "body": "Ни одна чёрная пешка не может напасть на e5: пешка d ушла слишком далеко, а пешки f нет. С e5 конь достаёт до c6, d7, f7 и g6, и чёрным фигурам приходится всё время следить за этими полями. 1.♗xe4 dxe4 убирает единственного чёрного коня, и у белого коня не остаётся соперника.",
+    "tips": [
+     [
+      "Когда он ваш",
+      [
+       "Держите его в центре",
+       "Стройте атаку вокруг него"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Отнимите пешками его опорные поля",
+       "Разменяйте его на слона"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Мықты ат",
+    "category": "Жеңіл фигуралар",
+    "idea": "Пешкамен қуып шығуға болмайтын орталықтағы ат бүкіл тақтаны басқарады.",
+    "body": "Бірде-бір қара пешка e5-ке шабуыл жасай алмайды: d-пешка тым алға кетіп қалған, ал f-пешка жоқ. e5-тен ат c6, d7, f7 және g6-ға жетеді, сондықтан қара фигуралар бұл шаршыларды үнемі бақылауы керек. 1.♗xe4 dxe4 қаралардың жалғыз атын алып тастайды, сөйтіп ақ атқа бәсекелес қалмайды.",
+    "tips": [
+     [
+      "Ол сенде болса",
+      [
+       "Оны орталықта ұста",
+       "Шабуылды соның айналасына құр"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Пешкалармен оның тірек шаршыларын тартып ал",
+       "Оны пілге айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·6",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "b2",
+     "b4"
+    ]
+   ],
+   "marks": [
+    "d7",
+    "c5",
+    "d5",
+    "e6"
+   ],
+   "en": {
+    "title": "Bad Bishop",
+    "category": "Minor pieces",
+    "idea": "A bishop walled in behind its own pawn chain is little more than a tall pawn.",
+    "body": "Black's pawns on c5, d5 and e6 all stand on light squares, the same colour as the d7-bishop, and right now it has no legal move at all. White's bishop is the opposite: its pawns sit on dark squares, so its diagonals are free. 1.b4 hits c5, and after 1...c4 2.♗c2 the chain is locked and the d7-bishop stays shut in.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Shift your pawns to the other colour",
+       "Get it outside the pawn chain, or trade it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep its pawns fixed",
+       "Play on the squares of the other colour"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Плохой слон",
+    "category": "Лёгкие фигуры",
+    "idea": "Слон, запертый своими пешками, — просто высокая пешка.",
+    "body": "Пешки чёрных c5, d5 и e6 стоят на белых полях — того же цвета, что и слон d7, и сейчас у него нет ни одного хода. Белый слон — полная противоположность: его пешки на чёрных полях, и диагонали свободны. 1.b4 нападает на c5, и после 1...c4 2.♗c2 цепь запирается, а слон d7 остаётся взаперти.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Уводите пешки с полей его цвета",
+       "Выведите его из-за цепи или разменяйте"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Фиксируйте пешки на его цвете",
+       "Играйте на полях другого цвета"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Жаман піл",
+    "category": "Жеңіл фигуралар",
+    "idea": "Өз пешкалары қамап тастаған піл — жай ғана биік пешка.",
+    "body": "Қаралардың c5, d5 және e6 пешкалары ақ шаршыларда тұр — d7-дегі пілмен бір түсте, сондықтан қазір оның бірде-бір жүрісі жоқ. Ақ піл — керісінше: оның пешкалары қара шаршыларда, диагональдары бос. 1.b4 c5-ке шабуыл жасайды, ал 1...c4 2.♗c2 кейін тізбек бекітіліп, d7-дегі піл қамауда қалады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Пешкаларды оның түсінен әкет",
+       "Оны тізбектен шығар немесе айырбаста"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оның түсіндегі пешкаларды бекіт",
+       "Басқа түсті шаршыларда ойна"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·7",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "c4",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "b7",
+    "e5"
+   ],
+   "en": {
+    "title": "Bishop Pair",
+    "category": "Minor pieces",
+    "idea": "Two bishops cover both colours, so together they leave no square safe.",
+    "body": "White's bishops on c3 and c4 strike at squares of both colours. 1.♗d5 attacks b7, and the c3-bishop is already aiming at e5. Black can't cover both: if the pieces guard e5, the b7-pawn falls.",
+    "tips": [
+     [
+      "When you have them",
+      [
+       "Open the position",
+       "Don't give up a bishop cheaply"
+      ]
+     ],
+     [
+      "Against them",
+      [
+       "Keep the position closed",
+       "Trade one of the bishops"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Два слона",
+    "category": "Лёгкие фигуры",
+    "idea": "Два слона держат поля обоих цветов и вместе не оставляют безопасных полей.",
+    "body": "Белые слоны c3 и c4 бьют по полям обоих цветов. 1.♗d5 нападает на b7, а слон c3 уже нацелен на e5. Удержать обе пешки чёрные не могут: если фигуры защищают e5, падает пешка b7.",
+    "tips": [
+     [
+      "Когда они у вас",
+      [
+       "Вскрывайте позицию",
+       "Не отдавайте слона задёшево"
+      ]
+     ],
+     [
+      "Против них",
+      [
+       "Держите позицию закрытой",
+       "Разменяйте одного из слонов"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Екі піл",
+    "category": "Жеңіл фигуралар",
+    "idea": "Екі піл екі түсті шаршыларды да бақылайды, бірге олар қауіпсіз шаршы қалдырмайды.",
+    "body": "Ақтардың c3 пен c4-тегі пілдері екі түсті шаршыларға да соққы береді. 1.♗d5 b7-ге шабуыл жасайды, ал c3-тегі піл e5-ті онсыз да көздеп тұр. Қаралар екі пешканы бірдей ұстай алмайды: фигуралар e5-ті қорғаса, b7 пешкасы түседі.",
+    "tips": [
+     [
+      "Олар сенде болса",
+      [
+       "Позицияны аш",
+       "Пілді арзанға берме"
+      ]
+     ],
+     [
+      "Оларға қарсы",
+      [
+       "Позицияны жабық ұста",
+       "Пілдердің бірін айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·4",
+   "hero": "rook",
+   "arrows": [
+    [
+     "b1",
+     "b4"
+    ]
+   ],
+   "marks": [
+    "b4"
+   ],
+   "en": {
+    "title": "Rook Behind a Passed Pawn",
+    "category": "Rooks",
+    "idea": "Put the rook behind the passed pawn: the further the pawn runs, the stronger the rook gets.",
+    "body": "The rook on b1 backs the b4-pawn, and every step forward gives the rook more room on the file. Black's rook has to drop back to guard from the side: after 1.b5 ♖d7 it is stuck on defence, while White's king walks up with 2.♔f1.",
+    "tips": [
+     [
+      "With the rook behind",
+      [
+       "Push the pawn",
+       "Bring your king up to help"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Activate your king",
+       "Block the pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ладья позади проходной",
+    "category": "Ладьи",
+    "idea": "Ставьте ладью позади проходной: чем дальше пешка, тем сильнее ладья.",
+    "body": "Ладья b1 поддерживает пешку b4 сзади, и каждый шаг пешки даёт ладье больше места на вертикали. Чёрной ладье приходится отступать и защищаться сбоку: после 1.b5 ♖d7 она связана защитой, а белый король идёт вперёд — 2.♔f1.",
+    "tips": [
+     [
+      "Когда ладья сзади",
+      [
+       "Двигайте пешку",
+       "Подводите короля на помощь"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Активизируйте короля",
+       "Блокируйте пешку"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Өтпелі пешканың артындағы тура",
+    "category": "Туралар",
+    "idea": "Тураны өтпелі пешканың артына қой: пешка неғұрлым алға кетсе, тура соғұрлым күшті.",
+    "body": "b1-дегі тура b4 пешкасын артынан қолдайды, ал пешканың әр қадамы тураға сызықта көбірек орын береді. Қара тура шегініп, бүйірден қорғауға мәжбүр: 1.b5 ♖d7 кейін ол қорғаныспен байланып қалады, ал ақ патша алға жүреді — 2.♔f1.",
+    "tips": [
+     [
+      "Тура артта болса",
+      [
+       "Пешканы жылжыт",
+       "Көмекке патшаңды әкел"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңды белсенді ет",
+       "Пешканы бөге"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
