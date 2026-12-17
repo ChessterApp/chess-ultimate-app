@@ -1,0 +1,828 @@
+{
+ "_note": "Batch 17: Noir cards 11-20 (C1·3...D4·5). Our own wording. C1 boards checked vs originals; both sides to move run through Stockfish d20. D4 Body & Mind cards have no board: back shows a quote line instead.",
+ "cards": [
+  {
+   "card_id": "C1·3",
+   "hero": "queen",
+   "arrows": [
+    [
+     "e2",
+     "e4"
+    ]
+   ],
+   "marks": [
+    "a3",
+    "d5",
+    "c1"
+   ],
+   "en": {
+    "title": "Queen vs. Rook and Minor Piece",
+    "category": "Material",
+    "idea": "A queen usually beats a rook and a minor piece, above all when those pieces can't protect each other.",
+    "body": "White's queen faces Black's rook and knight. Material is close, 9 against 8, but the queen is faster. With White to move, 1.e4 drives the knight off d5, and Black's pawns on b7 and e6 have no defenders. White is clearly better.",
+    "tips": [
+     [
+      "With the queen",
+      [
+       "Keep the initiative",
+       "Attack two weaknesses at once",
+       "Stop the pieces from working together"
+      ]
+     ],
+     [
+      "With the pieces",
+      [
+       "Keep them protecting each other",
+       "Find safe outposts",
+       "Keep your king covered"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ферзь против ладьи и лёгкой фигуры",
+    "category": "Материал",
+    "idea": "Ферзь обычно сильнее ладьи с лёгкой фигурой, особенно когда эти фигуры не защищают друг друга.",
+    "body": "Ферзь белых против ладьи и коня чёрных. Материал почти равный, 9 против 8, но ферзь быстрее. Ход белых: 1.e4 прогоняет коня с d5, а пешки чёрных на b7 и e6 ничем не защищены. У белых явный перевес.",
+    "tips": [
+     [
+      "Если у вас ферзь",
+      [
+       "Держите инициативу",
+       "Атакуйте две слабости сразу",
+       "Не давайте фигурам взаимодействовать"
+      ]
+     ],
+     [
+      "Если у вас фигуры",
+      [
+       "Пусть они защищают друг друга",
+       "Ищите надёжные форпосты",
+       "Прикрывайте своего короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Тура мен жеңіл фигураға қарсы уәзір",
+    "category": "Материал",
+    "idea": "Уәзір әдетте тура мен жеңіл фигурадан күшті, әсіресе ол фигуралар бірін-бірі қорғай алмаса.",
+    "body": "Ақтардың уәзірі қаралардың турасы мен атына қарсы тұр. Материал шамалас, 9-ға қарсы 8, бірақ уәзір жылдамырақ. Ақтардың жүрісі: 1.e4 атты d5-тен қуады, ал қаралардың b7 мен e6 пешкаларын ешкім қорғамайды. Ақтардың артықшылығы анық.",
+    "tips": [
+     [
+      "Уәзір сенде болса",
+      [
+       "Бастаманы ұста",
+       "Екі әлсіз жерге бірден шабуыл жаса",
+       "Фигуралардың бірге әрекет етуіне жол берме"
+      ]
+     ],
+     [
+      "Фигуралар сенде болса",
+      [
+       "Олар бірін-бірі қорғасын",
+       "Сенімді форпост тап",
+       "Патшаңды жауып ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C1·4",
+   "hero": "knight",
+   "arrows": [
+    [
+     "f3",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "f3",
+    "b7",
+    "d7",
+    "e6"
+   ],
+   "en": {
+    "title": "Minor Piece vs. Pawns",
+    "category": "Material",
+    "idea": "A piece usually beats a few pawns while they are still far back. Pawns that have run far up the board change that.",
+    "body": "White's knight faces three extra black pawns on b7, d7 and e6, and none of them has moved yet. With White to move, 1.♘e5+ checks the king and hits d7, while the rook on b5 already ties Black's rook to b7. White is a little better.",
+    "tips": [
+     [
+      "With the piece",
+      [
+       "Use its speed on both wings",
+       "Blockade the pawns",
+       "Attack them before they move"
+      ]
+     ],
+     [
+      "With the pawns",
+      [
+       "Push them side by side",
+       "Keep the enemy pieces apart",
+       "Keep the initiative"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Лёгкая фигура против пешек",
+    "category": "Материал",
+    "idea": "Фигура обычно сильнее нескольких пешек, пока они стоят далеко. Пешки, ушедшие далеко вперёд, меняют дело.",
+    "body": "Конь белых против трёх лишних чёрных пешек на b7, d7 и e6, и ни одна из них ещё не сдвинулась. Ход белых: 1.♘e5+ даёт шах и нападает на d7, а ладья b5 уже привязала чёрную ладью к b7. У белых небольшой перевес.",
+    "tips": [
+     [
+      "Если у вас фигура",
+      [
+       "Пользуйтесь её быстротой на обоих флангах",
+       "Блокируйте пешки",
+       "Атакуйте их, пока они не пошли"
+      ]
+     ],
+     [
+      "Если у вас пешки",
+      [
+       "Двигайте их рядом",
+       "Разъединяйте фигуры соперника",
+       "Держите инициативу"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешкаларға қарсы жеңіл фигура",
+    "category": "Материал",
+    "idea": "Пешкалар әлі алыста тұрғанда, фигура әдетте бірнеше пешкадан күшті. Алға ұзап кеткен пешкалар бұл жағдайды өзгертеді.",
+    "body": "Ақтардың аты қаралардың b7, d7 және e6-дағы үш артық пешкасына қарсы тұр, олардың ешқайсысы әлі қозғалмаған. Ақтардың жүрісі: 1.♘e5+ шах беріп, d7-ге шабуыл жасайды, ал b5-тегі тура қаралардың турасын b7-ге байлап қойған. Ақтардың сәл артықшылығы бар.",
+    "tips": [
+     [
+      "Фигура сенде болса",
+      [
+       "Оның жылдамдығын екі қапталда да пайдалан",
+       "Пешкаларды бөгеп таста",
+       "Олар қозғалмай тұрып шабуыл жаса"
+      ]
+     ],
+     [
+      "Пешкалар сенде болса",
+      [
+       "Оларды қатар жылжыт",
+       "Қарсыластың фигураларын бір-бірінен ажырат",
+       "Бастаманы ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C1·5",
+   "hero": "queen",
+   "arrows": [
+    [
+     "f3",
+     "f2"
+    ]
+   ],
+   "marks": [
+    "f3",
+    "h8",
+    "d6"
+   ],
+   "en": {
+    "title": "Queen vs. Two Rooks",
+    "category": "Material",
+    "idea": "Two rooks and a queen are close in value, so king safety and who moves first often decide it.",
+    "body": "White's queen faces Black's two rooks, and the pawns are equal. Here the move matters. With White to move, 1.♕f2+ chases the bare king and White is clearly better. With Black to move, 1...♖h2 puts a rook on the second rank, and the game is close to level.",
+    "tips": [
+     [
+      "With the queen",
+      [
+       "Check the king to gain time",
+       "Attack on both wings at once"
+      ]
+     ],
+     [
+      "With the rooks",
+      [
+       "Double them on one target",
+       "Get to the second or seventh rank",
+       "Put them behind passed pawns"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ферзь против двух ладей",
+    "category": "Материал",
+    "idea": "Ферзь и две ладьи близки по силе, поэтому часто решают безопасность короля и очерёдность хода.",
+    "body": "Ферзь белых против двух ладей чёрных, пешек поровну. Здесь важно, чей ход. Ход белых: 1.♕f2+ гонит открытого короля, и у белых явный перевес. Ход чёрных: 1...♖h2 ставит ладью на вторую горизонталь, и игра почти равна.",
+    "tips": [
+     [
+      "Если у вас ферзь",
+      [
+       "Выигрывайте темпы шахами",
+       "Атакуйте на обоих флангах сразу"
+      ]
+     ],
+     [
+      "Если у вас ладьи",
+      [
+       "Сдваивайте их против одной цели",
+       "Прорывайтесь на вторую или седьмую горизонталь",
+       "Ставьте их позади проходных"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Екі тураға қарсы уәзір",
+    "category": "Материал",
+    "idea": "Уәзір мен екі тураның күші шамалас, сондықтан көбіне патшаның қауіпсіздігі мен кезек шешеді.",
+    "body": "Ақтардың уәзірі қаралардың екі турасына қарсы тұр, пешкалар тең. Мұнда жүріс кімде екені маңызды. Ақтардың жүрісі: 1.♕f2+ ашық патшаны қуады, ақтардың артықшылығы анық. Қаралардың жүрісі: 1...♖h2 тураны екінші қатарға қояды, ойын теңге жақын.",
+    "tips": [
+     [
+      "Уәзір сенде болса",
+      [
+       "Шахпен уақыт ұт",
+       "Екі қапталға бірден шабуыл жаса"
+      ]
+     ],
+     [
+      "Туралар сенде болса",
+      [
+       "Оларды бір нысанаға қос",
+       "Екінші не жетінші қатарға шық",
+       "Оларды өтпелі пешкалардың артына қой"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C1·6",
+   "hero": "rook",
+   "arrows": [
+    [
+     "c4",
+     "c5"
+    ]
+   ],
+   "marks": [
+    "e3",
+    "e5"
+   ],
+   "en": {
+    "title": "Rook vs. Minor Piece (and Pawns)",
+    "category": "Material",
+    "idea": "A rook beats a minor piece once files open up. A closed position helps the minor piece.",
+    "body": "White has a rook for Black's knight and a pawn. With White to move, 1.c5! opens the queenside: after 1...bxc5 2.bxc5 Black's pawns break up and the rook gets open lines. With Black to move, 1...♕xc4 2.♕xc4+ ♘xc4 wins a pawn and trades queens, and the game is much closer.",
+    "tips": [
+     [
+      "With the rook",
+      [
+       "Open files and take them",
+       "Trade off the other pieces",
+       "Don't let the knight settle on an outpost"
+      ]
+     ],
+     [
+      "With the minor piece",
+      [
+       "Keep the position closed",
+       "Find an outpost",
+       "Blockade the enemy pawns"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ладья против лёгкой фигуры (и пешек)",
+    "category": "Материал",
+    "idea": "Ладья сильнее лёгкой фигуры, когда открываются линии. Закрытая позиция помогает лёгкой фигуре.",
+    "body": "У белых ладья за коня и пешку чёрных. Ход белых: 1.c5! вскрывает ферзевый фланг: после 1...bxc5 2.bxc5 пешки чёрных разбиты, а ладья получает открытые линии. Ход чёрных: 1...♕xc4 2.♕xc4+ ♘xc4 выигрывает пешку с разменом ферзей, и борьба становится гораздо ближе.",
+    "tips": [
+     [
+      "Если у вас ладья",
+      [
+       "Открывайте линии и занимайте их",
+       "Меняйте остальные фигуры",
+       "Не пускайте коня на форпост"
+      ]
+     ],
+     [
+      "Если у вас лёгкая фигура",
+      [
+       "Держите позицию закрытой",
+       "Найдите форпост",
+       "Блокируйте пешки соперника"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Жеңіл фигураға (және пешкаларға) қарсы тура",
+    "category": "Материал",
+    "idea": "Сызықтар ашылғанда тура жеңіл фигурадан күшті. Жабық позиция жеңіл фигураға көмектеседі.",
+    "body": "Ақтарда қаралардың аты мен пешкасына қарсы тура бар. Ақтардың жүрісі: 1.c5! уәзір қапталын ашады: 1...bxc5 2.bxc5-тен кейін қаралардың пешкалары бытырайды, ал тура ашық сызықтар алады. Қаралардың жүрісі: 1...♕xc4 2.♕xc4+ ♘xc4 уәзір айырбасымен пешка ұтады, ойын әлдеқайда теңеледі.",
+    "tips": [
+     [
+      "Тура сенде болса",
+      [
+       "Сызықтарды ашып, оларды ал",
+       "Қалған фигураларды айырбаста",
+       "Атты форпостқа жіберме"
+      ]
+     ],
+     [
+      "Жеңіл фигура сенде болса",
+      [
+       "Позицияны жабық ұста",
+       "Форпост тап",
+       "Қарсыластың пешкаларын бөгеп таста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C1·7",
+   "hero": "queen",
+   "arrows": [
+    [
+     "e5",
+     "c4"
+    ]
+   ],
+   "marks": [
+    "c7",
+    "e5",
+    "d3",
+    "e3"
+   ],
+   "en": {
+    "title": "Queen vs. Three Minor Pieces",
+    "category": "Material",
+    "idea": "Three minor pieces can match a queen if they guard each other and leave no pawn hanging.",
+    "body": "Black's queen faces two knights and a bishop. Here the move decides it. With Black to move, 1...♕xc2+ takes a free pawn with check, and b3 falls next. With White to move, 1.♘c4 shuts the c-file, and the three pieces are clearly better.",
+    "tips": [
+     [
+      "With the queen",
+      [
+       "Look for loose pawns",
+       "Check the king to gain time",
+       "Hit two targets at once"
+      ]
+     ],
+     [
+      "With the pieces",
+      [
+       "Keep them guarding each other",
+       "Leave no pawn without a defender"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ферзь против трёх лёгких фигур",
+    "category": "Материал",
+    "idea": "Три лёгкие фигуры не уступают ферзю, если защищают друг друга и не оставляют пешек под боем.",
+    "body": "Ферзь чёрных против двух коней и слона. Здесь всё решает очерёдность хода. Ход чёрных: 1...♕xc2+ берёт пешку с шахом, а следом падает b3. Ход белых: 1.♘c4 перекрывает линию «c», и у трёх фигур явный перевес.",
+    "tips": [
+     [
+      "Если у вас ферзь",
+      [
+       "Ищите незащищённые пешки",
+       "Выигрывайте темпы шахами",
+       "Нападайте на две цели сразу"
+      ]
+     ],
+     [
+      "Если у вас фигуры",
+      [
+       "Пусть они защищают друг друга",
+       "Не оставляйте пешек без защиты"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Үш жеңіл фигураға қарсы уәзір",
+    "category": "Материал",
+    "idea": "Үш жеңіл фигура бірін-бірі қорғап, бірде-бір пешканы қорғаусыз қалдырмаса, уәзірден кем түспейді.",
+    "body": "Қаралардың уәзірі екі ат пен пілге қарсы тұр. Мұнда бәрін жүріс кезегі шешеді. Қаралардың жүрісі: 1...♕xc2+ пешканы шахпен алады, кейін b3 те түседі. Ақтардың жүрісі: 1.♘c4 «c» сызығын жабады, үш фигураның артықшылығы анық.",
+    "tips": [
+     [
+      "Уәзір сенде болса",
+      [
+       "Қорғаусыз пешкаларды ізде",
+       "Шахпен уақыт ұт",
+       "Екі нысанаға бірден шабуыл жаса"
+      ]
+     ],
+     [
+      "Фигуралар сенде болса",
+      [
+       "Олар бірін-бірі қорғасын",
+       "Бірде-бір пешканы қорғаусыз қалдырма"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D4·1",
+   "hero": "king",
+   "arrows": [],
+   "marks": [],
+   "en": {
+    "title": "Pushing Hard for the Win",
+    "category": "Body & Mind",
+    "idea": "A player who wants a win at any cost takes risks the position can't carry.",
+    "body": "Chasing a win, a player throws pawns forward, leaves pieces loose and turns down safe moves. Each risky step leaves a weakness behind. The calm side doesn't need to do anything clever: defend, keep the pieces together and hit back once the push runs out of steam.",
+    "tips": [
+     [
+      "If it's them",
+      [
+       "Watch the board, not their face",
+       "Note every square they leave weak",
+       "Hit back only when it really works"
+      ]
+     ],
+     [
+      "If it's you",
+      [
+       "Ask what the position actually allows",
+       "A draw beats a loss you forced"
+      ]
+     ]
+    ],
+    "quote": "You want this win too badly."
+   },
+   "ru": {
+    "title": "Игра на победу любой ценой",
+    "category": "Тело и разум",
+    "idea": "Кто хочет выиграть любой ценой, идёт на риск, который позиция не выдерживает.",
+    "body": "В погоне за победой игрок бросает пешки вперёд, оставляет фигуры без защиты и отказывается от надёжных ходов. Каждый рискованный шаг оставляет за собой слабость. Спокойной стороне не нужно ничего хитрого: защищайтесь, держите фигуры вместе и бейте в ответ, когда напор выдохнется.",
+    "tips": [
+     [
+      "Если это соперник",
+      [
+       "Смотрите на доску, а не на соперника",
+       "Замечайте каждое ослабленное поле",
+       "Контратакуйте, только когда это точно работает"
+      ]
+     ],
+     [
+      "Если это вы",
+      [
+       "Спросите себя, что позиция действительно позволяет",
+       "Ничья лучше поражения, которое вы сами вызвали"
+      ]
+     ]
+    ],
+    "quote": "Вы слишком хотите выиграть."
+   },
+   "kk": {
+    "title": "Қайткен күнде де жеңіске ұмтылу",
+    "category": "Дене мен сана",
+    "idea": "Қайткен күнде де жеңгісі келетін ойыншы позиция көтере алмайтын тәуекелге барады.",
+    "body": "Жеңіс қуған ойыншы пешкаларын алға лақтырып, фигураларын қорғаусыз қалдырып, сенімді жүрістерден бас тартады. Әр тәуекел қадам артында әлсіз жер қалдырады. Сабырлы тарапқа айлакерлік керек емес: қорған, фигураларыңды бірге ұста, ал қысым әлсірегенде қарсы соқ.",
+    "tips": [
+     [
+      "Қарсылас болса",
+      [
+       "Қарсыласқа емес, тақтаға қара",
+       "Ол әлсіреткен әр шаршыны байқа",
+       "Тек нақты жұмыс істесе ғана қарсы шабуылға шық"
+      ]
+     ],
+     [
+      "Өзің болсаң",
+      [
+       "Позиция шын мәнінде не беретінін сұра",
+       "Өзің әкелген жеңілістен тең ойын жақсы"
+      ]
+     ]
+    ],
+    "quote": "Сен жеңіске тым асығып тұрсың."
+   }
+  },
+  {
+   "card_id": "D4·2",
+   "hero": "king",
+   "arrows": [],
+   "marks": [],
+   "en": {
+    "title": "Energy Running Out",
+    "category": "Body & Mind",
+    "idea": "A tired player calculates less, sees less and spends longer on every move.",
+    "body": "Hours into a game, attention fades. Short lines get checked less carefully, simple tactics slip past, and moves take longer, so the clock turns into a second problem. Being the fresher player is an edge you can use without taking any risk.",
+    "tips": [
+     [
+      "If it's them",
+      [
+       "Keep the game going; don't gamble on tactics",
+       "Play fast when it's safe, to keep the pressure on"
+      ]
+     ],
+     [
+      "If it's you",
+      [
+       "Breathe and slow down before each move",
+       "Trade into simpler positions",
+       "Drink water and stretch on their time"
+      ]
+     ]
+    ],
+    "quote": "You're starting to tire."
+   },
+   "ru": {
+    "title": "Силы на исходе",
+    "category": "Тело и разум",
+    "idea": "Уставший игрок считает меньше, видит меньше и дольше думает над каждым ходом.",
+    "body": "Через несколько часов игры внимание слабеет. Короткие варианты проверяются небрежнее, простые тактические удары проходят мимо, ходы занимают больше времени, и часы становятся второй проблемой. Быть свежее соперника — преимущество, которым можно пользоваться без всякого риска.",
+    "tips": [
+     [
+      "Если это соперник",
+      [
+       "Продолжайте игру, не рискуйте тактикой",
+       "Ходите быстро, когда это безопасно, чтобы держать давление"
+      ]
+     ],
+     [
+      "Если это вы",
+      [
+       "Выдохните и не торопитесь перед ходом",
+       "Упрощайте позицию разменами",
+       "Пейте воду и разминайтесь, пока думает соперник"
+      ]
+     ]
+    ],
+    "quote": "Вы начинаете уставать."
+   },
+   "kk": {
+    "title": "Күш таусылып барады",
+    "category": "Дене мен сана",
+    "idea": "Шаршаған ойыншы азырақ есептейді, азырақ көреді және әр жүріске көбірек ойланады.",
+    "body": "Ойын бірнеше сағатқа созылғанда зейін әлсірейді. Қысқа нұсқалар салғырт тексеріледі, қарапайым тактикалық соққылар байқалмай қалады, жүрістер ұзаққа созылады, сөйтіп сағат екінші мәселеге айналады. Қарсыластан сергек болу — ешқандай тәуекелсіз пайдалануға болатын артықшылық.",
+    "tips": [
+     [
+      "Қарсылас болса",
+      [
+       "Ойынды жалғастыр, тактикамен тәуекел етпе",
+       "Қауіпсіз кезде қысымды ұстау үшін жылдам жүр"
+      ]
+     ],
+     [
+      "Өзің болсаң",
+      [
+       "Жүріс алдында демал да, асықпа",
+       "Айырбаспен позицияны жеңілдет",
+       "Қарсылас ойланғанда су ішіп, бой жаз"
+      ]
+     ]
+    ],
+    "quote": "Сен шаршай бастадың."
+   }
+  },
+  {
+   "card_id": "D4·3",
+   "hero": "king",
+   "arrows": [],
+   "marks": [],
+   "en": {
+    "title": "Aware of the Coming Loss",
+    "category": "Body & Mind",
+    "idea": "A worse position is not a lost game until the result is written down.",
+    "body": "Once you know you're worse, passive moves only lose slowly. Make the game messy: set problems, give up material for activity, or build a fortress the opponent can't break. A player who thinks the game is already won often relaxes, and that is when chances appear.",
+    "tips": [
+     [
+      "If you're losing",
+      [
+       "Complicate; give material for play",
+       "Set a trap whenever you can",
+       "Look for a fortress"
+      ]
+     ],
+     [
+      "If you're winning",
+      [
+       "Expect tricks and desperate sacrifices",
+       "Take away counterplay first",
+       "Make every move improve your position"
+      ]
+     ]
+    ],
+    "quote": "I know I'm losing. That makes me dangerous."
+   },
+   "ru": {
+    "title": "Понимание близкого поражения",
+    "category": "Тело и разум",
+    "idea": "Худшая позиция — ещё не проигранная партия, пока результат не записан.",
+    "body": "Когда вы понимаете, что стоите хуже, пассивные ходы лишь медленно ведут к проигрышу. Запутывайте игру: ставьте задачи, отдавайте материал за активность или стройте крепость, которую соперник не разрушит. Кто считает партию уже выигранной, часто расслабляется, и тогда появляются шансы.",
+    "tips": [
+     [
+      "Если вы проигрываете",
+      [
+       "Усложняйте, отдавайте материал за игру",
+       "Ставьте ловушку при каждой возможности",
+       "Ищите крепость"
+      ]
+     ],
+     [
+      "Если вы выигрываете",
+      [
+       "Ждите подвохов и отчаянных жертв",
+       "Сначала уберите контригру",
+       "Пусть каждый ход улучшает позицию"
+      ]
+     ]
+    ],
+    "quote": "Я знаю, что проигрываю. Поэтому я опасен."
+   },
+   "kk": {
+    "title": "Жеңілісті сезіну",
+    "category": "Дене мен сана",
+    "idea": "Нәтиже жазылмайынша, нашар позиция әлі ұтылған партия емес.",
+    "body": "Жағдайың нашар екенін түсінгенде, енжар жүрістер тек баяу жеңіліске апарады. Ойынды шиеленістір: қарсыласқа міндет қой, белсенділік үшін материал бер немесе ол бұза алмайтын қамал сал. Партияны ұтып қойдым деп ойлаған ойыншы жиі босаңсиды, мүмкіндік сол кезде пайда болады.",
+    "tips": [
+     [
+      "Ұтылып жатсаң",
+      [
+       "Шиеленістір, ойын үшін материал бер",
+       "Мүмкіндік болған сайын қақпан құр",
+       "Қамал ізде"
+      ]
+     ],
+     [
+      "Ұтып жатсаң",
+      [
+       "Айла мен шарасыз құрбандықтарды күт",
+       "Алдымен қарсы ойынды жой",
+       "Әр жүрісің позицияңды жақсартсын"
+      ]
+     ]
+    ],
+    "quote": "Ұтылып жатқанымды білемін. Сондықтан қауіптімін."
+   }
+  },
+  {
+   "card_id": "D4·4",
+   "hero": "king",
+   "arrows": [],
+   "marks": [],
+   "en": {
+    "title": "Time Pressure",
+    "category": "Body & Mind",
+    "idea": "With little time left, even a strong player makes moves they would never choose with a full clock.",
+    "body": "Short of time, a player stops calculating and starts guessing. Tactics get missed, good positions get spoiled, and stress makes it all worse. The player with time in hand should keep the position full of choices and must not start rushing just because the opponent is.",
+    "tips": [
+     [
+      "If it's them",
+      [
+       "Keep pieces on and the position complex",
+       "Don't start blitzing back"
+      ]
+     ],
+     [
+      "If it's you",
+      [
+       "A good move fast beats the best move late",
+       "Trade pieces to cut down calculation",
+       "Plan while their clock runs"
+      ]
+     ]
+    ],
+    "quote": "Your clock is running low."
+   },
+   "ru": {
+    "title": "Цейтнот",
+    "category": "Тело и разум",
+    "idea": "Когда времени мало, даже сильный игрок делает ходы, которые никогда не выбрал бы с полными часами.",
+    "body": "В цейтноте игрок перестаёт считать и начинает угадывать. Он пропускает тактику, портит хорошие позиции, а волнение всё усугубляет. Тому, у кого есть время, нужно сохранять в позиции много возможностей и не торопиться только потому, что торопится соперник.",
+    "tips": [
+     [
+      "Если это соперник",
+      [
+       "Сохраняйте фигуры и сложную позицию",
+       "Не переходите на блиц вслед за ним"
+      ]
+     ],
+     [
+      "Если это вы",
+      [
+       "Хороший ход быстро лучше лучшего хода поздно",
+       "Меняйте фигуры, чтобы меньше считать",
+       "Планируйте, пока идут его часы"
+      ]
+     ]
+    ],
+    "quote": "У вас мало времени на часах."
+   },
+   "kk": {
+    "title": "Уақыт тапшылығы",
+    "category": "Дене мен сана",
+    "idea": "Уақыт аз қалғанда, мықты ойыншының өзі толық сағатпен ешқашан таңдамайтын жүрістер жасайды.",
+    "body": "Уақыты таусылып бара жатқан ойыншы есептеуді қойып, болжай бастайды. Тактиканы байқамай, жақсы позицияларды бүлдіреді, ал толқу бәрін ушықтырады. Уақыты бар ойыншы позициядағы мүмкіндіктерді сақтап, қарсыласы асыққаны үшін ғана өзі асықпауы керек.",
+    "tips": [
+     [
+      "Қарсылас болса",
+      [
+       "Фигуралар мен күрделі позицияны сақта",
+       "Оның артынан блицке көшпе"
+      ]
+     ],
+     [
+      "Өзің болсаң",
+      [
+       "Кеш табылған ең жақсы жүрістен тез жасалған жақсы жүріс артық",
+       "Аз есептеу үшін фигураларды айырбаста",
+       "Оның сағаты жүріп тұрғанда жоспар құр"
+      ]
+     ]
+    ],
+    "quote": "Сағатыңда уақыт аз қалды."
+   }
+  },
+  {
+   "card_id": "D4·5",
+   "hero": "king",
+   "arrows": [],
+   "marks": [],
+   "en": {
+    "title": "Surprised by the Last Move",
+    "category": "Body & Mind",
+    "idea": "An unexpected move costs the opponent time and confidence, not just a position.",
+    "body": "When a move breaks the opponent's plan, they have to rethink everything at once. They burn time on the clock, and the first reply is often a poor one. The surprise only works if you don't give it away, and if the move is actually sound.",
+    "tips": [
+     [
+      "If you surprised them",
+      [
+       "Stick to your plan; don't get carried away",
+       "Keep a calm face"
+      ]
+     ],
+     [
+      "If you're surprised",
+      [
+       "Take your time before you answer",
+       "Ask what the move threatens",
+       "Check whether it really works"
+      ]
+     ]
+    ],
+    "quote": "You didn't see that coming."
+   },
+   "ru": {
+    "title": "Неожиданный ход",
+    "category": "Тело и разум",
+    "idea": "Неожиданный ход стоит сопернику времени и уверенности, а не только позиции.",
+    "body": "Когда ход ломает план соперника, ему приходится переосмыслить всё сразу. Он тратит время на часах, и первый ответ часто оказывается слабым. Сюрприз работает, только если вы себя не выдаёте и если сам ход корректен.",
+    "tips": [
+     [
+      "Если удивили вы",
+      [
+       "Держитесь своего плана, не увлекайтесь",
+       "Сохраняйте спокойное лицо"
+      ]
+     ],
+     [
+      "Если удивили вас",
+      [
+       "Не спешите с ответом",
+       "Спросите, чем грозит этот ход",
+       "Проверьте, работает ли он на самом деле"
+      ]
+     ]
+    ],
+    "quote": "Вы этого не ожидали."
+   },
+   "kk": {
+    "title": "Күтпеген жүріс",
+    "category": "Дене мен сана",
+    "idea": "Күтпеген жүріс қарсыластың позициясын ғана емес, уақыты мен сенімін де алады.",
+    "body": "Жүріс қарсыластың жоспарын бұзғанда, ол бәрін бірден қайта ойлауға мәжбүр болады. Сағатта уақыт кетеді, ал алғашқы жауап жиі әлсіз болады. Тосын жүріс сен өзіңді сездірмесең және жүрістің өзі дұрыс болса ғана жұмыс істейді.",
+    "tips": [
+     [
+      "Сен таңғалдырсаң",
+      [
+       "Жоспарыңнан тайма, әуестеніп кетпе",
+       "Жүзіңді сабырлы ұста"
+      ]
+     ],
+     [
+      "Сені таңғалдырса",
+      [
+       "Жауап беруге асықпа",
+       "Бұл жүрістің неге қауіп төндіретінін сұра",
+       "Оның шынымен жұмыс істейтінін тексер"
+      ]
+     ]
+    ],
+    "quote": "Сен мұны күтпедің."
+   }
+  }
+ ]
+}

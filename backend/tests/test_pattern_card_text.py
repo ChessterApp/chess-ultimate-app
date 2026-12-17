@@ -61,3 +61,11 @@ def test_sql_escapes_quotes():
 
 def test_c3_3_board_fix_is_in_seed():
     assert SEED['C3·3']['fen'] == '8/4k3/3R4/1q5p/8/P2R3P/3K4/8'
+
+
+def test_boardless_cards_carry_a_quote_and_no_annotations():
+    for c in CARDS:
+        if SEED[c['card_id']]['fen'] is None:
+            assert not c.get('arrows') and not c.get('marks'), c['card_id']
+            for lang in text.LANGS:
+                assert c[lang].get('quote', '').strip(), (c['card_id'], lang)
