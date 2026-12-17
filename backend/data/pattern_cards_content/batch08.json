@@ -1,0 +1,568 @@
+{
+ "_note": "Batch 08: last 7 Gold cards (Damiano, Swallow's Tail, Dovetail, Anastasia, Epaulette, Boden, Greco mates). Our own wording (no Chess Wisdom text). Every mate is the unique mate-in-1 and Stockfish top choice; all 7 boards zoom-checked vs originals.",
+ "cards": [
+  {
+   "card_id": "J4·1",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h3",
+     "h7"
+    ]
+   ],
+   "marks": [
+    "g6",
+    "f8"
+   ],
+   "en": {
+    "title": "Damiano's Mate",
+    "category": "Checkmate",
+    "idea": "A queen backed by a pawn lands right next to the castled king.",
+    "body": "1.♕h7# — the queen checks from h7, and the pawn on g6 guards it, so ♔xh7 is illegal. The same pawn covers f7, the queen covers h8, and Black's own rook and pawn fill f8 and g7. The pattern carries the name of Pedro Damiano, who printed it in his chess book of 1512.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "A pawn on g6 supports the queen",
+       "The queen checks on h7 next to the king"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't let an enemy pawn settle on g6",
+       "Keep a defender that can reach h7"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Дамиано",
+    "category": "Мат",
+    "idea": "Ферзь при поддержке пешки встаёт вплотную к рокированному королю.",
+    "body": "1.♕h7# — ферзь шахует с h7, а пешка g6 его защищает, так что ♔xh7 невозможно. Та же пешка держит f7, ферзь бьёт h8, а на f8 и g7 стоят собственные ладья и пешка чёрных. Схема названа в честь Педро Дамиано, который напечатал её в своей шахматной книге 1512 года.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Пешка g6 поддерживает ферзя",
+       "Ферзь шахует на h7 рядом с королём"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не пускайте чужую пешку на g6",
+       "Держите защитника, который может прикрыть h7"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Дамиано маты",
+    "category": "Мат",
+    "idea": "Пешка қолдаған уәзір рокировка жасаған патшаның дәл жанына тұрады.",
+    "body": "1.♕h7# — уәзір h7-ден шах береді, ал g6-дағы пешка оны қорғайды, сондықтан ♔xh7 мүмкін емес. Сол пешка f7-ді бақылайды, уәзір h8-ді соғады, ал f8 пен g7-де қаралардың өз турасы мен пешкасы тұр. Бұл үлгі оны 1512 жылы өз шахмат кітабында жариялаған Педро Дамианоның атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "g6-дағы пешка уәзірді қолдайды",
+       "Уәзір патшаның жанындағы h7-де шах береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Қарсылас пешкасын g6-ға жіберме",
+       "h7-ді жаба алатын қорғаушы ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J4·3",
+   "hero": "queen",
+   "arrows": [
+    [
+     "f2",
+     "f5"
+    ]
+   ],
+   "marks": [
+    "f1",
+    "d6",
+    "d4"
+   ],
+   "en": {
+    "title": "Swallow's Tail Mate",
+    "category": "Checkmate",
+    "idea": "A queen guarded from behind can mate a king even in the middle of the board.",
+    "body": "1.♕f5# — the queen checks from the square beside the king, and the rook on f1 guards it from below. From f5 the queen also covers d5, e4, e6, f4 and f6. Black's pawns on d4 and d6 take the last two squares away from their own king.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The queen checks from a square beside the king",
+       "Another piece guards the queen"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Your own pawns can trap your king",
+       "Watch for checks from guarded squares"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат «ласточкин хвост»",
+    "category": "Мат",
+    "idea": "Ферзь, защищённый сзади, может заматовать короля даже в центре доски.",
+    "body": "1.♕f5# — ферзь шахует с соседнего с королём поля, а ладья f1 защищает его снизу. С f5 ферзь заодно бьёт d5, e4, e6, f4 и f6. Пешки d4 и d6 отнимают у собственного короля два последних поля.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ферзь шахует с поля рядом с королём",
+       "Другая фигура защищает ферзя"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Свои пешки могут запереть короля",
+       "Проверяйте шахи с защищённых полей"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "«Қарлығаш құйрығы» маты",
+    "category": "Мат",
+    "idea": "Артынан қорғалған уәзір патшаны тақтаның ортасында да матқа түсіре алады.",
+    "body": "1.♕f5# — уәзір патшаның көрші шаршысынан шах береді, ал f1-дегі тура оны төменнен қорғайды. f5-тен уәзір d5, e4, e6, f4 және f6-ны да соғады. d4 пен d6-дағы пешкалар өз патшасының соңғы екі шаршысын алып қояды.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Уәзір патшаның жанындағы шаршыдан шах береді",
+       "Басқа фигура уәзірді қорғайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Өз пешкаларың патшаңды қамап қоюы мүмкін",
+       "Қорғалған шаршылардан берілетін шахтарды тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J4·4",
+   "hero": "queen",
+   "arrows": [
+    [
+     "f8",
+     "f6"
+    ]
+   ],
+   "marks": [
+    "f1",
+    "d5",
+    "e4"
+   ],
+   "en": {
+    "title": "Dovetail Mate",
+    "category": "Checkmate",
+    "idea": "A guarded queen checks on the diagonal, and the king's own pawns shut the door.",
+    "body": "1.♕f6# — the queen checks diagonally from f6, and the rook on f1 guards it along the open file. The queen covers d6, e6 and f5, and its diagonal runs on through e5 to d4. The rook adds f4. Black's pawns on d5 and e4 block the last two squares. Compare it with the Swallow's Tail: there the queen checks from the side, here from the diagonal.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The queen checks from a diagonal next to the king",
+       "A rook or other piece guards the queen"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't block your king's retreat with pawns",
+       "Watch for queen checks at close range"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат «голубиный хвост»",
+    "category": "Мат",
+    "idea": "Защищённый ферзь шахует по диагонали, а пешки короля закрывают ему выход.",
+    "body": "1.♕f6# — ферзь шахует по диагонали с f6, а ладья f1 защищает его по открытой вертикали. Ферзь бьёт d6, e6 и f5, а его диагональ продолжается через e5 до d4. Ладья добавляет f4. Пешки d5 и e4 закрывают два последних поля. Сравните с «ласточкиным хвостом»: там ферзь шахует сбоку, здесь — по диагонали.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ферзь шахует вплотную по диагонали",
+       "Ладья или другая фигура защищает ферзя"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не закрывайте королю отступление своими пешками",
+       "Следите за шахами ферзём вплотную"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "«Көгершін құйрығы» маты",
+    "category": "Мат",
+    "idea": "Қорғалған уәзір диагональ бойынша шах береді, ал патшаның өз пешкалары шығар жолды жабады.",
+    "body": "1.♕f6# — уәзір f6-дан диагональ бойынша шах береді, ал f1-дегі тура оны ашық сызық бойынша қорғайды. Уәзір d6, e6 және f5-ті соғады, ал оның диагоналы e5 арқылы d4-ке дейін созылады. Тура f4-ті қосады. d5 пен e4-тегі пешкалар соңғы екі шаршыны жабады. «Қарлығаш құйрығымен» салыстыр: онда уәзір жанынан, мұнда диагональ бойынша шах береді.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Уәзір диагональ бойынша жанасып шах береді",
+       "Тура не басқа фигура уәзірді қорғайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңның шегінер жолын өз пешкаларыңмен жаппа",
+       "Уәзірдің жанасып беретін шахтарын қадағала"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·4",
+   "hero": "rook",
+   "arrows": [
+    [
+     "f1",
+     "h1"
+    ]
+   ],
+   "marks": [
+    "e7",
+    "g7"
+   ],
+   "en": {
+    "title": "Anastasia's Mate",
+    "category": "Checkmate",
+    "idea": "A knight boxes the king in on the edge, and a rook mates down the open file.",
+    "body": "1.♖h1# — the rook swings to the open h-file and checks the king on h7. The knight on e7 covers g6 and g8, and Black's own pawn blocks g7. The name comes from Anastasia und das Schachspiel, a novel by Wilhelm Heinse from 1803.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The knight takes the squares beside the king",
+       "The rook checks down the edge file"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Watch for a knight jumping to e7",
+       "Keep the file beside your king closed"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Анастасии",
+    "category": "Мат",
+    "idea": "Конь зажимает короля на краю доски, а ладья ставит мат по открытой вертикали.",
+    "body": "1.♖h1# — ладья переходит на открытую вертикаль h и шахует короля h7. Конь e7 держит g6 и g8, а поле g7 занято своей пешкой чёрных. Название пришло из романа Вильгельма Гейнзе «Anastasia und das Schachspiel» 1803 года.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Конь отнимает поля рядом с королём",
+       "Ладья шахует по крайней вертикали"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Следите за конём, прыгающим на e7",
+       "Не открывайте вертикаль рядом с королём"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Анастасия маты",
+    "category": "Мат",
+    "idea": "Ат патшаны тақтаның шетіне қысады, ал тура ашық сызық бойынша мат қояды.",
+    "body": "1.♖h1# — тура ашық h-сызығына өтіп, h7-дегі патшаға шах береді. e7-дегі ат g6 пен g8-ді бақылайды, ал g7-де қаралардың өз пешкасы тұр. Атауы Вильгельм Гейнзенің 1803 жылғы «Anastasia und das Schachspiel» романынан шыққан.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Ат патшаның жанындағы шаршыларды алады",
+       "Тура шеткі сызық бойынша шах береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "e7-ге секірген атты қадағала",
+       "Патшаңның жанындағы сызықты ашпа"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·7",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h6",
+     "e6"
+    ]
+   ],
+   "marks": [
+    "d8",
+    "f8"
+   ],
+   "en": {
+    "title": "Epaulette Mate",
+    "category": "Checkmate",
+    "idea": "Two rooks beside their own king leave it nowhere to go when a queen checks from the front.",
+    "body": "1.♕e6# — the queen checks from two squares in front of the king, where nothing black can take it. From e6 it covers d7, e7 and f7. The black rooks on d8 and f8 sit on the king's shoulders like epaulettes and block the only other squares.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The queen checks from two squares in front",
+       "The king's own rooks block the sides"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't park pieces on both sides of your king",
+       "Leave the king a square to step to"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Эполетный мат",
+    "category": "Мат",
+    "idea": "Две ладьи по бокам от своего короля не оставляют ему полей, когда ферзь шахует спереди.",
+    "body": "1.♕e6# — ферзь шахует через поле перед королём, и чёрным нечем его взять. С e6 он бьёт d7, e7 и f7. Чёрные ладьи на d8 и f8 сидят у короля на плечах, как эполеты, и закрывают ему оба оставшихся поля.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ферзь шахует через поле перед королём",
+       "Свои ладьи закрывают королю бока"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не ставьте фигуры с обеих сторон от короля",
+       "Оставляйте королю свободное поле"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Эполет маты",
+    "category": "Мат",
+    "idea": "Уәзір алдынан шах бергенде, патшаның екі жағындағы өз туралары оған жол қалдырмайды.",
+    "body": "1.♕e6# — уәзір патшаның алдынан бір шаршы арқылы шах береді, ал қаралардың оны алатын фигурасы жоқ. e6-дан ол d7, e7 және f7-ді соғады. d8 пен f8-дегі қара туралар эполет сияқты патшаның иығында отырып, қалған екі шаршыны жабады.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Уәзір патшаның алдынан бір шаршы арқылы шах береді",
+       "Патшаның екі жағын өз туралары жабады"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңның екі жағына да фигура қойма",
+       "Патшаға баратын бос шаршы қалдыр"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·8",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "f4",
+     "h6"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "e7",
+    "e8"
+   ],
+   "en": {
+    "title": "Boden's Mate",
+    "category": "Checkmate",
+    "idea": "Two bishops on crossing diagonals catch a king that its own pieces have hemmed in.",
+    "body": "1.♗h6# — the bishop checks along the h6–f8 diagonal. The other bishop on d5 covers f7 and g8, so the two diagonals cross around the king. Black's own rook and knight fill e8 and e7. The name comes from Samuel Boden, who finished a game this way in London in 1853.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "One bishop cuts off squares, the other checks",
+       "The king's own pieces block its way out"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Watch open diagonals leading to your king",
+       "Don't crowd the squares around your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Бодена",
+    "category": "Мат",
+    "idea": "Два слона на пересекающихся диагоналях ловят короля, зажатого своими же фигурами.",
+    "body": "1.♗h6# — слон шахует по диагонали h6–f8. Второй слон d5 держит f7 и g8, так что две диагонали скрещиваются вокруг короля. Поля e8 и e7 заняты собственными ладьёй и конём чёрных. Название — в честь Сэмюэла Бодена, который закончил так партию в Лондоне в 1853 году.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Один слон отрезает поля, другой шахует",
+       "Свои фигуры перекрывают королю выход"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Следите за открытыми диагоналями к королю",
+       "Не загромождайте поля вокруг короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Боден маты",
+    "category": "Мат",
+    "idea": "Қиылысқан диагональдардағы екі піл өз фигураларымен қамалған патшаны ұстайды.",
+    "body": "1.♗h6# — піл h6–f8 диагоналы бойынша шах береді. d5-тегі екінші піл f7 мен g8-ді бақылайды, сөйтіп екі диагональ патшаның айналасында қиылысады. e8 пен e7-де қаралардың өз турасы мен аты тұр. Атауы 1853 жылы Лондонда партияны осылай аяқтаған Сэмюэл Боденнің құрметіне қойылған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Бір піл шаршыларды кеседі, екіншісі шах береді",
+       "Патшаның шығар жолын өз фигуралары жабады"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңа апаратын ашық диагональдарды қадағала",
+       "Патшаңның айналасын фигуралармен қамама"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·10",
+   "hero": "rook",
+   "arrows": [
+    [
+     "e3",
+     "h3"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "g7"
+   ],
+   "en": {
+    "title": "Greco's Mate",
+    "category": "Checkmate",
+    "idea": "A bishop holds the king in the corner while a rook or queen mates down the h-file.",
+    "body": "1.♖h3# — the rook swings to the open h-file and checks the king on h8. The bishop on d5 covers g8 along the long diagonal, and Black's own g7-pawn blocks the last square. Sometimes a queen does the rook's job. The mate is named after Gioachino Greco, the Italian player who recorded it in the 1600s.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The bishop covers g8 on the long diagonal",
+       "A rook or queen checks down the h-file"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't leave the h-file open next to your king",
+       "Watch an enemy bishop aimed at g8"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Греко",
+    "category": "Мат",
+    "idea": "Слон держит короля в углу, а ладья или ферзь ставит мат по вертикали h.",
+    "body": "1.♖h3# — ладья переходит на открытую вертикаль h и шахует короля h8. Слон d5 держит g8 по длинной диагонали, а последнее поле g7 закрывает собственная пешка чёрных. Иногда работу ладьи выполняет ферзь. Мат назван в честь итальянца Джоаккино Греко, записавшего его в XVII веке.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Слон держит g8 по длинной диагонали",
+       "Ладья или ферзь шахует по вертикали h"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не оставляйте вертикаль h открытой у короля",
+       "Следите за слоном, нацеленным на g8"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Греко маты",
+    "category": "Мат",
+    "idea": "Піл патшаны бұрышта ұстайды, ал тура не уәзір h-сызығы бойынша мат қояды.",
+    "body": "1.♖h3# — тура ашық h-сызығына өтіп, h8-дегі патшаға шах береді. d5-тегі піл ұзын диагональ бойынша g8-ді бақылайды, ал соңғы g7 шаршысын қаралардың өз пешкасы жабады. Кейде тураның жұмысын уәзір атқарады. Мат оны XVII ғасырда жазып қалдырған итальяндық Джоаккино Греконың атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Піл ұзын диагональ бойынша g8-ді бақылайды",
+       "Тура не уәзір h-сызығы бойынша шах береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаң жанындағы h-сызығын ашық қалдырма",
+       "g8-ге бағытталған пілді қадағала"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
