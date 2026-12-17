@@ -1,0 +1,809 @@
+{
+ "_note": "Batch 11: Royal cards 21-30 (C2·2...C3·6). Our own wording. Lines replayed + Stockfish d16; boards checked vs originals.",
+ "cards": [
+  {
+   "card_id": "C2·2",
+   "hero": "knight",
+   "arrows": [
+    [
+     "d1",
+     "c2"
+    ],
+    [
+     "b3",
+     "b4"
+    ]
+   ],
+   "marks": [
+    "a5",
+    "b7",
+    "c6",
+    "c4"
+   ],
+   "en": {
+    "title": "Problematic Knight",
+    "category": "Minor pieces",
+    "idea": "A knight stuck on the edge with no safe squares is not just weak, it can be lost.",
+    "body": "The a5-knight has four moves and every one loses material: the f3-bishop covers b7 and c6, the b3-pawn covers c4, and b3 itself is guarded by a2. White simply walks the king up with 1.♔c2 and ♔c3, then b4 wins the knight.",
+    "tips": [
+     [
+      "Against it",
+      [
+       "Take away its last squares",
+       "Play on the side it can't reach"
+      ]
+     ],
+     [
+      "If it's yours",
+      [
+       "Bring it back towards the centre early",
+       "Trade it before it gets trapped"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Плохой конь",
+    "category": "Лёгкие фигуры",
+    "idea": "Конь на краю доски без безопасных полей не просто слаб — его можно потерять.",
+    "body": "У коня a5 четыре хода, и каждый теряет материал: слон f3 бьёт b7 и c6, пешка b3 держит c4, а саму b3 защищает a2. Белые просто подводят короля — 1.♔c2 и ♔c3, — и затем b4 выигрывает коня.",
+    "tips": [
+     [
+      "Против него",
+      [
+       "Отнимите у него последние поля",
+       "Играйте там, куда он не дотянется"
+      ]
+     ],
+     [
+      "Если он ваш",
+      [
+       "Возвращайте его к центру заранее",
+       "Меняйте его, пока он не пойман"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Нашар ат",
+    "category": "Жеңіл фигуралар",
+    "idea": "Тақтаның шетінде қауіпсіз шаршысы жоқ ат әлсіз ғана емес, оны жоғалтып алуға да болады.",
+    "body": "a5-тегі аттың төрт жүрісі бар, бәрі де материал жоғалтады: f3-тегі піл b7 мен c6-ны, b3 пешкасы c4-ті соғады, ал b3-ті a2 қорғайды. Ақтар жай ғана патшаны жақындатады — 1.♔c2 және ♔c3, — сосын b4 атты ұтады.",
+    "tips": [
+     [
+      "Оған қарсы",
+      [
+       "Оның соңғы шаршыларын ал",
+       "Ол жете алмайтын жақта ойна"
+      ]
+     ],
+     [
+      "Ол сенікі болса",
+      [
+       "Оны орталыққа ертерек қайтар",
+       "Қақпанға түспей тұрып айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·3",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "marks": [
+    "c4",
+    "f7"
+   ],
+   "en": {
+    "title": "Strong Bishop",
+    "category": "Minor pieces",
+    "idea": "A bishop on a safe central post, aimed at the enemy camp, works on every move.",
+    "body": "No black pawn can ever attack the c4-bishop, and from there it bears down on f7 together with the d7-rook. The material is level and the game is balanced, but Black has to keep guarding f7 while White's pieces stay active.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Put it on a post pawns can't attack",
+       "Aim it at the enemy king or weak pawns"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade it off for a knight or bishop",
+       "Block its diagonal with a pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный слон",
+    "category": "Лёгкие фигуры",
+    "idea": "Слон на защищённом пункте, нацеленный в лагерь соперника, работает каждый ход.",
+    "body": "Ни одна чёрная пешка не сможет напасть на слона c4, и оттуда он вместе с ладьёй d7 давит на f7. Материал равный, и позиция в равновесии, но чёрным приходится всё время защищать f7, а фигуры белых остаются активными.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Ставьте его на поле, где пешки его не достанут",
+       "Нацеливайте его на короля или слабые пешки"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Разменяйте его на коня или слона",
+       "Перекройте его диагональ пешкой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Күшті піл",
+    "category": "Жеңіл фигуралар",
+    "idea": "Қарсылас лагеріне бағытталған, қауіпсіз орындағы піл әр жүрісте жұмыс істейді.",
+    "body": "c4-тегі пілге бірде-бір қара пешка шабуыл жасай алмайды, ал ол сол жерден d7-дегі турамен бірге f7-ді қысады. Материал тең, позиция да тең, бірақ қаралар f7-ді үнемі қорғауы керек, ал ақтардың фигуралары белсенді күйінде қалады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Оны пешкалар жете алмайтын орынға қой",
+       "Оны патшаға не әлсіз пешкаларға бағытта"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оны атқа не пілге айырбаста",
+       "Оның диагоналын пешкамен жап"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·4",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "f4",
+     "f5"
+    ]
+   ],
+   "marks": [
+    "c4",
+    "d7"
+   ],
+   "en": {
+    "title": "Superior Bishop vs. Inferior Knight",
+    "category": "Minor pieces",
+    "idea": "In an open position a long-range bishop usually outworks a knight with nowhere to land.",
+    "body": "White's bishop on c4 reaches both wings, while the d7-knight has no good square to jump to. White opens lines with 1.f5, and after the e6-pawn falls the bishop gets even stronger.",
+    "tips": [
+     [
+      "If it's the bishop",
+      [
+       "Open the position",
+       "Keep your pawns off the bishop's colour"
+      ]
+     ],
+     [
+      "If it's the knight",
+      [
+       "Keep the pawns locked",
+       "Find the knight a safe post"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный слон против слабого коня",
+    "category": "Лёгкие фигуры",
+    "idea": "В открытой позиции дальнобойный слон обычно сильнее коня, которому некуда встать.",
+    "body": "Белый слон c4 достаёт до обоих флангов, а у коня d7 нет хорошего поля для прыжка. Белые вскрывают линии ходом 1.f5, и после падения пешки e6 слон становится ещё сильнее.",
+    "tips": [
+     [
+      "Если у вас слон",
+      [
+       "Вскрывайте позицию",
+       "Не ставьте пешки на поля цвета слона"
+      ]
+     ],
+     [
+      "Если у вас конь",
+      [
+       "Держите позицию закрытой",
+       "Найдите коню прочный пункт"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Күшті піл мен әлсіз ат",
+    "category": "Жеңіл фигуралар",
+    "idea": "Ашық позицияда алысқа соғатын піл, тұратын жері жоқ аттан әдетте күштірек.",
+    "body": "c4-тегі ақ піл екі қапталға да жетеді, ал d7-дегі аттың секіретін жақсы шаршысы жоқ. Ақтар 1.f5 жүрісімен сызықтарды ашады, ал e6 пешкасы түскен соң піл одан да күшейеді.",
+    "tips": [
+     [
+      "Піл сенде болса",
+      [
+       "Позицияны аш",
+       "Пешкаларыңды піл түсті шаршыларға қойма"
+      ]
+     ],
+     [
+      "Ат сенде болса",
+      [
+       "Позицияны жабық ұста",
+       "Атқа берік орын тап"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·5",
+   "hero": "bishop",
+   "arrows": [],
+   "marks": [
+    "a6",
+    "c6",
+    "d5",
+    "f5",
+    "g6",
+    "h7"
+   ],
+   "en": {
+    "title": "Bishops of Same Color",
+    "category": "Minor pieces",
+    "idea": "When both bishops run on the same colour, the side whose pawns block their own bishop suffers.",
+    "body": "Both bishops move on light squares. Every black pawn also stands on a light square, so the c8-bishop is hemmed in by its own pawns, and those pawns are targets for White's b3-bishop. White's pawns mostly sit on dark squares and stay out of its way.",
+    "tips": [
+     [
+      "Your pawns",
+      [
+       "Put them on the colour your bishop doesn't use",
+       "Fix enemy pawns on your bishop's colour"
+      ]
+     ],
+     [
+      "Look out",
+      [
+       "Pawns on your bishop's colour make it bad",
+       "Pawns on its colour can be attacked by the other bishop"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Одноцветные слоны",
+    "category": "Лёгкие фигуры",
+    "idea": "Когда оба слона ходят по полям одного цвета, страдает тот, у кого пешки мешают своему слону.",
+    "body": "Оба слона ходят по белым полям. Все чёрные пешки тоже стоят на белых полях, поэтому слон c8 зажат собственными пешками, а сами пешки — мишени для белого слона b3. Пешки белых стоят в основном на чёрных полях и своему слону не мешают.",
+    "tips": [
+     [
+      "Ваши пешки",
+      [
+       "Ставьте их на поля другого цвета, чем ваш слон",
+       "Фиксируйте чужие пешки на цвете своего слона"
+      ]
+     ],
+     [
+      "Осторожно",
+      [
+       "Пешки на цвете своего слона делают его плохим",
+       "Такие пешки атакует чужой слон"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Бір түсті пілдер",
+    "category": "Жеңіл фигуралар",
+    "idea": "Екі піл де бір түсті шаршылармен жүрсе, пешкалары өз пілін бөгейтін тарап зардап шегеді.",
+    "body": "Екі піл де ақ шаршылармен жүреді. Қаралардың барлық пешкасы да ақ шаршыларда тұр, сондықтан c8-дегі піл өз пешкаларымен қамалған, ал ол пешкалар b3-тегі ақ пілге нысана. Ақтардың пешкалары негізінен қара шаршыларда тұрып, өз пілдеріне кедергі жасамайды.",
+    "tips": [
+     [
+      "Пешкаларың",
+      [
+       "Оларды пілің жүрмейтін түске қой",
+       "Қарсылас пешкаларын пілің түсінде бекіт"
+      ]
+     ],
+     [
+      "Абай бол",
+      [
+       "Пілің түсіндегі пешкалар оны нашар етеді",
+       "Ондай пешкаларға қарсылас пілі шабуыл жасайды"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·1",
+   "hero": "rook",
+   "arrows": [
+    [
+     "g5",
+     "e6"
+    ]
+   ],
+   "marks": [
+    "d8",
+    "f8"
+   ],
+   "en": {
+    "title": "Strong Rook",
+    "category": "Rooks",
+    "idea": "A rook that has broken into the enemy camp pins pieces down and ties the defence in knots.",
+    "body": "The d8-rook pins the f8-bishop against the king, so that bishop can't move at all. Black's rook and knight are stuck guarding the back rank, and the g5-knight can join in with ♘e6 to hit the pinned bishop again.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Get it deep into the enemy camp",
+       "Team it up with a knight or the queen"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Challenge it with your own rook",
+       "Break the pin before it costs material"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильная ладья",
+    "category": "Ладьи",
+    "idea": "Ладья, ворвавшаяся в лагерь соперника, связывает фигуры и сковывает защиту.",
+    "body": "Ладья d8 связывает слона f8 с королём, и этот слон вообще не может двинуться. Ладья и конь чёрных заняты охраной последней горизонтали, а конь g5 может подключиться ходом ♘e6 и ещё раз напасть на связанного слона.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Врывайтесь ею глубоко в лагерь соперника",
+       "Связывайте её работу с конём или ферзём"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Оспаривайте её своей ладьёй",
+       "Снимайте связку, пока она не стоила материала"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Күшті тура",
+    "category": "Туралар",
+    "idea": "Қарсылас лагеріне кірген тура фигураларды байлап, қорғанысты тұсайды.",
+    "body": "d8-дегі тура f8-дегі пілді патшаға байлайды, сондықтан ол піл мүлдем қозғала алмайды. Қаралардың турасы мен аты соңғы көлденеңді қорғаумен бос емес, ал g5-тегі ат ♘e6 жүрісімен қосылып, байланған пілге тағы шабуыл жасай алады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Оны қарсылас лагеріне терең кіргіз",
+       "Оны атпен не уәзірмен бірге ойнат"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оған өз тураңмен таласып шық",
+       "Материал жоғалтпай тұрып байлауды шеш"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·8",
+   "hero": "knight",
+   "arrows": [
+    [
+     "e2",
+     "b2"
+    ]
+   ],
+   "marks": [
+    "c5",
+    "c8"
+   ],
+   "en": {
+    "title": "Superior Knight vs. Inferior Bishop",
+    "category": "Minor pieces",
+    "idea": "In a closed position a knight on a firm post often beats a bishop shut in by its own pawns.",
+    "body": "The c5-knight sits on a square no black pawn can attack. Black's bishop on c8 runs on light squares, and its own pawns on d5 and e6 stand on that colour and block it. White takes the open b-file with 1.♖b2, and the bishop can't help defend.",
+    "tips": [
+     [
+      "If it's the knight",
+      [
+       "Keep the pawns locked",
+       "Give the knight a post pawns can't reach"
+      ]
+     ],
+     [
+      "If it's the bishop",
+      [
+       "Open the position",
+       "Get your pawns off the bishop's colour"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный конь против слабого слона",
+    "category": "Лёгкие фигуры",
+    "idea": "В закрытой позиции конь на прочном пункте часто сильнее слона, запертого своими пешками.",
+    "body": "Конь c5 стоит на поле, которое не атакует ни одна чёрная пешка. Чёрный слон c8 ходит по белым полям, и его собственные пешки d5 и e6 стоят на том же цвете и запирают его. Белые занимают открытую вертикаль b ходом 1.♖b2, и слон не может помочь в защите.",
+    "tips": [
+     [
+      "Если у вас конь",
+      [
+       "Держите позицию закрытой",
+       "Дайте коню пункт, недоступный пешкам"
+      ]
+     ],
+     [
+      "Если у вас слон",
+      [
+       "Вскрывайте позицию",
+       "Уводите пешки с цвета своего слона"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Күшті ат пен әлсіз піл",
+    "category": "Жеңіл фигуралар",
+    "idea": "Жабық позицияда берік орындағы ат өз пешкаларымен қамалған пілден жиі күшті болады.",
+    "body": "c5-тегі ат бірде-бір қара пешка шабуыл жасай алмайтын шаршыда тұр. c8-дегі қара піл ақ шаршылармен жүреді, ал оның d5 пен e6-дағы өз пешкалары сол түсте тұрып, оны қамап тастаған. Ақтар 1.♖b2 жүрісімен ашық b-сызығын алады, ал піл қорғанысқа көмектесе алмайды.",
+    "tips": [
+     [
+      "Ат сенде болса",
+      [
+       "Позицияны жабық ұста",
+       "Атқа пешкалар жетпейтін орын бер"
+      ]
+     ],
+     [
+      "Піл сенде болса",
+      [
+       "Позицияны аш",
+       "Пешкаларды пілің түсінен алып кет"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C2·9",
+   "hero": "bishop",
+   "arrows": [],
+   "marks": [
+    "h1",
+    "g2",
+    "f3"
+   ],
+   "en": {
+    "title": "Bishops of Opposite Color",
+    "category": "Minor pieces",
+    "idea": "With bishops on different colours, endings are often drawn even with extra pawns.",
+    "body": "Black is three pawns up, yet this is a draw. White's king sits on h1, and the d5-bishop guards the light squares g2 and f3, so Black's king and dark-squared bishop can never drive it out. In the middlegame it's the other way round: the attacker gains, because each bishop hits squares the other one can never guard.",
+    "tips": [
+     [
+      "In the endgame",
+      [
+       "The side behind can often build a fortress",
+       "Put pawns on the enemy bishop's colour to block it"
+      ]
+     ],
+     [
+      "In the middlegame",
+      [
+       "Grab the initiative first",
+       "Attack squares the enemy bishop can't cover"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Разноцветные слоны",
+    "category": "Лёгкие фигуры",
+    "idea": "При разноцветных слонах эндшпиль часто ничейный даже с лишними пешками.",
+    "body": "У чёрных три лишние пешки, и всё же это ничья. Белый король стоит на h1, а слон d5 держит белые поля g2 и f3, поэтому чёрный король и чернопольный слон никогда его не выгонят. В миттельшпиле всё наоборот: выигрывает атакующий, потому что один слон не может защитить то, что атакует другой.",
+    "tips": [
+     [
+      "В эндшпиле",
+      [
+       "Слабейшая сторона часто строит крепость",
+       "Ставьте пешки на цвет чужого слона, чтобы его запереть"
+      ]
+     ],
+     [
+      "В миттельшпиле",
+      [
+       "Первым захватите инициативу",
+       "Атакуйте поля, которые чужой слон не держит"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Әр түсті пілдер",
+    "category": "Жеңіл фигуралар",
+    "idea": "Пілдер әр түсті болса, артық пешкамен де эндшпиль жиі тең аяқталады.",
+    "body": "Қараларда үш артық пешка бар, сонда да бұл — тең ойын. Ақ патша h1-де тұр, ал d5-тегі піл g2 мен f3 ақ шаршыларын бақылайды, сондықтан қара патша мен қара шаршылы піл оны ешқашан шығара алмайды. Миттельшпильде керісінше: шабуылдаушы ұтады, себебі бір піл екіншісі шабуыл жасаған шаршыны қорғай алмайды.",
+    "tips": [
+     [
+      "Эндшпильде",
+      [
+       "Әлсіз тарап жиі қамал құрады",
+       "Қарсылас пілін бөгеу үшін пешкаларды оның түсіне қой"
+      ]
+     ],
+     [
+      "Миттельшпильде",
+      [
+       "Бастаманы бірінші ал",
+       "Қарсылас пілі қорғай алмайтын шаршыларға шабуыл жаса"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·2",
+   "hero": "rook",
+   "arrows": [
+    [
+     "a3",
+     "a4"
+    ]
+   ],
+   "marks": [
+    "b5",
+    "a6",
+    "c6"
+   ],
+   "en": {
+    "title": "Problematic Rook",
+    "category": "Rooks",
+    "idea": "A rook cut off from open lines is a passenger, and it can even be caught.",
+    "body": "The b5-rook is boxed in by White's pawns. 1.a4 chases it to b6, and after 2.a5 it goes to a6 and is shut in: White's pawns cover a5, b6 and c6, and b7 holds Black's own pawn. White is effectively playing a rook up.",
+    "tips": [
+     [
+      "Against it",
+      [
+       "Take its squares away with pawns",
+       "Hold the open files yourself"
+      ]
+     ],
+     [
+      "If it's yours",
+      [
+       "Get it to an open file, even for a pawn",
+       "Trade it for an active enemy piece"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Плохая ладья",
+    "category": "Ладьи",
+    "idea": "Ладья, отрезанная от открытых линий, — балласт, и её даже можно поймать.",
+    "body": "Ладья b5 зажата белыми пешками. 1.a4 прогоняет её на b6, а после 2.a5 она уходит на a6 и оказывается взаперти: белые пешки бьют a5, b6 и c6, а на b7 стоит своя пешка. Фактически белые играют с лишней ладьёй.",
+    "tips": [
+     [
+      "Против неё",
+      [
+       "Отнимайте у неё поля пешками",
+       "Сами держите открытые линии"
+      ]
+     ],
+     [
+      "Если она ваша",
+      [
+       "Выводите её на открытую линию, даже ценой пешки",
+       "Меняйте её на активную фигуру соперника"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Нашар тура",
+    "category": "Туралар",
+    "idea": "Ашық сызықтардан кесілген тура жай жолаушы, оны тіпті ұстап алуға болады.",
+    "body": "b5-тегі тура ақ пешкалармен қамалған. 1.a4 оны b6-ға қуады, ал 2.a5-тен кейін ол a6-ға кетіп, қамалып қалады: ақ пешкалар a5, b6 және c6-ны соғады, ал b7-де өз пешкасы тұр. Іс жүзінде ақтар бір тура артық ойнайды.",
+    "tips": [
+     [
+      "Оған қарсы",
+      [
+       "Оның шаршыларын пешкалармен ал",
+       "Ашық сызықтарды өзің ұста"
+      ]
+     ],
+     [
+      "Ол сенікі болса",
+      [
+       "Оны пешка беріп болса да ашық сызыққа шығар",
+       "Оны қарсыластың белсенді фигурасына айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C4·1",
+   "hero": "king",
+   "arrows": [
+    [
+     "e4",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "e4"
+   ],
+   "en": {
+    "title": "Strong King",
+    "category": "King",
+    "idea": "Once the queens are gone, the king becomes a fighting piece, and the more active king often decides.",
+    "body": "White's king on e4 rules the centre, while Black's is stuck far away on a7. White marches in with 1.♔d5 and heads for d6 or e6, where it attacks Black's pawns and supports White's own.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "March it to the centre in the endgame",
+       "Use it to attack pawns and support your own"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Cut it off with your pieces and pawns",
+       "Bring your own king closer"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный король",
+    "category": "Король",
+    "idea": "Когда ферзей нет, король становится боевой фигурой, и часто всё решает более активный король.",
+    "body": "Белый король e4 властвует в центре, а чёрный застрял далеко на a7. Белые идут вперёд — 1.♔d5 — и направляются на d6 или e6, где король атакует чёрные пешки и поддерживает свои.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Ведите короля в центр в эндшпиле",
+       "Атакуйте им пешки и поддерживайте свои"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Отрезайте его фигурами и пешками",
+       "Подводите своего короля ближе"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Күшті патша",
+    "category": "Патша",
+    "idea": "Уәзірлер кеткенде патша соғысатын фигураға айналады, ал белсендірек патша жиі шешуші болады.",
+    "body": "e4-тегі ақ патша орталықты билейді, ал қара патша алыста, a7-де тұрып қалған. Ақтар алға жүреді — 1.♔d5 — және d6 не e6-ға бет алады, онда патша қара пешкаларға шабуыл жасап, өз пешкаларын қолдайды.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Эндшпильде патшаны орталыққа апар",
+       "Онымен пешкаларға шабуыл жаса, өз пешкаларыңды қолда"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оны фигуралармен және пешкалармен кес",
+       "Өз патшаңды жақындат"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C3·6",
+   "hero": "queen",
+   "arrows": [
+    [
+     "d4",
+     "a7"
+    ],
+    [
+     "d4",
+     "g7"
+    ]
+   ],
+   "marks": [
+    "d4"
+   ],
+   "en": {
+    "title": "Strong Queen",
+    "category": "Queen",
+    "idea": "A queen on a safe central square reaches every part of the board at once.",
+    "body": "From d4 the queen hits a7 and g7, watches the long diagonal and the d-file, and can swing to either wing in one move. Black's pieces are scattered and can't easily drive it away. White adds more force with 1.♘e5.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Centralise it where it can't be chased",
+       "Combine it with other pieces for threats"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Hit it with minor pieces to gain time",
+       "Offer a queen trade"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Сильный ферзь",
+    "category": "Ферзь",
+    "idea": "Ферзь на безопасном центральном поле достаёт до всех участков доски сразу.",
+    "body": "С d4 ферзь бьёт a7 и g7, контролирует длинную диагональ и вертикаль d и одним ходом может перейти на любой фланг. Фигуры чёрных разбросаны, и прогнать его им непросто. Белые добавляют сил ходом 1.♘e5.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Централизуйте его там, где его не прогнать",
+       "Создавайте угрозы вместе с другими фигурами"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Нападайте на него лёгкими фигурами с темпом",
+       "Предлагайте размен ферзей"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Күшті уәзір",
+    "category": "Уәзір",
+    "idea": "Қауіпсіз орталық шаршыдағы уәзір тақтаның барлық бөлігіне бірден жетеді.",
+    "body": "d4-тен уәзір a7 мен g7-ді соғады, ұзын диагональ мен d-сызығын бақылайды және бір жүрісте кез келген қапталға өте алады. Қаралардың фигуралары шашыраңқы, оны қуу оларға оңай емес. Ақтар 1.♘e5 жүрісімен күш қосады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Оны қуып жіберуге болмайтын орталыққа қой",
+       "Басқа фигуралармен бірге қауіп төндір"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оған жеңіл фигуралармен темппен шабуыл жаса",
+       "Уәзір айырбасын ұсын"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
