@@ -1,0 +1,569 @@
+{
+ "_note": "Batch 15: Royal cards 61-67 (J2·2...J5·9). Our own wording. Each mate replayed + Stockfish; every cited mate is the only mate-in-1 (J2·4 forced mate in 2); boards checked vs originals.",
+ "cards": [
+  {
+   "card_id": "J2·2",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "e4",
+     "h7"
+    ]
+   ],
+   "marks": [
+    "g7",
+    "h8"
+   ],
+   "en": {
+    "title": "Blackburne's Mate",
+    "category": "Checkmate",
+    "idea": "Two bishops and a knight team up against a king that has castled short.",
+    "body": "1.♗h7# — the e4-bishop checks from h7, and the g5-knight guards it, so ♔xh7 is illegal. The e5-bishop sweeps the long diagonal and covers g7 and h8, while Black's own rook blocks f8. The pattern is named after Joseph Henry Blackburne, a leading English master of the 19th century.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "One bishop holds the long diagonal",
+       "The other bishop checks on h7, guarded by the knight"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't let both bishops aim at your king",
+       "Keep a piece that can guard h7"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Блэкберна",
+    "category": "Мат",
+    "idea": "Два слона и конь вместе атакуют короля, рокировавшего в короткую сторону.",
+    "body": "1.♗h7# — слон e4 шахует с h7, а конь g5 его защищает, поэтому ♔xh7 невозможно. Слон e5 простреливает длинную диагональ и держит g7 и h8, а поле f8 занято своей ладьёй чёрных. Мат назван в честь Джозефа Генри Блэкберна, одного из сильнейших английских мастеров XIX века.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Один слон держит длинную диагональ",
+       "Другой слон шахует на h7 под защитой коня"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не позволяйте обоим слонам нацелиться на вашего короля",
+       "Держите фигуру, которая может защитить h7"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Блэкберн маты",
+    "category": "Мат",
+    "idea": "Екі піл мен ат қысқа жаққа рокировка жасаған патшаға бірге шабуыл жасайды.",
+    "body": "1.♗h7# — e4-тегі піл h7-ден шах береді, ал g5-тегі ат оны қорғайды, сондықтан ♔xh7 мүмкін емес. e5-тегі піл ұзын диагональды атқылап, g7 мен h8-ді бақылайды, ал f8-де қаралардың өз турасы тұр. Мат XIX ғасырдың ең мықты ағылшын шеберлерінің бірі Джозеф Генри Блэкбернның атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Бір піл ұзын диагональды ұстайды",
+       "Екінші піл аттың қорғауымен h7-де шах береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Екі пілдің де патшаңа бағытталуына жол берме",
+       "h7-ді қорғай алатын фигураны ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J2·4",
+   "hero": "knight",
+   "arrows": [
+    [
+     "d5",
+     "e7"
+    ],
+    [
+     "g5",
+     "f7"
+    ]
+   ],
+   "marks": [
+    "g8",
+    "h8"
+   ],
+   "en": {
+    "title": "Double Knight Mate",
+    "category": "Checkmate",
+    "idea": "Two knights work together to mate a king hemmed in by its own pieces.",
+    "body": "1.♘e7+ forces 1...♔h8, because Black's own knight sits on f8. Then 2.♘xf7# — the g5-knight takes the pawn with check, and the e7-knight covers g8. The pawns on g7 and h7 leave the king no room at all.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "One knight drives the king into the corner",
+       "The other knight gives the final check"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Give your king an escape square in time",
+       "Watch for knight checks near your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат двумя конями",
+    "category": "Мат",
+    "idea": "Два коня вместе ставят мат королю, которого зажали его же фигуры.",
+    "body": "1.♘e7+ вынуждает 1...♔h8, потому что на f8 стоит свой конь чёрных. Затем 2.♘xf7# — конь g5 бьёт пешку с шахом, а конь e7 держит g8. Пешки g7 и h7 не оставляют королю ни одного поля.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Один конь загоняет короля в угол",
+       "Другой конь даёт последний шах"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Вовремя дайте королю форточку",
+       "Следите за шахами конём рядом с вашим королём"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Екі атпен мат",
+    "category": "Мат",
+    "idea": "Екі ат өз фигуралары қысып тастаған патшаға бірге мат қояды.",
+    "body": "1.♘e7+ 1...♔h8-ді мәжбүрлейді, өйткені f8-де қаралардың өз аты тұр. Сосын 2.♘xf7# — g5-тегі ат пешканы шахпен алады, ал e7-дегі ат g8-ді бақылайды. g7 мен h7-дегі пешкалар патшаға бір де шаршы қалдырмайды.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Бір ат патшаны бұрышқа қуады",
+       "Екінші ат соңғы шахты береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңа уақтылы қашатын шаршы бер",
+       "Патшаңның жанындағы ат шахтарын қадағала"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J2·6",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "g5",
+     "d8"
+    ]
+   ],
+   "marks": [
+    "d7",
+    "d6",
+    "b6"
+   ],
+   "en": {
+    "title": "Réti's Mate",
+    "category": "Checkmate",
+    "idea": "A bishop and a rook mate a king that has come out into the open, while its own pieces block its escape.",
+    "body": "1.♗d8# — the bishop checks from d8, and the d1-rook guards it along the open file while covering d6 and d7. Black's own pieces fill b7, b8 and c8, and b6 lies on the bishop's diagonal. Richard Réti beat Savielly Tartakower this way in Vienna in 1910, after a queen sacrifice on d8.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "A rook controls the open file next to the king",
+       "The bishop checks from a square the rook guards"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't walk your king into the open",
+       "Develop your pieces so they don't block the king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Рети",
+    "category": "Мат",
+    "idea": "Слон и ладья ставят мат королю, вышедшему на открытое место, а его же фигуры мешают ему убежать.",
+    "body": "1.♗d8# — слон шахует с d8, а ладья d1 защищает его по открытой вертикали и держит d6 и d7. Поля b7, b8 и c8 заняты фигурами чёрных, а b6 лежит на диагонали слона. Рихард Рети так победил Савелия Тартаковера в Вене в 1910 году, пожертвовав перед этим ферзя на d8.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ладья держит открытую вертикаль рядом с королём",
+       "Слон шахует с поля, защищённого ладьёй"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не выводите короля на открытое место",
+       "Развивайте фигуры так, чтобы они не запирали короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Рети маты",
+    "category": "Мат",
+    "idea": "Піл мен тура ашық жерге шыққан патшаға мат қояды, ал оның өз фигуралары қашуға кедергі жасайды.",
+    "body": "1.♗d8# — піл d8-ден шах береді, ал d1-дегі тура оны ашық сызық бойымен қорғап, d6 пен d7-ді бақылайды. b7, b8 және c8-де қаралардың фигуралары тұр, ал b6 пілдің диагоналында жатыр. Рихард Рети 1910 жылы Венада Савелий Тартаковерді осылай ұтты, оған дейін d8-де уәзірін құрбан етті.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Тура патшаның жанындағы ашық сызықты ұстайды",
+       "Піл тура қорғайтын шаршыдан шах береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңды ашық жерге шығарма",
+       "Фигураларыңды патшаны қамап тастамайтындай дамыт"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J3·5",
+   "hero": "rook",
+   "arrows": [
+    [
+     "h2",
+     "h8"
+    ]
+   ],
+   "marks": [
+    "g7"
+   ],
+   "en": {
+    "title": "Anderssen's Mate",
+    "category": "Checkmate",
+    "idea": "A rook mates on the back rank, backed by a pawn that its own king protects.",
+    "body": "1.♖h8# — the rook checks along the eighth rank, and the g7-pawn guards it, so ♔xh8 is illegal. The f6-king protects the pawn, so ♔xg7 is illegal too, and covers f7. The king can't run to f8 or h7 either: the rook still covers both. The mate is named after Adolf Anderssen, one of the strongest players of the 19th century.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "A pawn on the seventh rank guards the rook",
+       "Your king supports the pawn"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Stop enemy pawns before they reach your king",
+       "Bring your king away from the edge in the endgame"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Андерсена",
+    "category": "Мат",
+    "idea": "Ладья ставит мат по последней горизонтали при поддержке пешки, которую защищает свой король.",
+    "body": "1.♖h8# — ладья шахует по восьмой горизонтали, а пешка g7 её защищает, поэтому ♔xh8 невозможно. Король f6 защищает пешку, поэтому ♔xg7 тоже невозможно, и держит f7. Уйти на f8 или h7 король тоже не может: оба поля бьёт ладья. Мат назван в честь Адольфа Андерсена, одного из сильнейших шахматистов XIX века.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Пешка на седьмой горизонтали защищает ладью",
+       "Ваш король поддерживает пешку"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Останавливайте пешки соперника, пока они не дошли до вашего короля",
+       "В эндшпиле уводите короля от края доски"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Андерсен маты",
+    "category": "Мат",
+    "idea": "Тура өз патшасы қорғайтын пешканың көмегімен соңғы көлденеңде мат қояды.",
+    "body": "1.♖h8# — тура сегізінші көлденең бойымен шах береді, ал g7-дегі пешка оны қорғайды, сондықтан ♔xh8 мүмкін емес. f6-дағы патша пешканы қорғайды, сондықтан ♔xg7 де мүмкін емес, және f7-ді бақылайды. Патша f8-ге не h7-ге де кете алмайды: екеуін де тура бақылайды. Мат XIX ғасырдың ең мықты шахматшыларының бірі Адольф Андерсеннің атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Жетінші көлденеңдегі пешка тураны қорғайды",
+       "Патшаң пешканы қолдайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Қарсылас пешкаларын патшаңа жетпей тұрып тоқтат",
+       "Эндшпильде патшаңды тақтаның шетінен алып кет"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·5",
+   "hero": "rook",
+   "arrows": [
+    [
+     "h1",
+     "g1"
+    ]
+   ],
+   "marks": [
+    "h8"
+   ],
+   "en": {
+    "title": "Pillsbury's Mate",
+    "category": "Checkmate",
+    "idea": "A rook on the open g-file and a bishop on the long diagonal box the king in.",
+    "body": "1.♖g1# — the rook checks along the g-file, and the d4-bishop covers h8 down the long diagonal. Black's own rook on f8 and pawns on f7 and h7 take away the remaining squares. The pattern is named after Harry Nelson Pillsbury, the American star who won Hastings 1895.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "A rook checks on the open file",
+       "A bishop covers the corner square"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep the g-file closed in front of your king",
+       "Guard the long diagonal"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Пильсбери",
+    "category": "Мат",
+    "idea": "Ладья на открытой вертикали g и слон на длинной диагонали запирают короля.",
+    "body": "1.♖g1# — ладья шахует по вертикали g, а слон d4 держит h8 по длинной диагонали. Своя ладья f8 и пешки f7 и h7 отнимают у чёрного короля остальные поля. Мат назван в честь Гарри Нельсона Пильсбери, американского мастера, выигравшего турнир в Гастингсе 1895 года.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ладья шахует по открытой вертикали",
+       "Слон держит угловое поле"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Держите вертикаль g перед королём закрытой",
+       "Защищайте длинную диагональ"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пильсбери маты",
+    "category": "Мат",
+    "idea": "Ашық g сызығындағы тура мен ұзын диагональдағы піл патшаны қамап тастайды.",
+    "body": "1.♖g1# — тура g сызығы бойымен шах береді, ал d4-тегі піл ұзын диагональ бойымен h8-ді бақылайды. f8-дегі өз турасы, f7 мен h7-дегі пешкалар қара патшадан қалған шаршыларды алады. Мат 1895 жылғы Гастингс турнирін ұтқан америкалық шебер Гарри Нельсон Пильсберидің атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Тура ашық сызықта шах береді",
+       "Піл бұрыштағы шаршыны бақылайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңның алдындағы g сызығын жабық ұста",
+       "Ұзын диагональды қорға"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·6",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "c7",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "g8",
+    "g7"
+   ],
+   "en": {
+    "title": "Morphy's Mate",
+    "category": "Checkmate",
+    "idea": "A bishop checks along the long diagonal while a rook cuts off the king's way out.",
+    "body": "1.♗e5# — the bishop steps onto the long diagonal and checks the h8-king. The g1-rook controls the g-file, so g7 and g8 are covered, and Black's own pawn blocks h7. It is named after Paul Morphy, the American who beat Europe's best players in 1858.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "A rook cuts the king off on the g-file",
+       "A bishop checks along the long diagonal"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't leave your king in the corner with an open file beside it",
+       "Keep the long diagonal blocked"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Морфи",
+    "category": "Мат",
+    "idea": "Слон шахует по длинной диагонали, а ладья отрезает королю путь к отступлению.",
+    "body": "1.♗e5# — слон выходит на длинную диагональ и шахует короля h8. Ладья g1 держит вертикаль g, поэтому g7 и g8 под боем, а h7 занято своей пешкой чёрных. Мат назван в честь Пола Морфи, американца, обыгравшего сильнейших шахматистов Европы в 1858 году.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ладья отрезает короля по вертикали g",
+       "Слон шахует по длинной диагонали"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не оставляйте короля в углу рядом с открытой вертикалью",
+       "Держите длинную диагональ закрытой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Морфи маты",
+    "category": "Мат",
+    "idea": "Піл ұзын диагональ бойымен шах береді, ал тура патшаның шегінер жолын кеседі.",
+    "body": "1.♗e5# — піл ұзын диагональға шығып, h8-дегі патшаға шах береді. g1-дегі тура g сызығын ұстайды, сондықтан g7 мен g8 соққы астында, ал h7-де қаралардың өз пешкасы тұр. Мат 1858 жылы Еуропаның ең мықты шахматшыларын ұтқан америкалық Пол Морфидің атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Тура патшаны g сызығы бойымен кеседі",
+       "Піл ұзын диагональ бойымен шах береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңды ашық сызықтың жанындағы бұрышта қалдырма",
+       "Ұзын диагональды жабық ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·9",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "f5",
+     "e4"
+    ]
+   ],
+   "marks": [
+    "b8",
+    "a7",
+    "b7"
+   ],
+   "en": {
+    "title": "Two Bishops Mate",
+    "category": "Checkmate",
+    "idea": "Two bishops side by side, with help from their king, mate a king trapped in the corner.",
+    "body": "1.♗e4# — the bishop checks along the long diagonal to a8. The e5-bishop covers b8, and White's king on b6 takes a7 and b7. The black pawn on h7 plays no part.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Drive the king into the corner",
+       "Your king covers the squares next to it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep your king away from the corner",
+       "Trade one of the bishops if you can"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат двумя слонами",
+    "category": "Мат",
+    "idea": "Два слона рядом при помощи своего короля ставят мат королю, запертому в углу.",
+    "body": "1.♗e4# — слон шахует по длинной диагонали до a8. Слон e5 держит b8, а белый король b6 отнимает a7 и b7. Чёрная пешка h7 в этой картине не участвует.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Загоните короля в угол",
+       "Ваш король держит поля рядом с ним"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Держите короля подальше от угла",
+       "По возможности разменяйте одного из слонов"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Екі пілмен мат",
+    "category": "Мат",
+    "idea": "Қатар тұрған екі піл өз патшасының көмегімен бұрышқа қамалған патшаға мат қояды.",
+    "body": "1.♗e4# — піл ұзын диагональ бойымен a8-ге шах береді. e5-тегі піл b8-ді бақылайды, ал b6-дағы ақ патша a7 мен b7-ні алады. h7-дегі қара пешка бұл суретке қатыспайды.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Патшаны бұрышқа қу",
+       "Патшаң оның жанындағы шаршыларды бақылайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңды бұрыштан алыс ұста",
+       "Мүмкін болса, пілдің бірін айырбаста"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
