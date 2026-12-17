@@ -1,0 +1,802 @@
+{
+ "_note": "Batch 06: Gold cards 21-30 (rook on 7th, overloaded defender, battery, x-ray, deflection, clearance, decoy, intermezzo, capture the defender, gain of tempo). Our own wording (no Chess Wisdom text). Moves engine-checked (Stockfish d18-20); all 10 boards zoom-checked vs originals.",
+ "cards": [
+  {
+   "card_id": "C3·7",
+   "hero": "rook",
+   "arrows": [
+    [
+     "b5",
+     "d6"
+    ]
+   ],
+   "marks": [
+    "b7",
+    "f7"
+   ],
+   "en": {
+    "title": "Rook on the Seventh Rank",
+    "category": "Rooks",
+    "idea": "A rook on the opponent's second row hits pawns from the side and keeps the king shut in.",
+    "body": "The rook on d7 sweeps the whole seventh rank: the b7-bishop and the f7-pawn are both in its sights. 1.♘d6 hits b7 and f7 a second time. Black has to pull the knight back with 1...♘d8 to hold both, and every black piece ends up stuck on defence.",
+    "tips": [
+     [
+      "With the rook there",
+      [
+       "Pick off pawns along the rank",
+       "Bring the second rook up too"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Challenge it with your own rook",
+       "Make an escape square for your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ладья на седьмой горизонтали",
+    "category": "Ладьи",
+    "idea": "Ладья на второй горизонтали соперника бьёт пешки сбоку и запирает короля.",
+    "body": "Ладья d7 простреливает всю седьмую горизонталь: под ударом и слон b7, и пешка f7. 1.♘d6 нападает на b7 и f7 второй раз. Чтобы удержать оба поля, чёрным приходится отвести коня — 1...♘d8, и все чёрные фигуры оказываются связаны защитой.",
+    "tips": [
+     [
+      "Когда ладья там",
+      [
+       "Собирайте пешки по горизонтали",
+       "Подтяните туда и вторую ладью"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Оспорьте её своей ладьёй",
+       "Сделайте королю форточку"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Жетінші қатардағы тура",
+    "category": "Туралар",
+    "idea": "Қарсыластың екінші қатарына жеткен тура пешкаларды бүйірден соғып, патшаны қамап тастайды.",
+    "body": "d7-дегі тура бүкіл жетінші қатарды атқылайды: b7-дегі піл де, f7 пешкасы да соққы астында. 1.♘d6 b7 мен f7-ге екінші рет шабуыл жасайды. Екеуін ұстап тұру үшін қаралар атын 1...♘d8 деп шегіндіруге мәжбүр, сөйтіп барлық қара фигура қорғанысқа байланып қалады.",
+    "tips": [
+     [
+      "Тура сол жерде болса",
+      [
+       "Қатар бойындағы пешкаларды жина",
+       "Екінші тураны да сонда әкел"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оған өз тураңды қой",
+       "Патшаңа қашатын шаршы аш"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "D2·4",
+   "hero": "knight",
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "e6",
+    "d5",
+    "f5"
+   ],
+   "en": {
+    "title": "Overloaded Defender",
+    "category": "Tactics",
+    "idea": "A piece that guards two things at once can only keep one of its promises.",
+    "body": "The e6-pawn is the only guard of both the d5-bishop and the f5-knight. 1.♘xd5 takes one of them. If 1...exd5, the f5-knight has lost its guard: White trades queens on e8 and then takes it with ♖xf5. If Black doesn't recapture, White is simply a bishop up.",
+    "tips": [
+     [
+      "Against an overloaded piece",
+      [
+       "Count what each defender guards",
+       "Take one target, and the other falls"
+      ]
+     ],
+     [
+      "If yours is overloaded",
+      [
+       "Give each target its own guard",
+       "Trade off the piece that attacks"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Перегруженный защитник",
+    "category": "Тактика",
+    "idea": "Фигура, которая охраняет сразу две вещи, может выполнить только одно из обещаний.",
+    "body": "Пешка e6 — единственная защита и слона d5, и коня f5. 1.♘xd5 забирает одного из них. Если 1...exd5, конь f5 остаётся без защиты: белые меняют ферзей на e8 и затем берут его — ♖xf5. Если чёрные не берут обратно, белые просто остаются с лишним слоном.",
+    "tips": [
+     [
+      "Против перегруженной фигуры",
+      [
+       "Посчитайте, что охраняет каждый защитник",
+       "Заберите одну цель — упадёт и другая"
+      ]
+     ],
+     [
+      "Если перегружена ваша",
+      [
+       "Дайте каждой цели свою защиту",
+       "Разменяйте атакующую фигуру"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Шамадан тыс жүктелген қорғаушы",
+    "category": "Тактика",
+    "idea": "Бір мезетте екі нәрсені қорғайтын фигура уәдесінің біреуін ғана орындай алады.",
+    "body": "e6 пешкасы — d5-тегі пілдің де, f5-тегі аттың да жалғыз қорғаушысы. 1.♘xd5 олардың бірін алады. Егер 1...exd5 болса, f5-тегі ат қорғаусыз қалады: ақтар e8-де уәзір айырбастап, оны ♖xf5 деп алады. Қаралар қайтарып алмаса, ақтар жай ғана бір піл артық болып қалады.",
+    "tips": [
+     [
+      "Жүктелген фигураға қарсы",
+      [
+       "Әр қорғаушы нені күзететінін сана",
+       "Бір нысананы ал — екіншісі де түседі"
+      ]
+     ],
+     [
+      "Өз фигураң жүктелсе",
+      [
+       "Әр нысанаға жеке қорғаушы бер",
+       "Шабуыл жасап тұрған фигураны айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E1·2",
+   "hero": "rook",
+   "arrows": [
+    [
+     "f1",
+     "d1"
+    ]
+   ],
+   "marks": [
+    "d7"
+   ],
+   "en": {
+    "title": "Battery",
+    "category": "Tactics",
+    "idea": "Two long-range pieces lined up on one line hit harder than either alone.",
+    "body": "White's rook on d3 already aims at the d7-pawn, which only the king defends. 1.♖fd1 puts the second rook right behind it. Now d7 is attacked twice and defended once, and the pawn falls.",
+    "tips": [
+     [
+      "With a battery",
+      [
+       "Aim it at a weak, stuck target",
+       "Add a third piece if you can"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade one of the pieces",
+       "Block the line or move the target"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Батарея",
+    "category": "Тактика",
+    "idea": "Две дальнобойные фигуры на одной линии бьют сильнее, чем каждая по отдельности.",
+    "body": "Белая ладья d3 уже нацелена на пешку d7, которую защищает только король. 1.♖fd1 ставит вторую ладью прямо за ней. Теперь на d7 два нападения и одна защита, и пешка падает.",
+    "tips": [
+     [
+      "Когда батарея ваша",
+      [
+       "Цельтесь в слабую, неподвижную цель",
+       "Добавьте третью фигуру, если можете"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Разменяйте одну из фигур",
+       "Перекройте линию или уведите цель"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Батарея",
+    "category": "Тактика",
+    "idea": "Бір сызықта тізілген алыстан соғатын екі фигура әрқайсысынан жеке күштірек соғады.",
+    "body": "d3-тегі ақ тура d7 пешкасын онсыз да көздеп тұр, ал оны тек патша қорғайды. 1.♖fd1 екінші тураны дәл оның артына қояды. Енді d7-ге екі шабуыл, бір қорғаныс бар — пешка түседі.",
+    "tips": [
+     [
+      "Батарея сенде болса",
+      [
+       "Әлсіз, қозғалмайтын нысананы көзде",
+       "Мүмкін болса, үшінші фигураны қос"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Фигуралардың бірін айырбаста",
+       "Сызықты жап немесе нысананы әкет"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E1·7",
+   "hero": "queen",
+   "arrows": [
+    [
+     "f3",
+     "a8"
+    ]
+   ],
+   "marks": [
+    "a8",
+    "f7"
+   ],
+   "en": {
+    "title": "X-Ray Attack and Defense",
+    "category": "Tactics",
+    "idea": "A long-range piece keeps working straight through the piece in front of it.",
+    "body": "1.♕a8+ looks like a blunder, since the a6-rook can take. But the a3-rook backs the queen right through that black rook: after 1...♖xa8 2.♖xa8+ ♕b8 3.♖xb8#. The same queen also looks at f7 through the f4-bishop: if the bishop moves, the pawn is hit.",
+    "tips": [
+     [
+      "Using x-rays",
+      [
+       "Look through pieces, not just at them",
+       "Line up pieces that back each other"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Check what stands behind an attacker",
+       "Keep targets off lines through your pieces"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Рентген: атака и защита",
+    "category": "Тактика",
+    "idea": "Дальнобойная фигура продолжает действовать прямо сквозь фигуру перед ней.",
+    "body": "1.♕a8+ выглядит как зевок, ведь ладья a6 может взять. Но ладья a3 поддерживает ферзя прямо сквозь чёрную ладью: 1...♖xa8 2.♖xa8+ ♕b8 3.♖xb8#. Этот же ферзь смотрит и на f7 сквозь слона f4: стоит слону уйти, и пешка под ударом.",
+    "tips": [
+     [
+      "Как использовать",
+      [
+       "Смотрите сквозь фигуры, а не только на них",
+       "Ставьте фигуры так, чтобы они поддерживали друг друга"
+      ]
+     ],
+     [
+      "Защита",
+      [
+       "Проверяйте, что стоит за атакующей фигурой",
+       "Убирайте цели с линий, идущих сквозь ваши фигуры"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Рентген: шабуыл мен қорғаныс",
+    "category": "Тактика",
+    "idea": "Алыстан соғатын фигура алдындағы фигураның арасынан өтіп әрекет ете береді.",
+    "body": "1.♕a8+ қате жүріс сияқты көрінеді, өйткені a6-дағы тура оны ала алады. Бірақ a3-тегі тура уәзірді қара тураның арасынан қолдап тұр: 1...♖xa8 2.♖xa8+ ♕b8 3.♖xb8#. Сол уәзір f4-тегі піл арқылы f7-ге де қарап тұр: піл кетсе, пешка соққы астында қалады.",
+    "tips": [
+     [
+      "Қалай пайдалану керек",
+      [
+       "Фигураларға емес, олардың арғы жағына да қара",
+       "Фигураларды бірін-бірі қолдайтындай тізіп қой"
+      ]
+     ],
+     [
+      "Қорғаныс",
+      [
+       "Шабуылдаушының артында не тұрғанын тексер",
+       "Нысаналарды өз фигураларың арқылы өтетін сызықтардан әкет"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·1",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "d2",
+     "f4"
+    ]
+   ],
+   "marks": [
+    "b8",
+    "b7"
+   ],
+   "en": {
+    "title": "Deflection",
+    "category": "Tactics",
+    "idea": "Chase a defender off its post, and whatever it guarded is left hanging.",
+    "body": "The b8-rook is the only guard of the b7-bishop, and White's rook on b1 is already lined up on it. 1.♗f4 attacks the rook. Every square it can run to is off the b-file, so after 1...♖d8 2.♖xb7 White wins a whole bishop.",
+    "tips": [
+     [
+      "Making it work",
+      [
+       "Find the one piece holding things together",
+       "Hit it with a threat it can't ignore"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Give important pieces two guards",
+       "Answer with a threat of your own"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Отвлечение",
+    "category": "Тактика",
+    "idea": "Прогоните защитника с его поста, и то, что он охранял, повиснет.",
+    "body": "Ладья b8 — единственная защита слона b7, а белая ладья b1 уже стоит на этой линии. 1.♗f4 нападает на ладью. Все поля, куда она может уйти, лежат вне вертикали b, поэтому после 1...♖d8 2.♖xb7 белые выигрывают целого слона.",
+    "tips": [
+     [
+      "Как провести",
+      [
+       "Найдите фигуру, на которой всё держится",
+       "Создайте угрозу, которую нельзя игнорировать"
+      ]
+     ],
+     [
+      "Защита",
+      [
+       "Защищайте важные фигуры дважды",
+       "Отвечайте своей угрозой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Алаңдату",
+    "category": "Тактика",
+    "idea": "Қорғаушыны орнынан қуып жібер — ол күзеткен нәрсе қорғаусыз қалады.",
+    "body": "b8-дегі тура — b7-дегі пілдің жалғыз қорғаушысы, ал b1-дегі ақ тура сол сызықта тұр. 1.♗f4 тураға шабуыл жасайды. Ол баратын барлық шаршы b-сызығынан тыс, сондықтан 1...♖d8 2.♖xb7 кейін ақтар тұтас бір пілді ұтады.",
+    "tips": [
+     [
+      "Қалай жүзеге асыру керек",
+      [
+       "Бәрін ұстап тұрған фигураны тап",
+       "Елемеуге болмайтын қауіп төндір"
+      ]
+     ],
+     [
+      "Қорғаныс",
+      [
+       "Маңызды фигураларды екі рет қорға",
+       "Өз қауіпіңмен жауап бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·2",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "a3",
+     "a4"
+    ]
+   ],
+   "marks": [
+    "a3"
+   ],
+   "en": {
+    "title": "Clearance",
+    "category": "Tactics",
+    "idea": "Sometimes your own piece is the one in the way: move it, and the line opens.",
+    "body": "Black's king is boxed in on a1, and ♕a3 would be mate, but White's own pawn sits on a3. 1.a4 simply steps out of the way. Black can only put off the mate by giving pieces away with checks, such as 1...♖xf1+.",
+    "tips": [
+     [
+      "Spotting it",
+      [
+       "Ask which square you'd love to use",
+       "Move the blocker with a threat if you can"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Watch for lines that can open suddenly",
+       "Keep a counter-threat ready"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Освобождение поля",
+    "category": "Тактика",
+    "idea": "Иногда мешает ваша же фигура: уберите её, и линия откроется.",
+    "body": "Чёрный король зажат на a1, и ♕a3 было бы матом, но на a3 стоит своя же пешка. 1.a4 просто уходит с дороги. Чёрные могут лишь оттянуть мат, отдавая фигуры с шахом, например 1...♖xf1+.",
+    "tips": [
+     [
+      "Как заметить",
+      [
+       "Спросите себя, какое поле вам нужнее всего",
+       "Уводите мешающую фигуру с угрозой, если можно"
+      ]
+     ],
+     [
+      "Защита",
+      [
+       "Следите за линиями, которые могут внезапно открыться",
+       "Держите наготове контругрозу"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Шаршыны босату",
+    "category": "Тактика",
+    "idea": "Кейде жолды өз фигураң бөгеп тұрады: оны әкет — сызық ашылады.",
+    "body": "Қара патша a1-де қамалған, ал ♕a3 мат болар еді, бірақ a3-те ақтардың өз пешкасы тұр. 1.a4 жай ғана жолдан шығады. Қаралар тек шахпен фигураларын беріп, матты кейінге қалдыра алады, мысалы 1...♖xf1+.",
+    "tips": [
+     [
+      "Қалай байқау керек",
+      [
+       "Қай шаршы саған ең керек екенін сұра",
+       "Мүмкін болса, бөгеп тұрған фигураны қауіппен әкет"
+      ]
+     ],
+     [
+      "Қорғаныс",
+      [
+       "Кенет ашылуы мүмкін сызықтарды бақыла",
+       "Қарсы қауіпті дайын ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·4",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "g5",
+     "f6"
+    ]
+   ],
+   "marks": [
+    "e5"
+   ],
+   "en": {
+    "title": "Decoy",
+    "category": "Tactics",
+    "idea": "Lure an enemy piece onto a bad square, then punish it there.",
+    "body": "1.♗xf6+ leaves Black only one legal move: 1...♔xf6. That pulls the king onto f6, and 2.♕e5# mates at once. Even with no knight on f6, 1.♗f6+ would work the same way: the bait doesn't have to capture anything.",
+    "tips": [
+     [
+      "Using a decoy",
+      [
+       "Pick the square first, then the bait",
+       "A sacrifice is often worth it"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Don't grab everything you're offered",
+       "Before capturing, see where the piece lands"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Завлечение",
+    "category": "Тактика",
+    "idea": "Заманите фигуру соперника на плохое поле и накажите её там.",
+    "body": "После 1.♗xf6+ у чёрных единственный ход — 1...♔xf6. Король оказывается на f6, и 2.♕e5# сразу ставит мат. Даже без коня на f6 сработал бы ход 1.♗f6+: приманке не обязательно что-то брать.",
+    "tips": [
+     [
+      "Как использовать",
+      [
+       "Сначала выберите поле, потом приманку",
+       "Жертва здесь часто окупается"
+      ]
+     ],
+     [
+      "Защита",
+      [
+       "Не берите всё, что дают",
+       "Перед взятием посмотрите, куда встанет фигура"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Еліктіру",
+    "category": "Тактика",
+    "idea": "Қарсылас фигурасын жаман шаршыға еліктіріп әкеліп, сол жерде жазала.",
+    "body": "1.♗xf6+ кейін қаралардың бір ғана жүрісі бар — 1...♔xf6. Патша f6-ға тартылады, ал 2.♕e5# бірден мат қояды. f6-да ат болмаса да, 1.♗f6+ дәл солай жұмыс істер еді: жемнің бірдеңе алуы міндетті емес.",
+    "tips": [
+     [
+      "Қалай пайдалану керек",
+      [
+       "Алдымен шаршыны, сосын жемді таңда",
+       "Құрбандық көбіне өзін ақтайды"
+      ]
+     ],
+     [
+      "Қорғаныс",
+      [
+       "Ұсынылғанның бәрін алма",
+       "Алмас бұрын фигура қайда тұратынын қара"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·5",
+   "hero": "queen",
+   "arrows": [
+    [
+     "d4",
+     "d8"
+    ]
+   ],
+   "marks": [
+    "h4",
+    "g3"
+   ],
+   "en": {
+    "title": "Intermezzo",
+    "category": "Tactics",
+    "idea": "Before making the 'obvious' recapture, look for a stronger move in between.",
+    "body": "Black plays 1...♖xh4, counting on 2.♕xh4. White first gives 2.♕d8+ instead. After 2...♔h7 3.♕xh4+ ♔g8 the queen has taken back with check, so Black never gets time to save the other rook, and 4.♕xg3 collects it too.",
+    "tips": [
+     [
+      "Making one",
+      [
+       "Before recapturing, look for checks",
+       "Find a move your opponent must answer"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Don't assume the reply is forced",
+       "Check the opponent's checks before you trade"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Промежуточный ход",
+    "category": "Тактика",
+    "idea": "Прежде чем делать «очевидное» взятие, поищите более сильный ход между делом.",
+    "body": "Чёрные играют 1...♖xh4, рассчитывая на 2.♕xh4. Вместо этого белые сначала дают шах 2.♕d8+. После 2...♔h7 3.♕xh4+ ♔g8 ферзь взял обратно с шахом, чёрные так и не успели спасти вторую ладью, и 4.♕xg3 забирает и её.",
+    "tips": [
+     [
+      "Как сделать",
+      [
+       "Перед взятием обратно ищите шахи",
+       "Найдите ход, на который сопернику придётся отвечать"
+      ]
+     ],
+     [
+      "Защита",
+      [
+       "Не считайте ответ соперника вынужденным",
+       "Перед разменом проверьте шахи соперника"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Аралық жүріс",
+    "category": "Тактика",
+    "idea": "«Анық» қайтарып алуды жасамас бұрын, арасында күштірек жүріс ізде.",
+    "body": "Қаралар 2.♕xh4 болады деп есептеп, 1...♖xh4 ойнайды. Оның орнына ақтар алдымен 2.♕d8+ шах береді. 2...♔h7 3.♕xh4+ ♔g8 кейін уәзір шахпен қайтарып алды, қаралар екінші тураны құтқаруға үлгермеді, ал 4.♕xg3 оны да алады.",
+    "tips": [
+     [
+      "Қалай жасау керек",
+      [
+       "Қайтарып алмас бұрын шахтарды ізде",
+       "Қарсылас міндетті түрде жауап беретін жүріс тап"
+      ]
+     ],
+     [
+      "Қорғаныс",
+      [
+       "Қарсыластың жауабын мәжбүрлі деп ойлама",
+       "Айырбас алдында қарсыластың шахтарын тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·7",
+   "hero": "queen",
+   "arrows": [
+    [
+     "g3",
+     "c3"
+    ]
+   ],
+   "marks": [
+    "f6"
+   ],
+   "en": {
+    "title": "Capture the Defender",
+    "category": "Tactics",
+    "idea": "Take the piece that guards a key square, and the square is yours.",
+    "body": "White's knight would love to jump to f6 with a fork, and only the c3-bishop guards that square. 1.♕xc3 removes it. If 1...bxc3, then 2.♘f6+ forks the king and the d7-queen; if Black doesn't take, White is simply a bishop up.",
+    "tips": [
+     [
+      "Using it",
+      [
+       "Find the piece the defence leans on",
+       "Take it or trade it, then strike"
+      ]
+     ],
+     [
+      "Defending",
+      [
+       "Give key squares a second guard",
+       "Keep your defenders protected"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Уничтожение защитника",
+    "category": "Тактика",
+    "idea": "Заберите фигуру, охраняющую ключевое поле, и поле ваше.",
+    "body": "Белый конь хочет прыгнуть на f6 с вилкой, а это поле охраняет только слон c3. 1.♕xc3 убирает его. Если 1...bxc3, то 2.♘f6+ — вилка королю и ферзю d7; если чёрные не берут, белые просто остаются с лишним слоном.",
+    "tips": [
+     [
+      "Как использовать",
+      [
+       "Найдите фигуру, на которой держится защита",
+       "Заберите или разменяйте её, затем бейте"
+      ]
+     ],
+     [
+      "Защита",
+      [
+       "Охраняйте ключевые поля дважды",
+       "Держите защитников под защитой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қорғаушыны жою",
+    "category": "Тактика",
+    "idea": "Маңызды шаршыны күзететін фигураны ал — шаршы сенікі болады.",
+    "body": "Ақ ат f6-ға шанышқымен секіргісі келеді, ал ол шаршыны тек c3-тегі піл күзетеді. 1.♕xc3 оны алып тастайды. Егер 1...bxc3 болса, 2.♘f6+ патша мен d7-дегі уәзірге шанышқы салады; қаралар алмаса, ақтар жай ғана бір піл артық болып қалады.",
+    "tips": [
+     [
+      "Қалай пайдалану керек",
+      [
+       "Қорғаныс сүйеніп тұрған фигураны тап",
+       "Оны ал немесе айырбаста, сосын соқ"
+      ]
+     ],
+     [
+      "Қорғаныс",
+      [
+       "Маңызды шаршыларды екі рет күзет",
+       "Қорғаушыларыңды қорғаусыз қалдырма"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "E2·8",
+   "hero": "queen",
+   "arrows": [
+    [
+     "e4",
+     "h4"
+    ]
+   ],
+   "marks": [
+    "c4",
+    "a2"
+   ],
+   "en": {
+    "title": "Gain of Tempo",
+    "category": "Tactics",
+    "idea": "Make a move your opponent must answer, and you get your own plan done for free.",
+    "body": "White wants the queen on c4, where it joins the a1-rook against the a2-pawn. Played straight away, 1.♕c4 hands Black a free move. Instead 1.♕h4+ ♔g8 2.♕c4+ arrives on c4 with check: Black has to spend the move on 2...♘d5, and 3.♖xa2 wins the pawn.",
+    "tips": [
+     [
+      "Gaining tempo",
+      [
+       "Move with a threat whenever you can",
+       "Checks and attacks on pieces buy time"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't leave pieces where they can be hit",
+       "Answer a check with a useful move if you can"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Выигрыш темпа",
+    "category": "Тактика",
+    "idea": "Сделайте ход, на который сопернику придётся ответить, и ваш план выполнится бесплатно.",
+    "body": "Белые хотят поставить ферзя на c4, откуда он вместе с ладьёй a1 нападает на пешку a2. Если сыграть 1.♕c4 сразу, у чёрных будет свободный ход. Вместо этого 1.♕h4+ ♔g8 2.♕c4+ приходит на c4 с шахом: чёрным приходится тратить ход на 2...♘d5, и 3.♖xa2 выигрывает пешку.",
+    "tips": [
+     [
+      "Как выиграть темп",
+      [
+       "Ходите с угрозой, когда можете",
+       "Шахи и нападения на фигуры дают время"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Не ставьте фигуры туда, где их можно атаковать",
+       "Отвечайте на шах полезным ходом, если можно"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Темп ұту",
+    "category": "Тактика",
+    "idea": "Қарсылас жауап беруге мәжбүр болатын жүріс жаса — сонда өз жоспарың тегін орындалады.",
+    "body": "Ақтар уәзірді c4-ке қойғысы келеді, сонда ол a1-дегі турамен бірге a2 пешкасына шабуыл жасайды. 1.♕c4 бірден ойналса, қараларда бос жүріс болады. Оның орнына 1.♕h4+ ♔g8 2.♕c4+ уәзір c4-ке шахпен келеді: қаралар жүрісін 2...♘d5-ке жұмсауға мәжбүр, ал 3.♖xa2 пешканы ұтады.",
+    "tips": [
+     [
+      "Темпті қалай ұту керек",
+      [
+       "Мүмкін болса, қауіппен жүр",
+       "Шахтар мен фигураларға шабуыл уақыт береді"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Фигураларды соққы түсетін жерге қойма",
+       "Мүмкін болса, шахқа пайдалы жүріспен жауап бер"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
