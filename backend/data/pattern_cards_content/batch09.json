@@ -1,0 +1,818 @@
+{
+ "_note": "Batch 09: Royal cards 1-10 (A2·2...B2·1). Our own wording (no Chess Wisdom text). Lines replayed with python-chess + Stockfish d18; boards checked vs originals.",
+ "cards": [
+  {
+   "card_id": "A2·2",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "c1",
+     "c6"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "e4",
+    "f3",
+    "g2"
+   ],
+   "en": {
+    "title": "Pawn Chain Pointing to the Queenside",
+    "category": "Pawn structure",
+    "idea": "A diagonal chain of pawns tells you where to play: towards the side it leans to.",
+    "body": "White's pawns stand on g2, f3, e4 and d5, each one guarding the next, and the chain leans towards the queenside. That's where White has room, so the play goes there: 1.♖c1 takes the open file and eyes c6, and the knight can follow via a5.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Play on the side the chain leans to",
+       "Bring pieces to the open files there"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Strike at the base of the chain",
+       "Look for play in the centre or on the other wing"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пешечная цепь, направленная на ферзевый фланг",
+    "category": "Пешечная структура",
+    "idea": "Диагональная пешечная цепь подсказывает, где играть: в ту сторону, куда она смотрит.",
+    "body": "Пешки белых стоят на g2, f3, e4 и d5, каждая защищает следующую, и цепь смотрит на ферзевый фланг. Там у белых больше места, туда и идёт игра: 1.♖c1 занимает открытую вертикаль и нацеливается на c6, а конь может подключиться через a5.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Играйте на том фланге, куда смотрит цепь",
+       "Ставьте фигуры на открытые линии там"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Атакуйте основание цепи",
+       "Ищите игру в центре или на другом фланге"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уәзір қапталына бағытталған пешка тізбегі",
+    "category": "Пешка құрылымы",
+    "idea": "Диагональ бойындағы пешка тізбегі қай жерде ойнау керегін көрсетеді: ол қараған жаққа.",
+    "body": "Ақтардың пешкалары g2, f3, e4 және d5-те тұр, әрқайсысы келесісін қорғайды, ал тізбек уәзір қапталына қарап тұр. Ақтардың кеңістігі сол жақта, сондықтан ойын да сонда: 1.♖c1 ашық сызықты алып, c6-ға көз тігеді, ал ат a5 арқылы қосыла алады.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Тізбек қараған қапталда ойна",
+       "Сол жақтағы ашық сызықтарға фигура қой"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Тізбектің негізіне соқ",
+       "Орталықта не басқа қапталда ойын ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A2·3",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "b4",
+     "b5"
+    ]
+   ],
+   "marks": [
+    "a4",
+    "b4",
+    "a6"
+   ],
+   "en": {
+    "title": "Queenside Pawn Majority",
+    "category": "Pawn structure",
+    "idea": "An extra pawn on the queenside can become a passer far from both kings.",
+    "body": "White has two pawns against one on the queenside, and both kings sit on the other wing. 1.b5 axb5 2.axb5 leaves White with a passed b-pawn, and the black king is too far away to catch it easily.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Advance the majority to make a passed pawn",
+       "Head for the endgame, where the passer counts most"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Get active on the wing where you have more pawns",
+       "Keep pieces on so the endgame doesn't come"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пешечное большинство на ферзевом фланге",
+    "category": "Пешечная структура",
+    "idea": "Если на ферзевом фланге у вас больше пешек, можно создать проходную вдали от королей.",
+    "body": "У белых две пешки против одной на ферзевом фланге, а оба короля стоят на другом. После 1.b5 axb5 2.axb5 у белых появляется проходная b, и чёрный король слишком далеко, чтобы легко её остановить.",
+    "tips": [
+     [
+      "Если оно ваше",
+      [
+       "Двигайте большинство, чтобы создать проходную",
+       "Стремитесь в эндшпиль — там проходная важнее всего"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Активничайте там, где пешек больше у вас",
+       "Сохраняйте фигуры, чтобы не попасть в эндшпиль"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уәзір қапталындағы пешка басымдығы",
+    "category": "Пешка құрылымы",
+    "idea": "Уәзір қапталында пешкаң көп болса, патшалардан алыс өтпелі пешка жасауға болады.",
+    "body": "Уәзір қапталында ақтардың бір пешкаға қарсы екі пешкасы бар, ал екі патша да басқа қапталда тұр. 1.b5 axb5 2.axb5-тен кейін ақтарда өтпелі b пешкасы пайда болады, ал қара патша оны оңай ұстай алмайтындай алыста.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Өтпелі пешка жасау үшін басымдықты жылжыт",
+       "Эндшпильге ұмтыл — онда өтпелі пешканың құны жоғары"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Пешкаң көп қапталда белсенді ойна",
+       "Эндшпильге түспеу үшін фигураларды сақта"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A2·4",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "f2",
+     "f4"
+    ]
+   ],
+   "marks": [
+    "b2",
+    "c3",
+    "d4",
+    "e5"
+   ],
+   "en": {
+    "title": "Pawn Chain Pointing to the Kingside",
+    "category": "Pawn structure",
+    "idea": "When your chain leans towards the enemy king, the attack goes there.",
+    "body": "The pawns on b2, c3, d4 and e5 guard each other and lean towards Black's king. The e5-pawn keeps black pieces off f6, so White can add more pawns to the attack: 1.f4 and next f5. Black hits back at the base of the chain with ...b5–b4 against c3.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Attack on the side the chain leans to",
+       "Add pawns and pieces to that attack"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Strike at the base of the chain",
+       "Keep your king well covered"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пешечная цепь, направленная на королевский фланг",
+    "category": "Пешечная структура",
+    "idea": "Когда цепь смотрит на чужого короля, атака идёт туда.",
+    "body": "Пешки b2, c3, d4 и e5 защищают друг друга и смотрят на короля чёрных. Пешка e5 не пускает чёрные фигуры на f6, и белые могут подключить к атаке новые пешки: 1.f4, а затем f5. Чёрные отвечают ударом по основанию цепи: ...b5–b4 против c3.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Атакуйте там, куда смотрит цепь",
+       "Подключайте к атаке пешки и фигуры"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Бейте по основанию цепи",
+       "Надёжно прикройте своего короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патша қапталына бағытталған пешка тізбегі",
+    "category": "Пешка құрылымы",
+    "idea": "Тізбек қарсыластың патшасына қараса, шабуыл да сол жаққа бағытталады.",
+    "body": "b2, c3, d4 және e5-тегі пешкалар бірін-бірі қорғап, қаралардың патшасына қарап тұр. e5 пешкасы қара фигураларды f6-ға жібермейді, сондықтан ақтар шабуылға жаңа пешкаларды қоса алады: 1.f4, содан кейін f5. Қаралар тізбектің негізіне соққы береді: c3-ке қарсы ...b5–b4.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Тізбек қараған жақта шабуыл жаса",
+       "Шабуылға пешкалар мен фигураларды қос"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Тізбектің негізіне соқ",
+       "Патшаңды мықтап жап"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A2·5",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "f3",
+     "f4"
+    ],
+    [
+     "e4",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "e4",
+    "f3",
+    "g3",
+    "h2"
+   ],
+   "en": {
+    "title": "Kingside Pawn Majority",
+    "category": "Pawn structure",
+    "idea": "Four pawns against three on the kingside can be turned into a passed pawn.",
+    "body": "White has four pawns against three on the kingside. They can roll forward with f4 and then e5 and turn into a passer on that wing. Black's own extra pawn on the queenside is worth little: the b5-pawn holds back a7 and b6, so Black can't easily make a passer of their own.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Push the majority forward together",
+       "Aim to make a passed pawn"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Get your own majority moving",
+       "Keep pieces on to stay active"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пешечное большинство на королевском фланге",
+    "category": "Пешечная структура",
+    "idea": "Четыре пешки против трёх на королевском фланге можно превратить в проходную.",
+    "body": "У белых четыре пешки против трёх на королевском фланге. Они могут пойти вперёд ходами f4 и затем e5 и создать там проходную. Лишняя пешка чёрных на ферзевом фланге мало что даёт: пешка b5 сдерживает a7 и b6, и чёрным непросто получить свою проходную.",
+    "tips": [
+     [
+      "Если оно ваше",
+      [
+       "Двигайте большинство дружно",
+       "Стремитесь создать проходную"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Запускайте своё большинство",
+       "Сохраняйте фигуры для активной игры"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патша қапталындағы пешка басымдығы",
+    "category": "Пешка құрылымы",
+    "idea": "Патша қапталындағы үшке қарсы төрт пешканы өтпелі пешкаға айналдыруға болады.",
+    "body": "Патша қапталында ақтардың үшке қарсы төрт пешкасы бар. Олар f4, содан кейін e5 жүрістерімен алға жылжып, сол жерде өтпелі пешка жасай алады. Қаралардың уәзір қапталындағы артық пешкасы көп пайда бермейді: b5 пешкасы a7 мен b6-ны ұстап тұр, сондықтан қараларға өз өтпелі пешкасын жасау оңай емес.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Басымдықты бірге алға жылжыт",
+       "Өтпелі пешка жасауға ұмтыл"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Өз басымдығыңды іске қос",
+       "Белсенді ойын үшін фигураларды сақта"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A3·5",
+   "hero": "rook",
+   "arrows": [
+    [
+     "e2",
+     "e4"
+    ]
+   ],
+   "marks": [
+    "c5",
+    "d5"
+   ],
+   "en": {
+    "title": "Hanging Pawns",
+    "category": "Pawn structure",
+    "idea": "Two pawns side by side with no pawn neighbours can turn into targets once they're stuck.",
+    "body": "Black's c5- and d5-pawns stand side by side with no other pawns to help them. White's doubled rooks press on d5, and 1.e4! attacks it again. 1...dxe4 opens the d-file and loses a rook to 2.♖xd7, so Black has to play 1...d4. After that the c5-pawn is left behind as a target for ♖c2–c4.",
+    "tips": [
+     [
+      "Against them",
+      [
+       "Hit them with pieces and pawns",
+       "Make one of them advance, then attack the other"
+      ]
+     ],
+     [
+      "If they're yours",
+      [
+       "Keep them side by side as long as you can",
+       "Use them to gain space and open lines"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Висячие пешки",
+    "category": "Пешечная структура",
+    "idea": "Две пешки рядом без соседних пешек становятся мишенью, когда застревают.",
+    "body": "Пешки чёрных c5 и d5 стоят рядом, и других пешек, которые могли бы помочь, нет. Сдвоенные ладьи белых давят на d5, а 1.e4! нападает на неё ещё раз. После 1...dxe4 вертикаль d вскрывается и 2.♖xd7 выигрывает ладью, поэтому чёрным приходится играть 1...d4. Теперь пешка c5 остаётся позади и становится мишенью для ♖c2–c4.",
+    "tips": [
+     [
+      "Против них",
+      [
+       "Атакуйте их фигурами и пешками",
+       "Заставьте одну пойти вперёд и бейте другую"
+      ]
+     ],
+     [
+      "Если они ваши",
+      [
+       "Держите их рядом как можно дольше",
+       "Используйте их для захвата пространства и вскрытия линий"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ілулі пешкалар",
+    "category": "Пешка құрылымы",
+    "idea": "Көрші пешкасы жоқ қатар тұрған екі пешка тұрып қалғанда нысанаға айналады.",
+    "body": "Қаралардың c5 пен d5 пешкалары қатар тұр, ал оларға көмектесетін басқа пешка жоқ. Ақтардың қосарланған туралары d5-ті қысып тұр, ал 1.e4! оған тағы шабуыл жасайды. 1...dxe4-тен кейін d-сызығы ашылып, 2.♖xd7 тураны ұтады, сондықтан қаралар 1...d4 ойнауға мәжбүр. Енді c5 пешкасы артта қалып, ♖c2–c4 үшін нысанаға айналады.",
+    "tips": [
+     [
+      "Оларға қарсы",
+      [
+       "Оларға фигуралармен және пешкалармен шабуыл жаса",
+       "Біреуін алға жүргізіп, екіншісіне соқ"
+      ]
+     ],
+     [
+      "Олар сенікі болса",
+      [
+       "Оларды мүмкіндігінше қатар ұста",
+       "Кеңістік алу және сызықтарды ашу үшін пайдалан"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A4·1",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "d5",
+     "d6"
+    ]
+   ],
+   "marks": [
+    "d5",
+    "f5"
+   ],
+   "en": {
+    "title": "Split Passed Pawns",
+    "category": "Passed pawns",
+    "idea": "Two passed pawns a file apart are too much for one king to stop.",
+    "body": "The white king stands far off on c1, yet Black is lost. The d5- and f5-pawns have a file between them, and the black king can't watch both. If 1...♔f6, then 2.d6, and taking on f5 would let the d-pawn run to d8.",
+    "tips": [
+     [
+      "If they're yours",
+      [
+       "Advance them together",
+       "Bring pieces up to support them"
+      ]
+     ],
+     [
+      "Against them",
+      [
+       "Blockade them, ideally with a knight",
+       "If you can't, make threats somewhere else"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Разрозненные проходные",
+    "category": "Проходные пешки",
+    "idea": "Две проходные через вертикаль — слишком много для одного короля.",
+    "body": "Белый король далеко, на c1, и всё же чёрные проигрывают. Между пешками d5 и f5 одна вертикаль, и чёрный король не может уследить за обеими. Если 1...♔f6, то 2.d6, и взятие на f5 пропустит пешку d на d8.",
+    "tips": [
+     [
+      "Если они ваши",
+      [
+       "Продвигайте их вместе",
+       "Подтягивайте фигуры им на помощь"
+      ]
+     ],
+     [
+      "Против них",
+      [
+       "Блокируйте их, лучше всего конём",
+       "Если не выходит — создавайте угрозы в другом месте"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Бөлек өтпелі пешкалар",
+    "category": "Өтпелі пешкалар",
+    "idea": "Бір сызық арқылы тұрған екі өтпелі пешканы жалғыз патша тоқтата алмайды.",
+    "body": "Ақ патша алыста, c1-де тұр, сонда да қаралар ұтылады. d5 пен f5 пешкаларының арасында бір сызық бар, ал қара патша екеуін бірдей қадағалай алмайды. Егер 1...♔f6 болса, 2.d6, ал f5-ті алу d пешкасын d8-ге өткізіп жібереді.",
+    "tips": [
+     [
+      "Олар сенікі болса",
+      [
+       "Оларды бірге жылжыт",
+       "Көмекке фигураларды жақындат"
+      ]
+     ],
+     [
+      "Оларға қарсы",
+      [
+       "Оларды бөге, жақсысы атпен",
+       "Болмаса, басқа жерде қауіп төндір"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A4·3",
+   "hero": "queen",
+   "arrows": [
+    [
+     "b2",
+     "b5"
+    ]
+   ],
+   "marks": [
+    "d5"
+   ],
+   "en": {
+    "title": "Isolated Passed Pawn",
+    "category": "Passed pawns",
+    "idea": "A passed pawn without pawn support needs pieces behind it, and it grows stronger as the board empties.",
+    "body": "The d5-pawn has no pawn neighbours, but nothing stands in its way to d8. It's White's move, and the queen must first leave the g7-bishop's diagonal: 1.♕b5. Then the rooks back up the pawn as it moves on to d6.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Line up pieces behind it",
+       "Trade minor pieces so nothing can blockade it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Blockade the square in front, ideally with a knight",
+       "Trade the heavy pieces so your king can come"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Изолированная проходная",
+    "category": "Проходные пешки",
+    "idea": "Проходной без пешечной поддержки нужны фигуры за спиной, и она сильнее, когда на доске пустеет.",
+    "body": "У пешки d5 нет соседних пешек, но и путь до d8 свободен. Ход белых, и сначала ферзь должен уйти с диагонали слона g7: 1.♕b5. Затем ладьи поддерживают пешку, когда она идёт на d6.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Ставьте фигуры позади неё",
+       "Меняйте лёгкие фигуры, чтобы некому было её блокировать"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Блокируйте поле перед ней, лучше конём",
+       "Меняйте тяжёлые фигуры, чтобы подошёл король"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Оқшау өтпелі пешка",
+    "category": "Өтпелі пешкалар",
+    "idea": "Пешка қолдауы жоқ өтпелі пешкаға артынан фигуралар керек, ал тақта босаған сайын ол күшейе түседі.",
+    "body": "d5 пешкасының көрші пешкалары жоқ, бірақ d8-ге дейінгі жолы да бос. Жүріс ақтарда, әуелі уәзір g7-дегі пілдің диагоналынан кетуі керек: 1.♕b5. Содан кейін пешка d6-ға жылжығанда туралар оны қолдайды.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Фигураларды оның артына қой",
+       "Оны бөгейтін ешкім қалмасын деп жеңіл фигураларды айырбаста"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Алдындағы шаршыны бөге, жақсысы атпен",
+       "Патшаң келуі үшін ауыр фигураларды айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A3·6",
+   "hero": "knight",
+   "arrows": [
+    [
+     "c3",
+     "a4"
+    ]
+   ],
+   "marks": [
+    "b2"
+   ],
+   "en": {
+    "title": "Poisoned Pawn",
+    "category": "Pawn structure",
+    "idea": "A free pawn can be a trap: taking it may cost far more than a pawn.",
+    "body": "The b2-pawn looks loose, but if Black takes it with 1...♕xb2, then 2.♘a4 traps the queen. It has no safe square left, and the best Black can do is give it up for the rook on a1. Fischer grabbed a poisoned b2-pawn against Spassky in their 1972 world title match, and his queen ended up trapped.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Work out what happens if it's taken",
+       "Have the trap ready before you leave it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Ask why the pawn is free before you take it",
+       "Check every square your piece can retreat to"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Отравленная пешка",
+    "category": "Пешечная структура",
+    "idea": "Бесплатная пешка может быть ловушкой: взятие обойдётся гораздо дороже пешки.",
+    "body": "Пешка b2 кажется беззащитной, но если чёрные возьмут её — 1...♕xb2, то 2.♘a4 ловит ферзя. Безопасных полей у него не остаётся, и лучшее, что могут чёрные, — отдать его за ладью a1. Фишер взял отравленную пешку b2 в матче на первенство мира со Спасским в 1972 году, и его ферзь попал в ловушку.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Просчитайте, что будет после её взятия",
+       "Подготовьте ловушку заранее"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Спросите себя, почему пешка бесплатная",
+       "Проверьте все поля для отступления"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Уланған пешка",
+    "category": "Пешка құрылымы",
+    "idea": "Тегін пешка тұзақ болуы мүмкін: оны алу бір пешкадан әлдеқайда қымбатқа түседі.",
+    "body": "b2 пешкасы қорғаусыз көрінеді, бірақ қаралар оны 1...♕xb2 деп алса, 2.♘a4 уәзірді қақпанға түсіреді. Оның қауіпсіз шаршысы қалмайды, ал қаралардың ең жақсы амалы — оны a1-дегі тураға беру. 1972 жылы әлем чемпионатының матчында Фишер Спасскийге қарсы уланған b2 пешкасын алды, сөйтіп оның уәзірі қақпанға түсті.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Ол алынғанда не болатынын есепте",
+       "Тұзақты алдын ала дайында"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Пешка неге тегін екенін өзіңнен сұра",
+       "Шегінетін барлық шаршыны тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A3·7",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "e3",
+     "h6"
+    ]
+   ],
+   "marks": [
+    "f6",
+    "g7"
+   ],
+   "en": {
+    "title": "Wedge Pawn",
+    "category": "Pawn structure",
+    "idea": "A pawn driven deep into the enemy camp cramps the pieces and gives you mating squares.",
+    "body": "The f6-pawn sits deep in Black's position and guards g7 and e7. That makes g7 a mating square: ♕h6 followed by ♕g7# is a threat Black must watch all the time. Black's pieces are tied to defence and can't find good squares.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Keep the pawn well guarded",
+       "Bring the queen and pieces close to it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade attackers to take the sting out",
+       "Look for a tactic that wins the pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Пешка-клин",
+    "category": "Пешечная структура",
+    "idea": "Пешка, вбитая глубоко в чужой лагерь, стесняет фигуры и даёт матовые поля.",
+    "body": "Пешка f6 стоит глубоко в лагере чёрных и держит g7 и e7. Поэтому g7 становится матовым полем: ♕h6 и затем ♕g7# — угроза, о которой чёрным нужно помнить всё время. Их фигуры привязаны к защите и не находят хороших полей.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Надёжно защищайте пешку",
+       "Подводите к ней ферзя и фигуры"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Меняйте атакующие фигуры",
+       "Ищите тактику, чтобы выиграть пешку"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Сына пешка",
+    "category": "Пешка құрылымы",
+    "idea": "Қарсылас лагеріне терең кірген пешка фигураларды қысып, мат шаршыларын береді.",
+    "body": "f6 пешкасы қаралардың лагерінде терең тұрып, g7 мен e7-ді бақылайды. Сондықтан g7 мат шаршысына айналады: ♕h6, содан кейін ♕g7# — қаралар әрдайым есте ұстауы тиіс қауіп. Олардың фигуралары қорғанысқа байланып, жақсы шаршы таба алмайды.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Пешканы мықтап қорға",
+       "Оған уәзір мен фигураларды жақындат"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Шабуылдаушы фигураларды айырбаста",
+       "Пешканы ұтатын тактика ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "B2·1",
+   "hero": "knight",
+   "arrows": [
+    [
+     "b2",
+     "d3"
+    ],
+    [
+     "d3",
+     "f4"
+    ]
+   ],
+   "marks": [
+    "e5",
+    "h4"
+   ],
+   "en": {
+    "title": "Kingside Space Advantage",
+    "category": "Space",
+    "idea": "Pawns pushed further up on one wing give your pieces more room there than the opponent has.",
+    "body": "The pawns on e5 and h4 give White more room on the kingside, and Black's pieces there are cramped. White brings more forces over: 1.♘d3 and then ♘f4, hitting the g6-bishop and the h5-pawn. Black looks for play on the queenside, for example with ...♖b8 against b3.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Avoid trades: they give the opponent room",
+       "Move pieces to the wing where you have space"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Trade pieces to ease the cramp",
+       "Hit back on the other wing or in the centre"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Перевес в пространстве на королевском фланге",
+    "category": "Пространство",
+    "idea": "Пешки, продвинутые на одном фланге, дают вашим фигурам там больше места, чем у соперника.",
+    "body": "Пешки e5 и h4 дают белым больше места на королевском фланге, а чёрным фигурам там тесно. Белые перебрасывают туда силы: 1.♘d3 и затем ♘f4 с нападением на слона g6 и пешку h5. Чёрные ищут игру на ферзевом фланге, например ...♖b8 против b3.",
+    "tips": [
+     [
+      "Если он ваш",
+      [
+       "Избегайте размен — они дают сопернику место",
+       "Перебрасывайте фигуры туда, где у вас простор"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Меняйте фигуры, чтобы стало свободнее",
+       "Контратакуйте на другом фланге или в центре"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Патша қапталындағы кеңістік артықшылығы",
+    "category": "Кеңістік",
+    "idea": "Бір қапталда алға жылжыған пешкалар фигураларыңа қарсыласқа қарағанда көбірек орын береді.",
+    "body": "e5 пен h4 пешкалары ақтарға патша қапталында көбірек орын береді, ал қара фигураларға онда тар. Ақтар сол жаққа күш аударады: 1.♘d3, содан кейін ♘f4 — g6-дағы піл мен h5 пешкасына шабуыл. Қаралар уәзір қапталында ойын іздейді, мысалы, b3-ке қарсы ...♖b8.",
+    "tips": [
+     [
+      "Ол сенікі болса",
+      [
+       "Айырбастан қаш: ол қарсыласқа орын береді",
+       "Фигураларды кеңістігің бар қапталға аудар"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Еркін болу үшін фигураларды айырбаста",
+       "Басқа қапталда не орталықта қарсы шабуыл жаса"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
