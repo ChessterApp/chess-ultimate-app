@@ -3665,6 +3665,24 @@ async def _coach_chat_turn(body: CoachChatRequest, request: Request):
             _mark("speech_head")
             return [_sse({"speech": {"id": 1, "text": head}})]
 
+        def _spoken_delta(text: str, final: bool) -> list:
+            """The answer's text as a delta frame, its first sentence read here (_speech_head). While that sentence is
+            still being written, its beginning waits here for its end: the check lets a sentence out in pieces
+            («…открываем дорогу слону » + «c1.»), and a head given up on its first piece left the whole sentence to the
+            page — its own reading, one trip to the server later (stand 17.12: 2 spoken moves of 8 in a game).
+            Only while nothing of the answer has gone out; *final* or a head too long to be read here lets it go."""
+            if speech["on"] and not speech["sent"]:
+                from src import voice_speak
+
+                speech["wait"] = speech.get("wait", "") + text
+                text = speech["wait"]
+                if not final and not voice_speak.sentence_ended(text) and len(text) <= voice_speak.FIRST_MAX_CHARS:
+                    return []
+                speech["wait"] = ""
+            if not text:
+                return []
+            return _speech_head(text) + [_sse({"delta": text})]
+
         streamed_any = False  # the ANSWER stage produced at least one delta
         # Per-turn state used by the coach_events instrumentation below.
         tool_starts: dict = {}
@@ -4413,7 +4431,8 @@ async def _coach_chat_turn(body: CoachChatRequest, request: Request):
                 text = text.lstrip("\n")
             text = re.sub(r"\n{3,}", "\n\n", text)
             if not text:
-                return []
+                # A first sentence still waiting for its end goes out where the stream ends (_spoken_delta).
+                return _spoken_delta("", True) if final and speech.get("wait") else []
             if "answer_shown" not in stages:
                 _mark("answer_shown")
             partial_parts.append(text)
@@ -4421,16 +4440,12 @@ async def _coach_chat_turn(body: CoachChatRequest, request: Request):
             streamed_chars += len(text)
             frames = []
             if quick["finished"]:
-                text = _answer_delta(text)
-                if text:
-                    frames.extend(_speech_head(text))
-                    frames.append(_sse({"delta": text}))
+                frames.extend(_spoken_delta(_answer_delta(text) or "", final))
             elif not quick["shown"]:
                 # The answer got here first — abandon the reaction.
                 quick["abort"] = True
                 frames.extend(_finish_quick())
-                frames.extend(_speech_head(text))
-                frames.append(_sse({"delta": text}))
+                frames.extend(_spoken_delta(text, final))
             else:
                 held_answer.append(text)
             return frames
@@ -5390,7 +5405,10 @@ async def _coach_chat_turn(body: CoachChatRequest, request: Request):
         # «turn timings» log line, so a measurement from the page splits the road from the server's own work without
         # a look into the server's log. Additive like turn_id.
         turn_ms = {"total": int((time.monotonic() - request_started) * 1000), "rounds": iterations}
-        for name, value in (("answer_first", stages.get("answer_first")), ("answer_shown", stages.get("answer_shown")),
+        # ``prep``: the model's agent ready — the server's own work before the model may start (17.12: «engine» is read
+        # when the agent starts, so on a busy host it showed this wait, not the search).
+        for name, value in (("prep", stages.get("agent")),
+                            ("answer_first", stages.get("answer_first")), ("answer_shown", stages.get("answer_shown")),
                             ("speech_head", stages.get("speech_head")), ("engine", engine_state.get("ms")),
                             ("live", live_state.get("ms"))):
             if isinstance(value, int):

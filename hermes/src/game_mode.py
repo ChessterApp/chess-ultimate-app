@@ -22,6 +22,7 @@ import logging
 import random
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
 import chess
@@ -329,6 +330,24 @@ def _sync_board(board_rec: Board, state: dict, board: chess.Board) -> None:
 # ── engine helpers (patched in tests) ──────────────────────────────────────
 
 
+# The evaluation of a student's move beside the engine's reply (_play_move_locked).
+_side_searches = ThreadPoolExecutor(max_workers=4, thread_name_prefix="game-eval")
+
+
+def _at_callers_priority(fn):
+    """*fn* to run on another thread at the calling thread's engine-pool priority (src/engine_pool): a move played
+    in an answer stays answer-time work."""
+    from src import engine_pool
+
+    level = engine_pool.current_priority()
+
+    def run(*args, **kwargs):
+        with engine_pool.priority(level):
+            return fn(*args, **kwargs)
+
+    return run
+
+
 def _engine_move(fen: str, elo: int) -> str:
     return get_engine().choose_move(fen, elo)
 
@@ -621,11 +640,23 @@ def _play_move_locked(session, board_rec: Board, move_str: str) -> dict:
     board.push(move)
     state["moves"].append(san)
     _absorb_variations(state)
-    cp_after, _ = _evaluate(board.fen(), student_color)
+    ply = len(state["moves"])
+    # The evaluation after the move and the engine's reply to it are searched side by side: both start from the
+    # position after the move and neither needs the other (a spoken move waited for one, then the other, before the
+    # coach's first word — stand 17.12). The annotation goes into the record before the board is saved, as before.
+    after_eval = _side_searches.submit(_at_callers_priority(_evaluate), board.fen(), student_color)
+
+    engine_move = None
+    try:
+        if not _finish(state, board):
+            engine_move = _push_engine_move(state, board)
+            _finish(state, board)
+    finally:
+        cp_after, _ = after_eval.result()
     cp_loss = max(0, cp_before - cp_after)
     verdict = _verdict(cp_loss)
     annotation = {
-        "ply": len(state["moves"]),
+        "ply": ply,
         "san": san,
         "verdict": verdict,
         "cp_loss": cp_loss,
@@ -633,11 +664,6 @@ def _play_move_locked(session, board_rec: Board, move_str: str) -> dict:
         "best": best if (verdict != "ok" and best and best != san) else None,
     }
     state["annotations"].append(annotation)
-
-    engine_move = None
-    if not _finish(state, board):
-        engine_move = _push_engine_move(state, board)
-        _finish(state, board)
 
     _sync_board(board_rec, state, board)
     session.save_board(board_rec)

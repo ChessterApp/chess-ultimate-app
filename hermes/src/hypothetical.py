@@ -761,12 +761,23 @@ def live_game_note(fen: str, movetime_ms: int = 300) -> Optional[dict]:
             tb_future = None
     try:
         from src.position_facts import THREAT_MOVETIME_MS, _score, _threat
+        from src.voice_engine_note import _at_caller_priority, _passed_fen, _threat_analysis, _threat_pool
 
+        # The threat search needs only the position with the side to move passing, not the evaluation: it runs beside
+        # the main search, not after it (stand 17.12: every spoken move of a game waited 0.75 + 0.3 s for this note
+        # before the coach's first word — now the longer of the two). The engine line's note does the same (prefetch).
+        passed = _passed_fen(board)
+        prefetch = _threat_pool.submit(_at_caller_priority(_threat_analysis), passed) if passed else None
         res = analyze_timed(fen, movetime_ms, multipv=1, min_depth=MIN_DEPTH)
         line = (res.get("lines") or [None])[0] if "error" not in res else None
         if not line:
             return None
         white = _white_pawns(line, board.turn)
+        if prefetch is not None:
+            try:
+                prefetch.result(timeout=THREAT_MOVETIME_MS / 1000.0 + 2.0)  # warms the cache _threat reads
+            except Exception:  # noqa: BLE001 — _threat searches itself then
+                pass
         threat = _threat(board, _score(line), lambda f: analyze_timed(f, THREAT_MOVETIME_MS, multipv=1, min_depth=10))
         side, other = ("White", "Black") if board.turn else ("Black", "White")
         parts = [f"- Evaluation: {_fmt(white)}."]

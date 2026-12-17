@@ -26,6 +26,11 @@ MIN_PART_BYTES = 4800  # 100 ms of 24 kHz PCM16: the page's own least part (pipe
 FIRST_MAX_CHARS = 220  # a longer first sentence is left to the page, which splits it
 
 
+def sentence_ended(text: str) -> bool:
+    """A sentence ends somewhere in *text* (first_sentence has a head to find in it)."""
+    return bool(_SENTENCE_END.search(text or ""))
+
+
 def first_sentence(text: str) -> Optional[str]:
     """The head of *text* up to the end of its first sentence, exactly as it stands in *text* — the page drops these
     characters from what it reads. None when no sentence ends in it or the sentence has nothing to say."""
