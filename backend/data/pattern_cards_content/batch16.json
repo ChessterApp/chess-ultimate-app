@@ -1,0 +1,805 @@
+{
+ "_note": "Batch 16: Noir cards 1-10 (A4·7...C1·2). Our own wording. Boards checked vs originals; every line replayed + Stockfish d22-24; stalemate finishes verified.",
+ "cards": [
+  {
+   "card_id": "A4·7",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "f8",
+     "g8"
+    ]
+   ],
+   "marks": [
+    "h7"
+   ],
+   "en": {
+    "title": "Rook's Pawn",
+    "category": "Passed pawns",
+    "idea": "A rook's pawn on the seventh rank can save an ending that looks lost, because the corner gives the defender stalemate tricks.",
+    "body": "Queen against a pawn is usually a win, but not here. With White to move, 1.♔g8 heads for the corner. Once the king hides on h8 behind its pawn, the queen can't cover g7 and g8 without stalemate: 1...♕g4+ 2.♔h8 ♕g6 is stalemate. Black's king is too far away to help. With Black to move, 1...♕h8+ would win.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Run your king to the corner in front of the pawn",
+       "Look for stalemate when the queen comes close"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Bring your king up before you go for the pawn",
+       "Check every queen move for stalemate"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Крайняя пешка",
+    "category": "Проходные пешки",
+    "idea": "Крайняя пешка на седьмой горизонтали может спасти, казалось бы, проигранный эндшпиль: угол даёт защищающейся стороне патовые ресурсы.",
+    "body": "Ферзь против пешки обычно выигрывает, но не здесь. Ход белых: 1.♔g8 — король идёт в угол. Когда он спрячется на h8 за своей пешкой, ферзь не сможет взять под контроль g7 и g8 без пата: 1...♕g4+ 2.♔h8 ♕g6 — пат. Чёрный король слишком далеко, чтобы помочь. При ходе чёрных выигрывало бы 1...♕h8+.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Ведите короля в угол перед пешкой",
+       "Ищите пат, когда ферзь подходит близко"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Подведите короля, прежде чем брать пешку",
+       "Проверяйте каждый ход ферзя на пат"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Шеткі пешка",
+    "category": "Өтпелі пешкалар",
+    "idea": "Жетінші көлденеңдегі шеткі пешка ұтылған сияқты эндшпильді құтқара алады: бұрыш қорғанушыға пат мүмкіндігін береді.",
+    "body": "Әдетте уәзір пешканы ұтады, бірақ мұнда емес. Ақтардың жүрісі: 1.♔g8 — патша бұрышқа барады. Ол h8-де өз пешкасының артына тығылғанда, уәзір g7 мен g8-ді патсыз бақылай алмайды: 1...♕g4+ 2.♔h8 ♕g6 — пат. Қара патша көмектесуге тым алыс. Қаралар жүрсе, 1...♕h8+ ұтар еді.",
+    "tips": [
+     [
+      "Егер ол сенікі болса",
+      [
+       "Патшаңды пешканың алдындағы бұрышқа апар",
+       "Уәзір жақындағанда пат іздей бер"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Пешканы алмас бұрын патшаңды жақындат",
+       "Уәзірдің әр жүрісін патқа тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A5·1",
+   "hero": "queen",
+   "arrows": [
+    [
+     "d2",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "e5",
+    "f4"
+   ],
+   "en": {
+    "title": "Winnable Pieces-Only Endgame",
+    "category": "Endgame",
+    "idea": "When you're ahead, trading into an ending with no pawns can be the cleanest way to win, as long as that ending is a known win.",
+    "body": "1.♖xd5+ trades the rooks. After 1...♔xd5, or 1...♘xd5+ with a discovered check from the bishop, White is left with queen against bishop and knight. That ending is a win with good technique. Other pawnless endings you can usually win: queen against rook, rook against a lone king, and two bishops against a knight.",
+    "tips": [
+     [
+      "Before you trade",
+      [
+       "Know which endings are wins",
+       "Count what's left after every capture"
+      ]
+     ],
+     [
+      "As the defender",
+      [
+       "Keep your pieces close together",
+       "Avoid trades that leave a known loss"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Выигрышный эндшпиль без пешек",
+    "category": "Эндшпиль",
+    "idea": "Если вы впереди, переход в эндшпиль без пешек может быть самым чистым путём к победе — если этот эндшпиль известен как выигрышный.",
+    "body": "1.♖xd5+ меняет ладьи. После 1...♔xd5 или 1...♘xd5+ со вскрытым шахом от слона у белых остаётся ферзь против слона и коня. Этот эндшпиль выигрывается при хорошей технике. Другие эндшпили без пешек, которые обычно выигрываются: ферзь против ладьи, ладья против одинокого короля, два слона против коня.",
+    "tips": [
+     [
+      "Перед разменом",
+      [
+       "Знайте, какие эндшпили выиграны",
+       "Считайте, что остаётся после каждого взятия"
+      ]
+     ],
+     [
+      "Если вы защищаетесь",
+      [
+       "Держите фигуры рядом друг с другом",
+       "Избегайте разменов, ведущих к известному проигрышу"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешкасыз ұтыс эндшпилі",
+    "category": "Эндшпиль",
+    "idea": "Алда болсаң, пешкасыз эндшпильге өту — ұтудың ең таза жолы болуы мүмкін, егер ол эндшпиль ұтыс екені белгілі болса.",
+    "body": "1.♖xd5+ тураларды айырбастайды. 1...♔xd5 немесе пілдің ашық шахымен 1...♘xd5+ болғаннан кейін ақтарда піл мен атқа қарсы уәзір қалады. Бұл эндшпиль жақсы техникамен ұтылады. Әдетте ұтылатын басқа пешкасыз эндшпильдер: турага қарсы уәзір, жалғыз патшаға қарсы тура, атқа қарсы екі піл.",
+    "tips": [
+     [
+      "Айырбас алдында",
+      [
+       "Қай эндшпильдер ұтыс екенін біл",
+       "Әр алудан кейін не қалатынын санап шық"
+      ]
+     ],
+     [
+      "Қорғанғанда",
+      [
+       "Фигураларыңды бір-біріне жақын ұста",
+       "Белгілі жеңіліске апаратын айырбастан қаш"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A5·2",
+   "hero": "knight",
+   "arrows": [
+    [
+     "f4",
+     "g6"
+    ]
+   ],
+   "marks": [
+    "c6"
+   ],
+   "en": {
+    "title": "Drawable Pieces-Only Endgame",
+    "category": "Endgame",
+    "idea": "With no pawns left, an extra piece is often not enough to win, and knowing these draws helps you save games.",
+    "body": "1.♘xg6 ♖xg6 trades a knight for the bishop and leaves rook against bishop and knight. With no pawns on the board, neither side can force a win. Rook against a lone bishop or knight is usually a draw as well, and two knights can't force mate against a bare king.",
+    "tips": [
+     [
+      "When you're behind",
+      [
+       "Trade into an ending you know is drawn",
+       "Without pawns, the stronger side has nothing to promote"
+      ]
+     ],
+     [
+      "When you're ahead",
+      [
+       "Keep pawns on the board",
+       "Make sure the ending after a trade is really a win"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ничейный эндшпиль без пешек",
+    "category": "Эндшпиль",
+    "idea": "Когда пешек не осталось, лишней фигуры часто не хватает для победы, и знание этих ничьих помогает спасать партии.",
+    "body": "1.♘xg6 ♖xg6 — конь меняется на слона, и остаётся ладья против слона и коня. Без пешек ни одна сторона не может форсировать выигрыш. Ладья против одного слона или коня обычно тоже ничья, а двумя конями нельзя форсированно заматовать одинокого короля.",
+    "tips": [
+     [
+      "Если вы позади",
+      [
+       "Переходите в эндшпиль, который знаете как ничейный",
+       "Без пешек сильнейшей стороне нечего проводить в ферзи"
+      ]
+     ],
+     [
+      "Если вы впереди",
+      [
+       "Сохраняйте пешки на доске",
+       "Убедитесь, что эндшпиль после размена действительно выигран"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешкасыз тең эндшпиль",
+    "category": "Эндшпиль",
+    "idea": "Пешка қалмағанда артық фигура ұтуға жиі жетпейді, ал бұл тең ойындарды білу партияларды құтқаруға көмектеседі.",
+    "body": "1.♘xg6 ♖xg6 — ат пілге айырбасталады да, піл мен атқа қарсы тура қалады. Пешкасыз ешбір тарап ұтысты мәжбүрлей алмайды. Жалғыз пілге не атқа қарсы тура да әдетте тең аяқталады, ал екі атпен жалғыз патшаға мәжбүрлі мат қою мүмкін емес.",
+    "tips": [
+     [
+      "Артта болсаң",
+      [
+       "Тең екенін білетін эндшпильге өт",
+       "Пешкасыз күштірек тарапта уәзірге шығаратын ештеңе жоқ"
+      ]
+     ],
+     [
+      "Алда болсаң",
+      [
+       "Пешкаларды тақтада сақта",
+       "Айырбастан кейінгі эндшпиль шынымен ұтыс екеніне көз жеткіз"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A4·8",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "g6",
+     "g7"
+    ]
+   ],
+   "marks": [
+    "g6"
+   ],
+   "en": {
+    "title": "Knight's Pawn",
+    "category": "Passed pawns",
+    "idea": "Near the edge a knight has fewer ways to reach a pawn, so a knight's pawn can beat a lone knight.",
+    "body": "It's White's move, and 1.g7 wins. After 1...♘e7+ the only winning reply is 2.♔f8!, and after 2...♘g6+ 3.♔f7 the knight can no longer stop the pawn. 2.♔h7? would let the knight catch it. With Black to move, 1...♘e7+ draws, because the knight gets to the pawn in time.",
+    "tips": [
+     [
+      "With the pawn",
+      [
+       "Push while the knight is far away",
+       "Put your king where the knight can't fork the queening square"
+      ]
+     ],
+     [
+      "With the knight",
+      [
+       "Get the knight in front of the pawn",
+       "Count every check before you give it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Коневая пешка",
+    "category": "Проходные пешки",
+    "idea": "У края доски у коня меньше путей к пешке, поэтому коневая пешка может обыграть одинокого коня.",
+    "body": "Ход белых, и 1.g7 выигрывает. После 1...♘e7+ выигрывает только 2.♔f8!, а после 2...♘g6+ 3.♔f7 конь уже не может остановить пешку. 2.♔h7? позволило бы коню её догнать. При ходе чёрных 1...♘e7+ делает ничью: конь успевает к пешке.",
+    "tips": [
+     [
+      "Если пешка ваша",
+      [
+       "Двигайте её, пока конь далеко",
+       "Ставьте короля так, чтобы конь не держал поле превращения"
+      ]
+     ],
+     [
+      "Если у вас конь",
+      [
+       "Ставьте коня перед пешкой",
+       "Просчитывайте каждый шах, прежде чем его дать"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ат пешкасы",
+    "category": "Өтпелі пешкалар",
+    "idea": "Тақтаның шетінде аттың пешкаға жететін жолы аз, сондықтан ат пешкасы жалғыз атты ұта алады.",
+    "body": "Ақтардың жүрісі, және 1.g7 ұтады. 1...♘e7+ болса, жалғыз ұтатын жауап — 2.♔f8!, ал 2...♘g6+ 3.♔f7-ден кейін ат пешканы енді тоқтата алмайды. 2.♔h7? атқа пешканы қуып жетуге мүмкіндік берер еді. Қаралар жүрсе, 1...♘e7+ тең ойынға әкеледі: ат пешкаға үлгереді.",
+    "tips": [
+     [
+      "Пешка сенікі болса",
+      [
+       "Ат алыста тұрғанда пешканы жылжыт",
+       "Патшаңды ат уәзірге айналатын шаршыны ұстай алмайтындай қой"
+      ]
+     ],
+     [
+      "Ат сенікі болса",
+      [
+       "Атты пешканың алдына қой",
+       "Әр шахты бермес бұрын есептеп ал"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A5·3",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "a3",
+     "f3"
+    ]
+   ],
+   "marks": [
+    "g1",
+    "h8"
+   ],
+   "en": {
+    "title": "Winnable Pieces and Pawns Endgame",
+    "category": "Endgame",
+    "idea": "A pawn up, trading the last pair of rooks can leave a simple win.",
+    "body": "White has an extra pawn and plays 1.♖f3. If 1...♖xf3+ 2.♔xf3, or if Black steps aside, 2.♖xf6: either way the rooks come off. What's left is bishop and h-pawn against a lone king, and the g1-bishop runs on dark squares, like h8, where the pawn will queen. White's king and bishop walk the pawn home.",
+    "tips": [
+     [
+      "When you're ahead",
+      [
+       "Trade pieces, not pawns",
+       "Check that your bishop covers the queening square"
+      ]
+     ],
+     [
+      "As the defender",
+      [
+       "Keep the rooks on if the ending after a trade is lost",
+       "Run to the corner when the bishop is the wrong colour"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Выигрышный эндшпиль с фигурами и пешками",
+    "category": "Эндшпиль",
+    "idea": "Имея лишнюю пешку, размен последней пары ладей может оставить простой выигрыш.",
+    "body": "У белых лишняя пешка, и они играют 1.♖f3. Если 1...♖xf3+ 2.♔xf3, а если чёрные уклоняются, то 2.♖xf6 — ладьи уходят с доски в любом случае. Остаются слон и пешка h против одинокого короля, а слон g1 чернопольный, как и h8, где пешка станет ферзём. Король и слон белых доводят пешку до конца.",
+    "tips": [
+     [
+      "Если вы впереди",
+      [
+       "Меняйте фигуры, а не пешки",
+       "Проверьте, что слон держит поле превращения"
+      ]
+     ],
+     [
+      "Если вы защищаетесь",
+      [
+       "Не меняйте ладьи, если эндшпиль после размена проигран",
+       "Бегите в угол, если слон не того цвета"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Фигуралар мен пешкалы ұтыс эндшпилі",
+    "category": "Эндшпиль",
+    "idea": "Бір пешка артық болғанда, соңғы жұп тураны айырбастау оңай ұтыс қалдыруы мүмкін.",
+    "body": "Ақтардың бір пешкасы артық, олар 1.♖f3 ойнайды. 1...♖xf3+ болса 2.♔xf3, ал қаралар бас тартса, 2.♖xf6 — қалай болғанда да туралар тақтадан кетеді. Жалғыз патшаға қарсы піл мен h пешкасы қалады, ал g1-дегі піл қара шаршылармен жүреді, пешка уәзірге айналатын h8 те қара. Ақтардың патшасы мен пілі пешканы соңына дейін жеткізеді.",
+    "tips": [
+     [
+      "Алда болсаң",
+      [
+       "Пешкаларды емес, фигураларды айырбаста",
+       "Пілің уәзірге айналатын шаршыны бақылайтынын тексер"
+      ]
+     ],
+     [
+      "Қорғанғанда",
+      [
+       "Айырбастан кейінгі эндшпиль жеңіліс болса, тураларды сақта",
+       "Піл басқа түсті болса, бұрышқа қаш"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A5·4",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "a3",
+     "f3"
+    ]
+   ],
+   "marks": [
+    "g7",
+    "h1"
+   ],
+   "en": {
+    "title": "Drawable Pieces and Pawns Endgame",
+    "category": "Endgame",
+    "idea": "Even a pawn down, trading rooks can save the game when the opponent's bishop is the wrong colour.",
+    "body": "Black is a pawn up, but White plays 1.♖f3 and forces the rooks off: 1...♖xf3+ 2.♔xf3, and 1...♔g6 2.♖xf6+ ♗xf6 is no better. Black's bishop runs on dark squares, while the h-pawn would queen on h1, a light square. White's king heads for the h1 corner and nothing can drive it out, so it's a known draw.",
+    "tips": [
+     [
+      "When you're behind",
+      [
+       "Look for trades that leave the wrong bishop",
+       "Get your king to the corner in front of the pawn"
+      ]
+     ],
+     [
+      "When you're ahead",
+      [
+       "Keep the rooks on if the bishop is the wrong colour",
+       "Check the colour of the queening square before you trade"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ничейный эндшпиль с фигурами и пешками",
+    "category": "Эндшпиль",
+    "idea": "Даже без пешки размен ладей может спасти партию, если слон соперника не того цвета.",
+    "body": "У чёрных лишняя пешка, но белые играют 1.♖f3 и вынуждают размен ладей: 1...♖xf3+ 2.♔xf3, а 1...♔g6 2.♖xf6+ ♗xf6 ничем не лучше. Слон чёрных чернопольный, а пешка h превращается на h1 — белом поле. Белый король идёт в угол h1, и выгнать его оттуда нечем: это известная ничья.",
+    "tips": [
+     [
+      "Если вы позади",
+      [
+       "Ищите размены, после которых слон окажется не того цвета",
+       "Ведите короля в угол перед пешкой"
+      ]
+     ],
+     [
+      "Если вы впереди",
+      [
+       "Сохраняйте ладьи, если слон не того цвета",
+       "Перед разменом проверьте цвет поля превращения"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Фигуралар мен пешкалы тең эндшпиль",
+    "category": "Эндшпиль",
+    "idea": "Бір пешка кем болса да, қарсыластың пілі басқа түсті болса, тура айырбасы партияны құтқарады.",
+    "body": "Қаралардың бір пешкасы артық, бірақ ақтар 1.♖f3 ойнап, тура айырбасын мәжбүрлейді: 1...♖xf3+ 2.♔xf3, ал 1...♔g6 2.♖xf6+ ♗xf6 одан жақсы емес. Қаралардың пілі қара шаршылармен жүреді, ал h пешкасы h1-де, ақ шаршыда уәзірге айналады. Ақ патша h1 бұрышына барады, оны ол жерден шығаратын ештеңе жоқ: бұл белгілі тең ойын.",
+    "tips": [
+     [
+      "Артта болсаң",
+      [
+       "Піл басқа түсті болып қалатын айырбастарды ізде",
+       "Патшаңды пешканың алдындағы бұрышқа апар"
+      ]
+     ],
+     [
+      "Алда болсаң",
+      [
+       "Піл басқа түсті болса, тураларды сақта",
+       "Айырбас алдында уәзірге айналатын шаршының түсін тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A4·9",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "a7",
+     "b8"
+    ]
+   ],
+   "marks": [
+    "c7"
+   ],
+   "en": {
+    "title": "Bishop's Pawn",
+    "category": "Passed pawns",
+    "idea": "A bishop's pawn on the seventh rank gives the defending king a stalemate trick in the corner.",
+    "body": "With White to move, 1.♔b8 guards the pawn and holds the draw. If 1...♕b6+ 2.♔a8!, then 2...♕xc7 is stalemate, and Black's king is too far away to help. With Black to move, 1...♕xc7+ would win at once.",
+    "tips": [
+     [
+      "If it's yours",
+      [
+       "Step towards the corner, not away from it",
+       "Let them take the pawn when it means stalemate"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Bring your king up before you take",
+       "Before every capture, ask: is it stalemate?"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Слоновая пешка",
+    "category": "Проходные пешки",
+    "idea": "Слоновая пешка на седьмой горизонтали даёт защищающемуся королю патовый трюк в углу.",
+    "body": "При ходе белых 1.♔b8 защищает пешку и делает ничью. Если 1...♕b6+ 2.♔a8!, то 2...♕xc7 — пат, а чёрный король слишком далеко, чтобы помочь. При ходе чёрных сразу выигрывало бы 1...♕xc7+.",
+    "tips": [
+     [
+      "Если она ваша",
+      [
+       "Идите королём в угол, а не от него",
+       "Пусть берут пешку, если это пат"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Подведите короля, прежде чем брать",
+       "Перед каждым взятием спросите себя: не пат ли это?"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Піл пешкасы",
+    "category": "Өтпелі пешкалар",
+    "idea": "Жетінші көлденеңдегі піл пешкасы қорғанушы патшаға бұрышта пат айласын береді.",
+    "body": "Ақтар жүрсе, 1.♔b8 пешканы қорғап, тең ойын жасайды. 1...♕b6+ 2.♔a8! болса, 2...♕xc7 — пат, ал қара патша көмектесуге тым алыс. Қаралар жүрсе, 1...♕xc7+ бірден ұтар еді.",
+    "tips": [
+     [
+      "Егер ол сенікі болса",
+      [
+       "Патшаңмен бұрыштан алыстама, бұрышқа бар",
+       "Пат болатын болса, пешканы алуға мүмкіндік бер"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Алмас бұрын патшаңды жақындат",
+       "Әр алудың алдында сұра: бұл пат емес пе?"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A5·5",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h4",
+     "h1"
+    ]
+   ],
+   "marks": [
+    "c6",
+    "b7"
+   ],
+   "en": {
+    "title": "Winnable Pawn Endgame",
+    "category": "Endgame",
+    "idea": "Trading queens can turn an extra pawn into a won king and pawn ending.",
+    "body": "White has an extra pawn. 1.♕h1+ checks along the long diagonal, with Black's queen on b7 behind the king. If the king steps off the diagonal, 2.♕xb7 wins the queen. Black's best is 1...♔c7 2.♕xb7+ ♔xb7, but then White's king gets ahead of its pawn with 3.♔e5 ♔c6 4.♔e6, takes the key squares, and the d-pawn queens.",
+    "tips": [
+     [
+      "When you're ahead",
+      [
+       "Trade queens when the pawn ending is won",
+       "Lead with your king, not the pawn"
+      ]
+     ],
+     [
+      "As the defender",
+      [
+       "Keep the queens on if the pawn ending is lost",
+       "Watch for skewers through your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Выигрышный пешечный эндшпиль",
+    "category": "Эндшпиль",
+    "idea": "Размен ферзей может превратить лишнюю пешку в выигранный пешечный эндшпиль.",
+    "body": "У белых лишняя пешка. 1.♕h1+ шахует по длинной диагонали, а за королём стоит чёрный ферзь b7. Если король уйдёт с диагонали, 2.♕xb7 выигрывает ферзя. Лучшее для чёрных — 1...♔c7 2.♕xb7+ ♔xb7, но тогда белый король встаёт перед пешкой: 3.♔e5 ♔c6 4.♔e6, занимает ключевые поля, и пешка d проходит в ферзи.",
+    "tips": [
+     [
+      "Если вы впереди",
+      [
+       "Меняйте ферзей, когда пешечный эндшпиль выигран",
+       "Впереди пешки должен идти король"
+      ]
+     ],
+     [
+      "Если вы защищаетесь",
+      [
+       "Сохраняйте ферзей, если пешечный эндшпиль проигран",
+       "Остерегайтесь сквозных ударов через вашего короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешкалы ұтыс эндшпилі",
+    "category": "Эндшпиль",
+    "idea": "Уәзір айырбасы артық пешканы ұтылған пешкалы эндшпильге айналдыра алады.",
+    "body": "Ақтардың бір пешкасы артық. 1.♕h1+ ұзын диагональ бойымен шах береді, ал патшаның артында b7-де қара уәзір тұр. Патша диагональдан кетсе, 2.♕xb7 уәзірді ұтады. Қаралар үшін ең жақсысы — 1...♔c7 2.♕xb7+ ♔xb7, бірақ сонда ақ патша пешканың алдына шығады: 3.♔e5 ♔c6 4.♔e6, негізгі шаршыларды алады, және d пешкасы уәзірге айналады.",
+    "tips": [
+     [
+      "Алда болсаң",
+      [
+       "Пешкалы эндшпиль ұтыс болса, уәзірлерді айырбаста",
+       "Пешканың алдында патша жүрсін"
+      ]
+     ],
+     [
+      "Қорғанғанда",
+      [
+       "Пешкалы эндшпиль жеңіліс болса, уәзірлерді сақта",
+       "Патшаң арқылы түсетін өтпелі соққылардан сақ бол"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "A5·6",
+   "hero": "king",
+   "arrows": [
+    [
+     "h2",
+     "c2"
+    ]
+   ],
+   "marks": [
+    "c4",
+    "c5"
+   ],
+   "en": {
+    "title": "Drawable Pawn Endgame",
+    "category": "Endgame",
+    "idea": "A pawn down, trading queens can lead to a king and pawn ending you can hold.",
+    "body": "Black is a pawn up, but 1.♕c2+ offers a queen trade. After 1...♕xc2+ 2.♔xc2, White's king stands in front of the pawn and keeps the opposition. A typical finish: 2...♔b4 3.♔b2 c4 4.♔c2 c3 5.♔c1 ♔b3 6.♔b1 c2+ 7.♔c1 ♔c3, and it's stalemate.",
+    "tips": [
+     [
+      "When you're behind",
+      [
+       "Get your king in front of the pawn",
+       "Keep the opposition as it advances"
+      ]
+     ],
+     [
+      "When you're ahead",
+      [
+       "Don't trade into a drawn pawn ending",
+       "Use your king to lead the pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ничейный пешечный эндшпиль",
+    "category": "Эндшпиль",
+    "idea": "Без пешки размен ферзей может привести к пешечному эндшпилю, который удаётся удержать.",
+    "body": "У чёрных лишняя пешка, но 1.♕c2+ предлагает размен ферзей. После 1...♕xc2+ 2.♔xc2 белый король стоит перед пешкой и сохраняет оппозицию. Типичная концовка: 2...♔b4 3.♔b2 c4 4.♔c2 c3 5.♔c1 ♔b3 6.♔b1 c2+ 7.♔c1 ♔c3 — пат.",
+    "tips": [
+     [
+      "Если вы позади",
+      [
+       "Ставьте короля перед пешкой",
+       "Сохраняйте оппозицию, пока она идёт вперёд"
+      ]
+     ],
+     [
+      "Если вы впереди",
+      [
+       "Не меняйтесь в ничейный пешечный эндшпиль",
+       "Ведите пешку королём"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Пешкалы тең эндшпиль",
+    "category": "Эндшпиль",
+    "idea": "Бір пешка кем болса да, уәзір айырбасы ұстап тұруға болатын пешкалы эндшпильге әкелуі мүмкін.",
+    "body": "Қаралардың бір пешкасы артық, бірақ 1.♕c2+ уәзір айырбасын ұсынады. 1...♕xc2+ 2.♔xc2-ден кейін ақ патша пешканың алдында тұрып, оппозицияны сақтайды. Әдеттегі соңы: 2...♔b4 3.♔b2 c4 4.♔c2 c3 5.♔c1 ♔b3 6.♔b1 c2+ 7.♔c1 ♔c3 — пат.",
+    "tips": [
+     [
+      "Артта болсаң",
+      [
+       "Патшаңды пешканың алдына қой",
+       "Пешка алға жылжығанда оппозицияны сақта"
+      ]
+     ],
+     [
+      "Алда болсаң",
+      [
+       "Тең пешкалы эндшпильге айырбастама",
+       "Пешканы патшаңмен алып жүр"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "C1·2",
+   "hero": "rook",
+   "arrows": [
+    [
+     "g3",
+     "f2"
+    ]
+   ],
+   "marks": [
+    "c5",
+    "e5",
+    "d5"
+   ],
+   "en": {
+    "title": "Rook vs. Two Minor Pieces",
+    "category": "Material",
+    "idea": "A rook and two minor pieces are close in value, so open files and weak pawns decide which side is better.",
+    "body": "White's knight and bishop face Black's rook, and the material is about even. Here the minor pieces have the better of it: the pawns on c5 and e5 are fixed targets, and 1.♗f2 hits c5 at once. The c3-knight can jump to d5, a strong square that no black pawn can attack.",
+    "tips": [
+     [
+      "With the rook",
+      [
+       "Open files for it",
+       "Trade off minor pieces",
+       "Push your pawns and keep the initiative"
+      ]
+     ],
+     [
+      "With the minor pieces",
+      [
+       "Keep pawns on and the position closed",
+       "Work them together against weak pawns"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ладья против двух лёгких фигур",
+    "category": "Материал",
+    "idea": "Ладья и две лёгкие фигуры близки по силе, поэтому открытые линии и слабые пешки решают, чья сторона лучше.",
+    "body": "Конь и слон белых против ладьи чёрных, материал примерно равный. Здесь лучше лёгким фигурам: пешки c5 и e5 — неподвижные мишени, и 1.♗f2 сразу нападает на c5. Конь c3 может прыгнуть на d5 — сильное поле, которое не атакует ни одна чёрная пешка.",
+    "tips": [
+     [
+      "Если у вас ладья",
+      [
+       "Открывайте для неё линии",
+       "Меняйте лёгкие фигуры",
+       "Двигайте пешки и держите инициативу"
+      ]
+     ],
+     [
+      "Если у вас лёгкие фигуры",
+      [
+       "Сохраняйте пешки и держите позицию закрытой",
+       "Действуйте ими вместе против слабых пешек"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Екі жеңіл фигураға қарсы тура",
+    "category": "Материал",
+    "idea": "Тура мен екі жеңіл фигураның күші шамалас, сондықтан қай тараптың жағдайы жақсы екенін ашық сызықтар мен әлсіз пешкалар шешеді.",
+    "body": "Ақтардың аты мен пілі қаралардың турасына қарсы тұр, материал шамамен тең. Мұнда жеңіл фигуралардың жағдайы жақсы: c5 пен e5 пешкалары — қозғалмайтын нысана, ал 1.♗f2 бірден c5-ке шабуыл жасайды. c3-тегі ат d5-ке секіре алады — оған бірде-бір қара пешка шабуыл жасай алмайтын мықты шаршы.",
+    "tips": [
+     [
+      "Тура сенде болса",
+      [
+       "Оған сызықтар аш",
+       "Жеңіл фигураларды айырбаста",
+       "Пешкаларыңды жылжытып, бастаманы ұста"
+      ]
+     ],
+     [
+      "Жеңіл фигуралар сенде болса",
+      [
+       "Пешкаларды сақтап, позицияны жабық ұста",
+       "Оларды әлсіз пешкаларға қарсы бірге қолдан"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
