@@ -1,0 +1,816 @@
+{
+ "_note": "Batch 18: Noir cards 21-30 (D4·6...I1·8). Our own wording. Boards checked vs originals (F1·5 FEN fixed: arrow had been read as a bishop on c4). Every cited line replayed with python-chess and Stockfish d22. Source errors corrected: G1·4 move is Bc2 (not Be2); I1·4 triangle is Ke4-d4-d5 (source line was illegal).",
+ "cards": [
+  {
+   "card_id": "D4·6",
+   "hero": "king",
+   "arrows": [],
+   "marks": [],
+   "en": {
+    "title": "Stuck in the Past",
+    "category": "Body & Mind",
+    "idea": "A player still thinking about an earlier mistake stops seeing the board in front of them.",
+    "body": "After a blunder or a missed win, some players keep replaying it in their head. They either try too hard to make up for it or turn timid and pass up good chances. The game has moved on, and only the current position counts.",
+    "tips": [
+     [
+      "If it's them",
+      [
+       "Stay with the position on the board",
+       "Watch for the next slip"
+      ]
+     ],
+     [
+      "If it's you",
+      [
+       "Take one slow breath and look again",
+       "Treat each move as a fresh decision",
+       "Save the post-mortem for after the game"
+      ]
+     ]
+    ],
+    "quote": "You're still thinking about that last mistake."
+   },
+   "ru": {
+    "title": "В плену прошлого",
+    "category": "Тело и разум",
+    "idea": "Кто всё ещё думает о прежней ошибке, перестаёт видеть доску перед собой.",
+    "body": "После зевка или упущенного выигрыша некоторые игроки снова и снова прокручивают его в голове. Они либо слишком стараются всё вернуть, либо становятся робкими и упускают хорошие шансы. Партия уже ушла дальше, и важна только позиция на доске.",
+    "tips": [
+     [
+      "Если это соперник",
+      [
+       "Держите внимание на позиции",
+       "Ждите следующего промаха"
+      ]
+     ],
+     [
+      "Если это вы",
+      [
+       "Сделайте медленный вдох и посмотрите заново",
+       "Считайте каждый ход новым решением",
+       "Разбор оставьте на после партии"
+      ]
+     ]
+    ],
+    "quote": "Вы всё ещё думаете о той ошибке."
+   },
+   "kk": {
+    "title": "Өткенде қалып қою",
+    "category": "Дене мен сана",
+    "idea": "Бұрынғы қатесін әлі ойлап отырған ойыншы алдындағы тақтаны көрмей қалады.",
+    "body": "Өрескел қатеден не жіберілген жеңістен кейін кейбір ойыншылар оны ойында қайта-қайта айналдырады. Олар не бәрін қайтаруға тым тырысады, не жасқаншақ болып, жақсы мүмкіндіктерді жіберіп алады. Партия әлдеқашан алға кетті, енді тек тақтадағы позиция маңызды.",
+    "tips": [
+     [
+      "Қарсылас болса",
+      [
+       "Назарыңды позициядан тайдырма",
+       "Оның келесі қатесін күт"
+      ]
+     ],
+     [
+      "Өзің болсаң",
+      [
+       "Баяу дем алып, тақтаға қайта қара",
+       "Әр жүрісті жаңа шешім деп біл",
+       "Талдауды партиядан кейінге қалдыр"
+      ]
+     ]
+    ],
+    "quote": "Сен әлі сол қатені ойлап отырсың."
+   }
+  },
+  {
+   "card_id": "F1·5",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "c2",
+     "c4"
+    ]
+   ],
+   "marks": [
+    "b6",
+    "d5"
+   ],
+   "en": {
+    "title": "Noah's Ark",
+    "category": "Minor pieces",
+    "idea": "A bishop with no retreat can be shut in by pawns and won.",
+    "body": "Black's bishop on b6 has nowhere to go: a5 and c5 are covered, and a7 and c7 hold Black's own pawns. With White to move, 1.c4 hits the queen, and after it moves, 2.c5 traps the bishop. White wins a piece for a pawn or two. With Black to move, the queen steps back and ...c5 frees the bishop.",
+    "tips": [
+     [
+      "When you trap",
+      [
+       "Gain time by hitting a piece first",
+       "Count the bishop's squares before you push"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep a retreat square for your bishop",
+       "Answer a pawn on c4 or a4 with ...c5 or ...a5"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Ноев ковчег",
+    "category": "Лёгкие фигуры",
+    "idea": "Слона без отступления можно запереть пешками и выиграть.",
+    "body": "Чёрному слону на b6 некуда идти: a5 и c5 под боем, а на a7 и c7 стоят свои пешки. Ход белых: 1.c4 нападает на ферзя, а после его ухода 2.c5 запирает слона. Белые выигрывают фигуру за одну-две пешки. Ход чёрных: ферзь отходит, а ...c5 освобождает слона.",
+    "tips": [
+     [
+      "Если ловите вы",
+      [
+       "Выиграйте темп нападением на фигуру",
+       "Сосчитайте поля слона перед продвижением"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Держите для слона поле отступления",
+       "На c4 или a4 отвечайте ...c5 или ...a5"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Нұх кемесі",
+    "category": "Жеңіл фигуралар",
+    "idea": "Шегінетін жері жоқ пілді пешкалармен қамап, ұтып алуға болады.",
+    "body": "Қаралардың b6-дағы пілінің баратын жері жоқ: a5 пен c5 соққы астында, ал a7 мен c7-де өз пешкалары тұр. Ақтардың жүрісі: 1.c4 уәзірге шабуыл жасайды, ол кеткен соң 2.c5 пілді қамайды. Ақтар бір-екі пешкаға фигура ұтады. Қаралардың жүрісі: уәзір шегінеді, ал ...c5 пілді босатады.",
+    "tips": [
+     [
+      "Қамасаң",
+      [
+       "Алдымен фигураға шабуыл жасап, уақыт ұт",
+       "Пешканы жылжытпас бұрын пілдің шаршыларын сана"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Піліңе шегінетін шаршы қалдыр",
+       "c4 не a4-ке ...c5 не ...a5-пен жауап бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "F1·7",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "h5",
+     "h6"
+    ],
+    [
+     "h3",
+     "h4"
+    ]
+   ],
+   "marks": [
+    "c6"
+   ],
+   "en": {
+    "title": "Reserve Tempi",
+    "category": "Endgame",
+    "idea": "Spare pawn moves let you pass the turn, so the opponent runs out of good moves first.",
+    "body": "Neither king wants to move: White's king guards c5, Black's guards c6. White has more spare pawn moves. Playing 1.h6 f4 and then 2.h4 uses them up, and Black has only king moves left, so the c6-pawn falls. Even with Black to move, White still has the extra tempo and wins.",
+    "tips": [
+     [
+      "With more tempi",
+      [
+       "Count both sides' spare moves exactly",
+       "Don't spend them before you need them"
+      ]
+     ],
+     [
+      "With fewer",
+      [
+       "Count first, then look for the best defence",
+       "Keep your pawns where they still have moves"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Запасные темпы",
+    "category": "Эндшпиль",
+    "idea": "Лишние ходы пешками позволяют передать очередь, и хорошие ходы первым заканчиваются у соперника.",
+    "body": "Оба короля не хотят двигаться: белый защищает c5, чёрный — c6. Запасных ходов пешками больше у белых. 1.h6 f4 2.h4 их тратит, у чёрных остаются только ходы королём, и пешка c6 падает. Даже при ходе чёрных у белых остаётся лишний темп и выигрыш.",
+    "tips": [
+     [
+      "Если темпов больше",
+      [
+       "Точно сосчитайте запасные ходы обеих сторон",
+       "Не тратьте их раньше времени"
+      ]
+     ],
+     [
+      "Если меньше",
+      [
+       "Сначала сосчитайте, потом ищите лучшую защиту",
+       "Держите пешки там, где у них ещё есть ходы"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қосалқы темптер",
+    "category": "Эндшпиль",
+    "idea": "Пешкалардың артық жүрістері кезекті беруге мүмкіндік береді, сонда жақсы жүріс алдымен қарсыласта таусылады.",
+    "body": "Екі патша да қозғалғысы келмейді: ақ патша c5-ті, қара патша c6-ны қорғайды. Пешкалардың қосалқы жүрістері ақтарда көбірек. 1.h6 f4 2.h4 оларды жұмсайды, қараларда тек патша жүрістері қалады да, c6 пешкасы түседі. Жүріс қараларда болса да, ақтарда артық темп қалады, олар ұтады.",
+    "tips": [
+     [
+      "Темп көп болса",
+      [
+       "Екі жақтың қосалқы жүрістерін дәл сана",
+       "Оларды ерте жұмсама"
+      ]
+     ],
+     [
+      "Темп аз болса",
+      [
+       "Алдымен сана, сосын ең жақсы қорғанысты ізде",
+       "Пешкаларыңды әлі жүрісі бар жерде ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "G1·3",
+   "hero": "knight",
+   "arrows": [
+    [
+     "f5",
+     "h7"
+    ],
+    [
+     "f7",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "a8"
+   ],
+   "en": {
+    "title": "Knight and Bishop W-Manoeuvre",
+    "category": "Checkmate",
+    "idea": "Bishop and knight can mate a bare king, but only in a corner the bishop's colour.",
+    "body": "White's bishop runs on light squares, so the black king must be driven from f8 to a8. The knight does it in a W shape: e5, d7, c5, b7. In the line from the diagram, 1.♗h7 ♔e8 2.♘e5 ♔f8 3.♘d7+ starts the push, and the mate comes with 16.♗e4#.",
+    "tips": [
+     [
+      "When you're mating",
+      [
+       "Learn the knight's W route by heart",
+       "Bishop and knight cover each other's colours",
+       "Watch the 50-move rule"
+      ]
+     ],
+     [
+      "When you're defending",
+      [
+       "Run for the wrong-coloured corner",
+       "Make them prove they know it"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "W-манёвр конём и слоном",
+    "category": "Мат",
+    "idea": "Конь и слон ставят мат одинокому королю, но только в углу цвета слона.",
+    "body": "Слон белых ходит по белым полям, поэтому чёрного короля надо перегнать с f8 на a8. Конь делает это по букве W: e5, d7, c5, b7. В варианте с диаграммы 1.♗h7 ♔e8 2.♘e5 ♔f8 3.♘d7+ начинает оттеснение, а мат ставит 16.♗e4#.",
+    "tips": [
+     [
+      "Если матуете вы",
+      [
+       "Выучите путь коня буквой W",
+       "Конь и слон дополняют друг друга по цвету полей",
+       "Помните о правиле 50 ходов"
+      ]
+     ],
+     [
+      "Если защищаетесь",
+      [
+       "Бегите в угол не того цвета",
+       "Пусть соперник докажет, что знает технику"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ат пен пілдің W-маневрі",
+    "category": "Мат",
+    "idea": "Ат пен піл жалғыз патшаға мат қоя алады, бірақ тек пілдің түсіндегі бұрышта.",
+    "body": "Ақтардың пілі ақ шаршылармен жүреді, сондықтан қара патшаны f8-ден a8-ге қуу керек. Ат мұны W әрпімен жасайды: e5, d7, c5, b7. Диаграммадағы нұсқада 1.♗h7 ♔e8 2.♘e5 ♔f8 3.♘d7+ қысымды бастайды, ал матты 16.♗e4# қояды.",
+    "tips": [
+     [
+      "Мат қойсаң",
+      [
+       "Аттың W жолын жатқа біл",
+       "Ат пен піл шаршы түстері бойынша бірін-бірі толықтырады",
+       "50 жүріс ережесін ұмытпа"
+      ]
+     ],
+     [
+      "Қорғансаң",
+      [
+       "Басқа түсті бұрышқа қаш",
+       "Қарсылас техниканы білетінін дәлелдесін"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·1",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h1",
+     "c1"
+    ]
+   ],
+   "marks": [
+    "b2",
+    "c5"
+   ],
+   "en": {
+    "title": "Zugzwang",
+    "category": "Endgame",
+    "idea": "Sometimes the side to move would love to pass, but every move makes things worse.",
+    "body": "With White to move, 1.♕c1! pins the knight on b2, and Black's king has no squares. Black is in zugzwang: every move hurts. After 1...c4 2.♖xc4 a1=♕ 3.♕xa1# it's over, and the other moves lose too.",
+    "tips": [
+     [
+      "When you set it up",
+      [
+       "Take away moves, not material",
+       "Ask what the opponent can still play"
+      ]
+     ],
+     [
+      "When you're in it",
+      [
+       "Keep a spare pawn move in reserve",
+       "Look for the move that hurts least"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Цугцванг",
+    "category": "Эндшпиль",
+    "idea": "Иногда стороне, чей ход, хочется пропустить его, но любой ход только ухудшает дело.",
+    "body": "Ход белых: 1.♕c1! связывает коня на b2, а у чёрного короля нет полей. Чёрные в цугцванге: любой ход вредит. После 1...c4 2.♖xc4 a1=♕ 3.♕xa1# всё кончено, и остальные ходы тоже проигрывают.",
+    "tips": [
+     [
+      "Если создаёте вы",
+      [
+       "Отнимайте ходы, а не материал",
+       "Спросите, что сопернику ещё можно сыграть"
+      ]
+     ],
+     [
+      "Если попали вы",
+      [
+       "Держите в запасе свободный ход пешкой",
+       "Ищите ход, который вредит меньше всего"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Цугцванг",
+    "category": "Эндшпиль",
+    "idea": "Кейде жүріс кезегі келген тарап оны өткізгісі келеді, бірақ кез келген жүріс жағдайды нашарлатады.",
+    "body": "Ақтардың жүрісі: 1.♕c1! b2-дегі атты байлайды, ал қара патшаның баратын шаршысы жоқ. Қаралар цугцвангта: кез келген жүріс зиян. 1...c4 2.♖xc4 a1=♕ 3.♕xa1#-тен кейін бәрі бітті, басқа жүрістер де ұтылады.",
+    "tips": [
+     [
+      "Оны өзің құрсаң",
+      [
+       "Материалды емес, жүрістерді тартып ал",
+       "Қарсыласта әлі қандай жүріс бар екенін сұра"
+      ]
+     ],
+     [
+      "Оған өзің түссең",
+      [
+       "Пешканың бос жүрісін қорда ұста",
+       "Ең аз зиян келтіретін жүрісті ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "G1·4",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "b3",
+     "c2"
+    ]
+   ],
+   "marks": [
+    "f5",
+    "d3"
+   ],
+   "en": {
+    "title": "Principle of One Diagonal",
+    "category": "Endgame",
+    "idea": "A bishop guarding two jobs from one diagonal is safe. Split between two diagonals, it can be overloaded.",
+    "body": "With White to move, 1.♗c2! takes the b1–h7 diagonal: from there it guards f5 and stops the d-pawn on d3, and the a-pawn runs. White is winning. With Black to move, 1...d3! comes first, and the bishop on b3 can't stop both pawns, so Black wins.",
+    "tips": [
+     [
+      "With the bishop",
+      [
+       "Find one diagonal that does every job",
+       "Don't leave it where it can be chased"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Push the pawn that leaves its diagonal",
+       "Make it guard two lines at once"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Принцип одной диагонали",
+    "category": "Эндшпиль",
+    "idea": "Слон, решающий две задачи с одной диагонали, надёжен. Разрываясь между двумя, он перегружается.",
+    "body": "Ход белых: 1.♗c2! занимает диагональ b1–h7: отсюда он защищает f5 и останавливает пешку d на d3, а пешка a бежит вперёд. Белые выигрывают. Ход чёрных: первым идёт 1...d3!, слон на b3 не держит обе пешки, и выигрывают чёрные.",
+    "tips": [
+     [
+      "Если у вас слон",
+      [
+       "Найдите одну диагональ для всех задач",
+       "Не ставьте его туда, откуда его прогонят"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Двигайте пешку, которая уходит с его диагонали",
+       "Заставьте его стеречь две линии сразу"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Бір диагональ қағидасы",
+    "category": "Эндшпиль",
+    "idea": "Бір диагональдан екі міндетті атқаратын піл сенімді. Екі диагональға бөлінсе, ол шамадан тыс жүктеледі.",
+    "body": "Ақтардың жүрісі: 1.♗c2! b1–h7 диагоналін алады: ол жерден f5-ті қорғап, d пешкасын d3-те тоқтатады, ал a пешкасы алға жүгіреді. Ақтар ұтады. Қаралардың жүрісі: алдымен 1...d3!, b3-тегі піл екі пешканы да ұстай алмайды, қаралар ұтады.",
+    "tips": [
+     [
+      "Піл сенде болса",
+      [
+       "Барлық міндетке бір диагональ тап",
+       "Оны қуып жіберетін жерге қойма"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Оның диагоналінен шығатын пешканы жылжыт",
+       "Оны екі сызықты бірден күзетуге мәжбүрле"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "G1·6",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "b6",
+     "b7"
+    ]
+   ],
+   "marks": [
+    "b8"
+   ],
+   "en": {
+    "title": "Centurini Position",
+    "category": "Endgame",
+    "idea": "With same-coloured bishops, a pawn on the seventh wins, but only if you stop the bishop sacrifice.",
+    "body": "White plays 1.b7. Black's bishop watches b8 and waits to give itself up for the pawn. White's bishop has to cut that diagonal at the right moment. In the line from the diagram, the bishop goes round to e3, and 14.♗e3! ♗xe3 15.b8=♕+ wins.",
+    "tips": [
+     [
+      "With the pawn",
+      [
+       "Block the bishop's path to b8",
+       "Use your king to shield the pawn"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep your bishop on both diagonals to b8",
+       "Hold out until they show the technique"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Позиция Чентурини",
+    "category": "Эндшпиль",
+    "idea": "В эндшпиле одноцветных слонов пешка на седьмой выигрывает, если не дать сопернику отдать слона за неё.",
+    "body": "Белые играют 1.b7. Чёрный слон следит за b8 и ждёт момента отдать себя за пешку. Белому слону нужно вовремя перекрыть эту диагональ. В варианте с диаграммы слон обходит на e3, и 14.♗e3! ♗xe3 15.b8=♕+ выигрывает.",
+    "tips": [
+     [
+      "Если у вас пешка",
+      [
+       "Перекройте слону путь к b8",
+       "Прикрывайте пешку королём"
+      ]
+     ],
+     [
+      "Против неё",
+      [
+       "Держите слона на обеих диагоналях к b8",
+       "Держитесь, пока соперник не покажет технику"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Чентурини позициясы",
+    "category": "Эндшпиль",
+    "idea": "Бір түсті пілдер эндшпилінде жетінші қатардағы пешка ұтады, бірақ қарсылас пілін оған құрбан етпесе ғана.",
+    "body": "Ақтар 1.b7 ойнайды. Қара піл b8-ді бақылап, өзін пешкаға беретін сәтті күтеді. Ақ піл ол диагональды дер кезінде кесуі керек. Диаграммадағы нұсқада піл e3-ке айналып барады, сосын 14.♗e3! ♗xe3 15.b8=♕+ ұтады.",
+    "tips": [
+     [
+      "Пешка сенде болса",
+      [
+       "Пілдің b8-ге жолын жап",
+       "Пешканы патшамен қалқала"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Піліңді b8-ге апаратын екі диагональда да ұста",
+       "Қарсылас техниканы көрсеткенше шыда"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·4",
+   "hero": "king",
+   "arrows": [
+    [
+     "d5",
+     "e4"
+    ],
+    [
+     "e4",
+     "d4"
+    ],
+    [
+     "d4",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "d5"
+   ],
+   "en": {
+    "title": "Triangulation",
+    "category": "Endgame",
+    "idea": "A king that walks a triangle wastes one move and hands the turn to the opponent.",
+    "body": "White would win at once if it were Black to move, because Black's king would have to give ground. So White walks a triangle: 1.♔e4 ♔e6 2.♔d4 ♔d7 3.♔d5. We're back where we started, but now Black must move, and White's king gets in.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Find the squares the enemy king can't mirror",
+       "Check who should be to move"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep enough room to follow the king",
+       "Look for a spare pawn move"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Треугольник",
+    "category": "Эндшпиль",
+    "idea": "Король, обходящий треугольник, теряет один ход и передаёт очередь сопернику.",
+    "body": "Белые выиграли бы сразу, если бы ход был за чёрными: их королю пришлось бы уступить поле. Поэтому белые обходят треугольник: 1.♔e4 ♔e6 2.♔d4 ♔d7 3.♔d5. Позиция та же, но теперь ходить чёрным, и белый король прорывается.",
+    "tips": [
+     [
+      "Если применяете вы",
+      [
+       "Найдите поля, которые король соперника не может повторить",
+       "Проверьте, чей ход нужен"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Оставляйте себе место, чтобы следовать за королём",
+       "Ищите запасной ход пешкой"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Үшбұрыш",
+    "category": "Эндшпиль",
+    "idea": "Үшбұрышпен жүрген патша бір жүрісті жоғалтып, кезекті қарсыласқа береді.",
+    "body": "Жүріс қараларда болса, ақтар бірден ұтар еді: қара патша шаршысын беруге мәжбүр болар еді. Сондықтан ақтар үшбұрышпен жүреді: 1.♔e4 ♔e6 2.♔d4 ♔d7 3.♔d5. Позиция сол, бірақ енді жүріс қараларда, ақ патша ішке кіреді.",
+    "tips": [
+     [
+      "Өзің қолдансаң",
+      [
+       "Қарсылас патшасы қайталай алмайтын шаршыларды тап",
+       "Жүріс кімде болуы керек екенін тексер"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаның соңынан жүретін орын қалдыр",
+       "Пешканың қосалқы жүрісін ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·5",
+   "hero": "king",
+   "arrows": [
+    [
+     "c5",
+     "d6"
+    ]
+   ],
+   "marks": [
+    "c8"
+   ],
+   "en": {
+    "title": "Outflanking",
+    "category": "Endgame",
+    "idea": "When kings face each other, stepping to the side lets your king slip past.",
+    "body": "Black's king has just moved from c7 to b7. White's king goes round it: 1.♔d6 ♔c8 2.♔c6 ♔b8 3.♔d7. Black's king is pushed aside, and the c-pawn walks to c8.",
+    "tips": [
+     [
+      "When you outflank",
+      [
+       "Step to the side, then forward",
+       "Keep the opposition when you need it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Stay in front of the pawn",
+       "Take the opposition back at once"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Обход",
+    "category": "Эндшпиль",
+    "idea": "Когда короли стоят друг против друга, шаг в сторону позволяет своему королю пройти мимо.",
+    "body": "Чёрный король только что ушёл с c7 на b7. Белый король обходит его: 1.♔d6 ♔c8 2.♔c6 ♔b8 3.♔d7. Чёрного короля оттеснили, и пешка c идёт на c8.",
+    "tips": [
+     [
+      "Если обходите вы",
+      [
+       "Шаг в сторону, затем вперёд",
+       "Берите оппозицию, когда она нужна"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Стойте перед пешкой",
+       "Сразу возвращайте оппозицию"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Айналып өту",
+    "category": "Эндшпиль",
+    "idea": "Патшалар бетпе-бет тұрғанда, бүйірге бір қадам өз патшаңды өткізіп жібереді.",
+    "body": "Қара патша жаңа ғана c7-ден b7-ге кетті. Ақ патша оны айналып өтеді: 1.♔d6 ♔c8 2.♔c6 ♔b8 3.♔d7. Қара патша ығыстырылды, c пешкасы c8-ге жүреді.",
+    "tips": [
+     [
+      "Айналып өтсең",
+      [
+       "Алдымен бүйірге, сосын алға",
+       "Керек кезде оппозицияны ал"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Пешканың алдында тұр",
+       "Оппозицияны бірден қайтар"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·8",
+   "hero": "king",
+   "arrows": [
+    [
+     "d6",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "h7"
+   ],
+   "en": {
+    "title": "Shouldering",
+    "category": "Endgame",
+    "idea": "One king uses its body to keep the other king away from the key squares.",
+    "body": "White wants to take the h7-pawn and queen. Black's king wants to reach the corner first. With White to move, 1.♔e5 ♔g4 2.♔f6 ♔h5 3.♔g7 ♔g5 4.♔xh7 ♔f6 5.♔g8 keeps Black's king out, and the pawn queens. With Black to move, 1...♔g4 gets there first and it's a draw.",
+    "tips": [
+     [
+      "When you shoulder",
+      [
+       "Walk between the enemy king and its target",
+       "Take the route it would want"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Head for the key square straight away",
+       "Count the moves for both kings"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Отталкивание плечом",
+    "category": "Эндшпиль",
+    "idea": "Один король своим телом не подпускает другого к важным полям.",
+    "body": "Белые хотят взять пешку h7 и провести ферзя. Чёрный король хочет первым добраться до угла. Ход белых: 1.♔e5 ♔g4 2.♔f6 ♔h5 3.♔g7 ♔g5 4.♔xh7 ♔f6 5.♔g8 не пускает чёрного короля, и пешка проходит. Ход чёрных: 1...♔g4 успевает первым, и это ничья.",
+    "tips": [
+     [
+      "Если отталкиваете вы",
+      [
+       "Идите между королём соперника и его целью",
+       "Занимайте путь, нужный ему"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Сразу идите к ключевому полю",
+       "Считайте ходы обоих королей"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Иықпен ығыстыру",
+    "category": "Эндшпиль",
+    "idea": "Бір патша өз денесімен екінші патшаны маңызды шаршыларға жолатпайды.",
+    "body": "Ақтар h7 пешкасын алып, уәзір шығарғысы келеді. Қара патша бұрышқа бірінші жеткісі келеді. Ақтардың жүрісі: 1.♔e5 ♔g4 2.♔f6 ♔h5 3.♔g7 ♔g5 4.♔xh7 ♔f6 5.♔g8 қара патшаны жолатпайды, пешка уәзірге айналады. Қаралардың жүрісі: 1...♔g4 бірінші жетеді, тең ойын.",
+    "tips": [
+     [
+      "Ығыстырсаң",
+      [
+       "Қарсылас патшасы мен оның мақсатының арасымен жүр",
+       "Оған керек жолды өзің ал"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Негізгі шаршыға бірден бет ал",
+       "Екі патшаның жүрістерін сана"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
