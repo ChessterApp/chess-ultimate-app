@@ -12,7 +12,7 @@ const SECTIONS = [
   'play', 'coach', 'games', 'editor', 'leaderboard', 'tournaments',
   'learn/[courseSlug]', 'learn/[courseSlug]/[lessonSlug]',
   'shop', 'coins', 'companion', 'cup', 'legion', 'avatar', 'review', 'opponent',
-  'dashboard', 'learn', 'puzzle', 'profile', 'settings', 'database', 'game', 'position',
+  'dashboard', 'learn', 'puzzle', 'profile', 'settings', 'database', 'game', 'position', 'cards',
 ]
 
 // Layouts with a server guard: a same-segment loading.tsx can't cover them, so

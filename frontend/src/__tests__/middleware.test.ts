@@ -197,3 +197,36 @@ describe('middleware public routes (T0b)', () => {
     expect(res!.headers.get('location')).toContain('/sign-in');
   });
 });
+
+// /cards is a Chess Empire surface gated exactly like /coins, /cup, /legion and /shop:
+// not a public route, so the apex requires a session; tenant hosts (chess-empire) pass through.
+describe('middleware CE-only pages', () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.restoreAllMocks();
+  });
+
+  it.each(['/coins', '/cup', '/legion', '/shop', '/cards'])('apex %s without session redirects to sign-in', async (path) => {
+    const middleware = (await import('../middleware')).default;
+    const req = makeRequest(`https://chesster.io${path}`, { host: 'chesster.io' });
+    const event = { waitUntil: () => {} } as unknown as Parameters<typeof middleware>[1];
+    const res = await middleware(req, event);
+
+    expect(res!.status).toBe(307);
+    expect(res!.headers.get('location')).toContain('/sign-in');
+  });
+
+  it.each(['chess-empire.chesster.io', 'staging-ce.chesster.io'])('%s/cards passes through like /coins', async (host) => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ id: 'ce-org', slug: 'chess-empire' }),
+    }) as unknown as typeof fetch;
+    const middleware = (await import('../middleware')).default;
+    const event = { waitUntil: () => {} } as unknown as Parameters<typeof middleware>[1];
+    for (const path of ['/coins', '/cards']) {
+      const res = await middleware(makeRequest(`https://${host}${path}`, { host }), event);
+      expect(res!.status, path).toBe(200);
+      expect(res!.headers.get('x-org-slug'), path).toBe('chess-empire');
+    }
+  });
+});

@@ -3986,5 +3986,23 @@
     "games": "Мини-ойын",
     "coach": "Тренер",
     "learn": "Оқыту"
+  },
+  "patternCards": {
+    "title": "Паттерн карталары",
+    "subtitle": "Chess Empire-дің барлық паттерні — Ivory-ден Noir-ға дейін. Картаны аудару үшін басыңыз.",
+    "language": "Карта тілі",
+    "levelFilter": "Деңгей бойынша сүзу",
+    "hint": "Картаны аудару үшін басыңыз немесе Enter пернесін басыңыз.",
+    "empty": "Әзірге мұнда карта жоқ.",
+    "showingFront": "Беті. Сыртын көру үшін басыңыз.",
+    "showingBack": "Сырты. Бетін көру үшін басыңыз.",
+    "boardLabel": "Позиция: {title}",
+    "levels": {
+      "all": "Барлығы",
+      "ivory": "Ivory",
+      "gold": "Gold",
+      "royal": "Royal",
+      "noir": "Noir"
+    }
   }
 }

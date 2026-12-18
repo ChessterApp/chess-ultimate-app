@@ -3986,5 +3986,23 @@
     "games": "Games",
     "coach": "Coach",
     "learn": "Learn"
+  },
+  "patternCards": {
+    "title": "Pattern cards",
+    "subtitle": "Every Chess Empire pattern, from Ivory to Noir. Tap a card to turn it over.",
+    "language": "Card language",
+    "levelFilter": "Filter by level",
+    "hint": "Tap or press Enter to flip a card.",
+    "empty": "No cards here yet.",
+    "showingFront": "Front side. Press to show the back.",
+    "showingBack": "Back side. Press to show the front.",
+    "boardLabel": "Position for {title}",
+    "levels": {
+      "all": "All",
+      "ivory": "Ivory",
+      "gold": "Gold",
+      "royal": "Royal",
+      "noir": "Noir"
+    }
   }
 }

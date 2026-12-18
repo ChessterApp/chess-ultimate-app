@@ -17,7 +17,7 @@ import LanguageRow from './LanguageRow'
 import AvatarUpload from './AvatarUpload'
 import IdlePrefetch from '@/components/IdlePrefetch'
 import { useHydrated } from '@/hooks/useHydrated'
-import { ChevronRight, Coins, Crown, Link2, LogOut, Medal, Palette, Settings, Shield, ShoppingBag, Trophy, User, UserCog } from 'lucide-react'
+import { ChevronRight, Coins, Crown, Layers, Link2, LogOut, Medal, Palette, Settings, Shield, ShoppingBag, Trophy, User, UserCog } from 'lucide-react'
 import { getDisplayName } from '@/lib/displayName'
 import type { CEAchievement } from '@/lib/chess-empire-client'
 import type { GamificationProfile } from '@/lib/gamification/profile'
@@ -33,7 +33,7 @@ function rankName(
   return rank.name_en
 }
 
-const LINKED_DESTINATIONS = ['/avatar', '/shop', '/legion', '/cup'] as const
+const LINKED_DESTINATIONS = ['/avatar', '/shop', '/legion', '/cup', '/cards'] as const
 
 export default function ProfilePage() {
   const { user, isLoaded } = useUser()
@@ -266,6 +266,17 @@ export default function ProfilePage() {
                 <div className="font-semibold text-gray-900">{t('gamification.cup.title')}</div>
               </Link>
             </div>
+
+            {/* Pattern-card deck */}
+            <Link
+              href="/cards"
+              data-ce-card
+              className="flex items-center gap-3 bg-white rounded-2xl shadow-md p-6 hover:bg-gray-50 transition-colors"
+            >
+              <Layers className="h-8 w-8 text-brand-600" aria-hidden />
+              <div className="flex-1 font-semibold text-gray-900">{t('patternCards.title')}</div>
+              <ChevronRight className="h-5 w-5 text-gray-400" aria-hidden />
+            </Link>
 
             {/* Trophy case — «Зал славы» (§7.4) */}
             <div data-ce-card className="bg-white rounded-2xl shadow-md p-6">

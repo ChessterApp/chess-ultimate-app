@@ -25,6 +25,7 @@ describe('screen routes', () => {
     ['/legion', '/profile'],
     ['/cup', '/profile'],
     ['/coins', '/shop'],
+    ['/cards', '/profile'],
     ['/leaderboard', '/dashboard'],
     ['/learn/openings', '/learn'],
     ['/learn/openings/italian', '/learn/openings'],
@@ -47,7 +48,7 @@ describe('screen routes', () => {
   it('every title key exists in en, ru and kz', () => {
     const paths = [...TAB_ROOTS, '/games/puzzlerush', '/games/tug-of-war', '/games/wheel', '/puzzle', '/database',
       '/editor', '/analyze', '/opponent', '/review', '/settings', '/profile', '/leaderboard', '/shop', '/avatar',
-      '/legion', '/cup', '/coins', '/tournaments', '/dashboard/analysis'];
+      '/legion', '/cup', '/coins', '/cards', '/tournaments', '/dashboard/analysis'];
     for (const path of paths) {
       const key = screenTitleKey(path);
       expect(key, path).toBeTruthy();

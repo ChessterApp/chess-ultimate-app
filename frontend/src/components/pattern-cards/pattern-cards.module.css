@@ -1,0 +1,374 @@
+/* Hallmark · component: flip card · genre: editorial · theme: Chess Empire brandbook (burgundy #5F192B, gold #C2A580)
+ * states: default · hover · focus · active · flipped · reduced-motion
+ * Port of the approved print template (ce-cards-project/scripts/render_cards.py): sizes are the
+ * 630px print card scaled with container units, floored so phone text stays readable.
+ */
+
+.card {
+  --burgundy: #5f192b;
+  --burgundy-deep: #42111d;
+  --gold: #c2a580;
+  --noir: #101211;
+  --card-display: 'Chess Empire Heading', 'Chess Empire Sans', system-ui, sans-serif;
+  --card-body: 'Chess Empire Sans', system-ui, sans-serif;
+  --dur-flip: 600ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  container-type: inline-size;
+  perspective: 1600px;
+  border-radius: 4.4cqw;
+  cursor: pointer;
+  font-family: var(--card-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Per-level colourways (render_cards.py BG / BACK / INK / TXT / BODY / BOARD). */
+.card[data-level='noir'] {
+  --bg: radial-gradient(120% 70% at 50% 35%, var(--burgundy-deep), var(--noir) 70%);
+  --back: var(--noir);
+  --ink: var(--gold);
+  --txt: #fff;
+  --bodyc: #e2dcd6;
+  --sq-light: #e6dfd6;
+  --sq-dark: #a88d6e;
+  --arrow: #5f192bcc;
+  --ring: var(--gold);
+}
+.card[data-level='royal'] {
+  --bg: radial-gradient(120% 75% at 50% 35%, #7a2338, var(--burgundy) 45%, var(--burgundy-deep) 100%);
+  --back: #4d1423;
+  --ink: var(--gold);
+  --txt: #fff;
+  --bodyc: #e2dcd6;
+  --sq-light: #e6dfd6;
+  --sq-dark: #a88d6e;
+  --arrow: #c2a580dd;
+  --ring: var(--gold);
+}
+.card[data-level='gold'] {
+  --bg: radial-gradient(120% 75% at 50% 35%, #e6d2b0, var(--gold) 48%, #9c8160 100%);
+  --back: #cfb895;
+  --ink: var(--burgundy);
+  --txt: #2a0d15;
+  --bodyc: #3a1a22;
+  --sq-light: #f2eadc;
+  --sq-dark: #8c6d4f;
+  --arrow: #5f192bcc;
+  --ring: var(--burgundy);
+}
+.card[data-level='ivory'] {
+  --bg: radial-gradient(120% 75% at 50% 35%, #fff, #f6f4f1 50%, #ebebeb 100%);
+  --back: #fff;
+  --ink: var(--burgundy);
+  --txt: var(--noir);
+  --bodyc: #3b3436;
+  --sq-light: #ebebeb;
+  --sq-dark: #a88d6e;
+  --arrow: #5f192bcc;
+  --ring: var(--burgundy);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--brand-600, var(--burgundy));
+  outline-offset: 4px;
+}
+
+.inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-flip) var(--ease-in-out);
+}
+.card[data-flipped='true'] .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4.4cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 6px 20px rgb(16 18 17 / 0.16);
+  color: var(--txt);
+  transition: box-shadow 200ms var(--ease-in-out);
+}
+@media (hover: hover) {
+  .card:hover .face {
+    box-shadow: 0 10px 28px rgb(16 18 17 / 0.24);
+  }
+}
+.card[data-level='ivory'] .face::after {
+  content: '';
+  position: absolute;
+  inset: 2.9cqw;
+  border: 1.5px solid var(--gold);
+  border-radius: 2.5cqw;
+  pointer-events: none;
+}
+
+/* ── Front ─────────────────────────────────────────── */
+.front {
+  aspect-ratio: 630 / 880;
+  display: flex;
+  flex-direction: column;
+  padding: 7.3cqw 8.9cqw 9.5cqw;
+  background: var(--bg);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.crest {
+  width: 5.4cqw;
+  margin-top: 1.6cqw;
+  color: var(--ink);
+}
+.code {
+  font-family: var(--card-display);
+  font-weight: 400;
+  font-size: 5.4cqw;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.code small,
+.hd span small {
+  font-family: var(--card-body);
+  font-weight: 700;
+  font-size: 0.6em;
+  letter-spacing: 0.02em;
+  margin-left: 2px;
+}
+.hero {
+  flex: none;
+  width: 40cqw;
+  height: 40cqw;
+  margin: 12cqw auto 8cqw;
+  color: var(--ink);
+}
+.rule {
+  height: 1px;
+  background: var(--ink);
+  margin-top: auto;
+}
+.card[data-level='ivory'] .rule {
+  height: 2px;
+  background: var(--gold);
+}
+.title {
+  font-family: var(--card-display);
+  font-weight: 300;
+  font-style: normal;
+  font-size: max(22px, 6.6cqw);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin-top: 4.5cqw;
+  min-height: 2.24em;
+  overflow-wrap: anywhere;
+}
+.card[data-lang='kk'] .title,
+.card[data-lang='kk'] .backTitle {
+  font-weight: 400;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 4cqw;
+}
+.cat {
+  font-size: max(11px, 2.4cqw);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+}
+.crowns {
+  display: flex;
+  gap: 0.6cqw;
+  color: var(--ink);
+}
+.crownOn,
+.crownOff {
+  width: max(14px, 3.6cqw);
+}
+.crownOff {
+  opacity: 0.3;
+}
+
+/* ── Back ──────────────────────────────────────────── */
+.back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: max(18px, 7cqw) max(18px, 7.6cqw);
+  background: var(--back);
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.backTitle {
+  font-family: var(--card-display);
+  font-weight: 300;
+  font-size: max(17px, 3.8cqw);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.hd span {
+  font-family: var(--card-display);
+  color: var(--ink);
+  font-size: max(17px, 3.8cqw);
+  white-space: nowrap;
+}
+.board {
+  width: min(100%, 380px);
+  margin: 0 auto 14px;
+}
+.board svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.quote {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 4px 0 18px;
+  padding: 24px 8px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+}
+.quoteCrest {
+  width: 26px;
+  margin: 0 auto 18px;
+  color: var(--ink);
+}
+.quote q {
+  display: block;
+  font-family: var(--card-display);
+  font-weight: 300;
+  font-style: normal;
+  font-size: max(20px, 4.8cqw);
+  line-height: 1.25;
+  quotes: '\201C' '\201D';
+}
+.card[data-lang='ru'] .quote q,
+.card[data-lang='kk'] .quote q {
+  quotes: '\00AB' '\00BB';
+}
+.card[data-lang='kk'] .quote q {
+  font-weight: 400;
+}
+.idea {
+  font-family: var(--card-display);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.body {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--bodyc);
+  margin-bottom: 12px;
+}
+.lab {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.back ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rep {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  padding-top: 10px;
+}
+.rep li {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--bodyc);
+}
+.rep b {
+  color: var(--ink);
+  font-weight: 500;
+  min-width: 52px;
+}
+.tips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  padding-top: 12px;
+}
+.tips li {
+  font-size: 14px;
+  line-height: 1.35;
+  padding-left: 13px;
+  position: relative;
+  margin-bottom: 5px;
+  color: var(--bodyc);
+}
+.tips li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.idea,
+.body,
+.tips li,
+.rep li {
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 330px) {
+  .tips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+/* Reduced motion: no rotation, the faces crossfade. */
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .card[data-flipped='true'] .inner {
+    transform: none;
+    transition: none;
+  }
+  .back {
+    transform: none;
+  }
+  .face {
+    transition: opacity 150ms linear, visibility 150ms linear;
+  }
+  .card[data-flipped='true'] .front,
+  .card[data-flipped='false'] .back {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

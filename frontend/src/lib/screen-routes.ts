@@ -29,6 +29,7 @@ const PARENTS: Record<string, string> = {
   '/legion': '/profile',
   '/cup': '/profile',
   '/coins': '/shop',
+  '/cards': '/profile',
 };
 
 /** Detail screens whose path parent is not a page of its own. */
@@ -67,6 +68,7 @@ const TITLES: Record<string, string> = Object.fromEntries([
   ['/legion', 'gamification.legion.title'],
   ['/cup', 'gamification.cup.title'],
   ['/coins', 'gamification.coins'],
+  ['/cards', 'patternCards.title'],
   ['/tournaments', 'ceTournaments.title'],
 ]);
 
