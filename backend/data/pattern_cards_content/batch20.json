@@ -1,0 +1,321 @@
+{
+ "_note": "Batch 20: last 4 Noir cards (J3·8, J4·5, J4·6, J5·11). Our own wording. Boards checked vs originals; each mate is the only mate in one.",
+ "cards": [
+  {
+   "card_id": "J3·8",
+   "hero": "rook",
+   "arrows": [
+    [
+     "b7",
+     "g7"
+    ]
+   ],
+   "marks": [
+    "h7"
+   ],
+   "en": {
+    "title": "Blind Swine Mate",
+    "category": "Checkmate",
+    "idea": "Two rooks on the seventh shut a king in on its back rank.",
+    "body": "1.♖bg7# — the b7-rook moves next to the king, and the h7-rook guards it. The g7-rook covers f7, the h7-rook covers h8, and Black's own rook blocks f8. Two rooks on the seventh are nicknamed \"blind pigs\" because they eat whatever stands on that rank. David Janowski gave the mate its name.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Get both rooks to the seventh",
+       "One rook checks, the other guards it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't let both enemy rooks reach your second rank",
+       "Trade one rook off early"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат «слепых свиней»",
+    "category": "Мат",
+    "idea": "Две ладьи на седьмой горизонтали запирают короля на последней линии.",
+    "body": "1.♖bg7# — ладья b7 встаёт рядом с королём, а ладья h7 её защищает. Ладья g7 держит f7, ладья h7 — h8, а f8 занимает ладья самих чёрных. Две ладьи на седьмой горизонтали прозвали «слепыми свиньями»: они съедают всё, что стоит на этой линии. Название мату дал Давид Яновский.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Сдвойте ладьи на седьмой горизонтали",
+       "Одна ладья шахует, другая её защищает"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не пускайте обе ладьи соперника на свою вторую горизонталь",
+       "Разменяйте одну из ладей заранее"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "«Соқыр шошқалар» маты",
+    "category": "Мат",
+    "idea": "Жетінші көлденеңдегі екі тура патшаны соңғы сызығында қамайды.",
+    "body": "1.♖bg7# — b7-дегі тура патшаның қасына барады, ал h7-дегі тура оны қорғайды. g7-дегі тура f7-ні, h7-дегі тура h8-ді бақылайды, ал f8-де қаралардың өз турасы тұр. Жетінші көлденеңдегі екі тураны «соқыр шошқалар» деп атаған: олар сол сызықтағының бәрін жеп қояды. Матқа атты Давид Яновский берген.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Тураларыңды жетінші көлденеңде қосарла",
+       "Бір тура шах береді, екіншісі оны қорғайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Қарсыластың екі турасын да екінші көлденеңіңе жіберме",
+       "Тураның біреуін ертерек айырбаста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J4·5",
+   "hero": "queen",
+   "arrows": [
+    [
+     "a5",
+     "e5"
+    ]
+   ],
+   "marks": [
+    "g5"
+   ],
+   "en": {
+    "title": "Triangle Mate",
+    "category": "Checkmate",
+    "idea": "Queen, rook and enemy king form a triangle, and the king has nowhere to go.",
+    "body": "1.♕e5# — the queen lands next to the king, and the g5-rook guards it along the fifth rank. The queen covers e6, e7 and f5, the rook covers g6 and g7, and Black's own pawn blocks f7. Draw lines between queen, rook and king and you get the triangle that gives the mate its name.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Put the queen next to the king, guarded by the rook",
+       "Let the rook cut off one side"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep your pawns from boxing in your king",
+       "Watch queen and rook lined up on one rank"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат треугольником",
+    "category": "Мат",
+    "idea": "Ферзь, ладья и король соперника образуют треугольник, и королю некуда идти.",
+    "body": "1.♕e5# — ферзь встаёт рядом с королём, а ладья g5 защищает его по пятой горизонтали. Ферзь держит e6, e7 и f5, ладья — g6 и g7, а f7 занимает пешка самих чёрных. Соедините линиями ферзя, ладью и короля, и получится треугольник, давший мату название.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Поставьте ферзя рядом с королём под защитой ладьи",
+       "Пусть ладья отрежет одну сторону"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не давайте своим пешкам запереть короля",
+       "Следите за ферзём и ладьёй на одной горизонтали"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Үшбұрыш маты",
+    "category": "Мат",
+    "idea": "Уәзір, тура және қарсылас патшасы үшбұрыш құрайды, патшаға баратын жер жоқ.",
+    "body": "1.♕e5# — уәзір патшаның қасына барады, ал g5-тегі тура оны бесінші көлденең бойымен қорғайды. Уәзір e6, e7 және f5-ті, тура g6 пен g7-ні бақылайды, ал f7-де қаралардың өз пешкасы тұр. Уәзірді, тураны және патшаны сызықпен қоссаң, матқа ат берген үшбұрыш шығады.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Уәзірді тура қорғап тұрған күйде патшаның қасына қой",
+       "Тура бір жағын кесіп тастасын"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Өз пешкаларың патшаңды қамап тастамасын",
+       "Бір көлденеңдегі уәзір мен тураны бақыла"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J4·6",
+   "hero": "queen",
+   "arrows": [
+    [
+     "b8",
+     "g8"
+    ]
+   ],
+   "marks": [
+    "f7"
+   ],
+   "en": {
+    "title": "Max Lange's Mate",
+    "category": "Checkmate",
+    "idea": "Queen and bishop break through a castled king whose pawn cover is weak.",
+    "body": "1.♕g8# — the queen checks from the square next to the king, and the f7-bishop guards it. The queen covers h8, the bishop covers g6, and Black's own pawns on g7 and h6 take the last squares. The mate is named after Max Lange (1832–1899), a German master who wrote widely about chess.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Aim the bishop at the square in front of the king",
+       "Bring the queen in behind it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Think twice before you push ...h6 or ...g6",
+       "Keep a piece guarding the back rank"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Макса Ланге",
+    "category": "Мат",
+    "idea": "Ферзь и слон прорываются к рокированному королю с ослабленным пешечным прикрытием.",
+    "body": "1.♕g8# — ферзь шахует с поля рядом с королём, а слон f7 его защищает. Ферзь держит h8, слон — g6, а пешки чёрных на g7 и h6 забирают последние поля. Мат назван в честь Макса Ланге (1832–1899), немецкого мастера и плодовитого шахматного автора.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Нацельте слона на поле перед королём",
+       "Подведите ферзя следом"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Подумайте дважды, прежде чем играть ...h6 или ...g6",
+       "Оставьте фигуру для защиты последней горизонтали"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Макс Ланге маты",
+    "category": "Мат",
+    "idea": "Уәзір мен піл пешка қалқаны әлсіреген рокировкадағы патшаға жол ашады.",
+    "body": "1.♕g8# — уәзір патшаның қасындағы шаршыдан шах береді, ал f7-дегі піл оны қорғайды. Уәзір h8-ді, піл g6-ны бақылайды, ал g7 мен h6-дағы қаралардың өз пешкалары соңғы шаршыларды алады. Мат неміс шебері әрі шахмат туралы көп жазған автор Макс Лангенің (1832–1899) атымен аталған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Пілді патшаның алдындағы шаршыға бағытта",
+       "Уәзірді соның артынан әкел"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "...h6 не ...g6 жүрмес бұрын екі рет ойлан",
+       "Соңғы көлденеңді қорғайтын фигура қалдыр"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J5·11",
+   "hero": "bishop",
+   "arrows": [
+    [
+     "g4",
+     "e6"
+    ]
+   ],
+   "marks": [
+    "h6"
+   ],
+   "en": {
+    "title": "Balestra Mate",
+    "category": "Checkmate",
+    "idea": "The queen covers the king's squares from a distance, and the bishop gives mate on a free diagonal.",
+    "body": "1.♗e6# — the bishop checks along the e6–g8 diagonal and also covers f7. The h6-queen covers f8 and g7 along one diagonal, and h7 and h8 along the h-file. The bishop isn't guarded, but the king can't reach it. \"Balestra\" is Italian for crossbow, and the crossing lines of queen and bishop look like one.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Let the queen take the escape squares",
+       "Give the check with the bishop from a distance"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't leave your king alone without pawn cover",
+       "Watch for crossing queen and bishop lines"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат «Балестра»",
+    "category": "Мат",
+    "idea": "Ферзь издалека держит поля короля, а слон ставит мат по свободной диагонали.",
+    "body": "1.♗e6# — слон шахует по диагонали e6–g8 и заодно держит f7. Ферзь h6 держит f8 и g7 по диагонали, а h7 и h8 — по вертикали h. Слон не защищён, но король до него не дотянется. «Балестра» по-итальянски — арбалет: скрещённые линии ферзя и слона напоминают его.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Пусть ферзь заберёт поля отступления",
+       "Дайте шах слоном издалека"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не оставляйте короля одного без пешек",
+       "Следите за скрещёнными линиями ферзя и слона"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "«Балестра» маты",
+    "category": "Мат",
+    "idea": "Уәзір патшаның шаршыларын алыстан бақылайды, ал піл бос диагональ бойымен мат қояды.",
+    "body": "1.♗e6# — піл e6–g8 диагоналі бойымен шах береді әрі f7-ні де бақылайды. h6-дағы уәзір f8 пен g7-ні диагональ бойымен, h7 мен h8-ді h тігінен бойымен бақылайды. Піл қорғалмаған, бірақ патша оған жете алмайды. Итальян тілінде «балестра» — арбалет: уәзір мен пілдің қиылысқан сызықтары соған ұқсайды.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Қашатын шаршыларды уәзір алсын",
+       "Шахты пілмен алыстан бер"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңды пешкасыз жалғыз қалдырма",
+       "Уәзір мен пілдің қиылысқан сызықтарын бақыла"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
