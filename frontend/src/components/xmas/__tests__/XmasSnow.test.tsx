@@ -15,6 +15,7 @@ vi.mock('next/dynamic', () => ({
 }));
 
 import XmasSnow from '../XmasSnow';
+import { SNOW_PREF_KEY, writeSnowPref } from '@/lib/xmas';
 
 let reduceMotion = false;
 
@@ -29,6 +30,8 @@ beforeEach(() => {
   site.theme = 'chesster';
   reduceMotion = false;
   sessionStorage.clear();
+  localStorage.clear();
+  localStorage.setItem(SNOW_PREF_KEY, 'on');
   setUrl('');
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: query === '(prefers-reduced-motion: reduce)' && reduceMotion,
@@ -44,7 +47,33 @@ afterEach(() => {
 });
 
 describe('XmasSnow', () => {
-  it('snows white in the window on Chesster', () => {
+  it('is off by default in the window until the user turns it on', () => {
+    localStorage.clear();
+    render(<XmasSnow />);
+    expect(screen.queryByTestId('xmas-snow')).toBeNull();
+    act(() => writeSnowPref(true));
+    expect(screen.getByTestId('xmas-snow')).toBeTruthy();
+    expect(localStorage.getItem(SNOW_PREF_KEY)).toBe('on');
+  });
+
+  it('remembers "on" across reloads and stops when turned off', () => {
+    const { unmount } = render(<XmasSnow />);
+    unmount();
+    render(<XmasSnow />);
+    expect(screen.getByTestId('xmas-snow')).toBeTruthy();
+    act(() => writeSnowPref(false));
+    expect(screen.queryByTestId('xmas-snow')).toBeNull();
+    expect(localStorage.getItem(SNOW_PREF_KEY)).toBeNull();
+  });
+
+  it('?xmas=on previews even with the toggle off', () => {
+    localStorage.clear();
+    setUrl('?xmas=on');
+    render(<XmasSnow />);
+    expect(screen.getByTestId('xmas-snow')).toBeTruthy();
+  });
+
+  it('snows white in the window on Chesster (toggle on)', () => {
     render(<XmasSnow />);
     expect(screen.getByTestId('xmas-snow').getAttribute('data-tint')).toBe('255,255,255');
   });

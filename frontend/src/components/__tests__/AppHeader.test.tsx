@@ -125,6 +125,26 @@ describe('AppHeader chrome', () => {
     expect(screen.getByTestId('lang-switcher')).toBeTruthy();
   });
 
+  it('puts the ❄️ snow toggle directly left of the avatar, tab roots + signed in only', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 20, 12));
+    try {
+      renderAt('/dashboard');
+      const toggle = screen.getByTestId('snow-toggle');
+      expect(toggle.nextElementSibling).toBe(screen.getByTestId('app-header-avatar'));
+      expect(toggle.getAttribute('aria-pressed')).toBe('false');
+      cleanup();
+      renderAt('/games/puzzlerush');
+      expect(screen.queryByTestId('snow-toggle')).toBeNull();
+      cleanup();
+      auth.isSignedIn = false;
+      renderAt('/dashboard');
+      expect(screen.queryByTestId('snow-toggle')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('shows the avatar → /profile on tab roots only', () => {
     renderAt('/games');
     expect(screen.getByTestId('app-header-avatar').getAttribute('href')).toBe('/profile');

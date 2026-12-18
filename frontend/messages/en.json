@@ -22,6 +22,9 @@
     "back": "Back",
     "home": "Go to dashboard"
   },
+  "xmas": {
+    "snowToggle": "Snow on/off"
+  },
   "landing": {
     "mascot": "Mascot",
     "letsLearn": "Let's learn!",

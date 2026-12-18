@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { resolveXmasOverride, shouldShowSnow } from '@/lib/xmas';
+import { readSnowPref, resolveXmasOverride, shouldShowSnow, subscribeSnowPref } from '@/lib/xmas';
 
 // Client-only and fetched after mount, so first paint carries none of it.
 const Snowfall = dynamic(() => import('./Snowfall'), { ssr: false });
@@ -20,18 +20,26 @@ function sessionStore(): Storage | null {
   }
 }
 
-/** Holiday snowfall over every page, gated by date window and preview override. Same snow on every device, Reduce Motion included (Alex's call). */
+/**
+ * Holiday snowfall over every page: date window + the user's ❄️ toggle (off by
+ * default), with the `?xmas=` preview overriding both. Reduce Motion gets the
+ * same snow (Alex's call).
+ */
 export default function XmasSnow() {
   const pathname = usePathname();
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    setOn(
-      shouldShowSnow({
-        now: new Date(),
-        override: resolveXmasOverride(window.location.search, sessionStore()),
-      }),
-    );
+    const check = (enabled: boolean) =>
+      setOn(
+        shouldShowSnow({
+          now: new Date(),
+          override: resolveXmasOverride(window.location.search, sessionStore()),
+          enabled,
+        }),
+      );
+    check(readSnowPref());
+    return subscribeSnowPref(check);
     // pathname: re-check the ?xmas= override after client navigation.
   }, [pathname]);
 

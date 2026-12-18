@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { XMAS_BURST_EVENT } from '@/lib/xmas';
+import { XMAS_BURST_EVENT, takePendingBurst } from '@/lib/xmas';
 
 // "Classic A" from the approved mockup (.ralphy/xmas-snow-mockup.js).
 const LAYERS = [
@@ -200,6 +200,8 @@ export default function Snowfall({ tint }: { tint: string }) {
     start();
     window.addEventListener('resize', resize);
     window.addEventListener(XMAS_BURST_EVENT, onBurst);
+    const pending = takePendingBurst();
+    if (pending) onBurst(new CustomEvent(XMAS_BURST_EVENT, { detail: pending }));
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       stop();

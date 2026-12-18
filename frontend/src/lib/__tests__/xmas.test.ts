@@ -66,15 +66,19 @@ describe('resolveXmasOverride', () => {
 describe('shouldShowSnow', () => {
   const inWindow = local(2026, 12, 20);
   const outOfWindow = local(2026, 12, 12);
-  const base = { override: null } as const;
+  const base = { override: null, enabled: true } as const;
 
-  it('follows the date window by default', () => {
+  it('follows the date window once the user has turned snow on', () => {
     expect(shouldShowSnow({ ...base, now: inWindow })).toBe(true);
     expect(shouldShowSnow({ ...base, now: outOfWindow })).toBe(false);
   });
 
-  it('override on/off replaces the date check', () => {
-    expect(shouldShowSnow({ ...base, now: outOfWindow, override: 'on' })).toBe(true);
+  it('is off in the window while the toggle is off (the default)', () => {
+    expect(shouldShowSnow({ ...base, now: inWindow, enabled: false })).toBe(false);
+  });
+
+  it('override on/off replaces both the date check and the toggle', () => {
+    expect(shouldShowSnow({ ...base, now: outOfWindow, override: 'on', enabled: false })).toBe(true);
     expect(shouldShowSnow({ ...base, now: inWindow, override: 'off' })).toBe(false);
   });
 

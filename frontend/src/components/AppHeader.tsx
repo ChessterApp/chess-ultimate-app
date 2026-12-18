@@ -13,6 +13,7 @@ import { useHydrated } from '@/hooks/useHydrated'
 import { useSiteTheme } from '@/theme/SiteThemeContext'
 import { burstFromElement } from '@/lib/xmas'
 import XmasLogoHat from '@/components/xmas/XmasLogoHat'
+import SnowToggle from '@/components/xmas/SnowToggle'
 import { isDarkRoute, isTabRoot, isWorkspaceRoute, parentRoute, screenTitleKey } from '@/lib/screen-routes'
 
 /** Compact bar height (px) — the large title counts as scrolled away under it. */
@@ -196,6 +197,7 @@ export default function AppHeader({ showLanguage = false }: { showLanguage?: boo
 
         <div className="flex min-w-11 shrink-0 items-center justify-end gap-1">
           {(showLanguage || (mounted && !isSignedIn)) && <LanguageSwitcher variant="minimal" />}
+          {tabRoot && signedIn && <SnowToggle className="md:hidden" />}
           {tabRoot && signedIn && (
             <Link
               href="/profile"

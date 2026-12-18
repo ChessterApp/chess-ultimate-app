@@ -32,6 +32,7 @@ import LockedFeatureModal from '@/components/access/LockedFeatureModal';
 import useMediaQuery from '@/hooks/useMediaQuery';
 import { burstFromElement } from '@/lib/xmas';
 import XmasLogoHat from '@/components/xmas/XmasLogoHat';
+import SnowToggle from '@/components/xmas/SnowToggle';
 
 interface SidebarItem {
   href: string;
@@ -281,6 +282,11 @@ export default function DesktopSidebar() {
         <div className={cls.block}>
           <LanguageSwitcher variant="minimal" dropUp align="left" />
         </div>
+        {mounted && isSignedIn && (
+          <div className={cls.block}>
+            <SnowToggle />
+          </div>
+        )}
         {mounted && isSignedIn && (
           <UserButton
             appearance={{

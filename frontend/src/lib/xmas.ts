@@ -6,6 +6,9 @@
 
 export const XMAS_STORAGE_KEY = 'chesster:xmas';
 export const XMAS_BURST_EVENT = 'chesster:xmas-burst';
+/** Per-device opt-in for the snowfall (localStorage): off until the user taps the ❄️ toggle. */
+export const SNOW_PREF_KEY = 'chesster:snow';
+export const SNOW_PREF_EVENT = 'chesster:snow-pref';
 
 export type XmasOverride = 'on' | 'off' | null;
 
@@ -36,12 +39,53 @@ export function resolveXmasOverride(search: string, storage: Storage | null): Xm
 }
 
 /**
- * Every page on every device gets snow; the override only replaces the date check.
- * Reduced motion (an iPad/iPhone/OS setting) gets the calm snowfall, not none.
+ * Snow is opt-in: inside the window it falls only once the user has turned it
+ * on with the ❄️ toggle. The `?xmas=` override wins over both date and toggle.
  */
-export function shouldShowSnow({ now, override }: { now: Date; override: XmasOverride }): boolean {
+export function shouldShowSnow({ now, override, enabled }: { now: Date; override: XmasOverride; enabled: boolean }): boolean {
   if (override) return override === 'on';
-  return isXmasWindow(now);
+  return isXmasWindow(now) && enabled;
+}
+
+function localStore(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function readSnowPref(storage: Storage | null = localStore()): boolean {
+  try {
+    return storage?.getItem(SNOW_PREF_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+/** Saves the choice and tells every mounted snowfall/toggle in this tab right away. */
+export function writeSnowPref(on: boolean, storage: Storage | null = localStore()): void {
+  try {
+    if (on) storage?.setItem(SNOW_PREF_KEY, 'on');
+    else storage?.removeItem(SNOW_PREF_KEY);
+  } catch {
+    // Storage blocked: the toggle still works until reload.
+  }
+  window.dispatchEvent(new CustomEvent(SNOW_PREF_EVENT, { detail: on }));
+}
+
+/** Re-reads the toggle whenever it changes here or in another tab. Returns the unsubscribe. */
+export function subscribeSnowPref(cb: (on: boolean) => void): () => void {
+  const onPref = (e: Event) => cb((e as CustomEvent<boolean>).detail);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === SNOW_PREF_KEY || e.key === null) cb(readSnowPref());
+  };
+  window.addEventListener(SNOW_PREF_EVENT, onPref);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(SNOW_PREF_EVENT, onPref);
+    window.removeEventListener('storage', onStorage);
+  };
 }
 
 /** Static holiday decorations (logo hat): the date window or the `?xmas=` override; no motion gate. */
@@ -50,12 +94,28 @@ export function shouldShowXmasDecor({ now, override }: { now: Date; override: Xm
   return isXmasWindow(now);
 }
 
+export type BurstPoint = { x: number; y: number };
+
+function centerOf(el: Element): BurstPoint {
+  const rect = el.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
 /** Fires the snow burst from the element's center; a no-op when the snowfall isn't mounted. */
 export function burstFromElement(el: Element): void {
-  const rect = el.getBoundingClientRect();
-  window.dispatchEvent(
-    new CustomEvent(XMAS_BURST_EVENT, {
-      detail: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
-    }),
-  );
+  window.dispatchEvent(new CustomEvent(XMAS_BURST_EVENT, { detail: centerOf(el) }));
+}
+
+// A burst asked for before the lazy snowfall canvas has loaded (the toggle's
+// first tap); the canvas plays it on mount.
+let pendingBurst: BurstPoint | null = null;
+
+export function queueBurstFromElement(el: Element): void {
+  pendingBurst = centerOf(el);
+}
+
+export function takePendingBurst(): BurstPoint | null {
+  const p = pendingBurst;
+  pendingBurst = null;
+  return p;
 }
