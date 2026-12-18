@@ -3996,6 +3996,26 @@
     "empty": "No cards here yet.",
     "showingFront": "Front side. Press to show the back.",
     "showingBack": "Back side. Press to show the front.",
+    "levelGuide": "What the colours mean",
+    "levelInfo": {
+      "intro": "Colour = level. Each colour groups the patterns you need at that stage, from first lessons to master technique. The crowns on a card show the same level: 1 for Ivory, 4 for Noir.",
+      "ivory": {
+        "tag": "First steps",
+        "why": "The basics every beginner meets first: types of openings, simple tactics (pin, fork, skewer), the first mates and core endgame rules like opposition and stalemate."
+      },
+      "gold": {
+        "tag": "Club fundamentals",
+        "why": "Reading a position: pawn structure, the centre, open files, strong and weak pieces. Plus combination tricks (deflection, decoy), the classic named mates and the Lucena and Philidor positions."
+      },
+      "royal": {
+        "tag": "Strategy and attack",
+        "why": "Making a plan: pawn majorities and pawn breaks, space, weak squares, which pieces are better, attacking the king and sacrifices."
+      },
+      "noir": {
+        "tag": "Master technique",
+        "why": "Precise endgame technique (zugzwang, triangulation, fortress), unusual material balances, rare mates and the psychology of a game."
+      }
+    },
     "boardLabel": "Position for {title}",
     "levels": {
       "all": "All",

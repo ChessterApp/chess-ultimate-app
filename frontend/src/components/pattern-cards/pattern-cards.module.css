@@ -372,3 +372,26 @@
     visibility: hidden;
   }
 }
+
+/* Level legend swatches on the deck page — same colourways as the card fronts. */
+.swatch {
+  flex: none;
+  width: 28px;
+  height: 38px;
+  margin-top: 2px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.swatch[data-level='ivory'] {
+  background: radial-gradient(120% 75% at 50% 35%, #fff, #f6f4f1 50%, #ebebeb 100%);
+  box-shadow: inset 0 0 0 1.5px #c2a580;
+}
+.swatch[data-level='gold'] {
+  background: radial-gradient(120% 75% at 50% 35%, #e6d2b0, #c2a580 48%, #9c8160 100%);
+}
+.swatch[data-level='royal'] {
+  background: radial-gradient(120% 75% at 50% 35%, #7a2338, #5f192b 45%, #42111d 100%);
+}
+.swatch[data-level='noir'] {
+  background: radial-gradient(120% 70% at 50% 35%, #42111d, #101211 70%);
+}

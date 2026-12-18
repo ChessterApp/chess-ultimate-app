@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import PatternCard from './PatternCard';
+import styles from './pattern-cards.module.css';
 import { LEVELS, type CardLang, type Level, type PatternCard as Card } from './types';
 
 const LANG_OPTIONS = [
@@ -84,6 +85,23 @@ export default function PatternCardDeck({ cards, initialLevel, initialLang }: Pa
           );
         })}
       </div>
+
+      <section aria-label={t('levelGuide')} className="mb-6 rounded-2xl border border-gray-200 bg-white p-4" data-testid="cards-level-guide">
+        {level === 'all' && <p className="mb-3 text-sm text-gray-600">{t('levelInfo.intro')}</p>}
+        <ul className="flex flex-col gap-3">
+          {(level === 'all' ? LEVELS : [level]).map((l) => (
+            <li key={l} className="flex items-start gap-3">
+              <span aria-hidden="true" className={styles.swatch} data-level={l} />
+              <p className="min-w-0 text-sm text-gray-700">
+                <span className="font-semibold text-gray-900">
+                  {t(`levels.${l}`)} · {t(`levelInfo.${l}.tag`)}
+                </span>{' '}
+                — {t(`levelInfo.${l}.why`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {shown.length === 0 ? (
         <p className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-600">{t('empty')}</p>
