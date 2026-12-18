@@ -2,10 +2,20 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { X } from 'lucide-react';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import PatternCard from './PatternCard';
 import styles from './pattern-cards.module.css';
-import { LEVELS, type CardLang, type Level, type PatternCard as Card } from './types';
+import {
+  LEVELS,
+  THEMES,
+  chipCounts,
+  filterDeck,
+  type CardLang,
+  type Level,
+  type PatternCard as Card,
+  type Theme,
+} from './types';
 
 const LANG_OPTIONS = [
   { value: 'en', label: 'EN', ariaLabel: 'English' },
@@ -13,7 +23,16 @@ const LANG_OPTIONS = [
   { value: 'kk', label: 'KK', ariaLabel: 'Қазақша' },
 ] as const;
 
-/** Mirror the filter into the URL without a navigation (the deck is already loaded). */
+const chipClass = (on: boolean) =>
+  `inline-flex min-h-[44px] flex-none items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
+    on ? 'border-brand-700 bg-brand-700 text-white' : 'border-gray-300 bg-white text-gray-700 enabled:hover:border-gray-400 enabled:hover:text-gray-900'
+  }`;
+const countClass = (on: boolean) => `tabular-nums ${on ? 'text-white/80' : 'text-gray-500'}`;
+
+/**
+ * Mirror the filter into the URL without a navigation (the deck is already loaded).
+ * Replaces the entry, so filtering and typing don't spam history or move the scroll.
+ */
 function writeParam(key: string, value: string | null) {
   const url = new URL(window.location.href);
   if (value) url.searchParams.set(key, value);
@@ -25,23 +44,44 @@ interface PatternCardDeckProps {
   cards: Card[];
   initialLevel: Level | 'all';
   initialLang: CardLang;
+  initialTheme?: Theme | null;
+  initialQuery?: string;
 }
 
-export default function PatternCardDeck({ cards, initialLevel, initialLang }: PatternCardDeckProps) {
+export default function PatternCardDeck({
+  cards,
+  initialLevel,
+  initialLang,
+  initialTheme = null,
+  initialQuery = '',
+}: PatternCardDeckProps) {
   const t = useTranslations('patternCards');
   const [level, setLevel] = useState<Level | 'all'>(initialLevel);
   const [lang, setLang] = useState<CardLang>(initialLang);
+  const [theme, setTheme] = useState<Theme | null>(initialTheme);
+  const [query, setQuery] = useState(initialQuery);
 
-  const counts = useMemo(() => {
-    const c: Record<Level | 'all', number> = { all: cards.length, ivory: 0, gold: 0, royal: 0, noir: 0 };
-    for (const card of cards) c[card.level] += 1;
-    return c;
-  }, [cards]);
-  const shown = level === 'all' ? cards : cards.filter((c) => c.level === level);
+  const { counts, shown } = useMemo(() => {
+    const filter = { level, theme, query, lang };
+    return { counts: chipCounts(cards, filter), shown: filterDeck(cards, filter) };
+  }, [cards, level, theme, query, lang]);
 
   const pickLevel = (next: Level | 'all') => {
     setLevel(next);
     writeParam('level', next === 'all' ? null : next);
+  };
+  const pickTheme = (next: Theme | null) => {
+    setTheme(next);
+    writeParam('theme', next);
+  };
+  const search = (next: string) => {
+    setQuery(next);
+    writeParam('q', next.trim() || null);
+  };
+  const reset = () => {
+    pickLevel('all');
+    pickTheme(null);
+    search('');
   };
   const pickLang = (next: CardLang) => {
     setLang(next);
@@ -66,7 +106,7 @@ export default function PatternCardDeck({ cards, initialLevel, initialLang }: Pa
         />
       </div>
 
-      <div role="group" aria-label={t('levelFilter')} className="mb-6 flex flex-wrap gap-2" data-testid="cards-levels">
+      <div role="group" aria-label={t('levelFilter')} className="mb-3 flex flex-wrap gap-2" data-testid="cards-levels">
         {(['all', ...LEVELS] as const).map((l) => {
           const on = l === level;
           return (
@@ -74,16 +114,67 @@ export default function PatternCardDeck({ cards, initialLevel, initialLang }: Pa
               key={l}
               type="button"
               aria-pressed={on}
+              disabled={!on && l !== 'all' && counts.levels[l] === 0}
               onClick={() => pickLevel(l)}
-              className={`inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
-                on ? 'border-brand-700 bg-brand-700 text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400 hover:text-gray-900'
-              }`}
+              className={chipClass(on)}
             >
               {t(`levels.${l}`)}
-              <span className={`tabular-nums ${on ? 'text-white/80' : 'text-gray-500'}`}>{counts[l]}</span>
+              <span className={countClass(on)}>{counts.levels[l]}</span>
             </button>
           );
         })}
+      </div>
+
+      {/* One scrolling line on mobile, wraps from sm up. */}
+      <div
+        role="group"
+        aria-label={t('themeFilter')}
+        className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        data-testid="cards-themes"
+      >
+        {(['all', ...THEMES] as const).map((th) => {
+          const on = th === (theme ?? 'all');
+          return (
+            <button
+              key={th}
+              type="button"
+              aria-pressed={on}
+              disabled={!on && th !== 'all' && counts.themes[th] === 0}
+              onClick={() => pickTheme(th === 'all' ? null : th)}
+              className={chipClass(on)}
+            >
+              {t(`themes.${th}`)}
+              <span className={countClass(on)}>{counts.themes[th]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div role="search" className="relative mb-6 sm:max-w-md">
+        <label htmlFor="cards-search" className="sr-only">
+          {t('search')}
+        </label>
+        <input
+          id="cards-search"
+          type="search"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+          placeholder={t('searchPlaceholder')}
+          autoComplete="off"
+          enterKeyHint="search"
+          className={`${styles.search} min-h-[44px] w-full rounded-full border border-gray-300 bg-white pl-4 pr-12 text-base text-gray-900 placeholder:text-gray-500 focus-visible:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500`}
+          data-testid="cards-search"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => search('')}
+            aria-label={t('clearSearch')}
+            className="absolute right-0 top-0 inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-gray-500 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            <X aria-hidden="true" className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       <section aria-label={t('levelGuide')} className="mb-6 rounded-2xl border border-gray-200 bg-white p-4" data-testid="cards-level-guide">
@@ -103,8 +194,19 @@ export default function PatternCardDeck({ cards, initialLevel, initialLang }: Pa
         </ul>
       </section>
 
-      {shown.length === 0 ? (
+      {cards.length === 0 ? (
         <p className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-600">{t('empty')}</p>
+      ) : shown.length === 0 ? (
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-600" data-testid="cards-no-match">
+          <p>{t('noMatches')}</p>
+          <button
+            type="button"
+            onClick={reset}
+            className="mt-2 font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            {t('resetFilters')}
+          </button>
+        </div>
       ) : (
         <>
           <p className="mb-4 text-sm text-gray-500">{t('hint')}</p>

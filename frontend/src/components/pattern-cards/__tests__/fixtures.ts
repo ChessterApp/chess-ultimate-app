@@ -55,3 +55,15 @@ export function quoteCard(id: string): PatternCard {
     },
   });
 }
+
+/** A card in an English `category` (theme), with distinct per-language titles and ideas. */
+export function themedCard(id: string, level: Level, category: string, title: Record<'en' | 'ru' | 'kk', string>): PatternCard {
+  return card(id, level, {
+    title,
+    text: {
+      en: text('en', { category, idea: `${title.en} idea` }),
+      ru: text('ru', { idea: `${title.ru} идея` }),
+      kk: text('kk', { idea: `${title.kk} идеясы` }),
+    },
+  });
+}

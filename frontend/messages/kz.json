@@ -4030,6 +4030,31 @@
       "gold": "Gold",
       "royal": "Royal",
       "noir": "Noir"
+    },
+    "themeFilter": "Тақырып бойынша сүзу",
+    "search": "Карталарды іздеу",
+    "searchPlaceholder": "Атауы не идеясы бойынша іздеу, мысалы «айыр»",
+    "clearSearch": "Іздеуді тазалау",
+    "noMatches": "Бұл сүзгілерге сай карта жоқ.",
+    "resetFilters": "Сүзгілерді тазалау",
+    "themes": {
+      "all": "Барлығы",
+      "checkmate": "Мат",
+      "tactics": "Тактика",
+      "endgame": "Эндшпиль",
+      "pawn-structure": "Пешка құрылымы",
+      "minor-pieces": "Жеңіл фигуралар",
+      "squares-files": "Шаршылар мен сызықтар",
+      "passed-pawns": "Өтпелі пешкалар",
+      "rooks-queen": "Туралар мен уәзір",
+      "sacrifices": "Құрбандықтар",
+      "material": "Материал",
+      "center": "Орталық",
+      "openings": "Дебюттер",
+      "king-safety": "Патша қауіпсіздігі",
+      "body-mind": "Дене мен сана",
+      "attack": "Шабуыл",
+      "saving-game": "Партияны құтқару"
     }
   }
 }

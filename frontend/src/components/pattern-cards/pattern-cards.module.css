@@ -395,3 +395,8 @@
 .swatch[data-level='noir'] {
   background: radial-gradient(120% 70% at 50% 35%, #42111d, #101211 70%);
 }
+
+/* The deck search draws its own clear button. */
+.search::-webkit-search-cancel-button {
+  appearance: none;
+}

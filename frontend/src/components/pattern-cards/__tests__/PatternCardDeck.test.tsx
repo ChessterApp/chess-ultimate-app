@@ -5,8 +5,8 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../messages/en.json';
 import PatternCardDeck from '../PatternCardDeck';
-import type { CardLang, Level } from '../types';
-import { card, quoteCard } from './fixtures';
+import type { CardLang, Level, PatternCard, Theme } from '../types';
+import { card, quoteCard, themedCard } from './fixtures';
 
 const DECK = [
   card('A1·1', 'ivory'),
@@ -27,6 +27,26 @@ function renderDeck(initialLevel: Level | 'all' = 'all', initialLang: CardLang =
   );
 }
 
+const THEMED = [
+  themedCard('A1·1', 'ivory', 'Tactics', { en: 'The fork', ru: 'Вилка', kk: 'Айыр' }),
+  themedCard('A1·2', 'ivory', 'Checkmate', { en: 'Back-rank mate', ru: 'Мат по последней', kk: 'Соңғы қатар маты' }),
+  themedCard('B1·1', 'gold', 'Tactics', { en: 'Knight fork', ru: 'Конь и вилка', kk: 'Ат айыры' }),
+  themedCard('C1·1', 'royal', 'Queen', { en: 'Queen raid', ru: 'Рейд ферзя', kk: 'Уәзір рейді' }),
+];
+
+function renderThemed(
+  props: { initialLevel?: Level | 'all'; initialTheme?: Theme | null; initialQuery?: string; initialLang?: CardLang } = {},
+  cards: PatternCard[] = THEMED,
+) {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      <PatternCardDeck cards={cards} initialLevel="all" initialLang="en" {...props} />
+    </NextIntlClientProvider>,
+  );
+}
+
+const themeButton = (name: RegExp) => within(screen.getByTestId('cards-themes')).getByRole('button', { name });
+const param = (k: string) => new URL(window.location.href).searchParams.get(k);
 const levelButton = (name: RegExp) => within(screen.getByTestId('cards-levels')).getByRole('button', { name });
 // aria-label: "<title>, <card id>. <side>"
 const shownIds = () => screen.getAllByTestId('pattern-card').map((el) => /, (\S+)\. /.exec(el.getAttribute('aria-label')!)![1]);
@@ -74,5 +94,47 @@ describe('PatternCardDeck', () => {
       </NextIntlClientProvider>,
     );
     expect(screen.getByText(en.patternCards.empty)).toBeTruthy();
+  });
+
+  it('opens pre-filtered from initialTheme + initialQuery', () => {
+    renderThemed({ initialTheme: 'tactics', initialQuery: 'knight' });
+    expect(shownIds()).toEqual(['B1·1']);
+    expect(themeButton(/^Tactics/).getAttribute('aria-pressed')).toBe('true');
+    expect((screen.getByTestId('cards-search') as HTMLInputElement).value).toBe('knight');
+  });
+
+  it('combines level and theme, with counts from the other filters', () => {
+    renderThemed({ initialLevel: 'ivory' });
+    expect(themeButton(/^All/).textContent).toBe('All2');
+    expect(themeButton(/^Tactics/).textContent).toBe('Tactics1');
+    expect((themeButton(/^Rooks & Queen/) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(themeButton(/^Tactics/));
+    expect(shownIds()).toEqual(['A1·1']);
+    expect(param('theme')).toBe('tactics');
+    expect(levelButton(/^Gold/).textContent).toBe('Gold1');
+    expect((levelButton(/^Royal/) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(themeButton(/^All/));
+    expect(shownIds()).toEqual(['A1·1', 'A1·2']);
+    expect(param('theme')).toBeNull();
+  });
+
+  it('searches the selected card language and writes ?q=', () => {
+    renderThemed({ initialLang: 'ru' });
+    fireEvent.change(screen.getByTestId('cards-search'), { target: { value: 'ВИЛКА' } });
+    expect(shownIds()).toEqual(['A1·1', 'B1·1']);
+    expect(param('q')).toBe('ВИЛКА');
+    fireEvent.click(screen.getByRole('button', { name: en.patternCards.clearSearch }));
+    expect(shownIds()).toHaveLength(4);
+    expect(param('q')).toBeNull();
+  });
+
+  it('shows a no-match state whose reset clears every filter', () => {
+    window.history.replaceState(null, '', '/cards?level=gold&theme=checkmate&q=zzz');
+    renderThemed({ initialLevel: 'gold', initialTheme: 'checkmate', initialQuery: 'zzz' });
+    expect(screen.queryAllByTestId('pattern-card')).toHaveLength(0);
+    expect(screen.getByText(en.patternCards.noMatches)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: en.patternCards.resetFilters }));
+    expect(shownIds()).toHaveLength(4);
+    expect(window.location.search).toBe('');
   });
 });

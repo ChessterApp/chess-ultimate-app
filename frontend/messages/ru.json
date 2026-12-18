@@ -4030,6 +4030,31 @@
       "gold": "Gold",
       "royal": "Royal",
       "noir": "Noir"
+    },
+    "themeFilter": "Фильтр по теме",
+    "search": "Поиск по карточкам",
+    "searchPlaceholder": "Поиск по названию или идее, например «вилка»",
+    "clearSearch": "Очистить поиск",
+    "noMatches": "Нет карточек под эти фильтры.",
+    "resetFilters": "Сбросить фильтры",
+    "themes": {
+      "all": "Все",
+      "checkmate": "Мат",
+      "tactics": "Тактика",
+      "endgame": "Эндшпиль",
+      "pawn-structure": "Пешечная структура",
+      "minor-pieces": "Лёгкие фигуры",
+      "squares-files": "Поля и линии",
+      "passed-pawns": "Проходные пешки",
+      "rooks-queen": "Ладьи и ферзь",
+      "sacrifices": "Жертвы",
+      "material": "Материал",
+      "center": "Центр",
+      "openings": "Дебюты",
+      "king-safety": "Безопасность короля",
+      "body-mind": "Тело и разум",
+      "attack": "Атака",
+      "saving-game": "Спасение партии"
     }
   }
 }

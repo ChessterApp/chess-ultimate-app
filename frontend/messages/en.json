@@ -4030,6 +4030,31 @@
       "gold": "Gold",
       "royal": "Royal",
       "noir": "Noir"
+    },
+    "themeFilter": "Filter by theme",
+    "search": "Search cards",
+    "searchPlaceholder": "Search title or idea, e.g. fork",
+    "clearSearch": "Clear search",
+    "noMatches": "No cards match these filters.",
+    "resetFilters": "Reset filters",
+    "themes": {
+      "all": "All",
+      "checkmate": "Checkmate",
+      "tactics": "Tactics",
+      "endgame": "Endgame",
+      "pawn-structure": "Pawn structure",
+      "minor-pieces": "Minor pieces",
+      "squares-files": "Squares and files",
+      "passed-pawns": "Passed pawns",
+      "rooks-queen": "Rooks & Queen",
+      "sacrifices": "Sacrifices",
+      "material": "Material",
+      "center": "Center",
+      "openings": "Openings",
+      "king-safety": "King safety",
+      "body-mind": "Body & Mind",
+      "attack": "Attack",
+      "saving-game": "Saving the game"
     }
   }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import PatternCardDeck from '@/components/pattern-cards/PatternCardDeck';
-import { cardLangForLocale, parseLang, parseLevel } from '@/components/pattern-cards/types';
+import { cardLangForLocale, parseLang, parseLevel, parseQuery, parseTheme } from '@/components/pattern-cards/types';
 import { getPatternCards } from '@/lib/pattern-cards';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CardsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ level?: string; lang?: string }>;
+  searchParams: Promise<{ level?: string; lang?: string; theme?: string; q?: string }>;
 }) {
   const [params, locale, cards] = await Promise.all([searchParams, getLocale(), getPatternCards()]);
   return (
@@ -21,6 +21,8 @@ export default async function CardsPage({
       cards={cards}
       initialLevel={parseLevel(params.level)}
       initialLang={parseLang(params.lang) ?? cardLangForLocale(locale)}
+      initialTheme={parseTheme(params.theme)}
+      initialQuery={parseQuery(params.q)}
     />
   );
 }
