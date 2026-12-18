@@ -381,6 +381,10 @@
     "puzzles": {
       "title": "Puzzles",
       "description": "Daily tactics at your level — find the best move"
+    },
+    "cards": {
+      "title": "Pattern cards",
+      "description": "Every Chess Empire pattern from Ivory to Noir — flip the cards and learn them"
     }
   },
   "learn": {

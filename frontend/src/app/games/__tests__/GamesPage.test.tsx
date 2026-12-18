@@ -29,11 +29,18 @@ describe('GamesPage', () => {
   it('renders Puzzle Rush first and Puzzles last', () => {
     render(<GamesPage />);
     const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(5);
     expect(links[0].getAttribute('aria-label')).toBe('[puzzleRush.title]');
     expect(links[0].getAttribute('href')).toBe('/games/puzzlerush');
-    expect(links[3].getAttribute('aria-label')).toBe('[puzzles.title]');
-    expect(links[3].getAttribute('href')).toBe('/puzzle');
+    expect(links[4].getAttribute('aria-label')).toBe('[puzzles.title]');
+    expect(links[4].getAttribute('href')).toBe('/puzzle');
+  });
+
+  it('renders the pattern-cards deck card linking to /cards', () => {
+    render(<GamesPage />);
+    const cards = screen.getByRole('link', { name: '[cards.title]' });
+    expect(cards.getAttribute('href')).toBe('/cards');
+    expect(screen.getByText('[cards.description]')).toBeTruthy();
   });
 
   it('renders both game cards linking to the game routes', () => {

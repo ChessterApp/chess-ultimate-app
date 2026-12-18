@@ -3,15 +3,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { ArrowRight, Puzzle, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Layers, Puzzle, type LucideIcon } from 'lucide-react';
 
 interface GameCard {
   href: string;
-  titleKey: 'puzzles' | 'puzzleRush' | 'wheel' | 'tugOfWar';
+  titleKey: 'puzzles' | 'puzzleRush' | 'wheel' | 'tugOfWar' | 'cards';
   gradient: string;
-  /** Poster art; cards without one show `Icon` on a solid backdrop. */
+  /** Poster art; cards without one show `Icon` on the `backdrop` colour. */
   poster?: string;
   Icon?: LucideIcon;
+  backdrop?: string;
 }
 
 const games: GameCard[] = [
@@ -33,12 +34,20 @@ const games: GameCard[] = [
     titleKey: 'tugOfWar',
     gradient: 'from-orange-950/95 via-orange-900/60',
   },
+  {
+    href: '/cards',
+    titleKey: 'cards',
+    gradient: 'from-amber-950/95 via-amber-900/60',
+    Icon: Layers,
+    backdrop: 'bg-amber-700',
+  },
   // Puzzles has no tab of its own — this card is its phone entry point.
   {
     href: '/puzzle',
     titleKey: 'puzzles',
     gradient: 'from-sky-950/95 via-sky-900/60',
     Icon: Puzzle,
+    backdrop: 'bg-sky-700',
   },
 ];
 
@@ -73,7 +82,7 @@ export default function GamesPage() {
                 priority
               />
             ) : game.Icon ? (
-              <div className="absolute inset-0 flex items-start justify-center pt-[18%] bg-sky-700 transition-transform duration-300 group-hover:scale-105">
+              <div className={`absolute inset-0 flex items-start justify-center pt-[18%] ${game.backdrop} transition-transform duration-300 group-hover:scale-105`}>
                 <game.Icon className="w-1/3 h-auto text-white/90" strokeWidth={1.5} aria-hidden="true" />
               </div>
             ) : null}
