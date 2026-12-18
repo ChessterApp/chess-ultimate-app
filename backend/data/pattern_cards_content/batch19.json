@@ -1,0 +1,799 @@
+{
+ "_note": "Batch 19: Noir cards 31-40 (I1·10...J3·7). Our own wording. Boards checked vs originals. Endgame claims checked with the Syzygy tablebase (lichess) and Stockfish; each mate is the only mate in one. Source OCR fixes: I1·14 and H1·6 move is Rc3.",
+ "cards": [
+  {
+   "card_id": "I1·10",
+   "hero": "king",
+   "arrows": [
+    [
+     "e5",
+     "f6"
+    ]
+   ],
+   "marks": [
+    "f5"
+   ],
+   "en": {
+    "title": "Umbrella Technique",
+    "category": "Endgame",
+    "idea": "Hide your king behind the enemy pawn, and the rook can't check it from that side.",
+    "body": "Taking the pawn with 1.♔xf5 only draws. 1.♔f6! hides the king behind the f5-pawn, so the a4-rook has no checks from below. After 1...♜a8 2.♖f7+ ♚g8 3.♖g7+ ♚h8 4.e7 ♜e8 5.♖g5 ♚h7 6.♖xf5 the e-pawn will queen. With Black to move, only 1...♜h4 holds the draw.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Leave the enemy pawn alone if it shields your king",
+       "Walk your king up behind it"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Check from the side before the king finds cover",
+       "Keep your rook far from the enemy king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Техника зонтика",
+    "category": "Эндшпиль",
+    "idea": "Спрячьте короля за чужую пешку, и ладья не сможет шаховать его с этой стороны.",
+    "body": "Взятие 1.♔xf5 ведёт лишь к ничьей. 1.♔f6! прячет короля за пешку f5, и у ладьи a4 нет шахов снизу. После 1...♜a8 2.♖f7+ ♚g8 3.♖g7+ ♚h8 4.e7 ♜e8 5.♖g5 ♚h7 6.♖xf5 пешка e станет ферзём. Если ход чёрных, ничью спасает только 1...♜h4.",
+    "tips": [
+     [
+      "Как применять",
+      [
+       "Не берите чужую пешку, если она прикрывает вашего короля",
+       "Подведите короля прямо за неё"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Шахуйте сбоку, пока король не нашёл укрытие",
+       "Держите ладью подальше от короля соперника"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қолшатыр тәсілі",
+    "category": "Эндшпиль",
+    "idea": "Патшаңды қарсылас пешкасының артына жасыр, сонда тура оған сол жақтан шах бере алмайды.",
+    "body": "1.♔xf5 деп пешканы алу тек тең ойынға әкеледі. 1.♔f6! патшаны f5 пешкасының артына жасырады, сондықтан a4-тегі тураның төменнен шахы жоқ. 1...♜a8 2.♖f7+ ♚g8 3.♖g7+ ♚h8 4.e7 ♜e8 5.♖g5 ♚h7 6.♖xf5 кейін e пешкасы уәзірге айналады. Жүріс қараларда болса, тең ойынды тек 1...♜h4 сақтайды.",
+    "tips": [
+     [
+      "Қолдансаң",
+      [
+       "Патшаңды қалқалап тұрса, қарсылас пешкасын алма",
+       "Патшаңды тура соның артына апар"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патша паналап үлгергенше бүйірден шах бер",
+       "Тураңды қарсылас патшасынан алыс ұста"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·13",
+   "hero": "king",
+   "arrows": [
+    [
+     "f5",
+     "f6"
+    ]
+   ],
+   "marks": [
+    "e8",
+    "f6"
+   ],
+   "en": {
+    "title": "Corresponding Squares",
+    "category": "Endgame",
+    "idea": "In some king endings, each square for one king has a matching square for the other. Keep the match and you keep the game.",
+    "body": "Black wants to bring the king to e6, push ...d5 and then go after the c6-pawn. The marked squares belong together: with Black's king on e8, White's king belongs on f6. 1.♔f6! is the only move that draws, and every other move loses. With Black to move, 1...♔e7 or 1...♔f7 wins.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Find the key squares the enemy king is aiming for",
+       "Work back to the square that answers each one"
+      ]
+     ],
+     [
+      "Remember",
+      [
+       "Having the move can be a disadvantage",
+       "One wrong king step can lose the game"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Соответственные поля",
+    "category": "Эндшпиль",
+    "idea": "В некоторых пешечных эндшпилях каждому полю одного короля отвечает своё поле другого. Сохраните это соответствие, и вы сохраните партию.",
+    "body": "Чёрные хотят привести короля на e6, сыграть ...d5 и затем напасть на пешку c6. Отмеченные поля связаны: если чёрный король на e8, белому место на f6. 1.♔f6! — единственный ход, ведущий к ничьей, все остальные проигрывают. Если ход чёрных, выигрывает 1...♔e7 или 1...♔f7.",
+    "tips": [
+     [
+      "Как применять",
+      [
+       "Найдите ключевые поля, к которым идёт король соперника",
+       "От них найдите поле-ответ для каждого"
+      ]
+     ],
+     [
+      "Помните",
+      [
+       "Право хода бывает недостатком",
+       "Один неверный шаг короля может проиграть партию"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Сәйкес шаршылар",
+    "category": "Эндшпиль",
+    "idea": "Кейбір пешкалы эндшпильде бір патшаның әр шаршысына екіншісінің өз шаршысы сәйкес келеді. Осы сәйкестікті сақтасаң, партияны сақтайсың.",
+    "body": "Қаралар патшасын e6-ға әкеліп, ...d5 жүріп, сосын c6 пешкасына шабуыл жасағысы келеді. Белгіленген шаршылар бір-бірімен байланысты: қара патша e8-де тұрса, ақ патшаның орны f6. Тең ойынға әкелетін жалғыз жүріс 1.♔f6!, қалғандарының бәрі ұтылады. Жүріс қараларда болса, 1...♔e7 не 1...♔f7 ұтады.",
+    "tips": [
+     [
+      "Қолдансаң",
+      [
+       "Қарсылас патшасы бет алған негізгі шаршыларды тап",
+       "Әрқайсысына жауап беретін шаршыны солардан бастап ізде"
+      ]
+     ],
+     [
+      "Есте сақта",
+      [
+       "Жүріс кезегі кейде кемшілік болады",
+       "Патшаның бір қате қадамы партияны ұтқызуы мүмкін"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·14",
+   "hero": "rook",
+   "arrows": [
+    [
+     "c8",
+     "c3"
+    ]
+   ],
+   "marks": [
+    "c3",
+    "d2"
+   ],
+   "en": {
+    "title": "Fortress",
+    "category": "Endgame",
+    "idea": "A fortress is a setup the stronger side can't break, even with extra material.",
+    "body": "1.♖c3! builds it. The d2-pawn guards the rook, the king guards the pawn, and the rook keeps Black's king off the third rank. The queen alone can't get through, because White's king can always stay next to the pawn, so the game is drawn. A queen usually beats a rook, so this setup is worth knowing.",
+    "tips": [
+     [
+      "Building it",
+      [
+       "Protect each piece with another",
+       "Cut the enemy king off with your rook"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Strike before the defender sets up",
+       "Look for a way in with your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Крепость",
+    "category": "Эндшпиль",
+    "idea": "Крепость — это позиция, которую сильнейшая сторона не может пробить даже с лишним материалом.",
+    "body": "1.♖c3! строит её. Пешка d2 защищает ладью, король защищает пешку, а ладья не пускает чёрного короля на третью горизонталь. Один ферзь не может прорваться, потому что белый король всегда может оставаться рядом с пешкой. Ничья. Обычно ферзь побеждает ладью, поэтому эту схему стоит знать.",
+    "tips": [
+     [
+      "Как строить",
+      [
+       "Защищайте каждую фигуру другой",
+       "Отрежьте ладьёй короля соперника"
+      ]
+     ],
+     [
+      "Против этого",
+      [
+       "Действуйте, пока защитник не успел построиться",
+       "Ищите путь внутрь для своего короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қамал",
+    "category": "Эндшпиль",
+    "idea": "Қамал — артық материалы бар жақтың өзі бұза алмайтын позиция.",
+    "body": "1.♖c3! оны тұрғызады. d2 пешкасы тураны, патша пешканы қорғайды, ал тура қара патшаны үшінші көлденеңге жібермейді. Уәзір жалғыз өзі өте алмайды, өйткені ақ патша әрқашан пешканың қасында тұра алады. Тең ойын. Әдетте уәзір тураны ұтады, сондықтан бұл үлгіні білген жөн.",
+    "tips": [
+     [
+      "Тұрғызсаң",
+      [
+       "Әр фигураны басқасымен қорға",
+       "Қарсылас патшасын турамен кесіп таста"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Қорғаушы орналасып үлгергенше әрекет ет",
+       "Патшаңа ішке кіретін жол ізде"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "I1·15",
+   "hero": "king",
+   "arrows": [
+    [
+     "h8",
+     "g7"
+    ]
+   ],
+   "marks": [
+    "c6",
+    "h5"
+   ],
+   "en": {
+    "title": "Réti's Manoeuvre",
+    "category": "Endgame",
+    "idea": "A king moving on a diagonal can chase two goals at once and covers more ground than it seems.",
+    "body": "The h-pawn looks unstoppable, and White's king seems too far from both pawns. But 1.♔g7! h4 2.♔f6 ♔b6 3.♔e5 heads for the h-pawn and towards the c-pawn at the same time. After 3...♔xc6 4.♔f4 h3 5.♔g3 the white king catches the pawn. Richard Réti published this study in 1921. 1.♔g7 is the only drawing move, and with Black to move, Black wins.",
+    "tips": [
+     [
+      "When you use it",
+      [
+       "Count king moves on diagonals, not just straight lines",
+       "Make each step serve two goals"
+      ]
+     ],
+     [
+      "Remember",
+      [
+       "A distant pawn isn't always out of reach",
+       "Check whether your king can also help your own pawn"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Манёвр Рети",
+    "category": "Эндшпиль",
+    "idea": "Король, идущий по диагонали, может преследовать две цели сразу и успевает больше, чем кажется.",
+    "body": "Пешку h, кажется, не остановить, а белый король далеко от обеих пешек. Но 1.♔g7! h4 2.♔f6 ♔b6 3.♔e5 идёт одновременно к пешке h и к пешке c. После 3...♔xc6 4.♔f4 h3 5.♔g3 белый король догоняет пешку. Рихард Рети опубликовал этот этюд в 1921 году. 1.♔g7 — единственный ход к ничьей, а если ход чёрных, они выигрывают.",
+    "tips": [
+     [
+      "Как применять",
+      [
+       "Считайте ходы короля по диагонали, а не только по прямой",
+       "Пусть каждый шаг служит двум целям"
+      ]
+     ],
+     [
+      "Помните",
+      [
+       "Далёкая пешка не всегда недосягаема",
+       "Проверьте, может ли король заодно помочь своей пешке"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Рети маневрі",
+    "category": "Эндшпиль",
+    "idea": "Диагональ бойымен жүрген патша бір мезетте екі мақсатты қуа алады және көрінгеннен көбірек үлгереді.",
+    "body": "h пешкасын тоқтату мүмкін емес сияқты, ал ақ патша екі пешкадан да алыс. Бірақ 1.♔g7! h4 2.♔f6 ♔b6 3.♔e5 бір мезетте h пешкасына да, c пешкасына да бет алады. 3...♔xc6 4.♔f4 h3 5.♔g3 кейін ақ патша пешканы қуып жетеді. Рихард Рети бұл этюдті 1921 жылы жариялады. Тең ойынға әкелетін жалғыз жүріс 1.♔g7, ал жүріс қараларда болса, қаралар ұтады.",
+    "tips": [
+     [
+      "Қолдансаң",
+      [
+       "Патша жүрістерін тек түзу емес, диагональ бойымен де сана",
+       "Әр қадам екі мақсатқа қызмет етсін"
+      ]
+     ],
+     [
+      "Есте сақта",
+      [
+       "Алыстағы пешкаға әрқашан жетпей қалмайсың",
+       "Патшаң өз пешкаңа да көмектесе ала ма, тексер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "H1·4",
+   "hero": "pawn",
+   "arrows": [
+    [
+     "c6",
+     "c7"
+    ]
+   ],
+   "marks": [
+    "c8"
+   ],
+   "en": {
+    "title": "Saavedra Position",
+    "category": "Endgame",
+    "idea": "Sometimes a rook is better than a queen: here a new queen would allow stalemate.",
+    "body": "1.c7! is the only winning move. Black checks: 1...♜d6+ 2.♔b5 ♜d5+ 3.♔b4 ♜d4+ 4.♔b3 ♜d3+ 5.♔c2, and the checks run out. Now 5...♜d4 sets a trap: 6.c8=♕? ♜c4+ 7.♕xc4 is stalemate. 6.c8=♖! avoids it and threatens ♖a8#. After 6...♜a4 7.♔b3 White attacks the rook and threatens ♖c1#, and wins. Fernando Saavedra found this in 1895. With Black to move, it's a draw.",
+    "tips": [
+     [
+      "When you promote",
+      [
+       "Check for stalemate before you take a queen",
+       "Consider a rook or a knight"
+      ]
+     ],
+     [
+      "As the defender",
+      [
+       "Look for stalemate tricks in lost positions",
+       "Set the trap and give them a chance to fall in"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Позиция Сааведры",
+    "category": "Эндшпиль",
+    "idea": "Иногда ладья лучше ферзя: здесь новый ферзь допустил бы пат.",
+    "body": "1.c7! — единственный выигрывающий ход. Чёрные шахуют: 1...♜d6+ 2.♔b5 ♜d5+ 3.♔b4 ♜d4+ 4.♔b3 ♜d3+ 5.♔c2, и шахи кончаются. Теперь 5...♜d4 ставит ловушку: 6.c8=♕? ♜c4+ 7.♕xc4 — пат. 6.c8=♖! обходит её и грозит ♖a8#. После 6...♜a4 7.♔b3 белые нападают на ладью, грозят ♖c1# и выигрывают. Фернандо Сааведра нашёл это в 1895 году. Если ход чёрных, ничья.",
+    "tips": [
+     [
+      "При превращении",
+      [
+       "Прежде чем брать ферзя, проверьте пат",
+       "Подумайте о ладье или коне"
+      ]
+     ],
+     [
+      "Если вы защищаетесь",
+      [
+       "В проигранной позиции ищите патовые ловушки",
+       "Поставьте ловушку и дайте сопернику в неё попасть"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Сааведра позициясы",
+    "category": "Эндшпиль",
+    "idea": "Кейде тура уәзірден жақсы: мұнда жаңа уәзір патқа жол берер еді.",
+    "body": "Ұтатын жалғыз жүріс 1.c7!. Қаралар шах береді: 1...♜d6+ 2.♔b5 ♜d5+ 3.♔b4 ♜d4+ 4.♔b3 ♜d3+ 5.♔c2, сонымен шахтар бітеді. Енді 5...♜d4 тұзақ құрады: 6.c8=♕? ♜c4+ 7.♕xc4 — пат. 6.c8=♖! одан құтылып, ♖a8# қаупін төндіреді. 6...♜a4 7.♔b3 кейін ақтар тураға шабуыл жасап, ♖c1# қаупін төндіреді де ұтады. Фернандо Сааведра мұны 1895 жылы тапты. Жүріс қараларда болса, тең ойын.",
+    "tips": [
+     [
+      "Айналдырғанда",
+      [
+       "Уәзір алмас бұрын патты тексер",
+       "Тура не ат туралы ойлан"
+      ]
+     ],
+     [
+      "Қорғансаң",
+      [
+       "Ұтылған позицияда пат тұзақтарын ізде",
+       "Тұзақ құр да, қарсыласқа оған түсуге мүмкіндік бер"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "H1·6",
+   "hero": "rook",
+   "arrows": [
+    [
+     "c8",
+     "c3"
+    ]
+   ],
+   "marks": [
+    "h3"
+   ],
+   "en": {
+    "title": "Vančura Position",
+    "category": "Endgame",
+    "idea": "Hit a rook's pawn sideways, and the stronger side can't make progress.",
+    "body": "Black's rook stands in front of the h-pawn. 1.♖c3! hits the pawn sideways along the third rank, and it's the only move that draws. Black's rook is tied to the pawn, and if the pawn goes to h2, White's rook gets behind it and attacks it from above. Josef Vančura showed this defence in 1924. With Black to move, Black wins.",
+    "tips": [
+     [
+      "When you defend",
+      [
+       "Attack a rook's pawn from the side",
+       "Get behind the pawn once it advances"
+      ]
+     ],
+     [
+      "Remember",
+      [
+       "Here only one square holds",
+       "Rook's pawns give the defender the best chances"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Позиция Ванчуры",
+    "category": "Эндшпиль",
+    "idea": "Нападайте на крайнюю пешку сбоку, и сильнейшая сторона не сможет продвинуться.",
+    "body": "Чёрная ладья стоит перед пешкой h. 1.♖c3! нападает на пешку сбоку, и это единственный ход к ничьей. Ладья чёрных привязана к пешке, а если пешка пойдёт на h2, белая ладья встанет позади неё и нападёт сверху. Йозеф Ванчура показал эту защиту в 1924 году. Если ход чёрных, они выигрывают.",
+    "tips": [
+     [
+      "Если вы защищаетесь",
+      [
+       "Нападайте на крайнюю пешку сбоку",
+       "Когда пешка продвинется, заходите ей в тыл"
+      ]
+     ],
+     [
+      "Помните",
+      [
+       "Здесь спасает только одно поле",
+       "Крайние пешки дают защитнику больше всего шансов"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Ванчура позициясы",
+    "category": "Эндшпиль",
+    "idea": "Шеткі пешкаға бүйірден шабуыл жаса, сонда күшті жақ алға жылжи алмайды.",
+    "body": "Қара тура h пешкасының алдында тұр. 1.♖c3! пешкаға бүйірден шабуыл жасайды, және бұл тең ойынға әкелетін жалғыз жүріс. Қаралардың турасы пешкаға байланып қалған, ал пешка h2-ге барса, ақ тура оның артына шығып, жоғарыдан шабуыл жасайды. Йозеф Ванчура бұл қорғанысты 1924 жылы көрсетті. Жүріс қараларда болса, қаралар ұтады.",
+    "tips": [
+     [
+      "Қорғансаң",
+      [
+       "Шеткі пешкаға бүйірден шабуыл жаса",
+       "Пешка алға жылжығанда оның артына шық"
+      ]
+     ],
+     [
+      "Есте сақта",
+      [
+       "Мұнда тек бір шаршы құтқарады",
+       "Шеткі пешкалар қорғаушыға ең көп мүмкіндік береді"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J3·3",
+   "hero": "rook",
+   "arrows": [
+    [
+     "b7",
+     "h7"
+    ]
+   ],
+   "marks": [
+    "f5"
+   ],
+   "en": {
+    "title": "Killbox Mate",
+    "category": "Checkmate",
+    "idea": "Queen plus rook shut an edge king inside a three-by-three box.",
+    "body": "1.♖h7# — the rook checks from the square next to the king, and the f5-queen guards it along the diagonal. The rook covers g7, and the queen covers g6, g5 and h5. The king has no square left inside the box.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The rook checks from a square next to the king",
+       "The queen guards the rook and the escape squares"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Keep your king off the edge",
+       "Watch for a queen and rook working together"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат в коробке",
+    "category": "Мат",
+    "idea": "Ферзь и ладья запирают короля на краю доски в коробке три на три.",
+    "body": "1.♖h7# — ладья шахует с соседнего с королём поля, а ферзь f5 защищает её по диагонали. Ладья держит g7, а ферзь — g6, g5 и h5. Внутри коробки у короля не осталось полей.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Ладья шахует с поля рядом с королём",
+       "Ферзь защищает ладью и поля отступления"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не держите короля на краю доски",
+       "Следите за совместной игрой ферзя и ладьи"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Қорапшадағы мат",
+    "category": "Мат",
+    "idea": "Уәзір мен тура тақта шетіндегі патшаны үшке үш қорапшаға қамайды.",
+    "body": "1.♖h7# — тура патшаның қасындағы шаршыдан шах береді, ал f5-тегі уәзір оны диагональ бойымен қорғайды. Тура g7-ні, уәзір g6, g5 және h5-ті бақылайды. Қорапша ішінде патшаға бос шаршы қалмады.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Тура патшаның қасындағы шаршыдан шах береді",
+       "Уәзір тураны да, қашатын шаршыларды да қорғайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңды тақтаның шетінде ұстама",
+       "Уәзір мен тураның бірге әрекетін бақыла"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J3·6",
+   "hero": "rook",
+   "arrows": [
+    [
+     "a7",
+     "f7"
+    ]
+   ],
+   "marks": [
+    "e6",
+    "f6"
+   ],
+   "en": {
+    "title": "Vuković's Mate",
+    "category": "Checkmate",
+    "idea": "A rook and a knight mate a king on the edge, with a third piece guarding the rook.",
+    "body": "1.♖f7# — the rook checks from f7, next to the king, and the e6-pawn guards it. The rook covers e7 and g7, and the f6-knight covers e8 and g8. The mate is named after the Croatian master Vladimir Vuković, whose 1963 book on attacking play became a classic.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "The knight covers the squares the rook can't",
+       "A pawn or another piece protects the rook"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't let a knight settle next to your king",
+       "Take or block the piece that guards the rook"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Вуковича",
+    "category": "Мат",
+    "idea": "Ладья и конь ставят мат королю на краю доски, а третья фигура защищает ладью.",
+    "body": "1.♖f7# — ладья шахует с f7, рядом с королём, а пешка e6 её защищает. Ладья держит e7 и g7, а конь f6 — e8 и g8. Мат назван в честь хорватского мастера Владимира Вуковича, автора книги «Искусство атаки в шахматах» (1963).",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Конь держит поля, которые не достаёт ладья",
+       "Пешка или другая фигура защищает ладью"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не давайте коню закрепиться рядом с вашим королём",
+       "Снимайте или отрезайте фигуру, защищающую ладью"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Вукович маты",
+    "category": "Мат",
+    "idea": "Тура мен ат тақта шетіндегі патшаға мат қояды, ал үшінші фигура тураны қорғайды.",
+    "body": "1.♖f7# — тура патшаның қасындағы f7-ден шах береді, ал e6 пешкасы оны қорғайды. Тура e7 мен g7-ні, f6-дағы ат e8 пен g8-ді бақылайды. Мат хорват шебері Владимир Вуковичтің атымен аталған, ол 1963 жылғы «Шахматтағы шабуыл өнері» кітабының авторы.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Ат тура жетпейтін шаршыларды бақылайды",
+       "Пешка не басқа фигура тураны қорғайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Аттың патшаңның қасына орнығуына жол берме",
+       "Тураны қорғап тұрған фигураны ал не оның жолын жап"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J4·2",
+   "hero": "queen",
+   "arrows": [
+    [
+     "h6",
+     "g7"
+    ]
+   ],
+   "marks": [
+    "f6"
+   ],
+   "en": {
+    "title": "Lolli's Mate",
+    "category": "Checkmate",
+    "idea": "A pawn on f6 and a queen break into a castled king.",
+    "body": "1.♕g7# — the queen lands directly in front of the king, and the f6-pawn guards it. The queen covers f8 and h8, and Black's own pawns fill f7 and h7. Giambattista Lolli described this pattern in the 18th century.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "Get a pawn to f6, in front of the enemy king",
+       "Bring the queen to h6, then g7"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Don't let an enemy pawn settle on f6",
+       "After ...g6, guard the dark squares around your king"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Лолли",
+    "category": "Мат",
+    "idea": "Пешка f6 и ферзь вскрывают рокировку соперника.",
+    "body": "1.♕g7# — ферзь встаёт прямо перед королём, а пешка f6 его защищает. Ферзь держит f8 и h8, а на f7 и h7 стоят пешки самих чёрных. Джамбаттиста Лолли описал этот мат в XVIII веке.",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Продвиньте пешку на f6, перед королём соперника",
+       "Приведите ферзя на h6, затем на g7"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Не давайте пешке соперника закрепиться на f6",
+       "После ...g6 защищайте чёрные поля вокруг короля"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Лолли маты",
+    "category": "Мат",
+    "idea": "f6-дағы пешка мен уәзір қарсыластың рокировкасын бұзады.",
+    "body": "1.♕g7# — уәзір патшаның дәл алдына барады, ал f6 пешкасы оны қорғайды. Уәзір f8 пен h8-ді бақылайды, ал f7 мен h7-де қаралардың өз пешкалары тұр. Джамбаттиста Лолли бұл матты XVIII ғасырда сипаттады.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Пешкаңды қарсылас патшасының алдындағы f6-ға жеткіз",
+       "Уәзірді h6-ға, сосын g7-ге әкел"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Қарсылас пешкасының f6-да орнығуына жол берме",
+       "...g6-дан кейін патшаң айналасындағы қара шаршыларды қорға"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "card_id": "J3·7",
+   "hero": "rook",
+   "arrows": [
+    [
+     "d1",
+     "d8"
+    ]
+   ],
+   "marks": [
+    "a5"
+   ],
+   "en": {
+    "title": "Mayet's Mate",
+    "category": "Checkmate",
+    "idea": "A bishop guards a rook that mates on the back rank, while the king's own pawns hem it in.",
+    "body": "1.♖d8# — the rook checks along the eighth rank, and the a5-bishop guards it from afar. The rook also covers f8 and d7. The pawns on e7 and f7 take the king's last squares. Carl Mayet, one of the 19th-century Berlin masters known as the Pleiades, used this mate.",
+    "tips": [
+     [
+      "The pattern",
+      [
+       "A long-range bishop guards the mating square",
+       "The enemy's own pawns hem the king in"
+      ]
+     ],
+     [
+      "Against it",
+      [
+       "Give your king an escape square",
+       "Watch for bishops aiming at your back rank"
+      ]
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Мат Майета",
+    "category": "Мат",
+    "idea": "Слон защищает ладью, которая ставит мат по последней горизонтали, а свои пешки запирают короля.",
+    "body": "1.♖d8# — ладья шахует по восьмой горизонтали, а слон a5 защищает её издалека. Ладья держит ещё f8 и d7. Пешки e7 и f7 забирают у короля последние поля. Этот мат применял Карл Майет, один из берлинских мастеров XIX века, известных как «Плеяды».",
+    "tips": [
+     [
+      "Схема",
+      [
+       "Дальнобойный слон защищает поле мата",
+       "Собственные пешки запирают короля"
+      ]
+     ],
+     [
+      "Против него",
+      [
+       "Оставьте королю форточку",
+       "Следите за слонами, нацеленными на вашу последнюю горизонталь"
+      ]
+     ]
+    ]
+   },
+   "kk": {
+    "title": "Майет маты",
+    "category": "Мат",
+    "idea": "Піл соңғы көлденеңде мат қоятын тураны қорғайды, ал патшаны өз пешкалары қамайды.",
+    "body": "1.♖d8# — тура сегізінші көлденең бойымен шах береді, ал a5-тегі піл оны алыстан қорғайды. Тура f8 пен d7-ні де бақылайды. e7 мен f7-дегі пешкалар патшаның соңғы шаршыларын алады. Бұл матты «Плеядалар» деп аталған XIX ғасырдағы берлин шеберлерінің бірі Карл Майет қолданған.",
+    "tips": [
+     [
+      "Үлгі",
+      [
+       "Алысқа соғатын піл мат шаршысын қорғайды",
+       "Патшаны өз пешкалары қамайды"
+      ]
+     ],
+     [
+      "Оған қарсы",
+      [
+       "Патшаңа қашатын шаршы қалдыр",
+       "Соңғы көлденеңіңе бағытталған пілдерді бақыла"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
