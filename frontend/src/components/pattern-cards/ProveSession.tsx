@@ -129,12 +129,11 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
     return () => clearTimeout(id);
   }, [playing]);
 
-  const lastResult = s.results[s.results.length - 1];
   useEffect(() => {
-    if (!s.settled || lastResult !== 'pass') return;
+    if (!s.settled) return;
     const id = setTimeout(() => dispatch({ type: 'NEXT' }), NEXT_DELAY_MS);
     return () => clearTimeout(id);
-  }, [s.settled, lastResult]);
+  }, [s.settled]);
 
   const won = passed(s);
   useEffect(() => {
@@ -181,7 +180,8 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   else if (s.phase === 'done') status = won ? t('passed', { earned, total }) : t('failed', { score: score(s), total: PROVE_COUNT });
   else if (s.fetch === 'loading') status = t('loading');
   else if (s.fetch === 'error') status = t('error');
-  else if (s.settled) status = lastResult === 'pass' ? t('solved') : t('wrong');
+  else if (s.settled) status = t('solved');
+  else if (s.missed && !s.example) status = t('wrong');
   else status = puzzle.fen.split(' ')[1] === 'b' ? t('blackToMove') : t('whiteToMove');
 
   return createPortal(
@@ -262,7 +262,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
             >
               {s.example ? t('backToPuzzle') : t('showExample')}
             </button>
-            {s.settled && lastResult === 'fail' && (
+            {s.missed && !s.settled && (
               <button type="button" onClick={() => dispatch({ type: 'NEXT' })} className={styles.proveBtn}>
                 {s.results.length >= PROVE_COUNT ? t('finish') : t('next')}
               </button>

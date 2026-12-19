@@ -4075,7 +4075,7 @@
       "whiteToMove": "White to move",
       "blackToMove": "Black to move",
       "solved": "Solved!",
-      "wrong": "Not the move. Look at the example, then go on.",
+      "wrong": "Not the move. Try again, or look at the example.",
       "showExample": "Show example",
       "backToPuzzle": "Back to puzzle",
       "next": "Next puzzle",

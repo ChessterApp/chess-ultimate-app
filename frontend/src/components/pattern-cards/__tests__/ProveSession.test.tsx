@@ -117,10 +117,15 @@ describe('Prove it on the pattern cards', () => {
     expect(board.dataset.puzzle).toBe('example:E1·1');
     await waitFor(() => expect(screen.getByTestId('tug-board').dataset.puzzle).toBe('s1p1'), { timeout: 2000 });
 
-    // Puzzle 1 wrong: red dot, hint lit, Show example swaps the board, Next moves on.
+    // Puzzle 1 wrong: red dot, hint lit, the board stays playable, Show example swaps the board, Next moves on.
     fireEvent.click(screen.getByText('blunder'));
     const dots = () => [...screen.getByTestId('prove-dots').children].map((li) => li.getAttribute('data-result'));
     expect(dots()[0]).toBe('fail');
+    expect(screen.getByTestId('tug-board').dataset.disabled).toBe('false');
+    expect(status()).toBe('Not the move. Try again, or look at the example.');
+    fireEvent.click(screen.getByText('blunder'));
+    expect(dots()[0]).toBe('fail');
+    expect(dots()[1]).toBe('todo');
     const showExample = screen.getByRole('button', { name: 'Show example' });
     expect(showExample.getAttribute('data-hint')).toBe('true');
     fireEvent.click(showExample);
