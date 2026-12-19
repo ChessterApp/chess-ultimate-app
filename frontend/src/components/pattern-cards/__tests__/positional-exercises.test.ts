@@ -83,7 +83,7 @@ describe('POSITIONAL_SPECS', () => {
   it('no exercise comes from an online, rapid or blitz event', () => {
     const fast = new RegExp(
       'blitz|bullet|rapid|titled|online|armageddon|chess\\.com|lichess|speed|960|freestyle|total chess|\\bgpd\\b' +
-        '|champions chess tour|tata steel india|croatia gct|esports|\\btb\\b|tie-?break|corsican circuit|simul' +
+        '|champions chess tour|tata steel india|croatia gct|esports|\\btb\\b|tie-?break|corsica|simul' +
         '|exhibition|global chess league|checkmate: usa|clash of',
       'i',
     );

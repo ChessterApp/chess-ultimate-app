@@ -863,3 +863,539 @@ def _diagonal_idea(board, move):
 
 KEY_DIAGONAL = _register('B4·4', _diagonal_idea)
 
+
+def mobility(board: chess.Board, sq: int) -> int:
+    """Squares the piece on `sq` attacks that are not held by its own side."""
+    return sum(1 for s in board.attacks(sq) if board.color_at(s) != board.color_at(sq))
+
+
+def _count(board: chess.Board, piece: chess.PieceType, color: chess.Color) -> int:
+    return len(board.pieces(piece, color))
+
+
+def _no_queens(board: chess.Board) -> bool:
+    return not (board.pieces(chess.QUEEN, chess.WHITE) or board.pieces(chess.QUEEN, chess.BLACK))
+
+
+def _light(sq: int) -> bool:
+    return bool(chess.BB_SQUARES[sq] & chess.BB_LIGHT_SQUARES)
+
+
+def _pawns_on_colour(board: chess.Board, color: chess.Color, light: bool, files=range(8)) -> int:
+    return sum(1 for p in board.pieces(chess.PAWN, color) if _light(p) == light and chess.square_file(p) in files)
+
+
+# C2·1 Strong knight — a knight on the 5th/6th rank, files c–f, that no enemy
+# pawn can ever chase away.
+
+def strong_knight_square(board: chess.Board, sq: int, color: chess.Color) -> bool:
+    return chess.square_file(sq) in range(2, 6) and rel_rank(sq, color) in (4, 5) \
+        and not pawn_can_attack(board, sq, not color)
+
+
+def _strong_knight_tap(board):
+    found = {n for c in chess.COLORS for n in board.pieces(chess.KNIGHT, c) if strong_knight_square(board, n, c)}
+    return _name(_single(found))
+
+
+def _strong_knight_idea(board, move):
+    return quiet(board, move) and board.piece_type_at(move.from_square) == chess.KNIGHT \
+        and strong_knight_square(board, move.to_square, board.turn)
+
+
+STRONG_KNIGHT = _register('C2·1', _strong_knight_idea, _strong_knight_tap)
+
+
+# C2·2 Problematic knight — a knight on the edge whose every move lands on an
+# attacked square or its own piece: hit it.
+
+def stranded_knights(board: chess.Board, color: chess.Color) -> set[int]:
+    out = set()
+    for n in board.pieces(chess.KNIGHT, color):
+        if chess.square_file(n) in (0, 7) or chess.square_rank(n) in (0, 7):
+            if all(board.color_at(d) == color or board.is_attacked_by(not color, d) for d in board.attacks(n)):
+                out.add(n)
+    return out
+
+
+def _stranded_tap(board):
+    return _name(_single(_both(lambda c: stranded_knights(board, c))))
+
+
+def _stranded_idea(board, move):
+    return hits(board, move, stranded_knights(board, not board.turn))
+
+
+PROBLEM_KNIGHT = _register('C2·2', _stranded_idea, _stranded_tap)
+
+
+# C2·3 Strong bishop — no enemy pawn can ever hit it, it has room (6+ squares)
+# and it bears on a target in the enemy camp (f7 in the card).
+
+def strong_bishop(board: chess.Board, sq: int, color: chess.Color) -> bool:
+    return not pawn_can_attack(board, sq, not color) and mobility(board, sq) >= 6 \
+        and any(board.color_at(s) == (not color) and rel_rank(s, color) >= 5 for s in board.attacks(sq))
+
+
+def _strong_bishop_tap(board):
+    return _name(_single({b_ for c in chess.COLORS for b_ in board.pieces(chess.BISHOP, c) if strong_bishop(board, b_, c)}))
+
+
+def _strong_bishop_idea(board, move):
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.BISHOP:
+        return False
+    return strong_bishop(_after(board, move), move.to_square, board.turn)
+
+
+STRONG_BISHOP = _register('C2·3', _strong_bishop_idea, _strong_bishop_tap)
+
+
+# C2·4 Bishop vs knight — your lone bishop against their lone knight: open
+# lines with a pawn lever, or put the bishop on a target. Move-only.
+
+def _minor_balance(board: chess.Board, color: chess.Color, bishops: int, knights: int) -> bool:
+    return _count(board, chess.BISHOP, color) == bishops and _count(board, chess.KNIGHT, color) == knights
+
+
+def _bishop_vs_knight_idea(board, move):
+    us = board.turn
+    if not (_minor_balance(board, us, 1, 0) and _minor_balance(board, not us, 0, 1)) or not quiet(board, move):
+        return False
+    piece = board.piece_type_at(move.from_square)
+    if piece == chess.PAWN:
+        return newly_attacks(board, move, board.pieces(chess.PAWN, not us))
+    targets = {s for s in chess.SQUARES if board.color_at(s) == (not us) and board.piece_type_at(s) != chess.KING}
+    return piece == chess.BISHOP and newly_attacks(board, move, targets)
+
+
+BISHOP_VS_KNIGHT = _register('C2·4', _bishop_vs_knight_idea)
+
+
+# C2·5 Same-colour bishops — one bishop each, same colour: tap the worse one
+# (its side has 2+ more pawns on that colour); with the better one, attack a
+# pawn standing on that colour.
+
+def _same_colour_bad(board: chess.Board) -> chess.Color | None:
+    """The side whose bishop is the worse one, or None."""
+    if any(_count(board, chess.BISHOP, c) != 1 for c in chess.COLORS):
+        return None
+    w, bl = (next(iter(board.pieces(chess.BISHOP, c))) for c in chess.COLORS)
+    if _light(w) != _light(bl):
+        return None
+    light = _light(w)
+    nw, nb = (_pawns_on_colour(board, c, light) for c in chess.COLORS)
+    if abs(nw - nb) < 2:
+        return None
+    return chess.WHITE if nw > nb else chess.BLACK
+
+
+def _same_colour_tap(board):
+    bad = _same_colour_bad(board)
+    return chess.square_name(next(iter(board.pieces(chess.BISHOP, bad)))) if bad is not None else None
+
+
+def _same_colour_idea(board, move):
+    us = board.turn
+    if _same_colour_bad(board) != (not us) or not quiet(board, move) or board.piece_type_at(move.from_square) != chess.BISHOP:
+        return False
+    light = _light(move.from_square)
+    return newly_attacks(board, move, {p for p in board.pieces(chess.PAWN, not us) if _light(p) == light})
+
+
+SAME_COLOUR_BISHOPS = _register('C2·5', _same_colour_idea, _same_colour_tap)
+
+
+# C2·6 Bad bishop — developed (off c1/f1/c8/f8: an undeveloped bishop is a
+# different story), 3+ of its own central pawns (c–f) on its colour and at
+# most 2 squares to go to. Tap it; against it, a pawn lever that fixes the
+# chain (b4 in the card).
+
+BISHOP_HOMES = {chess.C1, chess.F1, chess.C8, chess.F8}
+
+
+def bad_bishops(board: chess.Board, color: chess.Color) -> set[int]:
+    return {b_ for b_ in board.pieces(chess.BISHOP, color)
+            if b_ not in BISHOP_HOMES
+            and _pawns_on_colour(board, color, _light(b_), range(2, 6)) >= 3 and mobility(board, b_) <= 2}
+
+
+def _bad_bishop_tap(board):
+    return _name(_single(_both(lambda c: bad_bishops(board, c))))
+
+
+def _bad_bishop_idea(board, move):
+    us = board.turn
+    return bool(bad_bishops(board, not us)) and pawn_push(board, move) \
+        and newly_attacks(board, move, board.pieces(chess.PAWN, not us))
+
+
+BAD_BISHOP = _register('C2·6', _bad_bishop_idea, _bad_bishop_tap)
+
+
+# C2·7 Bishop pair — two bishops against at most one: a bishop move that hits
+# a new target. Move-only.
+
+def _bishop_pair_idea(board, move):
+    us = board.turn
+    if len({_light(b_) for b_ in board.pieces(chess.BISHOP, us)}) != 2 or _count(board, chess.BISHOP, not us) >= 2:
+        return False
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.BISHOP:
+        return False
+    targets = {s for s in chess.SQUARES if board.color_at(s) == (not us) and board.piece_type_at(s) != chess.KING}
+    return newly_attacks(board, move, targets)
+
+
+BISHOP_PAIR = _register('C2·7', _bishop_pair_idea)
+
+
+# C2·8 Knight vs bad bishop — your lone knight against their lone bishop with
+# 3+ of their pawns on its colour: the knight goes to a post no pawn can hit.
+# Move-only.
+
+def _knight_vs_bishop_idea(board, move):
+    us = board.turn
+    if not (_minor_balance(board, us, 0, 1) and _minor_balance(board, not us, 1, 0)):
+        return False
+    bishop = next(iter(board.pieces(chess.BISHOP, not us)))
+    if _pawns_on_colour(board, not us, _light(bishop)) < 3:
+        return False
+    return quiet(board, move) and board.piece_type_at(move.from_square) == chess.KNIGHT \
+        and rel_rank(move.to_square, us) >= 3 and not pawn_can_attack(board, move.to_square, not us)
+
+
+KNIGHT_VS_BISHOP = _register('C2·8', _knight_vs_bishop_idea)
+
+
+# C2·9 Opposite-colour bishops — the ending with one bishop each on different
+# colours (no queens, rooks or knights): the king or bishop stops an enemy
+# passed pawn by standing on, or guarding, a square on its path. Material may
+# be up to 3 pawns apart (the card's point: extra pawns often don't win).
+
+def _ocb(board: chess.Board) -> bool:
+    if any(_count(board, t, c) for c in chess.COLORS for t in (chess.QUEEN, chess.ROOK, chess.KNIGHT)):
+        return False
+    if any(_count(board, chess.BISHOP, c) != 1 for c in chess.COLORS):
+        return False
+    w, bl = (next(iter(board.pieces(chess.BISHOP, c))) for c in chess.COLORS)
+    return _light(w) != _light(bl)
+
+
+def _path(p: int, color: chess.Color) -> set[int]:
+    out, sq = set(), _forward(p, color)
+    while sq is not None:
+        out.add(sq)
+        sq = _forward(sq, color)
+    return out
+
+
+def _ocb_idea(board, move):
+    them = not board.turn
+    if not _ocb(board) or not quiet(board, move) or board.piece_type_at(move.from_square) not in (chess.KING, chess.BISHOP):
+        return False
+    path = set().union(*(_path(p, them) for p in passed_pawns(board, them))) if passed_pawns(board, them) else set()
+    guarded_before = {s for s in path if board.is_attacked_by(board.turn, s)}
+    after = _after(board, move)
+    return move.to_square in path or any(after.is_attacked_by(board.turn, s) for s in path - guarded_before)
+
+
+OPPOSITE_BISHOPS = _register('C2·9', _ocb_idea, endgame=True, max_material=3)
+
+
+# C3·1 Strong rook — a rook in the enemy half pins a piece to the king.
+
+def pinning_rooks(board: chess.Board, color: chess.Color) -> set[int]:
+    king = board.king(not color)
+    out = set()
+    for r in board.pieces(chess.ROOK, color):
+        if king is None or not (chess.square_rank(r) == chess.square_rank(king) or chess.square_file(r) == chess.square_file(king)):
+            continue
+        between = [s for s in chess.SquareSet(chess.between(r, king)) if board.piece_at(s)]
+        if len(between) == 1 and board.color_at(between[0]) == (not color):
+            out.add(r)
+    return out
+
+
+def _strong_rook_tap(board):
+    return _name(_single({r for c in chess.COLORS for r in pinning_rooks(board, c) if rel_rank(r, c) >= 4}))
+
+
+def _strong_rook_idea(board, move):
+    us = board.turn
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.ROOK or rel_rank(move.to_square, us) < 4:
+        return False
+    return move.from_square not in pinning_rooks(board, us) and move.to_square in pinning_rooks(_after(board, move), us)
+
+
+STRONG_ROOK = _register('C3·1', _strong_rook_idea, _strong_rook_tap)
+
+
+# C3·2 Problematic rook — off its back rank, with at most one square to go to
+# that no enemy pawn or minor piece covers: hit it.
+
+def boxed_rooks(board: chess.Board, color: chess.Color) -> set[int]:
+    out = set()
+    for r in board.pieces(chess.ROOK, color):
+        if rel_rank(r, color) == 0:
+            continue
+        safe = [s for s in board.attacks(r) if board.color_at(s) != color
+                and not any(board.piece_type_at(a) in (chess.PAWN, chess.KNIGHT, chess.BISHOP)
+                            for a in board.attackers(not color, s))]
+        if len(safe) <= 1:
+            out.add(r)
+    return out
+
+
+def _boxed_tap(board):
+    return _name(_single(_both(lambda c: boxed_rooks(board, c))))
+
+
+def _boxed_idea(board, move):
+    return quiet(board, move) and newly_attacks(board, move, boxed_rooks(board, not board.turn))
+
+
+PROBLEM_ROOK = _register('C3·2', _boxed_idea, _boxed_tap)
+
+
+# C3·3 Connected rooks — the move that connects your rooks. Move-only.
+
+def rooks_connected(board: chess.Board, color: chess.Color) -> bool:
+    rooks = list(board.pieces(chess.ROOK, color))
+    return any(b_ in board.attacks(a) for i, a in enumerate(rooks) for b_ in rooks[i + 1:])
+
+
+def _connect_idea(board, move):
+    us = board.turn
+    return len(board.pieces(chess.ROOK, us)) >= 2 and quiet(board, move) \
+        and not rooks_connected(board, us) and rooks_connected(_after(board, move), us)
+
+
+CONNECTED_ROOKS = _register('C3·3', _connect_idea)
+
+
+# C3·4 Rook behind a passed pawn — tap the only passed pawn (rooks on both
+# sides); a rook goes behind a passed pawn, yours or theirs.
+
+def _behind_tap(board):
+    if any(not board.pieces(chess.ROOK, c) for c in chess.COLORS):
+        return None
+    return _name(_single(_both(lambda c: passed_pawns(board, c))))
+
+
+def _behind_idea(board, move):
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.ROOK:
+        return False
+    to = move.to_square
+    for c in chess.COLORS:
+        for p in passed_pawns(board, c):
+            if chess.square_file(p) == chess.square_file(to) and rel_rank(to, c) < rel_rank(p, c) \
+                    and chess.square_file(move.from_square) != chess.square_file(to) \
+                    and not any(board.piece_at(s) for s in chess.SquareSet(chess.between(to, p))):
+                return True
+    return False
+
+
+ROOK_BEHIND_PASSER = _register('C3·4', _behind_idea, _behind_tap, endgame=True)
+
+
+# C3·5 Non-connected rooks — one of your own pieces stands between your rooks
+# on the back rank (the c8 bishop in the card): tap it. Against it, hit a
+# rook its partner can't defend.
+
+def rook_blockers(board: chess.Board, color: chess.Color) -> set[int]:
+    rooks = [r for r in board.pieces(chess.ROOK, color) if rel_rank(r, color) == 0]
+    out = set()
+    for i, a in enumerate(rooks):
+        for b_ in rooks[i + 1:]:
+            between = [s for s in chess.SquareSet(chess.between(a, b_)) if board.piece_at(s)]
+            if len(between) == 1 and board.color_at(between[0]) == color:
+                out.add(between[0])
+    return out
+
+
+def _blocker_tap(board):
+    return _name(_single(_both(lambda c: rook_blockers(board, c))))
+
+
+def _loose_rook_idea(board, move):
+    them = not board.turn
+    if len(board.pieces(chess.ROOK, them)) < 2 or rooks_connected(board, them) or not quiet(board, move):
+        return False
+    loose = {r for r in board.pieces(chess.ROOK, them) if not board.attackers(them, r)}
+    return newly_attacks(board, move, loose)
+
+
+NON_CONNECTED_ROOKS = _register('C3·5', _loose_rook_idea, _blocker_tap)
+
+
+# C3·6 Strong queen — a queen on d4/d5/e4/e5 that no pawn attacks.
+
+def _central_queen(board: chess.Board, sq: int, color: chess.Color) -> bool:
+    return sq in CENTRE and not pawn_attacked(board, sq, not color)
+
+
+def _strong_queen_tap(board):
+    return _name(_single({q for c in chess.COLORS for q in board.pieces(chess.QUEEN, c) if _central_queen(board, q, c)}))
+
+
+def _strong_queen_idea(board, move):
+    return quiet(board, move) and board.piece_type_at(move.from_square) == chess.QUEEN \
+        and move.from_square not in CENTRE and _central_queen(board, move.to_square, board.turn)
+
+
+STRONG_QUEEN = _register('C3·6', _strong_queen_idea, _strong_queen_tap)
+
+
+# C3·7 Rook on the seventh — with the enemy king still on its back rank.
+
+def _seventh_rooks(board: chess.Board, color: chess.Color) -> set[int]:
+    king = board.king(not color)
+    if king is None or rel_rank(king, not color) != 0:
+        return set()
+    return {r for r in board.pieces(chess.ROOK, color) if rel_rank(r, color) == 6}
+
+
+def _seventh_tap(board):
+    return _name(_single(_both(lambda c: _seventh_rooks(board, c))))
+
+
+def _seventh_idea(board, move):
+    us = board.turn
+    king = board.king(not us)
+    if board.piece_type_at(move.from_square) != chess.ROOK or rel_rank(king, not us) != 0:
+        return False
+    if board.is_capture(move) and board.piece_type_at(move.to_square) != chess.PAWN:
+        return False
+    return rel_rank(move.to_square, us) == 6 and rel_rank(move.from_square, us) != 6
+
+
+ROOK_SEVENTH = _register('C3·7', _seventh_idea, _seventh_tap)
+
+
+# C3·8 Problematic queen — on an edge file (a, b, g, h) with at most three
+# safe squares: play on her wing (a4–a5 in the card) or hit her.
+
+def boxed_queens(board: chess.Board, color: chess.Color) -> set[int]:
+    out = set()
+    for q in board.pieces(chess.QUEEN, color):
+        if chess.square_file(q) not in (0, 1, 6, 7):
+            continue
+        safe = [s for s in board.attacks(q) if board.color_at(s) != color and not board.is_attacked_by(not color, s)]
+        if len(safe) <= 3:
+            out.add(q)
+    return out
+
+
+def _boxed_queen_tap(board):
+    return _name(_single(_both(lambda c: boxed_queens(board, c))))
+
+
+def _boxed_queen_idea(board, move):
+    queens = boxed_queens(board, not board.turn)
+    if not queens or not quiet(board, move):
+        return False
+    if pawn_push(board, move) and any(abs(chess.square_file(move.from_square) - chess.square_file(q)) <= 2 for q in queens):
+        return True
+    return newly_attacks(board, move, queens)
+
+
+PROBLEM_QUEEN = _register('C3·8', _boxed_queen_idea, _boxed_queen_tap)
+
+
+# C4·1 Strong king — queens off, one king central (≤1 from d4–e5), the other
+# far (≥3): tap the active one; a king move closer to the enemy pawns that
+# stays central.
+
+def _centre_distance(sq: int) -> int:
+    return min(chess.square_distance(sq, c) for c in CENTRE)
+
+
+def _active_king_tap(board):
+    if not _no_queens(board):
+        return None
+    w, bl = board.king(chess.WHITE), board.king(chess.BLACK)
+    for k, other in ((w, bl), (bl, w)):
+        if _centre_distance(k) <= 1 and _centre_distance(other) >= 3:
+            return chess.square_name(k)
+    return None
+
+
+def _active_king_idea(board, move):
+    them = not board.turn
+    pawns = board.pieces(chess.PAWN, them)
+    if not _no_queens(board) or not pawns or not quiet(board, move) or board.piece_type_at(move.from_square) != chess.KING:
+        return False
+    near = lambda k: min(chess.square_distance(k, p) for p in pawns)  # noqa: E731
+    return near(move.to_square) < near(move.from_square) and _centre_distance(move.to_square) <= 2
+
+
+STRONG_KING = _register('C4·1', _active_king_idea, _active_king_tap, endgame=True)
+
+
+# C4·2 King with weak cover — the castled king's shelter pawns have moved up:
+# hit one of them, with your queen still on (an attack, not an ending).
+# Move-only.
+
+def _has_queen(board: chess.Board, color: chess.Color) -> bool:
+    """King-safety ideas need an attacker: the side to move still has its queen."""
+    return bool(board.pieces(chess.QUEEN, color))
+
+
+def _castled_wing(king: int, color: chess.Color) -> bool:
+    return rel_rank(king, color) <= 1 and chess.square_file(king) in (0, 1, 2, 5, 6, 7)
+
+
+def _weak_cover_idea(board, move):
+    them = not board.turn
+    king = board.king(them)
+    if not _castled_wing(king, them) or not _has_queen(board, board.turn):
+        return False
+    shelter = {p for p in board.pieces(chess.PAWN, them)
+               if abs(chess.square_file(p) - chess.square_file(king)) <= 1 and rel_rank(p, them) >= 2}
+    return hits(board, move, shelter)
+
+
+WEAK_COVER = _register('C4·2', _weak_cover_idea)
+
+
+# C4·3 King not yet castled — the enemy king is still on its home square
+# (e1/e8) and your queen is on: a rook or queen to the d/e-file, or a
+# central pawn lever. Move-only.
+
+def _uncastled_idea(board, move):
+    them = not board.turn
+    if board.king(them) != (chess.E1 if them == chess.WHITE else chess.E8) or not quiet(board, move) \
+            or not _has_queen(board, board.turn):
+        return False
+    piece = board.piece_type_at(move.from_square)
+    if piece in (chess.ROOK, chess.QUEEN):
+        return chess.square_file(move.to_square) in (3, 4) and chess.square_file(move.from_square) not in (3, 4)
+    return piece == chess.PAWN and chess.square_file(move.from_square) in (3, 4) \
+        and newly_attacks(board, move, {s for s in chess.SQUARES if board.color_at(s) == them})
+
+
+NOT_CASTLED = _register('C4·3', _uncastled_idea)
+
+
+# C4·4 Kings castled on opposite sides — storm the enemy king's wing with a
+# pawn, queen still on. Move-only.
+
+def _opposite_wings(board: chess.Board, us: chess.Color) -> range | None:
+    k, e = board.king(us), board.king(not us)
+    if rel_rank(k, us) != 0 or rel_rank(e, not us) > 1:
+        return None
+    qs, ks = range(0, 3), range(5, 8)
+    if chess.square_file(k) in qs and chess.square_file(e) in ks:
+        return ks
+    if chess.square_file(k) in ks and chess.square_file(e) in qs:
+        return qs
+    return None
+
+
+def _opposite_idea(board, move):
+    wing = _opposite_wings(board, board.turn)
+    return wing is not None and _has_queen(board, board.turn) and pawn_push(board, move) \
+        and chess.square_file(move.from_square) in wing
+
+
+OPPOSITE_CASTLING = _register('C4·4', _opposite_idea)
+

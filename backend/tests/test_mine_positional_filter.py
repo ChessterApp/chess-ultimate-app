@@ -32,6 +32,7 @@ def row(event, site="Wijk aan Zee NED", welo=2700, belo=2700):
     "Gibraltar Masters TB",
     "78th ch-ITA TB 2018",
     "Corsican Circuit Final",
+    "16th Corsica Masters KO",
     "Clock Simul Hamburg",
     "Global Chess League 2023",
     "Checkmate: USA vs India",

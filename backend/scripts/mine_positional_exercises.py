@@ -44,12 +44,14 @@ BATCHES = {
     'batch1': ['A2·1', 'A2·2', 'A2·3', 'A2·4', 'A2·5', 'A3·1', 'A3·2', 'A3·3', 'A3·5', 'A3·6', 'A3·7'],
     'batch2': ['B1·1', 'B1·2', 'B1·3', 'B1·4', 'B1·5', 'B2·1', 'B2·2', 'B2·3',
                'B3·1', 'B3·3', 'B3·4', 'B3·5', 'B3·6', 'B4·1', 'B4·2', 'B4·4'],
+    'batch3': ['C2·1', 'C2·2', 'C2·3', 'C2·4', 'C2·5', 'C2·6', 'C2·7', 'C2·8', 'C2·9',
+               'C3·1', 'C3·2', 'C3·3', 'C3·4', 'C3·5', 'C3·6', 'C3·7', 'C3·8', 'C4·1', 'C4·2', 'C4·3', 'C4·4'],
 }
 # Online / fast events and series, matched in event + site.
 FAST = re.compile(
     r'blitz|bullet|rapid|titled|online|armageddon|chess\.com|lichess|speed|banter|960|fischer|freestyle|blindfold'
     r'|total chess|\bgpd\b|champions chess tour|tata steel india|croatia gct'
-    r'|esports|\btb\b|tie-?break|corsican circuit|simul|exhibition|global chess league|checkmate: usa|clash of', re.I)
+    r'|esports|\btb\b|tie-?break|corsica|simul|exhibition|global chess league|checkmate: usa|clash of', re.I)
 # Knock-out events: a match's classical games come first, games 3+ are rapid/blitz tiebreaks.
 KO = re.compile(r'world cup|\bko\b', re.I)
 MIN_BASE_SECONDS = 60 * 60

@@ -71,6 +71,33 @@ TAPS = [
     ("B4·1", "diagram", "c"),
     ("B4·1", "r2r1k2/2p5/1p1b1pp1/pP1p1b1p/P2P3P/3NP1P1/4BP2/6K1", None),  # no rook on a half-open file
     # C2·1 Strong knight (the card has a strong black knight on e4 too).
+    ("C2·1", "4qrk1/1b5p/p3p1p1/1p1pN3/1P1Q1P2/2PB2P1/6KP/2R5", "e5"),
+    ("C2·1", "diagram", None),
+    ("C2·2", "diagram", "a5"),
+    ("C2·2", "6k1/5p2/6p1/n4pb1/8/1P4P1/P3N3/3K1B2", None),  # nothing covers b7/c6
+    ("C2·3", "diagram", "c4"),
+    ("C2·3", "5rk1/3R1pp1/5p1p/pp6/P1B1P3/1P2KP2/5P2/8", None),  # the b5 pawn hits c4
+    ("C2·5", "diagram", "c8"),
+    ("C2·5", "1b6/1k2r2p/p1p3pP/P2p1p2/1P1P4/1B3PP1/6K1/2R5", None),  # bishops of opposite colour
+    ("C2·6", "diagram", "d7"),
+    ("C2·6", "2kr3r/ppq1npp1/2n1p2p/2ppPb2/3P4/P1PB1NP1/1P1N1P1P/R2Q1RK1", None),  # bishop outside the chain
+    ("C2·6", "r1q2rk1/p1p2ppp/np3n2/3p4/2PP4/P2QPN2/5PPP/R1B1K2R", None),  # undeveloped c1 bishop
+    ("C3·1", "diagram", "d8"),
+    ("C3·1", "5bk1/pr4p1/1n4p1/6N1/5p1P/P4P2/2N3P1/3R3K", None),  # no pin
+    ("C3·2", "diagram", "b5"),
+    ("C3·2", "8/1p5p/3p1kp1/1r1Pp3/4P3/P5P1/4K3/1R6", None),  # without the b4 pawn the rook is free
+    ("C3·4", "diagram", "b4"),
+    ("C3·4", "6k1/5p1p/5pp1/8/1P6/6P1/5P1P/1R4K1", None),  # only one side has a rook
+    ("C3·5", "diagram", "c8"),
+    ("C3·5", "r3r3/1ppn1p1k/p5pp/8/3P4/1P3N2/PB3PPP/R4RK1", None),
+    ("C3·6", "diagram", "d4"),
+    ("C3·6", "4q1k1/pr3ppn/4p2p/1ppn3b/1P1Q4/P4NP1/4PPBP/1N1R2K1", None),  # c5 pawn hits d4
+    ("C3·7", "diagram", "d7"),
+    ("C3·7", "8/3R1kpp/8/8/8/8/5PPP/6K1", None),  # the king is off its back rank
+    ("C3·8", "diagram", "a6"),
+    ("C3·8", "2kr1r2/p1pn1bpp/1p1q1p2/3P4/2P1P3/4BB2/P1Q3PP/RR4K1", None),  # queen in the centre
+    ("C4·1", "diagram", "e4"),
+    ("C4·1", "8/3n2p1/3k1p2/2p5/4KP2/8/6PP/4N3", None),  # both kings central
 ]
 
 
@@ -158,6 +185,54 @@ MOVES = [
     ("B4·2", "8/8/8/8/3pk3/8/7r/1R1K4", "Rb2", False),  # two ranks away
     ("B4·4", "2r2rk1/1b2qpp1/2p2n1p/1p1p4/1P4N1/4P3/1B1Q1PPP/2R1R1K1", "Qd4", True),
     ("B4·4", "2r2rk1/1b2qpp1/2p2n1p/1p1p4/1P4N1/4P3/1B1Q1PPP/2R1R1K1", "Qd3", False),
+    ("C2·1", "4qrk1/1b5p/p3p1p1/1p1p4/1P1Q1P2/2PB1NP1/6KP/2R5", "Ne5", True),
+    ("C2·1", "4qrk1/1b5p/p3p1p1/1p1p4/1P1Q1P2/2PB1NP1/6KP/2R5", "Nd2", False),
+    ("C2·2", "6k1/5p2/6p1/n4pb1/8/1PK2BP1/P3N3/8", "b4", True),  # the card's plan, king on c3
+    ("C2·2", "6k1/5p2/6p1/n4pb1/8/1PK2BP1/P3N3/8", "Kd3", False),
+    ("C2·3", "diagram", "Bd5", True),
+    ("C2·3", "diagram", "Be2", False),
+    ("C2·4", "diagram", "f5", True),  # the card's move
+    ("C2·4", "diagram", "h4", False),
+    ("C2·5", "diagram", "Bc4", True),  # hits d5
+    ("C2·5", "diagram", "Kf2", False),
+    ("C2·6", "diagram", "b4", True),  # the card's move
+    ("C2·6", "diagram", "Re1", False),
+    ("C2·7", "diagram", "Bd5", True),  # the card's move
+    ("C2·7", "diagram", "Kf1", False),
+    ("C2·8", "1rb3k1/7p/4p1p1/3pP3/p2P1P2/PNr5/4RRPK/8", "Nc5", True),
+    ("C2·8", "1rb3k1/7p/4p1p1/3pP3/p2P1P2/PNr5/4RRPK/8", "Na1", False),
+    ("C2·9", "8/4b3/8/8/5pk1/6p1/7p/3B3K", "Be2", True),  # now covers f1 as well
+    ("C2·9", "8/4b3/8/8/5pk1/6p1/7p/3B3K", "Bc2", False),
+    ("C3·1", "5bk1/pr4p1/1n4p1/6N1/5p1P/P4P2/2N3P1/3R3K", "Rd8", True),
+    ("C3·1", "5bk1/pr4p1/1n4p1/6N1/5p1P/P4P2/2N3P1/3R3K", "Rd7", False),
+    ("C3·1", "diagram", "Ra8", False),  # already pinning
+    ("C3·2", "diagram", "a4", True),  # the card's move
+    ("C3·2", "diagram", "Kd3", False),
+    ("C3·3", "8/4k3/8/1q5p/8/P2R3P/3K4/3R4", "Kc2", True),
+    ("C3·3", "8/4k3/8/1q5p/8/P2R3P/3K4/3R4", "Rf3", False),
+    ("C3·4", "6k1/5p1p/5pp1/8/1P6/6P1/3r1P1P/5RK1", "Rb1", True),
+    ("C3·4", "6k1/5p1p/5pp1/8/1P6/6P1/3r1P1P/5RK1", "Rc1", False),
+    ("C3·5", "diagram", "Rae1", True),  # the card's move
+    ("C3·5", "diagram", "Rfd1", False),
+    ("C3·6", "4q1k1/pr3ppn/4p2p/1p1n3b/1P6/P2Q1NP1/4PPBP/1N1R2K1", "Qd4", True),
+    ("C3·6", "4q1k1/pr3ppn/4p2p/1p1n3b/1P6/P2Q1NP1/4PPBP/1N1R2K1", "Qc3", False),
+    ("C3·7", "1r4k1/1b3ppp/1pn1p3/pN6/8/1PP3P1/1P2BP1P/3R2K1", "Rd7", True),
+    ("C3·7", "1r4k1/1b3ppp/1pn1p3/pN6/8/1PP3P1/1P2BP1P/3R2K1", "Rd6", False),
+    ("C3·8", "diagram", "a4", True),  # the card's move
+    ("C3·8", "diagram", "Rf1", False),
+    ("C4·1", "diagram", "Kd5", True),  # the card's move
+    ("C4·1", "diagram", "Kf3", False),
+    ("C4·2", "diagram", "h4", True),  # the card's move
+    ("C4·2", "diagram", "Rf1", False),
+    ("C4·2", "1k5r/3r1p1p/p1nppnp1/1p6/N3P3/1P2NP2/PKPR2PP/7R", "Nc3", False),  # queens off
+    ("C4·3", "diagram", "e5", True),
+    ("C4·3", "diagram", "Rbd1", True),
+    ("C4·3", "diagram", "h3", False),
+    ("C4·3", "4k3/p4p1p/6p1/3p4/Pp6/1P2PKP1/5P1P/8", "e4", False),  # a pawn ending: no attack on the king
+    ("C4·4", "diagram", "g4", True),  # the card's move
+    ("C4·4", "diagram", "a3", False),
+    ("C4·4", "N1k5/5ppp/2P1n3/p7/P2r4/2R2P1P/6P1/5K2", "c7", False),  # no queen: an ending, not a storm
+    ("C4·4", "N1k5/5ppp/2P1n3/p7/P2r4/2R2P1P/6P1/3Q1K2", "c7", True),  # same push with the queen on
 ]
 
 
