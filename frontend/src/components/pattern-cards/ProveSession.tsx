@@ -5,10 +5,9 @@ import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import TugBoard from '@/components/tug-of-war/TugBoard';
-import type { TugPuzzle } from '@/lib/tug-of-war/types';
 import { useHydrated } from '@/hooks/useHydrated';
 import CardBoard from './CardBoard';
-import { fetchProvePuzzles, oneMoveMode, PROVE_COUNT, type ProveSpec } from './prove';
+import { fetchProveItems, isExerciseSpec, oneMoveMode, PROVE_COUNT, tapMatches, type CardProveSpec, type ProveItem } from './prove';
 import { initSession, passed, score, sessionReducer } from './session';
 import type { CardLang, PatternCard as Card } from './types';
 import styles from './pattern-cards.module.css';
@@ -46,11 +45,19 @@ function flip(el: HTMLElement, from: DOMRect | null, reverse = false): Promise<v
   );
 }
 
-/** The card's diagram with a tap target on every square. */
-function CheckBoard({ card, label, onTap }: { card: Card; label: string; onTap: (sq: string) => void }) {
+interface TapBoardProps {
+  fen: string;
+  arrows: [string, string][];
+  marks?: string[];
+  label: string;
+  onTap: (sq: string) => void;
+}
+
+/** A static diagram with a tap target on every square. */
+function TapBoard({ fen, arrows, marks = [], label, onTap }: TapBoardProps) {
   return (
     <div className={styles.checkBoard}>
-      <CardBoard fen={card.fen!} arrows={card.board.arrows} marks={[]} label={label} />
+      <CardBoard fen={fen.split(' ')[0]} arrows={arrows} marks={marks} label={label} />
       <div className={styles.squares}>
         {Array.from({ length: 64 }, (_, i) => {
           const sq = `${FILES[i % 8]}${8 - Math.floor(i / 8)}`;
@@ -64,7 +71,7 @@ function CheckBoard({ card, label, onTap }: { card: Card; label: string; onTap: 
 interface ProveSessionProps {
   card: Card;
   lang: CardLang;
-  spec: ProveSpec;
+  spec: CardProveSpec;
   /** Puzzle ids this card already dealt (a new attempt gets a new set). */
   served: string[];
   /** Earned cards so far, and the deck size, for "Earned · N/190". */
@@ -82,7 +89,7 @@ interface ProveSessionProps {
 export default function ProveSession({ card, lang, spec, served, earned, total, originRect, onDone, onClose }: ProveSessionProps) {
   const t = useTranslations('patternCards.prove');
   const hydrated = useHydrated();
-  const [s, dispatch] = useReducer(sessionReducer, served, (ids) => initSession(ids, !!spec.check));
+  const [s, dispatch] = useReducer(sessionReducer, served, (ids) => initSession(ids, !isExerciseSpec(spec) && !!spec.check));
   const [fetchKey, setFetchKey] = useState(0);
   const [morphed, setMorphed] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -95,12 +102,13 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   }, [s.served]);
   const title = card.title[lang];
   const text = card.text[lang];
-  const check = spec.check;
+  const check = isExerciseSpec(spec) ? undefined : spec.check;
+  const prompts = isExerciseSpec(spec) ? spec.prompts : null;
 
   // Puzzles load while the check question is up. Each retry skips everything served.
   useEffect(() => {
     let live = true;
-    fetchProvePuzzles(spec, servedRef.current, fetch, oneMoveMode(card.card_id)).then((puzzles) => {
+    fetchProveItems(spec, servedRef.current, fetch, oneMoveMode(card.card_id)).then((puzzles) => {
       if (live) dispatch(puzzles ? { type: 'FETCH_OK', puzzles } : { type: 'FETCH_ERROR' });
     });
     return () => {
@@ -170,7 +178,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
 
   if (!hydrated) return null;
 
-  const example: TugPuzzle = { id: `example:${card.card_id}`, fen: `${card.fen} w - - 0 1`, moves: [], rating: 0, themes: [] };
+  const example: ProveItem = { id: `example:${card.card_id}`, fen: `${card.fen} w - - 0 1`, moves: [], rating: 0, themes: [] };
   const puzzle = playing && morphed ? s.puzzles[s.index] : example;
   const showingPuzzle = puzzle !== example;
   const diagram = <CardBoard fen={card.fen!} arrows={card.board.arrows} marks={card.board.marks} label={t('exampleLabel', { title })} />;
@@ -181,8 +189,14 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   else if (s.fetch === 'loading') status = t('loading');
   else if (s.fetch === 'error') status = t('error');
   else if (s.settled) status = t('solved');
-  else if (s.missed && !s.example) status = t('wrong');
-  else status = puzzle.fen.split(' ')[1] === 'b' ? t('blackToMove') : t('whiteToMove');
+  else if (s.missed && !s.example) status = t(puzzle.tap ? 'wrongTap' : 'wrong');
+  else if (showingPuzzle && puzzle.tap && prompts) status = prompts.tap[lang];
+  else {
+    status = puzzle.fen.split(' ')[1] === 'b' ? t('blackToMove') : t('whiteToMove');
+    if (showingPuzzle && prompts) status += ` · ${prompts.move[lang]}`;
+  }
+  // A settled tap exercise frames the answer: the square, or every square of the file.
+  const tapMarks = (tap: string) => (tap.length === 1 ? [1, 2, 3, 4, 5, 6, 7, 8].map((r) => `${tap}${r}`) : [tap]);
 
   return createPortal(
     <div className={styles.backdrop} data-testid="prove-session">
@@ -213,8 +227,9 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
         <div className={styles.proveBoard}>
           {s.phase === 'check' && check ? (
             <div key={s.checkMisses} className={s.checkMisses > 0 ? styles.shake : undefined}>
-              <CheckBoard
-                card={card}
+              <TapBoard
+                fen={card.fen!}
+                arrows={card.board.arrows}
                 label={t('exampleLabel', { title })}
                 onTap={(square) => dispatch({ type: 'CHECK_TAP', square, answer: check.answer })}
               />
@@ -237,18 +252,34 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
             </div>
           ) : (
             <div className={styles.boardStack}>
-              <TugBoard
-                puzzle={puzzle}
-                accent="none"
-                disabled={!showingPuzzle || s.settled}
-                onSolved={() => dispatch({ type: 'SOLVED' })}
-                onWrong={() => dispatch({ type: 'WRONG' })}
-              />
+              {showingPuzzle && puzzle.tap ? (
+                <TapBoard
+                  key={puzzle.id}
+                  fen={puzzle.fen}
+                  arrows={[]}
+                  marks={s.settled ? tapMarks(puzzle.tap) : []}
+                  label={prompts?.tap[lang] ?? title}
+                  onTap={(square) => {
+                    if (!s.settled) dispatch({ type: tapMatches(puzzle.tap!, square) ? 'SOLVED' : 'WRONG' });
+                  }}
+                />
+              ) : (
+                <TugBoard
+                  puzzle={puzzle}
+                  accent="none"
+                  disabled={!showingPuzzle || s.settled}
+                  onSolved={() => dispatch({ type: 'SOLVED' })}
+                  onWrong={() => dispatch({ type: 'WRONG' })}
+                />
+              )}
               {s.example && <div className={styles.exampleLayer} data-testid="prove-example">{diagram}</div>}
             </div>
           )}
         </div>
 
+        {showingPuzzle && puzzle.source && s.phase === 'play' && (
+          <p className={styles.proveSource} data-testid="prove-source">{puzzle.source}</p>
+        )}
         <p className={styles.proveStatus} role="status" data-testid="prove-status">{status}</p>
 
         {s.phase === 'play' && s.fetch === 'ok' && (

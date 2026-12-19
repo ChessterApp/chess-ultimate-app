@@ -709,6 +709,14 @@
 .proveError .proveBtn {
   width: auto;
 }
+.proveSource {
+  margin: -6px 0 0;
+  font-family: var(--card-body);
+  font-size: 12px;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0.6;
+}
 .proveStatus {
   min-height: 1.4em;
   margin: 0;

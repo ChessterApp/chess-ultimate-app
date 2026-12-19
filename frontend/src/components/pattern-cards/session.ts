@@ -1,8 +1,7 @@
-import type { TugPuzzle } from '@/lib/tug-of-war/types';
-import { PROVE_COUNT, PROVE_PASS } from './prove';
+import { PROVE_COUNT, PROVE_PASS, type ProveItem } from './prove';
 
 /**
- * Prove-it session: check question (if the card has one) → five puzzles → passed / failed.
+ * Prove-it session: check question (if the card has one) → five puzzles (or exercises) → passed / failed.
  * The puzzle fetch runs alongside the check question, so `fetch` is its own axis.
  */
 export type Phase = 'check' | 'play' | 'done';
@@ -12,7 +11,7 @@ export type Result = 'pass' | 'fail';
 export interface SessionState {
   phase: Phase;
   fetch: FetchStatus;
-  puzzles: TugPuzzle[];
+  puzzles: ProveItem[];
   /** Every puzzle id dealt to this card so far, this session or earlier ones. */
   served: string[];
   index: number;
@@ -32,7 +31,7 @@ export interface SessionState {
 export type SessionAction =
   | { type: 'CHECK_TAP'; square: string; answer: string }
   | { type: 'FETCH_START' }
-  | { type: 'FETCH_OK'; puzzles: TugPuzzle[] }
+  | { type: 'FETCH_OK'; puzzles: ProveItem[] }
   | { type: 'FETCH_ERROR' }
   | { type: 'SOLVED' }
   | { type: 'WRONG' }

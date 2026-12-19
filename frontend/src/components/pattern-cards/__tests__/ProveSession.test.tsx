@@ -19,10 +19,27 @@ vi.mock('@/components/tug-of-war/TugBoard', () => ({
   ),
 }));
 
+// One static positional set: taps on d5 (square) and the d-file, moves played on the stub board.
+vi.mock('../positional-exercises', () => {
+  const source = { white: 'Karpov,Anatoly', black: 'Kasparov,Garry', event: 'WCh', year: 1985 };
+  const ex = (id: string, type: 'tap' | 'move', answer: string) => ({
+    id, fen: '6k1/8/8/3p4/8/8/8/6K1 w - - 0 1', type, answer, source, gap: type === 'move' ? 1 : null,
+  });
+  return {
+    POSITIONAL_SPECS: {
+      'A3·4': {
+        prompts: { tap: { en: 'Tap the isolated pawn', ru: 'r', kk: 'k' }, move: { en: 'Win the pawn', ru: 'r', kk: 'k' } },
+        exercises: [ex('t1', 'tap', 'd5'), ex('t2', 'tap', 'd'), ex('m1', 'move', 'g1g2'), ex('m2', 'move', 'g1g2'), ex('m3', 'move', 'g1g2')],
+      },
+    },
+  };
+});
+
 const PIN = card('E1·1', 'ivory', { fen: '1k5r/ppp2p2/5npp/8/8/P7/1PP3PP/1K2B1R1' });
 // A mapped card with no check question (Endgame, zugzwang).
 const ZUGZWANG = card('I1·1', 'noir', { fen: '8/8/8/2p5/5R2/kp6/pn4K1/7Q' });
-const DECK = [card('A1·1', 'ivory'), PIN, card('B1·1', 'gold'), ZUGZWANG];
+const ISOLATED = card('A3·4', 'gold', { fen: '3r2k1/8/p5pb/1p1p1p2/8/P1P3P1/1PK4P/3R1B2' });
+const DECK = [card('A1·1', 'ivory'), PIN, card('B1·1', 'gold'), ZUGZWANG, ISOLATED];
 const pack = (ids: string[]) => ({
   puzzles: ids.map((id) => ({ id, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', moves: ['a1a2'], rating: 800, themes: ['pin'] })),
 });
@@ -139,7 +156,7 @@ describe('Prove it on the pattern cards', () => {
       await waitFor(() => expect(screen.queryByTestId('tug-board')?.dataset.puzzle ?? 'none').not.toBe(`s1p${i}`), { timeout: 2000 });
     }
     expect(dots()).toEqual(['fail', 'pass', 'pass', 'pass', 'pass']);
-    expect(status()).toBe('Passed · 1/4 skills');
+    expect(status()).toBe('Passed · 1/5 skills');
     expect(screen.getByTestId('prove-diagram')).toBeTruthy();
     expect(stored()['E1·1']).toMatchObject({ state: 'earned', attempts: 1 });
 
@@ -182,5 +199,45 @@ describe('Prove it on the pattern cards', () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     const exclude = new URL(String(fetchMock.mock.calls[1][0]), 'http://x').searchParams.get('exclude')!.split(',');
     expect(exclude).toEqual(['s1p1', 's1p2', 's1p3', 's1p4', 's1p5']);
+  }, 15000);
+
+  it('a positional card deals static exercises: tap the square, then find the move, no fetch', async () => {
+    window.localStorage.removeItem(PROGRESS_KEY);
+    renderDeck();
+    expect(within(cardEl('A3·4')).getByText('5 puzzles')).toBeTruthy();
+    fireEvent.click(within(cardEl('A3·4')).getByTestId('prove-cta'));
+    // No check question: straight to the first tap exercise.
+    await waitFor(() => expect(status()).toBe('Tap the isolated pawn'), { timeout: 2000 });
+    expect(screen.getByTestId('prove-source').textContent).toBe('Karpov – Kasparov, 1985');
+
+    const dots = () => [...screen.getByTestId('prove-dots').children].map((li) => li.getAttribute('data-result'));
+    // Item 1 is a tap: a wrong square scores it as failed but the student keeps tapping until right.
+    tapSquare('a1');
+    expect(dots()[0]).toBe('fail');
+    expect(status()).toBe('Not that square. Try again, or look at the example.');
+    expect(session().querySelectorAll('[data-testid="card-mark"]').length).toBe(0);
+    tapSquare('b2');
+    tapSquare('d5');
+    expect(status()).toBe('Solved!');
+    expect(dots()[0]).toBe('fail');
+    expect(session().querySelectorAll('[data-testid="card-mark"]').length).toBeGreaterThan(0);
+
+    // Item 2 is a move on the puzzle board, with the move prompt.
+    await waitFor(() => expect(status()).toBe('White to move · Win the pawn'), { timeout: 2000 });
+    fireEvent.click(screen.getByText('solve'));
+    await waitFor(() => expect(status()).toBe('Tap the isolated pawn'), { timeout: 2000 });
+
+    // Item 3 is the other tap (d5 or the d-file): d5 answers both.
+    tapSquare('d5');
+    expect(dots()[2]).toBe('pass');
+    await waitFor(() => expect(screen.queryByTestId('tug-board')).toBeTruthy(), { timeout: 2000 });
+    for (let i = 4; i <= 5; i++) {
+      fireEvent.click(screen.getByText('solve'));
+      await waitFor(() => expect(dots()[i - 1]).toBe('pass'), { timeout: 2000 });
+      await waitFor(() => expect(dots()[i] ?? 'done').not.toBe('todo'), { timeout: 2000 });
+    }
+    await waitFor(() => expect(status()).toBe('Passed · 1/5 skills'), { timeout: 2000 });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(stored()['A3·4']).toMatchObject({ state: 'earned', attempts: 1 });
   }, 15000);
 });

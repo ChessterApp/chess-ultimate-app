@@ -1,5 +1,19 @@
 import { describe, it, expect, vi } from 'vitest';
-import { buildProveUrl, fetchProvePuzzles, pickFromPool, PROVE_COUNT, PROVE_SPECS, proveSpec } from '../prove';
+import {
+  buildProveUrl,
+  dealExercises,
+  fetchProveItems,
+  fetchProvePuzzles,
+  isExerciseSpec,
+  pickFromPool,
+  PROVE_COUNT,
+  PROVE_SPECS,
+  proveSpec,
+  sourceLine,
+  tapMatches,
+  type ExerciseSpec,
+  type PositionalExercise,
+} from '../prove';
 import { POOL_BANDS } from '../prove-pools';
 import { PROVE_POOLS } from '../prove-pools-data';
 
@@ -74,5 +88,49 @@ describe('mined puzzle pools', () => {
     expect(got).toHaveLength(PROVE_COUNT);
     expect(f).not.toHaveBeenCalled();
     for (const p of got!) expect(PROVE_POOLS['E1·2'].map((x) => x.id)).toContain(p.id);
+  });
+});
+
+describe('positional exercise specs', () => {
+  const tap = (id: string, answer = 'd5'): PositionalExercise => ({
+    id, fen: '6k1/8/8/3p4/8/8/8/6K1 w - - 0 1', type: 'tap', answer, source: { white: 'Karpov,Anatoly', black: 'Kasparov,Garry', event: 'WCh', year: 1985 }, gap: null,
+  });
+  const move = (id: string): PositionalExercise => ({ ...tap(id), type: 'move', answer: 'g1g2', gap: 1.2 });
+  const spec: ExerciseSpec = {
+    prompts: { tap: { en: 't', ru: 't', kk: 't' }, move: { en: 'm', ru: 'm', kk: 'm' } },
+    exercises: [tap('t1'), tap('t2'), tap('t3'), move('m1'), move('m2'), move('m3'), move('m4')],
+  };
+  const first = () => 0;
+
+  it('the three pilot cards use the static set, not Lichess themes', () => {
+    for (const id of ['B3·2', 'B4·3', 'A3·4']) {
+      const s = proveSpec(id)!;
+      expect(isExerciseSpec(s)).toBe(true);
+    }
+    expect(isExerciseSpec(proveSpec('E1·1')!)).toBe(false);
+  });
+
+  it('deals tap, move, tap, move, move with the source line and no fetch', async () => {
+    const f = vi.fn();
+    const items = (await fetchProveItems(spec, [], f))!;
+    expect(f).not.toHaveBeenCalled();
+    expect(items.map((i) => (i.tap ? 'tap' : 'move'))).toEqual(['tap', 'move', 'tap', 'move', 'move']);
+    expect(items[0]).toMatchObject({ moves: [], tap: 'd5', source: 'Karpov – Kasparov, 1985' });
+    expect(items[1]).toMatchObject({ moves: ['g1g2'], fen: tap('x').fen });
+    expect(items[1].tap).toBeUndefined();
+  });
+
+  it('never-served first, then the longest-ago served ones come back', () => {
+    const ids = (served: string[]) => dealExercises(spec, served, first)!.map((i) => i.id).sort();
+    expect(ids(['t1', 't2', 'm1', 'm2', 'm3'])).toEqual(['m1', 'm2', 'm4', 't1', 't3']);
+    expect(dealExercises({ ...spec, exercises: [tap('t1'), move('m1')] }, [])).toBeNull();
+  });
+
+  it('a tap answers a square, or any square of a file', () => {
+    expect(tapMatches('d5', 'd5')).toBe(true);
+    expect(tapMatches('d5', 'd4')).toBe(false);
+    expect(tapMatches('d', 'd1')).toBe(true);
+    expect(tapMatches('d', 'e4')).toBe(false);
+    expect(sourceLine({ white: 'Carlsen, Magnus', black: 'So', event: '', year: 2020 })).toBe('Carlsen – So, 2020');
   });
 });
