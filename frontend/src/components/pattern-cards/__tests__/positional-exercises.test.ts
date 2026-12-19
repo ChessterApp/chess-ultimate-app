@@ -25,6 +25,15 @@ const POSITIONAL = (
   'C3·1 C3·2 C3·3 C3·4 C3·5 C3·6 C3·7 C3·8 C4·1 C4·2 C4·3 C4·4 D1·1 D1·2 D1·3 D1·4 ' +
   'F1·2 F1·3 F1·4 F1·5 G1·1 G1·2 H1·1 H1·5 I1·3'
 ).split(' ');
+/** Every card wired before the 0.5-gap run (2026-12-19), in file order: their exercises must never change. */
+const WIRED_AT_0_7 = (
+  'B3·2 B4·3 A3·4 A2·1 A2·2 A2·4 A2·3 A2·5 A3·1 A3·2 A3·3 A3·5 A3·6 A3·7 B1·2 B1·3 B1·4 B1·5 B2·1 B2·2 B2·3 ' +
+  'B3·1 B3·3 B3·4 B3·5 B3·6 B4·1 B4·2 B4·4 C2·1 C2·2 C2·3 C2·4 C2·5 C2·6 C2·7 C2·8 C3·1 C3·2 C3·3 C3·4 C3·5 ' +
+  'C3·6 C3·7 C3·8 C4·1 C4·2 C4·3 D1·2 D1·3 F1·2 F1·5 G1·1 H1·1 H1·5'
+).split(' ');
+const WIRED_AT_0_7_SHA = 'c39e63de28c0d90e480b0740bd50d4b1840a45463841c2f317777344859be9ce';
+/** Product owner, 2026-12-19: these nine cards use a 0.5-pawn find-the-move gap, every other card 0.7. */
+const SHORT_GAP = new Set(['B1·1', 'C2·9', 'C4·4', 'D1·1', 'D1·4', 'F1·3', 'F1·4', 'G1·2', 'I1·3']);
 /** Wired cards whose answers are a file letter (any square on it counts). */
 const FILE_ANSWERS = new Set(['B4·3', 'B4·1', 'A3·1', 'A3·2']);
 /** Tap cards whose answer square holds a given piece type (the rest are squares: holes, key squares…). */
@@ -52,6 +61,14 @@ describe('POSITIONAL_SPECS', () => {
   it.each(Object.keys(PILOT))('pilot card %s is unchanged', (id) => {
     const hash = createHash('sha256').update(JSON.stringify(POSITIONAL_SPECS[id])).digest('hex');
     expect(hash).toBe(PILOT[id]);
+  });
+
+  it('every card wired at the 0.7 gap is byte-identical', () => {
+    const specs = WIRED_AT_0_7.map((id) => [id, POSITIONAL_SPECS[id]]);
+    expect(createHash('sha256').update(JSON.stringify(specs)).digest('hex')).toBe(WIRED_AT_0_7_SHA);
+    for (const id of Object.keys(POSITIONAL_SPECS)) {
+      if (!WIRED_AT_0_7.includes(id)) expect(SHORT_GAP).toContain(id);
+    }
   });
 
   it.each(Object.keys(PILOT))('pilot card %s has 8 tap + 12 move exercises', (id) => {
@@ -101,7 +118,7 @@ describe('POSITIONAL_SPECS', () => {
     expect(chess.inCheck()).toBe(false);
     expect(ex.source.white && ex.source.black && ex.source.event && ex.source.year).toBeTruthy();
     if (ex.type === 'move') {
-      expect(ex.gap).toBeGreaterThanOrEqual(0.7);
+      expect(ex.gap).toBeGreaterThanOrEqual(SHORT_GAP.has(id) ? 0.5 : 0.7);
       expect(chess.move({ from: ex.answer.slice(0, 2), to: ex.answer.slice(2, 4), promotion: ex.answer[4] })).toBeTruthy();
       return;
     }

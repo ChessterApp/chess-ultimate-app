@@ -12,16 +12,20 @@ sys.path.insert(
 )
 
 from positional_detectors import (  # noqa: E402
+    DETECTORS,
     ISOLATED_PAWN,
+    LUFT,
     OPEN_FILE,
     OUTPOST,
     idea_moves,
     is_idea_move,
     isolated_pawns,
+    min_gap,
     open_files,
     outposts,
     tap_answer,
 )
+from verify_positional_exercises import rejudge  # noqa: E402
 
 # The three pilot cards' own diagrams.
 CARD_OUTPOST = "2rr1bk1/pp3p1p/3p2pq/3Np3/4P1PP/P4P2/1P6/1K1R1Q1R w - - 0 1"
@@ -174,3 +178,37 @@ def test_isolated_own_pawn_is_not_a_target():
 def test_unknown_card():
     with pytest.raises(ValueError):
         tap_answer("Z9·9", b(CARD_ISOLATED))
+
+
+# --- find-the-move gap -----------------------------------------------------
+# Product owner, 2026-12-19: 0.5 pawns for exactly these nine cards, 0.7 for every other card.
+SHORT_GAP_CARDS = {"B1·1", "C2·9", "C4·4", "D1·1", "D1·4", "F1·3", "F1·4", "G1·2", "I1·3"}
+
+
+def test_gap_is_short_for_exactly_the_nine_cards():
+    for card in [*DETECTORS, OUTPOST, OPEN_FILE, ISOLATED_PAWN]:
+        assert min_gap(card) == (0.5 if card in SHORT_GAP_CARDS else 0.7), card
+
+
+def move_verdict(card, fen, best, gap, runner_gap=None, ev=1.0):
+    return {"card": card, "type": "move", "fen": fen, "answer": "a1a1",
+            "verdict": {"eval": ev, "best": best, "gap": gap, "runner_gap": gap if runner_gap is None else runner_gap}}
+
+
+LUFT_FEN = "6k1/1p1r1p1p/p4p2/3qn3/P1N3b1/1Q6/5PPP/R3R1K1 w - - 0 25"  # h3 makes luft (TWIC, stage 1 gap 0.58)
+
+
+def test_rejudge_short_gap_card():
+    ok = rejudge(move_verdict(LUFT, LUFT_FEN, "h2h3", 0.58))
+    assert ok["verdict"]["ok"] and ok["answer"] == "h2h3"
+    assert rejudge(move_verdict(LUFT, LUFT_FEN, "h2h3", 0.49))["verdict"]["reason"] == "gap < 0.5 to best non-idea move"
+    assert rejudge(move_verdict(LUFT, LUFT_FEN, "h2h3", 0.9, 0.4))["verdict"]["reason"] == "gap < 0.5 to runner-up idea move"
+    assert rejudge(move_verdict(LUFT, LUFT_FEN, "h2h3", 0.9, ev=-0.6))["verdict"]["reason"] == "losing after the move"
+    assert rejudge(move_verdict(LUFT, LUFT_FEN, "b3b4", 0.9))["verdict"]["reason"] == "best move is not the idea"
+
+
+def test_rejudge_keeps_0_7_for_other_cards():
+    fen = "r5k1/pp2pppp/8/8/8/8/PP2PPPP/R5K1 w - - 0 1"
+    assert rejudge(move_verdict(OPEN_FILE, fen, "a1d1", 0.7))["verdict"]["ok"]
+    v = rejudge(move_verdict(OPEN_FILE, fen, "a1d1", 0.58))
+    assert v["verdict"]["reason"] == "gap < 0.7 to best non-idea move" and v["answer"] == "a1a1"

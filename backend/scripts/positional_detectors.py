@@ -148,6 +148,12 @@ def idea_moves(card: str, board: chess.Board) -> list[chess.Move]:
 # One Detector per card: `tap` (None → move-only card), `idea`, and the mining
 # window: `endgame` cards may use positions past move 40, `max_material` is the
 # allowed material difference in pawns (1 unless the card is about an imbalance).
+# `gap` is the find-the-move margin in pawns (product owner, 2026-12-19: SHORT_GAP for
+# the nine cards that could not reach 10 exercises at the usual GAP).
+
+GAP = 0.7
+SHORT_GAP = 0.5
+
 
 @dataclass(frozen=True)
 class Detector:
@@ -155,6 +161,7 @@ class Detector:
     tap: Callable[[chess.Board], str | None] | None = None
     endgame: bool = False
     max_material: int = 1
+    gap: float = GAP
 
 
 DETECTORS: dict[str, Detector] = {}
@@ -268,6 +275,11 @@ def trapped(after: chess.Board, sq: int) -> bool:
 def _register(card: str, idea, tap=None, **kw) -> str:
     DETECTORS[card] = Detector(idea=idea, tap=tap, **kw)
     return card
+
+
+def min_gap(card: str) -> float:
+    """The find-the-move margin for `card` (the pilot cards use GAP)."""
+    return DETECTORS[card].gap if card in DETECTORS else GAP
 
 
 # A2·1 Pawn Islands — textbook: the side split into three or more islands, one
@@ -547,7 +559,7 @@ def _closed_idea(board, move):
     return centre_locked(board) and pawn_push(board, move) and chess.square_file(move.from_square) in (0, 1, 2, 5, 6, 7)
 
 
-CLOSED_CENTRE = _register('B1·1', _closed_idea)
+CLOSED_CENTRE = _register('B1·1', _closed_idea, gap=SHORT_GAP)
 
 
 # B1·2 Strong pawn centre — d- and e-pawns side by side on the 4th/5th rank
@@ -1098,7 +1110,7 @@ def _ocb_idea(board, move):
     return move.to_square in path or any(after.is_attacked_by(board.turn, s) for s in path - guarded_before)
 
 
-OPPOSITE_BISHOPS = _register('C2·9', _ocb_idea, endgame=True, max_material=3)
+OPPOSITE_BISHOPS = _register('C2·9', _ocb_idea, endgame=True, max_material=3, gap=SHORT_GAP)
 
 
 # C3·1 Strong rook — a rook in the enemy half pins a piece to the king.
@@ -1397,7 +1409,7 @@ def _opposite_idea(board, move):
         and chess.square_file(move.from_square) in wing
 
 
-OPPOSITE_CASTLING = _register('C4·4', _opposite_idea)
+OPPOSITE_CASTLING = _register('C4·4', _opposite_idea, gap=SHORT_GAP)
 
 
 def _enemy_pieces(board: chess.Board, color: chess.Color) -> set[int]:
@@ -1429,7 +1441,7 @@ def _kingside_attack_idea(board, move):
     return _zone_attacks(_after(board, move), us, zone) > _zone_attacks(board, us, zone)
 
 
-KINGSIDE_ATTACK = _register('D1·1', _kingside_attack_idea)
+KINGSIDE_ATTACK = _register('D1·1', _kingside_attack_idea, gap=SHORT_GAP)
 
 
 # D1·2 Lead in development — two or more pieces (minors + queen) fewer at home
@@ -1486,7 +1498,7 @@ def _queenside_attack_idea(board, move):
     return rel_rank(move.to_square, us) >= 4 or newly_attacks(board, move, _enemy_pieces(board, us))
 
 
-QUEENSIDE_ATTACK = _register('D1·4', _queenside_attack_idea)
+QUEENSIDE_ATTACK = _register('D1·4', _queenside_attack_idea, gap=SHORT_GAP)
 
 
 # F1·2 Minority attack — fewer pawns on a–c than the opponent, both sides with
@@ -1515,7 +1527,7 @@ def _break_idea(board, move):
     return pawn_attacked(board, move.to_square, not us) and newly_attacks(board, move, board.pieces(chess.PAWN, not us))
 
 
-PAWN_BREAK = _register('F1·3', _break_idea)
+PAWN_BREAK = _register('F1·3', _break_idea, gap=SHORT_GAP)
 
 
 # F1·4 Pawn storm — the enemy king castled on a wing where your king is not,
@@ -1532,7 +1544,7 @@ def _storm_idea(board, move):
     return pawn_push(board, move) and chess.square_file(move.from_square) in wing and rel_rank(move.to_square, us) >= 3
 
 
-PAWN_STORM = _register('F1·4', _storm_idea)
+PAWN_STORM = _register('F1·4', _storm_idea, gap=SHORT_GAP)
 
 
 # F1·5 Noah's Ark — a pawn push that hits a bishop with no safe square left.
@@ -1601,7 +1613,7 @@ def _fianchetto_idea(board, move):
     return False
 
 
-FIANCHETTO = _register('G1·2', _fianchetto_idea)
+FIANCHETTO = _register('G1·2', _fianchetto_idea, gap=SHORT_GAP)
 
 
 # H1·1 Rook swing — a rook on your 3rd–5th rank slides sideways towards the
@@ -1655,4 +1667,4 @@ def _luft_idea(board, move):
     return not _flight_squares(board, us) and move.from_square in _flight_squares(_after(board, move), us)
 
 
-LUFT = _register('I1·3', _luft_idea)
+LUFT = _register('I1·3', _luft_idea, gap=SHORT_GAP)
