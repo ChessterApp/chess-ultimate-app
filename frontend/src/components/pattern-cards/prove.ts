@@ -1,5 +1,6 @@
 import { fetchPackUrl, PACK_URL } from '@/lib/tug-of-war/prefetch';
 import type { TugPuzzle } from '@/lib/tug-of-war/types';
+import { POOL_BANDS } from './prove-pools';
 import { PROVE_SPECS } from './prove-specs';
 import type { CardLang } from './types';
 
@@ -11,6 +12,8 @@ export interface ProveSpec {
   rating: [number, number];
   /** Only where the card's own diagram makes the answer unambiguous. */
   check?: { prompt: Record<CardLang, string>; answer: string };
+  /** Draw from this card's fixed mined pool (prove-pools-data.ts) instead of the themed pack. */
+  pool?: string;
 }
 
 /** Puzzles per session, and how many must be solved to earn the card. */
@@ -19,8 +22,27 @@ export const PROVE_PASS = 4;
 
 export { PROVE_SPECS };
 
+const poolSpecs = new Map<string, ProveSpec>();
+
 export function proveSpec(cardId: string): ProveSpec | null {
-  return Object.hasOwn(PROVE_SPECS, cardId) ? PROVE_SPECS[cardId] : null;
+  if (Object.hasOwn(PROVE_SPECS, cardId)) return PROVE_SPECS[cardId];
+  if (!Object.hasOwn(POOL_BANDS, cardId)) return null;
+  // Cached so the deck and the session see the same object.
+  if (!poolSpecs.has(cardId)) poolSpecs.set(cardId, { themes: [], rating: POOL_BANDS[cardId], pool: cardId });
+  return poolSpecs.get(cardId)!;
+}
+
+/** Five unserved puzzles from a pool; once fewer than five remain, the whole pool is fair game again. */
+export function pickFromPool(pool: TugPuzzle[], exclude: string[], random: () => number = Math.random): TugPuzzle[] | null {
+  const served = new Set(exclude);
+  const fresh = pool.filter((p) => !served.has(p.id));
+  const from = [...(fresh.length >= PROVE_COUNT ? fresh : pool)];
+  if (from.length < PROVE_COUNT) return null;
+  for (let i = from.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [from[i], from[j]] = [from[j], from[i]];
+  }
+  return from.slice(0, PROVE_COUNT);
 }
 
 /** Pack query for a spec: the band's centre ± half its width, never an already-served id. */
@@ -42,6 +64,14 @@ export async function fetchProvePuzzles(
   exclude: string[],
   fetchImpl: typeof fetch = fetch,
 ): Promise<TugPuzzle[] | null> {
+  if (spec.pool) {
+    try {
+      const { PROVE_POOLS } = await import('./prove-pools-data');
+      return Object.hasOwn(PROVE_POOLS, spec.pool) ? pickFromPool(PROVE_POOLS[spec.pool], exclude) : null;
+    } catch {
+      return null;
+    }
+  }
   // Ask for a few spares: the client drops malformed rows.
   const puzzles = await fetchPackUrl(buildProveUrl(spec, PROVE_COUNT + 3, exclude), { exclude, fetchImpl });
   return puzzles && puzzles.length >= PROVE_COUNT ? puzzles.slice(0, PROVE_COUNT) : null;

@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { POOL_BANDS } from '../prove-pools';
+import { PROVE_POOLS } from '../prove-pools-data';
 import { PROVE_SPECS } from '../prove-specs';
 
 // The deck as checked into backend/data (seed + content batches mirror the 190
@@ -120,5 +122,29 @@ describe('pieceAt', () => {
     expect(pieceAt(pin, 'h8')).toBe('r');
     expect(pieceAt(pin, 'e1')).toBe('B');
     expect(pieceAt(pin, 'e4')).toBeNull();
+  });
+});
+
+describe('mined puzzle pools', () => {
+  const pools = Object.entries(PROVE_POOLS);
+
+  it('cover exactly the banded cards, none of them theme-mapped', () => {
+    expect(Object.keys(POOL_BANDS).sort()).toEqual(pools.map(([id]) => id).sort());
+    for (const [id] of pools) expect(PROVE_SPECS[id], id).toBeUndefined();
+  });
+
+  it.each(pools)('%s is a puzzle-category card with 20 in-band puzzles', (id, puzzles) => {
+    const card = DECK.get(id);
+    expect(card).toBeDefined();
+    expect(PUZZLE_CATEGORIES).toContain(card!.en.category);
+    expect(POOL_BANDS[id]).toEqual(BANDS[card!.level]);
+    expect(puzzles.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(puzzles.map((p) => p.id)).size).toBe(puzzles.length);
+    const [lo, hi] = POOL_BANDS[id];
+    for (const p of puzzles) {
+      expect(p.rating).toBeGreaterThanOrEqual(lo);
+      expect(p.rating).toBeLessThanOrEqual(hi);
+      expect(p.moves.length % 2).toBe(1);
+    }
   });
 });

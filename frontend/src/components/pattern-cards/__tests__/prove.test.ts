@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { buildProveUrl, fetchProvePuzzles, PROVE_COUNT, PROVE_SPECS, proveSpec } from '../prove';
+import { buildProveUrl, fetchProvePuzzles, pickFromPool, PROVE_COUNT, PROVE_SPECS, proveSpec } from '../prove';
+import { POOL_BANDS } from '../prove-pools';
+import { PROVE_POOLS } from '../prove-pools-data';
 
 const pin = PROVE_SPECS['E1·1'];
 const raw = (id: string) => ({ id, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', moves: ['a1a2'], rating: 800, themes: ['pin'] });
@@ -41,5 +43,36 @@ describe('fetchProvePuzzles', () => {
     expect(await fetchProvePuzzles(pin, [], respond([], false))).toBeNull();
     expect(await fetchProvePuzzles(pin, [], vi.fn(async () => Promise.reject(new Error('offline'))))).toBeNull();
     expect(PROVE_COUNT).toBe(5);
+  });
+});
+
+describe('mined puzzle pools', () => {
+  const pool = Array.from({ length: 20 }, (_, i) => raw(`m${i}`));
+
+  it('gives the 17 pooled cards a Prove it spec of their own', () => {
+    const spec = proveSpec('J4·7');
+    expect(spec).toEqual({ themes: [], rating: [600, 1100], pool: 'J4·7' });
+    expect(proveSpec('J4·7')).toBe(spec);
+    expect(Object.keys(POOL_BANDS)).toHaveLength(17);
+    expect(proveSpec('C1·1')).toBeNull(); // mined, but needs the "choose" exercise type
+    expect(proveSpec('J1·1')).toBeNull(); // nothing mined
+  });
+
+  it('picks five unserved puzzles, then recycles the pool once it runs dry', () => {
+    const got = pickFromPool(pool, ['m0', 'm1'], () => 0.5)!;
+    expect(got).toHaveLength(PROVE_COUNT);
+    expect(new Set(got.map((p) => p.id)).size).toBe(PROVE_COUNT);
+    expect(got.map((p) => p.id)).not.toContain('m0');
+    const nearlyAll = pool.slice(0, 17).map((p) => p.id);
+    expect(pickFromPool(pool, nearlyAll)).toHaveLength(PROVE_COUNT);
+    expect(pickFromPool(pool.slice(0, 3), [])).toBeNull();
+  });
+
+  it('fetches a pooled card from its own pool, with no network', async () => {
+    const f = vi.fn();
+    const got = await fetchProvePuzzles(proveSpec('E1·2')!, [], f);
+    expect(got).toHaveLength(PROVE_COUNT);
+    expect(f).not.toHaveBeenCalled();
+    for (const p of got!) expect(PROVE_POOLS['E1·2'].map((x) => x.id)).toContain(p.id);
   });
 });
