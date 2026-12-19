@@ -46,15 +46,28 @@ describe('prove session', () => {
     expect(passed(s)).toBe(false);
   });
 
-  it('a wrong move fails the puzzle, lights the hint and waits for NEXT', () => {
+  it('a wrong move scores the puzzle as failed but keeps it playable (unlimited tries)', () => {
     let s = run(ready(), { type: 'WRONG' });
-    expect(s).toMatchObject({ results: ['fail'], settled: true, hint: true, index: 0 });
-    s = run(s, { type: 'WRONG' }, { type: 'SOLVED' });
+    expect(s).toMatchObject({ results: ['fail'], settled: false, missed: true, hint: true, index: 0 });
+    // More wrong tries never add another result.
+    s = run(s, { type: 'WRONG' }, { type: 'WRONG' });
     expect(s.results).toEqual(['fail']);
     s = run(s, { type: 'TOGGLE_EXAMPLE' });
     expect(s.example).toBe(true);
+    // Solving after a miss ends the puzzle without turning it into a pass.
+    s = run(s, { type: 'SOLVED' });
+    expect(s).toMatchObject({ results: ['fail'], settled: true, example: false });
     s = run(s, { type: 'NEXT' });
-    expect(s).toMatchObject({ index: 1, settled: false, hint: false, example: false });
+    expect(s).toMatchObject({ index: 1, settled: false, missed: false, hint: false, example: false });
+  });
+
+  it('after a wrong move the student can skip with NEXT', () => {
+    const s = run(ready(), { type: 'WRONG' }, { type: 'NEXT' });
+    expect(s).toMatchObject({ results: ['fail'], index: 1, missed: false });
+  });
+
+  it('NEXT does nothing while the puzzle is untouched', () => {
+    expect(run(ready(), { type: 'NEXT' }).index).toBe(0);
   });
 
   it('a new set excludes every id already served', () => {

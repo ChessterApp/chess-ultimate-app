@@ -134,10 +134,15 @@ describe('Prove it on the pattern cards', () => {
     expect(board.dataset.puzzle).toBe('example:E1·1');
     await waitFor(() => expect(screen.getByTestId('tug-board').dataset.puzzle).toBe('s1p1'), { timeout: 2000 });
 
-    // Puzzle 1 wrong: red dot, hint lit, Show example swaps the board, Next moves on.
+    // Puzzle 1 wrong: red dot, hint lit, the board stays playable, Show example swaps the board, Next moves on.
     fireEvent.click(screen.getByText('blunder'));
     const dots = () => [...screen.getByTestId('prove-dots').children].map((li) => li.getAttribute('data-result'));
     expect(dots()[0]).toBe('fail');
+    expect(screen.getByTestId('tug-board').dataset.disabled).toBe('false');
+    expect(status()).toBe('Not the move. Try again, or look at the example.');
+    fireEvent.click(screen.getByText('blunder'));
+    expect(dots()[0]).toBe('fail');
+    expect(dots()[1]).toBe('todo');
     const showExample = screen.getByRole('button', { name: 'Show example' });
     expect(showExample.getAttribute('data-hint')).toBe('true');
     fireEvent.click(showExample);
@@ -206,15 +211,19 @@ describe('Prove it on the pattern cards', () => {
     expect(screen.getByTestId('prove-source').textContent).toBe('Karpov – Kasparov, 1985');
 
     const dots = () => [...screen.getByTestId('prove-dots').children].map((li) => li.getAttribute('data-result'));
-    // Item 1 is a tap: a wrong square fails it and frames the answer.
+    // Item 1 is a tap: a wrong square scores it as failed but the student keeps tapping until right.
     tapSquare('a1');
     expect(dots()[0]).toBe('fail');
-    expect(status()).toBe('Not that square. Look at the example, then go on.');
+    expect(status()).toBe('Not that square. Try again, or look at the example.');
+    expect(session().querySelectorAll('[data-testid="card-mark"]').length).toBe(0);
+    tapSquare('b2');
+    tapSquare('d5');
+    expect(status()).toBe('Solved!');
+    expect(dots()[0]).toBe('fail');
     expect(session().querySelectorAll('[data-testid="card-mark"]').length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: 'Next puzzle' }));
 
     // Item 2 is a move on the puzzle board, with the move prompt.
-    expect(status()).toBe('White to move · Win the pawn');
+    await waitFor(() => expect(status()).toBe('White to move · Win the pawn'), { timeout: 2000 });
     fireEvent.click(screen.getByText('solve'));
     await waitFor(() => expect(status()).toBe('Tap the isolated pawn'), { timeout: 2000 });
 

@@ -18,8 +18,10 @@ export interface SessionState {
   results: Result[];
   /** Bumped on each wrong check tap (re-keys the shake). */
   checkMisses: number;
-  /** The current puzzle is over (solved or failed) and waits for NEXT. */
+  /** The current puzzle is solved and waits for NEXT. */
   settled: boolean;
+  /** The current puzzle had a wrong try: it scores as failed, but stays playable until solved or skipped. */
+  missed: boolean;
   /** "Show example" is lit up as the hint after a wrong move. */
   hint: boolean;
   /** The board shows the card's diagram instead of the puzzle. */
@@ -46,6 +48,7 @@ export function initSession(served: string[] = [], check = true): SessionState {
     results: [],
     checkMisses: 0,
     settled: false,
+    missed: false,
     hint: false,
     example: false,
   };
@@ -57,10 +60,19 @@ export const excludeFor = (s: SessionState) => s.served;
 export const score = (s: Pick<SessionState, 'results'>) => s.results.filter((r) => r === 'pass').length;
 export const passed = (s: Pick<SessionState, 'results'>) => score(s) >= PROVE_PASS;
 
-const settle = (s: SessionState, r: Result): SessionState =>
-  s.phase !== 'play' || s.settled || s.fetch !== 'ok'
+const live = (s: SessionState) => s.phase === 'play' && !s.settled && s.fetch === 'ok';
+
+/** Solved: scores only if this is the first try; either way the puzzle is over. */
+const solve = (s: SessionState): SessionState =>
+  !live(s)
     ? s
-    : { ...s, results: [...s.results, r], settled: true, hint: r === 'fail', example: false };
+    : { ...s, results: s.missed ? s.results : [...s.results, 'pass'], settled: true, hint: false, example: false };
+
+/** Wrong try: the first one scores the puzzle as failed; the board stays playable (unlimited tries). */
+const miss = (s: SessionState): SessionState =>
+  !live(s)
+    ? s
+    : { ...s, results: s.missed ? s.results : [...s.results, 'fail'], missed: true, hint: true, example: false };
 
 export function sessionReducer(s: SessionState, a: SessionAction): SessionState {
   switch (a.type) {
@@ -80,14 +92,15 @@ export function sessionReducer(s: SessionState, a: SessionAction): SessionState 
     case 'FETCH_ERROR':
       return { ...s, fetch: 'error' };
     case 'SOLVED':
-      return settle(s, 'pass');
+      return solve(s);
     case 'WRONG':
-      return settle(s, 'fail');
+      return miss(s);
     case 'NEXT':
-      if (!s.settled) return s;
+      // A solved puzzle, or a skip after a wrong try.
+      if (!s.settled && !s.missed) return s;
       return s.results.length >= PROVE_COUNT
-        ? { ...s, settled: false, hint: false, example: false, phase: 'done' }
-        : { ...s, settled: false, hint: false, example: false, index: s.index + 1 };
+        ? { ...s, settled: false, missed: false, hint: false, example: false, phase: 'done' }
+        : { ...s, settled: false, missed: false, hint: false, example: false, index: s.index + 1 };
     case 'TOGGLE_EXAMPLE':
       return s.phase === 'play' ? { ...s, example: !s.example } : s;
   }
