@@ -233,6 +233,41 @@ MOVES = [
     ("C4·4", "diagram", "a3", False),
     ("C4·4", "N1k5/5ppp/2P1n3/p7/P2r4/2R2P1P/6P1/5K2", "c7", False),  # no queen: an ending, not a storm
     ("C4·4", "N1k5/5ppp/2P1n3/p7/P2r4/2R2P1P/6P1/3Q1K2", "c7", True),  # same push with the queen on
+    ("D1·1", "diagram", "h5", True),  # the card's move
+    ("D1·1", "diagram", "a3", False),
+    ("D1·1", "5rk1/pp1bppbp/3p1np1/8/2rNP2P/2N1BP2/PPP3P1/2KR3R", "h5", False),  # queens off
+    ("D1·1", "3q1rk1/pp1bppbp/3p1np1/8/2rNP2P/2N1BP2/PPPQ2P1/R4RK1", "h5", False),  # own king on that wing
+    ("D1·2", "r1bqk2r/pp2bppp/2np1n2/4p3/2B1P3/2N1BN2/PP2QPPP/R4RK1", "Rad1", True),
+    ("D1·2", "r1bqk2r/pp2bppp/2np1n2/4p3/2B1P3/2N1BN2/PP2QPPP/R4RK1", "h3", False),
+    ("D1·2", "r1bq1rk1/pp2bppp/2np1n2/4p3/2B1P3/2N1BN2/PP2QPPP/R4RK1", "Rad1", False),  # Black has castled
+    ("D1·3", "diagram", "d4", True),  # the card's move
+    ("D1·3", "diagram", "h3", False),
+    ("D1·4", "diagram", "c5", True),  # the card's move
+    ("D1·4", "diagram", "h3", False),
+    ("D1·4", "3q1rk1/1ppbn1bp/3p1np1/3Pp3/1PP1P3/2N1B3/3NB1PP/Q1K2R2", "c5", False),  # White king on c1
+    ("F1·2", "diagram", "b4", True),  # the card's moves
+    ("F1·2", "diagram", "a4", True),
+    ("F1·2", "diagram", "h3", False),
+    ("F1·2", "4rrk1/pp1q1pbp/2p3p1/8/3P4/3NPQ2/PP3PPP/2R1R1K1", "b4", False),  # no black d-pawn
+    ("F1·3", "diagram", "g5", True),  # the card's move
+    ("F1·3", "diagram", "Kc3", False),
+    ("F1·4", "diagram", "f4", True),  # the card's moves
+    ("F1·4", "diagram", "h4", True),
+    ("F1·4", "diagram", "a3", False),
+    ("F1·4", "r1b2rk1/pp1pnpbp/2n3p1/2p1p3/4P3/2NPN1P1/PPPB1PBP/2K2RR1", "f4", False),  # queens off
+    ("F1·5", "4k3/p1p5/1b6/8/1PP5/P7/8/4K3", "c5", True),  # the card's trap
+    ("F1·5", "4k3/p1p5/1b6/8/1PP5/P7/8/4K3", "a4", False),
+    ("G1·1", "diagram", "Nd2", True),  # the card's move
+    ("G1·1", "diagram", "Nh2", False),
+    ("G1·2", "diagram", "Bb2", True),  # the card's move
+    ("G1·2", "diagram", "Bd2", False),
+    ("H1·1", "diagram", "Rh4", True),  # the card's move
+    ("H1·1", "diagram", "Re3", False),
+    ("H1·5", "diagram", "Rf3", True),  # the card's move
+    ("H1·5", "diagram", "Rf2", False),
+    ("I1·3", "diagram", "h3", True),  # the card's move
+    ("I1·3", "diagram", "Kf1", False),
+    ("I1·3", "3qr1k1/p3rppp/1p6/3b4/8/1PQR3P/P4PP1/1B1R2K1", "g3", False),  # h2 is already free
 ]
 
 

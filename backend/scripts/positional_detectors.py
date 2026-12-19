@@ -1399,3 +1399,260 @@ def _opposite_idea(board, move):
 
 OPPOSITE_CASTLING = _register('C4·4', _opposite_idea)
 
+
+def _enemy_pieces(board: chess.Board, color: chess.Color) -> set[int]:
+    return {s for s in chess.SQUARES if board.color_at(s) == (not color)}
+
+
+# D1·1 Attack on the kingside — the enemy king castled short, yours elsewhere,
+# your queen on: a move on the e–h files that brings one more attacker to the
+# squares around the king (within two). Move-only.
+
+def _zone(king: int, owner: chess.Color) -> list[int]:
+    return [s for s in chess.SQUARES if chess.square_distance(s, king) <= 2 and rel_rank(s, owner) <= 2]
+
+
+def _zone_attacks(board: chess.Board, color: chess.Color, zone) -> int:
+    return sum(len(board.attackers(color, s)) for s in zone)
+
+
+def _kingside_attack_idea(board, move):
+    us = board.turn
+    king = board.king(not us)
+    if not (_castled_wing(king, not us) and chess.square_file(king) >= 5) or chess.square_file(board.king(us)) >= 5 \
+            or not _has_queen(board, us):
+        return False
+    if not quiet(board, move) or board.piece_type_at(move.from_square) == chess.KING \
+            or chess.square_file(move.to_square) < 4:
+        return False
+    zone = _zone(king, not us)
+    return _zone_attacks(_after(board, move), us, zone) > _zone_attacks(board, us, zone)
+
+
+KINGSIDE_ATTACK = _register('D1·1', _kingside_attack_idea)
+
+
+# D1·2 Lead in development — two or more pieces (minors + queen) fewer at home
+# than the opponent, whose king is still on e1/e8: open the centre with a
+# d/e-pawn or put a heavy piece on a central file. Move-only.
+
+HOME = {chess.WHITE: {chess.B1: chess.KNIGHT, chess.G1: chess.KNIGHT, chess.C1: chess.BISHOP, chess.F1: chess.BISHOP,
+                      chess.D1: chess.QUEEN},
+        chess.BLACK: {chess.B8: chess.KNIGHT, chess.G8: chess.KNIGHT, chess.C8: chess.BISHOP, chess.F8: chess.BISHOP,
+                      chess.D8: chess.QUEEN}}
+
+
+def undeveloped(board: chess.Board, color: chess.Color) -> int:
+    return sum(1 for sq, t in HOME[color].items() if board.piece_type_at(sq) == t and board.color_at(sq) == color)
+
+
+def _development_idea(board, move):
+    us = board.turn
+    if board.king(not us) != (chess.E1 if us == chess.BLACK else chess.E8) \
+            or undeveloped(board, not us) - undeveloped(board, us) < 2 or not quiet(board, move):
+        return False
+    piece = board.piece_type_at(move.from_square)
+    if piece == chess.PAWN:
+        return chess.square_file(move.from_square) in (3, 4)
+    return piece in (chess.ROOK, chess.QUEEN) and chess.square_file(move.to_square) in (3, 4) \
+        and chess.square_file(move.from_square) not in (3, 4)
+
+
+DEVELOPMENT = _register('D1·2', _development_idea)
+
+
+# D1·3 Attack in the centre — against a castled king, a d/e-pawn push that hits
+# a pawn or piece (d4 in the card hits e5 and the c5 bishop). Move-only.
+
+def _centre_attack_idea(board, move):
+    us = board.turn
+    if board.king(not us) == (chess.E1 if us == chess.BLACK else chess.E8):
+        return False
+    return pawn_push(board, move) and chess.square_file(move.from_square) in (3, 4) \
+        and newly_attacks(board, move, _enemy_pieces(board, us))
+
+
+CENTRE_ATTACK = _register('D1·3', _centre_attack_idea)
+
+
+# D1·4 Attack on the queenside — both kings castled short: an a/b/c-pawn push
+# that hits a pawn or piece, or gains space past the 4th rank. Move-only.
+
+def _queenside_attack_idea(board, move):
+    us = board.turn
+    if any(chess.square_file(board.king(c)) < 5 for c in chess.COLORS) or not pawn_push(board, move) \
+            or chess.square_file(move.from_square) > 2:
+        return False
+    return rel_rank(move.to_square, us) >= 4 or newly_attacks(board, move, _enemy_pieces(board, us))
+
+
+QUEENSIDE_ATTACK = _register('D1·4', _queenside_attack_idea)
+
+
+# F1·2 Minority attack — fewer pawns on a–c than the opponent, both sides with
+# a d-pawn (the Carlsbad structure): push the a- or b-pawn. Move-only.
+
+def _minority_idea(board, move):
+    us = board.turn
+    qs = range(0, 3)
+    if not 0 < pawn_count(board, us, qs) < pawn_count(board, not us, qs):
+        return False
+    if not all(3 in _pawn_files(board, c) for c in chess.COLORS):
+        return False
+    return pawn_push(board, move) and chess.square_file(move.from_square) in (0, 1)
+
+
+MINORITY_ATTACK = _register('F1·2', _minority_idea)
+
+
+# F1·3 Pawn break — push a pawn past your 3rd rank to where an enemy pawn can
+# take it, hitting an enemy pawn itself. Move-only.
+
+def _break_idea(board, move):
+    us = board.turn
+    if not pawn_push(board, move) or rel_rank(move.to_square, us) < 3:
+        return False
+    return pawn_attacked(board, move.to_square, not us) and newly_attacks(board, move, board.pieces(chess.PAWN, not us))
+
+
+PAWN_BREAK = _register('F1·3', _break_idea)
+
+
+# F1·4 Pawn storm — the enemy king castled on a wing where your king is not,
+# your queen on: a pawn of that wing rolls past your 3rd rank. Move-only.
+
+def _storm_idea(board, move):
+    us = board.turn
+    king = board.king(not us)
+    if not _castled_wing(king, not us) or not _has_queen(board, us):
+        return False
+    wing = range(0, 3) if chess.square_file(king) <= 2 else range(5, 8)
+    if chess.square_file(board.king(us)) in wing:
+        return False
+    return pawn_push(board, move) and chess.square_file(move.from_square) in wing and rel_rank(move.to_square, us) >= 3
+
+
+PAWN_STORM = _register('F1·4', _storm_idea)
+
+
+# F1·5 Noah's Ark — a pawn push that hits a bishop with no safe square left.
+# Move-only.
+
+def _noah_idea(board, move):
+    if not pawn_push(board, move):
+        return False
+    after = _after(board, move)
+    return any(b_ in after.attacks(move.to_square) and trapped(after, b_)
+               for b_ in board.pieces(chess.BISHOP, not board.turn))
+
+
+NOAHS_ARK = _register('F1·5', _noah_idea)
+
+
+# G1·1 Knight maneuver — a quiet knight move that brings it closer (in knight
+# jumps) to a post on the enemy side no pawn can ever hit, without landing
+# there yet. Move-only.
+
+def _knight_distances(targets: set[int]) -> dict[int, int]:
+    dist = {t: 0 for t in targets}
+    frontier = list(targets)
+    while frontier:
+        nxt = []
+        for sq in frontier:
+            for d in chess.SquareSet(chess.BB_KNIGHT_ATTACKS[sq]):
+                if d not in dist:
+                    dist[d] = dist[sq] + 1
+                    nxt.append(d)
+        frontier = nxt
+    return dist
+
+
+def knight_posts(board: chess.Board, color: chess.Color) -> set[int]:
+    return {chess.square(f, r) for f in range(1, 7) for r in range(8)
+            if rel_rank(chess.square(f, r), color) in (4, 5) and board.color_at(chess.square(f, r)) != color
+            and board.piece_type_at(chess.square(f, r)) != chess.PAWN
+            and not pawn_can_attack(board, chess.square(f, r), not color)}
+
+
+def _maneuver_idea(board, move):
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.KNIGHT:
+        return False
+    posts = knight_posts(board, board.turn)
+    if not posts or move.to_square in posts:
+        return False
+    dist = _knight_distances(posts)
+    return dist[move.from_square] >= 2 and dist[move.to_square] < dist[move.from_square]
+
+
+KNIGHT_MANEUVER = _register('G1·1', _maneuver_idea)
+
+
+# G1·2 Fianchetto — the bishop lands on b2/g2 (b7/g7) in front of its pawn on
+# b3/g3 (b6/g6). Move-only.
+
+def _fianchetto_idea(board, move):
+    us = board.turn
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.BISHOP:
+        return False
+    for f in (1, 6):
+        if move.to_square == chess.square(f, 1 if us == chess.WHITE else 6):
+            pawn = chess.square(f, 2 if us == chess.WHITE else 5)
+            return board.piece_type_at(pawn) == chess.PAWN and board.color_at(pawn) == us
+    return False
+
+
+FIANCHETTO = _register('G1·2', _fianchetto_idea)
+
+
+# H1·1 Rook swing — a rook on your 3rd–5th rank slides sideways towards the
+# enemy king's file, to within two files of it. Move-only.
+
+def _swing_idea(board, move):
+    us = board.turn
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.ROOK \
+            or chess.square_rank(move.from_square) != chess.square_rank(move.to_square) \
+            or rel_rank(move.to_square, us) not in (2, 3, 4):
+        return False
+    kf = chess.square_file(board.king(not us))
+    near = abs(chess.square_file(move.to_square) - kf)
+    return near <= 2 and near < abs(chess.square_file(move.from_square) - kf)
+
+
+ROOK_SWING = _register('H1·1', _swing_idea)
+
+
+# H1·5 Rook lift — a rook climbs its file from your 1st/2nd rank to your 3rd/4th.
+# Move-only.
+
+def _lift_idea(board, move):
+    us = board.turn
+    return quiet(board, move) and board.piece_type_at(move.from_square) == chess.ROOK \
+        and chess.square_file(move.from_square) == chess.square_file(move.to_square) \
+        and rel_rank(move.from_square, us) in (0, 1) and rel_rank(move.to_square, us) in (2, 3)
+
+
+ROOK_LIFT = _register('H1·5', _lift_idea)
+
+
+# I1·3 Luft — the king on its back rank has no square on the rank in front,
+# the opponent has a rook or queen: a one-step push of a shelter pawn opens
+# a safe window. Move-only.
+
+def _flight_squares(board: chess.Board, color: chess.Color) -> set[int]:
+    king = board.king(color)
+    return {s for s in board.attacks(king) if rel_rank(s, color) == 1
+            and board.color_at(s) != color and not board.is_attacked_by(not color, s)}
+
+
+def _luft_idea(board, move):
+    us = board.turn
+    king = board.king(us)
+    if rel_rank(king, us) != 0 or not (board.pieces(chess.ROOK, not us) or board.pieces(chess.QUEEN, not us)):
+        return False
+    if not pawn_push(board, move) or rel_rank(move.from_square, us) != 1 or move.to_square != _forward(move.from_square, us) \
+            or abs(chess.square_file(move.from_square) - chess.square_file(king)) > 1:
+        return False
+    return not _flight_squares(board, us) and move.from_square in _flight_squares(_after(board, move), us)
+
+
+LUFT = _register('I1·3', _luft_idea)
