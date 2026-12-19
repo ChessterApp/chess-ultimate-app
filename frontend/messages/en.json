@@ -4076,6 +4076,7 @@
       "blackToMove": "Black to move",
       "solved": "Solved!",
       "wrong": "Not the move. Look at the example, then go on.",
+      "wrongTap": "Not that square. Look at the example, then go on.",
       "showExample": "Show example",
       "backToPuzzle": "Back to puzzle",
       "next": "Next puzzle",
