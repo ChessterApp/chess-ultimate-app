@@ -8,11 +8,17 @@ verdict per line to the output (resumable: already-verified lines are skipped).
     pawns better than the best non-idea move and >= GAP better than the
     runner-up overall (one correct answer), and the eval after it is
     not losing (>= NOT_LOSING for the mover).
+  * move, sound-rule cards (positional_detectors.sound_rule): every idea move
+    is scored (a second search over the idea moves only); the ones within
+    SOUND_LOSS of Stockfish's best are all accepted, the closest becomes the
+    answer. Kept only if one exists, none of them leaves the mover below
+    NOT_LOSING and none gives check.
   * tap: the detector is the answer key; Stockfish only checks the position is
     balanced (|eval| <= BALANCED), so the diagram is a normal middlegame.
 
 GAP is per card (positional_detectors.min_gap). --rejudge re-applies today's
-gap to stored move verdicts (no engine): they keep best/gap/runner_gap/eval.
+gap to stored move verdicts (no engine): they keep best/gap/runner_gap/eval
+(sound-rule verdicts keep every idea move's loss).
 
 Usage (on vps3) — a 1s/position pass over all candidates, then a depth-20
 re-check of the survivors:
@@ -30,7 +36,7 @@ import chess
 import chess.engine
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from positional_detectors import is_idea_move, min_gap  # noqa: E402
+from positional_detectors import SOUND_LOSS, idea_moves, is_idea_move, min_gap, sound_rule  # noqa: E402
 
 NOT_LOSING = -0.5
 BALANCED = 2.0
@@ -43,9 +49,13 @@ def pawns(score: chess.engine.PovScore, turn: chess.Color) -> float:
     return max(-CLIP, min(CLIP, score.pov(turn).score(mate_score=MATE) / 100))
 
 
+def scored(infos: list, board: chess.Board) -> list[tuple[chess.Move, float]]:
+    return [(i['pv'][0], pawns(i['score'], board.turn)) for i in infos if i.get('pv')]
+
+
 def judge(card: str, kind: str, fen: str, infos: list) -> dict:
     board = chess.Board(fen)
-    lines = [(i['pv'][0], pawns(i['score'], board.turn)) for i in infos if i.get('pv')]
+    lines = scored(infos, board)
     best_move, best = lines[0]
     v = {'eval': round(best, 2)}
     if kind == 'tap':
@@ -77,9 +87,41 @@ def decide(card: str, board: chess.Board, v: dict) -> dict:
     return v
 
 
+def judge_sound(fen: str, infos: list, idea_infos: list) -> dict:
+    """A sound-rule verdict: Stockfish's best line plus every idea move's loss against it."""
+    board = chess.Board(fen)
+    best_move, best = scored(infos, board)[0]
+    ideas = sorted(scored(idea_infos, board), key=lambda ms: -ms[1])
+    best = max([best] + [s for _, s in ideas])
+    v = {'eval': round(best, 2), 'best': best_move.uci(), 'ideas': [[m.uci(), round(best - s, 2)] for m, s in ideas]}
+    return decide_sound(board, v)
+
+
+def decide_sound(board: chess.Board, v: dict) -> dict:
+    """Set reason/ok/accept on a sound-rule verdict from its eval and idea-move losses."""
+    sound = [(m, loss) for m, loss in v['ideas'] if loss <= SOUND_LOSS]
+    v['accept'] = [m for m, _ in sound]
+    if not sound:
+        v['reason'] = f'no idea move within {SOUND_LOSS} of best'
+    elif round(v['eval'] - sound[-1][1], 2) < NOT_LOSING:
+        v['reason'] = 'losing after the move'
+    elif any(board.gives_check(chess.Move.from_uci(m)) for m in v['accept']):
+        v['reason'] = 'a sound idea move gives check'
+    else:
+        v['reason'] = None
+    v['ok'] = v['reason'] is None
+    return v
+
+
 def rejudge(c: dict) -> dict:
-    """A stored move verdict under today's per-card gap; the answer follows the verdict."""
-    decide(c['card'], chess.Board(c['fen']), c['verdict'])
+    """A stored move verdict under today's per-card rule; the answer follows the verdict."""
+    board = chess.Board(c['fen'])
+    if sound_rule(c['card']):
+        decide_sound(board, c['verdict'])
+        if c['verdict']['ok']:
+            c['answer'] = c['verdict']['accept'][0]
+        return c
+    decide(c['card'], board, c['verdict'])
     if c['verdict']['ok']:
         c['answer'] = c['verdict']['best']
     return c
@@ -120,10 +162,15 @@ def main():
                     continue
                 board = chess.Board(c['fen'])
                 infos = engine.analyse(board, limit, multipv=1 if c['type'] == 'tap' else MULTIPV)
-                c['verdict'] = judge(c['card'], c['type'], c['fen'], infos)
+                if c['type'] == 'move' and sound_rule(c['card']):
+                    ideas = idea_moves(c['card'], board)
+                    idea_infos = engine.analyse(board, limit, multipv=len(ideas), root_moves=ideas) if ideas else []
+                    c['verdict'] = judge_sound(c['fen'], infos, idea_infos)
+                else:
+                    c['verdict'] = judge(c['card'], c['type'], c['fen'], infos)
                 c['verdict']['depth'] = infos[0].get('depth')
                 if c['verdict']['ok'] and c['type'] == 'move':
-                    c['answer'] = c['verdict']['best']
+                    c['answer'] = c['verdict']['accept'][0] if 'accept' in c['verdict'] else c['verdict']['best']
                 out.write(json.dumps(c, ensure_ascii=False) + '\n')
                 out.flush()
                 n += 1

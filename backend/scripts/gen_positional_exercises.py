@@ -127,8 +127,8 @@ PROMPTS = {
     },
     # Batch 2: centre, space, squares and lines.
     'B1·1': {
-        'move': {'en': 'The centre is locked: play on a wing', 'ru': 'Центр закрыт: играйте на фланге',
-                 'kk': 'Орталық жабық: қапталда ойнаңыз'},
+        'move': {'en': 'The centre is locked: push a pawn on a wing', 'ru': 'Центр закрыт: двиньте пешку на фланге',
+                 'kk': 'Орталық жабық: қапталдағы пешканы жылжытыңыз'},
     },
     'B1·2': {
         'move': {'en': 'Push your centre on, or strike at theirs with a pawn',
@@ -366,11 +366,13 @@ PROMPTS = {
 
 
 def piece_play(v: dict) -> bool:
-    """Not a check, not a pawn capture."""
+    """Not a check, not a pawn capture (sound-rule cards: no accepted move is)."""
     board = chess.Board(v['fen'])
-    move = chess.Move.from_uci(v['verdict']['best'])
-    pawn_capture = board.is_capture(move) and board.piece_type_at(move.from_square) == chess.PAWN
-    return not board.gives_check(move) and not pawn_capture
+    for uci in v['verdict'].get('accept') or [v['verdict']['best']]:
+        move = chess.Move.from_uci(uci)
+        if board.gives_check(move) or board.is_capture(move) and board.piece_type_at(move.from_square) == chess.PAWN:
+            return False
+    return True
 
 
 def still_valid(v: dict) -> bool:
@@ -394,12 +396,20 @@ def move_only(card: str) -> bool:
     return card in DETECTORS and DETECTORS[card].tap is None
 
 
+def clarity(verdict: dict) -> tuple:
+    """Sort key, clearest first: the widest gap, gaps above TACTICAL_GAP last;
+    sound-rule verdicts: the answer closest to Stockfish's best, then the fewest accepted moves."""
+    if 'accept' in verdict:
+        return verdict['ideas'][0][1], len(verdict['accept'])
+    return verdict['gap'] > TACTICAL_GAP, -verdict['gap']
+
+
 def clearest_moves(verified: list[dict], card: str, limit: int) -> list[dict]:
     """Passed move exercises for `card`, one per game, clearest first."""
     ok = [v for v in verified if v['card'] == card and v['type'] == 'move' and v['verdict']['ok'] and piece_play(v)]
     games = set()
     out = []
-    for v in sorted(ok, key=lambda v: (v['verdict']['gap'] > TACTICAL_GAP, -v['verdict']['gap'])):
+    for v in sorted(ok, key=lambda v: clarity(v['verdict'])):
         if v['source']['game_id'] not in games and len(out) < limit:
             games.add(v['source']['game_id'])
             out.append(v)
@@ -465,8 +475,11 @@ def exercise_ts(card: str, n: int, v: dict) -> str:
         'type': v['type'],
         'answer': v['answer'],
         'source': {'white': s['white'], 'black': s['black'], 'event': s['event'], 'year': s['year']},
-        'gap': v['verdict']['gap'] if v['type'] == 'move' else None,
+        'gap': v['verdict'].get('gap') if v['type'] == 'move' else None,
     }
+    if v['type'] == 'move' and 'accept' in v['verdict']:
+        item['accept'] = [m for m in v['verdict']['accept'] if m != v['answer']]
+        item['loss'] = v['verdict']['ideas'][0][1]
     return f'      {ts(item)},'
 
 

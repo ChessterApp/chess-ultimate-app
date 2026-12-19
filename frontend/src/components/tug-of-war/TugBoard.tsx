@@ -205,7 +205,7 @@ export default function TugBoard({ puzzle, accent, onSolved, onWrong, disabled }
 
     // Outcome-based validation: accept the scripted move, or any legal move that
     // delivers mate on the finishing step (beginner positions have several).
-    const decision = evaluateTeamMove(chess.fen(), moves, idx, orig, dest);
+    const decision = evaluateTeamMove(chess.fen(), moves, idx, orig, dest, puzzle.alternatives);
 
     // Wrong move: neither the scripted move nor an alternative mate. Snap back.
     if (!decision.accepted) {

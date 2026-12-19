@@ -92,4 +92,18 @@ describe('evaluateTeamMove — outcome-based validation', () => {
     const wrong = evaluateTeamMove(fen, scripted, 0, 'c8', 'c7');
     expect(wrong.accepted, 'non-mating non-scripted move accepted').toBe(false);
   });
+
+  it('a one-move puzzle accepts its listed alternatives, and only those', () => {
+    // Luft: h3 is the answer, f3 is accepted too, a rook move is not.
+    const fen = '6k1/1p1r1p1p/p4p2/3qn3/P1N3b1/1Q6/5PPP/R3R1K1 w - - 0 25';
+    expect(evaluateTeamMove(fen, ['h2h3'], 0, 'h2', 'h3', ['f2f3'])).toEqual({ accepted: true, promotion: undefined, solved: true });
+    expect(evaluateTeamMove(fen, ['h2h3'], 0, 'f2', 'f3', ['f2f3'])).toEqual({ accepted: true, promotion: undefined, solved: true });
+    expect(evaluateTeamMove(fen, ['h2h3'], 0, 'f2', 'f3').accepted).toBe(false);
+    expect(evaluateTeamMove(fen, ['h2h3'], 0, 'a1', 'd1', ['f2f3']).accepted).toBe(false);
+  });
+
+  it('alternatives never apply inside a longer line', () => {
+    const fen = 'k1K5/8/8/8/7Q/8/8/8 w - - 0 1';
+    expect(evaluateTeamMove(fen, ['h4b4', 'a8a7', 'b4b7'], 0, 'h4', 'h5', ['h4h5']).accepted).toBe(false);
+  });
 });

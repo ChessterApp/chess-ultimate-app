@@ -150,9 +150,12 @@ def idea_moves(card: str, board: chess.Board) -> list[chess.Move]:
 # allowed material difference in pawns (1 unless the card is about an imbalance).
 # `gap` is the find-the-move margin in pawns (product owner, 2026-12-19: SHORT_GAP for
 # the nine cards that could not reach 10 exercises at the usual GAP).
+# `sound` cards drop the gap (product owner, 2026-12-19, for the three still short at
+# SHORT_GAP): any idea move within SOUND_LOSS pawns of Stockfish's best is accepted.
 
 GAP = 0.7
 SHORT_GAP = 0.5
+SOUND_LOSS = 0.3
 
 
 @dataclass(frozen=True)
@@ -162,6 +165,7 @@ class Detector:
     endgame: bool = False
     max_material: int = 1
     gap: float = GAP
+    sound: bool = False
 
 
 DETECTORS: dict[str, Detector] = {}
@@ -280,6 +284,11 @@ def _register(card: str, idea, tap=None, **kw) -> str:
 def min_gap(card: str) -> float:
     """The find-the-move margin for `card` (the pilot cards use GAP)."""
     return DETECTORS[card].gap if card in DETECTORS else GAP
+
+
+def sound_rule(card: str) -> bool:
+    """Does `card` accept every sound idea move instead of one clear best move?"""
+    return card in DETECTORS and DETECTORS[card].sound
 
 
 # A2·1 Pawn Islands — textbook: the side split into three or more islands, one
@@ -559,7 +568,7 @@ def _closed_idea(board, move):
     return centre_locked(board) and pawn_push(board, move) and chess.square_file(move.from_square) in (0, 1, 2, 5, 6, 7)
 
 
-CLOSED_CENTRE = _register('B1·1', _closed_idea, gap=SHORT_GAP)
+CLOSED_CENTRE = _register('B1·1', _closed_idea, gap=SHORT_GAP, sound=True)
 
 
 # B1·2 Strong pawn centre — d- and e-pawns side by side on the 4th/5th rank
@@ -1544,7 +1553,7 @@ def _storm_idea(board, move):
     return pawn_push(board, move) and chess.square_file(move.from_square) in wing and rel_rank(move.to_square, us) >= 3
 
 
-PAWN_STORM = _register('F1·4', _storm_idea, gap=SHORT_GAP)
+PAWN_STORM = _register('F1·4', _storm_idea, gap=SHORT_GAP, sound=True)
 
 
 # F1·5 Noah's Ark — a pawn push that hits a bishop with no safe square left.
@@ -1667,4 +1676,4 @@ def _luft_idea(board, move):
     return not _flight_squares(board, us) and move.from_square in _flight_squares(_after(board, move), us)
 
 
-LUFT = _register('I1·3', _luft_idea, gap=SHORT_GAP)
+LUFT = _register('I1·3', _luft_idea, gap=SHORT_GAP, sound=True)

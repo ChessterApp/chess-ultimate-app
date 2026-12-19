@@ -11,6 +11,7 @@
  * faster mate than the scripted line (e.g. a mate-in-1 inside a position the
  * data mislabels as mate-in-2) is a win, not a wrong answer. Non-mating moves
  * must still follow the script so the scripted opponent reply lines up.
+ * A one-move puzzle may list `alternatives`: other moves that solve it too.
  */
 import { Chess } from 'chess.js';
 
@@ -33,10 +34,12 @@ export function evaluateTeamMove(
   idx: number,
   orig: string,
   dest: string,
+  alternatives: string[] = [],
 ): MoveDecision {
-  const expected = moves[idx];
   const played = `${orig}${dest}`;
-  const matchesScript = !!expected && played === expected.slice(0, 4);
+  const candidates = moves.length === 1 ? [moves[idx], ...alternatives] : [moves[idx]];
+  const expected = candidates.find((uci) => !!uci && played === uci.slice(0, 4));
+  const matchesScript = !!expected;
 
   // Any legal move that delivers immediate checkmate is accepted and wins the
   // puzzle outright — on any ply, regardless of the scripted line. This rescues
@@ -57,7 +60,7 @@ export function evaluateTeamMove(
     return { accepted: false, solved: false };
   }
 
-  const promotion = matchesScript
+  const promotion = expected
     ? expected.length > 4
       ? expected[4]
       : undefined

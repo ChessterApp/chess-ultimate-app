@@ -34,6 +34,15 @@ const WIRED_AT_0_7 = (
 const WIRED_AT_0_7_SHA = 'c39e63de28c0d90e480b0740bd50d4b1840a45463841c2f317777344859be9ce';
 /** Product owner, 2026-12-19: these nine cards use a 0.5-pawn find-the-move gap, every other card 0.7. */
 const SHORT_GAP = new Set(['B1·1', 'C2·9', 'C4·4', 'D1·1', 'D1·4', 'F1·3', 'F1·4', 'G1·2', 'I1·3']);
+/** Cards wired by the 0.5-gap run, in file order: their exercises must never change either. */
+const WIRED_AT_0_5 = 'C2·9 C4·4 D1·1 D1·4 F1·3 G1·2'.split(' ');
+const WIRED_AT_0_5_SHA = 'c7ca1b1cd782fc4ac339cd3dde29ba359fe316dece4d57f08f0a1945cf151133';
+/**
+ * Product owner, 2026-12-19: on these three cards any idea move within 0.3 pawns of Stockfish's best is correct
+ * (`answer` + `accept`, `loss` instead of `gap`); no other card uses that rule.
+ */
+const SOUND = new Set(['B1·1', 'F1·4', 'I1·3']);
+const SOUND_LOSS = 0.3;
 /** Wired cards whose answers are a file letter (any square on it counts). */
 const FILE_ANSWERS = new Set(['B4·3', 'B4·1', 'A3·1', 'A3·2']);
 /** Tap cards whose answer square holds a given piece type (the rest are squares: holes, key squares…). */
@@ -68,6 +77,22 @@ describe('POSITIONAL_SPECS', () => {
     expect(createHash('sha256').update(JSON.stringify(specs)).digest('hex')).toBe(WIRED_AT_0_7_SHA);
     for (const id of Object.keys(POSITIONAL_SPECS)) {
       if (!WIRED_AT_0_7.includes(id)) expect(SHORT_GAP).toContain(id);
+    }
+  });
+
+  it('every card wired at the 0.5 gap is byte-identical, and only sound-idea cards are new', () => {
+    const specs = WIRED_AT_0_5.map((id) => [id, POSITIONAL_SPECS[id]]);
+    expect(createHash('sha256').update(JSON.stringify(specs)).digest('hex')).toBe(WIRED_AT_0_5_SHA);
+    for (const id of Object.keys(POSITIONAL_SPECS)) {
+      if (!WIRED_AT_0_7.includes(id) && !WIRED_AT_0_5.includes(id)) expect(SOUND).toContain(id);
+    }
+  });
+
+  it('only the sound-idea cards accept alternative moves', () => {
+    for (const [id, ex] of all) {
+      const sound = SOUND.has(id) && ex.type === 'move';
+      expect(ex.accept !== undefined, ex.id).toBe(sound);
+      expect(ex.loss !== undefined, ex.id).toBe(sound);
     }
   });
 
@@ -118,8 +143,19 @@ describe('POSITIONAL_SPECS', () => {
     expect(chess.inCheck()).toBe(false);
     expect(ex.source.white && ex.source.black && ex.source.event && ex.source.year).toBeTruthy();
     if (ex.type === 'move') {
-      expect(ex.gap).toBeGreaterThanOrEqual(SHORT_GAP.has(id) ? 0.5 : 0.7);
-      expect(chess.move({ from: ex.answer.slice(0, 2), to: ex.answer.slice(2, 4), promotion: ex.answer[4] })).toBeTruthy();
+      if (SOUND.has(id)) {
+        expect(ex.gap).toBeNull();
+        expect(ex.loss).toBeGreaterThanOrEqual(0);
+        expect(ex.loss).toBeLessThanOrEqual(SOUND_LOSS);
+        expect(ex.accept).not.toContain(ex.answer);
+      } else {
+        expect(ex.gap).toBeGreaterThanOrEqual(SHORT_GAP.has(id) ? 0.5 : 0.7);
+      }
+      for (const uci of [ex.answer, ...(ex.accept ?? [])]) {
+        const played = new Chess(ex.fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+        expect(played).toBeTruthy();
+        expect(played.san).not.toMatch(/[+#]/);
+      }
       return;
     }
     expect(ex.gap).toBeNull();

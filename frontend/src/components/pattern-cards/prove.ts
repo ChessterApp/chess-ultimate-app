@@ -26,8 +26,12 @@ export interface PositionalExercise {
   type: 'tap' | 'move';
   answer: string;
   source: { white: string; black: string; event: string; year: number };
-  /** Stockfish: pawns the move beats the best non-idea move by (move exercises only). */
+  /** Stockfish: pawns the move beats the best non-idea move by (move exercises only; null on sound-idea cards). */
   gap: number | null;
+  /** Sound-idea cards: other idea moves that are accepted too. */
+  accept?: string[];
+  /** Sound-idea cards: pawns `answer` loses against Stockfish's best move. */
+  loss?: number;
 }
 
 /** How a positional card proves itself: a static set of tap-the-square and find-the-move exercises (or move-only). */
@@ -132,7 +136,8 @@ export const sourceLine = ({ white, black, year }: PositionalExercise['source'])
 
 function toItem(ex: PositionalExercise): ProveItem {
   const base = { id: ex.id, fen: ex.fen, rating: 0, themes: [], source: sourceLine(ex.source) };
-  return ex.type === 'tap' ? { ...base, moves: [], tap: ex.answer } : { ...base, moves: [ex.answer] };
+  if (ex.type === 'tap') return { ...base, moves: [], tap: ex.answer };
+  return ex.accept ? { ...base, moves: [ex.answer], alternatives: ex.accept } : { ...base, moves: [ex.answer] };
 }
 
 /** Five exercises (2 tap + 3 move, or 5 move), never-served first; once all are served, the longest-ago ones come back. */

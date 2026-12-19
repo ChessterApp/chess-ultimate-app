@@ -11,6 +11,8 @@ export interface TugPuzzle {
   moves: string[];
   rating: number;
   themes: string[];
+  /** One-move puzzles only: other UCI moves that also solve it. */
+  alternatives?: string[];
 }
 
 export type TeamSide = 'A' | 'B';

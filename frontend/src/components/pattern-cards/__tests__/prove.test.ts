@@ -131,6 +131,15 @@ describe('positional exercise specs', () => {
     expect(dealExercises({ ...moveOnly, exercises: moveOnly.exercises.slice(0, 4) }, [])).toBeNull();
   });
 
+  it('a sound-idea exercise carries its accepted alternatives, the others carry none', () => {
+    const sound: ExerciseSpec = {
+      prompts: { move: { en: 'm', ru: 'm', kk: 'm' } },
+      exercises: ['m1', 'm2', 'm3', 'm4', 'm5'].map((id) => ({ ...move(id), gap: null, accept: ['f2f3'], loss: 0.1 })),
+    };
+    expect(dealExercises(sound, [], first)!.every((i) => i.alternatives?.[0] === 'f2f3')).toBe(true);
+    expect(dealExercises(spec, [], first)!.every((i) => !('alternatives' in i))).toBe(true);
+  });
+
   it('never-served first, then the longest-ago served ones come back', () => {
     const ids = (served: string[]) => dealExercises(spec, served, first)!.map((i) => i.id).sort();
     expect(ids(['t1', 't2', 'm1', 'm2', 'm3'])).toEqual(['m1', 'm2', 'm4', 't1', 't3']);
