@@ -1,0 +1,428 @@
+{
+ "card": "E2·8",
+ "count": 20,
+ "items": [
+  {
+   "id": "lichess:dOsAj",
+   "fen": "4r1k1/5p2/1p4pQ/p3pqN1/2Pr3P/P3RP2/1P3PK1/8 w - - 1 26",
+   "type": "puzzle",
+   "solution": [
+    "h6h7",
+    "g8f8",
+    "h7h8",
+    "f8e7",
+    "e3e5"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "dOsAj",
+    "rating": 1185,
+    "rd": 76,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:GWGSZ",
+   "fen": "5k2/p5pp/3p1nq1/1P6/1P3r2/5b2/P3QPPP/4R1K1 w - - 0 29",
+   "type": "puzzle",
+   "solution": [
+    "e2e7",
+    "f8g8",
+    "e7d8",
+    "f6e8",
+    "e1e8",
+    "g6e8",
+    "d8e8"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "GWGSZ",
+    "rating": 1274,
+    "rd": 75,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:07QOs",
+   "fen": "6k1/pp4pp/2br1q2/4p3/8/1P3P1Q/P1P3PP/3R2K1 w - - 0 25",
+   "type": "puzzle",
+   "solution": [
+    "h3c8",
+    "g8f7",
+    "c8c7",
+    "d6d7",
+    "d1d7",
+    "c6d7",
+    "c7d7"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "07QOs",
+    "rating": 1349,
+    "rd": 75,
+    "popularity": 98
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:02aTY",
+   "fen": "6rk/4R2p/3p3p/2pNb3/4P3/2P3qP/PP3QP1/6K1 b - - 8 36",
+   "type": "puzzle",
+   "solution": [
+    "g3h2",
+    "g1f1",
+    "h2h1",
+    "f1e2",
+    "g8g2"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "02aTY",
+    "rating": 1471,
+    "rd": 75,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:g9cfk",
+   "fen": "6k1/1p4pp/1q1p1p2/1b1Pp3/1B2P2P/P1Q2P2/1P6/1K6 w - - 9 34",
+   "type": "puzzle",
+   "solution": [
+    "c3c8",
+    "g8f7",
+    "c8e6",
+    "f7f8",
+    "b4d6",
+    "b6d6",
+    "e6d6"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "g9cfk",
+    "rating": 1179,
+    "rd": 76,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:R2hrJ",
+   "fen": "1r1k4/2pb1ppp/3p1n2/8/1qP5/4QB2/P4PPP/4R1K1 w - - 9 30",
+   "type": "puzzle",
+   "solution": [
+    "e3e7",
+    "d8c8",
+    "e7f8",
+    "f6e8",
+    "e1e8",
+    "d7e8",
+    "f8e8"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "R2hrJ",
+    "rating": 1265,
+    "rd": 76,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:SGdHQ",
+   "fen": "8/5ppk/3R3p/1prP4/4bPP1/7P/P5B1/6K1 b - - 2 35",
+   "type": "puzzle",
+   "solution": [
+    "c5c1",
+    "g1f2",
+    "c1c2",
+    "f2e3",
+    "e4g2"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "SGdHQ",
+    "rating": 1325,
+    "rd": 75,
+    "popularity": 98
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:6ZOXl",
+   "fen": "1k6/1pp2Q2/p2p4/3P3p/1P4r1/P5P1/R6P/1q2r1RK w - - 4 35",
+   "type": "puzzle",
+   "solution": [
+    "f7f8",
+    "b8a7",
+    "f8f2",
+    "b7b6",
+    "g1e1"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "6ZOXl",
+    "rating": 1432,
+    "rd": 74,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:NMIRw",
+   "fen": "b4r2/7k/p6p/2p3Pn/2Np4/PP1P2PP/2PB3K/4R3 b - - 0 38",
+   "type": "puzzle",
+   "solution": [
+    "f8f2",
+    "h2g1",
+    "f2g2",
+    "g1f1",
+    "h5g3"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "NMIRw",
+    "rating": 1170,
+    "rd": 75,
+    "popularity": 97
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:2FixY",
+   "fen": "6k1/5b2/R7/1p1pB1pp/3P1p2/P4BPP/1Pr2n2/6K1 w - - 0 38",
+   "type": "puzzle",
+   "solution": [
+    "a6a8",
+    "g8h7",
+    "a8h8",
+    "h7g6",
+    "f3h5"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "2FixY",
+    "rating": 1295,
+    "rd": 75,
+    "popularity": 99
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:Ihmht",
+   "fen": "r1b3k1/pp1n4/2pq3p/6p1/4p3/4P1PP/PP3QP1/4KR2 w - - 0 24",
+   "type": "puzzle",
+   "solution": [
+    "f2f7",
+    "g8h8",
+    "f7e8",
+    "d7f8",
+    "f1f8",
+    "d6f8",
+    "e8f8"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "Ihmht",
+    "rating": 1314,
+    "rd": 76,
+    "popularity": 97
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:kXfnQ",
+   "fen": "4r3/1pR1Npkp/p5p1/6Q1/P2P4/7P/5nPK/4q3 w - - 12 38",
+   "type": "puzzle",
+   "solution": [
+    "e7f5",
+    "g7g8",
+    "f5h6",
+    "g8g7",
+    "c7f7",
+    "g7h8",
+    "g5f6"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "kXfnQ",
+    "rating": 1408,
+    "rd": 75,
+    "popularity": 100
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:o7wDw",
+   "fen": "4k3/3b4/p2Bppp1/4P3/P4q2/8/1P5R/R5K1 w - - 0 32",
+   "type": "puzzle",
+   "solution": [
+    "h2h8",
+    "e8f7",
+    "h8f8",
+    "f7g7",
+    "e5f6",
+    "f4f6",
+    "f8f6"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "o7wDw",
+    "rating": 1161,
+    "rd": 75,
+    "popularity": 96
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:rJ7QJ",
+   "fen": "2kq3r/pp1b2p1/2p1p2n/3pN3/n2P3P/2PB4/P1PQ1P2/1K2R2R b - - 2 23",
+   "type": "puzzle",
+   "solution": [
+    "d8b6",
+    "b1c1",
+    "b6b2",
+    "c1d1",
+    "a4c3",
+    "d2c3",
+    "b2c3"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "rJ7QJ",
+    "rating": 1263,
+    "rd": 75,
+    "popularity": 99
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:NlciA",
+   "fen": "5rk1/p1pn2pp/1p2Pq2/8/2QP4/2P3P1/P5BP/R1B3K1 b - - 0 22",
+   "type": "puzzle",
+   "solution": [
+    "f6f2",
+    "g1h1",
+    "f2e1",
+    "g2f1",
+    "f8f1"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "NlciA",
+    "rating": 1387,
+    "rd": 75,
+    "popularity": 97
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:7vQlb",
+   "fen": "r2q2k1/pp6/1bp2p1p/4r2N/3P1p2/3Q4/PP4PP/3R2K1 w - - 0 25",
+   "type": "puzzle",
+   "solution": [
+    "d3g6",
+    "g8f8",
+    "g6g7",
+    "f8e8",
+    "h5f6",
+    "d8f6",
+    "g7f6"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "7vQlb",
+    "rating": 1492,
+    "rd": 76,
+    "popularity": 98
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:DcIx2",
+   "fen": "r1k5/pp3p1p/1qn2r2/3Q4/8/8/PPP4P/2KR4 w - - 0 23",
+   "type": "puzzle",
+   "solution": [
+    "d5d7",
+    "c8b8",
+    "d7e8",
+    "b6d8",
+    "d1d8"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "DcIx2",
+    "rating": 1189,
+    "rd": 74,
+    "popularity": 93
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:6CqIp",
+   "fen": "7k/pp4r1/2p1qp2/5b1p/3Pp2P/5P2/PP1Q4/K5R1 w - - 0 31",
+   "type": "puzzle",
+   "solution": [
+    "d2h6",
+    "g7h7",
+    "h6f8",
+    "e6g8",
+    "g1g8"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "6CqIp",
+    "rating": 1220,
+    "rd": 74,
+    "popularity": 98
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:TYwfs",
+   "fen": "2k5/pp4p1/1qnQprp1/2r4p/8/4NP1P/P5P1/3R1NK1 w - - 2 25",
+   "type": "puzzle",
+   "solution": [
+    "d6d7",
+    "c8b8",
+    "d7e8",
+    "c6d8",
+    "d1d8",
+    "b6d8",
+    "e8d8"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "TYwfs",
+    "rating": 1326,
+    "rd": 75,
+    "popularity": 97
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  },
+  {
+   "id": "lichess:DzD3q",
+   "fen": "2r1k3/2qbb1pp/p2pp3/6P1/3NP2P/2p2Q2/PPP5/2K2R2 w - - 0 24",
+   "type": "puzzle",
+   "solution": [
+    "f3f7",
+    "e8d8",
+    "f7g8",
+    "d7e8",
+    "d4e6",
+    "d8d7",
+    "e6c7"
+   ],
+   "pass": "play the whole solution line",
+   "source": {
+    "lichess_puzzle": "DzD3q",
+    "rating": 1493,
+    "rd": 76,
+    "popularity": 98
+   },
+   "verification": "Lichess puzzle: unique solution at every move"
+  }
+ ]
+}

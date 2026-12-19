@@ -1,0 +1,466 @@
+{
+ "card": "C1·7",
+ "count": 20,
+ "items": [
+  {
+   "id": "C1·7-twic-01",
+   "fen": "r1b2rk1/1p2bppp/1pn2n2/3p4/1P6/PNP3P1/4PPKP/R2Q1R2 w - - 0 15",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Nemeth,Zo",
+    "black": "Farago,I",
+    "event": "FSIM June 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -1.96,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-02",
+   "fen": "r4rk1/p2nbppp/b3p3/1p1n4/3P1B2/6P1/PP2PP1P/2RQ1RK1 w - - 0 17",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Andersen,L1 DEN",
+    "black": "Jacobsen,Mikkel Manosri",
+    "event": "Copenhagen CC 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-03",
+   "fen": "r1bq1rk1/pp2pp1p/3p2p1/8/2PNP3/2N5/PP2BPPP/R1B2RK1 b - - 0 14",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Cnejev,Vladimir-Alexandru",
+    "black": "Athvik M",
+    "event": "Romania GP Brasov 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.39,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-04",
+   "fen": "1r1q1r2/2p2p1k/p5pp/1p2p3/4P1B1/2P4P/PP3KPN/R2R1N2 b - - 0 27",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Bick,Gabriel",
+    "black": "Rohan,A",
+    "event": "Berkeley Summer GM Norm",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -1.45,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-05",
+   "fen": "3qr1k1/1pp2pbp/4p1p1/8/N2P4/4PN2/4BPPP/2BR2K1 b - - 0 21",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Flear,G",
+    "black": "Ralison,Milanto Harifidy",
+    "event": "2nd Corsica CC 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -0.22,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-06",
+   "fen": "r4r2/5p2/b3pP1k/p1p5/1nn3Q1/6P1/1P4PP/R2R2K1 b - - 0 28",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Vanczak,Tamas",
+    "black": "Vivaan Vishal Shah",
+    "event": "SixDays July GMC 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 4.83,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-07",
+   "fen": "R3rbk1/pb4p1/1p4p1/4P3/4pP2/7Q/PP5P/3n2K1 b - - 0 32",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Martinez Perez,Pablo",
+    "black": "Villar,Ju",
+    "event": "12th Llinars del Valles",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -4.32,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-08",
+   "fen": "r2n1rk1/ppp3b1/6p1/2P1ppp1/1P4n1/P2PP1Pb/1BQ2P1P/3RR2K w - - 0 20",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Zwardon,V",
+    "black": "Krizek,F",
+    "event": "Stare Mesto Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.12,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-09",
+   "fen": "2r1r1k1/pp5q/5R1p/5N2/2p2B2/2N5/PP4PP/5R1K b - - 0 31",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Moranda,W",
+    "black": "Borischik,Sergey",
+    "event": "Adolf Anderssen Mem 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 5.08,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-10",
+   "fen": "6k1/1p3p2/p2P2p1/3P3p/3B1q1P/1P3N2/P5B1/5K2 b - - 0 45",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Faizulaev,A",
+    "black": "Abdusattorov,Nodirbek",
+    "event": "ch-UZB 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -1.71,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-11",
+   "fen": "r1b1Qbk1/pp3p1p/6p1/5p2/5P2/2P5/PPKn2PP/7R b - - 0 23",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Green,Au",
+    "black": "Findlay,I",
+    "event": "84th Southwest Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-12",
+   "fen": "1rb5/3nQ3/2p5/p1n1pkp1/p7/7P/1PP2P1P/4R1K1 w - - 0 31",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Gouloutis,N",
+    "black": "Baron,Ta",
+    "event": "46th TCh-GRE 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 3.65,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-13",
+   "fen": "2rqk2r/pp4pp/5p2/4p3/1P6/1P4P1/RB1NPP1P/3K1B1R b k - 0 17",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Demirbas,Emre",
+    "black": "Mikhalsky,Vladimir",
+    "event": "Titled Tue 22nd Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -1.39,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-14",
+   "fen": "1n2k2r/4b1pp/3ppn2/1p6/4P3/2Q5/P1P3PP/5RK1 b k - 0 21",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Latorre,Vincent",
+    "black": "Lesiege,A",
+    "event": "ch-Quebec 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.28,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-15",
+   "fen": "r4k2/ppp2b1r/2n2Q2/2bp3p/8/2P5/P4PPP/3RR1K1 w - - 0 25",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Naroditsky,D",
+    "black": "Guo,Felix",
+    "event": "Titled Tue 8th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 1.48,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-16",
+   "fen": "6k1/p4p1p/1pB3p1/3Pp3/1P2P3/4PN1q/P2N4/6K1 w - - 0 29",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Pakleza,Z",
+    "black": "Janaszak,Daw",
+    "event": "Titled Tue 12th Aug Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -1.91,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-17",
+   "fen": "r1b5/p5bk/3p1r1n/2p1np1p/1p5P/1B3P2/PPPQ2P1/2KR3R w - - 0 20",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Kalegin,E",
+    "black": "Baimurzin,A",
+    "event": "World Senior 50+ 2017",
+    "year": "2017"
+   },
+   "verification": {
+    "white_eval": 0.03,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-18",
+   "fen": "r4rk1/4qppp/p2pp3/1p6/3B1P2/P1N2B2/1PP3PP/2KR3R b - - 0 16",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Gaikwad,Siddhant",
+    "black": "Babujian,L",
+    "event": "18th Paleochora Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 1.12,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-19",
+   "fen": "r2r2k1/pp3pbp/1n4p1/8/3PP3/Q7/P3bPPP/R4RK1 w - - 0 16",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Korbal,A",
+    "black": "Swara Lakshmi S Nair",
+    "event": "Ustron Open Masters 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -1.57,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·7-twic-20",
+   "fen": "r1b2rk1/ppp1n1bp/3pp1p1/8/2PP4/4P2P/PP2QPP1/2R2RK1 w - - 0 15",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Lubbe,N",
+    "black": "Klein,Da",
+    "event": "Dutch League 2016-17",
+    "year": "2016"
+   },
+   "verification": {
+    "white_eval": 0.15,
+    "depth": 18
+   }
+  }
+ ]
+}

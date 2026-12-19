@@ -1,0 +1,306 @@
+{
+ "card": "J5·2",
+ "count": 20,
+ "items": [
+  {
+   "id": "J5·2-tb-01",
+   "fen": "1K1R4/8/4k3/8/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 15,
+   "slack": 4,
+   "pass": "checkmate within 19 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 29
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-02",
+   "fen": "1K2R3/8/8/8/3k4/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 14,
+   "slack": 4,
+   "pass": "checkmate within 18 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 27
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-03",
+   "fen": "1K4R1/8/8/2k5/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 13,
+   "slack": 4,
+   "pass": "checkmate within 17 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 25
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-04",
+   "fen": "1K6/8/2k5/8/8/3R4/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 12,
+   "slack": 4,
+   "pass": "checkmate within 16 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 23
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-05",
+   "fen": "1K6/8/5R2/3k4/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 16,
+   "slack": 4,
+   "pass": "checkmate within 20 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 31
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-06",
+   "fen": "1K6/8/5k2/7R/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 10,
+   "slack": 4,
+   "pass": "checkmate within 14 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 19
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-07",
+   "fen": "1R6/8/2k5/8/2K5/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 9,
+   "slack": 4,
+   "pass": "checkmate within 13 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 17
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-08",
+   "fen": "1R6/8/3K1k2/8/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 8,
+   "slack": 4,
+   "pass": "checkmate within 12 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 15
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-09",
+   "fen": "1R6/8/8/8/5K2/3k4/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 11,
+   "slack": 4,
+   "pass": "checkmate within 15 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 21
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-10",
+   "fen": "3R4/8/2K5/8/8/2k5/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 7,
+   "slack": 4,
+   "pass": "checkmate within 11 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 13
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-11",
+   "fen": "1K5R/8/8/8/4k3/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 15,
+   "slack": 4,
+   "pass": "checkmate within 19 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 29
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-12",
+   "fen": "1K6/5R2/8/8/8/3k4/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 14,
+   "slack": 4,
+   "pass": "checkmate within 18 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 27
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-13",
+   "fen": "1K6/7R/3k4/8/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 13,
+   "slack": 4,
+   "pass": "checkmate within 17 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 25
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-14",
+   "fen": "1K6/8/3R4/8/2k5/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 12,
+   "slack": 4,
+   "pass": "checkmate within 16 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 23
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-15",
+   "fen": "1K6/8/5R2/4k3/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 16,
+   "slack": 4,
+   "pass": "checkmate within 20 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 31
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-16",
+   "fen": "1R6/8/3K4/8/8/2k5/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 10,
+   "slack": 4,
+   "pass": "checkmate within 14 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 19
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-17",
+   "fen": "1R6/8/8/8/5k2/3K4/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 9,
+   "slack": 4,
+   "pass": "checkmate within 13 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 17
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-18",
+   "fen": "2R5/8/8/2K5/8/2k5/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 8,
+   "slack": 4,
+   "pass": "checkmate within 12 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 15
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-19",
+   "fen": "1R6/8/8/8/5k2/8/5K2/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 11,
+   "slack": 4,
+   "pass": "checkmate within 15 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 21
+    }
+   }
+  },
+  {
+   "id": "J5·2-tb-20",
+   "fen": "4K3/8/2k5/4R3/8/8/8/8 w - - 0 1",
+   "type": "mate_the_bot",
+   "mate_in": 7,
+   "slack": 4,
+   "pass": "checkmate within 11 moves vs tablebase defence",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "wdl": 2,
+     "dtz": 13
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "card": "C1·1",
+ "count": 20,
+ "items": [
+  {
+   "id": "C1·1-twic-01",
+   "fen": "r3r1k1/p4pp1/2p4p/1p6/3Pp3/4P1P1/PP2B2P/4R1K1 b - - 0 27",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "2",
+    "3",
+    "6"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Pineda Romero,Mia Mariana",
+    "black": "Rommel John Kyle Ventour",
+    "event": "World Youth U16 Olympiad",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.82,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-02",
+   "fen": "4Q3/5pkp/p1B2pp1/r7/1b1P4/6PP/8/6K1 w - - 0 44",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Ostrovskiy,And",
+    "black": "Gurvich,Vitaly",
+    "event": "Najdorf Mem Open A 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 3.47,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-03",
+   "fen": "b2n4/2k2B2/3bpP1B/3p2NQ/q1pP4/2P5/1r4NP/5RK1 b - - 0 30",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Saine,Zachary",
+    "black": "Bluteau,Yvon",
+    "event": "Canadian Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.07,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-04",
+   "fen": "8/R4p2/2k1pP2/2p5/3n4/P2BQP2/1q3P2/4K3 w - - 0 31",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "5",
+    "6",
+    "9"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Deac,Bogdan-Daniel",
+    "black": "Kukhmazov,A",
+    "event": "Titled Tue 8th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 7.46,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-05",
+   "fen": "4k3/p2b4/4pQp1/3p4/3N3P/4K1P1/q7/8 b - - 1 38",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Matinian,N",
+    "black": "Zhong,Kangmin",
+    "event": "18th Paracin Open A 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -1.02,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-06",
+   "fen": "4r1k1/Q4p1p/6p1/4q3/8/7P/6P1/1b5K b - - 0 34",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "6",
+    "7",
+    "9"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Azamikia,M",
+    "black": "Plichta,K",
+    "event": "Titled Tue 8th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -15.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-07",
+   "fen": "3q1rk1/6pp/8/1Q1PNp2/3Pn3/1P5P/P4PP1/5RK1 b - - 0 31",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "1",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Jammalamadaka,Vihaan",
+    "black": "Cordoba Roa,Angel Gabriel",
+    "event": "Titled Tue 1st Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 4.77,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-08",
+   "fen": "4r2k/p1p3pp/2qb4/5b2/1P5Q/4BP2/P5PP/R4RK1 w - - 0 24",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "3",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Kleibel,Uwe",
+    "black": "Dyulgerov,Volen",
+    "event": "Titled Tue 12th Aug Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 4.63,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-09",
+   "fen": "1nk5/pbp3pp/5P2/2p3N1/2P5/P2B4/1P1K2PP/6r1 w - - 0 26",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "1",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Simonsen,O",
+    "black": "Nielsen,Ro",
+    "event": "ch-FAI 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -3.71,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-10",
+   "fen": "2r3k1/3R1p1p/6p1/1pb5/q1p5/5NPP/5nB1/1Q4K1 w - - 0 37",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "1",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Paoli,G",
+    "black": "Tomasi,Albert",
+    "event": "14th Quenza Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.51,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-11",
+   "fen": "1k2rr2/1p1b3p/1bnPp1p1/p7/2B3Q1/P7/1P4PP/3R3K w - - 1 27",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Clawitter,C",
+    "black": "Ferriz Barrios,A",
+    "event": "Titled Tue 8th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.47,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-12",
+   "fen": "3r4/7k/8/pbB1P3/1p3P2/1P3N1B/P6P/6K1 b - - 0 40",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Daly,C",
+    "black": "Astaneh Lopez,A",
+    "event": "Irish Easter GM 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.32,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-13",
+   "fen": "b7/8/8/Pp6/3B2kp/2P1q3/5R1P/6K1 b - - 0 51",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Barle,J",
+    "black": "Marinsek,Denis",
+    "event": "28th ch-SLO 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -7.11,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-14",
+   "fen": "r5k1/1n2q1p1/pBb1p2p/5Q2/P3p3/2R4P/1P3PP1/4R1K1 w - - 0 29",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Olsen,Aa",
+    "black": "Toroptseva,Yevheniia",
+    "event": "12th Prague Summer Open",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 5.38,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-15",
+   "fen": "5rk1/3bq3/P2p2p1/4pp2/8/P2B1PPp/1P5P/2RQ2NK w - - 0 31",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Akulov,Lev",
+    "black": "Melaugh,Gavin",
+    "event": "28th EY Open U16 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 6.37,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-16",
+   "fen": "5rk1/1p3ppp/8/4n1P1/1Pp1P3/b7/P2K2NP/1R1R4 w - - 0 26",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "1",
+    "2",
+    "5"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Valkovic,K",
+    "black": "Matanovic,Pavo",
+    "event": "Croatian Cup 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 3.81,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-17",
+   "fen": "r5rk/pq3p1p/3N4/8/1p3B2/2b4Q/P4PPP/3R2K1 b - - 0 29",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Muntean,Victor",
+    "black": "Nemeth,Zalan",
+    "event": "18th Arad Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -1.1,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-18",
+   "fen": "5k1r/p1p3pp/1pqp1n2/n7/1Q1P4/B1P4P/P5P1/4R1K1 b - - 0 25",
+   "type": "choose",
+   "question": "How many points is Black ahead?",
+   "options": [
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Uyanga,Byambaa",
+    "black": "Khodabandeh,Milad",
+    "event": "Titled Tue 8th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -5.37,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-19",
+   "fen": "3r1n2/8/2Rp1k2/p5pp/2P2p2/5P1B/PP6/2KR4 b - - 0 35",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "2",
+    "4",
+    "7"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Peralta,Fe",
+    "black": "Demchenko,A",
+    "event": "20th Sants TB 6th-8th",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 6.1,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·1-twic-20",
+   "fen": "3rnk2/1p5p/pNb2pp1/2P5/P1P5/8/5RPP/5RK1 w - - 0 32",
+   "type": "choose",
+   "question": "How many points is White ahead?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Saveliev,Alexei",
+    "black": "Nazarova,Anastasia",
+    "event": "International Chess Day",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 2.24,
+    "depth": 18
+   }
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "card": "A4·3",
+ "count": 20,
+ "items": [
+  {
+   "id": "A4·3-twic-01",
+   "fen": "6k1/1p3b2/7p/2Np1p2/3q4/3R2PP/2Q5/rN3n1K b - - 1 37",
+   "type": "find_move",
+   "answer": "d4b4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Klecker,T",
+    "black": "Monnisha,G",
+    "event": "29th Czech Open A 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -5.63,
+    "gap": 1.27,
+    "eval": 5.63,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·3-twic-02",
+   "fen": "2r1q2k/5pp1/p1PB2bp/Pp1pP3/6P1/1Q3PK1/3R3P/8 w - - 0 42",
+   "type": "find_move",
+   "answer": "c6c7",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Hansen,Ste",
+    "black": "Kersic,M",
+    "event": "29th NATO Chess 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 3.0,
+    "gap": 2.85,
+    "eval": 3.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·3-twic-03",
+   "fen": "3r4/8/2RPk1N1/p3p3/p2r4/5p2/KP5P/3R4 w - - 1 50",
+   "type": "find_move",
+   "answer": "d6d7",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Zhao,Chenxi",
+    "black": "Nesterov,Arseniy",
+    "event": "Belt and Road China Int",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 4.12,
+    "gap": 2.98,
+    "eval": 4.12,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-04",
+   "fen": "8/pN5p/4kp2/1pPn4/5P2/P2R1KP1/7r/8 w - - 0 41",
+   "type": "find_move",
+   "answer": "b7d8",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Gireada,D",
+    "black": "Binggeli,C",
+    "event": "58th Biel Rapid Open",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 5.2,
+    "gap": 1.57,
+    "eval": 5.2,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-05",
+   "fen": "1k5r/1pb1rp2/p5p1/P7/1PQP1P2/2N1nbPp/3B3P/R5K1 w - - 0 28",
+   "type": "find_move",
+   "answer": "c4d3",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Titichoca Daza,Daniel",
+    "black": "Shapiro,Dan",
+    "event": "Titled Tue 19th Aug Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 4.08,
+    "gap": 2.03,
+    "eval": 4.08,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-06",
+   "fen": "8/4k3/7R/p2pp1p1/r7/3P3P/3K2P1/8 b - - 0 42",
+   "type": "find_move",
+   "answer": "a4a2",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Dmytruk,Artem",
+    "black": "Anisimov,Volodymyr",
+    "event": "Volyn Chess Rapid 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.28,
+    "gap": 1.15,
+    "eval": 3.28,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·3-twic-07",
+   "fen": "8/5pk1/5b2/R5p1/Pp6/1r2BQP1/1q3PK1/8 w - - 0 37",
+   "type": "find_move",
+   "answer": "a5f5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Pranav,V",
+    "black": "Esipenko,Andrey",
+    "event": "FIDE Grand Swiss 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 2.09,
+    "gap": 1.35,
+    "eval": 2.09,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-08",
+   "fen": "2r3k1/3n2bp/p2B2p1/1n1Pp3/N3B3/6P1/PP3P1P/5RK1 w - - 1 23",
+   "type": "find_move",
+   "answer": "d6c5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Fischer,Ju",
+    "black": "Afraoui,Anaelle",
+    "event": "TCh-FRA Top 12 w GpB 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.51,
+    "gap": 2.38,
+    "eval": 0.51,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-09",
+   "fen": "r2r2k1/pb3pp1/1p1qnn1p/4NQ2/2Bp4/P4NP1/1P3P1P/2R2RK1 b - - 1 25",
+   "type": "find_move",
+   "answer": "b7e4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Urban,Jacek",
+    "black": "Harasimczuk,Jakub",
+    "event": "9th Irena Warakomska Mem",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -2.18,
+    "gap": 0.83,
+    "eval": 2.18,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·3-twic-10",
+   "fen": "r1q1kb2/1p1b2r1/p1n3p1/3QnpNp/3P3P/P4P2/1P1BB1P1/2R1K2R w Kq - 0 20",
+   "type": "find_move",
+   "answer": "d4e5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Boidman,Y",
+    "black": "Vucenovic,D",
+    "event": "World Senior Teams +65",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 3.35,
+    "gap": 0.7,
+    "eval": 3.35,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·3-twic-11",
+   "fen": "8/8/8/4r1pp/P2Rp3/1k2P1KP/5P2/8 w - - 1 45",
+   "type": "find_move",
+   "answer": "a4a5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Tanaka,Taira Tyler",
+    "black": "Navarro,P",
+    "event": "Montreal Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.65,
+    "gap": 0.8,
+    "eval": 3.65,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·3-twic-12",
+   "fen": "6k1/8/3p2p1/q7/1r6/Qp6/1K4PP/3R4 b - - 1 47",
+   "type": "find_move",
+   "answer": "a5e5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Stefanova,A",
+    "black": "Vocaturo,D",
+    "event": "19th ch-EUR Indiv 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -6.76,
+    "gap": 4.33,
+    "eval": 6.76,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·3-twic-13",
+   "fen": "8/8/2pB4/2P5/1P2kn1R/p1Kp4/r7/8 b - - 1 49",
+   "type": "find_move",
+   "answer": "a2c2",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Calcada,Lucas Galvan",
+    "black": "Heredia Serrano,C",
+    "event": "18th American Continental",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.22,
+    "gap": 3.22,
+    "eval": 3.22,
+    "depth": 15
+   }
+  },
+  {
+   "id": "A4·3-twic-14",
+   "fen": "8/kp6/1p3p2/3R3p/3P3P/5P2/r4PK1/8 w - - 0 33",
+   "type": "find_move",
+   "answer": "d5h5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Flom,Gabriel",
+    "black": "Pak,Alexander",
+    "event": "ch-Paris IdF Masters 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 1.95,
+    "gap": 1.95,
+    "eval": 1.95,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-15",
+   "fen": "8/3n3p/3k2pq/1ppP4/b4P2/2Q2PN1/5K1P/6R1 w - - 0 42",
+   "type": "find_move",
+   "answer": "g3e4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "De Boer,Bas",
+    "black": "Bueno,Mark",
+    "event": "ch-NED Junior 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.36,
+    "gap": 2.85,
+    "eval": 5.36,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-16",
+   "fen": "2br4/p4kb1/7p/2p1nP2/2P5/1P1p3P/P2B1R2/1BK1R3 w - - 1 31",
+   "type": "find_move",
+   "answer": "f5f6",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Sevgi,V",
+    "black": "Oztekin,Kerem Can",
+    "event": "TCh-TUR 2nd League 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.48,
+    "gap": 0.78,
+    "eval": 5.48,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·3-twic-17",
+   "fen": "2n2rk1/p3qppp/Q1N5/P2p4/1b6/6B1/5PPP/1R4K1 b - - 1 31",
+   "type": "find_move",
+   "answer": "e7e4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Gerasimov,Kirill An.",
+    "black": "Temirbekov,Taimaz",
+    "event": "Korchnoi Mem Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.26,
+    "gap": 4.59,
+    "eval": -0.26,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·3-twic-18",
+   "fen": "2r3k1/2q2pp1/7p/1pBR4/1n2N3/4Q2P/2r2PP1/1K5R b - - 1 29",
+   "type": "find_move",
+   "answer": "b4d5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Moskwinski,M",
+    "black": "Jarzebowski,Kacper",
+    "event": "304th YMCA Summer A 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -5.2,
+    "gap": 5.03,
+    "eval": 5.2,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·3-twic-19",
+   "fen": "3r4/2b3k1/1p3q2/p2PpR1r/P1P3P1/1P6/K6Q/8 w - - 0 61",
+   "type": "find_move",
+   "answer": "h2h5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Majdan,J",
+    "black": "Bartel,Marta",
+    "event": "ch-POL Women 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.11,
+    "gap": 5.11,
+    "eval": 5.11,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·3-twic-20",
+   "fen": "n3r1k1/1br1q2p/6p1/QPppN3/3Pp3/1P2P1NP/5PP1/R1R3K1 w - - 0 28",
+   "type": "find_move",
+   "answer": "b5b6",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Geldner,Gerrit",
+    "black": "Schulz,Ola",
+    "event": "Lichtenberger Sommer 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.36,
+    "gap": 0.86,
+    "eval": 5.36,
+    "depth": 17
+   }
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "card": "A5·6",
+ "count": 20,
+ "items": [
+  {
+   "id": "A5·6-twic-01",
+   "fen": "2r2Q2/p3K3/8/8/6k1/P7/8/8 b - - 0 56",
+   "type": "find_move",
+   "answer": "c8f8",
+   "line": [
+    "c8f8",
+    "e7f8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Bobanac,M",
+    "black": "Petrov,J",
+    "event": "Croatian Cup 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-twic-02",
+   "fen": "1Q6/2K5/6p1/8/5k2/8/1r5P/8 b - - 0 62",
+   "type": "find_move",
+   "answer": "b2b8",
+   "line": [
+    "b2b8",
+    "c7b8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Houzi Acharki,Hanane",
+    "black": "Bes Alvarez,Alex",
+    "event": "XX Foment Martinenc Open",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-twic-03",
+   "fen": "8/6q1/5Q2/4K3/4P3/5k2/8/8 b - - 2 104",
+   "type": "find_move",
+   "answer": "g7f6",
+   "line": [
+    "g7f6",
+    "e5f6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Leszko,Bence",
+    "black": "Kaibinger,K",
+    "event": "36th Balaton Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-twic-04",
+   "fen": "8/8/8/8/4kpP1/5q1P/6PK/8 w - - 0 68",
+   "type": "find_move",
+   "answer": "g2f3",
+   "line": [
+    "g2f3",
+    "e4f3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Shaik,Sumer Arsh",
+    "black": "Nay,Lin Tun",
+    "event": "Titled Tue 29th Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-twic-05",
+   "fen": "5Q2/p3K3/8/8/3k4/P7/8/5r2 b - - 0 65",
+   "type": "find_move",
+   "answer": "f1f8",
+   "line": [
+    "f1f8",
+    "e7f8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Miranda Camus,Joaquin Ignacio",
+    "black": "Winkels,M",
+    "event": "Titled Tue 15th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-06",
+   "fen": "8/p7/8/1kq4Q/8/8/2K5/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "h5c5",
+   "line": [
+    "h5c5",
+    "b5c5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-07",
+   "fen": "6Q1/8/8/6qk/2p5/8/8/6K1 w - - 0 1",
+   "type": "find_move",
+   "answer": "g8g5",
+   "line": [
+    "g8g5",
+    "h5g5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-08",
+   "fen": "Q7/8/8/4kp2/4q3/4K3/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "a8e4",
+   "line": [
+    "a8e4",
+    "f5e4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-09",
+   "fen": "8/8/3q4/2k5/8/2p5/3Q4/3K4 w - - 0 1",
+   "type": "find_move",
+   "answer": "d2d6",
+   "line": [
+    "d2d6",
+    "c5d6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-10",
+   "fen": "8/3K1p2/8/1q4Q1/k7/8/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "g5b5",
+   "line": [
+    "g5b5",
+    "a4b5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-11",
+   "fen": "8/7Q/8/3k4/4q2K/7p/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "h7e4",
+   "line": [
+    "h7e4",
+    "d5e4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-12",
+   "fen": "8/8/8/8/8/5Kp1/2Q2q1k/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "c2f2",
+   "line": [
+    "c2f2",
+    "g3f2"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-13",
+   "fen": "8/8/3p2Q1/1K6/8/3q4/4k3/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "g6d3",
+   "line": [
+    "g6d3",
+    "e2d3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-14",
+   "fen": "8/2Q5/8/7p/3k4/2q5/8/4K3 w - - 0 1",
+   "type": "find_move",
+   "answer": "c7c3",
+   "line": [
+    "c7c3",
+    "d4c3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-15",
+   "fen": "7k/1Q5q/8/2p5/8/8/2K5/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b7h7",
+   "line": [
+    "b7h7",
+    "h8h7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-16",
+   "fen": "8/8/8/3K2p1/8/2kq4/4Q3/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "e2d3",
+   "line": [
+    "e2d3",
+    "c3d3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-17",
+   "fen": "8/6K1/p7/6Q1/8/6q1/7k/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "g5g3",
+   "line": [
+    "g5g3",
+    "h2g3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-18",
+   "fen": "8/8/2p5/8/8/1K6/8/2kq2Q1 w - - 0 1",
+   "type": "find_move",
+   "answer": "g1d1",
+   "line": [
+    "g1d1",
+    "c1d1"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-19",
+   "fen": "8/8/2k5/3qp3/8/3K4/Q7/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "a2d5",
+   "line": [
+    "a2d5",
+    "c6d5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·6-syn-20",
+   "fen": "8/6p1/3K1q2/8/8/1k6/5Q2/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "f2f6",
+   "line": [
+    "f2f6",
+    "g7f6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KQ v KQP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  }
+ ]
+}

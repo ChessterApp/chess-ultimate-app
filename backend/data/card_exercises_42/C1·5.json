@@ -1,0 +1,466 @@
+{
+ "card": "C1·5",
+ "count": 20,
+ "items": [
+  {
+   "id": "C1·5-twic-01",
+   "fen": "1r5r/3p1kp1/p1b5/6Pp/4p3/Q5PB/PPP5/1K6 w - - 0 29",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Hector,J",
+    "black": "Cramling,P",
+    "event": "ch-SWE 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 2.62,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-02",
+   "fen": "4k3/R2R1p2/2p1pp2/p1q4p/P3P2P/8/2P2PP1/6K1 b - - 0 23",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Loginov,Va",
+    "black": "Ruff,M",
+    "event": "2nd Innsbruck Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-03",
+   "fen": "8/1R3pk1/R1p5/2P5/1P3qp1/2K5/8/8 b - - 0 47",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Gelman,A",
+    "black": "Sahakyan,Aleks",
+    "event": "Titled Tue 29th Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -8.29,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-04",
+   "fen": "2rb4/p2k1prp/4p3/1p6/8/1N4P1/P3PP1P/1Q4K1 w - - 0 28",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Subelj,Jan",
+    "black": "Kalosha,Zhiulien Oleksii",
+    "event": "27th Trieste Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 2.58,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-05",
+   "fen": "r5k1/pb3pp1/1p5p/8/4PQ2/5P2/P5PP/3r1NK1 w - - 0 23",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Raetsky,A",
+    "black": "Abdusattorov,Nodirbek",
+    "event": "25th Abu Dhabi Masters",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -0.05,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-06",
+   "fen": "q7/p5pk/7p/4pp2/1P4bP/P1R1B1P1/8/2R3K1 w - - 0 34",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Ahnaf Rashid,Chowdhury",
+    "black": "Dipteman,Roy",
+    "event": "GM Zia Memorial 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -2.75,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-07",
+   "fen": "2r4k/ppr5/4bpp1/2n5/5Q2/2N5/PPP2NP1/2K5 w - - 0 26",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Cabanas Bravo,J",
+    "black": "Iagar,R",
+    "event": "ch-Madrid Final 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 2.62,
+    "depth": 17
+   }
+  },
+  {
+   "id": "C1·5-twic-08",
+   "fen": "2R5/p5bk/5npp/3bB3/8/5NP1/qP3PBP/5RK1 b - - 0 25",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Girshgorn,Maria",
+    "black": "Kashtelyan,Valentin",
+    "event": "Kupreichik Mem Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.1,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-09",
+   "fen": "6k1/1p1q2b1/8/3p4/4p2R/1B2P1P1/Pp5P/5RK1 b - - 0 35",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Yeganegi,Barad",
+    "black": "Khubukshanov,Erdem",
+    "event": "Qonaev Cup Masters 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -2.1,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-10",
+   "fen": "4R3/5p1k/p5q1/5p2/3P3n/P5N1/1P5P/K4R2 b - - 0 36",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Lazavik,Denis",
+    "black": "Xiong,Jeffery",
+    "event": "Titled Tue 8th Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 2.25,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-11",
+   "fen": "5R2/pp4kp/8/2P2p2/8/6P1/Pq6/4R1K1 w - - 1 29",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Dobrocmyslov,A",
+    "black": "Graif,William",
+    "event": "Titled Tue 1st Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-12",
+   "fen": "6k1/pb1ppp1p/6p1/1B2P3/5q2/P7/1PR3PP/3K3R w - - 0 24",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Fernandez Cardoso,A",
+    "black": "Menac Comas,J",
+    "event": "41st Barbera Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -4.65,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-13",
+   "fen": "2r2rk1/1b3p1p/p3pp2/8/7n/1NN1Q3/1PP3PP/6K1 w - - 0 24",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Martin Gonzalez,An",
+    "black": "Domene Mulyukov,Alexander",
+    "event": "Rubi IM Closed 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 1.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-14",
+   "fen": "2k3q1/pp1b4/2p5/1P2N2n/P2P4/2R5/4NK2/2R5 b - - 1 33",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Bartsch,B",
+    "black": "Riesenbeck,J",
+    "event": "World Senior Teams +65",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-15",
+   "fen": "6k1/p4p2/1p4p1/7p/3r3P/5QP1/PPr2P2/6K1 w - - 0 27",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Benmesbah,N",
+    "black": "Liyanage,Pesandu Rashmitha",
+    "event": "Titled Tue 5th Aug Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.25,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-16",
+   "fen": "4R3/p1p3kp/bn3qp1/2p5/2Pp1P2/1P4P1/PB4BP/2R3K1 w - - 1 23",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Mecit,E",
+    "black": "Baltabaev,T",
+    "event": "Titled Tue 5th Aug Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.96,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-17",
+   "fen": "6k1/p4ppp/1p2r3/8/P7/4PP2/4QKPP/2r5 b - - 1 30",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Salem,AR",
+    "black": "Svane,Frederik",
+    "event": "58th Biel GM1 Blitz 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -0.15,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-18",
+   "fen": "6k1/pp2n1p1/4R2p/3p4/7P/5N1q/PP3P2/4R1K1 b - - 0 30",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Castro Quijano,Eduardo",
+    "black": "Panelo,M",
+    "event": "Marco Marino Mem 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -4.8,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-19",
+   "fen": "7k/1pp3qp/p1p5/4P3/7P/2P5/PP3P2/R3R2K w - - 0 37",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Belov,Alexe",
+    "black": "Gustafsson,J",
+    "event": "Titled Tue 2nd Sep 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.27,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·5-twic-20",
+   "fen": "1n4k1/2pqbppp/p2p1n2/R3p1B1/4P3/2PP1N2/3N1PPP/4R1K1 b - - 0 19",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Leiva,G",
+    "black": "Rodriguez Rivero,Jinela de Cari",
+    "event": "Titled Tue 29th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -0.17,
+    "depth": 18
+   }
+  }
+ ]
+}

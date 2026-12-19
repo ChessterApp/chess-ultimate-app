@@ -1,0 +1,406 @@
+{
+ "card": "A5·4",
+ "count": 20,
+ "items": [
+  {
+   "id": "A5·4-syn-01",
+   "fen": "5k2/8/4b3/KR1r4/p7/8/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b5d5",
+   "line": [
+    "b5d5",
+    "e6d5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-02",
+   "fen": "R6r/8/8/7k/8/7p/1b6/7K w - - 0 1",
+   "type": "find_move",
+   "answer": "a8h8",
+   "line": [
+    "a8h8",
+    "b2h8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-03",
+   "fen": "8/8/2b2k2/8/8/p7/2KR2r1/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "d2g2",
+   "line": [
+    "d2g2",
+    "c6g2"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-04",
+   "fen": "8/r7/1k6/R7/8/8/5b1p/7K w - - 0 1",
+   "type": "find_move",
+   "answer": "a5a7",
+   "line": [
+    "a5a7",
+    "b6a7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -1.43
+   }
+  },
+  {
+   "id": "A5·4-syn-05",
+   "fen": "8/8/8/1r5R/p5k1/8/8/2K2b2 w - - 0 1",
+   "type": "find_move",
+   "answer": "h5b5",
+   "line": [
+    "h5b5",
+    "f1b5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -4.63
+   }
+  },
+  {
+   "id": "A5·4-syn-06",
+   "fen": "8/8/8/1b6/3R4/K2rk3/p7/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "d4d3",
+   "line": [
+    "d4d3",
+    "e3d3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-07",
+   "fen": "8/8/8/8/2k5/1r3R1p/5K2/b7 w - - 0 1",
+   "type": "find_move",
+   "answer": "f3b3",
+   "line": [
+    "f3b3",
+    "c4b3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-08",
+   "fen": "8/1k6/r4b2/7p/8/8/8/R3K3 w - - 0 1",
+   "type": "find_move",
+   "answer": "a1a6",
+   "line": [
+    "a1a6",
+    "b7a6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -4.31
+   }
+  },
+  {
+   "id": "A5·4-syn-09",
+   "fen": "5r2/2k5/3b4/7p/8/7K/5R2/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "f2f8",
+   "line": [
+    "f2f8",
+    "d6f8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -3.41
+   }
+  },
+  {
+   "id": "A5·4-syn-10",
+   "fen": "kr6/8/2b5/p3K3/8/1R6/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b3b8",
+   "line": [
+    "b3b8",
+    "a8b8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -4.46
+   }
+  },
+  {
+   "id": "A5·4-syn-11",
+   "fen": "8/5Rr1/8/8/3b3p/8/7K/2k5 w - - 0 1",
+   "type": "find_move",
+   "answer": "f7g7",
+   "line": [
+    "f7g7",
+    "d4g7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -3.13
+   }
+  },
+  {
+   "id": "A5·4-syn-12",
+   "fen": "8/2R3r1/8/8/6Kp/2b5/8/2k5 w - - 0 1",
+   "type": "find_move",
+   "answer": "c7g7",
+   "line": [
+    "c7g7",
+    "c3g7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-13",
+   "fen": "5k2/8/8/7b/p7/5rR1/8/3K4 w - - 0 1",
+   "type": "find_move",
+   "answer": "g3f3",
+   "line": [
+    "g3f3",
+    "h5f3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-14",
+   "fen": "b7/1r4R1/8/8/8/p7/8/K4k2 w - - 0 1",
+   "type": "find_move",
+   "answer": "g7b7",
+   "line": [
+    "g7b7",
+    "a8b7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -3.09
+   }
+  },
+  {
+   "id": "A5·4-syn-15",
+   "fen": "8/3b4/2r5/8/8/p2k4/K1R5/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "c2c6",
+   "line": [
+    "c2c6",
+    "d7c6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -3.0
+   }
+  },
+  {
+   "id": "A5·4-syn-16",
+   "fen": "8/1r1R4/2k5/6bp/8/6K1/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "d7b7",
+   "line": [
+    "d7b7",
+    "c6b7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -3.24
+   }
+  },
+  {
+   "id": "A5·4-syn-17",
+   "fen": "3k4/1R2r3/8/8/7p/4b3/4K3/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b7e7",
+   "line": [
+    "b7e7",
+    "d8e7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -3.55
+   }
+  },
+  {
+   "id": "A5·4-syn-18",
+   "fen": "7b/8/R4r2/8/5K2/7p/4k3/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "a6f6",
+   "line": [
+    "a6f6",
+    "h8f6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-19",
+   "fen": "8/4k3/8/5b2/4rR2/2K5/p7/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "f4e4",
+   "line": [
+    "f4e4",
+    "f5e4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·4-syn-20",
+   "fen": "8/8/3k4/b7/2R5/2r4p/8/5K2 w - - 0 1",
+   "type": "find_move",
+   "answer": "c4c3",
+   "line": [
+    "c4c3",
+    "a5c3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRBP"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  }
+ ]
+}

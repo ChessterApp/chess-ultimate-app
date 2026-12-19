@@ -1,0 +1,466 @@
+{
+ "card": "C1·4",
+ "count": 20,
+ "items": [
+  {
+   "id": "C1·4-twic-01",
+   "fen": "r3rk2/pp2b1q1/2p5/7Q/7P/6P1/PPP2P2/R3R1K1 b - - 0 25",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Egresi,M",
+    "black": "Krishna Teja,N",
+    "event": "18th Arad Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-02",
+   "fen": "3r4/4bk2/4b3/4P3/3P4/2P2P2/2p1N2K/6R1 w - - 1 58",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Yu,Zechen",
+    "black": "Jumabayev,R",
+    "event": "52nd Sparkassen Open A",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -4.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-03",
+   "fen": "2b2rk1/1pB1bppp/pN2p3/8/1p6/5P2/P4P1P/R4BK1 w - - 0 23",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Vandenbussche,T",
+    "black": "Pal,Rohan",
+    "event": "V Mindsports Int Open",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.37,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-04",
+   "fen": "5nk1/p4ppp/4p3/p2pP3/P2N1N2/6P1/1r3rP1/K1R4R w - - 0 28",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Chabanon,JL",
+    "black": "Bailet,P",
+    "event": "TCh-FRA Top 12 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-05",
+   "fen": "6k1/5pp1/7p/1p6/2p5/2n3PP/5N1K/4N3 w - - 0 37",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Bahceci,Mert",
+    "black": "Tasdemir,Abdulkadir",
+    "event": "TCh-TUR Club 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -1.32,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-06",
+   "fen": "5rk1/1p3pp1/1p2pbp1/3p4/5BP1/1P5P/r3P1B1/2RR3K w - - 0 23",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Danielyan,Vahe",
+    "black": "Girya,O",
+    "event": "19th ch-EUR Indiv 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 2.29,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-07",
+   "fen": "5rk1/p1n5/8/2pPR2p/2P3bP/6P1/P2N1P2/6K1 b - - 0 32",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Garayev,Kanan",
+    "black": "Sultan,I",
+    "event": "25th Dubai Open A 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.11,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-08",
+   "fen": "r4rk1/3b1pp1/p3p3/3p2Q1/1p6/3PB3/qP2N2P/2KR1R2 b - - 0 22",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Wang,E",
+    "black": "Niemann,Hans",
+    "event": "12th Philadelphia Open",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -2.3,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-09",
+   "fen": "rn3rk1/ppq2p2/2p1p1pQ/4n3/P1B2B2/2N5/1P4P1/R4R1K w - - 0 20",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Martinet,R",
+    "black": "Bressy,Theo",
+    "event": "20th St Lo Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 8.66,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-10",
+   "fen": "r5k1/p1pp1p1p/4q1p1/2p1P1B1/8/8/bQ3PPP/2K2B1R b - - 0 22",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Volkov,Dmitriy",
+    "black": "Panjwani,R",
+    "event": "FSGM August 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -0.21,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-11",
+   "fen": "1r1q1b1r/Q2npkpp/5n2/8/6b1/8/PP1PPP1P/RNB1K1NR b KQ - 0 9",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Germanovs,Georgijs",
+    "black": "Saya,Ethan",
+    "event": "Titled Tue 12th Aug Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.92,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-12",
+   "fen": "r2q1rk1/pp1P2pp/8/4N3/bPPQRn2/P6P/5PP1/5RK1 b - - 0 27",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Gholami Orimi,Mahdi",
+    "black": "Priasmoro,Novendra",
+    "event": "Chess Hub MCF 1st GM IM",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 1.16,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-13",
+   "fen": "2k5/8/P2R4/1K1P4/1P1b1p2/5P2/6r1/8 w - - 0 62",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Simonovic,M",
+    "black": "Sroczynski,M",
+    "event": "Titled Tue 5th Aug Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.13,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-14",
+   "fen": "4rr2/pB5k/3pp3/5bb1/2PP4/1P6/P4PP1/3RR1K1 b - - 0 29",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Yushko,O",
+    "black": "Anand,Tsogtbileg",
+    "event": "Titled Tue 22nd Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -1.29,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-15",
+   "fen": "r7/p1q2P1p/4k3/2n1r3/1p6/1P4Q1/P1P3PP/4RRK1 b - - 0 28",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Sarana,A",
+    "black": "Rustemov,A",
+    "event": "Titled Tue 5th Aug Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 5.6,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-16",
+   "fen": "3k4/2pb1Qp1/8/4p3/4P3/2PP2P1/P1PK4/q7 b - - 0 39",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Porta Tovar,Guillem",
+    "black": "Stella,A",
+    "event": "41st Barbera Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-17",
+   "fen": "8/p2k4/5p2/1N5p/4Pp1P/8/1p3K2/8 w - - 0 42",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Wisniewski,M",
+    "black": "Kislinsky,A",
+    "event": "Adolf Anderssen Mem 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -5.14,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-18",
+   "fen": "1k5r/pp4pp/8/2p3q1/2Br4/2Q1pR2/PP4P1/1R4K1 w - - 0 26",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 0,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Salinas Herrera,P",
+    "black": "Fishchuk,Vladyslav",
+    "event": "Titled Tue 29th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.58,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-19",
+   "fen": "r5k1/1b2qp1p/3b1p2/1Q1p4/P2P4/1P2P3/4BPPP/2R3K1 w - - 0 26",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 1,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Wieliczko,Natalia",
+    "black": "Urban,Jacek",
+    "event": "9th Irena Warakomska Mem",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 0.16,
+    "depth": 18
+   }
+  },
+  {
+   "id": "C1·4-twic-20",
+   "fen": "2k2br1/qpp3pp/8/4nb2/2P1N3/P3P3/1PQ2PPP/4KB1R b K - 0 19",
+   "type": "choose",
+   "question": "Who is better?",
+   "options": [
+    "White is better",
+    "About equal",
+    "Black is better"
+   ],
+   "answer": 2,
+   "pass": "pick the correct option",
+   "source": {
+    "white": "Ezat,M",
+    "black": "Arslanov,S",
+    "event": "Titled Tue 12th Aug Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.89,
+    "depth": 18
+   }
+  }
+ ]
+}

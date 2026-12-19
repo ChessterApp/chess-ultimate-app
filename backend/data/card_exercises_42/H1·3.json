@@ -1,0 +1,316 @@
+{
+ "card": "H1·3",
+ "count": 20,
+ "items": [
+  {
+   "id": "H1·3-tb-01",
+   "fen": "8/8/8/8/2pk2r1/8/R7/3K4 w - - 0 1",
+   "type": "find_move",
+   "answer": "a2a3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 19
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-02",
+   "fen": "8/8/8/2r3p1/5k2/8/6KR/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "h2h3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 12
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-03",
+   "fen": "8/8/r7/8/1R3pk1/8/8/4K3 w - - 0 1",
+   "type": "find_move",
+   "answer": "b4b3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 17
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-04",
+   "fen": "8/8/8/8/1r3pk1/8/8/2R1K3 w - - 0 1",
+   "type": "find_move",
+   "answer": "c1c3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 15
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-05",
+   "fen": "6r1/8/8/8/1kp4R/8/8/3K4 w - - 0 1",
+   "type": "find_move",
+   "answer": "h4h3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 17
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-06",
+   "fen": "8/8/r7/8/3R1pk1/8/8/4K3 w - - 0 1",
+   "type": "find_move",
+   "answer": "d4d3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 17
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-07",
+   "fen": "8/8/8/6p1/2r2k2/8/6KR/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "h2h3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 12
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-08",
+   "fen": "3r4/8/8/6pR/5k2/8/7K/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "h5h3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 10
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-09",
+   "fen": "8/8/1r6/8/4kp2/8/8/4K2R w - - 0 1",
+   "type": "find_move",
+   "answer": "h1h3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 14
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-10",
+   "fen": "8/8/5r2/8/1kp1R3/8/8/3K4 w - - 0 1",
+   "type": "find_move",
+   "answer": "e4e3",
+   "pass": "the only move that keeps the draw",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 1,
+     "legal": 17
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-11",
+   "fen": "8/8/8/1R6/r3pk2/8/8/5K2 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "b5b3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 12,
+     "legal": 19
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-12",
+   "fen": "8/r7/8/3p2R1/3k4/8/4K3/8 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "g5g3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 9,
+     "legal": 17
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-13",
+   "fen": "7R/6r1/8/8/2pk4/8/8/3K4 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "h8h3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 4,
+     "legal": 19
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-14",
+   "fen": "8/8/8/R7/2rpk3/8/4K3/8 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "a5a3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 12,
+     "legal": 19
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-15",
+   "fen": "8/R7/6r1/4p3/4k3/8/3K4/8 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "a7a3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 13,
+     "legal": 20
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-16",
+   "fen": "8/8/1r6/R2p4/3k4/8/4K3/8 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "a5a3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 9,
+     "legal": 16
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-17",
+   "fen": "8/3R4/8/1p6/1k3r2/8/2K5/8 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "d7d3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 13,
+     "legal": 20
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-18",
+   "fen": "8/8/8/1rpk4/4R3/8/3K4/8 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "e4e3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 8,
+     "legal": 22
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-19",
+   "fen": "8/8/8/3pk3/3R4/8/2K5/4r3 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "d4d3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 7,
+     "legal": 16
+    }
+   }
+  },
+  {
+   "id": "H1·3-tb-20",
+   "fen": "5r2/6R1/8/1p6/k7/8/8/2K5 w - - 0 1",
+   "type": "hold_draw",
+   "moves": 10,
+   "idea": [
+    "g7g3"
+   ],
+   "pass": "still a tablebase draw after 10 White moves vs tablebase attack",
+   "source": "Syzygy 3-4-5 generated position",
+   "verification": {
+    "tablebase": {
+     "holding": 12,
+     "legal": 19
+    }
+   }
+  }
+ ]
+}

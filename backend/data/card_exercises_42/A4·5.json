@@ -1,0 +1,386 @@
+{
+ "card": "A4·5",
+ "count": 20,
+ "items": [
+  {
+   "id": "A4·5-twic-01",
+   "fen": "8/bp3k2/4q1bQ/4P3/Pp1p1Pp1/3B4/1B3K2/8 w - - 0 45",
+   "type": "find_move",
+   "answer": "f4f5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Firat,B",
+    "black": "Moussard,J",
+    "event": "GRENKE Chess Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 2.03,
+    "gap": 2.95,
+    "eval": 2.03,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·5-twic-02",
+   "fen": "r4k2/3qbpp1/B2p4/P2Pn3/1P1QN1P1/2P5/R4P2/5K2 w - - 1 32",
+   "type": "find_move",
+   "answer": "a6e2",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Lazavik,Denis",
+    "black": "Novosel,Lovro",
+    "event": "Titled Tue 1st Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.4,
+    "gap": 0.74,
+    "eval": 3.4,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·5-twic-03",
+   "fen": "q7/6pk/7p/5P2/1p5P/p5PK/Q7/8 b - - 0 44",
+   "type": "find_move",
+   "answer": "b4b3",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Chidvilash,Sai Surapaneni",
+    "black": "Apaar Saxena",
+    "event": "RUDAR 41 IM 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -8.52,
+    "gap": 1.67,
+    "eval": 8.52,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-04",
+   "fen": "6k1/1p5r/1p1P1Q2/5P2/6P1/3R1K2/P1q5/8 w - - 1 49",
+   "type": "find_move",
+   "answer": "f6d8",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Gimenez Menchon,C",
+    "black": "Rosol,Philip",
+    "event": "Aegean Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 7.24,
+    "gap": 7.08,
+    "eval": 7.24,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·5-twic-05",
+   "fen": "6k1/1p2rr2/3q2p1/p1bPpp2/P1P4P/1P3R1P/1BQ3K1/4R3 b - - 0 36",
+   "type": "find_move",
+   "answer": "e5e4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Fecker,Noah",
+    "black": "Smirin,I",
+    "event": "Maia Chess Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -2.04,
+    "gap": 0.76,
+    "eval": 2.04,
+    "depth": 15
+   }
+  },
+  {
+   "id": "A4·5-twic-06",
+   "fen": "r5k1/2r1q2p/3pNnp1/PP1P4/1P1Q1p2/8/5PPP/5RK1 w - - 0 29",
+   "type": "find_move",
+   "answer": "e6c7",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Yegiazaryan,A",
+    "black": "Pipia,Ekaterine",
+    "event": "11th Asrian Memorial 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 5.48,
+    "gap": 3.73,
+    "eval": 5.48,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·5-twic-07",
+   "fen": "8/8/8/5ppk/4p3/R5K1/2r4P/8 b - - 1 52",
+   "type": "find_move",
+   "answer": "f5f4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Ferrara,Enzo",
+    "black": "Ambartsumova,K",
+    "event": "Titled Tue 15th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -15.0,
+    "gap": 7.53,
+    "eval": 15.0,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-08",
+   "fen": "8/8/R7/P3k3/1P5p/2P2p1P/r7/6K1 w - - 2 55",
+   "type": "find_move",
+   "answer": "b4b5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Varley,Joe",
+    "black": "Verma,Aditya",
+    "event": "English Open 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 1.91,
+    "gap": 1.75,
+    "eval": 1.91,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-09",
+   "fen": "r4rk1/pp2bppp/q3bn2/2p1N1B1/N2p4/1Pp3P1/P4PBP/R2Q1RK1 b - - 1 17",
+   "type": "find_move",
+   "answer": "a8c8",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Yuffa,D",
+    "black": "Steinberg,N",
+    "event": "4th Gideon Japhet Mem Op",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -2.26,
+    "gap": 1.69,
+    "eval": 2.26,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·5-twic-10",
+   "fen": "3r2r1/2R4p/1p3k2/p2P3P/4Ppp1/1N1n1P2/PP4K1/7R w - - 1 42",
+   "type": "find_move",
+   "answer": "c7c6",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Wessman,R",
+    "black": "Mardell,Ji",
+    "event": "TCh-SWE Superettan",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.73,
+    "gap": 0.7,
+    "eval": 0.73,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·5-twic-11",
+   "fen": "2r5/2rq1p1k/3p2pb/ppPPp2p/n3P2N/BR4PP/2R1QP1K/8 b - - 0 47",
+   "type": "find_move",
+   "answer": "a4c5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Buckley,G",
+    "black": "Maycock Bates,David Henry",
+    "event": "IV Kingston Inv 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.5,
+    "gap": 2.96,
+    "eval": 3.5,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·5-twic-12",
+   "fen": "2r5/5pk1/1KP1p1p1/pp2P3/3P1Pp1/3b4/6B1/7R b - - 1 40",
+   "type": "find_move",
+   "answer": "b5b4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Taranowicz,Michal",
+    "black": "Cornelisse,Lorelei",
+    "event": "Jana Maciei Mem 2025",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -2.53,
+    "gap": 2.46,
+    "eval": 2.53,
+    "depth": 16
+   }
+  },
+  {
+   "id": "A4·5-twic-13",
+   "fen": "7k/p3r1b1/1p4PP/8/3Pp3/4n3/PP4P1/1B3RK1 w - - 0 36",
+   "type": "find_move",
+   "answer": "h6g7",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Ciolacu,Alessia-Mihaela",
+    "black": "Gattani,Sarthak",
+    "event": "Titled Tue 15th Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": 3.94,
+    "gap": 5.74,
+    "eval": 3.94,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-14",
+   "fen": "3k2r1/3n4/p2Pr3/2PP1p2/3B1Ppp/8/P5PP/4R1K1 w - - 0 30",
+   "type": "find_move",
+   "answer": "d5e6",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Joli,L",
+    "black": "Marie,Olivier",
+    "event": "3rd Espalion Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 6.89,
+    "gap": 7.04,
+    "eval": 6.89,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-15",
+   "fen": "5rk1/pp1b3p/6p1/3pp3/2rN4/1B2B1KP/P5P1/4R3 b - - 1 30",
+   "type": "find_move",
+   "answer": "e5d4",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Shearsby,Jude",
+    "black": "Sadykov,Ra",
+    "event": "Titled Tue 8th Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -2.48,
+    "gap": 3.63,
+    "eval": 2.48,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·5-twic-16",
+   "fen": "6rk/p2b2r1/3n1b2/P1qPp2p/2P1Ppp1/B4P2/1R4PP/1R3B1K w - - 0 33",
+   "type": "find_move",
+   "answer": "a3c5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Johansson,Linus",
+    "black": "Gledura,B",
+    "event": "24th Sigeman & Co 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -0.06,
+    "gap": 8.82,
+    "eval": -0.06,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-17",
+   "fen": "r1b1r1k1/ppQ3pp/8/3P1p2/2N1pn1q/1P6/PBPKN2P/7B b - - 1 25",
+   "type": "find_move",
+   "answer": "f4h5",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Deng,Henry",
+    "black": "Vyom Malhotra",
+    "event": "Titled Tue 15th Jul Early",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -4.12,
+    "gap": 4.23,
+    "eval": 4.12,
+    "depth": 17
+   }
+  },
+  {
+   "id": "A4·5-twic-18",
+   "fen": "3r4/p3k1p1/1p6/4ppPP/P3b3/R3K3/2rp4/3R4 b - - 0 51",
+   "type": "find_move",
+   "answer": "e4b7",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Marchand,Laure",
+    "black": "De Talance,Berenice",
+    "event": "TCh-FRA Top 12 w GpA 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -9.47,
+    "gap": 1.72,
+    "eval": 9.47,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-19",
+   "fen": "r2q1rk1/p4ppp/2b1p3/2P5/1pp1P3/6P1/1n1B1PBP/R1Q2RK1 b - - 1 19",
+   "type": "find_move",
+   "answer": "c4c3",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Ivashentseva,Dominika",
+    "black": "Boci,Mateu",
+    "event": "Titled Tue 1st Jul Late",
+    "year": "2025"
+   },
+   "verification": {
+    "white_eval": -3.64,
+    "gap": 0.94,
+    "eval": 3.64,
+    "depth": 18
+   }
+  },
+  {
+   "id": "A4·5-twic-20",
+   "fen": "r6k/pp5p/2p1b3/2P1Pp2/1P2p3/4q3/PB4QP/6RK b - - 1 29",
+   "type": "find_move",
+   "answer": "e3f3",
+   "pass": "play the answer move",
+   "source": {
+    "white": "Stanislawski,Karol",
+    "black": "Trochimowicz,Bartosz",
+    "event": "26th Poznan Open 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": -2.76,
+    "gap": 17.76,
+    "eval": 2.76,
+    "depth": 18
+   }
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "card": "A5·2",
+ "count": 20,
+ "items": [
+  {
+   "id": "A5·2-twic-01",
+   "fen": "8/8/8/8/8/3k4/1Rr3K1/8 w - - 1 85",
+   "type": "find_move",
+   "answer": "b2c2",
+   "line": [
+    "b2c2",
+    "d3c2"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Sole Pijuan,Ferran",
+    "black": "Jimenez de la Torre,J",
+    "event": "83rd ch-ESP 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-twic-02",
+   "fen": "7r/8/8/6K1/7R/8/7k/8 b - - 0 64",
+   "type": "find_move",
+   "answer": "h8h4",
+   "line": [
+    "h8h4",
+    "g5h4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "white": "Shome,Shiv",
+    "black": "Savic,Miod1",
+    "event": "Third Saturday 76 IM 2018",
+    "year": "2018"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-03",
+   "fen": "1R6/5k2/8/1r5K/8/2n5/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b8b5",
+   "line": [
+    "b8b5",
+    "c3b5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRN"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-04",
+   "fen": "8/8/3b4/8/8/7R/6k1/K6r w - - 0 1",
+   "type": "find_move",
+   "answer": "h3h1",
+   "line": [
+    "h3h1",
+    "g2h1"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-05",
+   "fen": "8/4k3/1R1r4/7n/8/8/8/3K4 w - - 0 1",
+   "type": "find_move",
+   "answer": "b6d6",
+   "line": [
+    "b6d6",
+    "e7d6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRN"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-06",
+   "fen": "3K4/8/3r4/8/k7/6b1/8/3R4 w - - 0 1",
+   "type": "find_move",
+   "answer": "d1d6",
+   "line": [
+    "d1d6",
+    "g3d6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-07",
+   "fen": "8/2n5/8/KR1r4/7k/8/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b5d5",
+   "line": [
+    "b5d5",
+    "c7d5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRN"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-08",
+   "fen": "8/1r1R4/b7/8/8/2k5/8/K7 w - - 0 1",
+   "type": "find_move",
+   "answer": "d7b7",
+   "line": [
+    "d7b7",
+    "a6b7"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-09",
+   "fen": "8/8/5k2/8/8/6b1/4R3/4r1K1 w - - 0 1",
+   "type": "find_move",
+   "answer": "e2e1",
+   "line": [
+    "e2e1",
+    "g3e1"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-10",
+   "fen": "2k5/8/2rK4/2R5/8/5b2/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "c5c6",
+   "line": [
+    "c5c6",
+    "f3c6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-11",
+   "fen": "8/b4k2/4r2K/8/8/4R3/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "e3e6",
+   "line": [
+    "e3e6",
+    "f7e6"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-12",
+   "fen": "1b6/8/8/8/1R3rK1/4k3/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "b4f4",
+   "line": [
+    "b4f4",
+    "b8f4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-13",
+   "fen": "8/4k3/8/8/1b6/8/2Rr1K2/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "c2d2",
+   "line": [
+    "c2d2",
+    "b4d2"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-14",
+   "fen": "8/4R3/8/1k6/4r2K/3b4/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "e7e4",
+   "line": [
+    "e7e4",
+    "d3e4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-15",
+   "fen": "8/5k2/3R4/8/4b3/3rK3/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "d6d3",
+   "line": [
+    "d6d3",
+    "e4d3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-16",
+   "fen": "4Kr1R/8/3b4/1k6/8/8/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "h8f8",
+   "line": [
+    "h8f8",
+    "d6f8"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-17",
+   "fen": "k7/8/8/8/1b2R3/8/8/4r1K1 w - - 0 1",
+   "type": "find_move",
+   "answer": "e4e1",
+   "line": [
+    "e4e1",
+    "b4e1"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-18",
+   "fen": "8/1b6/8/3r1R2/8/3K2k1/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "f5d5",
+   "line": [
+    "f5d5",
+    "b7d5"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRB"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-19",
+   "fen": "4k3/8/8/2K1n3/2r2R2/8/8/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "f4c4",
+   "line": [
+    "f4c4",
+    "e5c4"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRN"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  },
+  {
+   "id": "A5·2-syn-20",
+   "fen": "2R5/7k/8/8/8/2rK4/4n3/8 w - - 0 1",
+   "type": "find_move",
+   "answer": "c8c3",
+   "line": [
+    "c8c3",
+    "e2c3"
+   ],
+   "pass": "play the answer move",
+   "source": {
+    "generated": "Syzygy-checked KR v KRN"
+   },
+   "verification": {
+    "white_eval": 0.0,
+    "depth": 18,
+    "tb_after_trade": "draw",
+    "best_alt": -15.0
+   }
+  }
+ ]
+}
