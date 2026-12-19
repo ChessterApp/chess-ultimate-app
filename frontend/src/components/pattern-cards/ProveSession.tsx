@@ -8,7 +8,7 @@ import TugBoard from '@/components/tug-of-war/TugBoard';
 import type { TugPuzzle } from '@/lib/tug-of-war/types';
 import { useHydrated } from '@/hooks/useHydrated';
 import CardBoard from './CardBoard';
-import { fetchProvePuzzles, PROVE_COUNT, type ProveSpec } from './prove';
+import { fetchProvePuzzles, oneMoveMode, PROVE_COUNT, type ProveSpec } from './prove';
 import { initSession, passed, score, sessionReducer } from './session';
 import type { CardLang, PatternCard as Card } from './types';
 import styles from './pattern-cards.module.css';
@@ -100,13 +100,13 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   // Puzzles load while the check question is up. Each retry skips everything served.
   useEffect(() => {
     let live = true;
-    fetchProvePuzzles(spec, servedRef.current).then((puzzles) => {
+    fetchProvePuzzles(spec, servedRef.current, fetch, oneMoveMode(card.card_id)).then((puzzles) => {
       if (live) dispatch(puzzles ? { type: 'FETCH_OK', puzzles } : { type: 'FETCH_ERROR' });
     });
     return () => {
       live = false;
     };
-  }, [spec, fetchKey]);
+  }, [spec, fetchKey, card.card_id]);
 
   // Grow from the grid card; lock the page behind; focus the close button.
   useLayoutEffect(() => {

@@ -1,3 +1,4 @@
+import { Chess } from 'chess.js';
 import { fetchPackUrl, PACK_URL } from '@/lib/tug-of-war/prefetch';
 import type { TugPuzzle } from '@/lib/tug-of-war/types';
 import { POOL_BANDS } from './prove-pools';
@@ -21,6 +22,46 @@ export const PROVE_COUNT = 5;
 export const PROVE_PASS = 4;
 
 export { PROVE_SPECS };
+
+/**
+ * Tactics and mates are proved in ONE move. Tactic cards keep the key first move
+ * (the fork, the pin, the deflection); mate cards jump to the final move, so the
+ * named mating pattern itself is on the board. Endgame-technique and concept cards
+ * (A4, F1, G1, H1, I1 groups, Windmill, Greek Gift) keep their full line: the
+ * idea there IS the sequence.
+ */
+export type OneMoveMode = 'first' | 'last';
+const MULTI_MOVE_GROUPS = ['A4', 'F1', 'G1', 'H1', 'I1'];
+const MULTI_MOVE_CARDS = new Set(['E1·10', 'E3·8']);
+
+export function oneMoveMode(cardId: string): OneMoveMode | null {
+  const group = cardId.split('·')[0];
+  if (MULTI_MOVE_CARDS.has(cardId) || MULTI_MOVE_GROUPS.includes(group)) return null;
+  if (group.startsWith('J')) return 'last';
+  return 'first';
+}
+
+/** A one-move version of a puzzle: its first solver move, or (mate cards) the position before the mating move. */
+export function toOneMove(puzzle: TugPuzzle, mode: OneMoveMode): TugPuzzle {
+  const { moves } = puzzle;
+  if (moves.length <= 1) return puzzle;
+  if (mode === 'last' && moves.length % 2 === 1) {
+    try {
+      const chess = new Chess(puzzle.fen);
+      for (const uci of moves.slice(0, -1)) {
+        chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      }
+      const fen = chess.fen();
+      const last = moves[moves.length - 1];
+      chess.move({ from: last.slice(0, 2), to: last.slice(2, 4), promotion: last[4] });
+      if (chess.isCheckmate()) return { ...puzzle, fen, moves: [last] };
+    } catch {
+      // Unplayable line: fall through.
+    }
+    // Not a mating line: the key first move it is.
+  }
+  return { ...puzzle, moves: moves.slice(0, 1) };
+}
 
 const poolSpecs = new Map<string, ProveSpec>();
 
@@ -63,6 +104,16 @@ export async function fetchProvePuzzles(
   spec: ProveSpec,
   exclude: string[],
   fetchImpl: typeof fetch = fetch,
+  mode: OneMoveMode | null = null,
+): Promise<TugPuzzle[] | null> {
+  const puzzles = await fetchFullPuzzles(spec, exclude, fetchImpl);
+  return puzzles && mode ? puzzles.map((p) => toOneMove(p, mode)) : puzzles;
+}
+
+async function fetchFullPuzzles(
+  spec: ProveSpec,
+  exclude: string[],
+  fetchImpl: typeof fetch,
 ): Promise<TugPuzzle[] | null> {
   if (spec.pool) {
     try {
