@@ -120,6 +120,17 @@ describe('positional exercise specs', () => {
     expect(items[1].tap).toBeUndefined();
   });
 
+  it('a move-only card (no tap prompt) deals five moves', () => {
+    const moveOnly: ExerciseSpec = {
+      prompts: { move: { en: 'm', ru: 'm', kk: 'm' } },
+      exercises: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].map(move),
+    };
+    const items = dealExercises(moveOnly, [], first)!;
+    expect(items).toHaveLength(5);
+    expect(items.every((i) => i.moves.length === 1 && !i.tap)).toBe(true);
+    expect(dealExercises({ ...moveOnly, exercises: moveOnly.exercises.slice(0, 4) }, [])).toBeNull();
+  });
+
   it('never-served first, then the longest-ago served ones come back', () => {
     const ids = (served: string[]) => dealExercises(spec, served, first)!.map((i) => i.id).sort();
     expect(ids(['t1', 't2', 'm1', 'm2', 'm3'])).toEqual(['m1', 'm2', 'm4', 't1', 't3']);

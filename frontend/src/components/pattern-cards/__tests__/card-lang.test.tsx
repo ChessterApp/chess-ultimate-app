@@ -213,7 +213,7 @@ describe('deck messages', () => {
   it('every check question and exercise prompt exists in all three languages', () => {
     const prompts = [
       ...Object.values(PROVE_SPECS).flatMap((s) => (s.check ? [s.check.prompt] : [])),
-      ...Object.values(POSITIONAL_SPECS).flatMap((s) => [s.prompts.tap, s.prompts.move]),
+      ...Object.values(POSITIONAL_SPECS).flatMap((s) => (s.prompts.tap ? [s.prompts.tap, s.prompts.move] : [s.prompts.move])),
     ];
     expect(prompts.length).toBeGreaterThan(10);
     for (const p of prompts) {

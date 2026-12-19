@@ -190,7 +190,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   else if (s.fetch === 'error') status = t('error');
   else if (s.settled) status = t('solved');
   else if (s.missed && !s.example) status = t(puzzle.tap ? 'wrongTap' : 'wrong');
-  else if (showingPuzzle && puzzle.tap && prompts) status = prompts.tap[lang];
+  else if (showingPuzzle && puzzle.tap && prompts) status = prompts.tap?.[lang] ?? title;
   else {
     status = puzzle.fen.split(' ')[1] === 'b' ? t('blackToMove') : t('whiteToMove');
     if (showingPuzzle && prompts) status += ` · ${prompts.move[lang]}`;
@@ -258,7 +258,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
                   fen={puzzle.fen}
                   arrows={[]}
                   marks={s.settled ? tapMarks(puzzle.tap) : []}
-                  label={prompts?.tap[lang] ?? title}
+                  label={prompts?.tap?.[lang] ?? title}
                   onTap={(square) => {
                     if (!s.settled) dispatch({ type: tapMatches(puzzle.tap!, square) ? 'SOLVED' : 'WRONG' });
                   }}

@@ -30,9 +30,10 @@ export interface PositionalExercise {
   gap: number | null;
 }
 
-/** How a positional card proves itself: a static set of tap-the-square and find-the-move exercises. */
+/** How a positional card proves itself: a static set of tap-the-square and find-the-move exercises (or move-only). */
 export interface ExerciseSpec {
-  prompts: { tap: Record<CardLang, string>; move: Record<CardLang, string> };
+  /** No `tap` prompt: a move-only card (its idea has no single square to tap). */
+  prompts: { tap?: Record<CardLang, string>; move: Record<CardLang, string> };
   exercises: PositionalExercise[];
 }
 
@@ -51,8 +52,9 @@ export interface ProveItem extends TugPuzzle {
 /** Puzzles per session, and how many must be solved to earn the card. */
 export const PROVE_COUNT = 5;
 export const PROVE_PASS = 4;
-/** An exercise session: tap, move, tap, move, move. */
+/** An exercise session: tap, move, tap, move, move — or five moves for a move-only card. */
 const EXERCISE_ORDER = ['tap', 'move', 'tap', 'move', 'move'] as const;
+const MOVE_ONLY_ORDER = Array<PositionalExercise['type']>(PROVE_COUNT).fill('move');
 
 export { PROVE_SPECS };
 
@@ -133,7 +135,7 @@ function toItem(ex: PositionalExercise): ProveItem {
   return ex.type === 'tap' ? { ...base, moves: [], tap: ex.answer } : { ...base, moves: [ex.answer] };
 }
 
-/** Five exercises (2 tap + 3 move), never-served first; once all are served, the longest-ago ones come back. */
+/** Five exercises (2 tap + 3 move, or 5 move), never-served first; once all are served, the longest-ago ones come back. */
 export function dealExercises(spec: ExerciseSpec, served: string[], random = Math.random): ProveItem[] | null {
   const take = (type: PositionalExercise['type'], n: number) => {
     const pool = spec.exercises.filter((e) => e.type === type);
@@ -145,9 +147,10 @@ export function dealExercises(spec: ExerciseSpec, served: string[], random = Mat
     const old = pool.filter((e) => served.includes(e.id)).sort((a, b) => served.indexOf(a.id) - served.indexOf(b.id));
     return [...fresh, ...old].slice(0, n);
   };
-  const taps = take('tap', EXERCISE_ORDER.filter((t) => t === 'tap').length);
-  const moves = take('move', EXERCISE_ORDER.filter((t) => t === 'move').length);
-  const items = EXERCISE_ORDER.map((t) => (t === 'tap' ? taps : moves).shift()).filter((e) => !!e);
+  const order = spec.prompts.tap ? EXERCISE_ORDER : MOVE_ONLY_ORDER;
+  const taps = take('tap', order.filter((t) => t === 'tap').length);
+  const moves = take('move', order.filter((t) => t === 'move').length);
+  const items = order.map((t) => (t === 'tap' ? taps : moves).shift()).filter((e) => !!e);
   return items.length === PROVE_COUNT ? items.map(toItem) : null;
 }
 
