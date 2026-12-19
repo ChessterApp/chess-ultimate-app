@@ -4061,7 +4061,7 @@
       "state": {
         "unseen": "Not started",
         "seen": "Seen",
-        "earned": "Earned"
+        "earned": "Passed"
       },
       "cta": "Prove it →",
       "dialogLabel": "Prove it: {title}",
@@ -4080,7 +4080,7 @@
       "backToPuzzle": "Back to puzzle",
       "next": "Next puzzle",
       "finish": "See result",
-      "passed": "Earned · {earned}/{total} skills",
+      "passed": "Passed · {earned}/{total} skills",
       "failed": "{score}/{total}. Reread the card and try a new set.",
       "backToDeck": "Back to cards",
       "reread": "Reread the card",

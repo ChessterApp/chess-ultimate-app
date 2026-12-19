@@ -4061,7 +4061,7 @@
       "state": {
         "unseen": "Басталмаған",
         "seen": "Оқылды",
-        "earned": "Алынды"
+        "earned": "Өтілді"
       },
       "cta": "Дәлелде →",
       "dialogLabel": "Дәлелде: {title}",
@@ -4080,7 +4080,7 @@
       "backToPuzzle": "Есепке оралу",
       "next": "Келесі есеп",
       "finish": "Нәтиже",
-      "passed": "Алынды · {earned}/{total} дағды",
+      "passed": "Өтілді · {earned}/{total} дағды",
       "failed": "{score}/{total}. Картаны қайта оқып, жаңа жинақты көріңіз.",
       "backToDeck": "Карталарға",
       "reread": "Картаны қайта оқу",

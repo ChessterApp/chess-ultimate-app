@@ -108,13 +108,13 @@ describe('Prove it on the Pin card', () => {
       await waitFor(() => expect(screen.queryByTestId('tug-board')?.dataset.puzzle ?? 'none').not.toBe(`s1p${i}`), { timeout: 2000 });
     }
     expect(dots()).toEqual(['fail', 'pass', 'pass', 'pass', 'pass']);
-    expect(status()).toBe('Earned · 1/3 skills');
+    expect(status()).toBe('Passed · 1/3 skills');
     expect(screen.getByTestId('prove-diagram')).toBeTruthy();
     expect(stored()['E1·1']).toMatchObject({ state: 'earned', attempts: 1 });
 
     fireEvent.click(screen.getByRole('button', { name: 'Back to cards' }));
     await waitFor(() => expect(screen.queryByTestId('prove-session')).toBeNull());
-    expect(within(cardEl('E1·1')).getByTestId('card-state').textContent).toBe('Earned');
+    expect(within(cardEl('E1·1')).getByTestId('card-state').textContent).toBe('Passed');
     expect(new URL(window.location.href).searchParams.get('prove')).toBeNull();
   }, 15000);
 
