@@ -4,6 +4,7 @@ import React from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../messages/en.json';
+import { DECK_MESSAGES } from '../messages';
 import PatternCardDeck from '../PatternCardDeck';
 import type { CardLang, Level, PatternCard, Theme } from '../types';
 import { card, quoteCard, themedCard } from './fixtures';
@@ -22,7 +23,7 @@ afterEach(cleanup);
 function renderDeck(initialLevel: Level | 'all' = 'all', initialLang: CardLang = 'en') {
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <PatternCardDeck cards={DECK} initialLevel={initialLevel} initialLang={initialLang} />
+      <PatternCardDeck messages={DECK_MESSAGES} cards={DECK} initialLevel={initialLevel} initialLang={initialLang} />
     </NextIntlClientProvider>,
   );
 }
@@ -40,7 +41,7 @@ function renderThemed(
 ) {
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <PatternCardDeck cards={cards} initialLevel="all" initialLang="en" {...props} />
+      <PatternCardDeck messages={DECK_MESSAGES} cards={cards} initialLevel="all" initialLang="en" {...props} />
     </NextIntlClientProvider>,
   );
 }
@@ -90,7 +91,7 @@ describe('PatternCardDeck', () => {
   it('shows an empty state when nothing is published', () => {
     render(
       <NextIntlClientProvider locale="en" messages={en}>
-        <PatternCardDeck cards={[]} initialLevel="all" initialLang="en" />
+        <PatternCardDeck messages={DECK_MESSAGES} cards={[]} initialLevel="all" initialLang="en" />
       </NextIntlClientProvider>,
     );
     expect(screen.getByText(en.patternCards.empty)).toBeTruthy();
@@ -123,7 +124,7 @@ describe('PatternCardDeck', () => {
     fireEvent.change(screen.getByTestId('cards-search'), { target: { value: 'ВИЛКА' } });
     expect(shownIds()).toEqual(['A1·1', 'B1·1']);
     expect(param('q')).toBe('ВИЛКА');
-    fireEvent.click(screen.getByRole('button', { name: en.patternCards.clearSearch }));
+    fireEvent.click(screen.getByRole('button', { name: DECK_MESSAGES.ru.clearSearch }));
     expect(shownIds()).toHaveLength(4);
     expect(param('q')).toBeNull();
   });

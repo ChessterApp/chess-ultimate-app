@@ -5,6 +5,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../messages/en.json';
 import type { TugPuzzle } from '@/lib/tug-of-war/types';
+import { DECK_MESSAGES } from '../messages';
 import PatternCardDeck from '../PatternCardDeck';
 import { PROGRESS_KEY } from '../progress';
 import { card } from './fixtures';
@@ -63,7 +64,7 @@ afterEach(() => {
 const renderDeck = (initialProve: string | null = null) =>
   render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <PatternCardDeck cards={DECK} initialLevel="all" initialLang="en" initialProve={initialProve} />
+      <PatternCardDeck messages={DECK_MESSAGES} cards={DECK} initialLevel="all" initialLang="en" initialProve={initialProve} />
     </NextIntlClientProvider>,
   );
 

@@ -93,6 +93,11 @@ export function cardLangForLocale(locale: string): CardLang {
   return locale === 'ru' ? 'ru' : 'en';
 }
 
+/** Card language → app locale, for the deck's own message provider. */
+export function localeForCardLang(lang: CardLang): string {
+  return lang === 'kk' ? 'kz' : lang;
+}
+
 export function parseLevel(v: string | undefined | null): Level | 'all' {
   return isLevel(v) ? v : 'all';
 }

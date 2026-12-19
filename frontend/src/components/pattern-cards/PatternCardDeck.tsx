@@ -1,12 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { NextIntlClientProvider, useTimeZone, useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import PatternCard from './PatternCard';
 import ProveSession from './ProveSession';
 import { earnedCount, markSeen, progressOf, recordAttempt, updateProgress, useCardProgress } from './progress';
+import type { DeckMessages } from './messages';
 import { proveSpec } from './prove';
 import styles from './pattern-cards.module.css';
 import {
@@ -14,6 +15,7 @@ import {
   THEMES,
   chipCounts,
   filterDeck,
+  localeForCardLang,
   type CardLang,
   type Level,
   type PatternCard as Card,
@@ -45,6 +47,8 @@ function writeParam(key: string, value: string | null) {
 
 interface PatternCardDeckProps {
   cards: Card[];
+  /** `patternCards` messages per card language: the picker drives every string in the deck. */
+  messages: Record<CardLang, DeckMessages>;
   initialLevel: Level | 'all';
   initialLang: CardLang;
   initialTheme?: Theme | null;
@@ -53,17 +57,34 @@ interface PatternCardDeckProps {
   initialProve?: string | null;
 }
 
-export default function PatternCardDeck({
+/** The card language picker owns the deck's locale; site chrome outside keeps the account locale. */
+export default function PatternCardDeck({ messages, initialLang, ...props }: PatternCardDeckProps) {
+  const timeZone = useTimeZone();
+  const [lang, setLang] = useState<CardLang>(initialLang);
+  const pickLang = (next: CardLang) => {
+    setLang(next);
+    writeParam('lang', next);
+  };
+  return (
+    <NextIntlClientProvider locale={localeForCardLang(lang)} messages={{ patternCards: messages[lang] }} timeZone={timeZone}>
+      <Deck {...props} lang={lang} onLang={pickLang} />
+    </NextIntlClientProvider>
+  );
+}
+
+type DeckProps = Omit<PatternCardDeckProps, 'messages' | 'initialLang'> & { lang: CardLang; onLang: (lang: CardLang) => void };
+
+function Deck({
   cards,
   initialLevel,
-  initialLang,
   initialTheme = null,
   initialQuery = '',
   initialProve = null,
-}: PatternCardDeckProps) {
+  lang,
+  onLang,
+}: DeckProps) {
   const t = useTranslations('patternCards');
   const [level, setLevel] = useState<Level | 'all'>(initialLevel);
-  const [lang, setLang] = useState<CardLang>(initialLang);
   const [theme, setTheme] = useState<Theme | null>(initialTheme);
   const [query, setQuery] = useState(initialQuery);
   const progress = useCardProgress();
@@ -112,10 +133,6 @@ export default function PatternCardDeck({
     pickTheme(null);
     search('');
   };
-  const pickLang = (next: CardLang) => {
-    setLang(next);
-    writeParam('lang', next);
-  };
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 pb-12 pt-4 sm:px-6">
@@ -127,7 +144,7 @@ export default function PatternCardDeck({
         <SegmentedControl
           options={LANG_OPTIONS}
           value={lang}
-          onChange={pickLang}
+          onChange={onLang}
           ariaLabel={t('language')}
           fullWidth={false}
           className="self-start md:self-auto"
