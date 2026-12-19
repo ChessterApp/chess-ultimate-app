@@ -4,6 +4,8 @@ import { useId, useState, type KeyboardEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import CardBoard from './CardBoard';
 import { CREST_MARKUP, CREST_VIEWBOX, HERO_GLYPHS, type HeroPiece } from './glyphs';
+import type { CardState } from './progress';
+import { PROVE_COUNT } from './prove';
 import { LEVELS, type CardLang, type PatternCard as Card } from './types';
 import styles from './pattern-cards.module.css';
 
@@ -27,24 +29,38 @@ function Glyph({ piece, className }: { piece: HeroPiece; className: string }) {
   );
 }
 
+/** Only cards with a Prove-it spec get this: progress badge, puzzle tag, CTA on the back. */
+export interface CardProve {
+  state: CardState;
+  onSeen: () => void;
+  onProve: () => void;
+}
+
 interface PatternCardProps {
   card: Card;
   lang: CardLang;
+  prove?: CardProve;
+  initialFlipped?: boolean;
 }
 
 /** One deck card: tap / click / Enter / Space flips it between front and back. */
-export default function PatternCard({ card, lang }: PatternCardProps) {
+export default function PatternCard({ card, lang, prove, initialFlipped = false }: PatternCardProps) {
   const t = useTranslations('patternCards');
-  const [flipped, setFlipped] = useState(false);
+  const [flipped, setFlipped] = useState(initialFlipped);
   const faceId = useId();
   const title = card.title[lang];
   const text = card.text[lang];
   const level = LEVELS.indexOf(card.level) + 1;
 
+  const flip = () => {
+    if (!flipped) prove?.onSeen();
+    setFlipped(!flipped);
+  };
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
-    setFlipped((f) => !f);
+    flip();
   };
 
   return (
@@ -54,13 +70,14 @@ export default function PatternCard({ card, lang }: PatternCardProps) {
       aria-pressed={flipped}
       aria-label={`${title}, ${card.card_id}. ${flipped ? t('showingBack') : t('showingFront')}`}
       aria-describedby={`${faceId}-${flipped ? 'b' : 'f'}`}
-      onClick={() => setFlipped((f) => !f)}
+      onClick={flip}
       onKeyDown={onKeyDown}
       className={styles.card}
       data-level={card.level}
       data-lang={lang}
       data-flipped={flipped}
       data-testid="pattern-card"
+      data-card-id={card.card_id}
     >
       <div className={styles.inner}>
         <div id={`${faceId}-f`} className={`${styles.face} ${styles.front}`} aria-hidden={flipped}>
@@ -68,6 +85,14 @@ export default function PatternCard({ card, lang }: PatternCardProps) {
             <Crest className={styles.crest} />
             <div className={styles.code}><Code id={card.card_id} /></div>
           </div>
+          {prove && (
+            <div className={styles.proveMeta}>
+              <span className={styles.stateBadge} data-state={prove.state} data-testid="card-state">
+                {t(`prove.state.${prove.state}`)}
+              </span>
+              <span className={styles.puzzleTag}>{t('prove.puzzlesTag', { count: PROVE_COUNT })}</span>
+            </div>
+          )}
           <Glyph piece={card.board.hero} className={styles.hero} />
           <div className={styles.rule} />
           <div className={styles.title}>{title}</div>
@@ -115,6 +140,23 @@ export default function PatternCard({ card, lang }: PatternCardProps) {
                   <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
                 </div>
               ))}
+            </div>
+          )}
+          {prove && (
+            <div className={styles.proveCta}>
+              <button
+                type="button"
+                tabIndex={flipped ? 0 : -1}
+                className={styles.proveBtn}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prove.onProve();
+                }}
+                onKeyDown={(e) => e.stopPropagation()}
+                data-testid="prove-cta"
+              >
+                {t('prove.cta')}
+              </button>
             </div>
           )}
         </div>

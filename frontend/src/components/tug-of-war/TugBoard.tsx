@@ -36,8 +36,8 @@ const OPPONENT_REPLY_DELAY = 300;
 
 interface TugBoardProps {
   puzzle: TugPuzzle;
-  /** Team accent — drives the board frame color only. */
-  accent: 'blue' | 'orange';
+  /** Team accent — drives the board frame color only. `none` = no frame (pattern cards). */
+  accent: 'blue' | 'orange' | 'none';
   onSolved: () => void;
   onWrong: () => void;
   /** When true the board is frozen (match over). */
@@ -71,7 +71,8 @@ export function pointToSquare(
   return `${'abcdefgh'[file]}${rank + 1}` as Key;
 }
 
-const FRAME: Record<'blue' | 'orange', string> = {
+const FRAME: Record<TugBoardProps['accent'], string> = {
+  none: '',
   blue: 'ring-4 ring-blue-500 shadow-[0_0_0_2px_rgba(59,130,246,0.35)]',
   orange: 'ring-4 ring-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.35)]',
 };

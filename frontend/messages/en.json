@@ -4055,6 +4055,37 @@
       "body-mind": "Body & Mind",
       "attack": "Attack",
       "saving-game": "Saving the game"
+    },
+    "prove": {
+      "puzzlesTag": "{count} puzzles",
+      "state": {
+        "unseen": "Not started",
+        "seen": "Seen",
+        "earned": "Earned"
+      },
+      "cta": "Prove it →",
+      "dialogLabel": "Prove it: {title}",
+      "close": "Close",
+      "progress": "{done} of {total} puzzles done",
+      "exampleLabel": "Example position: {title}",
+      "checkWrong": "Not that one. Look again.",
+      "loading": "Finding puzzles…",
+      "error": "Couldn't load the puzzles. Check your connection and try again.",
+      "retry": "Try again",
+      "whiteToMove": "White to move",
+      "blackToMove": "Black to move",
+      "solved": "Solved!",
+      "wrong": "Not the move. Look at the example, then go on.",
+      "showExample": "Show example",
+      "backToPuzzle": "Back to puzzle",
+      "next": "Next puzzle",
+      "finish": "See result",
+      "passed": "Earned · {earned}/{total} skills",
+      "failed": "{score}/{total}. Reread the card and try a new set.",
+      "backToDeck": "Back to cards",
+      "reread": "Reread the card",
+      "more": "Read card",
+      "less": "Less"
     }
   }
 }

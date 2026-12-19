@@ -5,6 +5,9 @@ import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import PatternCard from './PatternCard';
+import ProveSession from './ProveSession';
+import { earnedCount, markSeen, progressOf, recordAttempt, updateProgress, useCardProgress } from './progress';
+import { proveSpec } from './prove';
 import styles from './pattern-cards.module.css';
 import {
   LEVELS,
@@ -46,6 +49,8 @@ interface PatternCardDeckProps {
   initialLang: CardLang;
   initialTheme?: Theme | null;
   initialQuery?: string;
+  /** `?prove=<card id>`: open that card's Prove-it session. */
+  initialProve?: string | null;
 }
 
 export default function PatternCardDeck({
@@ -54,12 +59,36 @@ export default function PatternCardDeck({
   initialLang,
   initialTheme = null,
   initialQuery = '',
+  initialProve = null,
 }: PatternCardDeckProps) {
   const t = useTranslations('patternCards');
   const [level, setLevel] = useState<Level | 'all'>(initialLevel);
   const [lang, setLang] = useState<CardLang>(initialLang);
   const [theme, setTheme] = useState<Theme | null>(initialTheme);
   const [query, setQuery] = useState(initialQuery);
+  const progress = useCardProgress();
+  const [proving, setProving] = useState<string | null>(() =>
+    initialProve && proveSpec(initialProve) && cards.some((c) => c.card_id === initialProve) ? initialProve : null,
+  );
+  // Card ids to show back-side up (after "Reread the card").
+  const [reread, setReread] = useState<string | null>(null);
+  // Puzzle ids already dealt per card, so a new attempt gets a new set.
+  const [served, setServed] = useState<Record<string, string[]>>({});
+  const provingCard = proving ? cards.find((c) => c.card_id === proving) : undefined;
+  const cardEl = (id: string) =>
+    [...document.querySelectorAll<HTMLElement>('[data-testid="pattern-card"]')].find((el) => el.dataset.cardId === id) ?? null;
+
+  const openProve = (id: string) => {
+    setProving(id);
+    writeParam('prove', id);
+  };
+  const closeProve = (id: string, ids: string[], showBack: boolean) => {
+    setServed((m) => ({ ...m, [id]: ids }));
+    setProving(null);
+    writeParam('prove', null);
+    if (showBack) setReread(id);
+    requestAnimationFrame(() => cardEl(id)?.focus());
+  };
 
   const { counts, shown } = useMemo(() => {
     const filter = { level, theme, query, lang };
@@ -213,11 +242,40 @@ export default function PatternCardDeck({
           <ul className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="cards-grid">
             {shown.map((card) => (
               <li key={card.card_id} className="min-w-0">
-                <PatternCard card={card} lang={lang} />
+                {proveSpec(card.card_id) ? (
+                  <PatternCard
+                    key={reread === card.card_id ? 'reread' : 'card'}
+                    card={card}
+                    lang={lang}
+                    initialFlipped={reread === card.card_id}
+                    prove={{
+                      state: progressOf(progress, card.card_id).state,
+                      onSeen: () => updateProgress((m) => markSeen(m, card.card_id)),
+                      onProve: () => openProve(card.card_id),
+                    }}
+                  />
+                ) : (
+                  <PatternCard card={card} lang={lang} />
+                )}
               </li>
             ))}
           </ul>
         </>
+      )}
+
+      {provingCard && (
+        <ProveSession
+          key={provingCard.card_id}
+          card={provingCard}
+          lang={lang}
+          spec={proveSpec(provingCard.card_id)!}
+          served={served[provingCard.card_id] ?? []}
+          earned={earnedCount(progress)}
+          total={cards.length}
+          originRect={() => cardEl(provingCard.card_id)?.getBoundingClientRect() ?? null}
+          onDone={(won) => updateProgress((m) => recordAttempt(m, provingCard.card_id, won))}
+          onClose={(ids, showBack) => closeProve(provingCard.card_id, ids, showBack)}
+        />
       )}
     </div>
   );

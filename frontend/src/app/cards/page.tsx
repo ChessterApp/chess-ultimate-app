@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CardsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ level?: string; lang?: string; theme?: string; q?: string }>;
+  searchParams: Promise<{ level?: string; lang?: string; theme?: string; q?: string; prove?: string }>;
 }) {
   const [params, locale, cards] = await Promise.all([searchParams, getLocale(), getPatternCards()]);
   return (
@@ -23,6 +23,7 @@ export default async function CardsPage({
       initialLang={parseLang(params.lang) ?? cardLangForLocale(locale)}
       initialTheme={parseTheme(params.theme)}
       initialQuery={parseQuery(params.q)}
+      initialProve={params.prove ?? null}
     />
   );
 }

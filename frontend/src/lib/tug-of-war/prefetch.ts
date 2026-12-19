@@ -166,7 +166,7 @@ export async function fetchRatingPack(req: RatingPackRequest): Promise<TugPuzzle
   return fetchPackUrl(buildRatingPackUrl(req.rating, req.count, req.exclude, req.spread), req);
 }
 
-async function fetchPackUrl(
+export async function fetchPackUrl(
   url: string,
   {
     exclude = [],
