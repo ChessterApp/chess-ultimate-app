@@ -1,6 +1,7 @@
 """Mine candidate positions for the positional-card exercise pilot.
 
-Samples random classical over-the-board games from the TWIC index
+Samples random classical over-the-board games (event/site regex and the
+PGN TimeControl tag, when present, reject online and fast games) from the TWIC index
 (backend/data/twic/games_index.db, opened read-only, primary-key lookups only)
 and reads each game's PGN by offset from twic_master_database.pgn. For every
 pilot card (positional_detectors.CARDS) it emits, at most once per game:
@@ -36,8 +37,11 @@ PGN = os.path.join(TWIC, 'twic_master_database.pgn')
 
 MIN_ELO = 2300
 MIN_PLY, MAX_PLY = 22, 79  # move 12 … move 40, both colours
-ONLINE = re.compile(
-    r'blitz|bullet|rapid|titled|online|armageddon|chess\.com|lichess|speed|banter|960|fischer|blindfold', re.I)
+# Online / fast events and series, matched in event + site.
+FAST = re.compile(
+    r'blitz|bullet|rapid|titled|online|armageddon|chess\.com|lichess|speed|banter|960|fischer|freestyle|blindfold'
+    r'|total chess|\bgpd\b|champions chess tour|tata steel india|croatia gct', re.I)
+MIN_BASE_SECONDS = 60 * 60
 VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
 
 
@@ -48,8 +52,20 @@ def material(board: chess.Board) -> int:
 
 def classical(row) -> bool:
     _, _, _, welo, belo, event, site, _, _, _ = row
-    return (welo or 0) >= MIN_ELO and (belo or 0) >= MIN_ELO and not ONLINE.search(f'{event} {site}') \
+    return (welo or 0) >= MIN_ELO and (belo or 0) >= MIN_ELO and not FAST.search(f'{event} {site}') \
         and 'INT' not in (site or '')
+
+
+def slow_time_control(tc: str | None) -> bool:
+    """PGN TimeControl tag: False when the first period's base is under an hour
+    ("180+2", "900+10", "40/1800:…", sandclock "*60"); True when it is slow or
+    the tag is missing/unknown ("-", "?")."""
+    if not tc or tc in ('-', '?'):
+        return True
+    if tc.startswith('*'):
+        return False
+    base = tc.split(':')[0].split('/')[-1].split('+')[0]
+    return not base.isdigit() or int(base) >= MIN_BASE_SECONDS
 
 
 def eligible(board: chess.Board, ply: int) -> bool:
@@ -104,7 +120,7 @@ def main():
                 seen.add(row[0])
                 pgn.seek(row[8])
                 game = chess.pgn.read_game(io.StringIO(pgn.read(row[9]).decode('utf-8', 'replace')))
-                if game is None or game.errors:
+                if game is None or game.errors or not slow_time_control(game.headers.get('TimeControl')):
                     continue
                 scanned += 1
                 source = {'game_id': row[0], 'white': row[1], 'black': row[2], 'event': row[5], 'year': row[7]}

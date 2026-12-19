@@ -20,6 +20,9 @@ CARDS = (OUTPOST, OPEN_FILE, ISOLATED_PAWN)
 # Outposts sit on the owner's 5th/6th rank, off the rim.
 OUTPOST_RANKS = {chess.WHITE: (4, 5), chess.BLACK: (3, 2)}  # 0-based rank indexes
 OUTPOST_FILES = range(1, 7)  # b..g
+# Isolated-pawn taps ask for a central pawn: rim pawns are isolated too, but
+# not the classic weakness the card teaches.
+ISOLATED_TAP_FILES = range(2, 6)  # c..f
 
 
 def _pawn_files(board: chess.Board, color: chess.Color) -> set[int]:
@@ -86,8 +89,9 @@ def tap_answer(card: str, board: chess.Board) -> str | None:
         f = _single(open_files(board))
         return chess.FILE_NAMES[f] if f is not None else None
     if card == ISOLATED_PAWN:
+        # Unique among all isolated pawns (any file), and then it must be central.
         sq = _single(isolated_pawns(board, chess.WHITE) | isolated_pawns(board, chess.BLACK))
-        return chess.square_name(sq) if sq is not None else None
+        return chess.square_name(sq) if sq is not None and chess.square_file(sq) in ISOLATED_TAP_FILES else None
     raise ValueError(card)
 
 

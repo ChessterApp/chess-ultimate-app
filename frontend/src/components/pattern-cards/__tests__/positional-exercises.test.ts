@@ -32,6 +32,18 @@ describe('POSITIONAL_SPECS', () => {
     }
   });
 
+  it.each(entries)('%s has 8 tap + 12 move exercises, each from a different game', (_, spec) => {
+    expect(spec.exercises.filter((e) => e.type === 'tap')).toHaveLength(8);
+    expect(spec.exercises.filter((e) => e.type === 'move')).toHaveLength(12);
+    const games = spec.exercises.map(({ source: s }) => `${s.white}|${s.black}|${s.event}|${s.year}`);
+    expect(new Set(games).size).toBe(games.length);
+  });
+
+  it('no exercise comes from an online, rapid or blitz event', () => {
+    const fast = /blitz|bullet|rapid|titled|online|armageddon|chess\.com|lichess|speed|960|freestyle|total chess|\bgpd\b|champions chess tour|tata steel india|croatia gct/i;
+    for (const [, ex] of all) expect(ex.source.event).not.toMatch(fast);
+  });
+
   it('ids are unique', () => {
     const ids = all.map(([, ex]) => ex.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -52,6 +64,8 @@ describe('POSITIONAL_SPECS', () => {
       expect(ex.answer).toMatch(/^[a-h]$/);
       for (let r = 1; r <= 8; r++) expect(chess.get(`${ex.answer}${r}` as never)?.type).not.toBe('p');
     } else if (id === 'A3·4') {
+      // A central isolated pawn: rim pawns (a, b, g, h) are not tap answers.
+      expect(ex.answer).toMatch(/^[c-f][1-8]$/);
       expect(chess.get(ex.answer as never)?.type).toBe('p');
     } else {
       // An outpost: empty or one of its owner's pieces, never a pawn.

@@ -127,6 +127,20 @@ def test_isolated_negative_two_isolated_pawns():
     assert tap_answer(ISOLATED_PAWN, board) is None
 
 
+def test_isolated_tap_rim_pawn_is_not_an_answer():
+    # The only isolated pawn is on the a-file (or h-file): no tap answer.
+    assert tap_answer(ISOLATED_PAWN, b("6k1/p4ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1")) is None
+    assert tap_answer(ISOLATED_PAWN, b("6k1/ppp4p/8/8/8/8/PPP2PP1/6K1 w - - 0 1")) is None
+    # Central files c and f still count.
+    assert tap_answer(ISOLATED_PAWN, b("6k1/pp3ppp/8/8/2P5/8/5PPP/6K1 w - - 0 1")) == "c4"
+    assert tap_answer(ISOLATED_PAWN, b("6k1/pp3ppp/8/8/5P2/8/PPP5/6K1 w - - 0 1")) == "f4"
+
+
+def test_isolated_tap_extra_rim_isolani_is_ambiguous():
+    # d5 is central, but a7 is isolated too: still two isolated pawns.
+    assert tap_answer(ISOLATED_PAWN, b("6k1/p4ppp/8/3p4/8/8/PP2PPPP/6K1 w - - 0 1")) is None
+
+
 def test_isolated_negative_none():
     assert tap_answer(ISOLATED_PAWN, b("6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1")) is None
 
