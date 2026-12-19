@@ -24,6 +24,13 @@ describe('prove session', () => {
     expect(s.phase).toBe('play');
   });
 
+  it('starts on the puzzles when the card has no check question', () => {
+    const s = run(initSession([], false), { type: 'FETCH_OK', puzzles: SET }, tap('a1'), { type: 'SOLVED' });
+    expect(s.phase).toBe('play');
+    expect(s.checkMisses).toBe(0);
+    expect(s.results).toEqual(['pass']);
+  });
+
   it('passes on 4/5', () => {
     const s = run(ready(), ...solve, ...miss, ...solve, ...solve, ...solve);
     expect(s.phase).toBe('done');

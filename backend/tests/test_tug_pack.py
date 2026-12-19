@@ -134,10 +134,38 @@ def test_endpoint_caps_count(client, monkeypatch):
     assert seen['count'] == tug_pack.MAX_COUNT
 
 
-@pytest.mark.parametrize('query', ['', 'level=king', 'level=pawn&themes=zugzwang',
+@pytest.mark.parametrize('query', ['', 'level=king', 'level=pawn&themes=opening', 'rating=850&themes=pin,mate',
                                    'level=pawn&count=abc', 'level=pawn&count=0'])
 def test_bad_params_400(client, query):
     assert client.get(f'/api/puzzles/tug/pack?{query}').status_code == 400
+
+
+def test_tug_themes_unchanged():
+    # The offline fallback exporter iterates THEMES; card themes must not leak into Tug of War.
+    assert tug_pack.THEMES == {'mateIn1', 'mateIn2', 'fork', 'pin', 'skewer', 'backRankMate',
+                               'discoveredAttack', 'hangingPiece'}
+    assert tug_pack.ALLOWED_THEMES == tug_pack.THEMES | tug_pack.CARD_THEMES
+
+
+def test_endpoint_accepts_card_themes(client, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(tug_pack, 'pack_rating',
+                        lambda rating, spread, themes, count, exclude: seen.update(themes=themes) or [])
+    res = client.get('/api/puzzles/tug/pack?rating=2150&spread=250&themes=zugzwang,rookEndgame&count=8')
+    assert res.status_code == 200
+    assert seen['themes'] == ['zugzwang', 'rookEndgame']
+
+
+def test_card_prove_map_uses_allowlisted_themes():
+    import importlib.util
+    import os
+    path = os.path.join(os.path.dirname(__file__), '..', 'scripts', 'gen_card_prove_specs.py')
+    spec = importlib.util.spec_from_file_location('gen_card_prove_specs', path)
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    used = {t for themes, _ in gen.MAPPING.values() for t in themes}
+    assert used == tug_pack.CARD_THEMES  # the allowlist is exactly what the map needs
+    assert not set(gen.MAPPING) & set(gen.DROPPED)
 
 
 def test_pack_rating_band_respected(source):

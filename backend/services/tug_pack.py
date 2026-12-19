@@ -31,6 +31,19 @@ LEVEL_BANDS = {
 THEMES = frozenset({
     'mateIn1', 'mateIn2', 'fork', 'pin', 'skewer', 'backRankMate', 'discoveredAttack', 'hangingPiece',
 })
+# Pattern-card "Prove it" sets (scripts/gen_card_prove_specs.py) ask the same endpoint for these.
+CARD_THEMES = frozenset({
+    'advancedPawn', 'anastasiaMate', 'arabianMate', 'attackingF2F7', 'attraction', 'backRankMate',
+    'balestraMate', 'bishopEndgame', 'blindSwineMate', 'bodenMate', 'capturingDefender', 'clearance',
+    'cornerMate', 'deflection', 'discoveredAttack', 'discoveredCheck', 'doubleBishopMate', 'doubleCheck',
+    'dovetailMate', 'epauletteMate', 'equality', 'exposedKing', 'fork', 'hangingPiece', 'hookMate',
+    'interference', 'intermezzo', 'killBoxMate', 'knightEndgame', 'mateIn3', 'mateIn4', 'morphysMate',
+    'operaMate', 'pawnEndgame', 'pillsburysMate', 'pin', 'rookEndgame', 'sacrifice', 'skewer',
+    'smotheredMate', 'swallowstailMate', 'trappedPiece', 'triangleMate', 'underPromotion', 'vukovicMate',
+    'xRayAttack', 'zugzwang',
+})
+# What GET /api/puzzles/tug/pack accepts.
+ALLOWED_THEMES = THEMES | CARD_THEMES
 DEFAULT_COUNT = 60
 MAX_COUNT = 120
 MAX_EXCLUDE = 1000

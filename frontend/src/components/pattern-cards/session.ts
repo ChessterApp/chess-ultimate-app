@@ -2,7 +2,7 @@ import type { TugPuzzle } from '@/lib/tug-of-war/types';
 import { PROVE_COUNT, PROVE_PASS } from './prove';
 
 /**
- * Prove-it session: check question → five puzzles → passed / failed.
+ * Prove-it session: check question (if the card has one) → five puzzles → passed / failed.
  * The puzzle fetch runs alongside the check question, so `fetch` is its own axis.
  */
 export type Phase = 'check' | 'play' | 'done';
@@ -37,9 +37,9 @@ export type SessionAction =
   | { type: 'NEXT' }
   | { type: 'TOGGLE_EXAMPLE' };
 
-export function initSession(served: string[] = []): SessionState {
+export function initSession(served: string[] = [], check = true): SessionState {
   return {
-    phase: 'check',
+    phase: check ? 'check' : 'play',
     fetch: 'loading',
     puzzles: [],
     served,

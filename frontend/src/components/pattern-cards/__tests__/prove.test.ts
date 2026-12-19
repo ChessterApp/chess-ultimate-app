@@ -7,19 +7,18 @@ const respond = (puzzles: unknown[], ok = true) =>
   vi.fn(async () => ({ ok, json: async () => ({ puzzles }) }) as unknown as Response);
 
 describe('prove spec map', () => {
-  it('only enables the Pin card', () => {
-    expect(Object.keys(PROVE_SPECS)).toEqual(['E1·1']);
+  it('looks up mapped cards only', () => {
     expect(proveSpec('E1·1')).toBe(pin);
-    expect(proveSpec('E1·2')).toBeNull();
-    expect(proveSpec('A1·1')).toBeNull();
+    expect(proveSpec('I1·1')).toBe(PROVE_SPECS['I1·1']);
+    expect(proveSpec('A1·1')).toBeNull(); // Openings: no puzzle theme
     expect(proveSpec('toString')).toBeNull();
   });
 
   it('asks for pins in the ivory band with a tap-f6 check', () => {
     expect(pin.themes).toEqual(['pin']);
     expect(pin.rating).toEqual([600, 1100]);
-    expect(pin.check.answer).toBe('f6');
-    expect(Object.keys(pin.check.prompt)).toEqual(['en', 'ru', 'kk']);
+    expect(pin.check?.answer).toBe('f6');
+    expect(Object.keys(pin.check!.prompt)).toEqual(['en', 'ru', 'kk']);
   });
 
   it('builds the pack url from the band centre and half-width', () => {

@@ -3,7 +3,7 @@ Tug of War API — `GET /api/puzzles/tug/pack`, public and stateless.
 
 Query: EITHER level (pawn|knight|rook|queen) OR rating (400..2800) + optional
 spread (25..400, default 75) — exactly one of level/rating — themes (comma list of Tug of War
-theme tags, optional), count (default 60, max 120), exclude (comma puzzle ids
+or pattern-card theme tags, optional), count (default 60, max 120), exclude (comma puzzle ids
 already served this match, so refills never repeat).
 """
 
@@ -50,7 +50,7 @@ def get_pack():
         if spread is None:
             return _bad('invalid_spread')
     themes = [t.strip() for t in _csv('themes')]
-    if any(t not in tug_pack.THEMES for t in themes):
+    if any(t not in tug_pack.ALLOWED_THEMES for t in themes):
         return _bad('invalid_theme')
     try:
         count = int(request.args.get('count', tug_pack.DEFAULT_COUNT))

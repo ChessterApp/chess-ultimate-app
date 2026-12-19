@@ -29,11 +29,11 @@ function Glyph({ piece, className }: { piece: HeroPiece; className: string }) {
   );
 }
 
-/** Only cards with a Prove-it spec get this: progress badge, puzzle tag, CTA on the back. */
+/** Progress badge on the front; cards with a Prove-it spec also get `onProve`: puzzle tag + CTA on the back. */
 export interface CardProve {
   state: CardState;
   onSeen: () => void;
-  onProve: () => void;
+  onProve?: () => void;
 }
 
 interface PatternCardProps {
@@ -51,6 +51,7 @@ export default function PatternCard({ card, lang, prove, initialFlipped = false 
   const title = card.title[lang];
   const text = card.text[lang];
   const level = LEVELS.indexOf(card.level) + 1;
+  const onProve = prove?.onProve;
 
   const flip = () => {
     if (!flipped) prove?.onSeen();
@@ -90,7 +91,7 @@ export default function PatternCard({ card, lang, prove, initialFlipped = false 
               <span className={styles.stateBadge} data-state={prove.state} data-testid="card-state">
                 {t(`prove.state.${prove.state}`)}
               </span>
-              <span className={styles.puzzleTag}>{t('prove.puzzlesTag', { count: PROVE_COUNT })}</span>
+              {onProve && <span className={styles.puzzleTag}>{t('prove.puzzlesTag', { count: PROVE_COUNT })}</span>}
             </div>
           )}
           <Glyph piece={card.board.hero} className={styles.hero} />
@@ -142,7 +143,7 @@ export default function PatternCard({ card, lang, prove, initialFlipped = false 
               ))}
             </div>
           )}
-          {prove && (
+          {onProve && (
             <div className={styles.proveCta}>
               <button
                 type="button"
@@ -150,7 +151,7 @@ export default function PatternCard({ card, lang, prove, initialFlipped = false 
                 className={styles.proveBtn}
                 onClick={(e) => {
                   e.stopPropagation();
-                  prove.onProve();
+                  onProve();
                 }}
                 onKeyDown={(e) => e.stopPropagation()}
                 data-testid="prove-cta"

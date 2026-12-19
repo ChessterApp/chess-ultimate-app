@@ -242,21 +242,17 @@ export default function PatternCardDeck({
           <ul className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="cards-grid">
             {shown.map((card) => (
               <li key={card.card_id} className="min-w-0">
-                {proveSpec(card.card_id) ? (
-                  <PatternCard
-                    key={reread === card.card_id ? 'reread' : 'card'}
-                    card={card}
-                    lang={lang}
-                    initialFlipped={reread === card.card_id}
-                    prove={{
-                      state: progressOf(progress, card.card_id).state,
-                      onSeen: () => updateProgress((m) => markSeen(m, card.card_id)),
-                      onProve: () => openProve(card.card_id),
-                    }}
-                  />
-                ) : (
-                  <PatternCard card={card} lang={lang} />
-                )}
+                <PatternCard
+                  key={reread === card.card_id ? 'reread' : 'card'}
+                  card={card}
+                  lang={lang}
+                  initialFlipped={reread === card.card_id}
+                  prove={{
+                    state: progressOf(progress, card.card_id).state,
+                    onSeen: () => updateProgress((m) => markSeen(m, card.card_id)),
+                    onProve: proveSpec(card.card_id) ? () => openProve(card.card_id) : undefined,
+                  }}
+                />
               </li>
             ))}
           </ul>

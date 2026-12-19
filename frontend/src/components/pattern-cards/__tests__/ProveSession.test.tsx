@@ -20,7 +20,9 @@ vi.mock('@/components/tug-of-war/TugBoard', () => ({
 }));
 
 const PIN = card('E1·1', 'ivory', { fen: '1k5r/ppp2p2/5npp/8/8/P7/1PP3PP/1K2B1R1' });
-const DECK = [card('A1·1', 'ivory'), PIN, card('B1·1', 'gold')];
+// A mapped card with no check question (Endgame, zugzwang).
+const ZUGZWANG = card('I1·1', 'noir', { fen: '8/8/8/2p5/5R2/kp6/pn4K1/7Q' });
+const DECK = [card('A1·1', 'ivory'), PIN, card('B1·1', 'gold'), ZUGZWANG];
 const pack = (ids: string[]) => ({
   puzzles: ids.map((id) => ({ id, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', moves: ['a1a2'], rating: 800, themes: ['pin'] })),
 });
@@ -54,16 +56,40 @@ const status = () => screen.getByTestId('prove-status').textContent;
 const tapSquare = (sq: string) => fireEvent.click(session().querySelector(`[data-square="${sq}"]`)!);
 const stored = () => JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}');
 
-describe('Prove it on the Pin card', () => {
-  it('only the Pin card gets the tag, badge and CTA', () => {
+describe('Prove it on the pattern cards', () => {
+  it('every card gets the badge; only mapped cards get the tag and CTA', () => {
+    window.localStorage.removeItem(PROGRESS_KEY);
     renderDeck();
-    expect(within(cardEl('E1·1')).getByText('5 puzzles')).toBeTruthy();
-    expect(within(cardEl('E1·1')).getByTestId('prove-cta')).toBeTruthy();
+    for (const id of ['E1·1', 'I1·1']) {
+      expect(within(cardEl(id)).getByText('5 puzzles')).toBeTruthy();
+      expect(within(cardEl(id)).getByTestId('prove-cta')).toBeTruthy();
+    }
     for (const id of ['A1·1', 'B1·1']) {
       expect(within(cardEl(id)).queryByText('5 puzzles')).toBeNull();
       expect(within(cardEl(id)).queryByTestId('prove-cta')).toBeNull();
-      expect(within(cardEl(id)).queryByTestId('card-state')).toBeNull();
+      expect(within(cardEl(id)).getByTestId('card-state').textContent).toBe('Not started');
     }
+  });
+
+  it('flipping a card without Prove it still marks it seen', () => {
+    window.localStorage.removeItem(PROGRESS_KEY);
+    renderDeck();
+    fireEvent.click(cardEl('B1·1'));
+    expect(within(cardEl('B1·1')).getByTestId('card-state').textContent).toBe('Seen');
+    expect(stored()['B1·1'].state).toBe('seen');
+  });
+
+  it('a mapped card without a check question goes straight to puzzle 1', async () => {
+    renderDeck();
+    fireEvent.click(cardEl('I1·1'));
+    fireEvent.click(within(cardEl('I1·1')).getByTestId('prove-cta'));
+    expect(screen.getByRole('dialog', { name: /Prove it: I1·1 EN/ })).toBeTruthy();
+    expect(session().querySelector('[data-square]')).toBeNull();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const url = new URL(String(fetchMock.mock.calls[0][0]), 'http://x');
+    expect(url.searchParams.get('themes')).toBe('zugzwang');
+    expect(url.searchParams.get('rating')).toBe('2150');
+    await waitFor(() => expect(screen.getByTestId('tug-board').dataset.puzzle).toBe('s1p1'), { timeout: 2000 });
   });
 
   it('flip → seen, Prove it opens without flipping, check gate, puzzles, 4/5 earns', async () => {
@@ -108,7 +134,7 @@ describe('Prove it on the Pin card', () => {
       await waitFor(() => expect(screen.queryByTestId('tug-board')?.dataset.puzzle ?? 'none').not.toBe(`s1p${i}`), { timeout: 2000 });
     }
     expect(dots()).toEqual(['fail', 'pass', 'pass', 'pass', 'pass']);
-    expect(status()).toBe('Passed · 1/3 skills');
+    expect(status()).toBe('Passed · 1/4 skills');
     expect(screen.getByTestId('prove-diagram')).toBeTruthy();
     expect(stored()['E1·1']).toMatchObject({ state: 'earned', attempts: 1 });
 

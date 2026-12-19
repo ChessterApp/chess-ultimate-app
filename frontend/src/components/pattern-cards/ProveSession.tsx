@@ -82,7 +82,7 @@ interface ProveSessionProps {
 export default function ProveSession({ card, lang, spec, served, earned, total, originRect, onDone, onClose }: ProveSessionProps) {
   const t = useTranslations('patternCards.prove');
   const hydrated = useHydrated();
-  const [s, dispatch] = useReducer(sessionReducer, served, initSession);
+  const [s, dispatch] = useReducer(sessionReducer, served, (ids) => initSession(ids, !!spec.check));
   const [fetchKey, setFetchKey] = useState(0);
   const [morphed, setMorphed] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -95,6 +95,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   }, [s.served]);
   const title = card.title[lang];
   const text = card.text[lang];
+  const check = spec.check;
 
   // Puzzles load while the check question is up. Each retry skips everything served.
   useEffect(() => {
@@ -176,7 +177,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   const diagram = <CardBoard fen={card.fen!} arrows={card.board.arrows} marks={card.board.marks} label={t('exampleLabel', { title })} />;
 
   let status: string;
-  if (s.phase === 'check') status = s.checkMisses > 0 ? t('checkWrong') : spec.check.prompt[lang];
+  if (s.phase === 'check' && check) status = s.checkMisses > 0 ? t('checkWrong') : check.prompt[lang];
   else if (s.phase === 'done') status = won ? t('passed', { earned, total }) : t('failed', { score: score(s), total: PROVE_COUNT });
   else if (s.fetch === 'loading') status = t('loading');
   else if (s.fetch === 'error') status = t('error');
@@ -210,12 +211,12 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
         <h2 className={styles.proveTitle}>{title}</h2>
 
         <div className={styles.proveBoard}>
-          {s.phase === 'check' ? (
+          {s.phase === 'check' && check ? (
             <div key={s.checkMisses} className={s.checkMisses > 0 ? styles.shake : undefined}>
               <CheckBoard
                 card={card}
                 label={t('exampleLabel', { title })}
-                onTap={(square) => dispatch({ type: 'CHECK_TAP', square, answer: spec.check.answer })}
+                onTap={(square) => dispatch({ type: 'CHECK_TAP', square, answer: check.answer })}
               />
             </div>
           ) : s.phase === 'done' ? (
