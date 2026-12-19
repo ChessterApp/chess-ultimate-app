@@ -42,6 +42,8 @@ MIN_ELO = 2300
 MIN_PLY, MAX_PLY = 22, 79  # move 12 … move 40, both colours
 BATCHES = {
     'batch1': ['A2·1', 'A2·2', 'A2·3', 'A2·4', 'A2·5', 'A3·1', 'A3·2', 'A3·3', 'A3·5', 'A3·6', 'A3·7'],
+    'batch2': ['B1·1', 'B1·2', 'B1·3', 'B1·4', 'B1·5', 'B2·1', 'B2·2', 'B2·3',
+               'B3·1', 'B3·3', 'B3·4', 'B3·5', 'B3·6', 'B4·1', 'B4·2', 'B4·4'],
 }
 # Online / fast events and series, matched in event + site.
 FAST = re.compile(

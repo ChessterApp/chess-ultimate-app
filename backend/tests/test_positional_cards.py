@@ -56,10 +56,20 @@ TAPS = [
     ("A3·7", "diagram", "f6"),
     ("A3·7", "2n1b1k1/p1r1pp1p/3q1Pp1/1p1P4/4B3/P3QP2/1B4KP/3R4", None),  # e7 pawn can take it
     # B3·1 Weak squares: d5 after ...c5 (the card has d4 for White too, so a pawn on d3 → e3 here).
+    ("B3·1", "3r4/4bkp1/1p1p3p/2p5/2P5/2N1P3/5PPP/3R1K2", "d5"),
+    ("B3·1", "diagram", None),  # d5 and d4: two holes
     # B3·3 Promotion square.
+    ("B3·3", "diagram", "f8"),
+    ("B3·3", "6k1/5P2/8/8/8/8/p7/6K1", None),  # two far passed pawns
     # B3·4 Pawn blockade: the square in front of the passed d4 pawn.
+    ("B3·4", "diagram", "d3"),
+    ("B3·4", "1q1r2k1/1p3pbp/6p1/8/8/PQ1N1P2/1P4PP/1K5R", None),  # no passed pawn
     # B3·6 Key square.
+    ("B3·6", "diagram", "d4"),
+    ("B3·6", "2rq2k1/ppn1rppp/1b6/3p4/4p3/1QBPP1PP/PPN2RP1/3R2K1", None),  # a white d-pawn
     # B4·1 Half-open file: the c-file with the white rooks.
+    ("B4·1", "diagram", "c"),
+    ("B4·1", "r2r1k2/2p5/1p1b1pp1/pP1p1b1p/P2P3P/3NP1P1/4BP2/6K1", None),  # no rook on a half-open file
     # C2·1 Strong knight (the card has a strong black knight on e4 too).
 ]
 
@@ -104,6 +114,50 @@ MOVES = [
     ("A3·7", "diagram", "Qh6", True),  # the card's move
     ("A3·7", "diagram", "Qe2", False),
     ("A3·7", "6k1/5p1p/6p1/5P2/8/8/8/6K1", "f6", True),  # drives the wedge in
+    ("B1·1", "diagram", "b4", True),
+    ("B1·1", "diagram", "Qc2", False),
+    ("B1·1", "2r2rk1/pp2bn1p/1qn1p1p1/3p1p2/3P1P2/P5N1/1P1BN1PP/2RQ1RK1", "b4", False),  # e-file not locked
+    ("B1·2", "diagram", "e5", True),  # the threat in the card
+    ("B1·2:b", "diagram", "c5", True),  # the card's answer
+    ("B1·2:b", "diagram", "a6", False),
+    ("B1·3", "diagram", "Re4", True),  # the card's move
+    ("B1·3", "diagram", "Bd2", False),
+    ("B1·3", "4k2r/2r1bppp/pn3q2/1p6/3p4/4PB2/PPP2PPP/R1BQR1K1", "Re2", False),  # two centre pawns
+    ("B1·4", "diagram", "Nc3", True),  # the card's moves
+    ("B1·4", "diagram", "Bb2", True),
+    ("B1·4", "diagram", "h4", False),
+    ("B1·5", "3q1k2/2p1nrbp/1p1p2p1/p7/4QP2/1P1B1NP1/P1P3KP/4R3", "Nd4", True),
+    ("B1·5", "3q1k2/2p1nrbp/1p1p2p1/p7/4QP2/1P1B1NP1/P1P3KP/4R3", "Ng5", False),
+    ("B1·5", "3q1k2/2p1nrbp/1p1p2p1/p3P3/4Q3/1P1B1NP1/P1P3KP/4R3", "Nd4", False),  # a pawn on e5
+    ("B2·1", "diagram", "Nd3", True),  # the card's move
+    ("B2·1", "diagram", "Rc2", False),
+    ("B2·1:b", "diagram", "Rb8", False),  # Black has no kingside space
+    ("B2·2", "diagram", "Qc2", True),  # the card's move
+    ("B2·2", "diagram", "Rab1", False),
+    ("B2·3", "diagram", "Bd3", True),  # the card's move
+    ("B2·3", "diagram", "Bg3", False),
+    ("B3·1", "diagram", "Nd5", True),  # the card's move
+    ("B3·1", "diagram", "Nb5", False),  # b5 is a hole too, but off the central files
+    ("B3·3", "8/5P2/pk6/5p2/1q2B2p/7P/6P1/6NK", "Bd5", False),  # d5 doesn't see f8
+    ("B3·3", "8/5P2/pk6/5p2/1q5p/3B3P/6P1/6NK", "Ba6", False),  # capture
+    ("B3·3", "8/5P2/pk6/5p2/1q5p/2B4P/6P1/6NK", "Bb4", False),
+    ("B3·3", "8/5P2/pk6/5p2/1q5p/4B2P/6P1/6NK", "Bh6", True),  # the card's bishop route
+    ("B3·4", "1q1r2k1/1p3pbp/6p1/8/3p4/PQ3P2/1P4PP/1K2N2R", "Nd3", True),
+    ("B3·4", "1q1r2k1/1p3pbp/6p1/8/3p4/PQ3P2/1P4PP/1K1R3R", "Rd3", False),  # a rook is wasted on it
+    ("B3·5", "diagram", "h5", True),  # the card's move
+    ("B3·5", "diagram", "Bf7", True),  # a light square in Black's camp
+    ("B3·5", "diagram", "Nf5", False),  # light, but the g6 pawn hits it
+    ("B3·5", "diagram", "Ne4", False),  # still in White's own half
+    ("B3·6", "diagram", "Bd4", True),  # the card's move
+    ("B3·6", "diagram", "Qb4", True),  # adds control of d4
+    ("B3·6", "diagram", "a3", False),
+    ("B4·1", "r2r1k2/2p5/1p1b1pp1/pP1p1b1p/P2P3P/3NP1P1/4BP2/R5K1", "Rc1", True),
+    ("B4·1", "r2r1k2/2p5/1p1b1pp1/pP1p1b1p/P2P3P/3NP1P1/4BP2/R5K1", "Rb1", False),
+    ("B4·2", "8/8/8/8/3pk3/8/7r/1R1K4", "Rb3", True),  # the card's rank
+    ("B4·2", "8/8/8/8/3pk3/8/7r/1R1K4", "Rb4", False),  # next to the king
+    ("B4·2", "8/8/8/8/3pk3/8/7r/1R1K4", "Rb2", False),  # two ranks away
+    ("B4·4", "2r2rk1/1b2qpp1/2p2n1p/1p1p4/1P4N1/4P3/1B1Q1PPP/2R1R1K1", "Qd4", True),
+    ("B4·4", "2r2rk1/1b2qpp1/2p2n1p/1p1p4/1P4N1/4P3/1B1Q1PPP/2R1R1K1", "Qd3", False),
 ]
 
 

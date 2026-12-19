@@ -32,6 +32,11 @@ vi.mock('../positional-exercises', () => {
         prompts: { tap: { en: 'Tap the isolated pawn', ru: 'r', kk: 'k' }, move: { en: 'Win the pawn', ru: 'r', kk: 'k' } },
         exercises: [ex('t1', 'tap', 'd5'), ex('t2', 'tap', 'd'), ex('m1', 'move', 'g1g2'), ex('m2', 'move', 'g1g2'), ex('m3', 'move', 'g1g2')],
       },
+      // A move-only card: no tap prompt.
+      'B2·1': {
+        prompts: { move: { en: 'Use your kingside space', ru: 'r', kk: 'k' } },
+        exercises: ['s1', 's2', 's3', 's4', 's5'].map((id) => ex(id, 'move', 'g1g2')),
+      },
     },
   };
 });
@@ -40,6 +45,7 @@ const PIN = card('E1·1', 'ivory', { fen: '1k5r/ppp2p2/5npp/8/8/P7/1PP3PP/1K2B1R
 // A mapped card with no check question (Endgame, zugzwang).
 const ZUGZWANG = card('I1·1', 'noir', { fen: '8/8/8/2p5/5R2/kp6/pn4K1/7Q' });
 const ISOLATED = card('A3·4', 'gold', { fen: '3r2k1/8/p5pb/1p1p1p2/8/P1P3P1/1PK4P/3R1B2' });
+const SPACE = card('B2·1', 'royal', { fen: 'r3nrk1/3qbpp1/2p3b1/p2pP2p/P2P3P/1PB3Q1/1N2B2K/2R2R2' });
 const DECK = [card('A1·1', 'ivory'), PIN, card('B1·1', 'gold'), ZUGZWANG, ISOLATED];
 const pack = (ids: string[]) => ({
   puzzles: ids.map((id) => ({ id, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', moves: ['a1a2'], rating: 800, themes: ['pin'] })),
@@ -61,10 +67,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const renderDeck = (initialProve: string | null = null) =>
+const renderDeck = (initialProve: string | null = null, cards = DECK) =>
   render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <PatternCardDeck messages={DECK_MESSAGES} cards={DECK} initialLevel="all" initialLang="en" initialProve={initialProve} />
+      <PatternCardDeck messages={DECK_MESSAGES} cards={cards} initialLevel="all" initialLang="en" initialProve={initialProve} />
     </NextIntlClientProvider>,
   );
 
@@ -240,5 +246,23 @@ describe('Prove it on the pattern cards', () => {
     await waitFor(() => expect(status()).toBe('Passed · 1/5 skills'), { timeout: 2000 });
     expect(fetchMock).not.toHaveBeenCalled();
     expect(stored()['A3·4']).toMatchObject({ state: 'earned', attempts: 1 });
+  }, 15000);
+
+  it('a move-only positional card deals five find-the-move exercises', async () => {
+    window.localStorage.removeItem(PROGRESS_KEY);
+    renderDeck(null, [SPACE]);
+    expect(within(cardEl('B2·1')).getByText('5 puzzles')).toBeTruthy();
+    fireEvent.click(within(cardEl('B2·1')).getByTestId('prove-cta'));
+    await waitFor(() => expect(status()).toBe('White to move · Use your kingside space'), { timeout: 2000 });
+    expect(session().querySelector('[data-square]')).toBeNull();
+    const dots = () => [...screen.getByTestId('prove-dots').children].map((li) => li.getAttribute('data-result'));
+    for (let i = 1; i <= 5; i++) {
+      await waitFor(() => expect(screen.getByTestId('tug-board').dataset.disabled).toBe('false'), { timeout: 2000 });
+      fireEvent.click(screen.getByText('solve'));
+      await waitFor(() => expect(dots()[i - 1]).toBe('pass'), { timeout: 2000 });
+    }
+    await waitFor(() => expect(status()).toMatch(/^Passed/), { timeout: 2000 });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(stored()['B2·1']).toMatchObject({ state: 'earned', attempts: 1 });
   }, 15000);
 });

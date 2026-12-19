@@ -533,3 +533,333 @@ def _wedge_idea(board, move):
 
 WEDGE = _register('A3·7', _wedge_idea, _wedge_tap)
 
+
+# B1·1 Closed centre — the d- and e-pawns are locked head to head: the fight
+# moves to the wings. Move-only: a pawn move on a wing.
+
+def centre_locked(board: chess.Board) -> bool:
+    w = board.pieces(chess.PAWN, chess.WHITE)
+    bl = board.pieces(chess.PAWN, chess.BLACK)
+    return all(any(chess.square_file(p) == f and p + 8 in bl for p in w) for f in (3, 4))
+
+
+def _closed_idea(board, move):
+    return centre_locked(board) and pawn_push(board, move) and chess.square_file(move.from_square) in (0, 1, 2, 5, 6, 7)
+
+
+CLOSED_CENTRE = _register('B1·1', _closed_idea)
+
+
+# B1·2 Strong pawn centre — d- and e-pawns side by side on the 4th/5th rank
+# with free squares ahead. Its owner pushes one on; the other side strikes
+# at it with a pawn (…c5 in the card). Move-only.
+
+def centre_pair(board: chess.Board, color: chess.Color) -> set[int]:
+    for p in board.pieces(chess.PAWN, color):
+        q = p + 1
+        if chess.square_file(p) == 3 and rel_rank(p, color) in (3, 4) and q in board.pieces(chess.PAWN, color):
+            if all(board.piece_type_at(_forward(x, color)) != chess.PAWN for x in (p, q)):
+                return {p, q}
+    return set()
+
+
+def _strong_centre_idea(board, move):
+    us = board.turn
+    if not pawn_push(board, move):
+        return False
+    mine = centre_pair(board, us)
+    if mine:
+        return move.from_square in mine and move.to_square == _forward(move.from_square, us)
+    theirs = centre_pair(board, not us)
+    return bool(theirs) and newly_attacks(board, move, theirs)
+
+
+STRONG_CENTRE = _register('B1·2', _strong_centre_idea)
+
+
+# B1·3 Open centre — at most one pawn left on the d- and e-files: heavy pieces
+# take the central files. Move-only.
+
+def _open_centre_idea(board, move):
+    centre_pawns = sum(1 for p in board.pieces(chess.PAWN, chess.WHITE) | board.pieces(chess.PAWN, chess.BLACK)
+                       if chess.square_file(p) in (3, 4))
+    return centre_pawns <= 1 and quiet(board, move) \
+        and board.piece_type_at(move.from_square) in (chess.ROOK, chess.QUEEN) \
+        and chess.square_file(move.to_square) in (3, 4)
+
+
+OPEN_CENTRE = _register('B1·3', _open_centre_idea)
+
+
+# B1·4 Centre controlled indirectly — no own pawn on the d/e files from the 4th
+# rank up: a piece move that adds control of the enemy-side centre (d5/e5 for
+# White). Move-only.
+
+def _indirect_idea(board, move):
+    us = board.turn
+    if any(chess.square_file(p) in (3, 4) and rel_rank(p, us) >= 3 for p in board.pieces(chess.PAWN, us)):
+        return False
+    if not quiet(board, move) or board.piece_type_at(move.from_square) not in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN):
+        return False
+    targets = [chess.square(f, 4 if us == chess.WHITE else 3) for f in (3, 4)]
+    after = _after(board, move)
+    return sum(len(after.attackers(us, t)) for t in targets) > sum(len(board.attackers(us, t)) for t in targets)
+
+
+INDIRECT_CENTRE = _register('B1·4', _indirect_idea)
+
+
+# B1·5 Centre occupied by pieces — no pawn on d4/d5/e4/e5: put a minor piece or
+# the queen there, where no enemy pawn hits it. Move-only.
+
+CENTRE = [chess.D4, chess.D5, chess.E4, chess.E5]
+
+
+def _occupied_idea(board, move):
+    if any(board.piece_type_at(s) == chess.PAWN for s in CENTRE):
+        return False
+    return quiet(board, move) and move.to_square in CENTRE \
+        and board.piece_type_at(move.from_square) in (chess.KNIGHT, chess.BISHOP, chess.QUEEN) \
+        and not pawn_attacked(board, move.to_square, not board.turn)
+
+
+OCCUPIED_CENTRE = _register('B1·5', _occupied_idea)
+
+
+# B2·1–3 Space — more pawns past your 4th rank on a wing than the opponent:
+# bring pieces or pawns there. Move-only.
+
+def advanced(board: chess.Board, color: chess.Color, files) -> int:
+    return sum(1 for p in board.pieces(chess.PAWN, color) if chess.square_file(p) in files and rel_rank(p, color) >= 4)
+
+
+def _space_idea(count_files, land_files):
+    def idea(board, move):
+        us = board.turn
+        if advanced(board, us, count_files) <= advanced(board, not us, count_files):
+            return False
+        return quiet(board, move) and board.piece_type_at(move.from_square) != chess.KING \
+            and chess.square_file(move.to_square) in land_files
+    return idea
+
+
+SPACE_KINGSIDE = _register('B2·1', _space_idea(range(4, 8), range(3, 8)))
+SPACE_CENTRE = _register('B2·2', _space_idea(range(2, 6), range(2, 6)))
+SPACE_QUEENSIDE = _register('B2·3', _space_idea(range(0, 4), range(0, 5)))
+
+
+# B3·1 Weak squares — a hole on the weak side's 4th rank, files c–f, that its
+# pawns can never guard again because a neighbouring pawn already went past
+# (…c5 leaves d5). Knight or bishop to the hole.
+
+def holes(board: chess.Board, weak: chess.Color) -> set[int]:
+    out = set()
+    own = board.pieces(chess.PAWN, weak)
+    for f in range(2, 6):
+        sq = chess.square(f, 3 if weak == chess.WHITE else 4)
+        if board.piece_type_at(sq) == chess.PAWN or pawn_can_attack(board, sq, weak):
+            continue
+        if any(abs(chess.square_file(p) - f) == 1 and rel_rank(p, weak) >= 3 for p in own):
+            out.add(sq)
+    return out
+
+
+def _holes_tap(board):
+    return _name(_single(_both(lambda c: holes(board, c))))
+
+
+def _holes_idea(board, move):
+    return quiet(board, move) and board.piece_type_at(move.from_square) in (chess.KNIGHT, chess.BISHOP) \
+        and move.to_square in holes(board, not board.turn)
+
+
+WEAK_SQUARES = _register('B3·1', _holes_idea, _holes_tap)
+
+
+# B3·3 Control of the promotion square — a passed pawn on the 6th/7th rank:
+# tap where it queens; the move brings a piece to cover that square.
+
+def far_passers(board: chess.Board, color: chess.Color) -> set[int]:
+    return {p for p in passed_pawns(board, color) if rel_rank(p, color) >= 5}
+
+
+def _queening_square(p: int, color: chess.Color) -> int:
+    return chess.square(chess.square_file(p), 7 if color == chess.WHITE else 0)
+
+
+def _promotion_tap(board):
+    found = [(c, p) for c in chess.COLORS for p in far_passers(board, c)]
+    return chess.square_name(_queening_square(found[0][1], found[0][0])) if len(found) == 1 else None
+
+
+def _promotion_idea(board, move):
+    us = board.turn
+    squares = {_queening_square(p, us) for p in far_passers(board, us)}
+    return quiet(board, move) and board.piece_type_at(move.from_square) != chess.PAWN \
+        and move.to_square not in squares and newly_attacks(board, move, squares)
+
+
+PROMOTION_SQUARE = _register('B3·3', _promotion_idea, _promotion_tap, endgame=True)
+
+
+# B3·4 Pawn blockade — an enemy passed pawn past its 3rd rank: tap the square
+# in front of it; put a knight, bishop or king there (a knight does it best,
+# a queen or rook is wasted on the job).
+
+def blockade_squares(board: chess.Board, color: chess.Color) -> set[int]:
+    """Squares in front of `color`'s advanced passed pawns, free for the other side's blockader."""
+    out = set()
+    for p in passed_pawns(board, color):
+        stop = _forward(p, color)
+        if rel_rank(p, color) >= 3 and stop is not None and board.color_at(stop) != color:
+            out.add(stop)
+    return out
+
+
+def _blockade_tap(board):
+    return _name(_single(_both(lambda c: blockade_squares(board, c))))
+
+
+def _blockade_idea(board, move):
+    return quiet(board, move) and board.piece_type_at(move.from_square) in (chess.KNIGHT, chess.BISHOP, chess.KING) \
+        and move.to_square in blockade_squares(board, not board.turn)
+
+
+BLOCKADE = _register('B3·4', _blockade_idea, _blockade_tap, endgame=True)
+
+
+# B3·5 Colour complex — the opponent has no bishop for the colour yours runs on:
+# a piece to such a square in their half that no pawn can hit, or a pawn
+# lever against a pawn on that colour. Move-only.
+
+def _bishop_colours(board: chess.Board, color: chess.Color) -> set[bool]:
+    return {bool(chess.BB_SQUARES[s] & chess.BB_LIGHT_SQUARES) for s in board.pieces(chess.BISHOP, color)}
+
+
+def _colour_complex_idea(board, move):
+    us = board.turn
+    weak = _bishop_colours(board, us) - _bishop_colours(board, not us)
+    if len(weak) != 1 or not quiet(board, move):
+        return False
+    light = weak.pop()
+    on_colour = lambda s: bool(chess.BB_SQUARES[s] & chess.BB_LIGHT_SQUARES) == light  # noqa: E731
+    piece = board.piece_type_at(move.from_square)
+    if piece == chess.PAWN:
+        return newly_attacks(board, move, {p for p in board.pieces(chess.PAWN, not us) if on_colour(p)})
+    return piece != chess.KING and on_colour(move.to_square) and rel_rank(move.to_square, us) >= 4 \
+        and not pawn_attacked(board, move.to_square, not us)
+
+
+COLOUR_COMPLEX = _register('B3·5', _colour_complex_idea)
+
+
+# B3·6 Key square — the square in front of a central enemy pawn that no enemy
+# pawn can ever guard, on a file with no pawn of yours (d4 in the card):
+# occupy it or add a piece's control of it.
+
+def key_squares(board: chess.Board, color: chess.Color) -> set[int]:
+    them = not color
+    files = _pawn_files(board, color)
+    out = set()
+    for p in board.pieces(chess.PAWN, them):
+        stop = _forward(p, them)
+        if chess.square_file(p) not in range(2, 6) or chess.square_file(p) in files or stop is None \
+                or is_passed(board, p, them) or board.piece_type_at(stop) == chess.PAWN or board.color_at(stop) == them:
+            continue
+        if not pawn_can_attack(board, stop, them):
+            out.add(stop)
+    return out
+
+
+def _key_tap(board):
+    return _name(_single(_both(lambda c: key_squares(board, c))))
+
+
+def _key_idea(board, move):
+    keys = key_squares(board, board.turn)
+    if not quiet(board, move) or board.piece_type_at(move.from_square) in (chess.PAWN, chess.KING):
+        return False
+    return move.to_square in keys or newly_attacks(board, move, keys)
+
+
+KEY_SQUARE = _register('B3·6', _key_idea, _key_tap)
+
+
+# B4·1 Half-open file — only enemy pawns on it. Tap the one such file with a
+# rook of the side it is half-open for; a rook moves onto a half-open file.
+
+def half_open_files(board: chess.Board, color: chess.Color) -> set[int]:
+    return _pawn_files(board, not color) - _pawn_files(board, color)
+
+
+def _half_open_tap(board):
+    found = {(c, f) for c in chess.COLORS for f in half_open_files(board, c)
+             if any(chess.square_file(r) == f for r in board.pieces(chess.ROOK, c))}
+    return chess.FILE_NAMES[next(iter(found))[1]] if len(found) == 1 else None
+
+
+def _half_open_idea(board, move):
+    to_file = chess.square_file(move.to_square)
+    return quiet(board, move) and board.piece_type_at(move.from_square) == chess.ROOK \
+        and chess.square_file(move.from_square) != to_file and to_file in half_open_files(board, board.turn)
+
+
+HALF_OPEN = _register('B4·1', _half_open_idea, _half_open_tap)
+
+
+# B4·2 Key rank — with the queens off, a rook steps up its file to the rank
+# next to the enemy king, on your side of it, and holds the whole rank up to
+# the king's file: the king can't cross. Move-only.
+
+def _key_rank_idea(board, move):
+    us = board.turn
+    king = board.king(not us)
+    if board.pieces(chess.QUEEN, chess.WHITE) or board.pieces(chess.QUEEN, chess.BLACK):
+        return False
+    if not quiet(board, move) or board.piece_type_at(move.from_square) != chess.ROOK \
+            or chess.square_file(move.from_square) != chess.square_file(move.to_square):
+        return False
+    to = move.to_square
+    if rel_rank(king, us) - rel_rank(to, us) != 1 or chess.square_distance(to, king) <= 1:
+        return False
+    after = _after(board, move)
+    cut = chess.square(chess.square_file(king), chess.square_rank(to))
+    return to in after.attackers(us, cut) or to == cut
+
+
+KEY_RANK = _register('B4·2', _key_rank_idea)
+
+
+# B4·4 Key diagonal — queen and bishop lined up on a long diagonal that runs
+# past the enemy king. Move-only: the move that completes the battery.
+
+A1H8 = [chess.square(i, i) for i in range(8)]
+H1A8 = [chess.square(7 - i, i) for i in range(8)]
+
+
+def _battery(board: chess.Board, color: chess.Color, diag: list[int]) -> bool:
+    on = [s for s in diag if board.piece_at(s) and board.color_at(s) == color
+          and board.piece_type_at(s) in (chess.BISHOP, chess.QUEEN)]
+    for a, b_ in zip(on, on[1:]):
+        types = {board.piece_type_at(a), board.piece_type_at(b_)}
+        between = diag[diag.index(a) + 1:diag.index(b_)]
+        if types == {chess.BISHOP, chess.QUEEN} and not any(board.piece_at(s) for s in between):
+            return True
+    return False
+
+
+def _diagonal_idea(board, move):
+    us = board.turn
+    king = board.king(not us)
+    if not quiet(board, move) or board.piece_type_at(move.from_square) not in (chess.BISHOP, chess.QUEEN):
+        return False
+    after = _after(board, move)
+    for diag in (A1H8, H1A8):
+        if move.to_square in diag and any(chess.square_distance(s, king) <= 1 for s in diag) \
+                and _battery(after, us, diag) and not _battery(board, us, diag):
+            return True
+    return False
+
+
+KEY_DIAGONAL = _register('B4·4', _diagonal_idea)
+
