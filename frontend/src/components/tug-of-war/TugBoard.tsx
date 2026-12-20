@@ -42,6 +42,13 @@ interface TugBoardProps {
   onWrong: () => void;
   /** When true the board is frozen (match over). */
   disabled?: boolean;
+  /**
+   * Bump after an ancestor CSS transform settles (e.g. a FLIP open animation).
+   * chessground caches getBoundingClientRect(), which includes ancestor
+   * transforms, and no ResizeObserver fires when a transform ends — so pieces
+   * drawn mid-animation keep scaled, off-center positions until re-measured.
+   */
+  layoutKey?: number;
 }
 
 function computeDests(chess: Chess): Map<Key, Key[]> {
@@ -77,7 +84,7 @@ const FRAME: Record<TugBoardProps['accent'], string> = {
   orange: 'ring-4 ring-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.35)]',
 };
 
-export default function TugBoard({ puzzle, accent, onSolved, onWrong, disabled }: TugBoardProps) {
+export default function TugBoard({ puzzle, accent, onSolved, onWrong, disabled, layoutKey }: TugBoardProps) {
   const elRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const groundRef = useRef<Api | null>(null);
@@ -340,6 +347,11 @@ export default function TugBoard({ puzzle, accent, onSolved, onWrong, disabled }
   useEffect(() => {
     if (size > 0) groundRef.current?.redrawAll();
   }, [size]);
+
+  // Re-measure once the parent reports its transform has settled (see layoutKey).
+  useEffect(() => {
+    if (layoutKey) groundRef.current?.redrawAll();
+  }, [layoutKey]);
 
   // Reset to a fresh puzzle whenever the puzzle identity changes.
   useEffect(() => {

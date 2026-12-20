@@ -11,7 +11,9 @@ import type { TugPuzzle } from '@/lib/tug-of-war/types';
 type FakeConfig = {
   movable?: { dests?: Map<string, string[]>; events?: { after?: (o: string, d: string) => void } };
 };
-const grounds = vi.hoisted(() => [] as Array<{ el: HTMLElement; selectSquare: (k: string) => void }>);
+const grounds = vi.hoisted(
+  () => [] as Array<{ el: HTMLElement; selectSquare: (k: string) => void; redrawAll: ReturnType<typeof vi.fn> }>,
+);
 vi.mock('chessground', () => ({
   Chessground: (el: HTMLElement, config: FakeConfig) => {
     let dests = config.movable?.dests ?? new Map<string, string[]>();
@@ -31,7 +33,7 @@ vi.mock('chessground', () => ({
         }
         selected = dests.has(key) ? key : undefined;
       }),
-      redrawAll: () => {},
+      redrawAll: vi.fn(),
       destroy: () => {},
     };
     grounds.push(api);
@@ -118,6 +120,18 @@ describe('TugBoard', () => {
     );
     const board = container.querySelector('.chessground-board');
     expect(board).toBeTruthy();
+  });
+
+  // Regression: inside the prove panel the board initialises during the panel's
+  // FLIP grow (a CSS transform). chessground caches the scaled rect and no
+  // resize fires when the transform ends, so pieces drawn then sat off-center
+  // (B1·1 g6/h7 pawns). Bumping layoutKey must force a re-measure.
+  it('re-measures when layoutKey changes', async () => {
+    const { rerender } = render(<TugBoard puzzle={PUZZLE} accent="none" onSolved={noop} onWrong={noop} layoutKey={0} />);
+    await waitFor(() => expect(grounds).toHaveLength(1));
+    const before = grounds[0].redrawAll.mock.calls.length;
+    rerender(<TugBoard puzzle={PUZZLE} accent="none" onSolved={noop} onWrong={noop} layoutKey={1} />);
+    expect(grounds[0].redrawAll.mock.calls.length).toBe(before + 1);
   });
 
   const renderTwo = async () => {

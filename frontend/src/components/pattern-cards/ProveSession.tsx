@@ -92,6 +92,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   const [s, dispatch] = useReducer(sessionReducer, served, (ids) => initSession(ids, !isExerciseSpec(spec) && !!spec.check));
   const [fetchKey, setFetchKey] = useState(0);
   const [morphed, setMorphed] = useState(false);
+  const [landed, setLanded] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -119,7 +120,8 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
   // Grow from the grid card; lock the page behind; focus the close button.
   useLayoutEffect(() => {
     if (!hydrated || !panelRef.current) return;
-    void flip(panelRef.current, originRect());
+    // The board initialises mid-grow, measuring itself while scaled; re-measure once the panel lands.
+    void flip(panelRef.current, originRect()).then(() => setLanded((n) => n + 1));
     closeRef.current?.focus();
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
@@ -266,6 +268,7 @@ export default function ProveSession({ card, lang, spec, served, earned, total, 
               ) : (
                 <TugBoard
                   puzzle={puzzle}
+                  layoutKey={landed}
                   accent="none"
                   disabled={!showingPuzzle || s.settled}
                   onSolved={() => dispatch({ type: 'SOLVED' })}

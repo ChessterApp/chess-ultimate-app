@@ -12,8 +12,8 @@ import { card } from './fixtures';
 
 // chessground needs a real layout; the stub exposes the puzzle and the two outcomes.
 vi.mock('@/components/tug-of-war/TugBoard', () => ({
-  default: ({ puzzle, disabled, onSolved, onWrong }: { puzzle: TugPuzzle; disabled?: boolean; onSolved: () => void; onWrong: () => void }) => (
-    <div data-testid="tug-board" data-puzzle={puzzle.id} data-disabled={String(!!disabled)}>
+  default: ({ puzzle, disabled, layoutKey, onSolved, onWrong }: { puzzle: TugPuzzle; disabled?: boolean; layoutKey?: number; onSolved: () => void; onWrong: () => void }) => (
+    <div data-testid="tug-board" data-puzzle={puzzle.id} data-disabled={String(!!disabled)} data-layout-key={layoutKey}>
       <button type="button" onClick={onSolved}>solve</button>
       <button type="button" onClick={onWrong}>blunder</button>
     </div>
@@ -114,6 +114,13 @@ describe('Prove it on the pattern cards', () => {
     expect(url.searchParams.get('themes')).toBe('zugzwang');
     expect(url.searchParams.get('rating')).toBe('2150');
     await waitFor(() => expect(screen.getByTestId('tug-board').dataset.puzzle).toBe('s1p1'), { timeout: 2000 });
+  });
+
+  it('tells the board to re-measure once the panel has grown into place', async () => {
+    renderDeck();
+    fireEvent.click(cardEl('I1·1'));
+    fireEvent.click(within(cardEl('I1·1')).getByTestId('prove-cta'));
+    await waitFor(() => expect(screen.getByTestId('tug-board').dataset.layoutKey).toBe('1'));
   });
 
   it('flip → seen, Prove it opens without flipping, check gate, puzzles, 4/5 earns', async () => {
