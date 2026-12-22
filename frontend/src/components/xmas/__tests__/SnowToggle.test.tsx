@@ -28,7 +28,10 @@ describe('SnowToggle', () => {
     const btn = screen.getByTestId('snow-toggle');
     expect(btn.getAttribute('aria-pressed')).toBe('false');
     expect(btn.getAttribute('aria-label')).toBe('snowToggle');
-    expect(btn.textContent).toContain('❄️');
+    const icon = screen.getByTestId('snow-toggle-icon');
+    expect(icon.className).toContain('text-sky-500');
+    expect(icon.className).not.toContain('ring-2');
+    expect(icon.querySelector('svg')).not.toBeNull();
   });
 
   it('tap turns snow on (saved, burst queued), second tap turns it off', () => {
@@ -36,6 +39,7 @@ describe('SnowToggle', () => {
     const btn = screen.getByTestId('snow-toggle');
     fireEvent.click(btn);
     expect(btn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByTestId('snow-toggle-icon').className).toContain('ring-2 ring-sky-400');
     expect(localStorage.getItem(SNOW_PREF_KEY)).toBe('on');
     expect(takePendingBurst()).not.toBeNull();
     fireEvent.click(btn);

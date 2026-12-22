@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Snowflake } from 'lucide-react';
 import {
   queueBurstFromElement,
   readSnowPref,
@@ -19,7 +20,7 @@ function sessionStore(): Storage | null {
   }
 }
 
-/** ❄️ button that turns this device's snowfall on/off; only shown during the holiday window. */
+/** Snowflake button that turns this device's snowfall on/off; only shown during the holiday window. */
 export default function SnowToggle({ className = '' }: { className?: string }) {
   const t = useTranslations('xmas');
   const [visible, setVisible] = useState(false);
@@ -50,11 +51,12 @@ export default function SnowToggle({ className = '' }: { className?: string }) {
     >
       <span
         aria-hidden
-        className={`flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none transition ${
-          on ? 'bg-brand-100 dark:bg-white/15' : 'opacity-40 grayscale hover:opacity-70'
+        data-testid="snow-toggle-icon"
+        className={`flex h-8 w-8 items-center justify-center rounded-full text-sky-500 transition dark:text-sky-400 ${
+          on ? 'bg-sky-100 ring-2 ring-sky-400 dark:bg-sky-400/20' : 'hover:bg-sky-50 dark:hover:bg-white/10'
         }`}
       >
-        ❄️
+        <Snowflake className="h-5 w-5" strokeWidth={2.25} />
       </span>
     </button>
   );
