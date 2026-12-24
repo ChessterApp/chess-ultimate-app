@@ -25,6 +25,19 @@ describe('whatsapp-contact', () => {
     expect(subscriptionMessage()).toBe('Здравствуйте! Хочу оформить подписку Chesster.');
   });
 
+  it('quotes the plan price when given, on both hosts', () => {
+    expect(subscriptionMessage('monthly', 'chesster.io', '$19')).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, $19).',
+    );
+    expect(subscriptionMessage('monthly', 'chess-empire.chesster.io', '9\u00a0800\u00a0₸')).toBe(
+      'Здравствуйте! Хочу оформить подписку Chess Empire (план: Месяц, 9\u00a0800\u00a0₸).',
+    );
+    expect(subscriptionMessage(undefined, 'chesster.io', '$19')).toBe('Здравствуйте! Хочу оформить подписку Chesster.');
+    expect(planWhatsAppLink('yearly', 'chesster.io', '$199')).toBe(
+      `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chesster (план: Год, $199).')}`,
+    );
+  });
+
   it('names Chess Empire on the Chess Empire host and its staging alias', () => {
     for (const host of ['chess-empire.chesster.io', 'staging-ce.chesster.io', 'Chess-Empire.chesster.io:443']) {
       expect(subscriptionMessage('yearly', host)).toBe('Здравствуйте! Хочу оформить подписку Chess Empire (план: Год).');

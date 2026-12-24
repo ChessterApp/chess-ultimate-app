@@ -71,7 +71,7 @@ describe('PlanPicker checkout (default WhatsApp mode)', () => {
     await waitFor(() => expect(window.location.href).toContain('https://wa.me/77077872210'));
     expect(window.location.href).not.toContain('whop.com');
     expect(new URL(window.location.href).searchParams.get('text')).toBe(
-      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, planPrice.monthly).',
     );
     expect(fetchMock).not.toHaveBeenCalled();
     vi.unstubAllGlobals();

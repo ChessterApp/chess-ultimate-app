@@ -1568,7 +1568,7 @@
     "paywall1": {
       "title": "We want you to try {appName} for free",
       "subtitle": "Get full access to all lessons, puzzles, and AI coaching",
-      "button": "Try for $0",
+      "button": "Try for {priceFree}",
       "noPayment": "No payment required now"
     },
     "paywall2": {
@@ -1592,19 +1592,19 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "yearly": "Yearly",
-      "weeklyPrice": "$5.90/week",
-      "monthlyPrice": "$9.90/month",
-      "yearlyPrice": "$49.90/year",
+      "weeklyPrice": "{priceWeekly}/week",
+      "monthlyPrice": "{priceMonthly}/month",
+      "yearlyPrice": "{priceYearly}/year",
       "bestValue": "BEST VALUE",
       "freeTrial": "FREE 3-DAY TRIAL",
       "mostPopular": "Most Popular",
-      "perMonth": "Just $4.16/month",
+      "perMonth": "Just {pricePerMonth}/month",
       "startFreeTrial": "Start Free Trial",
       "subscribe": "Subscribe",
       "cancelAnytime": "Cancel anytime",
       "freeTrialYearly": "3-day free trial on yearly plan",
       "reminderBeforeTrial": "Reminder before trial ends",
-      "trialTerms": "3-day free trial, then $49.90/year. Cancel anytime.",
+      "trialTerms": "3-day free trial, then {priceYearly}/year. Cancel anytime.",
       "restorePurchase": "Restore purchase",
       "skipForNow": "Skip for now"
     },
@@ -3378,14 +3378,19 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "yearly": "Yearly",
-      "weeklyPrice": "$5.90/week",
-      "monthlyPrice": "$9.90/month",
-      "yearlyPrice": "$49.90/year",
-      "perMonth": "Just $4.16/month",
+      "weeklyPrice": "{priceWeekly}/week",
+      "monthlyPrice": "{priceMonthly}/month",
+      "yearlyPrice": "{priceYearly}/year",
+      "perMonth": "Just {pricePerMonth}/month",
       "bestValue": "Best value",
       "subscribe": "Subscribe",
       "startYearly": "Get yearly",
       "loading": "…"
+    },
+    "planPrice": {
+      "weekly": "{priceWeekly}",
+      "monthly": "{priceMonthly}",
+      "yearly": "{priceYearly}"
     },
     "learnCeiling": {
       "hint": "Available with an active membership"

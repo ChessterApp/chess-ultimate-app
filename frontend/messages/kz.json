@@ -1568,7 +1568,7 @@
     "paywall1": {
       "title": "{appName}-ді тегін қолданып көріңіз",
       "subtitle": "Барлық сабақтар, жұмбақтар және AI жаттықтырушыға толық қол жеткізіңіз",
-      "button": "$0 үшін байқап көру",
+      "button": "{priceFree} үшін байқап көру",
       "noPayment": "Қазір төлем қажет емес"
     },
     "paywall2": {
@@ -1592,19 +1592,19 @@
       "weekly": "Апталық",
       "monthly": "Айлық",
       "yearly": "Жылдық",
-      "weeklyPrice": "$5.90/апта",
-      "monthlyPrice": "$9.90/ай",
-      "yearlyPrice": "$49.90/жыл",
+      "weeklyPrice": "{priceWeekly}/апта",
+      "monthlyPrice": "{priceMonthly}/ай",
+      "yearlyPrice": "{priceYearly}/жыл",
       "bestValue": "ЕҢ ТИІМДІ",
       "freeTrial": "3 КҮНДІК ТЕГІН СЫНАҚ",
       "mostPopular": "Ең танымал",
-      "perMonth": "Айына тек $4.16",
+      "perMonth": "Айына тек {pricePerMonth}",
       "startFreeTrial": "Тегін сынақты бастау",
       "subscribe": "Жазылу",
       "cancelAnytime": "Кез келген уақытта бас тартуға болады",
       "freeTrialYearly": "Жылдық жоспарда 3 күндік тегін сынақ",
       "reminderBeforeTrial": "Сынақ аяқталмас бұрын еске салу",
-      "trialTerms": "3 күндік тегін сынақ, содан кейін $49.90/жыл. Кез келген уақытта бас тартуға болады.",
+      "trialTerms": "3 күндік тегін сынақ, содан кейін {priceYearly}/жыл. Кез келген уақытта бас тартуға болады.",
       "restorePurchase": "Сатып алуды қалпына келтіру",
       "skipForNow": "Әзірге өткізіп жіберу"
     },
@@ -3378,14 +3378,19 @@
       "weekly": "Апталық",
       "monthly": "Айлық",
       "yearly": "Жылдық",
-      "weeklyPrice": "$5.90/апта",
-      "monthlyPrice": "$9.90/ай",
-      "yearlyPrice": "$49.90/жыл",
-      "perMonth": "Айына небәрі $4.16",
+      "weeklyPrice": "{priceWeekly}/апта",
+      "monthlyPrice": "{priceMonthly}/ай",
+      "yearlyPrice": "{priceYearly}/жыл",
+      "perMonth": "Айына небәрі {pricePerMonth}",
       "bestValue": "Ең тиімді",
       "subscribe": "Рәсімдеу",
       "startYearly": "Жылдыққа рәсімдеу",
       "loading": "…"
+    },
+    "planPrice": {
+      "weekly": "{priceWeekly}",
+      "monthly": "{priceMonthly}",
+      "yearly": "{priceYearly}"
     },
     "learnCeiling": {
       "hint": "Белсенді жазылыммен қолжетімді"

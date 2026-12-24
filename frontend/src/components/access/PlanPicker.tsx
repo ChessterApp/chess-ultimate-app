@@ -24,7 +24,7 @@ export default function PlanPicker() {
     if (loading) return;
     setLoading(true);
     try {
-      if (!(await startPlanCheckout(selected))) setLoading(false);
+      if (!(await startPlanCheckout(selected, t(`planPrice.${selected}`)))) setLoading(false);
     } catch (err) {
       console.error('[upgrade] checkout error', err);
       setLoading(false);

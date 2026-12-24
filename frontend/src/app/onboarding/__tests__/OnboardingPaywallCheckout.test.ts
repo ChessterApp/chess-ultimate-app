@@ -16,8 +16,8 @@ describe('onboarding paywall checkout wiring', () => {
     expect(source).not.toContain('whop.com');
   });
 
-  it('subscribes through startPlanCheckout with the selected plan', () => {
+  it('subscribes through startPlanCheckout with the selected plan and its quoted price', () => {
     expect(source).toContain('import { startPlanCheckout } from "@/lib/plan-checkout"');
-    expect(source).toContain('startPlanCheckout(selected)');
+    expect(source).toContain('startPlanCheckout(selected, tAccess(`planPrice.${selected}`))');
   });
 });

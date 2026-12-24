@@ -1350,6 +1350,7 @@ function StepPaywall2({ t, onNext }: { t: any; onNext: () => void }) {
 }
 
 function StepPaywall({ t, router }: { t: any; router: any }) {
+  const tAccess = useTranslations("access");
   const [selected, setSelected] = useState<"weekly" | "monthly" | "yearly">("yearly");
   const [loading, setLoading] = useState(false);
 
@@ -1363,7 +1364,7 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
     if (loading) return;
     setLoading(true);
     try {
-      if (!(await startPlanCheckout(selected))) setLoading(false);
+      if (!(await startPlanCheckout(selected, tAccess(`planPrice.${selected}`)))) setLoading(false);
     } catch (err) {
       console.error("Checkout error:", err);
       setLoading(false);

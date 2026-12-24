@@ -33,13 +33,14 @@ function brandForHost(host?: string | null): string {
   return slugFromHost(host) === 'chess-empire' ? 'Chess Empire' : 'Chesster';
 }
 
-export function subscriptionMessage(plan?: PlanKey, host?: string | null): string {
-  const label = plan ? ` (план: ${PLAN_LABELS[plan]})` : '';
+/** `price` is the quoted plan price (`access.planPrice.*`), so the manager sees it. */
+export function subscriptionMessage(plan?: PlanKey, host?: string | null, price?: string): string {
+  const label = plan ? ` (план: ${PLAN_LABELS[plan]}${price ? `, ${price}` : ''})` : '';
   return `Здравствуйте! Хочу оформить подписку ${brandForHost(host)}${label}.`;
 }
 
-export function planWhatsAppLink(plan?: PlanKey, host?: string | null): string {
-  return whatsappLink(subscriptionMessage(plan, host));
+export function planWhatsAppLink(plan?: PlanKey, host?: string | null, price?: string): string {
+  return whatsappLink(subscriptionMessage(plan, host, price));
 }
 
 export function schoolWhatsAppLink(): string {

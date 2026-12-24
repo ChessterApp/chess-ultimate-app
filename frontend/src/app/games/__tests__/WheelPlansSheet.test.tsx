@@ -8,7 +8,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import ru from '../../../../messages/ru.json';
+import rawRu from '../../../../messages/ru.json';
+import { applyPriceList } from '@/i18n/org-prices';
 
 vi.hoisted(() => {
   process.env.NEXT_PUBLIC_WHOP_WEEKLY_PLAN = 'plan_week';
@@ -23,6 +24,8 @@ const h = vi.hoisted(() => ({
   loading: false,
   orgSlug: null as string | null,
 }));
+const ru = applyPriceList(rawRu, 'usd');
+
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: h.push, back: h.back }) }));
 vi.mock('next/image', () => ({ default: (p: { alt: string }) => <img alt={p.alt} /> }));
 vi.mock('@clerk/nextjs', () => ({ useAuth: () => ({ isLoaded: true, isSignedIn: true }) }));
@@ -58,9 +61,9 @@ describe('Wheel page for free users', () => {
     renderPage();
     expect(screen.getByRole('dialog')).toBeTruthy();
     expect(screen.getByText('Крути колесо с Chesster Pro')).toBeTruthy();
-    expect(screen.getByText('$49.90/год')).toBeTruthy();
-    expect(screen.getByText('$9.90/мес.')).toBeTruthy();
-    expect(screen.getByText('$5.90/нед.')).toBeTruthy();
+    expect(screen.getByText('$199/год')).toBeTruthy();
+    expect(screen.getByText('$19/мес.')).toBeTruthy();
+    expect(screen.getByText('$5.99/нед.')).toBeTruthy();
     expect(screen.queryByText(/членство в школе/)).toBeNull();
     expect(h.push).not.toHaveBeenCalled();
   });

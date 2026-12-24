@@ -4,11 +4,12 @@ import { checkoutMode, planWhatsAppLink, type PlanKey } from '@/lib/whatsapp-con
  * Start checkout for a personal plan (PlanPicker, onboarding paywall). In
  * WhatsApp mode this opens the Chess Empire chat; in Whop mode it POSTs to
  * `/api/whop/checkout` and follows the returned URL (signed-out → sign-in).
- * Resolves true when the page is navigating away.
+ * `price` is the plan price the visitor was shown (`access.planPrice.*`); the
+ * WhatsApp message quotes it. Resolves true when the page is navigating away.
  */
-export async function startPlanCheckout(plan: PlanKey): Promise<boolean> {
+export async function startPlanCheckout(plan: PlanKey, price?: string): Promise<boolean> {
   if (checkoutMode() === 'whatsapp') {
-    window.location.href = planWhatsAppLink(plan, window.location.host);
+    window.location.href = planWhatsAppLink(plan, window.location.host, price);
     return true;
   }
 

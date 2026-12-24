@@ -3,7 +3,7 @@ import { cookies, headers } from 'next/headers';
 
 import { substituteAppName } from '@/lib/i18n-substitute';
 import { resolveLocale } from './detect';
-import { applyOrgPrices } from './org-prices';
+import { applyPriceList, resolvePriceList } from './org-prices';
 
 
 async function resolveAppName(slug: string | null): Promise<string> {
@@ -33,7 +33,9 @@ export default getRequestConfig(async () => {
   const rawMessages = (await import(`../../messages/${locale}.json`)).default;
   const slug = headerStore.get('x-org-slug');
   const appName = await resolveAppName(slug);
-  const messages = applyOrgPrices(substituteAppName(rawMessages, appName), slug);
+  // Set by Vercel's edge from the client IP; absent on the VPS mirror (→ USD).
+  const priceList = resolvePriceList(slug, headerStore.get('x-vercel-ip-country'));
+  const messages = applyPriceList(substituteAppName(rawMessages, appName), priceList);
 
   return {
     locale,

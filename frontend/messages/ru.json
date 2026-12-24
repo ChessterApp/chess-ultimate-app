@@ -1568,7 +1568,7 @@
     "paywall1": {
       "title": "Попробуйте {appName} бесплатно",
       "subtitle": "Полный доступ ко всем урокам, задачам и ИИ-тренеру",
-      "button": "Попробовать за $0",
+      "button": "Попробовать за {priceFree}",
       "noPayment": "Оплата сейчас не требуется"
     },
     "paywall2": {
@@ -1592,19 +1592,19 @@
       "weekly": "Неделя",
       "monthly": "Месяц",
       "yearly": "Год",
-      "weeklyPrice": "$5.90/неделя",
-      "monthlyPrice": "$9.90/месяц",
-      "yearlyPrice": "$49.90/год",
+      "weeklyPrice": "{priceWeekly}/неделя",
+      "monthlyPrice": "{priceMonthly}/месяц",
+      "yearlyPrice": "{priceYearly}/год",
       "bestValue": "ЛУЧШАЯ ЦЕНА",
       "freeTrial": "3 ДНЯ БЕСПЛАТНО",
       "mostPopular": "Самый популярный",
-      "perMonth": "Всего $4.16/месяц",
+      "perMonth": "Всего {pricePerMonth}/месяц",
       "startFreeTrial": "Начать бесплатный период",
       "subscribe": "Подписаться",
       "cancelAnytime": "Отмена в любое время",
       "freeTrialYearly": "3 дня бесплатно на годовом плане",
       "reminderBeforeTrial": "Напоминание перед окончанием пробного периода",
-      "trialTerms": "3 дня бесплатно, затем $49.90/год. Отмена в любое время.",
+      "trialTerms": "3 дня бесплатно, затем {priceYearly}/год. Отмена в любое время.",
       "restorePurchase": "Восстановить покупку",
       "skipForNow": "Пропустить"
     },
@@ -3378,14 +3378,19 @@
       "weekly": "Неделя",
       "monthly": "Месяц",
       "yearly": "Год",
-      "weeklyPrice": "$5.90/нед.",
-      "monthlyPrice": "$9.90/мес.",
-      "yearlyPrice": "$49.90/год",
-      "perMonth": "Всего $4.16/мес.",
+      "weeklyPrice": "{priceWeekly}/нед.",
+      "monthlyPrice": "{priceMonthly}/мес.",
+      "yearlyPrice": "{priceYearly}/год",
+      "perMonth": "Всего {pricePerMonth}/мес.",
       "bestValue": "Выгоднее всего",
       "subscribe": "Оформить",
       "startYearly": "Оформить на год",
       "loading": "…"
+    },
+    "planPrice": {
+      "weekly": "{priceWeekly}",
+      "monthly": "{priceMonthly}",
+      "yearly": "{priceYearly}"
     },
     "learnCeiling": {
       "hint": "Доступно с активной подпиской"

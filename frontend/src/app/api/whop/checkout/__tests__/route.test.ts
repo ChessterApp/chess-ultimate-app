@@ -11,10 +11,10 @@ beforeAll(async () => {
   ({ POST } = await import('../route'));
 });
 
-function req(planId = 'plan_monthly', host?: string) {
+function req(planId = 'plan_monthly', host?: string, extra: Record<string, string> = {}) {
   return new NextRequest('https://chesster.io/api/whop/checkout', {
     method: 'POST',
-    headers: host ? { host } : undefined,
+    headers: { ...(host ? { host } : {}), ...extra },
     body: JSON.stringify({ planId }),
   });
 }
@@ -122,24 +122,30 @@ describe('POST /api/whop/checkout (default WhatsApp mode)', () => {
     const url = new URL(JSON.parse(text).checkoutUrl);
     expect(url.origin + url.pathname).toBe('https://wa.me/77077872210');
     expect(url.searchParams.get('text')).toBe(
-      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, $19).',
     );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('names Chess Empire when the Host header is the Chess Empire host or its staging alias', async () => {
     for (const host of ['chess-empire.chesster.io', 'staging-ce.chesster.io']) {
-      expect(await textOf(await POST(req('plan_monthly', host)))).toBe(
-        'Здравствуйте! Хочу оформить подписку Chess Empire (план: Месяц).',
+      expect(await textOf(await POST(req('plan_monthly', host, { 'x-org-slug': 'chess-empire', 'x-vercel-ip-country': 'US' })))).toBe(
+        'Здравствуйте! Хочу оформить подписку Chess Empire (план: Месяц, 9\u00a0800\u00a0₸).',
       );
       expect(await textOf(await POST(req('plan_bogus', host)))).toBe('Здравствуйте! Хочу оформить подписку Chess Empire.');
     }
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('keeps Chesster for the apex Host header', async () => {
+  it('keeps Chesster for the apex Host header and quotes the country list', async () => {
     expect(await textOf(await POST(req('plan_monthly', 'chesster.io')))).toBe(
-      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, $19).',
+    );
+    expect(await textOf(await POST(req('plan_monthly', 'chesster.io', { 'x-vercel-ip-country': 'KZ' })))).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, 9\u00a0800\u00a0₸).',
+    );
+    expect(await textOf(await POST(req('plan_monthly', 'chesster.io', { 'x-vercel-ip-country': 'DE' })))).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, $19).',
     );
   });
 

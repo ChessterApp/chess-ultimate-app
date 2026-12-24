@@ -1,15 +1,18 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
-import { cleanup, render, screen, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import ru from '../../../messages/ru.json';
+import rawRu from '../../../messages/ru.json';
+import { applyPriceList, type PriceListId } from '@/i18n/org-prices';
 
 vi.hoisted(() => {
   process.env.NEXT_PUBLIC_WHOP_WEEKLY_PLAN = 'plan_week';
   process.env.NEXT_PUBLIC_WHOP_MONTHLY_PLAN = 'plan_month';
   process.env.NEXT_PUBLIC_WHOP_YEARLY_PLAN = 'plan_year';
 });
+
+const ru = applyPriceList(rawRu, 'usd');
 
 const h = vi.hoisted(() => ({ push: vi.fn(), signedIn: true }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: h.push }) }));
@@ -19,9 +22,9 @@ vi.mock('@/hooks/useSubscription', () => ({ useSubscription: () => ({ active: fa
 
 import UpgradePrompt from '../UpgradePrompt';
 
-function clickViewPlans() {
+function clickViewPlans(list: PriceListId = 'usd') {
   render(
-    <NextIntlClientProvider locale="ru" messages={ru}>
+    <NextIntlClientProvider locale="ru" messages={applyPriceList(rawRu, list)}>
       <UpgradePrompt />
     </NextIntlClientProvider>,
   );
@@ -37,8 +40,24 @@ describe('UpgradePrompt "View plans"', () => {
     clickViewPlans();
     expect(h.push).not.toHaveBeenCalled();
     expect(screen.getByRole('dialog')).toBeTruthy();
-    expect(screen.getByText('$49.90/год')).toBeTruthy();
+    expect(screen.getByText('$199/год')).toBeTruthy();
     expect(screen.queryByText(/приостановлено/)).toBeNull();
+  });
+
+  it.each([
+    ['usd', '$19/мес.', '$19'],
+    ['kzt', '9\u00a0800\u00a0₸/мес.', '9\u00a0800\u00a0₸'],
+  ] as const)('%s: the WhatsApp message quotes the price shown for the chosen plan', async (list, shown, quoted) => {
+    h.signedIn = true;
+    Object.defineProperty(window, 'location', { value: { href: '', host: 'chesster.io' }, writable: true });
+    clickViewPlans(list);
+    expect(screen.getByText(shown, { normalizer: (s) => s })).toBeTruthy();
+    fireEvent.click(screen.getByText('Месяц'));
+    fireEvent.click(screen.getByText('Оформить'));
+    await waitFor(() => expect(window.location.href).toContain('https://wa.me/'));
+    expect(new URL(window.location.href).searchParams.get('text')).toBe(
+      `Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, ${quoted}).`,
+    );
   });
 
   it('closing the plans sheet returns to the prompt', () => {

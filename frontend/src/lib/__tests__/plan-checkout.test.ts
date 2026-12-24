@@ -41,6 +41,18 @@ describe('startPlanCheckout', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('default mode: quotes the price the visitor was shown', async () => {
+    expect(await startPlanCheckout('monthly', '$19')).toBe(true);
+    expect(window.location.href).toBe(
+      `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chesster (план: Месяц, $19).')}`,
+    );
+    window.location.host = 'chess-empire.chesster.io';
+    await startPlanCheckout('weekly', '2\u00a0900\u00a0₸');
+    expect(window.location.href).toBe(
+      `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chess Empire (план: Неделя, 2\u00a0900\u00a0₸).')}`,
+    );
+  });
+
   it('default mode with no host: Chesster', async () => {
     window.location.host = '';
     await startPlanCheckout('weekly');
