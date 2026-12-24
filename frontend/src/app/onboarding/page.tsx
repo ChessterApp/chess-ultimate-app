@@ -14,6 +14,7 @@ import { translateOpeningName } from "@/lib/openings/openingNamesI18n";
 import { usePhaseHistory } from "@/hooks/usePhaseHistory";
 import { deriveTier, type PuzzleTheme } from "@/lib/onboarding/deriveTier";
 import { writePendingAnswers } from "@/lib/onboarding/pendingAnswers";
+import { startPlanCheckout } from "@/lib/plan-checkout";
 import { answerBucket, onboardingEntry, stepCompletedProps } from "@/lib/onboarding/analytics";
 import { track, ANALYTICS_EVENTS } from "@/lib/analytics/events";
 import { parseStepParam, type StepParam } from "@/lib/onboarding/stepParam";
@@ -1352,12 +1353,6 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
   const [selected, setSelected] = useState<"weekly" | "monthly" | "yearly">("yearly");
   const [loading, setLoading] = useState(false);
 
-  const planIdMap: Record<string, string | undefined> = {
-    weekly: process.env.NEXT_PUBLIC_WHOP_WEEKLY_PLAN,
-    monthly: process.env.NEXT_PUBLIC_WHOP_MONTHLY_PLAN,
-    yearly: process.env.NEXT_PUBLIC_WHOP_YEARLY_PLAN,
-  };
-
   const plans = [
     { key: "weekly" as const, price: t("paywall.weeklyPrice"), trial: false },
     { key: "monthly" as const, price: t("paywall.monthlyPrice"), trial: false },
@@ -1365,25 +1360,10 @@ function StepPaywall({ t, router }: { t: any; router: any }) {
   ];
 
   const handleSubscribe = async () => {
-    const planId = planIdMap[selected];
-    if (!planId || loading) return;
+    if (loading) return;
     setLoading(true);
     try {
-      const res = await fetch("/api/whop/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planId }),
-      });
-      if (res.status === 401) {
-        // Checkout needs the Clerk id — sign in, then come back here.
-        const back = window.location.pathname + window.location.search;
-        window.location.href = `/sign-in?redirect_url=${encodeURIComponent(back)}`;
-        return;
-      }
-      const data = await res.json();
-      if (data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-      }
+      if (!(await startPlanCheckout(selected))) setLoading(false);
     } catch (err) {
       console.error("Checkout error:", err);
       setLoading(false);

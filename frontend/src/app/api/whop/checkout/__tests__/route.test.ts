@@ -18,10 +18,11 @@ function req(planId = 'plan_monthly') {
   });
 }
 
-describe('POST /api/whop/checkout', () => {
+describe('POST /api/whop/checkout (NEXT_PUBLIC_CHECKOUT_MODE=whop)', () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
+    vi.stubEnv('NEXT_PUBLIC_CHECKOUT_MODE', 'whop');
     auth.mockResolvedValue({ userId: 'user_1' });
     fetchMock.mockReset();
     vi.stubGlobal('fetch', fetchMock);
@@ -32,6 +33,7 @@ describe('POST /api/whop/checkout', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.stubEnv('WHOP_API_KEY', '');
+    vi.stubEnv('NEXT_PUBLIC_CHECKOUT_MODE', '');
     vi.restoreAllMocks();
   });
 
@@ -86,5 +88,47 @@ describe('POST /api/whop/checkout', () => {
     const { checkoutUrl } = await (await POST(req())).json();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(checkoutUrl).toContain('metadata[clerk_user_id]=user_1');
+  });
+});
+
+describe('POST /api/whop/checkout (default WhatsApp mode)', () => {
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    auth.mockResolvedValue({ userId: 'user_1' });
+    fetchMock.mockReset();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubEnv('WHOP_API_KEY', 'whop_key');
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.stubEnv('WHOP_API_KEY', '');
+  });
+
+  it('still 401s a signed-out user', async () => {
+    auth.mockResolvedValue({ userId: null });
+    expect((await POST(req())).status).toBe(401);
+  });
+
+  it('returns the WhatsApp link with the plan name in checkoutUrl and never calls Whop', async () => {
+    const res = await POST(req());
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    expect(text).not.toContain('whop.com');
+    const url = new URL(JSON.parse(text).checkoutUrl);
+    expect(url.origin + url.pathname).toBe('https://wa.me/77077872210');
+    expect(url.searchParams.get('text')).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('drops the plan name when the plan id is unknown', async () => {
+    const { checkoutUrl } = await (await POST(req('plan_bogus'))).json();
+    expect(new URL(checkoutUrl).searchParams.get('text')).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster.',
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

@@ -6,11 +6,12 @@ vi.mock('@clerk/nextjs/server', () => ({
 
 import { auth } from '@clerk/nextjs/server';
 
-describe('POST /api/whop/org-checkout', () => {
+describe('POST /api/whop/org-checkout (NEXT_PUBLIC_CHECKOUT_MODE=whop)', () => {
   const originalEnv = { ...process.env };
 
   beforeEach(() => {
     vi.clearAllMocks();
+    process.env.NEXT_PUBLIC_CHECKOUT_MODE = 'whop';
     process.env.NEXT_PUBLIC_WHOP_ORG_GROWTH_MONTHLY = 'plan_growth_monthly_test';
     process.env.NEXT_PUBLIC_WHOP_ORG_STARTER_ANNUAL = 'plan_starter_annual_test';
     // Default: no API key → plain-URL fallback (asserted by the URL tests below).
@@ -165,5 +166,53 @@ describe('POST /api/whop/org-checkout', () => {
     const body = await r.json();
     expect(body.checkoutUrl).toContain('whop.com/checkout/plan_growth_monthly_test');
     expect(body.checkoutUrl).toContain('metadata[org_id]=org_abc');
+  });
+});
+
+describe('POST /api/whop/org-checkout (default WhatsApp mode)', () => {
+  const originalEnv = { ...process.env };
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    delete process.env.NEXT_PUBLIC_CHECKOUT_MODE;
+    process.env.NEXT_PUBLIC_WHOP_ORG_GROWTH_MONTHLY = 'plan_growth_monthly_test';
+    process.env.WHOP_API_KEY = 'whop_key';
+    fetchMock.mockReset();
+    vi.stubGlobal('fetch', fetchMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    process.env = { ...originalEnv };
+  });
+
+  function req(body: unknown) {
+    return new Request('http://localhost/api/whop/org-checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  it('still rejects unauthenticated requests', async () => {
+    (auth as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({ userId: null });
+    const { POST } = await import('../route');
+    const r = await POST(req({ tier: 'growth', billing_cycle: 'monthly', org_id: 'org_1' }) as never);
+    expect(r.status).toBe(401);
+  });
+
+  it('returns the school WhatsApp link in checkoutUrl without creating a Whop checkout', async () => {
+    (auth as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({ userId: 'user_xyz' });
+    const { POST } = await import('../route');
+    const r = await POST(req({ tier: 'growth', billing_cycle: 'monthly', org_id: 'org_abc' }) as never);
+    expect(r.status).toBe(200);
+    const text = await r.text();
+    expect(text).not.toContain('whop.com');
+    const { checkoutUrl } = JSON.parse(text);
+    const url = new URL(checkoutUrl);
+    expect(url.origin + url.pathname).toBe('https://wa.me/77077872210');
+    expect(url.searchParams.get('text')).toBe('Здравствуйте! Хочу подключить школу к Chesster.');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { BrandPreviewPanel } from '@/components/school-onboarding/BrandPreviewPanel';
 import { SchoolOnboardingShell } from '@/components/school-onboarding/SchoolOnboardingShell';
 import { useWizard } from '@/components/school-onboarding/WizardState';
+import { checkoutMode, schoolWhatsAppLink } from '@/lib/whatsapp-contact';
 
 export default function StepPayment() {
   const { payload, update, setStep } = useWizard();
@@ -46,6 +47,10 @@ export default function StepPayment() {
   }
 
   async function ensureOrgThenCheckout() {
+    if (checkoutMode() === 'whatsapp') {
+      window.location.href = schoolWhatsAppLink();
+      return;
+    }
     setError(null);
     setCreating(true);
     try {

@@ -4,20 +4,14 @@
  * Shared subscription plan picker for the restricted-member upgrade pages
  * (`/upgrade/expired`, `/upgrade/continue`). Weekly / monthly / yearly with the
  * yearly plan visually highlighted; one dominant CTA that checks out the
- * selected plan via the existing `/api/whop/checkout` route (same contract as
- * onboarding) and redirects to the returned Whop URL. Plan ids come from the
- * `NEXT_PUBLIC_WHOP_*` env vars, prices from the `access.upgrade` messages.
+ * selected plan via `startPlanCheckout` (WhatsApp chat by default, Whop when
+ * `NEXT_PUBLIC_CHECKOUT_MODE=whop`). Prices come from the `access.upgrade`
+ * messages.
  */
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-
-type PlanKey = 'weekly' | 'monthly' | 'yearly';
-
-const PLAN_IDS: Record<PlanKey, string | undefined> = {
-  weekly: process.env.NEXT_PUBLIC_WHOP_WEEKLY_PLAN,
-  monthly: process.env.NEXT_PUBLIC_WHOP_MONTHLY_PLAN,
-  yearly: process.env.NEXT_PUBLIC_WHOP_YEARLY_PLAN,
-};
+import { startPlanCheckout } from '@/lib/plan-checkout';
+import type { PlanKey } from '@/lib/whatsapp-contact';
 
 const PLAN_KEYS: PlanKey[] = ['weekly', 'monthly', 'yearly'];
 
@@ -27,27 +21,10 @@ export default function PlanPicker() {
   const [loading, setLoading] = useState(false);
 
   const handleSubscribe = async () => {
-    const planId = PLAN_IDS[selected];
-    if (!planId || loading) return;
+    if (loading) return;
     setLoading(true);
     try {
-      const res = await fetch('/api/whop/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId }),
-      });
-      if (res.status === 401) {
-        // Checkout needs the Clerk id — sign in, then come back here.
-        const back = window.location.pathname + window.location.search;
-        window.location.href = `/sign-in?redirect_url=${encodeURIComponent(back)}`;
-        return;
-      }
-      const data = await res.json();
-      if (data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-        return;
-      }
-      setLoading(false);
+      if (!(await startPlanCheckout(selected))) setLoading(false);
     } catch (err) {
       console.error('[upgrade] checkout error', err);
       setLoading(false);

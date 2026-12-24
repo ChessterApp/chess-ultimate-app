@@ -5,8 +5,9 @@
  *   - expired audience shows the trial headline, no contact-school block
  *   - continue audience shows the paused headline + contact-school block
  *   - plans audience (bare /upgrade) shows the generic upgrade copy
- *   - subscribing POSTs the selected plan to /api/whop/checkout and redirects
- *   - a signed-out 401 sends the user to sign-in and back
+ *   - by default subscribing opens the Chess Empire WhatsApp chat, no checkout call
+ *   - with NEXT_PUBLIC_CHECKOUT_MODE=whop, subscribing POSTs the selected plan to
+ *     /api/whop/checkout and redirects; a signed-out 401 goes to sign-in and back
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
@@ -49,13 +50,40 @@ describe('UpgradeContent', () => {
   });
 });
 
-describe('PlanPicker checkout', () => {
-  beforeEach(() => {
-    Object.defineProperty(window, 'location', {
-      value: { href: '', pathname: '/upgrade/expired', search: '?from=paywall' },
-      writable: true,
-    });
+function stubLocation() {
+  Object.defineProperty(window, 'location', {
+    value: { href: '', pathname: '/upgrade/expired', search: '?from=paywall' },
+    writable: true,
   });
+}
+
+describe('PlanPicker checkout (default WhatsApp mode)', () => {
+  beforeEach(stubLocation);
+
+  it('opens the WhatsApp chat for the selected plan without calling the checkout route', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<UpgradeContent audience="expired" />);
+    fireEvent.click(screen.getByText('upgrade.monthly'));
+    fireEvent.click(screen.getByText('upgrade.subscribe'));
+
+    await waitFor(() => expect(window.location.href).toContain('https://wa.me/77077872210'));
+    expect(window.location.href).not.toContain('whop.com');
+    expect(new URL(window.location.href).searchParams.get('text')).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('PlanPicker checkout (NEXT_PUBLIC_CHECKOUT_MODE=whop)', () => {
+  beforeEach(() => {
+    stubLocation();
+    vi.stubEnv('NEXT_PUBLIC_CHECKOUT_MODE', 'whop');
+  });
+  afterEach(() => vi.unstubAllEnvs());
 
   it('POSTs the selected (default yearly) plan and redirects to the checkout url', async () => {
     const fetchMock = vi.fn(async () => ({

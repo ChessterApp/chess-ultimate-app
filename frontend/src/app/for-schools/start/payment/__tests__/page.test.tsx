@@ -69,6 +69,61 @@ function jsonResponse(status: number, body: unknown) {
   });
 }
 
+describe('Payment page — default WhatsApp mode', () => {
+  beforeEach(() => {
+    updateMock.mockReset();
+    wizardState.payload = {
+      tier: 'starter',
+      billing_cycle: 'monthly',
+      school_name: 'Almaty Chess',
+    };
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it('pay button opens the school WhatsApp chat without creating an org or a checkout', async () => {
+    const calls: string[] = [];
+    mockFetch(async (url) => {
+      calls.push(url);
+      return jsonResponse(404, { error: 'unexpected' });
+    });
+
+    const originalLocation = window.location;
+    const hrefSetter = vi.fn();
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: {
+        ...originalLocation,
+        set href(v: string) {
+          hrefSetter(v);
+        },
+        get href() {
+          return originalLocation.href;
+        },
+      },
+    });
+
+    try {
+      render(<StepPayment />);
+      fireEvent.click(screen.getByRole('button', { name: '[payWithWhop]' }));
+
+      await waitFor(() => expect(hrefSetter).toHaveBeenCalledTimes(1));
+      const url = new URL(hrefSetter.mock.calls[0][0]);
+      expect(url.origin + url.pathname).toBe('https://wa.me/77077872210');
+      expect(url.searchParams.get('text')).toBe('Здравствуйте! Хочу подключить школу к Chesster.');
+      expect(calls).toEqual([]);
+    } finally {
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: originalLocation,
+      });
+    }
+  });
+});
+
 describe('Payment page — promo code UI', () => {
   beforeEach(() => {
     pushMock.mockReset();
@@ -211,8 +266,9 @@ describe('Payment page — promo code UI', () => {
   });
 });
 
-describe('Payment page — Whop button regression', () => {
+describe('Payment page — Whop button regression (NEXT_PUBLIC_CHECKOUT_MODE=whop)', () => {
   beforeEach(() => {
+    vi.stubEnv('NEXT_PUBLIC_CHECKOUT_MODE', 'whop');
     pushMock.mockReset();
     updateMock.mockReset();
     setStepMock.mockReset();
@@ -227,6 +283,7 @@ describe('Payment page — Whop button regression', () => {
 
   afterEach(() => {
     cleanup();
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
 

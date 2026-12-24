@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from '@clerk/nextjs/server';
 import { createWhopCheckoutUrl } from '@/lib/whop-checkout';
+import { checkoutMode, planKeyForWhopPlanId, planWhatsAppLink } from '@/lib/whatsapp-contact';
 
 const VALID_PLANS = new Set([
   process.env.NEXT_PUBLIC_WHOP_WEEKLY_PLAN,
@@ -17,6 +18,11 @@ export async function POST(req: NextRequest) {
 
   try {
     const { planId } = await req.json();
+
+    // Sales moved to WhatsApp: stale clients follow `checkoutUrl` to the chat.
+    if (checkoutMode() === 'whatsapp') {
+      return NextResponse.json({ checkoutUrl: planWhatsAppLink(planKeyForWhopPlanId(planId)) });
+    }
 
     if (!planId || !VALID_PLANS.has(planId)) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });

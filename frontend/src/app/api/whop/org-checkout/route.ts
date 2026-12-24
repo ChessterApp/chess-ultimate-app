@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { createWhopCheckoutUrl } from '@/lib/whop-checkout';
+import { checkoutMode, schoolWhatsAppLink } from '@/lib/whatsapp-contact';
 
 // PRD §6.1 — Org-level Whop checkout.
 // Mirrors the individual checkout at ../checkout/route.ts but stamps
@@ -27,6 +28,11 @@ export async function POST(req: NextRequest) {
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  // Sales moved to WhatsApp: stale clients follow `checkoutUrl` to the chat.
+  if (checkoutMode() === 'whatsapp') {
+    return NextResponse.json({ checkoutUrl: schoolWhatsAppLink() });
   }
 
   let body: {
