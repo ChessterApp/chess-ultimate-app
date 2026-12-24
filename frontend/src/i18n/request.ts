@@ -3,12 +3,11 @@ import { cookies, headers } from 'next/headers';
 
 import { substituteAppName } from '@/lib/i18n-substitute';
 import { resolveLocale } from './detect';
+import { applyOrgPrices } from './org-prices';
 
 
-async function resolveAppName(): Promise<string> {
+async function resolveAppName(slug: string | null): Promise<string> {
   try {
-    const h = await headers();
-    const slug = h.get('x-org-slug');
     if (!slug) return 'Chesster';
     const backendUrl = process.env.BACKEND_URL || 'http://localhost:5001';
     const res = await fetch(
@@ -32,8 +31,9 @@ export default getRequestConfig(async () => {
   );
 
   const rawMessages = (await import(`../../messages/${locale}.json`)).default;
-  const appName = await resolveAppName();
-  const messages = substituteAppName(rawMessages, appName);
+  const slug = headerStore.get('x-org-slug');
+  const appName = await resolveAppName(slug);
+  const messages = applyOrgPrices(substituteAppName(rawMessages, appName), slug);
 
   return {
     locale,
