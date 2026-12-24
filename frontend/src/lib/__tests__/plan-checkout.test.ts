@@ -12,7 +12,7 @@ describe('startPlanCheckout', () => {
     vi.stubGlobal('fetch', fetchMock);
     vi.stubEnv('NEXT_PUBLIC_WHOP_YEARLY_PLAN', 'plan_year');
     Object.defineProperty(window, 'location', {
-      value: { href: '', pathname: '/onboarding', search: '?step=19' },
+      value: { href: '', host: 'chesster.io', pathname: '/onboarding', search: '?step=19' },
       writable: true,
     });
   });
@@ -28,6 +28,25 @@ describe('startPlanCheckout', () => {
       `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chesster (план: Год).')}`,
     );
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('default mode on the Chess Empire host: the text names Chess Empire', async () => {
+    for (const host of ['chess-empire.chesster.io', 'staging-ce.chesster.io']) {
+      window.location.host = host;
+      expect(await startPlanCheckout('monthly')).toBe(true);
+      expect(window.location.href).toBe(
+        `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chess Empire (план: Месяц).')}`,
+      );
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('default mode with no host: Chesster', async () => {
+    window.location.host = '';
+    await startPlanCheckout('weekly');
+    expect(window.location.href).toBe(
+      `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chesster (план: Неделя).')}`,
+    );
   });
 
   it('whop mode: POSTs the plan id and follows checkoutUrl', async () => {

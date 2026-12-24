@@ -5,6 +5,8 @@
  * restores the Whop checkout.
  */
 
+import { slugFromHost } from './org-name-from-host';
+
 export type CheckoutMode = 'whatsapp' | 'whop';
 export type PlanKey = 'weekly' | 'monthly' | 'yearly';
 
@@ -26,13 +28,18 @@ export function whatsappLink(text: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-export function subscriptionMessage(plan?: PlanKey): string {
-  const label = plan ? ` (план: ${PLAN_LABELS[plan]})` : '';
-  return `Здравствуйте! Хочу оформить подписку Chesster${label}.`;
+/** Brand the subscriber sees on this host: Chess Empire on its host, else Chesster. */
+function brandForHost(host?: string | null): string {
+  return slugFromHost(host) === 'chess-empire' ? 'Chess Empire' : 'Chesster';
 }
 
-export function planWhatsAppLink(plan?: PlanKey): string {
-  return whatsappLink(subscriptionMessage(plan));
+export function subscriptionMessage(plan?: PlanKey, host?: string | null): string {
+  const label = plan ? ` (план: ${PLAN_LABELS[plan]})` : '';
+  return `Здравствуйте! Хочу оформить подписку ${brandForHost(host)}${label}.`;
+}
+
+export function planWhatsAppLink(plan?: PlanKey, host?: string | null): string {
+  return whatsappLink(subscriptionMessage(plan, host));
 }
 
 export function schoolWhatsAppLink(): string {

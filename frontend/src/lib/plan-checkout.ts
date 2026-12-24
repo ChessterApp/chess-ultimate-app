@@ -8,7 +8,7 @@ import { checkoutMode, planWhatsAppLink, type PlanKey } from '@/lib/whatsapp-con
  */
 export async function startPlanCheckout(plan: PlanKey): Promise<boolean> {
   if (checkoutMode() === 'whatsapp') {
-    window.location.href = planWhatsAppLink(plan);
+    window.location.href = planWhatsAppLink(plan, window.location.host);
     return true;
   }
 

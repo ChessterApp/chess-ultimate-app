@@ -25,6 +25,24 @@ describe('whatsapp-contact', () => {
     expect(subscriptionMessage()).toBe('Здравствуйте! Хочу оформить подписку Chesster.');
   });
 
+  it('names Chess Empire on the Chess Empire host and its staging alias', () => {
+    for (const host of ['chess-empire.chesster.io', 'staging-ce.chesster.io', 'Chess-Empire.chesster.io:443']) {
+      expect(subscriptionMessage('yearly', host)).toBe('Здравствуйте! Хочу оформить подписку Chess Empire (план: Год).');
+      expect(subscriptionMessage('weekly', host)).toBe('Здравствуйте! Хочу оформить подписку Chess Empire (план: Неделя).');
+      expect(subscriptionMessage(undefined, host)).toBe('Здравствуйте! Хочу оформить подписку Chess Empire.');
+    }
+    expect(planWhatsAppLink('monthly', 'chess-empire.chesster.io')).toBe(
+      `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chess Empire (план: Месяц).')}`,
+    );
+  });
+
+  it('keeps Chesster on the apex, localhost, other tenants and no host', () => {
+    for (const host of ['chesster.io', 'www.chesster.io', 'staging.chesster.io', 'localhost:3000', 'other-school.chesster.io', 'example.com', '', null, undefined]) {
+      expect(subscriptionMessage('yearly', host)).toBe('Здравствуйте! Хочу оформить подписку Chesster (план: Год).');
+      expect(subscriptionMessage(undefined, host)).toBe('Здравствуйте! Хочу оформить подписку Chesster.');
+    }
+  });
+
   it('builds url-encoded wa.me links', () => {
     expect(planWhatsAppLink('monthly')).toBe(
       `https://wa.me/77077872210?text=${encodeURIComponent('Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).')}`,

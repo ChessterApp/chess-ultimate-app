@@ -11,12 +11,15 @@ beforeAll(async () => {
   ({ POST } = await import('../route'));
 });
 
-function req(planId = 'plan_monthly') {
+function req(planId = 'plan_monthly', host?: string) {
   return new NextRequest('https://chesster.io/api/whop/checkout', {
     method: 'POST',
+    headers: host ? { host } : undefined,
     body: JSON.stringify({ planId }),
   });
 }
+
+const textOf = async (res: Response) => new URL((await res.json()).checkoutUrl).searchParams.get('text');
 
 describe('POST /api/whop/checkout (NEXT_PUBLIC_CHECKOUT_MODE=whop)', () => {
   const fetchMock = vi.fn();
@@ -122,6 +125,22 @@ describe('POST /api/whop/checkout (default WhatsApp mode)', () => {
       'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
     );
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('names Chess Empire when the Host header is the Chess Empire host or its staging alias', async () => {
+    for (const host of ['chess-empire.chesster.io', 'staging-ce.chesster.io']) {
+      expect(await textOf(await POST(req('plan_monthly', host)))).toBe(
+        'Здравствуйте! Хочу оформить подписку Chess Empire (план: Месяц).',
+      );
+      expect(await textOf(await POST(req('plan_bogus', host)))).toBe('Здравствуйте! Хочу оформить подписку Chess Empire.');
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('keeps Chesster for the apex Host header', async () => {
+    expect(await textOf(await POST(req('plan_monthly', 'chesster.io')))).toBe(
+      'Здравствуйте! Хочу оформить подписку Chesster (план: Месяц).',
+    );
   });
 
   it('drops the plan name when the plan id is unknown', async () => {

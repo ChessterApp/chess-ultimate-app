@@ -21,7 +21,9 @@ export async function POST(req: NextRequest) {
 
     // Sales moved to WhatsApp: stale clients follow `checkoutUrl` to the chat.
     if (checkoutMode() === 'whatsapp') {
-      return NextResponse.json({ checkoutUrl: planWhatsAppLink(planKeyForWhopPlanId(planId)) });
+      return NextResponse.json({
+        checkoutUrl: planWhatsAppLink(planKeyForWhopPlanId(planId), req.headers.get('host')),
+      });
     }
 
     if (!planId || !VALID_PLANS.has(planId)) {
