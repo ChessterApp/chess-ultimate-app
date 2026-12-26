@@ -3671,6 +3671,16 @@
       "helpMark": "Hint or solution used",
       "revealedMark": "Solution viewed",
       "panelHint": "Play the move on the board. Unlimited tries — your run score stays the same."
+    },
+    "paused": {
+      "title": "Run paused",
+      "lead": "You left mid-run. The clock stopped while you were away.",
+      "solved": "Solved",
+      "hearts": "Hearts left",
+      "timeLeft": "Time left",
+      "timeUsed": "Time used",
+      "resume": "Resume",
+      "end": "End run"
     }
   },
   "upgradeSuccess": {

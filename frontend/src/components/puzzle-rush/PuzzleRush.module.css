@@ -407,6 +407,68 @@
   text-align: center;
 }
 
+/* ── Run paused (a run left mid-way on this device) ─────────── */
+/* Hallmark · component: card · genre: playful · theme: existing Rush tokens (Chesster + Chess Empire) */
+
+.paused {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px 16px;
+  min-width: 0;
+}
+.pausedHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pausedTitle {
+  margin: 0;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--tp);
+  overflow-wrap: anywhere;
+}
+.pausedLead {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ts);
+}
+.pausedStats {
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pausedStat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  text-align: center;
+  min-width: 0;
+}
+.pausedStat dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ts);
+}
+.pausedStat dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--tp);
+  font-variant-numeric: tabular-nums;
+}
+.paused .cta {
+  margin-top: 16px;
+}
+.pausedEnd {
+  margin-top: 10px;
+  width: 100%;
+}
+
 /* ── Board ──────────────────────────────────────────────────── */
 
 .boardCol {

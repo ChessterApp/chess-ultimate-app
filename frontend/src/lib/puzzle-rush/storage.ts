@@ -41,6 +41,15 @@ export function localStore(): KeyValueStore {
   };
 }
 
+/** localStorage itself, whose writes throw on quota (paused runs need to know), or null. */
+export function rawLocalStore(): KeyValueStore | null {
+  try {
+    return local() ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Last-played mode, falling back to 5 min (§7.1). */
 export function loadLastMode(): RushMode {
   const v = read(local(), LAST_MODE_KEY);

@@ -14,6 +14,7 @@ import { hasSeenRules, loadGuestBests, loadLastMode, markRulesSeen, DEFAULT_MODE
 import type { BestsResponse, RushMode } from '@/lib/puzzle-rush/types';
 import { rushDisplay } from './fonts';
 import ModeSelect from './ModeSelect';
+import PausedCard, { pausedClockMs } from './PausedCard';
 import RulesModal from './RulesModal';
 import ResultsModal from './ResultsModal';
 import Leaderboard, { type BoardScope } from './Leaderboard';
@@ -193,6 +194,7 @@ export default function PuzzleRush() {
             startedAtMs={state.startedAtMs}
             deadlineMs={state.deadlineMs}
             running={state.phase === 'playing' || state.phase === 'countdown'}
+            frozenMs={state.resume ? pausedClockMs(state.mode, state.resume.elapsedMs) : null}
           />
           <StrikesTile strikes={state.strikes} />
         </div>
@@ -255,7 +257,9 @@ export default function PuzzleRush() {
         <section className={styles.panel}>
           <Brand />
           {tabs}
-          {tab === 'play' ? (
+          {tab === 'play' && rush.paused ? (
+            <PausedCard run={rush.paused} onResume={rush.resume} onEnd={rush.endPaused} />
+          ) : tab === 'play' ? (
             <>
               <ModeSelect selected={mode} bests={bests} onSelect={setMode} />
               <button type="button" className={styles.cta} onClick={() => startRun(mode)}>

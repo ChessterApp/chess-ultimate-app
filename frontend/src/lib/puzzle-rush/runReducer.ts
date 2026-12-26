@@ -9,6 +9,11 @@
  * starts at GO (end of the 3-2-1 countdown); timed modes end at
  * `deadlineMs = startedAtMs + mode seconds`.
  *
+ * Paused runs (§resume): `snapshotRun` stores a run as elapsed durations (never
+ * clock readings, which mean nothing after a reload). RUN_RESTORED puts it back
+ * in the countdown and GO rebases the clock, so time away is never charged;
+ * RUN_CLOSED ends it where it was left.
+ *
  * Per-puzzle pipeline (§2 S7, §3): ADVANCE (board covered, next position
  * mounted) → PUZZLE_REVEALED (pieces fade in) → SETUP_PLAYED (opponent setup
  * move, input unlocks) → USER_MOVED (verdict + badge) → [REPLY_PLAYED …] → ADVANCE.
@@ -86,6 +91,8 @@ export interface RunUiState {
   endedAtMs: number | null;
   /** Wall-clock epoch ms at GO (for the finish record). */
   startedAtWall: number | null;
+  /** A restored run's clock, applied at GO: run time used and time on the current puzzle. */
+  resume: ResumeClock | null;
   /** Local stats at run end; ranks / PB merged in when `/runs/finish` returns. */
   results: RushResults | null;
   endReason: EndReason | null;
@@ -94,11 +101,39 @@ export interface RunUiState {
   error: string | null;
 }
 
+export interface ResumeClock {
+  elapsedMs: number;
+  sinceServedMs: number;
+}
+
+/** A paused run, JSON-safe: enough to resume it offline (pack included). */
+export interface RunSnapshot extends ResumeClock {
+  mode: RushMode;
+  runId: string;
+  seed: string;
+  pack: RushPuzzle[];
+  puzzleIndex: number;
+  ply: number;
+  userMoves: string[];
+  answered: boolean;
+  stalled: boolean;
+  fen: string;
+  lastMove: [Square, Square] | null;
+  score: number;
+  strikes: number;
+  streak: number;
+  longestStreak: number;
+  highestSolved: number | null;
+  attempts: RunAttempt[];
+}
+
 export type RunAction =
   | { type: 'START_REQUESTED'; mode: RushMode }
   | { type: 'START_FAILED'; error: string }
   | { type: 'RUN_STARTED'; runId: string; seed: string; puzzles: RushPuzzle[] }
   | { type: 'PUZZLE_REVEALED' }
+  | { type: 'RUN_RESTORED'; snapshot: RunSnapshot }
+  | { type: 'RUN_CLOSED'; snapshot: RunSnapshot; now: number; wallNow: number }
   | { type: 'GO'; now: number; wallNow: number }
   | { type: 'SETUP_PLAYED' }
   | { type: 'USER_MOVED'; uci: string; now: number }
@@ -144,6 +179,7 @@ export function initialRunState(mode: RushMode): RunUiState {
     servedAtMs: null,
     endedAtMs: null,
     startedAtWall: null,
+    resume: null,
     results: null,
     endReason: null,
     outcome: null,
@@ -176,6 +212,11 @@ function mountPuzzle(state: RunUiState, puzzle: RushPuzzle): RunUiState {
     inputLocked: true,
     badge: null,
   };
+}
+
+function advance(state: RunUiState): RunUiState {
+  const next = state.pack[state.puzzle!.index + 1];
+  return next ? mountPuzzle(state, next) : { ...state, stalled: true, inputLocked: true };
 }
 
 function playSetup(state: RunUiState): RunUiState {
@@ -231,6 +272,90 @@ function endRun(state: RunUiState, reason: EndReason, endedAtMs: number): RunUiS
     endReason: reason,
     results: localResults(ended, endedAtMs),
   };
+}
+
+/** Puts the clock where a restored run left it, as of `now`. */
+function rebase(state: RunUiState, now: number, wallNow: number): RunUiState {
+  const { elapsedMs, sinceServedMs } = state.resume ?? { elapsedMs: 0, sinceServedMs: 0 };
+  const seconds = MODE_SECONDS[state.mode];
+  const startedAtMs = now - elapsedMs;
+  return {
+    ...state,
+    resume: null,
+    startedAtMs,
+    servedAtMs: now - sinceServedMs,
+    startedAtWall: wallNow - elapsedMs,
+    deadlineMs: seconds === null ? null : startedAtMs + seconds * 1000,
+  };
+}
+
+/** The run as stored while away; null outside a started run. */
+export function snapshotRun(state: RunUiState, now: number): RunSnapshot | null {
+  if ((state.phase !== 'countdown' && state.phase !== 'playing') || !state.runId || !state.seed || !state.puzzle) return null;
+  const clock: ResumeClock = state.startedAtMs === null
+    ? state.resume ?? { elapsedMs: 0, sinceServedMs: 0 }
+    : {
+        elapsedMs: Math.max(0, Math.round(now - state.startedAtMs)),
+        sinceServedMs: state.servedAtMs === null ? 0 : Math.max(0, Math.round(now - state.servedAtMs)),
+      };
+  // A pending opponent reply is stored as played.
+  const reply = state.pendingReply ? applyUci(state.fen, state.pendingReply) : null;
+  return {
+    ...clock,
+    mode: state.mode,
+    runId: state.runId,
+    seed: state.seed,
+    pack: state.pack,
+    puzzleIndex: state.puzzle.index,
+    ply: state.ply,
+    userMoves: state.userMoves,
+    answered: state.answered,
+    stalled: state.stalled,
+    fen: reply ? reply.fen : state.fen,
+    lastMove: reply ? [reply.from, reply.to] : state.lastMove,
+    score: state.score,
+    strikes: state.strikes,
+    streak: state.streak,
+    longestStreak: state.longestStreak,
+    highestSolved: state.highestSolved,
+    attempts: state.attempts,
+  };
+}
+
+/** The run's time is used up (timed modes). */
+export function snapshotTimedOut(s: RunSnapshot): boolean {
+  const seconds = MODE_SECONDS[s.mode];
+  return seconds !== null && s.elapsedMs >= seconds * 1000;
+}
+
+/** A restored run in the countdown, on the puzzle it was left on (the next one if that was answered). */
+function restoreRun(state: RunUiState, s: RunSnapshot): RunUiState {
+  const puzzle = s.pack[s.puzzleIndex];
+  const restored: RunUiState = {
+    ...initialRunState(s.mode),
+    phase: 'countdown',
+    runId: s.runId,
+    seed: s.seed,
+    pack: s.pack,
+    puzzle,
+    ply: s.ply,
+    userMoves: s.userMoves,
+    answered: s.answered,
+    stalled: s.stalled,
+    fen: s.fen,
+    lastMove: s.lastMove,
+    orientation: puzzle.color,
+    boardKey: state.boardKey + 1,
+    covered: true,
+    score: s.score,
+    strikes: s.strikes,
+    streak: s.streak,
+    longestStreak: s.longestStreak,
+    highestSolved: s.highestSolved,
+    attempts: s.attempts,
+    resume: { elapsedMs: s.elapsedMs, sinceServedMs: s.sinceServedMs },
+  };
+  return s.answered ? advance(restored) : restored;
 }
 
 function timeIsUp(state: RunUiState, now: number): boolean {
@@ -309,16 +434,23 @@ export function runReducer(state: RunUiState, action: RunAction): RunUiState {
     case 'PUZZLE_REVEALED':
       return { ...state, covered: false };
 
+    case 'RUN_RESTORED':
+      return restoreRun(state, action.snapshot);
+
+    case 'RUN_CLOSED': {
+      const run = rebase(restoreRun(state, action.snapshot), action.now, action.wallNow);
+      return timeIsUp(run, action.now) ? endRun(run, 'timeout', run.deadlineMs!) : endRun(run, 'quit', action.now);
+    }
+
     case 'GO': {
       if (state.phase !== 'countdown') return state;
-      const seconds = MODE_SECONDS[state.mode];
-      return playSetup({
-        ...state,
-        startedAtMs: action.now,
-        servedAtMs: action.now,
-        startedAtWall: action.wallNow,
-        deadlineMs: seconds === null ? null : action.now + seconds * 1000,
-      });
+      const run = rebase(state, action.now, action.wallNow);
+      // A fresh puzzle gets its setup move; a resumed one is already set up.
+      const fresh = !run.answered && run.fen === run.puzzle?.fen;
+      const started = fresh
+        ? playSetup(run)
+        : { ...run, phase: 'playing' as const, covered: false, inputLocked: run.stalled };
+      return timeIsUp(started, action.now) ? endRun(started, 'timeout', started.deadlineMs!) : started;
     }
 
     case 'SETUP_PLAYED':
@@ -343,11 +475,9 @@ export function runReducer(state: RunUiState, action: RunAction): RunUiState {
       };
     }
 
-    case 'ADVANCE': {
+    case 'ADVANCE':
       if (state.phase !== 'playing' || !state.puzzle) return state;
-      const next = state.pack[state.puzzle.index + 1];
-      return next ? mountPuzzle(state, next) : { ...state, stalled: true, inputLocked: true };
-    }
+      return advance(state);
 
     case 'PACK_EXTENDED': {
       const fresh = action.puzzles.filter((p, i) => p.index === state.pack.length + i);

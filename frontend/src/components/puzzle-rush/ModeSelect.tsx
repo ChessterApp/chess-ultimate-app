@@ -5,7 +5,7 @@ import { RUSH_MODES, type BestsResponse, type RushMode } from '@/lib/puzzle-rush
 import styles from './PuzzleRush.module.css';
 import { InfinityIcon, Timer, Zap, type LucideIcon } from 'lucide-react';
 
-const MODE_ICON: Record<RushMode, { Icon: LucideIcon; tone: string }> = {
+export const MODE_ICON: Record<RushMode, { Icon: LucideIcon; tone: string }> = {
   '3min': { Icon: Zap, tone: styles.iconAmber },
   '5min': { Icon: Timer, tone: styles.iconGreen },
   survival: { Icon: InfinityIcon, tone: styles.iconAccent },
