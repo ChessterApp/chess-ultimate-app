@@ -21,7 +21,7 @@ None. Journey runs **signed out** (`puzzle-rush.guest.spec.ts`). Needs the backe
 
 ## Driving it with Playwright
 1. `openPage('/puzzle')`. A fresh profile always gets the rules `role=dialog`: click its
-   `puzzleRush.rules.ok` button ("Got it" / "Понятно").
+   `puzzleRush.rules.close` button ("Close" / "Закрыть").
 2. Click `[data-mode="3min"]` (`button[role=radio]` inside the `tabs.play` radiogroup).
 3. Click the `puzzleRush.start` button ("Start Rush →" / "Начать →"). A ~3.75 s countdown runs,
    then the opponent's setup move `moves[0]` is applied (`square.last-move` appears).

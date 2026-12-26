@@ -7,6 +7,7 @@ proves it works, side effects and the read-only rule, and known noise.
 | Feature | Route | Signed in | Journey |
 |---|---|---|---|
 | [puzzle-rush](puzzle-rush.md) | `/puzzle` (also `/games/puzzlerush`) | no | `puzzle-rush.guest.spec.ts` |
+| [puzzle-rush-resume](puzzle-rush-resume.md) | `/games/puzzlerush` | no | `puzzle-rush-resume.guest.spec.ts` |
 | [play-vs-bot](play-vs-bot.md) | `/play` | e2e-bot | `play-vs-bot.bot.spec.ts` |
 | [tug-of-war](tug-of-war.md) | `/games/tug-of-war` | no | `tug-of-war.guest.spec.ts` |
 | [learn-course](learn-course.md) | `/learn` → `/learn/<course>` → `/learn/<course>/<lesson>` | e2e-bot | `learn-course.bot.spec.ts` |

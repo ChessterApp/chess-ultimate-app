@@ -149,6 +149,7 @@ read-only rule, and known noise.
 | Feature | Journey | Signed in |
 |---|---|---|
 | [puzzle-rush](features/puzzle-rush.md) | start a rush, solve the first puzzle, score/grid/timer react | no |
+| [puzzle-rush-resume](features/puzzle-rush-resume.md) | solve 2, leave via app nav and via reload, "Run paused" card, resume (same score/hearts/position/time), finish | no |
 | [play-vs-bot](features/play-vs-bot.md) | pick a bot, e2-e4, bot replies, abandon | e2e-bot |
 | [tug-of-war](features/tug-of-war.md) | You vs Chesster, solve one puzzle, rope moves | no |
 | [learn-course](features/learn-course.md) | first course → first lesson renders | e2e-bot |

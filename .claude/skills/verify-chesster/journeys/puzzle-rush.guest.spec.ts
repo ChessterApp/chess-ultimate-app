@@ -18,7 +18,7 @@ test('puzzle rush: start a run, solve the first puzzle, tiles react', async ({ p
     await openPage(page, '/puzzle');
     await expectStyled(page);
     // A fresh browser always gets the rules dialog on first visit.
-    await page.getByRole('dialog').getByRole('button', { name: inAnyLocale((m) => m.puzzleRush.rules.ok) }).click();
+    await page.getByRole('dialog').getByRole('button', { name: inAnyLocale((m) => m.puzzleRush.rules.close) }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('[data-mode="3min"]')).toBeVisible();
   });
