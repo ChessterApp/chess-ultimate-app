@@ -56,7 +56,7 @@ export default function PausedCard({ run, onResume, onEnd }: Props) {
         ))}
       </dl>
       <button type="button" className={styles.cta} onClick={onResume}>
-        <Play size="0.9em" fill="currentColor" aria-hidden style={{ verticalAlign: '-0.1em', marginRight: 8 }} />
+        <Play size="0.9em" fill="currentColor" aria-hidden style={{ display: 'inline-block', verticalAlign: '-0.1em', marginRight: 8 }} />
         {t('paused.resume')}
       </button>
       <button type="button" className={`${styles.ghostButton} ${styles.pausedEnd}`} onClick={onEnd}>
