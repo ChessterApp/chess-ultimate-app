@@ -119,3 +119,27 @@ describe('sw.js RSC / prefetch requests', () => {
     expect(sw.cache.put).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('sw.js subscription status', () => {
+  const STATUS_URL = 'https://chesster.io/api/subscription/status';
+
+  it('never answers a dropped connection with a saved copy', async () => {
+    const sw = loadSw({ cached: new Response('{"active":false}', { status: 200 }), responses: [] });
+    sw.fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await expect(sw.request(STATUS_URL)).rejects.toThrow('Failed to fetch');
+  });
+
+  it('passes the live answer through without saving it', async () => {
+    const sw = loadSw({ responses: [new Response('{"active":true}', { status: 200 })] });
+    const res = await sw.request(STATUS_URL);
+    expect(await res.json()).toEqual({ active: true });
+    expect(sw.cache.put).not.toHaveBeenCalled();
+  });
+
+  it('still serves other API routes from the saved copy when offline', async () => {
+    const sw = loadSw({ cached: new Response('[]', { status: 200 }), responses: [] });
+    sw.fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    const res = await sw.request('https://chesster.io/api/courses');
+    expect(await res.text()).toBe('[]');
+  });
+});

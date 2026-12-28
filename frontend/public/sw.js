@@ -165,6 +165,12 @@ function isAiChatStream(url) {
   return url.pathname.startsWith('/api/chat/stream');
 }
 
+// Premium check. A saved copy may predate a purchase or extension, and would
+// put a paying user behind the paywall whenever the connection drops.
+function isSubscriptionStatus(url) {
+  return url.pathname === '/api/subscription/status';
+}
+
 function isFlaskApi(url) {
   return url.pathname.startsWith('/api/');
 }
@@ -206,6 +212,13 @@ self.addEventListener('fetch', (event) => {
 
   // 1. AI chat streaming → Network-Only (real-time SSE)
   if (isAiChatStream(url)) {
+    networkOnly(event);
+    return;
+  }
+
+  // 1b. Subscription status → Network-Only. A failed check must reach
+  //     useSubscription, which retries it, instead of an old saved answer.
+  if (isSubscriptionStatus(url)) {
     networkOnly(event);
     return;
   }
