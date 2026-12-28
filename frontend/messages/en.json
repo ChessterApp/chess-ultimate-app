@@ -1635,6 +1635,11 @@
     "plansClose": "Close",
     "plansFootnote": "Cancel anytime."
   },
+  "subscriptionCheck": {
+    "title": "Couldn't check your subscription",
+    "description": "Check your connection and try again.",
+    "tryAgain": "Try again"
+  },
   "scoresheet": {
     "uploadTitle": "Upload Scoresheet Images",
     "uploadSubtitle": "Drag & drop or click to upload (max 2 images)",

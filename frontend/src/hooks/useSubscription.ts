@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useAuth } from '@clerk/nextjs';
 import { LOCAL_FIRST_SUBSCRIPTION } from '@/lib/feature-flags';
 import { useQuery } from '@powersync/react';
@@ -21,6 +21,13 @@ export interface SubscriptionState {
   plan: string | null;
   status: string | null;
   trialEnd: string | null;
+  /**
+   * The check failed and its automatic retries ran out: we don't know. Show
+   * "couldn't check your subscription" with `retry`, never the paywall.
+   */
+  error?: boolean;
+  /** Check again now (the "Try again" button). */
+  retry?: () => void;
 }
 
 const SubscriptionContext = createContext<SubscriptionState>({
@@ -84,14 +91,23 @@ function useSubscriptionPowerSync(isLoaded: boolean | undefined, userId: string 
 const LOADING: SubscriptionState = { loading: true, active: false, plan: null, status: null, trialEnd: null };
 const INACTIVE: SubscriptionState = { loading: false, active: false, plan: null, status: null, trialEnd: null };
 
+/** Waits before each automatic re-check of a failed lookup (bounded: then "Try again"). */
+export const SUBSCRIPTION_RETRY_DELAYS_MS: readonly number[] = [1_000, 3_000, 9_000];
+
 /**
  * Legacy fetch-based subscription fetch, through the client data cache
  * (`subscription/status`, invalidated on checkout return).
  *
- * Until Clerk has loaded, and until /api/subscription/status has answered for
- * the current user, it is `loading` — never "inactive", which would flash the
- * paywall at premium users (2026-10-14). Display only: access is enforced
- * server-side.
+ * Only a real answer can show the paywall (display only: access is enforced
+ * server-side):
+ *  - until Clerk has loaded and the route has answered for this user it is
+ *    `loading` — never "inactive" (paywall flash at premium users, 2026-10-14);
+ *  - a cached "inactive" that was already stale when this mounted (restored
+ *    after a reload, or invalidated on checkout return) is `loading` while it
+ *    is refreshed — it may predate a purchase;
+ *  - a failed check (401 while the session settles, 5xx, network) is retried
+ *    with backoff while showing `loading`, then becomes `error` with `retry`;
+ *  - a known "active" answer stays active through a later failed check.
  */
 function useSubscriptionLegacy(
   isLoaded: boolean | undefined,
@@ -99,22 +115,62 @@ function useSubscriptionLegacy(
   userId: string | null | undefined,
 ): SubscriptionState {
   const signedIn = !!(isLoaded && isSignedIn && userId);
-  const { data, error } = useQueryDef(
-    signedIn ? subscriptionStatusQuery<SubscriptionStatusResponse>() : null,
-  );
+  const def = signedIn ? subscriptionStatusQuery<SubscriptionStatusResponse>() : null;
+  const { data, error, isValidating, updatedAt, refetch } = useQueryDef(def);
+  // Automatic re-checks used since the last good answer.
+  const [retries, setRetries] = useState(0);
+  // An answer already stale when this mounted (e.g. restored from
+  // sessionStorage after a reload) waits for its refresh.
+  const [mountedAt] = useState(() => Date.now());
+  const failed = error !== undefined;
+
+  // A good answer resets the budget for the next failure.
+  const [wasFailed, setWasFailed] = useState(failed);
+  if (wasFailed !== failed) {
+    setWasFailed(failed);
+    if (!failed) setRetries(0);
+  }
+
+  useEffect(() => {
+    if (!signedIn || !failed || isValidating || retries >= SUBSCRIPTION_RETRY_DELAYS_MS.length) return;
+    const timer = setTimeout(() => {
+      setRetries((n) => n + 1);
+      void refetch();
+    }, SUBSCRIPTION_RETRY_DELAYS_MS[retries]);
+    return () => clearTimeout(timer);
+  }, [signedIn, failed, isValidating, retries, refetch]);
+
+  const retry = useCallback(() => {
+    setRetries(0);
+    void refetch();
+  }, [refetch]);
 
   if (!isLoaded) return LOADING;
   if (!signedIn) return INACTIVE;
-  if (data) {
+  if (data?.active) {
     return {
       loading: false,
-      active: data.active || false,
+      active: true,
       plan: data.plan || null,
       status: data.status || null,
       trialEnd: data.trialEnd || null,
     };
   }
-  return error ? INACTIVE : LOADING;
+  if (failed) {
+    return retries < SUBSCRIPTION_RETRY_DELAYS_MS.length || isValidating
+      ? LOADING
+      : { ...INACTIVE, error: true, retry };
+  }
+  if (!data) return LOADING;
+  const stale = updatedAt === 0 || mountedAt - updatedAt >= (def?.staleTime ?? 0);
+  if (stale) return LOADING;
+  return {
+    loading: false,
+    active: false,
+    plan: data.plan || null,
+    status: data.status || null,
+    trialEnd: data.trialEnd || null,
+  };
 }
 
 export function useSubscriptionFetch(): SubscriptionState {

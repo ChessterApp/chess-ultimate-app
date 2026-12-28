@@ -116,6 +116,20 @@ vi.mock('@/lib/learn-ceiling-server', () => ({
   loadInAppProgress: () => loadInAppProgress(),
 }));
 
+// Personal subscription: none by default; `throws` = the lookup failed even after its retry.
+const subStore: { active: boolean; plan: string | null; throws: boolean } = {
+  active: false,
+  plan: null,
+  throws: false,
+};
+const getPersonalSubscription = vi.fn(async () => {
+  if (subStore.throws) throw new Error('subscriptions read failed');
+  return { active: subStore.active, plan: subStore.plan, status: subStore.active ? 'active' : 'none', currentPeriodEnd: null };
+});
+vi.mock('@/lib/personal-subscription', () => ({
+  getPersonalSubscription: () => getPersonalSubscription(),
+}));
+
 import { loadEmpireHomeData, toEmpireHomeJson } from '../empire-home-data';
 
 beforeEach(() => {
@@ -124,6 +138,9 @@ beforeEach(() => {
   memberStore.studentId = 'stu-1';
   memberStore.source = 'chess_empire';
   memberStore.throws = false;
+  subStore.active = false;
+  subStore.plan = null;
+  subStore.throws = false;
   standingsStore.current = null;
   vi.clearAllMocks();
 });
@@ -338,5 +355,69 @@ describe('loadEmpireHomeData — Online-branch in-app progress', () => {
   it('toEmpireHomeJson sends inAppProgress: null for branch students', async () => {
     const json = toEmpireHomeJson(await loadEmpireHomeData('org-1', 'user-1'));
     expect(json.inAppProgress).toBeNull();
+  });
+});
+
+describe('loadEmpireHomeData — a personal subscription lifts a paused link', () => {
+  it.each(['frozen', 'expired'])('%s online-trial link + active plan → kind online', async (state) => {
+    memberStore.state = state;
+    memberStore.source = 'online';
+    subStore.active = true;
+    subStore.plan = 'vip';
+    expect(await loadEmpireHomeData('org-1', 'user-1')).toEqual({ kind: 'online' });
+  });
+
+  it.each(['frozen', 'expired'])('%s chess_empire student + active plan → the normal student home', async (state) => {
+    memberStore.state = state;
+    subStore.active = true;
+    const data = await loadEmpireHomeData('org-1', 'user-1');
+    expect(data.kind).toBe('student');
+    expect(getStudentProfile).toHaveBeenCalledWith('stu-1');
+  });
+
+  it('frozen chess_empire coach + active plan → the coach home', async () => {
+    memberStore.state = 'frozen';
+    memberStore.role = 'coach';
+    subStore.active = true;
+    const data = await loadEmpireHomeData('org-1', 'user-1');
+    expect(data.kind).toBe('coach');
+  });
+
+  it.each(['frozen', 'expired'])('%s + active plan whose CE profile fails → standard app, never the paused hub', async (state) => {
+    memberStore.state = state;
+    subStore.active = true;
+    getStudentProfile.mockRejectedValueOnce(new Error('profile 500'));
+    expect(await loadEmpireHomeData('org-1', 'user-1')).toEqual({ kind: 'online' });
+  });
+
+  it('frozen + active plan with no studentId → standard app, never the paused hub', async () => {
+    memberStore.state = 'frozen';
+    memberStore.studentId = null;
+    subStore.active = true;
+    expect(await loadEmpireHomeData('org-1', 'user-1')).toEqual({ kind: 'online' });
+  });
+
+  it.each([
+    ['frozen', 'online'],
+    ['frozen', 'chess_empire'],
+    ['expired', 'online'],
+    ['expired', 'chess_empire'],
+  ])('%s %s link without a plan stays restricted', async (state, source) => {
+    memberStore.state = state;
+    memberStore.source = source;
+    expect(await loadEmpireHomeData('org-1', 'user-1')).toEqual({ kind: state });
+    expect(getPersonalSubscription).toHaveBeenCalled();
+    expect(getStudentProfile).not.toHaveBeenCalled();
+  });
+
+  it.each(['frozen', 'expired'])('%s link whose subscription lookup fails stays restricted', async (state) => {
+    memberStore.state = state;
+    subStore.throws = true;
+    expect(await loadEmpireHomeData('org-1', 'user-1')).toEqual({ kind: state });
+  });
+
+  it('never looks up the subscription for an unpaused link', async () => {
+    await loadEmpireHomeData('org-1', 'user-1');
+    expect(getPersonalSubscription).not.toHaveBeenCalled();
   });
 });

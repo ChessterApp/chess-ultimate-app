@@ -180,8 +180,8 @@ export const puzzleRushBestsQuery = <T>(load: () => Promise<T>): QueryDef<T> => 
  */
 export const subscriptionStatusQuery = <T>(): QueryDef<T> => ({
   key: 'subscription/status',
-  // A failed lookup (non-2xx, or the route's `{active:false, error}` body)
-  // throws so it never replaces a good answer in the cache.
+  // A failed lookup (401 / 5xx, or an `error` body) throws so it never
+  // replaces a good answer in the cache; useSubscription retries it.
   fetcher: async () => {
     const res = await fetch('/api/subscription/status')
     if (!res.ok) throw new HttpError(res.status)

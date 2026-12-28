@@ -43,8 +43,21 @@ async function loadMembershipContext(userId: string): Promise<MembershipContext>
   if (state !== 'frozen' && state !== 'expired') {
     return { state, personalSubActive: false };
   }
-  const sub = await getPersonalSubscription(userId);
-  return { state, personalSubActive: sub.active };
+  return { state, personalSubActive: await personalSubActiveOrFalse(userId) };
+}
+
+/**
+ * Whether a paused member's personal subscription lifts the pause. A lookup
+ * that fails even after its retry is "no override": the member stays
+ * restricted (never more permissive than the link) and, being paused, is not
+ * cached — the next request asks again.
+ */
+export async function personalSubActiveOrFalse(userId: string): Promise<boolean> {
+  try {
+    return (await getPersonalSubscription(userId)).active;
+  } catch {
+    return false;
+  }
 }
 
 const isPausedState = (state: MembershipState | null) =>

@@ -57,7 +57,11 @@ vi.mock('next/navigation', () => ({
   redirect: (url: string) => redirectMock(url),
 }));
 
-import { resolveAccessPolicy, resolveMembershipContext } from '../access-membership';
+import {
+  personalSubActiveOrFalse,
+  resolveAccessPolicy,
+  resolveMembershipContext,
+} from '../access-membership';
 import { invalidateAccessCache, ACCESS_CACHE_TTL_S } from '../access-cache';
 import { requireAccess } from '../require-access';
 
@@ -170,6 +174,28 @@ describe('per-user access cache', () => {
     expect(await resolveMembershipContext()).toEqual({ state: 'frozen', personalSubActive: true });
     await resolveMembershipContext();
     expect(subLookup).toHaveBeenCalledTimes(1);
+  });
+
+  it('a paused member whose subscription lookup fails stays restricted and is not cached', async () => {
+    memberStates.user_a = 'expired';
+    subLookup.mockRejectedValue(new Error('subscriptions read failed twice'));
+    for (const fresh of [false, true]) {
+      const policy = await resolveAccessPolicy({ fresh });
+      expect(policy.mode).toBe('restricted');
+      expect(policy.reason).toBe('expired');
+    }
+    await requireAccess('/play');
+    expect(redirectMock).toHaveBeenCalledWith('/paused');
+    // Never cached: the lookup recovering lifts the pause on the next request.
+    subLookup.mockResolvedValue({ active: true });
+    expect((await resolveAccessPolicy()).mode).toBe('full');
+  });
+
+  it('personalSubActiveOrFalse: the plan when known, false when the lookup fails', async () => {
+    subLookup.mockResolvedValueOnce({ active: true });
+    expect(await personalSubActiveOrFalse('user_a')).toBe(true);
+    subLookup.mockRejectedValueOnce(new Error('lookup failed'));
+    expect(await personalSubActiveOrFalse('user_a')).toBe(false);
   });
 
   it('signed-out callers get full access without touching the cache', async () => {

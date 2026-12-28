@@ -48,6 +48,16 @@ vi.mock('@/lib/chess-empire-member', () => ({
   })),
 }));
 
+const subStore = { active: false };
+vi.mock('@/lib/personal-subscription', () => ({
+  getPersonalSubscription: vi.fn(async () => ({
+    active: subStore.active,
+    plan: subStore.active ? 'vip' : null,
+    status: subStore.active ? 'active' : 'none',
+    currentPeriodEnd: null,
+  })),
+}));
+
 // Server-side pending auto-claim is a no-op in these render tests.
 vi.mock('@/lib/pending-registration', () => ({
   autoClaimPendingCookie: vi.fn(async () => false),
@@ -135,6 +145,7 @@ beforeEach(() => {
   memberStore.role = 'coach';
   memberStore.studentId = 'coach-uuid';
   memberStore.source = 'chess_empire';
+  subStore.active = false;
   getStudentProfile.mockClear();
   getCoachProfile.mockClear();
 });
@@ -238,6 +249,41 @@ describe('renderEmpireHomepage — coach path', () => {
     expect(getByTestId('empire-tournament-cta')).toBeTruthy();
     // Online members have no CE roster profile — never the personalized home.
     expect(queryByTestId('empire-home')).toBeNull();
+  });
+});
+
+describe('renderEmpireHomepage — subscribers on a paused link (VIP report, 2026-12-28)', () => {
+  it('expired online trial + active plan → the standard app, not "trial ended"', async () => {
+    memberStore.state = 'expired';
+    memberStore.role = 'student';
+    memberStore.studentId = 'stu-online';
+    memberStore.source = 'online';
+    subStore.active = true;
+    const result = await renderEmpireHomepage('org-1');
+    expect(result.status).toBe('ok');
+    const { getByTestId, queryByTestId } = render(nodeOf(result));
+    expect(getByTestId('chesster-dashboard')).toBeTruthy();
+    expect(queryByTestId('frozen-notice')).toBeNull();
+  });
+
+  it('frozen school student + active plan → their student home, not "paused"', async () => {
+    memberStore.state = 'frozen';
+    memberStore.role = 'student';
+    memberStore.studentId = 'stu-frozen';
+    subStore.active = true;
+    const result = await renderEmpireHomepage('org-1');
+    expect(result.status).toBe('ok');
+    const { getByTestId, queryByTestId } = render(nodeOf(result));
+    expect(getByTestId('empire-home').dataset.state).toBe('verified');
+    expect(queryByTestId('frozen-notice')).toBeNull();
+  });
+
+  it('expired online trial without a plan still shows the restricted hub', async () => {
+    memberStore.state = 'expired';
+    memberStore.source = 'online';
+    const result = await renderEmpireHomepage('org-1');
+    const { getByTestId } = render(nodeOf(result));
+    expect(getByTestId('frozen-notice').dataset.reason).toBe('expired');
   });
 });
 

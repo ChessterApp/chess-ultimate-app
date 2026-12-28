@@ -22,6 +22,8 @@ const h = vi.hoisted(() => ({
   back: vi.fn(),
   active: false,
   loading: false,
+  error: false,
+  retry: vi.fn(),
   orgSlug: null as string | null,
 }));
 const ru = applyPriceList(rawRu, 'usd');
@@ -30,7 +32,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: h.push, back: h.ba
 vi.mock('next/image', () => ({ default: (p: { alt: string }) => <img alt={p.alt} /> }));
 vi.mock('@clerk/nextjs', () => ({ useAuth: () => ({ isLoaded: true, isSignedIn: true }) }));
 vi.mock('@/hooks/useSubscription', () => ({
-  useSubscription: () => ({ active: h.active, loading: h.loading }),
+  useSubscription: () => ({ active: h.active, loading: h.loading, error: h.error, retry: h.retry }),
 }));
 vi.mock('@/contexts/OrganizationContext', () => ({
   useOrganization: () => ({ org: h.orgSlug ? { slug: h.orgSlug } : null }),
@@ -52,6 +54,8 @@ beforeEach(() => {
   h.back.mockClear();
   h.active = false;
   h.loading = false;
+  h.error = false;
+  h.retry.mockClear();
   h.orgSlug = null;
 });
 afterEach(cleanup);
@@ -128,5 +132,16 @@ describe('Wheel page on chess-empire.chesster.io', () => {
     h.orgSlug = 'some-other-school';
     renderPage();
     expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+});
+
+describe('Wheel page when the subscription check failed', () => {
+  it('shows "couldn\'t check / Try again" instead of the plans sheet', () => {
+    h.error = true;
+    renderPage();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByText('wheel-game')).toBeNull();
+    fireEvent.click(screen.getByText('Попробовать снова'));
+    expect(h.retry).toHaveBeenCalledTimes(1);
   });
 });

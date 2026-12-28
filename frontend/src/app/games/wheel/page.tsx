@@ -8,6 +8,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { useOrganization } from '@/contexts/OrganizationContext';
 import LoadingScreen from '@/components/LoadingScreen';
 import PlansSheet from '@/components/access/PlansSheet';
+import SubscriptionCheckFailed from '@/components/access/SubscriptionCheckFailed';
 import WheelGame from '@/components/wheel/WheelGame';
 
 export default function WheelPage() {
@@ -32,6 +33,14 @@ export default function WheelPage() {
 
   if (!isSignedIn) {
     return null; // Will redirect via useEffect
+  }
+
+  if (!isFree && subscription.error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <SubscriptionCheckFailed onRetry={subscription.retry} />
+      </div>
+    );
   }
 
   if (!isFree && !subscription.active) {

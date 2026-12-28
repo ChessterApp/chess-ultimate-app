@@ -15,6 +15,9 @@ export default function CoachToggle({ isCoachMode, onToggle }: CoachToggleProps)
   const t = useTranslations('coach');
   const subscription = useSubscription();
   const isPremium = subscription.active;
+  // Only a real "no plan" answer may say "upgrade"; while checking (or when
+  // the check failed) the toggle is just unavailable.
+  const known = !subscription.loading && !subscription.error;
 
   if (!isPremium) {
     return (
@@ -26,9 +29,9 @@ export default function CoachToggle({ isCoachMode, onToggle }: CoachToggleProps)
           <GraduationCap className="h-3.5 w-3.5" aria-hidden />
           <span>{t('coach')}</span>
         </button>
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+        {known && <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
           {t('upgradeTooltip')}
-        </div>
+        </div>}
       </div>
     );
   }

@@ -7,6 +7,7 @@ import { useAuth } from '@clerk/nextjs';
 import { useTranslations } from 'next-intl';
 import { Crown } from 'lucide-react';
 import PlansSheet from '@/components/access/PlansSheet';
+import SubscriptionCheckFailed from '@/components/access/SubscriptionCheckFailed';
 
 /**
  * The premium paywall. With `children` (the feature, or a preview of it) the
@@ -16,7 +17,7 @@ import PlansSheet from '@/components/access/PlansSheet';
  * Without children it is a full-screen prompt and "Maybe later" goes back.
  */
 export default function UpgradePrompt({ feature, children }: { feature?: string; children?: ReactNode }) {
-  const { active, loading } = useSubscription();
+  const { active, loading, error, retry } = useSubscription();
   const { isSignedIn } = useAuth();
   const router = useRouter();
   const t = useTranslations('upgradePrompt');
@@ -25,6 +26,21 @@ export default function UpgradePrompt({ feature, children }: { feature?: string;
   const [dismissed, setDismissed] = useState(false);
 
   if (loading || active) return null;
+
+  // The check failed: we don't know the plan, so never ask to pay — offer to
+  // check again where the paywall would have been.
+  if (error) {
+    return (
+      <div className={children ? 'relative' : undefined}>
+        {children && <div inert>{children}</div>}
+        <div
+          className={`${children ? 'absolute z-10' : 'fixed z-50'} inset-0 bg-black/60 flex items-center justify-center p-4`}
+        >
+          <SubscriptionCheckFailed onRetry={retry} />
+        </div>
+      </div>
+    );
+  }
 
   // Plans open in place, like the wheel — `/upgrade/continue` is the paused
   // school-member page and is wrong (and was reported blank) for everyone else.

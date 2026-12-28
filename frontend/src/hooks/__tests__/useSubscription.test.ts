@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 
 // ─── Mocks ───────────────────────────────
@@ -42,7 +42,8 @@ global.fetch = vi.fn().mockImplementation(() =>
   })
 ) as any;
 
-import { useSubscriptionFetch } from '../useSubscription';
+import { useSubscriptionFetch, SUBSCRIPTION_RETRY_DELAYS_MS } from '../useSubscription';
+import { __resetQueryCacheForTests } from '@/lib/cache/queryCache';
 
 // ─── Tests ───────────────────────────────
 
@@ -94,16 +95,16 @@ describe('useSubscription', () => {
       expect(result.current.plan).toBeNull();
     });
 
-    it('should handle fetch errors gracefully', async () => {
+    // A failed check is retried, then reported as an error — never as "free"
+    // (see 'legacy mode — failed checks' below).
+    it('should handle fetch errors without reporting inactive', async () => {
       (global.fetch as any).mockImplementationOnce(() => Promise.reject(new Error('Network error')));
 
       const { result } = renderHook(() => useSubscriptionFetch());
+      await act(async () => {});
 
-      await waitFor(() => {
-        expect(result.current.loading).toBe(false);
-      });
-
-      expect(result.current.active).toBe(false);
+      expect(result.current.loading).toBe(true);
+      expect(result.current.error).toBeFalsy();
     });
   });
 
@@ -303,6 +304,157 @@ describe('useSubscription', () => {
       expect(result.current.loading).toBe(false);
       expect(result.current.active).toBe(false);
     });
+  });
+});
+
+describe('useSubscription legacy mode — failed checks never show the paywall (VIP report, 2026-12-28)', () => {
+  const defaultFetch = (global.fetch as any).getMockImplementation();
+  const json = (body: unknown, status = 200) =>
+    Promise.resolve({ ok: status < 400, status, json: () => Promise.resolve(body) });
+  const ACTIVE = { active: true, plan: 'vip', status: 'active' };
+  const FREE = { active: false, plan: null, status: 'none' };
+  const TOTAL_RETRY_MS = SUBSCRIPTION_RETRY_DELAYS_MS.reduce((a, b) => a + b, 0);
+  /** The paywall shows on exactly this state. */
+  const paywalled = (s: { loading: boolean; active: boolean; error?: boolean }) =>
+    !s.loading && !s.active && !s.error;
+
+  const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+
+  function renderRecorded() {
+    const seen: Array<{ loading: boolean; active: boolean; error?: boolean }> = [];
+    const hook = renderHook(() => {
+      const s = useSubscriptionFetch();
+      seen.push({ loading: s.loading, active: s.active, error: s.error });
+      return s;
+    });
+    return { ...hook, seen };
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-28T10:00:00Z'));
+    __resetQueryCacheForTests();
+    sessionStorage.clear();
+    (global.fetch as any).mockClear();
+    mockLocalFirstSubscription = false;
+    mockIsLoaded.mockReturnValue(true);
+    mockIsSignedIn.mockReturnValue(true);
+    mockUserId.mockReturnValue('user-123');
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    (global.fetch as any).mockImplementation(defaultFetch);
+  });
+
+  it('retries a failed check with backoff while showing loading, then recovers', async () => {
+    const fetchMock = global.fetch as any;
+    fetchMock
+      .mockImplementationOnce(() => json({ error: 'not_authenticated' }, 401))
+      .mockImplementationOnce(() => json({ error: 'lookup_failed' }, 503))
+      .mockImplementation(() => json(ACTIVE));
+
+    const { result, seen } = renderRecorded();
+    await advance(0);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(result.current.loading).toBe(true);
+
+    await advance(SUBSCRIPTION_RETRY_DELAYS_MS[0]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(result.current.loading).toBe(true);
+
+    await advance(SUBSCRIPTION_RETRY_DELAYS_MS[1]);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(result.current).toMatchObject({ loading: false, active: true, plan: 'vip' });
+    expect(seen.some(paywalled)).toBe(false);
+  });
+
+  it('retries are bounded: then "couldn\'t check" with Try again, never the paywall', async () => {
+    const fetchMock = global.fetch as any;
+    fetchMock.mockImplementation(() => json({ error: 'lookup_failed' }, 503));
+
+    const { result, seen } = renderRecorded();
+    await advance(0);
+    await advance(TOTAL_RETRY_MS);
+    expect(fetchMock).toHaveBeenCalledTimes(1 + SUBSCRIPTION_RETRY_DELAYS_MS.length);
+    expect(result.current).toMatchObject({ loading: false, active: false, error: true });
+    expect(typeof result.current.retry).toBe('function');
+
+    // No more automatic checks once retries ran out.
+    await advance(60_000);
+    expect(fetchMock).toHaveBeenCalledTimes(1 + SUBSCRIPTION_RETRY_DELAYS_MS.length);
+    expect(seen.some(paywalled)).toBe(false);
+
+    // Try again → a real answer.
+    fetchMock.mockImplementation(() => json(ACTIVE));
+    await act(async () => { result.current.retry?.(); });
+    await advance(0);
+    expect(result.current).toMatchObject({ loading: false, active: true });
+    expect(result.current.error).toBeFalsy();
+  });
+
+  it('a genuine free user still gets the paywall state', async () => {
+    (global.fetch as any).mockImplementation(() => json(FREE));
+    const { result } = renderRecorded();
+    await advance(0);
+    expect(result.current).toMatchObject({ loading: false, active: false });
+    expect(result.current.error).toBeFalsy();
+  });
+
+  it('a known active answer survives a later failed check', async () => {
+    const fetchMock = global.fetch as any;
+    fetchMock.mockImplementation(() => json(ACTIVE));
+    const first = renderRecorded();
+    await advance(0);
+    expect(first.result.current.active).toBe(true);
+    first.unmount();
+
+    vi.setSystemTime(Date.now() + 61_000); // stale → the next mount re-checks
+    fetchMock.mockImplementation(() => json({ error: 'lookup_failed' }, 503));
+    const second = renderRecorded();
+    await advance(0);
+    await advance(TOTAL_RETRY_MS);
+    expect(fetchMock.mock.calls.length).toBeGreaterThan(1);
+    expect(second.seen.every((s) => s.active)).toBe(true);
+    expect(second.result.current).toMatchObject({ loading: false, active: true });
+  });
+
+  it('an already-stale cached "inactive" does not flash the paywall while it is refreshed', async () => {
+    const fetchMock = global.fetch as any;
+    fetchMock.mockImplementation(() => json(FREE));
+    const first = renderRecorded();
+    await advance(0);
+    expect(paywalled(first.result.current)).toBe(true);
+    first.unmount();
+
+    // A minute later (they bought a plan meanwhile) the cached "inactive" is stale.
+    vi.setSystemTime(Date.now() + 61_000);
+    let answer: (v: unknown) => void = () => {};
+    fetchMock.mockImplementation(() => new Promise((resolve) => { answer = resolve; }));
+    const second = renderRecorded();
+    await advance(0);
+    expect(second.result.current.loading).toBe(true);
+
+    await act(async () => { answer(await json(ACTIVE)); });
+    await advance(0);
+    expect(second.result.current).toMatchObject({ loading: false, active: true });
+    expect(second.seen.some(paywalled)).toBe(false);
+  });
+
+  it('a stale cached "inactive" whose refresh fails never shows the paywall', async () => {
+    const fetchMock = global.fetch as any;
+    fetchMock.mockImplementation(() => json(FREE));
+    const first = renderRecorded();
+    await advance(0);
+    first.unmount();
+
+    vi.setSystemTime(Date.now() + 61_000);
+    fetchMock.mockImplementation(() => json({ error: 'lookup_failed' }, 503));
+    const second = renderRecorded();
+    await advance(0);
+    await advance(TOTAL_RETRY_MS);
+    expect(second.seen.some(paywalled)).toBe(false);
+    expect(second.result.current.error).toBe(true);
   });
 });
 

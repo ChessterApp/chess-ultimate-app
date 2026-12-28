@@ -10,21 +10,26 @@ import { getPersonalSubscription } from '@/lib/personal-subscription';
  * is initialized lazily inside the helper, so this route no longer risks the
  * module-level init crash that forced the previous "everyone is premium" stub.
  *
- *  - Not authenticated → { active:false, plan:null, reason:'not_authenticated' }
- *  - Active row        → { active:true, plan, status, currentPeriodEnd }
- *  - No row / inactive → { active:false, plan:null, status:'none' }
+ * Only a real answer is a 200 — clients cache it and show the paywall for
+ * `active:false`, so "unknown" must never look like "free":
+ *  - Not authenticated → 401 { error:'not_authenticated' }
+ *  - Lookup failed     → 503 { error:'lookup_failed' }
+ *  - Active row        → 200 { active:true, plan, status, currentPeriodEnd }
+ *  - No row / inactive → 200 { active:false, plan:null, status:'none' }
  */
 export async function GET() {
+  let userId: string | null;
   try {
-    const { userId } = await auth();
-    if (!userId) {
-      return NextResponse.json({
-        active: false,
-        plan: null,
-        reason: 'not_authenticated',
-      });
-    }
+    userId = (await auth()).userId ?? null;
+  } catch (err) {
+    console.error('[Subscription Status] auth() threw', err);
+    userId = null;
+  }
+  if (!userId) {
+    return NextResponse.json({ error: 'not_authenticated' }, { status: 401 });
+  }
 
+  try {
     const sub = await getPersonalSubscription(userId);
     if (sub.active) {
       return NextResponse.json({
@@ -36,8 +41,7 @@ export async function GET() {
     }
     return NextResponse.json({ active: false, plan: null, status: 'none' });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'unknown';
-    console.error('[Subscription Status] Error:', message);
-    return NextResponse.json({ active: false, plan: null, error: message });
+    console.error('[Subscription Status] lookup failed', err);
+    return NextResponse.json({ error: 'lookup_failed' }, { status: 503 });
   }
 }

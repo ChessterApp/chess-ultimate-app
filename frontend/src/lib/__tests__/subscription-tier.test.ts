@@ -86,6 +86,27 @@ describe('resolveUserTier', () => {
     getPersonalSubscription.mockRejectedValue(new Error('db down'));
     expect(await resolveUserTier('user_1')).toBe('free');
   });
+
+  it('does not keep a tier resolved during a failed lookup', async () => {
+    delete process.env.COACH_DEFAULT_TIER;
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    getPersonalSubscription.mockRejectedValueOnce(new Error('db down'));
+    expect(await resolveUserTier('user_vip')).toBe('free');
+    getPersonalSubscription.mockResolvedValue({
+      active: true, plan: 'vip', status: 'active', currentPeriodEnd: null,
+    });
+    expect(await resolveUserTier('user_vip')).toBe('pro');
+    expect(getPersonalSubscription).toHaveBeenCalledTimes(2);
+  });
+
+  it('a failed subscription lookup still honours the school link (CE coach stays pro)', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    getPersonalSubscription.mockRejectedValue(new Error('db down'));
+    getVerifiedMembersForUser.mockResolvedValue([
+      { state: 'verified', source: 'chess_empire', role: 'coach' },
+    ]);
+    expect(await resolveUserTier('user_coach')).toBe('pro');
+  });
 });
 
 describe('resolveUserTier keeps a tier for a minute (20.11: a round trip on every step of a voice turn)', () => {

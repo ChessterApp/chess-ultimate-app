@@ -15,7 +15,11 @@
  * exactly as before.
  */
 import 'server-only';
-import { getMembershipStateCached } from '@/lib/access-membership';
+import {
+  getMembershipStateCached,
+  personalSubActiveOrFalse,
+} from '@/lib/access-membership';
+import type { MembershipStateResult } from '@/lib/chess-empire-member';
 import { resolveStudentDisplayName } from '@/lib/student-name';
 import {
   getStudentProfile,
@@ -101,15 +105,39 @@ export async function loadEmpireHomeData(
   // no-invite signup).
   if (membership.state === 'no_link') return { kind: 'no_link' };
 
-  // The school paused this membership — never enters the claim flow.
-  if (membership.state === 'frozen') return { kind: 'frozen' };
-
-  // Time-boxed access ran out (online invite past its window).
-  if (membership.state === 'expired') return { kind: 'expired' };
+  // A paused link — the school paused it (`frozen`, never enters the claim
+  // flow) or its time-boxed access ran out (`expired`) — shows the restricted
+  // hub, unless the user pays for their own plan: that lifts the pause here
+  // exactly as in every access guard. A lookup that fails even after its retry
+  // is no override (the paused state is never cached, so it is asked again).
+  const paused = membership.state === 'frozen' || membership.state === 'expired';
+  if (paused && !(await personalSubActiveOrFalse(userId))) {
+    return { kind: membership.state as 'frozen' | 'expired' };
+  }
 
   // Online-track members have no Chess Empire roster profile to personalize
   // against (the synthetic student id would 404 on the profile API).
   if (membership.source === 'online') return { kind: 'online' };
+
+  if (paused) {
+    // A subscriber on a paused school link gets their normal home. If the CE
+    // data behind it cannot be loaded they get the standard app — never the
+    // paused hub, and not an error page for a membership that is not theirs
+    // to fix.
+    try {
+      return await loadLinkedHome(orgId, membership);
+    } catch {
+      return { kind: 'online' };
+    }
+  }
+  return loadLinkedHome(orgId, membership);
+}
+
+/** The coach / student / pending_confirm home of a chess_empire link. */
+async function loadLinkedHome(
+  orgId: string,
+  membership: MembershipStateResult,
+): Promise<EmpireHomeData> {
 
   const studentId = membership.studentId;
   if (!studentId) {

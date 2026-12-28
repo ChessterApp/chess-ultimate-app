@@ -14,11 +14,17 @@ vi.hoisted(() => {
 
 const ru = applyPriceList(rawRu, 'usd');
 
-const h = vi.hoisted(() => ({ push: vi.fn(), signedIn: true }));
+const h = vi.hoisted(() => ({
+  push: vi.fn(),
+  signedIn: true,
+  sub: { active: false, loading: false } as {
+    active: boolean; loading: boolean; error?: boolean; retry?: () => void;
+  },
+}));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: h.push }) }));
 vi.mock('next/image', () => ({ default: (p: { alt: string }) => <img alt={p.alt} /> }));
 vi.mock('@clerk/nextjs', () => ({ useAuth: () => ({ isLoaded: true, isSignedIn: h.signedIn }) }));
-vi.mock('@/hooks/useSubscription', () => ({ useSubscription: () => ({ active: false, loading: false }) }));
+vi.mock('@/hooks/useSubscription', () => ({ useSubscription: () => h.sub }));
 
 import UpgradePrompt from '../UpgradePrompt';
 
@@ -31,7 +37,10 @@ function clickViewPlans(list: PriceListId = 'usd') {
   fireEvent.click(screen.getByText('Посмотреть планы'));
 }
 
-beforeEach(() => h.push.mockClear());
+beforeEach(() => {
+  h.push.mockClear();
+  h.sub = { active: false, loading: false };
+});
 afterEach(cleanup);
 
 describe('UpgradePrompt "View plans"', () => {
@@ -132,5 +141,56 @@ describe('UpgradePrompt over a feature (the coach paywall)', () => {
     fireEvent.click(screen.getByText('Может позже'));
     expect(back).toHaveBeenCalled();
     back.mockRestore();
+  });
+});
+
+describe('UpgradePrompt when the subscription check failed (VIP report, 2026-12-28)', () => {
+  it('over a feature: "couldn\'t check / Try again", never the paywall', () => {
+    const retry = vi.fn();
+    h.sub = { active: false, loading: false, error: true, retry };
+    render(
+      <NextIntlClientProvider locale="ru" messages={ru}>
+        <UpgradePrompt feature="ИИ шахматный тренер">
+          <div data-testid="feature-behind">coach screen</div>
+        </UpgradePrompt>
+      </NextIntlClientProvider>,
+    );
+    expect(screen.queryByTestId('upgrade-prompt-overlay')).toBeNull();
+    expect(screen.queryByText('Посмотреть планы')).toBeNull();
+    expect(screen.getByText('Не удалось проверить подписку')).toBeTruthy();
+    expect(screen.getByTestId('feature-behind').parentElement!.hasAttribute('inert')).toBe(true);
+    fireEvent.click(screen.getByText('Попробовать снова'));
+    expect(retry).toHaveBeenCalledTimes(1);
+  });
+
+  it('full screen: the same check-failed card', () => {
+    h.sub = { active: false, loading: false, error: true, retry: vi.fn() };
+    render(
+      <NextIntlClientProvider locale="ru" messages={ru}>
+        <UpgradePrompt />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByTestId('subscription-check-failed')).toBeTruthy();
+    expect(screen.queryByTestId('upgrade-prompt-overlay')).toBeNull();
+  });
+
+  it('while checking it shows nothing', () => {
+    h.sub = { active: false, loading: true };
+    const { container } = render(
+      <NextIntlClientProvider locale="ru" messages={ru}>
+        <UpgradePrompt />
+      </NextIntlClientProvider>,
+    );
+    expect(container.innerHTML).toBe('');
+  });
+
+  it('a genuine free user still gets the paywall', () => {
+    render(
+      <NextIntlClientProvider locale="ru" messages={ru}>
+        <UpgradePrompt />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByTestId('upgrade-prompt-overlay')).toBeTruthy();
+    expect(screen.queryByTestId('subscription-check-failed')).toBeNull();
   });
 });

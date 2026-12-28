@@ -36,6 +36,8 @@ export interface CachedQueryResult<T> {
   isLoading: boolean
   /** A request is running (with or without data on screen). */
   isValidating: boolean
+  /** ms epoch of the data's last successful fetch; 0 = none yet, or invalidated. */
+  updatedAt: number
   refetch: () => Promise<T | undefined>
   mutate: (updater: T | ((prev: T | undefined) => T | undefined)) => void
 }
@@ -125,6 +127,7 @@ export function useCachedQuery<T>(
     isLoading:
       enabled && !!key && keyUser !== null && entry.data === undefined && entry.error === undefined,
     isValidating: entry.isValidating,
+    updatedAt: entry.updatedAt,
     refetch,
     mutate,
   }

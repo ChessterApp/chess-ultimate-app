@@ -79,15 +79,25 @@ export async function resolveUserTier(
   const kept = tierCache.get(userId);
   if (kept && kept.until > now) return kept.tier;
   try {
-    // getPersonalSubscription constructs its Supabase client lazily and never
-    // throws (errors resolve to inactive → default tier).
-    const [sub, link] = await Promise.all([getPersonalSubscription(userId), schoolLink(userId)]);
+    // getPersonalSubscription constructs its Supabase client lazily. A failed
+    // lookup (after its own retry) counts as no plan for this call only — the
+    // tier is not kept, so the next call asks again.
+    let lookupFailed = false;
+    const [sub, link] = await Promise.all([
+      getPersonalSubscription(userId).catch((err) => {
+        console.error('[subscription-tier] personal subscription lookup failed', err);
+        lookupFailed = true;
+        return { active: false, plan: null };
+      }),
+      schoolLink(userId),
+    ]);
     // TODO(billing): map paid Whop plans to tiers once billing tiers are defined.
     let tier: SubscriptionTier;
     if (link === 'coach') tier = 'pro';
     else if (sub.active && sub.plan?.toLowerCase() === VIP_PLAN) tier = 'pro';
     else if (sub.active) tier = link === 'student' ? 'school_plus' : defaultTier();
     else tier = link === 'student' ? 'school' : defaultTier();
+    if (lookupFailed) return tier;
     if (tierCache.size >= TIER_CACHE_MAX) tierCache.clear();
     tierCache.set(userId, { tier, until: now + TIER_TTL_MS });
     return tier;
